@@ -40,8 +40,7 @@ Put
  \lambda_{1,2}&=\frac{3\kappa}{2}
        \left(1\mp\sqrt{1-3 W/M_{\rm tot}^2}\right),\\ \gamma_i&=\frac{1+\sqrt{1+8\lambda_i/\kappa}}4,\qquad
  \Lambda=\gamma_1+\gamma_2+j/2 .
- \end{split}
-\tag{AD1}
+ \end{split} \tag{AD1}
 ```
 
 Let $`M`$ be the infimum of $`r`$ over the future. Write $`B_i`$ for the final binding energy of pair $`i`$ if that pair stays bounded and its exterior body escapes with positive asymptotic speed and strictly negative limiting inner energy. It is the negative of that inner limit. Otherwise put $`B_i=0`$. Write $`B=\sum B_i`$. At total collision set $`M=B_i=0`$. This convention on the null set of exact collapses will not affect probabilities.
@@ -52,8 +51,7 @@ Let $`M`$ be the infimum of $`r`$ over the future. Write $`B_i`$ for the final b
  \begin{split}
     \Pr(M\le\epsilon)&= C\epsilon^\Lambda+o(\epsilon^\Lambda),\\ \Pr(B_i\ge1/\epsilon)&= C_i\epsilon^\Lambda+o(\epsilon^\Lambda),
             \qquad 0<C<\infty,\qquad 0\le C_i<\infty .
- \end{split}
-\tag{AD2}
+ \end{split} \tag{AD2}
 ```
 
 For $`j=1,3`$, $`\sum C_i>0`$ for **all positive masses**. For $`j=0`$ we prove this positivity for equal masses and a neighborhood of them. We do not infer it for every zero-spin mass ratio. The statement also holds on the entire velocity sphere at a regular placement, with density positive at at least one collapse velocity.
@@ -107,8 +105,7 @@ Here $`h`$ denotes a vector measuring the velocity mismatch, no longer the energ
  \begin{split}
  x_s&=f(x,h,k)=-A x+f_2(x,h,k),\qquad A=\operatorname{diag}(\beta_1,\beta_2),\\ h_s&=g(x,h,k)=L h+g_2(x,h,k),\qquad k_s=-k,                   \\ f_2&=O((|x|+|h|+k)^2),\quad
  g_2=O((|x|+|h|+k)|h|),\qquad \operatorname{tr} L=\Lambda .
- \end{split}
-\tag{AD4}
+ \end{split} \tag{AD4}
 ```
 
 In particular $`g_x=O(|h|)`$, a consequence of the exact invariant graph.
@@ -124,8 +121,7 @@ Choose a small fixed $`\eta>0`$ and exit at $`|h|=\eta`$. Choose identical local
 ```math
  \begin{split}
  x(t)&=e^{-At}\chi(h(0))+\int_0^t e^{-A(t-u)} f_2(x,h,k)(u)\,du,\\ h(t)&=e^{-L(S-t)}a-\int_t^S e^{-L(u-t)}g_2(x,h,k)(u)\,du .
- \end{split}
-\tag{AD5}
+ \end{split} \tag{AD5}
 ```
 
 Here $`t`$ is a dummy variable for log-radius loss. The two kernel integrals have bounded norms independent of $`S`$. The nonlinear Lipschitz constants on a small ball and the initial slope can be made arbitrarily small. This gives a contraction on a ball with slack by taking $`\chi(0),k_0,\eta`$ sufficiently small. In particular $`|h|`$ is strictly increasing off zero by (AD4). Nearby solutions with $`h(0)\ne0`$ stay in the chart until exit. Indeed contraction of the $`x`$ equation and the bound on $`f_2`$ keep $`x`$ small while $`|h|\le\eta`$, and $`|h|`$ increases at a uniform positive logarithmic rate. Thus the coordinates $`(S,a)`$ account for the entire punctured neighborhood up to a bounded initial part.
@@ -193,8 +189,7 @@ In (AD8) set $`u=r_0 e^{-S}/\epsilon`$. Divide by $`\epsilon^\Lambda`$ and pass 
 ```math
  \begin{split}
  C&=\frac{C_0}{\Lambda r_0^\Lambda}\int w(a)m(a)^{-\Lambda}\,dA(a),\\ C_i&=\frac{C_0}{\Lambda r_0^\Lambda}\int w(a)b_i(a)^\Lambda\,dA(a).
- \end{split}
-\tag{AD10}
+ \end{split} \tag{AD10}
 ```
 
 The conditional law is obtained by sampling $`a`$ with density proportional to $`w m^{-\Lambda}`$ and returning the three values $`m b_i`$. Indeed under the first condition the substitution $`x=u m(a)`$ leaves a separate density $`\Lambda x^{\Lambda-1}`$ on $`[0,1]`$. This proves the asserted independence and also $`C_i/C=\mathbb E[(m b_i)^\Lambda]`$ under the limiting law. At a regular placement the finite launch list gives a finite sum of identical laws with different scalar factors. Reflections change neither sizes nor labeled energies.

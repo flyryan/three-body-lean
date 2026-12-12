@@ -33,8 +33,7 @@ Retain the units and variables $`P,K,\eta`$ of (AE10). Use a second scale $`L`$ 
  \begin{split}
  L &= \frac{\kappa}{R}+\frac{P+E}{2}+\frac{D^2+|J|^2}{R^2},\\ d\Sigma&=\frac{\kappa}{RK}\sqrt{L/K}\,d\eta
        =\frac1{2\pi}\frac{\sqrt L}{R}(1+U/K)\,dt,\\ \zeta&=\eta+\sinh\Sigma .
- \end{split}
-\tag{AL1}
+ \end{split} \tag{AL1}
 ```
 
 The notation $`J`$ is for the conserved angular momentum, $`D=\dot I/2`$, $`E`$ is centered energy and $`U`$ is the positive potential. Both $`K`$ and $`L`$ scale like energy in the fixed mass metric. In a hierarchy $`K`$ allows a rapid binary while $`L`$ measures the much slower outer motion.

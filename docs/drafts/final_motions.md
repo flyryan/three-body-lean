@@ -140,8 +140,7 @@ For given functions $`w,\psi`$ solve the energy equation pointwise. At a fixed p
   w_{\rm new}(z)&=R_z^3\int_z^\infty y
     \left((y^2+r(y)^2)^{-3/2}-R_y^{-3}\right)\,dy,\\ \psi_{\rm new}(z)&=\int_0^z\frac{R_y^{1/2}}{\sqrt{2m}}
    \left(\Omega(y)(1+w(y)/R_y^2)^{-1/2}-1/2\right)\,dy .
- \end{split}
-\tag{AI7}
+ \end{split} \tag{AI7}
 ```
 
 In fact these are the integral of $`d(p^2/2)/dz`$ from infinity and that of $`d\theta/dz`$ from zero. They give a positive $`p`$ on the real solution. The elapsed physical time diverges at infinity.
@@ -152,8 +151,7 @@ Here are bounds for contraction, including complex phases for control of a deriv
  \begin{split}
  |L-1|&\le10^5\epsilon e R_z^{-3},\qquad
  |r-1|\le4e,\qquad |r-1+e\cos\theta|\le 20e^2,\\ |\Omega-1/2|&\le10^4(\epsilon/e) R_z^{-3}.
- \end{split}
-\tag{AI8}
+ \end{split} \tag{AI8}
 ```
 
 For details, on $`|L-1|\le e^2/100`$ the eccentricity branch has $`|e_L|\le1.1e`$, $`|\partial_L e_L|\le3/e`$. Solve for $`u`$ by contraction on $`|u-\theta|\le3e`$, using the sine and cosine bound 2. This gives $`|r-1|\le4e`$, $`|\partial_L r|\le 50/e`$. Put $`g=p^2/2-m/\sqrt{z^2+r^2}`$. Then $`|g|\le700e R_z^{-3}`$ and $`|\partial_L g|\le500 R_z^{-3}/e`$ by the displayed bounds. The equation $`L=(1+4\nu g)^{-1/2}`$ is a contraction on the stated $`L`$ disk with image in the much smaller bound of (AI8). In that image $`|e_L-e|\le3|L-1|/e`$, giving the second-order estimate on $`r`$ by $`|u-\theta|\le3e`$. The estimate on $`\Omega`$ follows directly. All numerical margins here also follow from $`e<2.1\cdot10^{-12}`$ and $`\epsilon\le e^5`$.

@@ -137,7 +137,7 @@ The open-set argument above uses no numerical integration. The following indepen
                       \qquad 0<|s|\le1/1000.                    \tag{AY1}
 ```
 
-Then $`E=-71/1200`$ and $`J=0`$. The solution is complete and collision-free. All gaps exceed $`s^2`$ at all times. Its distance on the unit shape sphere from the isosceles circle $`x\cdot y=0`$ is at most $`\arcsin(4|s|)`$. For sufficiently small positive times it leaves that circle and forms a scalene, noncollinear triangle. The velocity of the third body relative to the midpoint has nonzero components both parallel and perpendicular to the base. For example put $`s=2n/(n^2+1)`$ with any integer $`n\ge2000`$. The square root is $`(n^2-1)/(n^2+1)`$ and **all** initial positions and velocities can be rational. With the center fixed, $`\dot q_1=\dot q_2=-\dot y/3,\ \dot q_3=2\dot y/3`$. At $`n=10^6`$ the angular bound is below $`0.00046`$ degrees. A starting instant may equally be chosen later to have an ordinary scalene triangle, with rationality asserted at (AY1).
+Then $`E=-71/1200`$ and $`J=0`$. The solution is complete and collision-free. All gaps exceed $`s^2`$ at all times. Its distance on the unit shape sphere from the isosceles circle $`x\cdot y=0`$ is at most $`\arcsin(4|s|)`$. It leaves that circle and is scalene and noncollinear at ordinary times. For example put $`s=2n/(n^2+1)`$ with any integer $`n\ge2000`$. The square root is $`(n^2-1)/(n^2+1)`$ and **all** initial positions and velocities can be rational. With the center fixed, $`\dot q_1=\dot q_2=-\dot y/3,\ \dot q_3=2\dot y/3`$. At $`n=10^6`$ the angular bound is below $`0.00046`$ degrees. A starting instant may equally be chosen later to have an ordinary scalene triangle, with rationality asserted at (AY1).
 
 The symmetry $`x(-t)=x(t)`$, $`y(-t)=-y(t)`$ follows by time reversal, inversion and exchange of the two equal base masses. It suffices to prove the estimates for $`t\ge0`$.
 
@@ -191,10 +191,14 @@ For all $`0\le f\le10^{-6}`$ the [certified integrations](../../checks/research/
  \begin{gather}
  S-.001|T|>.2,\quad h<0,\qquad
          l>.1\ \ \text{or}\ \ \mathcal J>1,\\ I=l^2/2+2(Y^2+fX^2)/3>1/4,\qquad
-              |2T/(\sqrt3 I)|<3.2,\qquad T(1/2)>1.              \tag{AY3}\\ \text{At }16:\quad 12<t<13,\quad r=|y|>20,\quad \dot r>1.4,\quad
- \\ h<-.62,\quad B<1,\quad \mathcal J>1.2,\quad |P|<2.1,\quad |X|<2r.
-                                                                    \tag{AY4}
- \end{gather}
+              |2T/(\sqrt3 I)|<3.2,\qquad T(1/2)>1.
+ \end{gather} \tag{AY3}
+```
+
+```math
+ \begin{gather}
+ \text{At }16:\quad 12<t<13,\quad r=|y|>20,\quad \dot r>1.4,\\ h<-.62,\quad B<1,\quad \mathcal J>1.2,\quad |P|<2.1,\quad |X|<2r.
+ \end{gather} \tag{AY4}
 ```
 
 The actual inner angular momentum is $`J_x=s\mathcal J`$. Wherever $`h<0`$, $`J_x^2\le l|u'|^2\le l`$. Thus the alternative in (AY3) excludes a base collision with the stated margin, even if the horizontal component of the square root vanishes. The first inequality excludes the other collisions. These strict bounds on the polynomial solution also justify its interpretation by continuation from the ordinary start. At $`\sigma=1/2`$ we have $`x\cdot y=sT\ne0`$. Near zero the first derivative of this dot product is already nonzero, the base is longer than both other sides and the area has nonzero derivative. Thus the triangle is scalene and noncollinear immediately after zero.

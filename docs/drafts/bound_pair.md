@@ -38,8 +38,7 @@ The origin in this section is the instant of the test. Initial observations carr
  \begin{split}
  v&=\sqrt{\dot Y_0^2-2P/W_0}>0,\qquad
  V=|\dot y_0|+P/(v W_0),\qquad q=C d^2/W_0^3,\\ B_\pm&=B_{*0}\pm qV/v,\qquad B_- - q>L .
- \end{split}
-\tag{AK2}
+ \end{split} \tag{AK2}
 ```
 
 If the two strict tests hold, the motion continues forever, with analytic continuation at any inner binaries. For all $`t\ge0`$,
@@ -50,8 +49,7 @@ If the two strict tests hold, the motion continues forever, with analytic contin
     B_-\le B_*\le B_+,\qquad |b-B_*|\le C d^2/W^3,\\ |H-H_0|&\le \tau=\frac{C d^2}{\nu v}
            \left(\frac{3}{2W_0^2}+\frac{ad}{W_0^3}\right),
                  \qquad H=y\times\dot y .
- \end{split}
-\tag{AK3}
+ \end{split} \tag{AK3}
 ```
 
 Both $`b`$ and $`B_*`$ approach the same positive limit in $`[B_-,B_+]`$. At any later observation the limiting binding differs from $`B_*`$ by at most $`C d^2 V/(vW^3)`$. If $`j_0=|J-\nu H_0|-\nu\tau>0`$ for total angular momentum $`J`$, then also

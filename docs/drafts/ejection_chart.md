@@ -91,7 +91,7 @@ with the constant and linear terms just given. At each higher degree solve
            =[z^\alpha]\Phi(P_{<|\alpha|}(z)).                    \tag{S6}
 ```
 
-All interval pivots must exclude zero. Indeed the only terms depending on the current coefficient in the full right side arise from the linearization at the constant term. The integer implementation (`pole_series.hpp`) takes the proper coefficient splits in each product, solves the interval linear system, then adds the contribution of the current coefficient to every intermediate node by its derivative at the equilibrium. All coefficient, mass and rate enclosures use outward arithmetic. A failure is inconclusive. The construction can encounter resonances for other spectra; it is sufficient for the data tested here.
+All interval pivots must exclude zero. Indeed the only terms depending on the current coefficient in the full right side arise from the linearization at the constant term. The [integer implementation](../../checks/src/pole_series.hpp) takes the proper coefficient splits in each product, solves the interval linear system, then adds the contribution of the current coefficient to every intermediate node by its derivative at the equilibrium. All coefficient, mass and rate enclosures use outward arithmetic. A failure is inconclusive. The construction can encounter resonances for other spectra; it is sufficient for the data tested here.
 
 ## The infinite correction and independent amplitude derivatives
 
@@ -139,6 +139,6 @@ The two real numbers $`A_1,A_2`$ are the unknowns. Opposite orientations at the 
          \epsilon\sup\|\mathrm{Id}-C_* DF\|_\infty<\epsilon .      \tag{S8}
 ```
 
-It makes $`A-C_*F(A)`$ a strict contraction into the square. Thus there is exactly one root **in this square**. The shooting code (`pole_shooting.py`) can generate proposals by Newton iteration. The proof uses only (S7), the residual integrations and (S8).
+It makes $`A-C_*F(A)`$ a strict contraction into the square. Thus there is exactly one root **in this square**. The [shooting code](../../checks/src/pole_shooting.py) can generate proposals by Newton iteration. The proof uses only (S7), the residual integrations and (S8).
 
 For readout, align the endpoint and reverse the sign of $`W_3`$ if the endpoint needs reflection. With $`\mathcal L=DS(x,y)/2`$ the horizontal normalized velocity is $`\mathcal L^t W/2`$, since $`\mathcal L\mathcal L^t=\mathrm{Id}`$ on the unit sphere and the kernel corresponds to rotation. Add $`(x,y)/u`$ to this vector, divide by $`\sqrt{r_0}`$, invert the Jacobi coordinates at zero center velocity, and reverse the velocities. The time to collapse is $`b r_0^{3/2}`$.

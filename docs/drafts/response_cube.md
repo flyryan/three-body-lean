@@ -48,7 +48,7 @@ At an input use trial bounds $`e_i`$ on the modulus of $`e`$ and put $`n_i=0`$. 
 
 These formulas bound all terms of the exact product difference, including mixed terms. Thus (SV1) with incoming error for $`e`$ and forcing $`R_\Delta`$ gives the required test. Signed products transport the errors, and $`d_i+e_i`$ bounds the displacement at state inputs. The real reference plus its displacement gives a full enclosure for event isolation. The same proof works on complex input disks with **real** cell fraction. The polynomial vector field and analytic lift, with the strict tube estimates, give holomorphic dependence there.
 
-Here is the residual computation in the integer implementation (`quadratic_transport.hpp`). At each node store the rounded time polynomial $`\widehat p`$ at the reference, with coefficient-sum error $`a`$ from the ordinary polynomial verifier. Store also the signed change polynomial $`\widehat d`$ at degrees one and two, with error $`u`$. Write $`P_i^*,D_i^*`$ for the coefficient norms of the two stored polynomials after parameter scaling. At a product use
+Here is the residual computation in the [integer implementation](../../checks/src/quadratic_transport.hpp). At each node store the rounded time polynomial $`\widehat p`$ at the reference, with coefficient-sum error $`a`$ from the ordinary polynomial verifier. Store also the signed change polynomial $`\widehat d`$ at degrees one and two, with error $`u`$. Write $`P_i^*,D_i^*`$ for the coefficient norms of the two stored polynomials after parameter scaling. At a product use
 
 ```math
  u_{ij}\le C_{ij}

@@ -63,7 +63,7 @@ This is a second divided difference of $`f'`$, negative by $`f'''<0`$. Limits ha
  \tag{K2}
 ```
 
-We give details of four strict numerical inequalities in the proof. They use only rational interval arithmetic and square roots. The complete independent calculation is verify_sector.py. There is no trajectory integration in this part.
+We give details of four strict numerical inequalities in the proof. They use only rational interval arithmetic and square roots. The complete independent calculation is [verify_sector.py](../../checks/research/verify_sector.py). There is no trajectory integration in this part.
 
 * At a first line-up, $`d>3.40`$. Take spherical distance $`\theta`$ from the initial equilateral pole, $`u=\tan(\theta/2)`$. On the way to the line $`u`$ runs from 0 to 1. Shape length is at least $`|du|/(1+u^2)`$ and
 
@@ -203,7 +203,7 @@ The target sine is $`s_H=2H/\sqrt{3+4H^2}`$. Suppose $`H<H_k`$ and the two numbe
 
 ## Certified examples
 
-The counting code (`isosceles_collapse.py`) uses an action certificate for the direct launch at $`H=1/10`$. Its duration is bracketed within $`10^{-24}`$ of $`0.157594791410276278391304`$. This point is strictly before the first crossing, so the computed interval of (K4) starts at an ordinary point. For time reconstruction let $`b=t/r^{3/2}`$, so $`b'=1-3vb/2`$. Including $`1/c`$ and $`(1+2s^2)^{-1/2}`$ makes the system polynomial over $`\mathbb Q(\sqrt2)`$. With 336 fractional bits the verifier (`verify_collapse_count.py`) isolates the first six line-ups and six turns on meshes of widths $`1/16`$ and $`1/20`$ in $`\tau`$ over length $`35/4`$. It proves $`H_1\in(0.13314,0.13315)`$, $`H_2\in(0.04797,0.04798)`$, $`H_6\in(0.0009326,0.0009328)`$ and $`\epsilon_6<0.000035`$. For logarithms use powers of two and the series $`2\operatorname{atanh}((x-1)/(x+1))`$ on $`1\le x\le2`$, with geometric tail. Machin's formula and alternating remainders enclose $`\pi`$. If a threshold overlaps a bound the numerical method returns unresolved.
+The [counting code](../../checks/src/isosceles_collapse.py) uses an action certificate for the direct launch at $`H=1/10`$. Its duration is bracketed within $`10^{-24}`$ of $`0.157594791410276278391304`$. This point is strictly before the first crossing, so the computed interval of (K4) starts at an ordinary point. For time reconstruction let $`b=t/r^{3/2}`$, so $`b'=1-3vb/2`$. Including $`1/c`$ and $`(1+2s^2)^{-1/2}`$ makes the system polynomial over $`\mathbb Q(\sqrt2)`$. With 336 fractional bits the verifier (`verify_collapse_count.py`) isolates the first six line-ups and six turns on meshes of widths $`1/16`$ and $`1/20`$ in $`\tau`$ over length $`35/4`$. It proves $`H_1\in(0.13314,0.13315)`$, $`H_2\in(0.04797,0.04798)`$, $`H_6\in(0.0009326,0.0009328)`$ and $`\epsilon_6<0.000035`$. For logarithms use powers of two and the series $`2\operatorname{atanh}((x-1)/(x+1))`$ on $`1\le x\le2`$, with geometric tail. Machin's formula and alternating remainders enclose $`\pi`$. If a threshold overlaps a bound the numerical method returns unresolved.
 
 | Height $`H`$ | Number of distinct collapse launches |
 |:---|---:|

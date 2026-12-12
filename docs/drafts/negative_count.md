@@ -134,8 +134,7 @@ uses $`2K=I''+2h`$. Two integrations by parts eliminate the entire interior mome
  \begin{aligned}
  B&=\int_s^1 u^{-4/3}|Z(1-u)|^2\,du\\ &=\tfrac{3}{4v}\left[J(s)-\tfrac34s J'(s)\right]
                           +\tfrac{27}{40}h(1-s^{5/3}).
- \end{aligned}
-\tag{NC8}
+ \end{aligned} \tag{NC8}
 ```
 
 Here $`J(1)=J'(1)=0`$. The virial formula from the other end gives

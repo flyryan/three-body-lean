@@ -19,12 +19,12 @@ This proposed computer-assisted proof is independent of the limiting argument in
 
 ## Two examples
 
-Use planar Newtonian gravity with center velocity zero and centered energy $`-1/2`$. The signed angular momentum is $`j`$. Choose one row.
+Use planar Newtonian gravity with center velocity zero and centered energy $`-1/2`$. The signed angular momentum is $`j`$. Denote the unequal mass vector by $`m_*=(1800,1875,1950)/1874`$. Choose one row.
 
 | System | Masses | $`G`$ | $`j`$ | $`\omega`$ |
 |:---|:---|:---|:---|:---|
 | Equal | $`(1,1,1)`$ | $`1/6`$ | $`2^{-56}`$ | $`10^{-7}`$ |
-| Unequal | $`(1800,1875,1950)/1874`$ | $`937/5625`$ | $`2^{-64}`$ | $`10^{-8}`$ |
+| Unequal | $`m_*`$ | $`937/5625`$ | $`2^{-64}`$ | $`10^{-8}`$ |
 
 Here $`\omega`$ is a parameter width in the proof. The sum $`M`$ of masses equals $`W=\sum_{i<k}m_i m_k`$, and $`GW=1/2`$. Consequently the common side of the equilateral shape of unit mass radius is one.
 
@@ -248,8 +248,7 @@ Write $`\delta=10^{-9}`$. Use a bar for the shape and momentum coordinate $`b`$ 
  \|D\|_\infty <5\cdot10^{25},\quad
  \left|\bar b-b_0+\delta^2/8\right|<10^{-8}\delta^2,\\ \left\|D\big(\bar n_{12}-p_{12}-H_+^x\alpha_0\big)\right\|_\infty<2.9,
  \qquad |z|_\infty\le 2\cdot10^{-21}.
- \end{gathered}
-\tag{AW8}
+ \end{gathered} \tag{AW8}
 ```
 
 The subscript $`12`$ here means the first two components. The bounds apply for every first letter, the full complex amplitude widths and $`|\eta|_\infty\le4`$. For the affine expression with real coefficients the maximum modulus in each row on complex disks is attained on the real box by choosing signs. The radius calculation is done in units $`j^2`$ before squaring.
@@ -259,8 +258,7 @@ For clarity we verify the small-time analytic estimates that let us impose the p
 ```math
  \begin{split}
  \|n_{12}(\tau)-n_{12}(0)\|_\infty&\le 4d\delta,\\ |b(\tau)-b_0+\tau^2/8|&<10^{-7}\delta^2 .
- \end{split}
-\tag{AW9}
+ \end{split} \tag{AW9}
 ```
 
 For a direct bootstrap take $`\|n-p\|_\infty<2d`$, $`\|w\|_\infty<2d`$, $`|v|<2\delta`$, $`|b-1|<10^{-16}`$ and $`|a|<2j`$. At zero these hold by the launch estimate, using $`a=j/b`$. Within these bounds $`|\beta_i\cdot(n-p)|\le4d`$ and $`|d_i^3-1|<8d`$. Thus $`|g|_\infty\le16d`$ by cancellation, $`\|w'\|_\infty<200d`$ and $`|v'-1/2|<10^{-14}`$. Integration on rays strictly improves all the bounds, using $`ab=j`$. In particular $`|v-\tau/2|\le10^{-14}|\tau|`$. Integrating $`b'=-vb/2`$ and paying $`5d^2`$ at zero proves (AW9).

@@ -18,6 +18,7 @@ The proposed answer to [Question 4](https://arxiv.org/pdf/1412.2263#page=17) rel
 * [AD · Near misses and the pair left behind](near_miss_law.md)
 * [AM · Sensitivity at closest approach](turn_regularity.md)
 * [AU · Limits of close passes with small angular momentum](spin_matching.md)
+* [BA · Repeating orbits at zero angular momentum](zero_momentum_words.md)
 * [NC · An interval with exactly two direct launches](negative_count.md)
 
 </details>
@@ -41,7 +42,7 @@ These constants only require a scalar polynomial root per ordering, as in Theore
 * Every even-length cyclic word occurs on a solution periodic modulo rotations, with precisely those crossings in one chosen return. An odd-length word repeated twice has this property. The empty word is realized by the rotating equilateral ellipse.
 * The same $`j_0`$ works for every word and period length. The gaps between consecutive syzygies lie in a fixed positive compact interval. Every pair distance divided by mass radius is bounded below by a positive constant. The radius is bounded above, and its minimum between consecutive crossings is asymptotic to $`j^2/(2\kappa)`$ as $`j\to0`$, uniformly over the words constructed.
 
-Here $`\kappa`$ is the potential at the unit equilateral triangle. A return need not be primitive. As usual periodic modulo rotations means both positions and velocities return up to the same planar rotation. The assertion is about the actual Newtonian time evolution, and makes no assumption about a rule for going through total collision. These realizing orbits do approach total collision as the momentum tends to zero. The separate question of realizing every class **at** zero angular momentum is left open.
+Here $`\kappa`$ is the potential at the unit equilateral triangle. A return need not be primitive. As usual periodic modulo rotations means both positions and velocities return up to the same planar rotation. The assertion is about the actual Newtonian time evolution, and makes no assumption about a rule for going through total collision. These realizing orbits do approach total collision as the momentum tends to zero. For a separate construction of reduced classes **at** zero angular momentum see Theorem BA.
 
 The proof uses the following facts. A fixed-time family of ejections hits a chosen ordinary order of the line without any prior crossing. At fixed negative energy its radial data double back, so it is important to retain a parameter for duration. Two such families, one run backwards, meet at the line with nonzero intersection number. This supplies a segment with exactly one prescribed crossing. The rotating passage of Theorem AU lets us join these segments at positive radius. The intersection number tolerates the resulting small changes. The proof never requires nondegeneracy of an individual one-crossing orbit.
 

@@ -24,6 +24,10 @@ The same authors' [*Global geometry of 3-body motions with vanishing angular mom
 
 [Question 3 on page 17](https://arxiv.org/pdf/1412.2263#page=17) of Moeckel and Montgomery’s [2015 paper](https://doi.org/10.1088/0951-7715/28/6/1919) concerns equal masses, zero angular momentum and negative energy. Closeness is measured on the shape sphere over the entire motion. The [proposed counterexample](AlmostSymmetric.md) uses escape in both time directions. A version that also requires bounded motion would exclude these examples.
 
+## Repeating orbits at zero angular momentum
+
+[Question 1 in Section 3 of Moeckel and Montgomery](https://arxiv.org/pdf/1412.2263#page=16) asks whether their first theorem extends to zero angular momentum. [Draft BA](drafts/zero_momentum_words.md) addresses that question for equal and sufficiently similar masses. The [reader’s guide](PeriodicMotion.md) distinguishes the reduced loop class from the exact list of crossings and from a loop that closes in a fixed frame.
+
 ## Exact sequences of lineups
 
 Richard Moeckel and Richard Montgomery, [*Realizing all reduced syzygy sequences in the planar three-body problem*](https://doi.org/10.1088/0951-7715/28/6/1919) (2015). Each symbol records which body is in the middle at a lineup. Deleting adjacent pairs of identical symbols gives a [reduced sequence](https://arxiv.org/pdf/1412.2263#page=3). Many physical sequences can have the same reduction.

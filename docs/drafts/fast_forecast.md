@@ -81,8 +81,7 @@ We shall construct steps with a scale $`V>0`$ satisfying $`V^2\ge1/R_0`$ up to c
      cS\le\Delta t\le CS,\qquad R\asymp R_0,\qquad
      |I'|\lesssim R_0 V,\\ I''+4E_- =4E_++2U\ \gtrsim V^2
                     \quad\text{almost everywhere}.
- \end{gathered}
-\tag{AA3}
+ \end{gathered} \tag{AA3}
 ```
 
 These conditions suffice for at most $`O((1+\Gamma)B)`$ full steps. We prove this before constructing the steps.

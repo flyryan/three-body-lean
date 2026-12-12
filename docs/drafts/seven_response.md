@@ -39,7 +39,7 @@ The proof computes a function of time and a launch parameter over a whole set. I
 
 ## Certifying the two-variable series
 
-We give the method underlying the proof program (`verify_seven_response.py`), parameter routines (`global_family.py`) and integer convolution code (`global_family.hpp`). All powers have integer exponents. Let $`z`$ denote fraction of a transformed-time cell, $`0\le z\le1`$, with step $`w>0`$. Use the whole parameter interval $`|x|\le1`$ on every cell.
+We give the method underlying the proof program (`verify_seven_response.py`), parameter routines (`global_family.py`) and [integer convolution code](../../checks/src/global_family.hpp). All powers have integer exponents. Let $`z`$ denote fraction of a transformed-time cell, $`0\le z\le1`$, with step $`w>0`$. Use the whole parameter interval $`|x|\le1`$ on every cell.
 
 Initial positions and the scale $`a`$ in the simultaneous flow are constant. Energy has the form $`E=E_0+(E_1-E_0)x^2`$ with $`E_1<0`$, and the unnormalized momenta are linear in $`x`$. Thus the velocity normalization factor is $`h_0(1+c_0 x^2)^{-1/2}`$ where $`c_0=(h_0/h_1)^2-1`$. Subscripts 0 and 1 refer to the coefficients at $`x=0,1`$ of the initial lift, with no evolution. The test verifies $`|c_0|<1`$. The binomial series for $`h`$ and the normalized momenta, and the geometric series for $`e`$ and $`f=-e`$, have tails bounded by the first omitted term divided by $`1-|c_0|`$. Interval coefficients are replaced by dyadic midpoints, adding all radii and the tail to the uniform initial error.
 

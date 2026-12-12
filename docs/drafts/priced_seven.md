@@ -31,7 +31,7 @@ These are 22 independent real inputs. For instance the perturbation can reverse 
  \end{gathered}                                                      \tag{Z1}
 ```
 
-Use degree $`N`$, $`P`$ fractional bits and dyadic output intervals of width $`2^{-B}`$. The point solver (`priced_seven.py`) implements this for $`1\le b\le5900`$ to fit fixed backend limits. The formulas with arbitrary-size loop indices have no such precision limit. The allocation is polynomial in $`b`$ in bit work, apart from reading and converting the given rationals whose own bit lengths must also be charged.
+Use degree $`N`$, $`P`$ fractional bits and dyadic output intervals of width $`2^{-B}`$. The [point solver](../../checks/src/priced_seven.py) implements this for $`1\le b\le5900`$ to fit fixed backend limits. The formulas with arbitrary-size loop indices have no such precision limit. The allocation is polynomial in $`b`$ in bit work, apart from reading and converting the given rationals whose own bit lengths must also be charged.
 
 For example $`b=40`$ gives degree 68, 291 fractional bits, 828,364,320 scalar convolution terms and at most 1,194 state evaluations, for widths below $`10^{-12}`$. Only input-box membership is tested before the allocation. **The scope of the guarantee matters.** A uniform dynamical proof is computed once on the whole box. It uses a nominal motion and solves variation equations. The point algorithm reads neither these trajectories nor any event locations, trajectory coefficients, root estimates, launch sensitivities or event tables. It searches from the starting tuple. A proof of the price and the count using only static invariants, before computing even a reference family, remains a different question.
 
@@ -65,7 +65,7 @@ Use the norm $`\sum_k |x_k|\rho^k`$ for $`\rho=8`$. The combined cost of roundin
 
 This holds also for integration, since the output degree still does not exceed $`N`$. For the ordinary unweighted norm the same bound has the additional factor $`\rho^{-N}`$.
 
-The norm verifier (`cell_budget.hpp`) uses the family enclosure at the start of each small cell enlarged in every entry by $`2^{-22}`$. Assume for the moment that the runtime starting point lies there. Through degree $`p=16`$ compute boxes for the weighted coefficients $`x_k\rho^k`$ by using $`\rho w=2/3`$ as step and allowing $`\epsilon`$ **per coefficient** at every rounded operation. Interval arithmetic at 112 fractional bits is used for the bounds. For each node let $`b`$ denote the sum of the $`p+1`$ upper magnitude bounds. To bound the sum $`t`$ at degrees $`p+1`$ through $`N`$, add the two input tail bounds at an addition, use the absolute multiplier and an extra $`\epsilon`$ at a scaling, and at a product use
+The [norm verifier](../../checks/src/cell_budget.hpp) uses the family enclosure at the start of each small cell enlarged in every entry by $`2^{-22}`$. Assume for the moment that the runtime starting point lies there. Through degree $`p=16`$ compute boxes for the weighted coefficients $`x_k\rho^k`$ by using $`\rho w=2/3`$ as step and allowing $`\epsilon`$ **per coefficient** at every rounded operation. Interval arithmetic at 112 fractional bits is used for the bounds. For each node let $`b`$ denote the sum of the $`p+1`$ upper magnitude bounds. To bound the sum $`t`$ at degrees $`p+1`$ through $`N`$, add the two input tail bounds at an addition, use the absolute multiplier and an extra $`\epsilon`$ at a scaling, and at a product use
 
 ```math
      t_{xy}\le\epsilon+

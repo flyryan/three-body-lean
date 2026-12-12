@@ -82,8 +82,7 @@ The shape metric is $`|dz|^2/D^2`$. With primes in $`\tau`$ the equations are
     r'&=rv,\qquad b'=-vb/2,\qquad
     \alpha'=b-\operatorname{Im}(\bar z w)/D,\\ v'&=(b^2+|w|^2/D^2)/2+hr,\qquad
              v^2+b^2+|w|^2/D^2=2V(z)+2hr,\\ w'&=2\bar z w^2/D+D^2\nabla_z V-(v/2+2i b)w .
- \end{split}
-\tag{AU4}
+ \end{split} \tag{AU4}
 ```
 
 The real gradient is identified with a complex vector. For instance substitute the unit vector in the kinetic energy. The angular part splits into $`|\dot z|^2/D^2`$ and $`(\dot\alpha+\operatorname{Im}(\bar z\dot z)/D)^2`$. Removing the cyclic momentum gives the curvature term from $`d(\operatorname{Im}(\bar z\,dz)/D)=2\,dx\wedge dy/D^2`$ for $`z=x+iy`$. Conformal acceleration gives the $`2\bar z w^2/D`$ term. This also follows by differentiating the ratio of the two complex coordinates. In particular $`z=w=0`$ is invariant at any spin.

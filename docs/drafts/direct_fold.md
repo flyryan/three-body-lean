@@ -14,7 +14,7 @@ The [Lean proof](../DirectCollapse.md) gives a lower bound on the number of dire
 
 </details>
 
-Fix the labelled noncollinear starting triangle, positive masses, $`G`$ and center velocity. A direct launch reaches total collision while staying off the line until that instant. Let $`E(T)`$ be the centered energy of the unique direct launch with duration $`T`$. We give tests on the **starting geometry alone** that determine the multiplicities of this entire curve, including its least energy. The tests cover an open set with three different masses and three unequal sides, and a separate range of isosceles data. A velocity estimate in this section applies to all noncollinear starts.
+Fix the labelled noncollinear starting triangle, positive masses, $`G`$ and center velocity. A direct launch reaches total collision while staying off the line until that instant. Let $`E(T)`$ be the centered energy of the unique direct launch with duration $`T`$. We give tests on the **starting geometry alone** that determine the multiplicities of this entire curve, including its least energy. The tests cover an open set with three different masses and three unequal sides. They also cover every isosceles triangle with equal base masses and altitude at least $`4/9`$ of the base, for any positive apex mass. A velocity estimate in this section applies to all noncollinear starts.
 
 ## The count and two geometric tests
 
@@ -68,6 +68,14 @@ For example the equal-mass disk of radius $`0.42`$ passes, as do all inputs with
 ```
 
 The right side is evaluated by clamping the squared positive root of $`8m s^5+5s^2=3`$ to $`J`$. In particular, when $`m\le32`$ this covers every altitude at least that of the equilateral triangle on the same base. Indeed $`3/[4\theta^{3/2}(1-4\theta)]`$ has minimum greater than $`32`$ on $`(0,1/4)`$, attained at $`3/20`$.
+
+A second sufficient condition for the same meridian is the following inequality with $`s=\max J`$.
+
+```math
+ \frac{3(m+2)(1-s)}{1+4m s^{5/2}}\ \ge\ 2-\frac1{4s^{3/2}}.      \tag{AO11}
+```
+
+Either (AO2) or (AO11) suffices. Their union allows very tall triangles and part of the range of flat triangles.
 
 ## The third variation behind the count
 
@@ -230,6 +238,57 @@ For the two diagonal entries of $`M`$, (AO7) gives
 
 with $`Z(0)=0`$, $`Z(1)=(1,1)^t`$. Here $`C_{12}/C_{22}=k`$ and $`C_{11}/C_{12}`$ is the function minimized in (AO2). Choose $`v=\max_J k`$. The constant $`(1,-v)`$ has residual nonnegative in the first coordinate and nonpositive in the second. Thus $`Z_1\le1`$ and $`Z_2\ge-v`$. In detail, subtract the constant and test by the positive part of the first difference and the negative part of the second, the latter taken nonpositive. The off-diagonal coefficient is positive, so the form dominates the positive quadratic form on the truncated differences. The endpoint terms vanish and the residual sign forces both truncated parts to vanish. Applying the reversed comparison to $`(-1/v,1)`$ gives $`Z_2\le1`$. This again proves $`R\succeq0`$.
 
+## A second meridian comparison
+
+Use units in which the base masses and $`G`$ are one. For physical half-base $`d`$, altitude $`f`$ and side $`q=\sqrt{d^2+f^2}`$, write
+
+```math
+ x=\sqrt{2}\,d,\qquad y=\sqrt{2m/(m+2)}\,f,\qquad
+ g_1=x^2,\quad g_2=y^2 .
+```
+
+The diagonal forces $`L_i=u\lambda_i`$ are
+
+```math
+ L_1=\frac1{4d^3}+\frac m{q^3},\qquad L_2=\frac{m+2}{q^3}.
+```
+
+Put $`N(t)`$ equal to the restriction of $`\mathcal R_t`$ to diagonal matrices, in the diagonal basis. This restriction is invariant by the reflection symmetry. Then
+
+```math
+ u\,\operatorname{diag}(g_1,g_2) Z'=N Z,\qquad
+ N'=3C-N\operatorname{diag}(1/(u g_1),1/(u g_2))N .
+```
+
+For the differential equation, take two regular variations whose diagonal endpoint columns are independent at time $`t`$. They remain independent nearby and solve the same equations on every prefix. Differentiating the first identity on that neighborhood gives the second. Also $`N(t)=O(t^{1/3})`$ at zero by using the linear trial $`\tau N_0/t`$ in (AO8) for a unit terminal value $`N_0`$. Indeed $`g_i(\tau)=O(\tau^{4/3})`$ and $`C(\tau)=O(\tau^{-2/3})`$. Thus $`N_{12}>0`$. Its equation has the form $`K'=3C_{12}-bK`$ with $`b>0`$, so the initial contribution from any cutoff tends to zero and the forcing is positive.
+
+Fix distinct $`i,j`$, set $`p=g_i'/(2g_i)-g_j'/(2g_j)`$ and suppose on the whole arc that
+
+```math
+                3(C_{jj}-C_{ij}^2/C_{ii})\ \ge\ g_j(L_j-L_i).
+```
+
+The equations of motion give $`u(g_j p)'=g_j(L_j-L_i)-u g_jp^2`$. Completing the square in (AO8) gives
+
+```math
+ \begin{aligned}
+ &Z(t)^t N(t) Z(t)-u g_j(t)p(t)Z_j(t)^2\\ &\quad=\int_0^t\left[u g_i Z_i'^2+u g_j(Z_j'-p Z_j)^2
+                 +3Z^t C Z-g_j(L_j-L_i)Z_j^2\right]\,d\tau\ \ge0 .
+ \end{aligned}
+```
+
+The boundary term at zero vanishes since $`g_j p=O(t^{1/3})`$.
+
+Consider $`F=(Z_i^+)^2+(g_j/g_i)(Z_j^-)^2`$. When $`Z_i>0>Z_j`$, the left side of the preceding equality is $`u g_i F'/2`$. When both entries are positive, $`Z_i'>0`$ by entrywise positivity of $`N`$. If both are nonpositive, the same square bound applied to a prefix variation with terminal entries $`0,Z_j(t)`$ gives $`N_{jj}\ge u g_j p`$. The extra contribution $`N_{ij}Z_i Z_j`$ to $`u g_i F'/2`$ is nonnegative. The remaining sign pattern has $`F=0`$. Thus $`F`$ is nondecreasing, and $`F(1)=1`$ proves $`Z_i\le1`$.
+
+For $`j=1`$, the Schur complement in parentheses is $`U_b=1/(2d)`$ and $`g_1(L_1-L_2)\le U_b`$. Hence the altitude entry $`Z_2\le1`$ for **all** these triangles. For $`j=2`$ the complement is $`U_s(1-\theta)^2/(1+4m\theta^{5/2})`$, so division by $`g_2/q^3`$ gives precisely the inequality in (AO11) at the current $`\theta`$. Its left side decreases and its right side increases. Thus checking the upper endpoint suffices for $`Z_1\le1`$. In particular both bounds hold at every mass ratio if the altitude is at least $`4/9`$ of the base. Indeed $`\theta\le81/145`$, and after multiplication the difference has sign equal to that of
+
+```math
+       4-6\theta+1/(4\theta^{3/2})+m(3-2\theta-8\theta^{5/2}),
+```
+
+whose constant and linear coefficients in $`m`$ are positive there.
+
 ## Consequences and a bound without either geometric test
 
 Under either test (AO5) holds. The limits of $`\mathcal E`$ are $`0`$ from below at zero and $`+\infty`$ at infinity by the direct graph theorem. Strict convexity proves the count and nondegenerate merger. A distinct time gives a different launch by uniqueness of the ordinary initial value problem before collision. The implicit function theorem applies to the minimum. To compute it, search for three positive rational durations with the middle energy strictly below both neighboring energies and negative. Arbitrarily narrow such brackets exist. Certified energies and convex extrapolation give converging bounds on the minimum. The exhaustive polynomial certificates for the graph give computability even when a particular numerical proposal fails.
@@ -259,7 +318,7 @@ Indeed $`J=X+3u\partial_u X`$ gives $`\delta S=3u\partial_u S`$ and $`du/dT=-2u/
 
 The inverse row norms have squares $`(H_0^{-1})_{ii}`$. This estimate gives linear loss in the clock width, including for placements outside the two curvature tests. It does not imply positivity of the duration response there.
 
-## Two resolved examples
+## Four resolved examples
 
 In the [direct fold solver](../../checks/src/direct_fold.py) the initial search uses a local quadratic and secants only for proposals. At three times $`T_0<T_1<T_2`$ the [action test](../../checks/src/collapse_action.py) proves strict descent followed by ascent in the sampled energies. With $`u_i=T_i^{-2}`$ and true energies $`e_i`$,
 
@@ -297,5 +356,19 @@ The two durations on each row have separate enclosures of width $`2\cdot10^{-12}
 | I | $`-1.31`$ | 0.677452209766 | 0.814739360563 | $`-,+`$ |
 
 All individual velocity component widths are below $`5\cdot10^{-10}`$ in S and $`2\cdot10^{-9}`$ in I. In the first row the first body's two initial $`x`$ velocities differ by more than $`3.91\cdot10^{-7}`$ at the same center velocity. Thus even the sign of the starting dilation together with the energy need not select the direct launch. The [replay](../../checks/research/verify_direct_fold.py) checks both cases and tests the interval transfer at two other placements outside the geometric tests.
+
+For two more tests let the masses be $`(1,1,100)`$, $`G=1/102`$, base endpoints $`(0,0,0)`$ and $`(1,0,0)`$, and apex $`(1/2,f,0)`$. Both pass (AO11) outside (AO1) and (AO2). The times of minimum energy are within $`10^{-5}`$ of $`0.61012125`$ for $`f=4/9`$ and $`34.860678125`$ for $`f=10`$, respectively. The corresponding minimum energies obey
+
+```math
+ \begin{aligned}
+ -2.940491988 &< E_*(4/9)< -2.940491987,\\ -0.19873162033598 &< E_*(10)< -0.19873162033596 .
+ \end{aligned}
+```
+
+At $`f=4/9`$ and energy $`-2.9404`$, the two times are within $`10^{-6}`$ of $`0.605805125`$ and $`0.614495`$. The shorter fall starts by contracting, the longer by expanding. At $`f=10`$ and energy $`-0.19873`$, both start by contracting and their times are within $`10^{-6}`$ of $`34.734494125`$ and $`34.98771325`$. These checks use lengths $`152`$ and $`256`$ in logarithmic time. With the default mesh and tolerance the proposal fails to certify the minimum for both placements.
+
+## Why the matrix condition cannot be universal
+
+Take masses $`(1,2,10)`$, $`G=1/13`$, and positions $`(0,0,0),(1,0,0),(5/4,1/14,0)`$. At one fifth of the **incoming** duration, the squared first gap is greater than $`0.56334`$ for $`T=2/5`$ and less than $`0.55863`$ for $`T=9/20`$. These disjoint inequalities use the uniform path enclosures (`direct_history.py`) at a single specified fraction. Since $`R=(T/2)\partial_T H`$ at fixed time fraction, the mean value theorem forces a strictly negative quadratic form on the first gap vector somewhere between these durations. Thus even monotonicity of each individual squared distance fails.
 
 The general sign of (AO4) for highly distorted placements remains a separate question. The matrix-positivity test supplies a sufficient condition. No upper bound of two for motions with earlier line-ups is implicit in this calculation.

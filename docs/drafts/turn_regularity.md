@@ -123,8 +123,7 @@ Write $`\tau_j,m_j,Y_j`$ for time to minimum, minimum size and centered endpoint
  (M,X_*)&=r_0\sum_{j\ge0} w_j e^{-s_j}(m_j,Y_j),\\ t_*-t_0&=r_0^{3/2}\sum_{j\ge0} e^{-3s_j/2}
  \left[\chi_{j+1}\int_0^b e^{-3u/2}G_0(s_j+u)\,du
                        +w_j \tau_j\right].
-\end{split}
-\tag{AM3}
+\end{split} \tag{AM3}
 ```
 
 For a finite exit, this averages identical decompositions at successive possible cutting points, since the total weight at later indices is $`\chi_{j+1}`$. On $`h=0`$ all $`w_j`$ vanish, leaving exactly the convergent time integral.
@@ -186,8 +185,7 @@ With $`m,\tau`$ the normalized minimum and remaining time functions, put $`G_*=1
  \frac{t_*(\epsilon)-t_*(0)-\epsilon L_0}{r_0^{3/2}|\epsilon|^{3/(2\gamma)}}
       &=C(\pm a),\\ C(A)&=\int_{-\infty}^b e^{-3t/2}
                   [G_0(Z_A(t))-G_*]\,dt\\ &\hspace{8mm}+e^{-3b/2}\,[\tau(Z_A(b))-2G_*/3],
- \end{split}
-\tag{AM5}
+ \end{split} \tag{AM5}
 ```
 
 where $`L_0=t_*'(0)`$ at Lagrange and $`L_0=0`$ at Euler.
@@ -204,8 +202,7 @@ Set $`G=m_1=m_2=m_3=1`$, $`E=0`$, $`r(0)=1`$. Use the isosceles mass-orthonormal
  \begin{split}
  F(u)&=\tfrac13[(1+\sin 2u)^{-1/2}+2(1-\sin(2u)/2)^{-1/2}],\\ w&=\sqrt{F-p^2},\qquad p_u=-w/2,\qquad
                  (\log r)_u=-p/w .
- \end{split}
-\tag{AM6}
+ \end{split} \tag{AM6}
 ```
 
 In particular $`w>0`$ since $`F\ge1`$ and $`p`$ decreases until the turn. We verify $`p>1/4`$ all the way to $`2`$. Also $`p\le\cos(u/2)`$ by differentiating $`\arccos p`$. Integrating the clock together with $`(r^{3/2})^{\displaystyle\cdot}=-p/T_0`$ gives

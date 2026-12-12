@@ -18,10 +18,9 @@ The physical clock can be extremely ill conditioned near total collision. The **
 Use ordinary starting data and the notation of Theorems AA and AE, and write $`X`$ for the centered positions in the mass metric. Put $`T`$ for the time of the first total collision, allowing $`+\infty`$. Define for $`t\ge0`$
 
 ```math
- \begin{split}
+ \begin{aligned}
  m(t)&=\min_{0\le s\le t} R(s),\qquad Z(t)=m(t) X(t) &&(t<T),\\ m(t)&=0,\qquad Z(t)=0 &&(t\ge T).
- \end{split}
-\tag{AG1}
+ \end{aligned} \tag{AG1}
 ```
 
 Here $`R=\sqrt I`$ is the size of the whole system. A zero pair distance by itself does not make it vanish.

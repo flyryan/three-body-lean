@@ -59,8 +59,7 @@ The hypotheses are
 \begin{gathered}
  V_0=R_0U_0/\kappa\le1.012,\quad s_0\le0.117,\quad p_3\ge0.997,\\ \max k_i\le1.06,\quad\Lambda\le0.534,\qquad
  V=RU/\kappa\ge1.12\quad\text{when }\sigma\le1/4 .
-\end{gathered}
-\tag{AP1}
+\end{gathered} \tag{AP1}
 ```
 
 The last inequality is a single fixed-mass circle test by convexity as in (S2). It may be verified by a rational covering. To evaluate the other quantities, $`f_i\cdot f_j=P_m^2/(2m_k^2)-k_i k_j`$ for distinct $`i,j,k`$, which gives the trace and trace of the square needed for $`\Lambda`$. With the raw edge Gram $`(x,y,z)`$ and edge mass matrix $`B`$, one has
@@ -101,8 +100,7 @@ In incoming time set $`x=HR/\kappa`$, $`z=-\sqrt R\,\dot R/\sqrt\kappa`$, $`D=x+
  \begin{aligned}
   B_0&=\|w\|^2/2=V-D,\quad
   x'=-zx,\quad z'=x-B_0,\quad D'=-z B_0,\\ \xi'&=x^{3/2},\qquad |s'|\le\sqrt{2B_0}.
- \end{aligned}
-\tag{AP3}
+ \end{aligned} \tag{AP3}
 ```
 
 The derivative of $`n`$ has norm at most $`2\|w\|`$. This follows by differentiating the three quadratic coordinates on the unit matrix sphere in the plane, or from their mutually orthogonal gradients of norm two in the ambient four coordinates. The latter calculation uses the signed determinant on the upper hemisphere. A collapse has zero spin and a noncollinear starting triangle fixes its plane. The absolute derivative bound on $`s`$ is used almost everywhere. The radial comparisons extend through regularized binaries.

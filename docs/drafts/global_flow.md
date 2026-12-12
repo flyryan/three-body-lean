@@ -162,4 +162,4 @@ The scalar solution of $`q'=272q^{15}`$, $`q(0)=1`$, is $`(1-3808s)^{-1/14}`$. A
 
 all 30 variables therefore have a single power series on $`|u|<1`$. Every coefficient has magnitude at most two by Cauchy's estimate, so the degree-$`n`$ tail is bounded by $`2|u|^{n+1}/(1-|u|)`$. To form the next coefficient apply the polynomial products to those already known, multiply by the geometric series for $`(1-u^2)^{-1}`$, then divide by the new degree. Read out $`a=a(0)b/p`$ and $`t=C a(0)^3 z/p^3`$. The ratio denominators are positive on the whole real open interval. This gives an exact parametric representation even when a zero-spin solution has a finite endpoint. Its disk parameter approaches one extremely rapidly. Recentered continuation is the practical evaluation method.
 
-Polynomial field and Cartesian maps (`global_flow.py`)
+[Polynomial field and Cartesian maps](../../checks/src/global_flow.py)

@@ -4,6 +4,8 @@
 
 There are three different jobs here. A forecast might ask where the bodies will be at noon, how often two bodies came close before noon, or for a list of every such encounter. A tight pair can orbit many times while the third body barely affects it. In that case, computing one answer may cost far less than printing the whole list.
 
+For the [four examples you can run](Motion.md), the program encloses quantities over the requested time interval. [Uncertain starting data](Uncertainty.md) require separate estimates.
+
 ## Three experiments with different starting conditions
 
 ### Seven close passes

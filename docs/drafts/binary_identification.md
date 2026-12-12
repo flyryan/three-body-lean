@@ -151,9 +151,10 @@ Thus $`r=R/H`$ cannot be unbounded. If $`r\to0`$ then $`u^3=H-R`$ gives $`|c|`$ 
 For a short calculation, the terms that can contribute are
 
 ```math
- \frac{H^2 r^2(420131250 x^4+244860000 x^2+221663750)
- +H^2 r(2350309500 x^2-783436500)
- + H V r(2788718625-13943593125 x^2)}{198648450000}.
+ \frac{1}{198648450000}
+ \left[\begin{aligned}
+ &H^2 r^2(420131250 x^4+244860000 x^2+221663750)\\ &+H^2 r(2350309500 x^2-783436500)\\ &+ H V r(2788718625-13943593125 x^2)
+ \end{aligned}\right].
 ```
 
 This nonzero limit contradicts the observed constant coefficient.

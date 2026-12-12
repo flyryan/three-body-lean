@@ -8,6 +8,12 @@ Suppose you know the masses, positions and velocities of three stars. You can as
 
 Throughout, each body is a point and gravity follows Newton’s law. Real stars have size and internal structure. The equations in this model give no rule for what comes out of a total collision.
 
+## What the latest calculations tell us
+
+* The [collapse count](CollisionCounts.md) would classify all nonnegative energies for one triangle, including paths with earlier lineups. Extending the count to arbitrary triangles involves exact tests for equality.
+* The [zero-angular-momentum argument](PeriodicMotion.md) asks which orbits exist. It does not select a future for a measured starting state.
+* The [solver](Motion.md) can return positions and distances with error bounds. The [uncertainty results](Uncertainty.md) ask how those answers change if many possible starting states fit the measurements.
+
 ## What already existed
 
 Away from collisions, Newton's differential equations determine a unique local motion. A collision of just two bodies can be handled by a change of coordinates and a different clock. In 1912, [Karl Sundman](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf) gave a convergent series solution for the case of nonzero total angular momentum. That condition rules out total collapse. [Moeckel and Montgomery](https://arxiv.org/abs/1202.0972) explain how to treat all three binary collision singularities in the plane. [Majorant series for the N-body problem](https://arxiv.org/abs/2103.12839) discusses explicit convergence bounds and time changes.
@@ -18,7 +24,7 @@ These results leave plenty to do. A convergent series can take an impractical nu
 
 * **Lean** checks the precise statements in the [proof index](ProofIndex.md). Some results assume numerical bounds. Applying them to a real trajectory requires a separate check of those bounds.
 * **Written arguments** are [research drafts](drafts/README.md) for independent review. Their mathematical claims can extend beyond what Lean has checked.
-* **Computations** test concrete examples or parts of a proof. The [calculation guide](../checks/README.md) lists the checks you can run here. The full trajectory solver and some earlier experiments are outside this repository.
+* **Computations** test concrete examples or parts of a proof. The [calculation guide](../checks/README.md) lists the checks you can run here. The [prediction solver](Motion.md) and [four example checks](../checks/README.md#predicting-positions) are included here. Some earlier experiments are available only as reports.
 
 ## 1. Which paths are forced by an endpoint?
 

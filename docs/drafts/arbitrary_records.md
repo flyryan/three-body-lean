@@ -151,8 +151,7 @@ In unreduced, centered mass coordinates write $`X=rY`$, $`Z=\sqrt r\,\dot X`$, $
  \begin{gathered}
   Y'=Z-vY,\qquad Z'=vZ/2+\nabla V(Y),\qquad
   \rho'=\rho v/2,\qquad t'=\rho^3,\qquad |Y|=1 .
- \end{gathered}
-\tag{AS5}
+ \end{gathered} \tag{AS5}
 ```
 
 Here $`V`$ is the inverse-distance potential in the ambient coordinates. The shape gap bound and size bound give a compact domain, including a margin for validated steps. Energy bounds $`|Z|`$ there. The extended domain can include $`\rho=0`$, and positive initial $`\rho`$ remains positive on every finite $`\tau`$ interval. This avoids any division by a small physical radius in the verifier.

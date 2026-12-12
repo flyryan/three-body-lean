@@ -71,8 +71,7 @@ There is a real analytic change of the unstable coordinates, invertible near the
  \begin{split}
  y'&=-A_0 y+O((|y|+|u|)^2),\\ u_i'&=w_i u_i+N_i(u)+R_i(y,u),\\ N_i(u)&=\sum_{w_j+w_k=w_i}N_{ijk}[u_j,u_k],\\ |R_i(y,u)|&\le C\,n(u)^{w_i+\delta},
               \qquad n(u)=\max_i |u_i|^{1/w_i}.
- \end{split}
-\tag{AN4}
+ \end{split} \tag{AN4}
 ```
 
 Here $`A_0>0`$, the $`N_{ijk}`$ are constant bilinear forms, $`\delta>0`$ is fixed and the estimate is uniform in small $`y`$. The prime is $`d/ds`$ with $`s=\log(r_0/r)`$. The change is tangent to identity at the equilibrium. It is important that coefficients depending on the stable variables have been treated even when the initial stable coordinates are nonzero.
@@ -312,7 +311,7 @@ The orientation of the incoming branch also identifies the limiting binary. The 
 
 ### A second way to locate the first height
 
-The following interval procedure is implemented in **src/isosceles_turn.py** and checked in **verify_fold_law.py**. To start the outgoing motion near $`+\pi/4`$, use $`x=1-\tan\theta`$, $`g=4-4x+2x^2`$. Before first alignment $`v=\sqrt r\,\dot r>0`$ is increasing, $`v(0)=\sqrt6`$ in this angle variable, and
+The [interval solver](../../checks/src/isosceles_turn.py) and verification (`verify_fold_law.py`) use the following procedure. To start the outgoing motion near $`+\pi/4`$, use $`x=1-\tan\theta`$, $`g=4-4x+2x^2`$. Before first alignment $`v=\sqrt r\,\dot r>0`$ is increasing, $`v(0)=\sqrt6`$ in this angle variable, and
 
 ```math
  (g v_x)^2+v^2=2V=2\sqrt{1-x+x^2/2}

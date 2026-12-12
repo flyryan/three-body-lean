@@ -6,7 +6,7 @@ Place three bodies of known positive masses at the corners of a triangle. Fix th
 
 Now reverse the question. Given the velocities, can we tell whether the three bodies will ever meet? There’s an [exact test for an equilateral triangle at zero or positive energy](docs/StartingData.md). The general case remains open in this project.
 
-The [proof index](docs/ProofIndex.md) links all 254 audited Lean declarations to their source. The [research drafts](docs/drafts/README.md) ask whether we can [prescribe every lineup in an orbit](docs/LineupSequences.md) and [predict motion through many close encounters](docs/Prediction.md).
+The [proof index](docs/ProofIndex.md) links all 254 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -61,8 +61,12 @@ The number 13.75 [already appears in the symmetric problem](docs/References.md#t
 
 ## Research drafts
 
-**These five proposals need independent review.** The links separate the mathematical arguments from the calculations you can repeat.
+**These arguments need independent review.** Each guide explains which steps you can check in the code, which results Lean covers and what remains open.
 
+* **[When do three ways to collapse become one?](docs/CollisionCounts.md)** For one fixed triangle of equal masses, the draft counts three sets of velocities at energy 0.05 and just one at 0.06. Two of the choices merge at a critical energy near 0.051264. The [calculation](checks/README.md#the-collapse-threshold) brackets that energy. Lean proves the one direct launch at every nonnegative energy.
+* **[Which orbits repeat with zero angular momentum?](docs/PeriodicMotion.md)** A proposed answer to [Moeckel and Montgomery’s Question 1](https://arxiv.org/pdf/1412.2263#page=16) would realize every reduced pattern for equal or nearly equal masses at negative energy. Consecutive matching lineups can cancel in pairs. [Two programs](checks/README.md#orbits-and-lineups) check a key connecting motion in different coordinates.
+* **[What can we predict from the starting data?](docs/Motion.md)** The solver gives intervals for positions, velocities at ordinary times and distances over entire time windows. The proposed termination proof requires that the requested times lie before triple collapse. The [examples](checks/README.md#predicting-positions) include the exact instant of a two-body collision.
+* **[What if the measurements are uncertain?](docs/Uncertainty.md)** The drafts explain why the chance of visiting a region at any point during a time interval can be harder to calculate than the chance of being there at a specified instant.
 * **[Can we prescribe every lineup?](docs/LineupSequences.md)** Each time the bodies line up, write down which one is in the middle. For equal or nearly equal masses, a draft proposes that any sequence can occur exactly as written, with no extra lineups. The motion is planar with negative energy and small nonzero angular momentum. The [fixed-position proposal](docs/LineupSequences.md#could-we-keep-the-starting-triangle-fixed) gives at least two launches per future sequence in a specified energy range. This addresses the first part of [Moeckel and Montgomery’s Question 4](https://arxiv.org/pdf/1412.2263#page=17).
 * **[Can a triangle stay almost symmetric forever?](docs/AlmostSymmetric.md)** A proposed counterexample to [Question 3](docs/References.md#almost-isosceles-motion) starts with three unequal sides. The shape stays arbitrarily close to isosceles as one body flies past the other two and escapes. The case where all three stay bounded remains open here.
 * **[How many launches lead to collapse?](docs/NegativeEnergy.md)** For some triangles, two possible arrival times appear to merge into one as energy decreases. Below that point the draft predicts no direct collapse. The [calculation for masses 8, 9 and 10](checks/README.md#negative-energy) finds two distinct times even when the triangle starts by shrinking in both cases.
@@ -73,9 +77,9 @@ The number 13.75 [already appears in the symmetric problem](docs/References.md#t
 
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. A practical prediction also needs a bound on the error and an affordable amount of computation. Three questions remain central.
 
-1. **Will all three bodies meet?** Many starting velocities can be ruled out. Even when a proof gives the number of possible launches, we still have to decide whether a supplied velocity is exactly one of them.
-2. **How much work will a reliable forecast take?** Two runs found the same [seven close passes](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters). The [conditional Lean proof](docs/EncounterBudget.md) gives a budget assuming certain numerical bounds. Preparing those bounds for a range of starting conditions takes a separate calculation. An unfamiliar system still has no comparable practical guarantee here.
-3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [near-miss argument](docs/LineupSequences.md#what-this-means-for-a-triple-collision) suggests several outgoing motions can fit the same incoming collapse, even after the limiting shape and orientation are fixed. Choosing a continuation would require more physics.
+1. **Will all three bodies meet?** The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
+2. **How much work will a reliable forecast take?** The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
+3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
 The [research map](docs/ResearchMap.md) explains the difference between predicting positions, counting encounters and deciding whether a collision occurs.
 
@@ -91,7 +95,7 @@ cd three-body-lean
 
 The [verification script](verify.sh) builds the library and replays all **142 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **254 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
-The [calculation guide](checks/README.md) covers nine Python checks, two checks for [lineups](checks/README.md#checking-prescribed-lineups) and [flybys](checks/README.md#checking-the-almost-symmetric-flyby) that also use C++, and a [seven-pass check](docs/data/check_readings.py) that uses only the Python standard library.
+The [calculation guide](checks/README.md) lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
 
 ## All findings
 
@@ -100,6 +104,46 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked** links to a formal statement. **Conditional Lean proof** means a specific application still needs evidence that its assumptions hold.
 * **Reproduced calculation** links to a [check in this repository](checks/README.md). **Reported calculation** describes an experiment in the wider project.
 * **Draft** marks a proposed argument for review. The [technical index](docs/drafts/README.md) groups the full notes by subject.
+
+<details>
+<summary><strong>Collapse across a range of energies</strong> · Direct launch in Lean, counts with earlier lineups in draft</summary>
+
+* **Lean checked.** Every noncollinear triangle has exactly one direct launch at each nonnegative energy when the masses and center velocity are fixed. [Physical statement](ThreeBody/PhysicalLaunch.lean#L51)
+* **Reproduced calculation.** With three unit masses at the corners of a triangle of base 1 and height 0.133, [two meshes bracket the same critical energy](checks/README.md#the-collapse-threshold). The proposed count changes from three to two to one. The [exclusion of all other histories](docs/drafts/first_lobe.md) still requires review.
+* **Draft.** The [low-energy bound](docs/drafts/isolated_velocities.md) limits the number of launches. Negative energies require a deadline. At nonnegative energies the [exceptional-energy argument](docs/drafts/exceptional_energies.md) would confine any infinite counts to finitely many positive energies.
+* **Draft.** Exact zero tests would give a complete count in [two rounds over a bounded energy range](docs/drafts/energy_diagram.md) or [eight rounds over all nonnegative energies](docs/drafts/all_energies.md). Each round can contain many tests.
+
+</details>
+
+<details>
+<summary><strong>Periodic motion and limits of near misses</strong> · Drafts with numerical checks</summary>
+
+* **Draft.** For [zero angular momentum](docs/drafts/zero_momentum_words.md) the claim concerns patterns after cancellation and allows the orbit to rotate as it repeats. The [calculations](checks/README.md#orbits-and-lineups) check a connecting trajectory.
+* **Draft.** [Repeating in a fixed frame](docs/drafts/full_braids.md) would allow all loop classes of labeled bodies for equal or sufficiently similar masses at negative energy, with angular momentum of either sign arbitrarily close to zero.
+* **Draft.** In [two systems at angular momentum 2/5](docs/drafts/word_clearance.md), every exact lineup sequence could occur with pair distances above 0.166. Starting positions can vary.
+* **Draft.** [Six different outgoing lines](docs/drafts/six_exits.md) arise as proposed limits near one equilateral collapse. The approximating motions share the starting positions, energy and angular momentum.
+
+</details>
+
+<details>
+<summary><strong>Computing a whole path and bounding its cost</strong> · Working solver and draft bounds</summary>
+
+* **Reproduced calculation.** The [solver comparison](checks/research/verify_prediction.py) checks four examples, including the exact time of a two-body collision. All seven close passes in the spatial test agree with a separate calculation. [What the solver returns](docs/Motion.md)
+* **Draft.** [Position and distance bounds](docs/drafts/prediction.md) cover a requested time interval before triple collision. [Finding every encounter](docs/drafts/encounter_count.md) needs extra separation from borderline cases. [Counting forever](docs/drafts/all_time_count.md) raises a separate question about infinite inputs.
+* **Draft.** [Minimum separations](docs/drafts/direct_scales.md) help bound the work of [finding a direct launch](docs/drafts/polynomial_collapse.md) and [following it through collapse](docs/drafts/direct_history.md). [Before a first lineup](docs/drafts/regular_windows.md) the proposed cost bound assumes zero angular momentum.
+* **Draft.** A [motion between prescribed triangles](docs/drafts/two_triangles.md) can be checked by estimating [error over the whole path](docs/drafts/triangle_arc.md) or [propagating errors in physical time](docs/drafts/cartesian_steps.md).
+* **Draft.** The cost can depend on [repeated returns](docs/drafts/repeated_precision.md) and [the smaller masses](docs/drafts/mass_scales.md). In [a family with a fast, light body](docs/drafts/light_scattering.md), distinguishing two outcomes can require exponentially many digits of the starting velocities.
+
+</details>
+
+<details>
+<summary><strong>Uncertain measurements and the probability of an encounter</strong> · Drafts</summary>
+
+* **Draft.** The [distance to initial states that collapse by a deadline](docs/drafts/condition_distance.md) matters when searching [a whole range of starting states](docs/drafts/uniform_prediction.md). The [family prediction](docs/drafts/family_positions.md) gives different guarantees with and without a lower bound on size.
+* **Draft.** Errors at the expected collapse time behave differently [near a regular launch](docs/drafts/endpoint_phase.md) and [where two launches merge](docs/drafts/merging_endpoint.md). The [zero-momentum examples](docs/drafts/zero_deadline.md) include a [family of nearby trajectories that avoid collisions](docs/drafts/ordinary_deadline.md).
+* **Draft.** A [volume calculation](docs/drafts/volume.md) underlies the [law at a single observation](docs/drafts/phase_law.md). For [visits over a time interval](docs/drafts/visit_law.md), a [counting argument](docs/drafts/visit_counting.md) would make the general problem at least as hard as counting the satisfying assignments of a Boolean formula.
+
+</details>
 
 <details>
 <summary><strong>Direct collapse, including a triangle that changes shape</strong> · Lean proofs and separate calculations</summary>
@@ -321,6 +365,8 @@ I chose the questions and asked for checks. The models developed the arguments a
 
 ## Questions for independent review
 
+* **Counting collapse velocities.** Does the [argument for three, two and one](docs/drafts/first_lobe.md) exhaust the possible earlier lineups and handle the merger at the critical energy?
+* **Zero angular momentum.** Does [the construction for reduced patterns](docs/drafts/zero_momentum_words.md) join every finite block to the next with the claimed control, including when the pattern closes?
 * **Exact lineup sequences.** Does the [proposed construction](docs/LineupSequences.md#what-needs-independent-review) keep every join free of extra crossings, with a bound independent of the length of the sequence?
 * **Almost symmetric motion.** Does the [volume estimate](docs/drafts/near_isosceles.md#removing-every-binary) on the surface of fixed energy and zero angular momentum justify a collision-free family for all time?
 * **Celestial mechanics.** Do the [direct-collapse assumptions](docs/DirectCollapse.md#scope-of-the-formalization) and the [rules for earlier two-body collisions](docs/StartingData.md#which-motions-count) cover the intended Newtonian motions? Has the change in the number of launches near zero energy been proved elsewhere?

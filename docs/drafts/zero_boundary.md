@@ -134,13 +134,13 @@ Until a zero of this normal solution the stacked matrix with rows $`c,z`$ is inv
 **Two-term passage estimate.** Let expanding zero-energy arcs start a long passage with data converging at a fixed sufficiently late size to an Euler-limit ray. Suppose they stay in a small Euler chart until a fixed log-size distance before their ends, with the last bounded sections converging, after size normalization, to the corresponding sections of a collinear ejection as above. Let $`S\to\infty`$ be the terminal size clock, $`\eta_S`$ the terminal longitude and $`u_S`$ the terminal signed height. Then for some $`a_S\to a`$, $`b_S\to b`$ of the limiting ray and some $`\epsilon>0`$,
 
 ```math
-\begin{split}
+\begin{aligned}
  u_S&=e^{-\alpha S} f(\eta_S)a_S+
          e^{-\beta S}g(\eta_S)b_S+O(e^{-(\beta+\epsilon)S}),
                                       &&\alpha<\beta,\\ u_S&=e^{-\alpha S}\{[S f(\eta_S)+g(\eta_S)]a_S+
                          f(\eta_S)b_S\}+O(e^{-(\alpha+\epsilon)S}),
                                       &&\alpha=\beta.
-\end{split}                                                        \tag{X7}
+\end{aligned}                                                        \tag{X7}
 ```
 
 The same formulas with $`f,g`$ replaced by the final derivatives of the normal solutions apply to the final derivative of height.

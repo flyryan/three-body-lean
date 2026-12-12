@@ -34,8 +34,7 @@ At that pair's own binary use the regular exterior formula. At a binary involvin
 ```math
  \begin{split}
      \| X(s)-sV_\infty\|&\le3R_0+C_V s^{2/3},\\ |b_i(s)-B_i|&\le C_B/R(s),\\ \|V_\infty\|^2/2 &= E+\sum_i B_i.
- \end{split}
-\tag{AH1}
+ \end{split} \tag{AH1}
 ```
 
 At most one $`B_i`$ is positive. It is positive precisely for a permanently bound pair with strictly negative limiting inner energy and escaping exterior. The first two estimates hold at **every** $`s>0`$, including exact binary instants. In particular $`b_i(s)>C_B/R(s)`$ certifies the identity of the escaping body and a positive lower bound on the final binding.

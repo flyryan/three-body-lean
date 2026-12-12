@@ -4,6 +4,8 @@
 
 **Two research drafts propose that any sequence of lineups can occur.** One covers a range of masses. The other gives a computer-assisted argument for two specific systems. Both need independent review. Lean covers a [different question about the first lineup](FirstAlignment.md).
 
+For [zero angular momentum](PeriodicMotion.md), the proposal allows extra crossings that cancel. A [separate construction at angular momentum 2/5](drafts/word_clearance.md) prescribes every crossing and keeps each pair a positive distance apart.
+
 ## What counts as the same sequence?
 
 Label the bodies 1, 2 and 3. Each time they lie on one straight line, write down the label of the body in the middle. Astronomers call a lineup a *syzygy*.

@@ -30,8 +30,7 @@ In this section $`K`$ is a scale, not the kinetic energy. From initial readings 
  \begin{split}
  d\eta&=\sqrt K\,(K+U)\,dt,\\ d\sigma&=\left(\frac1{RK}+
              \left(\frac{P-E}{K}\right)^{3/2}\right)d\eta,\\ \xi&=\eta+\sinh\sigma .
- \end{split}
-\tag{AE2}
+ \end{split} \tag{AE2}
 ```
 
 All three are dimensionless under Newtonian similarity. The term $`\eta`$ allows enough space to cross individual binaries analytically. The size of $`\sigma`$ pays for the number of large steps of Theorem AA. The choice $`\sinh`$ puts this latter contribution into the bit length of $`\xi`$. It will be important to bound that length in physical units.
@@ -65,9 +64,7 @@ This is unconditional on ordinary initial data. No lower bound on angular moment
 ```math
  \begin{split}
    B_i+\log(2+\xi(H))&\asymp B_i+\sigma(H),\\ B+\Gamma&\lesssim B_i+\sigma(H)\lesssim (1+\Gamma) B ,
-
- \end{split}
-\tag{AE5}
+ \end{split} \tag{AE5}
 ```
 
 where $`B,\Gamma`$ are from (AA1). Reverse time for the analogous past statement. Thus at nonnegative energy the length is controlled in both directions by just the logarithmic scale parameters. Even if there is a total collision at some finite time, every earlier time has this bound.
@@ -203,8 +200,7 @@ The numerical size of (AE3) depends on the units used. A useful convention is to
     d\sigma=\left(\frac{\kappa}{RK}
            +\left(\frac{P-E}{K}\right)^{3/2}\right)d\eta,\qquad
     \xi=\eta+\sinh\sigma .
- \end{split}
-\tag{AE10}
+ \end{split} \tag{AE10}
 ```
 
 The physical time reported to the user remains in the original units. The bounds in the theorem hold with altered constants because $`\kappa`$ and its inverse are bounded on the fixed parameter set and division by $`2\pi`$ only changes fixed positive factors in the derivative estimates. In particular the strip proof uses $`d\sigma/d\eta`$ unchanged in the new time units. The exponent $`3/2`$ in the auxiliary polynomial growth estimate for complex values can be replaced by $`3\pi`$ for this normalization. This is a rescaling of the parameter. It need not reduce the number of underlying integration steps.

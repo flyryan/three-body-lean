@@ -4,8 +4,12 @@
 
 These notes give the mathematical arguments behind the summaries. **Their full claims have not been checked in Lean.** A label such as *Theorem AV* identifies a statement within the drafts. The [Lean proof index](../ProofIndex.md) identifies the specific results covered by formal proofs.
 
-Five guides explain the questions and what evidence would settle them.
+Choose a question for a short explanation of the claims and the evidence.
 
+* [Why does the same triangle have three, two or one ways to collapse?](../CollisionCounts.md)
+* [Which orbits repeat when the total angular momentum is zero?](../PeriodicMotion.md)
+* [What can the solver predict, and how long might it take?](../Motion.md)
+* [What changes if the measurements are uncertain?](../Uncertainty.md)
 * [Can the bodies line up in a prescribed order?](../LineupSequences.md)
 * [Can a triangle stay almost symmetric forever?](../AlmostSymmetric.md)
 * [How many starting velocities lead to collapse?](../NegativeEnergy.md)
@@ -16,6 +20,10 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 
 ## Contents
 
+* [Collapse at different energies](#collapse-at-different-energies)
+* [Periodic motion and lineups](#periodic-motion-and-lineups)
+* [Computing the motion of a triangle](#computing-the-motion-of-a-triangle)
+* [Uncertainty and probability](#uncertainty-and-probability)
 * [Exact lineups and close approaches](#exact-lineups-and-close-approaches)
 * [Negative energy and collapse times](#negative-energy-and-collapse-times)
 * [Prediction and computational cost](#prediction-and-computational-cost)
@@ -25,6 +33,51 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 * [Earlier lineups and exact decisions](#earlier-lineups-and-exact-decisions)
 * [The seven-pass experiment and its methods](#the-seven-pass-experiment-and-its-methods)
 * [Background for the size calculations](#background-for-the-size-calculations)
+
+## Collapse at different energies
+
+* [CF · When three collapse velocities become one](first_lobe.md) — An explicit triangle, a critical energy and a count that includes earlier lineups.
+* [CB · Which energies need separate treatment?](exceptional_energies.md) — Isolating possible changes in the number of collapse velocities for one specified triangle.
+* [CC · Counting all launches over a bounded energy range](energy_diagram.md) — The extra information needed to distinguish a true merger from two nearby launches.
+* [CE · Extending the count to all nonnegative energies](all_energies.md) — A finite number of rounds of exact comparisons, with no claim that the number of comparisons is small.
+* [BR · Finitely many velocities near zero energy](isolated_velocities.md) — The deadline restriction for negative energy matters.
+
+## Periodic motion and lineups
+
+* [BA · Repeating orbits at zero angular momentum](zero_momentum_words.md) — Which patterns remain after canceling consecutive matching crossings in pairs?
+* [BB · Six possible directions after a near miss](six_exits.md) — Changing only the velocities while holding the energy and angular momentum at zero.
+* [BC · Orbits that return in a fixed frame](full_braids.md) — Closing a loop of labeled configurations with small nonzero angular momentum of either sign.
+* [AZ · Prescribed lineups with a minimum separation](word_clearance.md) — Two sets of masses and a common lower bound on every pair distance.
+
+## Computing the motion of a triangle
+
+* [BH · Minimum separation during a direct fall](direct_scales.md) — Distance and relative speed bounds away from the endpoints.
+* [BJ · How much work to find a direct collapse?](polynomial_collapse.md) — Bit costs for rational data and the separate minimization problem with a prescribed endpoint.
+* [BL · An error bound throughout a fall](direct_history.md) — Following the three positions all the way to total collision.
+* [BM · How far can we compute before a lineup?](regular_windows.md) — A bound for zero angular momentum with no intervening alignment.
+* [BO · Finding a motion between prescribed triangles](two_triangles.md) — Computing the path from the two sets of edge measurements and a duration.
+* [BP · Checking a calculated path between two triangles](triangle_arc.md) — Bounding the error for the entire arc.
+* [BQ · Checking a path in physical time](cartesian_steps.md) — Propagating position and velocity error in Cartesian coordinates.
+* [BE · A prediction algorithm with error bounds](prediction.md) — Positions at two-body collisions, ordinary velocities and extrema over a time interval.
+* [BF · Counting strict close approaches](encounter_count.md) — How the finite search depends on separation from borderline cases.
+* [BG · Counting visits for all future time](all_time_count.md) — How the answer depends on which questions about an infinite input a computer can decide.
+* [BD · The cost of repeated close passes](repeated_precision.md) — Dependence on angular momentum and the number of returns.
+* [BS · Prediction with very different masses](mass_scales.md) — How the two smaller masses enter the cost bound.
+* [BT · When a light body needs exceptional precision](light_scattering.md) — The number of input digits required by a family of scattering examples.
+
+## Uncertainty and probability
+
+* [CD · How close is a starting state to a failed prediction?](condition_distance.md) — Measuring the distance to initial conditions that collapse by a deadline.
+* [BV · Searching a whole range of initial states](uniform_prediction.md) — Approximating closest approach to total collision across a bounded family.
+* [BW · A forecast for a region of starting data](family_positions.md) — Position estimates with a guaranteed margin and modified outputs without one.
+* [BX · Changing only the starting velocities](endpoint_phase.md) — Limiting positions at the original collapse time near a regular launch.
+* [BY · Sensitivity where two launches merge](merging_endpoint.md) — Unbounded error at a fixed time and energy, including scalene examples.
+* [BZ · Sensitivity with zero angular momentum](zero_deadline.md) — Three mass choices and a change in the limiting size.
+* [CA · Large errors without any collisions on nearby paths](ordinary_deadline.md) — A fixed experiment with masses 1, 1 and 10.
+* [CG · Integrating over uncertain inputs](volume.md) — Volume estimates for regions defined by polynomial inequalities.
+* [CH · Probabilities for one observation](phase_law.md) — Approximating the distribution of positions and velocities at a specified instant.
+* [CI · What is the chance of ever entering a region during a time interval?](visit_law.md) — Visit probabilities and the order of encounters.
+* [CJ · A hard counting problem in a short time interval](visit_counting.md) — Why computing the chance of a visit can require much more work than a single observation.
 
 ## Exact lineups and close approaches
 

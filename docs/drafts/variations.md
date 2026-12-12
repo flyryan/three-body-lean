@@ -66,7 +66,7 @@ For position and velocity uncertainty alone one can initialize the individual Ho
 
 ## Stress tests
 
-The variation verifier (`verify_variations.py`) uses the signed matrix backend, interface (`global_variations.py`) and affine lift (`affine_launch.py`). The [shared matrix routines](../../checks/src/global_variations.hpp) are included here. The full variation experiment is separate. The benchmark has masses $`(3,4,5)`$, with the spatial velocities of the seven-encounter experiment. All radii are **independent absolute radii** per input coordinate. The cutoff is $`3/5`$. We give upper bounds on full widths.
+The variation verifier (`verify_variations.py`) uses the [signed matrix backend](../../checks/src/global_variations.hpp), [interface](../../checks/src/global_variations.py) and [affine lift](../../checks/src/affine_launch.py). The benchmark has masses $`(3,4,5)`$, with the spatial velocities of the seven-encounter experiment. All radii are **independent absolute radii** per input coordinate. The cutoff is $`3/5`$. We give upper bounds on full widths.
 
 | Horizon | Uncertain coordinates | Radius | Method | Minima | Largest width of either observable |
 |--:|:--|--:|:--|--:|--:|

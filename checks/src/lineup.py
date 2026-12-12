@@ -151,7 +151,18 @@ class Equations:
         zero = I.point(0, self.bits)
         return (*z[:2], s, *z[2:], u, zero, zero, zero, *D, zero)
 
-    def flow(self, length, step, order, init, error=None, parts=1, guard=20, *, transport=False):
+    def flow(
+        self,
+        length,
+        step,
+        order,
+        init,
+        error=None,
+        parts=1,
+        guard=20,
+        *,
+        transport=False,
+    ):
         length, step = _rational(length), _rational(step)
         n = ceil(length / step)
         h = length / n

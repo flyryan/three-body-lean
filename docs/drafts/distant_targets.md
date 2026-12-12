@@ -83,8 +83,7 @@ For two full-rank rays from the **same initial Gram**, write $`P_X=X^{-1}\dot X`
   \mathcal B &= \operatorname{tr}\big((P_X-P_Y)(H_X-H_Y)\big),\\ \dot{\mathcal B}
     &=\operatorname{tr}\big((P_X-P_Y)^2(H_X+H_Y)\big)
      -\operatorname{tr}\big((L_X-L_Y)(H_X-H_Y)\big)\ \ge0.
- \end{aligned}
-\tag{W4}
+ \end{aligned} \tag{W4}
 ```
 
 Differentiate using $`\dot P=-P^2-L`$ and $`\dot H=HP+PH`$. The last term is nonnegative by strict convexity of $`V`$, since $`\nabla V=-L/2`$. For a common positive definite start $`\mathcal B(0)=0`$. Thus for distinct trajectories it is bounded below by a strictly positive number at all sufficiently late times.
@@ -143,8 +142,7 @@ $`t\le\min(T_n,A\nu_n^{-3})`$, with the latter cutoff infinite at $`\nu_n=0`$, (
          |\dot x|\le C(1+r^{-1/2}),\\ |\dot\ell|\le C_A t^{-5/3},\qquad
      |\dot{\mathbf e}|\le C_A t^{-5/3},\qquad
      \frac{x}{r}\cdot\mathbf e=\ell^2/(kr)-1 .
- \end{gathered}
-\tag{W7}
+ \end{gathered} \tag{W7}
 ```
 
 For the eccentricity estimate first integrate the torque from a fixed ordinary time to bound $`\ell`$. Differentiating the formula for $`\mathbf e`$ cancels the Kepler terms and costs at most $`|f|(|\ell|+r|\dot x|)/k`$. In particular the bounds require no lower bound on $`r`$. Also $`\det(y,\dot y)=-\ell`$, so the angle of $`y`$ has derivative $`O_A(t^{-2})`$.

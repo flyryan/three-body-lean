@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Technical drafts](../docs/drafts/README.md) · [Run Lean separately](../docs/Verification.md)
 
-The [nine Python checks](#run-from-the-repository-root) cover close encounters, uncertainty, recovery from measurements and collapse. Three checks run separately. The [lineup](#checking-prescribed-lineups) and [flyby](#checking-the-almost-symmetric-flyby) calculations also use C++. The [seven-pass calculation](../docs/Verification.md#checking-the-seven-pass-calculation) uses only the Python standard library.
+Start with the [nine Python checks](#run-from-the-repository-root). For a specific result, go to the [prediction solver](#predicting-positions), [collapse threshold](#the-collapse-threshold), [repeating orbits](#orbits-and-lineups), [prescribed lineups](#checking-prescribed-lineups), [flyby](#checking-the-almost-symmetric-flyby) or the [seven-pass coefficient check](../docs/Verification.md#checking-the-seven-pass-calculation).
 
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.
 
@@ -32,6 +32,52 @@ After installation, the checks run locally. For the separate [seven-pass calcula
 ```sh
 python3 -B docs/data/check_readings.py
 ```
+
+## Predicting positions
+
+Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.
+
+```sh
+(cd checks && python -m src.predict --example triangle)
+(cd checks && python -m src.predict --example binary)
+(cd checks && python -m src.predict --example triple)
+(cd checks && python -m src.predict --example seven)
+python checks/research/verify_prediction.py
+```
+
+The program prints lower and upper bounds for each quantity. The [binary example](research/benchmark_spatial_collision.py) includes the positions of the two colliding bodies at time 1/4096. The [triple example](examples/triple.json) reaches the origin at time 1 by a special exact identity. In the [seven-pass example](examples/seven.json), look for a search count of 7 and a smallest distance of about 0.00852846. The [comparison](research/verify_prediction.py) checks the displayed intervals against the internal results and compares the seven passes with 864 separate steps.
+
+To try your own data, copy [triangle.json](examples/triangle.json), edit the numbers and supply the file to `python -m src.predict` from the `checks` directory. Use integers or quoted fractions and decimals. The body indices start at zero. Keep the default finite budget if you are unsure that the requested times are reachable. Exhausting a budget leaves a question unresolved. Read the [scope of the termination argument](../docs/Motion.md#three-different-guarantees) before using `--complete`.
+
+## The collapse threshold
+
+```sh
+python checks/research/verify_first_lobe.py \
+  --refine
+```
+
+The [energy example](../docs/CollisionCounts.md) uses a triangle of height 0.133. Look for **Deliberately shifted samples rejected** and two lines giving the energy bracket. Divide each printed endpoint by 10 to the power 72. On both meshes the resulting interval lies strictly between 0.05126394983418244 and 0.05126394983418245. The [verifier](research/verify_first_lobe.py) checks bounds over a region and then uses three closely spaced trajectories. The [argument excluding all remaining trajectories](../docs/drafts/first_lobe.md) needs mathematical review.
+
+## Orbits and lineups
+
+```sh
+python checks/research/verify_zero_spin.py \
+  --refine --propose
+python checks/research/audit_zero_spin.py
+python checks/research/verify_rotation_response.py \
+  --refine
+python checks/research/verify_word_boxes.py \
+  --refine
+```
+
+Run these separately if you only want one comparison. The final command is much slower. Use `--model equal` or `--model unequal` to select just one of its two cases.
+
+* [Connecting orbit](research/verify_zero_spin.py). The two meshes have 657 and 987 cells. Both recover the crossing list 32132222222. The initial numerical estimate only proposes a direction. The proof calculation checks an interval around it.
+* [Physical coordinates](research/audit_zero_spin.py). A second implementation checks the same crossing list in different variables using ball arithmetic. Look for **Physical Jacobi audit passed**.
+* [Rotation](research/verify_rotation_response.py). The two meshes test the change in the angle needed to close a loop in a fixed frame. Each must reject four deliberately incorrect inputs and print **ROTATION RESPONSE PASSED**.
+* [Minimum separation](research/verify_word_boxes.py). The program rebuilds a table from [nine starting guesses per system](research/word_seeds.json). It checks 4,374 overlapping windows per mass choice and mesh. Both the primary and refined runs must pass for each system.
+
+The [periodic motion guide](../docs/PeriodicMotion.md) separates these calculations from the arguments about arbitrarily long sequences. Keep assertions enabled throughout.
 
 ## Checking prescribed lineups
 
