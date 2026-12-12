@@ -21,16 +21,13 @@ In the [explicit example](drafts/near_isosceles.md#explicit-rational-counterexam
 <details>
 <summary>Exact positions and velocities</summary>
 
-Start the bodies at $(-1/2,0)$, $(1/2,0)$ and $(0,0)$. Set $n=10^6$ and define
+Start the bodies at $(-1/2,0)$, $(1/2,0)$ and $(0,0)$, in that order.
 
-```math
-\begin{gathered}
-s=\frac{2n}{n^2+1},\quad c=\frac{n^2-1}{n^2+1},
-\\ w=\frac{77}{20}(2sc,1-2s^2).
-\end{gathered}
-```
+1. Choose $n=10^6$. Set $s=2n/(n^2+1)$ and $c=(n^2-1)/(n^2+1)$. These fractions satisfy $s^2+c^2=1$.
+2. The third body’s velocity relative to the midpoint of the pair is $w=\frac{77}{20}(2sc,1-2s^2)$.
+3. Give the three bodies velocities $-w/3$, $-w/3$ and $2w/3$.
 
-The three velocities are $-w/3$, $-w/3$ and $2w/3$. Every component is an exact fraction. The energy is $-71/1200$ and the total angular momentum is zero.
+Every component is an exact fraction. The energy is $-71/1200$ and the total angular momentum is zero.
 
 </details>
 
