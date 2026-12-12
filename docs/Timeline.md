@@ -40,3 +40,4 @@ Direct collapse, action along straight paths, first alignment, and calculations 
 * [Direct launches in all three physical positions and velocities](https://github.com/flyryan/three-body-lean/tree/eafcec2cb1fa0987cedd016ff27513fb03510aaf)
 * [First lineups defined by side lengths for arbitrary equal masses and gravity](https://github.com/flyryan/three-body-lean/tree/6d6103d437179c68246c8d7a34cdfd3ce3c2cf57)
 * [Interval checks and a conditional count for seven close passes](https://github.com/flyryan/three-body-lean/tree/2cd926fa2d2659f0408601234b6eb8dea1896e0e)
+* [Tests on starting velocities, collision times and the effect of rounding](https://github.com/flyryan/three-body-lean/tree/7729b29cb4f1058aa5268e9645d05cec0d1dc276)

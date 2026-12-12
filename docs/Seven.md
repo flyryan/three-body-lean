@@ -21,7 +21,33 @@ A second family varies the three masses, the gravitational constant, nine positi
 
 **Lean checked.** Across these 22 intervals the same [angular momentum component stays above $1/100$](../ThreeBody/SevenNeighborhood.lean#L71). Hence [no input in this range can lead to triple collision](../ThreeBody/SevenNeighborhood.lean#L104) in the [specified class of motions](StartingData.md#which-motions-count). This check uses only the starting data. It gives no lower bound on the distance between a particular pair.
 
-**Draft work estimate.** A separate calculation proposes that every input in this range still has exactly seven qualifying passes. For rational inputs and a target of $b$ bits, it budgets 864 steps in a transformed time variable. The number of terms per step grows with the requested precision. The calculation uses a common set of bounds prepared for the entire range. Confirming that every step stays within those bounds and that every pass is counted remains outside the Lean proof. The earlier fourteen polynomials only apply to a common velocity multiplier.
+**Work estimate with a conditional Lean proof.** A separate calculation proposes that every input in this range still has exactly seven qualifying passes. For rational inputs and a target of $b$ bits, it budgets 864 steps in a transformed time variable. The number of terms per step grows with the requested precision. The calculation uses a common set of bounds prepared for the entire range. The [work and precision proof](EncounterBudget.md) checks the search rule and work formulas. Establishing that every step stays within those bounds for the physical motion remains outside Lean. The earlier fourteen polynomials only apply to a common velocity multiplier.
+
+## Reproducing the coefficient checks
+
+The [coefficient table](data/response_cube.json) and the [independent arithmetic check](data/check_readings.py) are included here. Run this from the root of the repository with Python 3.10 or later. It uses only the standard library.
+
+```sh
+python3 -B docs/data/check_readings.py
+```
+
+The script checks the file digest, the reference state and pair labels. It adds up the absolute values of 22 linear and 253 quadratic coefficients for each of 14 outputs, and compares every total, constant and real error allowance to the numbers supplied to Lean. For the [inverse problem](Measurements.md#checking-the-numerical-bounds), it computes the 91 inverses by exact rational elimination and checks the reported error multipliers. All comparisons use exact arithmetic. Decimal output is for display.
+
+### How to read the file
+
+The first nine input values are the three positions in body order, with coordinates $x,y,z$ for each body. The next nine are the velocities in the same order. The last four are the three masses and gravity. Subtract the listed center to get a displacement vector $x$. Each component must have absolute value at most $2^{-16}$. The pair indices start at 0.
+
+For each encounter there is a time and a distance. Each is approximated by a separate polynomial
+
+$$
+c + \sum_i l_i x_i + \sum_{i\le j} q_{ij} x_i x_j .
+$$
+
+Read the upper-triangular quadratic terms in row order, starting with $(0,0),(0,1),\ldots,(0,21),(1,1)$. Divide all coefficients and error numerators by $2^{224}$. The center and radius are already rational numbers. The first value of each pair in `real_error` or `complex_cubic` is a radius exponent $j$, meaning $2^{-j}$. The second is an integer numerator. The three `errors` entries bound coefficient errors at degrees zero, one and two.
+
+Let $L$ and $Q$ be the sums of the absolute linear and quadratic coefficients. With $r=2^{-16}$ and the stated real error bound $E$, every covered reading is within $Lr+Qr^2+E$ of $c$. Lean proves [this inequality](../ThreeBody/SevenCube.lean#L99) and [checks the fourteen resulting ranges](../ThreeBody/SevenCube.lean#L123). For all values in those ranges, [consecutive times differ by more than three quarters of a unit](../ThreeBody/SevenCube.lean#L139). The distances are positive and below the cutoff, and the fifth pass is the closest. That separation exceeds the margin needed by the [40-bit output test](EncounterBudget.md#why-an-uncertain-sign-can-be-enough).
+
+This is a check of the reported data. Producing the polynomials and proving the stated error bounds for Newtonian motion are separate numerical steps. The [common-multiplier table](#reading-the-exact-data) uses a different polynomial, input parameter and denominator.
 
 ## What the numbers say
 

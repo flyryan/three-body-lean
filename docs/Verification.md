@@ -33,7 +33,7 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). The script checks the full axiom report for each named declaration, then compares the names with the [complete index](ProofIndex.md#complete-axiom-audit). Any discrepancy fails the run.
+Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). The finite integer statement `Seven.Cube.separation` uses only `propext`. The other audited statements use all three. The script checks the full axiom report for each named declaration, then compares the names with the [complete index](ProofIndex.md#complete-axiom-audit). Any discrepancy fails the run.
 
 Axiom checks cannot tell whether the statement being proved is the one a mathematician intended. Read the definitions and the theorem together. In particular, inspect what is quantified universally and which conditions are supplied as hypotheses.
 
@@ -99,6 +99,27 @@ Read [the calculation and its limits](Seven.md). The following modules check the
 | Coefficient and interval arithmetic | [SevenArithmetic](../ThreeBody/SevenArithmetic.lean), [SevenChecks](../ThreeBody/SevenChecks.lean) |
 | Exact reported data, kernel checks and resulting bounds | [SevenData](../ThreeBody/SevenData.lean), [SevenDigits](../ThreeBody/SevenDigits.lean), [SevenTable](../ThreeBody/SevenTable.lean) |
 | Bracket, change of time and conditional event count | [SevenMinimum](../ThreeBody/SevenMinimum.lean), [SevenClock](../ThreeBody/SevenClock.lean), [SevenCount](../ThreeBody/SevenCount.lean) |
+| Work formulas and polynomial rounding | [SevenPlan](../ThreeBody/SevenPlan.lean), [SevenAccuracy](../ThreeBody/SevenAccuracy.lean) |
+| Signed intervals and the two stopping conditions | [SevenBisect](../ThreeBody/SevenBisect.lean), [SevenRefine](../ThreeBody/SevenRefine.lean) |
+| Physical clock, scan and conditional 40-bit budget | [SevenGrid](../ThreeBody/SevenGrid.lean), [SevenScan](../ThreeBody/SevenScan.lean), [SevenOutput](../ThreeBody/SevenOutput.lean) |
+| Coefficient sums for the independent changes to the inputs | [SevenCube](../ThreeBody/SevenCube.lean) |
+
+The [budget proof](EncounterBudget.md) lists all required conditions. The [response table](data/response_cube.json) is separate from the common-multiplier calculation. Python 3.10 or later can verify its arithmetic with no external packages.
+
+```sh
+python3 -B docs/data/check_readings.py
+```
+
+This [check](data/check_readings.py) compares the raw data to the Lean inputs and reproduces the [91 matrix estimates](Measurements.md#checking-the-numerical-bounds). It uses exact fractions for the comparisons. It does not validate the differential equations or numerical integration.
+
+## Inspecting the measurement results
+
+| Subject | Sources |
+| --- | --- |
+| Direct collapse and the first two right derivatives of squared size | [MomentTrace](../ThreeBody/MomentTrace.lean), [TraceLaunch](../ThreeBody/TraceLaunch.lean) |
+| Conditional reconstruction from encounter measurements | [ReadingInverse](../ThreeBody/ReadingInverse.lean), [ReadingErrors](../ThreeBody/ReadingErrors.lean) |
+
+Read the [measurement guide](Measurements.md) for the information that must be known in advance. The encounter result requires derivative bounds for every retained selection.
 
 ## Reading the Euler statements
 

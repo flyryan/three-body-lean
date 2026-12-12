@@ -85,9 +85,34 @@ The [proof](Euler.md) defines the two coefficients in the inequality. The [liter
 
 A [complete cover](Seven.md#what-would-prove-that-no-encounter-was-missed) remains to be proved from the physical input. The count is conditional on that premise.
 
+## 6. Work and precision for the seven-pass search
+
+The [work estimate](EncounterBudget.md) is conditional on [`Seven.Plan.Scan`](../ThreeBody/SevenScan.lean#L31). It assumes the numerical bounds for the transformed trajectories. The public [coefficient file](data/response_cube.json) and [separate arithmetic check](data/check_readings.py) concern the 22 independent changes to the input.
+
+| What is checked? | Lean |
+| --- | --- |
+| How are the degree, precision, probe and product counts computed? | [`Seven.Plan.degree`](../ThreeBody/SevenPlan.lean#L16), [`Seven.Plan.precision`](../ThreeBody/SevenPlan.lean#L17), [`Seven.Plan.products_eq`](../ThreeBody/SevenPlan.lean#L55), [`Seven.Plan.growth`](../ThreeBody/SevenPlan.lean#L72) |
+| How large can the rounding error be? | [`Seven.Plan.evaluation`](../ThreeBody/SevenAccuracy.lean#L61), [`Seven.Plan.readout`](../ThreeBody/SevenAccuracy.lean#L73), [`Seven.Plan.endpoint_error`](../ThreeBody/SevenOutput.lean#L18) |
+| Can the search stop when the sign is uncertain? | [`Seven.Plan.narrow`](../ThreeBody/SevenBisect.lean#L25), [`Seven.Plan.narrow_bound`](../ThreeBody/SevenBisect.lean#L37), [`Seven.Plan.Cell.result`](../ThreeBody/SevenRefine.lean#L66) |
+| Can extra cells pass the endpoint tests? | [`Seven.Plan.Crossing.event`](../ThreeBody/SevenGrid.lean#L79), [`Seven.Plan.Scan.accepted`](../ThreeBody/SevenScan.lean#L50), [`Seven.Plan.Scan.accepted_count`](../ThreeBody/SevenScan.lean#L62) |
+| What does the combined theorem say at 40 bits? | [`Seven.Plan.Scan.forty_bits`](../ThreeBody/SevenOutput.lean#L64), [`Seven.Plan.Scan.separated`](../ThreeBody/SevenOutput.lean#L49) |
+| What follows from the reported sums of coefficients and real error bounds? | [`Seven.Cube.of_coefficients`](../ThreeBody/SevenCube.lean#L99), [`Seven.Cube.entries`](../ThreeBody/SevenCube.lean#L123), [`Seven.Cube.table`](../ThreeBody/SevenCube.lean#L139) |
+
+## 7. Measurements and reconstruction
+
+The [measurement guide](Measurements.md) separates the exact derivatives along a direct fall from the conditional inverse problem for a seven-pass record.
+
+| What is checked? | Lean |
+| --- | --- |
+| What is measured at the initial instant? | [`Trace.inertia`](../ThreeBody/MomentTrace.lean#L19), [`Trace.slope`](../ThreeBody/MomentTrace.lean#L20), [`Trace.curvature`](../ThreeBody/MomentTrace.lean#L22), [`Trace.first`](../ThreeBody/MomentTrace.lean#L25), [`Trace.second`](../ThreeBody/MomentTrace.lean#L31) |
+| Can one or both derivatives identify a direct launch? | [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L74), [`Trace.by_slope`](../ThreeBody/TraceLaunch.lean#L51), [`Trace.by_curvature`](../ThreeBody/TraceLaunch.lean#L56), [`Trace.below_threshold`](../ThreeBody/TraceLaunch.lean#L64) |
+| Which estimates would make twelve measurements sufficient? | [`Recovery.Certificate`](../ThreeBody/ReadingInverse.lean#L30), [`Recovery.Certificate.inverse`](../ThreeBody/ReadingInverse.lean#L49), [`Recovery.AllSelections`](../ThreeBody/ReadingErrors.lean#L14) |
+| What if a pair of readings is missing or one reading is bad? | [`Recovery.AllSelections.two_missing`](../ThreeBody/ReadingErrors.lean#L61), [`Recovery.AllSelections.one_bad`](../ThreeBody/ReadingErrors.lean#L67), [`Recovery.small_box`](../ThreeBody/ReadingErrors.lean#L83) |
+| When would two errors allow multiple explanations? | [`Recovery.ambiguous`](../ThreeBody/ReadingErrors.lean#L94) |
+
 ## Complete axiom audit
 
-These 207 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 254 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -433,3 +458,80 @@ These 207 declarations are grouped by their role in the proofs. The [verificatio
 * [`UnitTriangle.perturbed`](../ThreeBody/UnitTriangle.lean#L72)
 * [`UnitTriangle.time`](../ThreeBody/UnitTriangle.lean#L82)
 * [`UnitTriangle.exact_launch`](../ThreeBody/UnitTriangle.lean#L97)
+
+### Work and precision
+
+**Coefficient products, error propagation, rounding and polynomial evaluation**
+
+* [`Seven.Plan.products_eq`](../ThreeBody/SevenPlan.lean#L55)
+* [`Seven.Plan.forty`](../ThreeBody/SevenPlan.lean#L66)
+* [`Seven.Plan.growth`](../ThreeBody/SevenPlan.lean#L72)
+* [`Seven.Plan.weighted`](../ThreeBody/SevenAccuracy.lean#L16)
+* [`Seven.Plan.propagated`](../ThreeBody/SevenAccuracy.lean#L27)
+* [`Seven.Plan.rounding`](../ThreeBody/SevenAccuracy.lean#L35)
+* [`Seven.Plan.evaluation`](../ThreeBody/SevenAccuracy.lean#L61)
+* [`Seven.Plan.readout`](../ThreeBody/SevenAccuracy.lean#L73)
+
+**Probe limits and accuracy of the midpoint search under interval hypotheses**
+
+* [`Seven.Plan.narrow_bound`](../ThreeBody/SevenBisect.lean#L37)
+* [`Seven.Plan.Cell.refine`](../ThreeBody/SevenRefine.lean#L39)
+* [`Seven.Plan.Reading.accuracy`](../ThreeBody/SevenRefine.lean#L54)
+* [`Seven.Plan.Cell.result`](../ThreeBody/SevenRefine.lean#L66)
+* [`Seven.Plan.probe_count`](../ThreeBody/SevenRefine.lean#L82)
+
+**Endpoint tests, completeness and conditional count**
+
+* [`Seven.Plan.interior_minimum`](../ThreeBody/SevenGrid.lean#L41)
+* [`Seven.Plan.Crossing.event`](../ThreeBody/SevenGrid.lean#L79)
+* [`Seven.Plan.Scan.accepted`](../ThreeBody/SevenScan.lean#L50)
+* [`Seven.Plan.Scan.accepted_count`](../ThreeBody/SevenScan.lean#L62)
+* [`Seven.Plan.Scan.work`](../ThreeBody/SevenScan.lean#L71)
+* [`Seven.Plan.Scan.complete`](../ThreeBody/SevenScan.lean#L81)
+* [`Seven.Plan.Scan.seven`](../ThreeBody/SevenScan.lean#L119)
+
+**Integer midpoint, output widths, order and the 40-bit result**
+
+* [`Seven.Plan.endpoint_error`](../ThreeBody/SevenOutput.lean#L18)
+* [`Seven.Plan.exact_width`](../ThreeBody/SevenOutput.lean#L35)
+* [`Seven.Plan.Scan.separated`](../ThreeBody/SevenOutput.lean#L49)
+* [`Seven.Plan.Scan.forty_bits`](../ThreeBody/SevenOutput.lean#L64)
+
+### Measurement and reconstruction
+
+**How one or two right derivatives identify a direct launch**
+
+* [`Trace.first`](../ThreeBody/MomentTrace.lean#L25)
+* [`Trace.second`](../ThreeBody/MomentTrace.lean#L31)
+* [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L74)
+* [`Trace.slope_iff`](../ThreeBody/TraceLaunch.lean#L26)
+* [`Trace.curvature_iff`](../ThreeBody/TraceLaunch.lean#L37)
+* [`Trace.by_slope`](../ThreeBody/TraceLaunch.lean#L51)
+* [`Trace.by_curvature`](../ThreeBody/TraceLaunch.lean#L56)
+* [`Trace.below_threshold`](../ThreeBody/TraceLaunch.lean#L64)
+
+**Selection count, inverse inequality and one step of correction**
+
+* [`Recovery.Certificate.contracts`](../ThreeBody/ReadingInverse.lean#L43)
+* [`Recovery.Certificate.inverse`](../ThreeBody/ReadingInverse.lean#L49)
+* [`Recovery.Certificate.unique`](../ThreeBody/ReadingInverse.lean#L66)
+* [`Recovery.Certificate.correction`](../ThreeBody/ReadingInverse.lean#L73)
+* [`Recovery.selections`](../ThreeBody/ReadingErrors.lean#L17)
+
+**Two missing readings, an unknown bad reading and ambiguity with two errors**
+
+* [`Recovery.AllSelections.stable`](../ThreeBody/ReadingErrors.lean#L42)
+* [`Recovery.AllSelections.two_missing`](../ThreeBody/ReadingErrors.lean#L61)
+* [`Recovery.AllSelections.one_bad`](../ThreeBody/ReadingErrors.lean#L67)
+* [`Recovery.AllSelections.exact_one_bad`](../ThreeBody/ReadingErrors.lean#L75)
+* [`Recovery.small_box`](../ThreeBody/ReadingErrors.lean#L83)
+* [`Recovery.ambiguous`](../ThreeBody/ReadingErrors.lean#L94)
+
+### Twenty-two independent input changes
+
+**Consequences of the reported coefficients and real error bounds, including the gap between consecutive times**
+
+* [`Seven.Cube.of_coefficients`](../ThreeBody/SevenCube.lean#L99)
+* [`Seven.Cube.entries`](../ThreeBody/SevenCube.lean#L123)
+* [`Seven.Cube.separation`](../ThreeBody/SevenCube.lean#L128)
+* [`Seven.Cube.table`](../ThreeBody/SevenCube.lean#L139)

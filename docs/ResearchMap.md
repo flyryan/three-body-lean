@@ -84,9 +84,17 @@ A separate calculation for this entire family reports seven passes in the same o
 
 **How far can the inputs change?** A separate draft varies [all 22 numbers independently](Seven.md#independent-changes-to-the-inputs), each by at most $2^{-16}$ from the original. Lean rules out triple collision throughout the range. The draft proposes that a solver can find exactly seven qualifying passes with 864 steps in a different time coordinate, choosing the work per step from the requested precision.
 
+**Lean and exact arithmetic.** Given certified intervals, the [conditional work proof](EncounterBudget.md) covers ambiguous signs in a search for the minimum. At 40 bits of requested accuracy the proposed 864 steps require 828,364,320 coefficient products and at most 1,194 state evaluations. An [independent check of the supplied coefficients](Seven.md#reproducing-the-coefficient-checks) confirms that the reported bounds imply a gap of more than three quarters of a time unit between successive encounters across the 22 input intervals.
+
+**Longer calculations.** Following the signs of changes in the trajectory helps limit the growth of error estimates. The numerical study reports 13 qualifying passes in 24 units of time and 27 in 49 units. At the ninth pass the distance drops below 0.000415. These longer integrations have no Lean proof here.
+
 **What remains open?** The numerical guarantee for that range still needs verification. An unfamiliar system can have a different number of close passes, including two in the same step. Knowing only the closest separation does not tell us how much work will find them all.
 
 ## 5. How much can one measurement reveal?
+
+**Lean.** Fix the initial triangle, masses and center motion. When we know the bodies will collapse without lining up earlier, [two exact derivatives of squared size](Measurements.md) identify at most one initial velocity triple and time. A single derivative can suffice under additional conditions.
+
+**Conditional Lean result.** A second approach uses fourteen measurements, one time and one distance per pass. Given derivative bounds for all 91 ways to select twelve, [two measurements can be missing or one can be wrong](Measurements.md#recovering-a-state-from-close-passes). The exact arithmetic check covers the stored numbers. The proof that those numbers describe the actual nearby motions is separate.
 
 **Written arguments and exact arithmetic.** The scalar observable is the moment of inertia about the center of mass, a mass-weighted measure of the system's spread. Its rate of change tells us whether the triangle is getting larger or smaller. Higher derivatives can carry information about shape and velocity.
 

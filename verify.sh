@@ -18,10 +18,13 @@ esac
 lake build ThreeBody
 audit="$(lake env lean Audit.lean)"
 printf '%s\n' "$audit"
-# Require the precise names and standard axiom list, not just a line count.
+# Pin the name and exact axiom set for every declaration.
 expected="$(grep -c '^#print axioms ' Audit.lean)"
 test "$expected" -gt 0
-reports="$(sed -n "s/^#print axioms \(.*\)$/'ThreeBody.\1' depends on axioms: [propext, Classical.choice, Quot.sound]/p" Audit.lean)"
+reports="$(awk '/^#print axioms / {
+  deps = $3 == "Seven.Cube.separation" ? "propext" : "propext, Classical.choice, Quot.sound"
+  printf "%cThreeBody.%s%c depends on axioms: [%s]\n", 39, $3, 39, deps
+}' Audit.lean)"
 if [ "$audit" != "$reports" ]; then
   echo 'Unexpected axiom report. Inspect Audit.lean and the output above.' >&2
   exit 1

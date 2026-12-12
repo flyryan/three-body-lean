@@ -4,7 +4,7 @@
 
 Three bodies start at the corners of a triangle. How many ways can they move so that gravity brings all three to the same point at a chosen time? **Exactly one, if the bodies never line up before they meet and the motion of their center of mass is fixed.** Whether an arbitrary set of starting velocities leads to a triple collision remains open here.
 
-The [full list of findings](#all-findings) labels each proof, calculation and draft. For the [seven close passes](docs/Seven.md), Lean checks the reported numbers and a conditional counting rule. The numerical integration remains outside Lean.
+The [full list of findings](#all-findings) separates Lean proofs from calculations and drafts. It includes [what measurements can tell us](docs/Measurements.md) and [the proposed cost of finding seven close passes](docs/EncounterBudget.md). The numerical solver still needs a proof that it meets the assumptions of the counting rule.
 
 ## Main results verified in Lean
 
@@ -20,6 +20,8 @@ Fix the masses, starting triangle and motion of the center of mass. Energy throu
 * Specify the energy instead. At zero or positive energy, **exactly one launch and collision time** fit. There is also exactly one launch and time for any prescribed nonnegative rate of shrinkage of the mass-weighted squared size. [`physical_energy`](ThreeBody/PhysicalLaunch.lean#L51) · [`physical_dilation`](ThreeBody/PhysicalLaunch.lean#L58)
 * Just below zero, **at least two different launches** give the same energy and different collision times. Every triangle has such an interval of energies. Its width can depend on the triangle and masses. [`physical_negative`](ThreeBody/PhysicalLaunch.lean#L66)
 * Give both energy and the rate of change of size. **At most one** direct launch fits, even when the bodies start by moving apart. Some combinations may give none. [`Collapse.measure_unique`](ThreeBody/LaunchReadings.lean#L52)
+
+The [first two derivatives of the system’s squared size](docs/Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) give the same two measurements once the starting triangle is known. [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L74)
 
 These theorems use all three positions and velocities. Lean also checks the [change of coordinates in both directions](ThreeBody/RestoreFall.lean#L77). These results leave open what happens to other launches that pass through a lineup.
 
@@ -65,7 +67,9 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [proof index](docs/ProofIndex.md) links each audited statement to its source. The [verification script](verify.sh) builds the library, reports the axioms used by those statements and replays every local proof module in Lean’s kernel. [Reproduction instructions](docs/Verification.md) explain what the checks cover.
+The [verification script](verify.sh) builds the library and replays all **142 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **254 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+
+The [reproduction instructions](docs/Verification.md) also include a [separate Python check](docs/data/check_readings.py) of the encounter data. It uses exact fractions and runs independently of Lean.
 
 ## All findings
 
@@ -148,7 +152,9 @@ The results below are grouped by research question. **Calculation** means a work
 * **Lean checked, conditional.** The [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) gives exactly seven minima if the solver supplies a complete set of interval bounds. Lean still needs those bounds for the actual motion. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)
 * **Calculation · no Lean integration.** Two runs found the same [seven close passes](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) in 12 time units. Their closest approach was about 0.00853. The runs bounded the separations between steps.
 * **Calculation · no Lean integration.** A separate calculation varied all starting velocities by a common factor from −2 to 2. Fourteen polynomials approximate the times and distances of the seven passes. Preparing those formulas required solving the family first.
-* **Draft · no Lean proof of the work guarantee.** For that 22-input range, a proposed calculation uses 864 steps to find all seven close passes. The requested accuracy determines how much arithmetic each step needs. [Scope of the proposed guarantee](docs/Seven.md#independent-changes-to-the-inputs)
+* **Lean checked, conditional.** The [work estimate](docs/EncounterBudget.md) uses 864 steps in a changed clock. At 40 bits of accuracy, the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations. Lean checks the formulas, the search and both stopping rules. The bounds for the actual trajectories remain to be verified. [`Seven.Plan.Scan.forty_bits`](ThreeBody/SevenOutput.lean#L64)
+* **Lean and exact arithmetic.** A [second table](docs/Seven.md#reproducing-the-coefficient-checks) describes independent changes to all 22 inputs. The reported coefficient sums and error bounds imply a gap of more than 0.75 time units between successive passes, and the fifth pass is still the closest. The file contains 14 formulas. A separate Python check compares their coefficients to the Lean inputs. [`Seven.Cube.table`](ThreeBody/SevenCube.lean#L139)
+* **Calculation · no Lean integration.** The [longer runs](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) report 13 qualifying passes in 24 time units and 27 in 49. The closest distance in the ninth pass is below 0.000415.
 * **Calculation · no Lean.** A different system with a distant third body allows a prediction of seven encounters from initial bounds. This guarantee applies to that family only.
 * **Draft.** The proposed work estimates account for rejected steps, changes of coordinates and the precision needed through repeated encounters. Some guarantees from initial conditions alone are much too large to use.
 * **Draft.** Systems with the same conserved quantities can have very different encounter counts. Bounding the minimum separation alone leaves open how often close passes occur.
@@ -156,10 +162,12 @@ The results below are grouped by research question. **Calculation** means a work
 </details>
 
 <details>
-<summary><strong>Reconstructing motion from changes in size</strong> · Calculations and drafts, no Lean</summary>
+<summary><strong>Reconstructing motion from changes in size</strong> · Lean proofs for direct collapse, broader questions in draft</summary>
 
 Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal). Each derivative measures how quickly the previous measurement is changing.
 
+* **Lean checked.** For direct collapse, the [first two right derivatives](docs/Measurements.md) determine the initial rate of shrinkage and energy. With the masses, triangle and center motion fixed, at most one direct launch fits both readings. [`Trace.first`](ThreeBody/MomentTrace.lean#L25) · [`Trace.second`](ThreeBody/MomentTrace.lean#L31) · [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L74)
+* **Lean checked.** The first derivative alone determines one direct launch if it is zero or negative. The second derivative alone determines one above a threshold, including equality. Just below the threshold at least two launches share the second derivative. [`Trace.by_slope`](ThreeBody/TraceLaunch.lean#L51) · [`Trace.by_curvature`](ThreeBody/TraceLaunch.lean#L56) · [`Trace.below_threshold`](ThreeBody/TraceLaunch.lean#L64)
 * **Calculation.** Reproducing the known figure-eight orbit tested the numerical method. Exact determinant calculations then tested whether changes in size distinguish nearby states.
 * **Draft.** With conserved quantities fixed, derivatives through order four in the plane or six in space would distinguish nearby states at regular points after removing symmetries.
 * **Draft.** For motions that keep their shape, four measurements of size and its derivatives would identify the possible states at fixed energy and angular momentum, including circular motion. Separate work treats nearby symmetric states where a linear test fails.
@@ -167,6 +175,14 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Draft.** If the starting triangle, masses and energy are known and angular momentum is zero, order seven would generally recover the velocities. One unequal-mass test requires order six.
 * **Draft.** At an isolated binary collision, a fractional power in the size record would identify the colliding pair up to equal masses. Higher terms can encode the incoming direction.
 * **Draft.** Other work bounds how many derivatives suffice to compare exact size histories, covers possible states when masses are unknown, and studies the effects of noise and near symmetry.
+
+</details>
+
+<details>
+<summary><strong>Recovering the initial state from close passes</strong> · Conditional Lean proof and exact arithmetic</summary>
+
+* **Lean checked, conditional.** The seven encounters give 14 readings, one time and one distance per pass. If all 91 selections of twelve readings meet the required derivative bounds, the local reconstruction tolerates two missing readings or one unknown bad reading. This includes losing an entire encounter. [`Recovery.Certificate`](ThreeBody/ReadingInverse.lean#L30) · [`Recovery.AllSelections.two_missing`](ThreeBody/ReadingErrors.lean#L61) · [`Recovery.AllSelections.one_bad`](ThreeBody/ReadingErrors.lean#L67)
+* **Exact arithmetic outside Lean.** A [reproducible calculation](docs/Measurements.md#checking-the-numerical-bounds) checks the bounds for all 91 selections using the recorded coefficients. The proposed application estimates the masses and relative starting state near one example. The physical derivative estimates are still under review.
 
 </details>
 
@@ -189,7 +205,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. A useful prediction also needs an error bound and an affordable amount of computation. The project still has three big gaps.
 
 1. **Recognize collapse from the actual velocities.** The [equilateral test](docs/StartingData.md) settles one case. For a general triangle, a launch can pass the necessary tests and still leave us unsure whether the bodies will meet.
-2. **Know how much computation will be enough.** Two calculations found the same seven close passes. A [proposed work bound](docs/Seven.md#independent-changes-to-the-inputs) covers small changes to those starting conditions. For arbitrary inputs, we still can’t say in advance how much work will find every pass to a chosen accuracy.
+2. **Know how much computation will be enough.** Two calculations found the same seven close passes. A [conditional work bound](docs/EncounterBudget.md) describes what would guarantee the count for a range of nearby inputs. For arbitrary inputs, we still can’t say in advance how much work will find every pass to a chosen accuracy.
 3. **Decide what happens after all three meet.** Newton’s point-mass equations become singular there. Continuing the motion would require an extra physical assumption.
 
 [The research map](docs/ResearchMap.md) explains why these questions have different answers and gives the starting data for the seven-pass test.
@@ -209,7 +225,7 @@ The Euler criterion is the first result from that experiment that I felt was wor
 * **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
 * **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
 * **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
-* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. The Lean proofs cover direct collapse, tests on starting velocities, first alignments and straight paths. They also check parts of the seven-pass calculation.
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. The Lean proofs cover direct collapse, tests on starting velocities, first alignments and straight paths. They also cover measurements of squared size and parts of the seven-pass calculation.
 
 I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 

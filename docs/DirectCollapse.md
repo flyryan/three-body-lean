@@ -22,6 +22,8 @@ For prescribed time, [`physical_graph`](../ThreeBody/PhysicalLaunch.lean#L89) al
 
 In the row with two prescribed numbers, **at most one** allows the possibility that no launch fits. Knowing that a pair of numbers identifies at most one successful launch also leaves another question. Do the actual velocity vectors match that launch? Two sets of vectors can have the same energy and dilation.
 
+The [measurement argument](Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) expresses these results in exact right derivatives of the moment of inertia at the start. It also identifies when one measurement ceases to determine a unique direct launch.
+
 ## Why negative energy needs care
 
 **Lean checked.** For every starting triangle there is some $e_0<0$ such that **every** energy between $e_0$ and zero admits at least two different direct launches. The theorem leaves open how many additional launches might exist. It gives no explicit value for $e_0$.
