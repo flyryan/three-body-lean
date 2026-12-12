@@ -18,6 +18,13 @@ The proof here uses a single weighted radial function and treats arbitrary posit
 
 Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. The [first-alignment argument](FirstAlignment.md) addresses finiteness, uniqueness and nonintersection directly. The additional existence assertion for every equator point is separate.
 
+## Background for the other investigations
+
+* Karl F. Sundman, [*Mémoire sur le problème des trois corps*](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf). The classical series solution is essential context for the [question of a general solution](ResearchMap.md).
+* Rick Moeckel and Richard Montgomery, [*Symmetric Regularization, Reduction and Blow-Up of the Planar Three-Body Problem*](https://arxiv.org/abs/1202.0972). A treatment of all three binary collisions and of triple collision in the plane.
+* Mikel Antoñana, Philippe Chartier and Ander Murua, [*Majorant series for the N-body problem*](https://arxiv.org/abs/2103.12839). Bounds on convergence and numerical errors for equations with a changed clock.
+* Alain Chenciner and Richard Montgomery, [*A remarkable periodic solution of the three-body problem in the case of equal masses*](https://arxiv.org/abs/math/0011268). The figure-eight orbit used in the [early numerical test](Timeline.md).
+
 ## What a useful correction looks like
 
 An earlier theorem with the same class of competitors, a discrepancy between the physical formulation and the Lean definitions, or a concern about an endpoint hypothesis would be especially helpful. Please include a page or a Lean declaration name where possible. The source documents above are linked at their original locations.

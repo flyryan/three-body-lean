@@ -1,6 +1,27 @@
-# When does the straight path win?
+# Three bodies under gravity
 
-**Lean 4 proofs about the Newtonian three-body problem** · [Euler criterion](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Check the proof](docs/Verification.md) · [Sources](docs/References.md)
+[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Project history](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
+
+If I tell you where three bodies are and how fast they are moving, can you tell me where they will be later? What if two of them hit each other along the way? What if all three fall into the same point?
+
+## How close are we to a general solution?
+
+**We can make precise predictions in some very difficult cases. We still lack a practical guarantee for arbitrary starting conditions.** In one test the bodies passed close to each other seven times in twelve units of time. The closest pair came within 0.00853 units. Two calculations using different step sizes agreed on all seven encounters. Their checks used the computed paths. We still want to know in advance how much work a reliable answer will take.
+
+A [convergent series solution](docs/ResearchMap.md#what-already-existed) has existed for over a century when the system has nonzero total angular momentum. Getting useful answers efficiently, deciding whether all three bodies will collide and describing what happens at the final instant are different problems. A prediction *after* total collision would also require a physical rule for what comes out.
+
+The [plain-language research map](docs/ResearchMap.md) covers all six lines of work, with the seven-encounter input and results, examples of what can go wrong and the remaining gaps.
+
+| Question | Evidence in this repository |
+| --- | --- |
+| When does a straight expansion minimize action? | [Lean proof and short argument](docs/Euler.md) |
+| Does the first lineup of three equal masses determine their earlier shapes? | [Lean proof for zero-energy ejections](docs/FirstAlignment.md) |
+| Which starting velocities lead to total collapse? | [Proposed theorems and examples](docs/ResearchMap.md#2-can-we-work-backward-from-triple-collapse) |
+| Can we predict through a two-body collision or many close encounters? | [Method and computational results](docs/ResearchMap.md#3-can-we-predict-through-a-collision) |
+| Can measurements of overall size reveal the original triangle and velocities? | [Local recovery and its limits](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal) |
+| When is exact knowledge of the starting numbers necessary? | [Questions about decidability](docs/ResearchMap.md#6-which-questions-might-require-more-information) |
+
+## When does the straight path win?
 
 Imagine three bodies moving apart from a common point. They stay on a line and the ratio of the two gaps stays the same. In celestial mechanics this is an *Euler homothetic ejection*.
 
@@ -22,15 +43,20 @@ I've been using the three-body problem as an informal benchmark. When a new mode
 
 My experience with AI has given me a pretty good sense of when a model is bluffing. It hasn't given me the expertise to referee a proof in celestial mechanics. That's why I asked for a version that other people could run through a proof checker.
 
-The Euler criterion is the first result from that experiment that I felt was worth putting in front of the wider mathematical community. I found a specific question in the literature, a short argument I could point people to, and a way for someone else to inspect exactly what the computer checked. If there's a mistake in how we've translated the physics into mathematics, or a paper that already settles this, I'd like to know.
+The Euler criterion is the first result from that experiment that I felt was worth putting in front of the wider mathematical community. There was a specific question in the literature, a short argument I could point people to, and a way for someone else to inspect exactly what the computer checked. If there's a mistake in how we've translated the physics into mathematics, or a paper that already settles this, I'd like to know.
 
-### How the project got here
+### What the model records show
 
-- **September 2026.** The first evidence package, dated September 6, asked how much of a three-body state could be reconstructed from a single measurement of the system's size over time. The September work also explored what happens when two bodies collide.
-- **November 2026.** The focus shifted to which starting velocities lead to triple collapse and how hard it is to certify a trajectory through repeated close encounters.
-- **December 2026.** Working backward from triple collapse led to a different question. Which motions starting at collision minimize action? That led to the Euler criterion here.
+| 2026, UTC | Recorded model | Work in this project |
+| --- | --- | --- |
+| July 16 | `gpt-5.6-sol`, thread metadata | Earliest verified request to design a three-body test with explicit success criteria. |
+| July 16–17 and September 6 | No model named in the saved packages | Figure-eight simulation, recovery of a state from size measurements and exact arithmetic checks. |
+| September 9 | `gpt-6-astra` | Audited the evidence, investigated ambiguity in the measurements and tested a solver through two-body collisions in a plane. |
+| November 18 | `gpt-6.2-sol` | Reconstruction at a two-body collision, a spatial solver and bounds on the time to total collapse. |
+| November 18–19 | `gpt-6.2-astra` | Changing-shape collapse with unequal masses, possible starting velocities and repeated close encounters in space. |
+| December 12 | `gpt-6.3-astra` | Direct collapse, the Euler criterion, first alignment and a simultaneous treatment of all possible colliding pairs. A separate session with the same model reviewed the claims and wrote the Lean proofs. |
 
-Those dates come from the project materials. I don't have a reliable model-by-model record for every step. AI systems developed the argument, wrote the Lean code and helped prepare these notes. I chose the problem, directed the iterations and asked for independent checks. This repository covers the results described here. The earlier computational experiments are background.
+I chose the questions, directed the work and requested checks. AI systems developed the arguments, wrote the code and helped prepare these notes. The [timeline and evidence](docs/Timeline.md) explain how the dates were verified, which model changes are recorded for individual turns, and why the July files are listed separately.
 
 ## What to check first
 
@@ -65,4 +91,4 @@ The script builds the project with pinned dependencies, checks the reported axio
 
 Please [open an issue](https://github.com/flyryan/three-body-lean/issues) with a reference, counterexample or correction. A check of the theorem statements by someone who works in celestial mechanics would be particularly valuable.
 
-These results concern motions starting at triple collision. They do not solve the general three-body problem, predict an arbitrary triple collision, or choose a physical continuation through one. Lean checks the stated mathematics. Priority and interpretation remain open for review.
+The Lean checks apply to the linked mathematical statements. Review of their physical interpretation, significance and originality is welcome.
