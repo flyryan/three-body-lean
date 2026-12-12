@@ -13,6 +13,16 @@ The calculations use two different ways to express their results.
 * Two runs for $\lambda=1$ used 72 and 144 time steps. Each reports a lower and an upper bound for the time and distance of each pass.
 * A separate calculation over the whole range of multipliers produced fourteen polynomials, one for each time and distance. Each comes with a stated error radius. Preparing the formulas required integrating a family of trajectories.
 
+## Independent changes to the inputs
+
+There are two families of starting data. For the common multiplier $\lambda$ in the experiment above, [`Seven.spin_value`](../ThreeBody/SevenVelocity.lean#L28) proves that the angular momentum in the $yz$ plane is $3\lambda/250$. Thus [triple collision is impossible for every nonzero multiplier](../ThreeBody/SevenVelocity.lean#L37), including values beyond the range of the polynomials. The calculation is inconclusive at $\lambda=0$.
+
+A second family varies the three masses, the gravitational constant, nine position coordinates and nine velocity coordinates **independently** by at most $2^{-16}$ from the original values at $\lambda=1$. The endpoints are included. See [`Seven.initial`](../ThreeBody/SevenVelocity.lean#L19), [`Seven.velocities`](../ThreeBody/SevenVelocity.lean#L22) and [`Seven.Neighborhood`](../ThreeBody/SevenNeighborhood.lean#L20).
+
+**Lean checked.** Across these 22 intervals the same [angular momentum component stays above $1/100$](../ThreeBody/SevenNeighborhood.lean#L71). Hence [no input in this range can lead to triple collision](../ThreeBody/SevenNeighborhood.lean#L104) in the [specified class of motions](StartingData.md#which-motions-count). This check uses only the starting data. It gives no lower bound on the distance between a particular pair.
+
+**Draft work estimate.** A separate calculation proposes that every input in this range still has exactly seven qualifying passes. For rational inputs and a target of $b$ bits, it budgets 864 steps in a transformed time variable. The number of terms per step grows with the requested precision. The calculation uses a common set of bounds prepared for the entire range. Confirming that every step stays within those bounds and that every pass is counted remains outside the Lean proof. The earlier fourteen polynomials only apply to a common velocity multiplier.
+
 ## What the numbers say
 
 These time and distance ranges are deliberately wider than the individual polynomial intervals. They enclose every value the formulas allow, including the stated radii. The last two columns describe the original velocities, rounded to six decimals.

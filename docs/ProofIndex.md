@@ -23,7 +23,23 @@ The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) converts this probl
 
 The [argument](DirectCollapse.md) uses classical existence. It supplies no general algorithm for computing the velocity or recognizing a candidate from rounded coordinates. The negative-energy theorem supplies neither an exact count nor numerical endpoints of the interval.
 
-## 2. First alignment
+## 2. Starting velocities and time to collision
+
+The [initial-state tests](StartingData.md) allow earlier alignments. Read [`Sundman.ordinary`](../ThreeBody/TotalApproach.lean#L18), [`Sundman.Pieces`](../ThreeBody/RegularPieces.lean#L17), [`Sundman.Extends`](../ThreeBody/TotalApproach.lean#L22), [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) and [`Sundman.EventuallyCollides`](../ThreeBody/Sundman.lean#L91) for the precise rules at two-body encounters.
+
+| What is checked? | Lean |
+| --- | --- |
+| Is the given initial velocity the derivative of the actual path? | [`Sundman.Total.starting_velocity`](../ThreeBody/TotalApproach.lean#L65) |
+| Do ordinary solutions and direct falls qualify? | [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46), [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87) |
+| What is conserved? | [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98), [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114) |
+| What rules out total collision without a simulation? | [`Sundman.exclude_spin`](../ThreeBody/Sundman.lean#L94), [`Sundman.exclude_outward`](../ThreeBody/Sundman.lean#L99), [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94) |
+| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
+| Is there a necessary and sufficient test at nonnegative energy for an equilateral triangle? | [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84), [`Sundman.equilateral_energy`](../ThreeBody/Equilateral.lean#L94) |
+| How early and how late can the collision happen at those energies? | [`Sundman.Total.earliest`](../ThreeBody/CollapseClock.lean#L80), [`Sundman.Total.latest`](../ThreeBody/CollapseClock.lean#L67), [`Sundman.Total.parabolic_clock`](../ThreeBody/ParabolicClock.lean#L48) |
+| What happens to a launch that reaches collision at exactly one sixth of a time unit? | [`UnitTriangle.exact_launch`](../ThreeBody/UnitTriangle.lean#L97), [`UnitTriangle.perturbed`](../ThreeBody/UnitTriangle.lean#L72) |
+| Which parts of the scalene three-launch calculation are formal? | [`Scalene.direct`](../ThreeBody/Scalene.lean#L27), [`Scalene.spins`](../ThreeBody/Scalene.lean#L44), [`Scalene.rounded`](../ThreeBody/Scalene.lean#L49) |
+
+## 3. First alignment
 
 The [common mass and gravitational constant](../ThreeBody/EqualUnits.lean#L18) can be any positive numbers. The [equations](../ThreeBody/Eject.lean#L21) start all three bodies at one point and impose zero energy and a noncollinear triangle in the interior. The [shape](../ThreeBody/MeasuredShape.lean#L26) uses only the labeled distances. [A history](../ThreeBody/ProjectEjection.lean#L81) ends at its first [lineup](../ThreeBody/Eject.lean#L31). The [five conclusions](../ThreeBody/PhysicalAlignment.lean#L23) and [disk map](../ThreeBody/PhysicalAlignment.lean#L51) use fractions of physical time. The disk describes one hemisphere of labeled triangle shapes.
 
@@ -39,7 +55,7 @@ The [common mass and gravitational constant](../ThreeBody/EqualUnits.lean#L18) c
 
 [`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73) proves equality of the physical and reduced families of histories. Read [the normalized formulation](../ThreeBody/Conjecture50.lean#L66), [its definition of history](../ThreeBody/History.lean#L23) and [the normalized planar disk result](../ThreeBody/DiskHomeo.lean#L163) for the underlying argument. The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
 
-## 3. Euler’s straight path
+## 4. Euler’s straight path
 
 Read [admissible paths](../ThreeBody/Physical.lean#L28), [the free-time comparison](../ThreeBody/Physical.lean#L36) and [finite action](../ThreeBody/Action.lean#L124). The outer and middle masses are positive. The candidate is a balanced ejection, the energy parameter is nonnegative, and there is a transverse direction in which to vary the path. Competitors can change duration.
 
@@ -53,12 +69,14 @@ Read [admissible paths](../ThreeBody/Physical.lean#L28), [the free-time comparis
 
 The [proof](Euler.md) defines the two coefficients in the inequality. The [literature note](References.md) describes the earlier isosceles result.
 
-## 4. Seven close passes
+## 5. Seven close passes
 
 **Lean checks the [integer data and the counting criterion](Seven.md).** The reported trajectories have no full Lean certificate. The [physical events](../ThreeBody/SevenCount.lean) are defined by local minima below the distance cutoff in the open time interval.
 
 | What is checked? | Lean |
 | --- | --- |
+| Can the original family have a total collision at a nonzero multiplier? | [`Seven.spin_value`](../ThreeBody/SevenVelocity.lean#L28), [`Seven.exclude`](../ThreeBody/SevenVelocity.lean#L37) |
+| How far from zero is angular momentum across the 22 input intervals? | [`Seven.Neighborhood`](../ThreeBody/SevenNeighborhood.lean#L20), [`Seven.Neighborhood.margin`](../ThreeBody/SevenNeighborhood.lean#L71), [`Seven.Neighborhood.exclude`](../ThreeBody/SevenNeighborhood.lean#L104) |
 | What are the exact coefficients and run intervals? | [`Seven.data`](../ThreeBody/SevenData.lean#L196), [`Seven.digits`](../ThreeBody/SevenDigits.lean#L26) |
 | Do the time and distance intervals keep their order and identify the closest pass? | [`Seven.windows`](../ThreeBody/SevenTable.lean#L28), [`Seven.table`](../ThreeBody/SevenTable.lean#L39) |
 | At the original velocities, does each formula interval fit inside both reported boxes with the displayed rounding? | [`Seven.nominal`](../ThreeBody/SevenTable.lean#L56), [`Seven.compatible`](../ThreeBody/SevenTable.lean#L63) |
@@ -69,7 +87,7 @@ A [complete cover](Seven.md#what-would-prove-that-no-encounter-was-missed) remai
 
 ## Complete axiom audit
 
-These 164 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 207 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -344,3 +362,74 @@ These 164 declarations are grouped by their role in the proofs. The [verificatio
 
 * [`Seven.Cover.exhaustive`](../ThreeBody/SevenCount.lean#L73)
 * [`Seven.Cover.seven`](../ThreeBody/SevenCount.lean#L100)
+
+### Starting velocities
+
+**Comparison across ordinary intervals, angular momentum and the collision obstruction**
+
+* [`Sundman.Pieces.compare`](../ThreeBody/RegularPieces.lean#L24)
+* [`Sundman.Approach.quadratic`](../ThreeBody/CollapseBarrier.lean#L42)
+* [`Sundman.Approach.obstruction`](../ThreeBody/CollapseBarrier.lean#L82)
+* [`Dynamics.angular`](../ThreeBody/Momentum.lean#L38)
+* [`Sundman.spin_bound`](../ThreeBody/Momentum.lean#L60)
+
+**Initial derivative, conserved quantities, necessary conditions and classes of motion**
+
+* [`Sundman.Total.starting_velocity`](../ThreeBody/TotalApproach.lean#L65)
+* [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98)
+* [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114)
+* [`Sundman.Total.zero_angular`](../ThreeBody/Sundman.lean#L61)
+* [`Sundman.Total.deadline`](../ThreeBody/Sundman.lean#L72)
+* [`Sundman.Total.inward_start`](../ThreeBody/Sundman.lean#L80)
+* [`Sundman.exclude_spin`](../ThreeBody/Sundman.lean#L94)
+* [`Sundman.exclude_outward`](../ThreeBody/Sundman.lean#L99)
+* [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46)
+* [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87)
+
+**Minimum of the shape potential and the inward speed required for collision**
+
+* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77)
+* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L87)
+* [`Sundman.Approach.comparison`](../ThreeBody/RadialBound.lean#L27)
+* [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81)
+* [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94)
+* [`Sundman.EventuallyCollides.test`](../ThreeBody/Equilateral.lean#L27)
+
+**Complete test for equilateral starts at nonnegative energy**
+
+* [`Sundman.equality_case`](../ThreeBody/PureContraction.lean#L46)
+* [`Sundman.direct_of_contracts`](../ThreeBody/Equilateral.lean#L66)
+* [`Sundman.equilateral_iff`](../ThreeBody/Equilateral.lean#L76)
+* [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84)
+* [`Sundman.equilateral_energy`](../ThreeBody/Equilateral.lean#L94)
+
+**Earliest and latest possible times, with equality at zero energy for equilateral starts**
+
+* [`Sundman.Total.earliest`](../ThreeBody/CollapseClock.lean#L80)
+* [`Sundman.Total.latest`](../ThreeBody/CollapseClock.lean#L67)
+* [`Sundman.Total.parabolic_clock`](../ThreeBody/ParabolicClock.lean#L48)
+
+### Worked examples
+
+**Angular momentum for a common velocity multiplier and for independent changes to 22 inputs**
+
+* [`Seven.spin_value`](../ThreeBody/SevenVelocity.lean#L28)
+* [`Seven.exclude`](../ThreeBody/SevenVelocity.lean#L37)
+* [`Seven.Neighborhood.margin`](../ThreeBody/SevenNeighborhood.lean#L71)
+* [`Seven.Neighborhood.exclude`](../ThreeBody/SevenNeighborhood.lean#L104)
+
+**A scalene triangle and the effect of rounding starting velocities**
+
+* [`Scalene.direct`](../ThreeBody/Scalene.lean#L27)
+* [`Scalene.spins`](../ThreeBody/Scalene.lean#L44)
+* [`Scalene.rounded`](../ThreeBody/Scalene.lean#L49)
+
+**Exact collision in a unit triangle and a family of nearby launches that cannot collide as a triple**
+
+* [`UnitTriangle.placement`](../ThreeBody/UnitTriangle.lean#L37)
+* [`UnitTriangle.energy`](../ThreeBody/UnitTriangle.lean#L49)
+* [`UnitTriangle.inward`](../ThreeBody/UnitTriangle.lean#L57)
+* [`UnitTriangle.spin`](../ThreeBody/UnitTriangle.lean#L62)
+* [`UnitTriangle.perturbed`](../ThreeBody/UnitTriangle.lean#L72)
+* [`UnitTriangle.time`](../ThreeBody/UnitTriangle.lean#L82)
+* [`UnitTriangle.exact_launch`](../ThreeBody/UnitTriangle.lean#L97)

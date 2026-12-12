@@ -24,6 +24,12 @@ The same authors' [*Global geometry of 3-body motions with vanishing angular mom
 
 Starting from rest at an ordinary triangle is called a brake orbit. It has negative energy. See R. Moeckel, R. Montgomery and A. Venturelli, [*From Brake to Syzygy*](https://arxiv.org/abs/1109.1089), and the 2026 preprint by M. Link, L. Osburg, M. Scholz and M. Quaschner, [*Dropping Three Bodies*](https://arxiv.org/abs/2611.41774). Their starting conditions matter when comparing claims about first alignment.
 
+## Total collision and equilateral motion
+
+[Richard Moeckel, *Topics in Celestial Mechanics*, Chapter 7, Proposition 7.5 and its proof](https://www-users.cse.umn.edu/~rmoeckel/notes/Math8520Notes.Latest.pdf#page=80) gives the classical angular momentum obstruction to total collision. The same chapter discusses motions that preserve shape. His [*Qualitative Features of the Three-Body Problem*](https://www.cimat.mx/~connor.jackman/cm/MoeckelQual3bdy.pdf#page=6) describes how the equilateral triangle minimizes the gravitational potential at fixed size, with the convention that the potential is positive.
+
+The [starting-data proof](StartingData.md) uses those classical ideas. It derives its estimates in physical time and states exactly what has to extend continuously across an earlier two-body contact. Its inclusion here records the scope of the formal verification. No priority claim is made for these tests.
+
 ## Background for the other investigations
 
 * Karl F. Sundman, [*Mémoire sur le problème des trois corps*](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf). The classical series solution is essential context for the [question of a general solution](ResearchMap.md).

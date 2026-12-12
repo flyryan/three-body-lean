@@ -78,6 +78,18 @@ Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the 
 | Energy and dilation at short and long times | [LongSpeed](../ThreeBody/LongSpeed.lean), [DurationEstimates](../ThreeBody/DurationEstimates.lean) |
 | Unique nonnegative prescriptions and multiple negative-energy launches | [InverseLaunch](../ThreeBody/InverseLaunch.lean) |
 
+## Inspecting tests on starting velocities
+
+Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions and [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84) for a two-way test on the given launch. The [proof guide](StartingData.md) describes where the argument uses continuity across earlier collisions. The test in [`Sundman.EventuallyCollides.test`](../ThreeBody/Equilateral.lean#L27) gives necessary conditions for a wider range of starting triangles.
+
+| Question | Modules |
+| --- | --- |
+| Comparison across ordinary intervals and the angular momentum inequality | [RegularPieces](../ThreeBody/RegularPieces.lean), [CollapseBarrier](../ThreeBody/CollapseBarrier.lean), [Momentum](../ThreeBody/Momentum.lean) |
+| The physical assumptions, conserved quantities and classical motions | [TotalApproach](../ThreeBody/TotalApproach.lean), [Sundman](../ThreeBody/Sundman.lean), [ClassicalFall](../ThreeBody/ClassicalFall.lean) |
+| The speed bound, equality case and test for an equilateral start | [ShapeMinimum](../ThreeBody/ShapeMinimum.lean), [RadialBound](../ThreeBody/RadialBound.lean), [PureContraction](../ThreeBody/PureContraction.lean), [Equilateral](../ThreeBody/Equilateral.lean) |
+| Time bounds and the exact zero-energy case | [CollapseClock](../ThreeBody/CollapseClock.lean), [ParabolicClock](../ThreeBody/ParabolicClock.lean) |
+| Examples with rounded inputs, exact velocities and independent perturbations | [SevenVelocity](../ThreeBody/SevenVelocity.lean), [Scalene](../ThreeBody/Scalene.lean), [UnitTriangle](../ThreeBody/UnitTriangle.lean), [SevenNeighborhood](../ThreeBody/SevenNeighborhood.lean) |
+
 ## Checking the seven-pass calculation
 
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
