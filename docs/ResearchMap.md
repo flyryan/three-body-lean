@@ -58,7 +58,7 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 | B | 4 | $(-2,-1,0)$ | $(-7.5\times10^{-7},0,-2\times10^{-3})$ |
 | C | 5 | $(1,-1,0)$ | $(0,0,10^{-3})$ |
 
-Find every local minimum of a pair's separation at or below $0.6$ between times 0 and 12. Two recorded interval runs, using different step sizes and polynomial degrees, give these seven events. The values below are rounded for reading.
+Find every local minimum of a pair's separation strictly below $0.6$ at times strictly between 0 and 12. Two recorded interval runs, using different step sizes and polynomial degrees, give these seven events. The values below are rounded for reading.
 
 | Time | Pair | Closest separation |
 | ---: | :---: | ---: |
@@ -74,7 +74,9 @@ Find every local minimum of a pair's separation at or below $0.6$ between times 
 
 **Can we reuse that work?** Keep the masses and starting positions in the table. Multiply all three starting velocities by the same number from $-2$ to $2$. At zero the bodies start from rest. At $-1$ they start in the opposite directions. At $1$ we recover the example above.
 
-A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds. This is a result of the interval calculation. The proof checker has yet to verify the connection between those formulas and the equations of motion.
+A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds.
+
+**What Lean checks.** The [seven-pass note](Seven.md) gives the exact numbers in the proof. At the original input each formula interval lies inside the corresponding intervals from both runs. Over the entire input range, the table preserves the time order and identifies the fifth pass as closest. The [counting theorem](Seven.md#what-would-prove-that-no-encounter-was-missed) also lists the conditions that would certify that no event was missed. The proof checker has yet to verify those conditions for the actual integration.
 
 **What remains open?** Preparing the formulas required solving for this family of motions. Suppose the starting triangle changes or just one body’s velocity changes. We would like to know how many steps would guarantee finding every pass *before* calculating the new path. A bound on the closest distance alone won’t do it. Two close passes can occur in one time interval, and the smallest distance tells us about only one of them.
 

@@ -4,6 +4,8 @@
 
 If I give you the positions and velocities of three bodies, can you tell whether gravity will bring all three to the same point? **I don’t have a general test.** I do have proofs for a related question. If you tell me where the bodies start and when you want them to meet, how many ways can you aim them?
 
+**Lean coverage** · The three results below have proofs from the stated equations and assumptions. The [seven-pass calculation](docs/Seven.md) has a separate check of its numbers and a conditional counting theorem. Its numerical integration remains outside Lean. The [full list](#all-findings) labels the other calculations and drafts.
+
 ## Three results I’d share first
 
 I’ve ranked these by what I’d most like a specialist to review. **Lean checked** means Lean 4 verified the linked mathematical statement under its definitions. A specialist still needs to check how the definitions match the physical problem and what the literature already covers.
@@ -57,7 +59,7 @@ The [proof index](docs/ProofIndex.md) links each audited statement to its source
 
 ## All findings
 
-The three sections above cover the main Lean theorems. Here’s the rest of the project, grouped by question. Expand any group for individual results. **Calculation** means a worked example or an arithmetic check. **Draft** means a mathematical argument still needs review. The research notes and experiments are summarized here. The public files contain the formal proofs and the linked guides.
+Here’s the full project by question, including the supporting results behind the three main proofs. Expand any group for individual results. **Calculation** means a worked example or an arithmetic check. **Draft** means a mathematical argument still needs review. The linked guides cover the proofs and selected examples. The working drafts and full simulation software are separate.
 
 <details>
 <summary><strong>Direct collapse, including a triangle that changes shape</strong> · Lean proofs and separate calculations</summary>
@@ -81,6 +83,7 @@ The three sections above cover the main Lean theorems. Here’s the rest of the 
 * **Draft.** Examples would realize every positive odd count, even for some unequal masses. Two solutions can merge in a symmetric family. The number of launches can grow without bound as a triangle flattens.
 * **Draft.** For bodies starting on a line at nonnegative energy, finitely many collapse launches would stay on that line. Exactly one avoids earlier two-body collisions. In certain orderings infinitely many other launches leave the line before returning to collapse.
 * **Draft.** For fixed size and nonnegative energy, a compact region of noncollinear shapes would contain only finitely many possible exceptions to finite counts. Near a line in an ordering with oscillating transverse motion, the count would grow logarithmically as the triangle flattens.
+* **Draft.** On the other side of the [Euler action threshold](docs/Euler.md#precise-statement), including equality, the proposed launch count stays bounded near ordinary lineups away from two-body collisions. At zero energy the draft identifies precisely which orderings allow infinitely many launches on the line in a fixed plane.
 * **Draft.** Under bounds on the normalized potential and energy, the proposed bound on earlier lineups grows logarithmically as the starting triangle flattens. A separate test uses changes in shape to rule out collapse.
 * **Draft.** A proposed procedure represents all nonnegative-energy launches by polynomial equations on a finite collection of regions. It isolates individual solutions at regular triangles. A finite description alone does not give an exact count at every exceptional triangle.
 
@@ -124,11 +127,13 @@ The three sections above cover the main Lean theorems. Here’s the rest of the 
 </details>
 
 <details>
-<summary><strong>Seven close passes and the cost of finding them</strong> · Calculations and drafts, no Lean</summary>
+<summary><strong>Seven close passes and the cost of finding them</strong> · Lean checks the table and counting rule</summary>
 
-* **Calculation.** Two runs found the same [seven close passes](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) in 12 time units. Their closest approach was about 0.00853. The runs bounded the separations between steps.
-* **Calculation.** A separate calculation varied all starting velocities by a common factor from −2 to 2. Fourteen polynomials approximate the times and distances of the seven passes. Preparing those formulas required solving the family first.
-* **Calculation.** A different system with a distant third body allows a prediction of seven encounters from initial bounds. This guarantee applies to that family only.
+* **Lean checked.** For all inputs covered by the [fourteen formulas](docs/Seven.md), the time intervals stay in order and the fifth pass is closest within the reported bounds. At the original input the formula intervals fit inside both run intervals. [`Seven.table`](ThreeBody/SevenTable.lean#L39) · [`Seven.nominal`](ThreeBody/SevenTable.lean#L56)
+* **Lean checked, conditional.** The [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) gives exactly seven minima if the solver supplies a complete set of interval bounds. Lean still needs those bounds for the actual motion. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)
+* **Calculation · no Lean integration.** Two runs found the same [seven close passes](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) in 12 time units. Their closest approach was about 0.00853. The runs bounded the separations between steps.
+* **Calculation · no Lean integration.** A separate calculation varied all starting velocities by a common factor from −2 to 2. Fourteen polynomials approximate the times and distances of the seven passes. Preparing those formulas required solving the family first.
+* **Calculation · no Lean.** A different system with a distant third body allows a prediction of seven encounters from initial bounds. This guarantee applies to that family only.
 * **Draft.** The proposed work estimates account for rejected steps, changes of coordinates and the precision needed through repeated encounters. Some guarantees from initial conditions alone are much too large to use.
 * **Draft.** Systems with the same conserved quantities can have very different encounter counts. Bounding the minimum separation alone leaves open how often close passes occur.
 

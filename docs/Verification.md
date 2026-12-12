@@ -78,6 +78,16 @@ Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the 
 | Energy and dilation at short and long times | [LongSpeed](../ThreeBody/LongSpeed.lean), [DurationEstimates](../ThreeBody/DurationEstimates.lean) |
 | Unique nonnegative prescriptions and multiple negative-energy launches | [InverseLaunch](../ThreeBody/InverseLaunch.lean) |
 
+## Checking the seven-pass calculation
+
+Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
+
+| Subject | Sources |
+| --- | --- |
+| Coefficient and interval arithmetic | [SevenArithmetic](../ThreeBody/SevenArithmetic.lean), [SevenChecks](../ThreeBody/SevenChecks.lean) |
+| Exact reported data, kernel checks and resulting bounds | [SevenData](../ThreeBody/SevenData.lean), [SevenDigits](../ThreeBody/SevenDigits.lean), [SevenTable](../ThreeBody/SevenTable.lean) |
+| Bracket, change of time and conditional event count | [SevenMinimum](../ThreeBody/SevenMinimum.lean), [SevenClock](../ThreeBody/SevenClock.lean), [SevenCount](../ThreeBody/SevenCount.lean) |
+
 ## Reading the Euler statements
 
 | File | Start with | What to inspect |

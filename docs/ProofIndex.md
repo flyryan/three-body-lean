@@ -53,9 +53,23 @@ Read [admissible paths](../ThreeBody/Physical.lean#L28), [the free-time comparis
 
 The [proof](Euler.md) defines the two coefficients in the inequality. The [literature note](References.md) describes the earlier isosceles result.
 
+## 4. Seven close passes
+
+**Lean checks the [integer data and the counting criterion](Seven.md).** The reported trajectories have no full Lean certificate. The [physical events](../ThreeBody/SevenCount.lean) are defined by local minima below the distance cutoff in the open time interval.
+
+| What is checked? | Lean |
+| --- | --- |
+| What are the exact coefficients and run intervals? | [`Seven.data`](../ThreeBody/SevenData.lean#L196), [`Seven.digits`](../ThreeBody/SevenDigits.lean#L26) |
+| Do the time and distance intervals keep their order and identify the closest pass? | [`Seven.windows`](../ThreeBody/SevenTable.lean#L28), [`Seven.table`](../ThreeBody/SevenTable.lean#L39) |
+| At the original velocities, does each formula interval fit inside both reported boxes with the displayed rounding? | [`Seven.nominal`](../ThreeBody/SevenTable.lean#L56), [`Seven.compatible`](../ThreeBody/SevenTable.lean#L63) |
+| Do the bracket tests imply a single minimum? | [`Seven.Bracket.one_minimum`](../ThreeBody/SevenMinimum.lean#L87), [`Seven.Bracket.residual`](../ThreeBody/SevenMinimum.lean#L93) |
+| What inequalities would certify a count for the physical system? | [`Seven.Cover`](../ThreeBody/SevenCount.lean#L45), [`Seven.Cover.exhaustive`](../ThreeBody/SevenCount.lean#L73), [`Seven.Cover.seven`](../ThreeBody/SevenCount.lean#L100) |
+
+A [complete cover](Seven.md#what-would-prove-that-no-encounter-was-missed) remains to be proved from the physical input. The count is conditional on that premise.
+
 ## Complete axiom audit
 
-These 145 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 164 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -297,3 +311,36 @@ These 145 declarations are grouped by their role in the proofs. The [verificatio
 * [`Gaps.all_energies`](../ThreeBody/Clock.lean#L153)
 * [`Outer.represents`](../ThreeBody/Symmetric.lean#L38)
 * [`Outer.sharp`](../ThreeBody/Symmetric.lean#L82)
+
+### Seven close passes
+
+**Uniform and nominal arithmetic for a table of polynomial enclosures**
+
+* [`Seven.tail_bound`](../ThreeBody/SevenArithmetic.lean#L28)
+* [`Seven.eval_half`](../ThreeBody/SevenArithmetic.lean#L38)
+* [`Seven.Output.envelope`](../ThreeBody/SevenArithmetic.lean#L96)
+* [`Seven.Output.nominal`](../ThreeBody/SevenArithmetic.lean#L106)
+* [`Seven.Output.nominal_agreement`](../ThreeBody/SevenChecks.lean#L64)
+
+**Integer table, reporting precision, order and consistency with both runs**
+
+* [`Seven.digits`](../ThreeBody/SevenDigits.lean#L26)
+* [`Seven.tasks`](../ThreeBody/SevenDigits.lean#L36)
+* [`Seven.widths`](../ThreeBody/SevenTable.lean#L22)
+* [`Seven.windows`](../ThreeBody/SevenTable.lean#L28)
+* [`Seven.table`](../ThreeBody/SevenTable.lean#L39)
+* [`Seven.nominal`](../ThreeBody/SevenTable.lean#L56)
+* [`Seven.compatible`](../ThreeBody/SevenTable.lean#L63)
+
+**Minimum in a bracket, change of clock, exclusions and residual bounds**
+
+* [`Seven.Bracket.one_minimum`](../ThreeBody/SevenMinimum.lean#L87)
+* [`Seven.Bracket.residual`](../ThreeBody/SevenMinimum.lean#L93)
+* [`Seven.Clock.local_min`](../ThreeBody/SevenClock.lean#L30)
+* [`Seven.descending_excludes`](../ThreeBody/SevenClock.lean#L72)
+* [`Seven.Approx.contains`](../ThreeBody/SevenClock.lean#L98)
+
+**Conditional completeness and count from an interval cover**
+
+* [`Seven.Cover.exhaustive`](../ThreeBody/SevenCount.lean#L73)
+* [`Seven.Cover.seven`](../ThreeBody/SevenCount.lean#L100)
