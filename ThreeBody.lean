@@ -1,4 +1,4 @@
 module
 
 public import ThreeBody.Symmetric
-public import ThreeBody.Conjecture50
+public import ThreeBody.DiskHomeo

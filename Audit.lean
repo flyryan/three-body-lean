@@ -58,3 +58,10 @@ open ThreeBody
 #print axioms Shapes.conjecture50
 #print axioms Shapes.planar
 #print axioms Shapes.spatial
+#print axioms Shapes.moving_view
+#print axioms Shapes.continuous_family
+#print axioms Shapes.radial_surj
+#print axioms Shapes.disk_homeomorphism
+#print axioms Shapes.foliation
+#print axioms Shapes.planar_foliation
+#print axioms Shapes.spatial_foliation

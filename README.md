@@ -35,6 +35,8 @@ The same project led to a second question. Imagine three equal masses flying apa
 
 **Every possible first lineup is reached, and each determines one earlier shape history.** That includes a lineup in which two bodies collide. Keep the labels fixed and choose a starting orientation. Measure time as a fraction of the journey to the first lineup. A single intermediate shape also tells you which journey you are on and how far through it you are.
 
+Picture the possible triangle shapes as points in a disk. The equilateral triangle sits at the center. Every lineup sits on the rim. The [proof for the whole disk](docs/FirstAlignment.md#how-the-paths-fit-together) shows that you can bend every straight radius into the corresponding gravitational path, keeping the center and the entire rim fixed. The transformation and its inverse are continuous.
+
 This is the project's formulation of [Hsiang and Straume's Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md) explains why two paths cannot cross. The [existence proof](docs/Existence.md) explains why every lineup is possible. The [Lean statement](ThreeBody/Conjecture50.lean) has concrete planar and spatial versions. Specialists can help check the connection between the paper's sphere and the disk used here.
 
 ## Why I'm sharing this
@@ -49,9 +51,9 @@ The Euler criterion is the first result from that experiment that I felt was wor
 
 ## Timeline
 
-**July 16, 2026.** I asked `gpt-5.6-sol` in Codex to help me design a three-body test. I wanted a problem hard enough to expose a model's weaknesses and a way to check its answer. I tried the figure-eight orbit and then got interested in a different question. If I could only watch how the overall size of the system changed, how much could I figure out about the three bodies?
+**July 16–17, 2026.** I asked `gpt-5.6-sol` in Codex to help me design a three-body test. I wanted a problem hard enough to expose a model's weaknesses and a way to check its answer. I ran the actual experiment in ChatGPT. I tried the figure-eight orbit first. Then I got interested in a different question. If I could only watch how the overall size of the system changed, how much could I figure out about the three bodies?
 
-**September.** I took that question further in ChatGPT. On September 9, I brought the work into Codex and asked `gpt-6-astra` to check it. I also wanted to see how well it could follow two bodies through a collision.
+**September 6–9.** I went back to the same ChatGPT conversation and asked whether I could work out the masses too. On September 9, I brought the work into Codex and asked `gpt-6-astra` to check it. I also wanted to see how well it could follow two bodies through a collision.
 
 **November 18–19.** I asked `gpt-6.2-sol` to take the solver into three dimensions. With `gpt-6.2-astra` I pushed it through seven close encounters and asked what it would take for three unequal masses to collapse together while their triangle changed shape.
 
@@ -72,6 +74,7 @@ I chose the questions and kept asking for checks. The models did the mathematica
 | Where does the equal-outer-mass threshold enter? | [`Outer.sharp`](ThreeBody/Symmetric.lean) |
 | Can I inspect the path that beats the straight one? | [`Euler.destabilize`](ThreeBody/Necessity.lean) |
 | Where is the full first-alignment statement? | [`Shapes.Conjecture50`, `Shapes.planar` and `Shapes.spatial`](ThreeBody/Conjecture50.lean) |
+| Do the paths fit together continuously, including at binary collisions? | [`Shapes.planar_foliation` and `Shapes.spatial_foliation`](ThreeBody/DiskHomeo.lean) |
 | Can we prescribe the final lineup, even a binary collision? | [`Variational.BasisPair.hit`](ThreeBody/Boundary.lean) |
 | Does an intermediate shape determine the journey and elapsed fraction? | [`Shapes.unique_interior`](ThreeBody/History.lean) |
 | Does every changing triangle in the stated class reach a line? | [`Motion.first_hit`](ThreeBody/First.lean) |

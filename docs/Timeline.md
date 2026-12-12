@@ -8,7 +8,9 @@ I started this as a way to see how different AI models handle a problem that I c
 
 I asked `gpt-5.6-sol` in Codex to help me write a prompt with clear constraints and a way to tell whether the answer worked.
 
-I tried following the three equal masses in the [figure-eight orbit](https://arxiv.org/abs/math/0011268) for just over three trips around the figure eight. Then I started asking how much you could reconstruct about the motion from measurements of just one quantity, the system's moment of inertia. I saved a set of exact arithmetic checks on July 16 and a longer research note on July 21.
+I took the prompt to ChatGPT. In one conversation I tried following three equal masses around the [figure-eight orbit](https://arxiv.org/abs/math/0011268) for just over three periods. In another I asked ChatGPT to try solving the general problem. That second conversation led to the idea of working backward from measurements of just one quantity, the system's moment of inertia. I saved a set of exact arithmetic checks on July 16 and a longer research note on July 21.
+
+I think I used Pro for the early ChatGPT work, though I can't pin it to a specific version.
 
 ## September 6–9
 
@@ -38,4 +40,4 @@ That review grew into a second formalization about the first time the three bodi
 * [Finite first alignment and uniqueness](https://github.com/flyryan/three-body-lean/tree/33efcd3332c01d2bef8eefc7ef061c9ac815e9bb)
 * [Existence for every first alignment, including binary collisions](https://github.com/flyryan/three-body-lean/tree/3b9c33f63f3d45191d4598aa9a811d7e21ce289f)
 
-I use UTC for the dates here. The July Codex model name applies to the prompt. I downloaded the July calculations and the September 6 packages from ChatGPT. [Package checksums](Archives.md) are available separately.
+I use UTC for the dates here. I keep the [checksums for the early calculation packages](Archives.md) separately.

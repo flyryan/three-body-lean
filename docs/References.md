@@ -18,7 +18,7 @@ The proof here uses a single weighted radial function and treats arbitrary posit
 
 Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. The [first-alignment argument](FirstAlignment.md) and [construction of the paths](Existence.md) give a formal statement of the geometry on a single labeled hemisphere. The source uses arc length. The formal proof uses normalized physical time.
 
-The same authors' [*Global geometry of 3-body motions with vanishing angular momentum, I*, Problems 7.7 and 7.8](https://arxiv.org/pdf/math-ph/0609076#page=57) ask related questions about shortest paths and the organization of first-alignment arcs for given masses. A proof for equal masses does not automatically transfer to every mass ratio.
+The same authors' [*Global geometry of 3-body motions with vanishing angular momentum, I*, Problems 7.7 and 7.8](https://arxiv.org/pdf/math-ph/0609076#page=57) ask related questions about shortest paths and the organization of first-alignment arcs for given masses. The [topological disk theorem](FirstAlignment.md#how-the-paths-fit-together) treats equal masses at zero energy. A proof for equal masses does not automatically transfer to every mass ratio.
 
 ## A distinct initial condition
 

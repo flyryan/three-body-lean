@@ -112,6 +112,22 @@ If an ejection stayed off the line forever, $D_X$ would become arbitrarily large
 
 A finite supremum alone does not prove contact. The [construction](../ThreeBody/First.lean) joins compatible extensions. As $t$ approaches their supremum, $D_X(t)\le tI(s)/s^2$, so the chord estimate gives a limit for the positions. The limiting size is positive. If the limit had independent columns, the acceleration would be continuous there, the velocities would have limits, and a [local solution](../ThreeBody/Continuation.lean) could be joined across the endpoint with the same energy. That would contradict maximality. The limiting columns therefore lie on a line.
 
+## How the paths fit together
+
+If a traveler takes a fraction $s$ of the time from ejection to first alignment, where are they in the disk of shapes? The [disk homeomorphism theorem](../ThreeBody/DiskHomeo.lean) gives a single continuous answer for all endpoints. Its inverse is continuous too. If $p$ is the center, $b$ the chosen boundary point and $f_b$ the normalized history, the unique map $\Phi$ satisfies
+
+$
+\Phi\big(p+s(b-p)\big)=f_b(s),\qquad 0\le s\le1 .
+$
+
+The center and every boundary point stay fixed. This is stronger than proving each arc continuous separately. Small changes in time and in the desired lineup can happen together, including at binary directions. The parameter $s$ measures elapsed time, so the map need not preserve distance from the center.
+
+Here is the continuity argument. Represent a boundary point by $(a^2,ab)$ with $a^2+b^2=1$. The two choices of overall sign give the same shape. Take a sequence of such representatives and a sequence of time fractions, both convergent. [Compactness](Existence.md#2-keep-control-as-the-artificial-parameter-disappears) gives a subsequence of exact arcs converging to a candidate with the requested endpoint. The argument excluding a flat limit still applies. Uniqueness identifies its history. For a positive limiting time fraction, the common displacement bound gives convergence of the moving observation. At zero, first take a fixed short time when the limiting triangle is close to the pole. Monotonicity of $\zeta$ bounds every earlier observation, uniformly along the subsequence. This proves joint continuity by the subsequence criterion. See [MovingTime](../ThreeBody/MovingTime.lean) and [EndpointAngles](../ThreeBody/EndpointAngles.lean).
+
+The [straight radii](../ThreeBody/PolarDisk.lean) give a continuous map from the compact cylinder of representatives and time fractions onto the closed disk. The gravitational histories give another. The two maps identify exactly the same pairs of inputs. All representatives agree at zero, and elsewhere the only ambiguity is the sign of the representative. Factoring one map through the other gives a continuous bijection of the compact disk to itself, hence a homeomorphism. The Lean statements `Shapes.planar_foliation` and `Shapes.spatial_foliation` also give uniqueness of this map.
+
+This supplies a topological description in the equal-mass case of [Hsiang and Straume's Problem 7.8](https://arxiv.org/pdf/math-ph/0609076#page=57). It does not assert smooth dependence on the initial longitude, nor does it give the same conclusion for arbitrary mass ratios.
+
 ## Review boundary
 
 The formal statements concern actual zero-energy motions with positive rank in the interior and continuous endpoint positions. A first contact at a binary means a limiting labeled configuration. There is no assumption that classical velocities exist at a binary and no choice of continuation through that collision. The source uses arc length on a sphere. The proof here uses labeled Gram coordinates on a single hemisphere and fractions of physical time. First contact and intersection depend only on the ordered shapes along each arc. The disk description identifies the two mirror copies unless one fixes a starting hemisphere. Checking this dictionary against the intended family in the paper is a particularly useful human review. The code does not derive the paper's initial-longitude parametrization or classify arbitrary starting data.

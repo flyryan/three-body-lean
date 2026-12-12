@@ -53,6 +53,7 @@ Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actua
 | Uniform bounds and interior regularity | [Fan](../ThreeBody/Fan.lean), [Spread](../ThreeBody/Spread.lean), [Impact](../ThreeBody/Impact.lean), [VelocityLimit](../ThreeBody/VelocityLimit.lean), [NewtonLimit](../ThreeBody/NewtonLimit.lean) |
 | Taking a limit and restoring physical time | [Duration](../ThreeBody/Duration.lean), [CurveLimit](../ThreeBody/CurveLimit.lean), [TrackBounds](../ThreeBody/TrackBounds.lean), [ArcLimit](../ThreeBody/ArcLimit.lean), [PhysicalArc](../ThreeBody/PhysicalArc.lean) |
 | Prescribed boundary point and normalized curves | [Boundary](../ThreeBody/Boundary.lean), [Disk](../ThreeBody/Disk.lean), [History](../ThreeBody/History.lean), [Conjecture50](../ThreeBody/Conjecture50.lean) |
+| Continuous variation of the entire family | [MovingTime](../ThreeBody/MovingTime.lean), [EndpointAngles](../ThreeBody/EndpointAngles.lean), [PolarDisk](../ThreeBody/PolarDisk.lean), [DiskHomeo](../ThreeBody/DiskHomeo.lean) |
 
 ## Reading the formal statements
 
