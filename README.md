@@ -2,13 +2,13 @@
 
 [Proof index](docs/ProofIndex.md) · [Run Lean](docs/Verification.md) · [All findings](#all-findings) · [Open questions](#how-close-are-we-to-a-general-solution) · [Timeline](#timeline) · [References](docs/References.md)
 
-If I give you the positions and velocities of three bodies, can you tell whether gravity will bring all three to the same point? **I don’t have a general test.** I do have proofs for a related question. If you tell me where the bodies start and when you want them to meet, how many ways can you aim them?
+Three bodies start at the corners of a triangle. How many ways can they move so that gravity brings all three to the same point at a chosen time? **Exactly one, if the bodies never line up before they meet and the motion of their center of mass is fixed.** Whether an arbitrary set of starting velocities leads to a triple collision remains open here.
 
 **Lean coverage** · The three results below have proofs from the stated equations and assumptions. The [seven-pass calculation](docs/Seven.md) has a separate check of its numbers and a conditional counting theorem. Its numerical integration remains outside Lean. The [full list](#all-findings) labels the other calculations and drafts.
 
-## Three results I’d share first
+## Main results verified in Lean
 
-I’ve ranked these by what I’d most like a specialist to review. **Lean checked** means Lean 4 verified the linked mathematical statement under its definitions. A specialist still needs to check how the definitions match the physical problem and what the literature already covers.
+Each proof links to its assumptions and theorem statement. Lean checks the mathematics under those assumptions. The physical interpretation and the relationship to published work are open to independent review.
 
 ### 1. Which starting velocities lead to a triple collision?
 
@@ -27,15 +27,15 @@ These theorems use all three positions and velocities. Lean also checks the [cha
 
 **Lean checked** · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Physical statement](ThreeBody/PhysicalAlignment.lean#L23)
 
-Start three equal masses together and let them fly apart at zero total energy. If they form a triangle that changes shape, they eventually line up. **Every first lineup determines exactly one earlier sequence of shapes**, even when two bodies meet at the lineup. We keep the labels, choose one orientation and ignore position, rotation and scale. [`Uniform.planar`](ThreeBody/PhysicalAlignment.lean#L44) · [`Uniform.spatial`](ThreeBody/PhysicalAlignment.lean#L47)
+Start three equal masses together and let them fly apart at zero total energy. If they form a triangle that changes shape, they eventually line up. **Every first lineup determines exactly one earlier sequence of shapes**, even when two bodies meet at the lineup. Each shape keeps the body labels and ignores position, rotation and scale. The description uses one orientation of the triangle. [`Uniform.planar`](ThreeBody/PhysicalAlignment.lean#L44) · [`Uniform.spatial`](ThreeBody/PhysicalAlignment.lean#L47)
 
 Picture a disk with the equilateral triangle at its center and every lineup on its rim. Each route from the center follows a different history. Away from the center, each shape tells you which route you’re on and what fraction of the time has passed. This correspondence is continuous in both directions, including at the rim. [`Uniform.planar_disk`](ThreeBody/PhysicalAlignment.lean#L66) · [`Uniform.spatial_disk`](ThreeBody/PhysicalAlignment.lean#L70)
 
 You can specify a lineup using just the three labeled distances. A zero distance identifies the pair that met. [`Uniform.planar_line`](ThreeBody/PhysicalLineup.lean#L73) · [`Uniform.spatial_line`](ThreeBody/PhysicalLineup.lean#L77) · [`Uniform.same_pairs`](ThreeBody/BinaryLineup.lean#L41)
 
-This is the project’s formulation of [Hsiang and Straume’s Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). I’d particularly welcome a check of the [translation from their shape sphere to this disk](docs/FirstAlignment.md#review-boundary).
+This is the project’s formulation of [Hsiang and Straume’s Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md#review-boundary) explains how the disk corresponds to one hemisphere of the authors’ shape sphere.
 
-### 3. When is a straight path the cheapest way out of collision?
+### 3. When does a straight path minimize action?
 
 **Lean checked** · [Euler proof](docs/Euler.md) · [What counts as a competing path](ThreeBody/Physical.lean#L36)
 
@@ -59,7 +59,7 @@ The [proof index](docs/ProofIndex.md) links each audited statement to its source
 
 ## All findings
 
-Here’s the full project by question, including the supporting results behind the three main proofs. Expand any group for individual results. **Calculation** means a worked example or an arithmetic check. **Draft** means a mathematical argument still needs review. The linked guides cover the proofs and selected examples. The working drafts and full simulation software are separate.
+The results below are grouped by research question. **Calculation** means a worked example or an arithmetic check. **Draft** means a mathematical argument still needs review. The linked guides cover the proofs and selected examples. The working drafts and full simulation software are separate.
 
 <details>
 <summary><strong>Direct collapse, including a triangle that changes shape</strong> · Lean proofs and separate calculations</summary>
@@ -172,7 +172,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. A useful prediction also needs an error bound and an affordable amount of computation. The project still has three big gaps.
 
 1. **Recognize collapse from the actual velocities.** Finding the unique direct launch for a chosen time leaves out motions with earlier lineups or two-body collisions.
-2. **Know how much computation will be enough.** In one test, 72 steps and 144 steps found the same seven close passes. If I change just one body’s velocity, can I tell ahead of time how many steps will guarantee I catch every pass? There’s no practical guarantee here for arbitrary inputs.
+2. **Know how much computation will be enough.** In one test, 72 steps and 144 steps found the same seven close passes. If just one starting velocity changes, how many steps will guarantee that every close pass is found? The project has no practical bound for arbitrary inputs.
 3. **Decide what happens after all three meet.** Newton’s point-mass equations become singular there. Continuing the motion would require an extra physical assumption.
 
 [The research map](docs/ResearchMap.md) explains why these questions have different answers and gives the starting data for the seven-pass test.
@@ -196,7 +196,7 @@ The Euler criterion is the first result from that experiment that I felt was wor
 
 I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
-## What I’d like reviewers to check
+## Questions for independent review
 
 * **Celestial mechanics.** Do the [direct-collapse assumptions](docs/DirectCollapse.md#scope-of-the-formalization) cover the intended Newtonian motions? Has the change in the number of launches near zero energy been proved elsewhere?
 * **Shape geometry.** Does the [formal version of Conjecture 50](docs/FirstAlignment.md#review-boundary) match the original, especially at a binary collision?
