@@ -42,9 +42,7 @@ Use (RC1) restricted to the twelve coordinates. For each selection take the matr
 
 ```math
  \begin{aligned}
- C_i&=\|(1-BA)_{i,*}\|_1+\sum_j|B_{ij}|e_{1,j},\\
- L_i&=2\left(\|(BQ)_{i,*}\|_1+\sum_j|B_{ij}|e_{2,j}\right),\\
- H_i&=\tfrac{27}{4}\sum_j |B_{ij}|K_{20,j}.
+ C_i&=\|(1-BA)_{i,*}\|_1+\sum_j|B_{ij}|e_{1,j},\\ L_i&=2\left(\|(BQ)_{i,*}\|_1+\sum_j|B_{ij}|e_{2,j}\right),\\ H_i&=\tfrac{27}{4}\sum_j |B_{ij}|K_{20,j}.
  \end{aligned}                                                     \tag{OI2}
 ```
 

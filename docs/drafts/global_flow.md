@@ -58,8 +58,7 @@ All $`d_i,g_{ij},k_i`$ have absolute value at most one. Use new time $`s`$ and v
 ```math
 \begin{gathered}
  u_i=a U_i,\quad w_i=\sqrt{8c_*/\alpha_i}\,W_i,\qquad
- h=(1+\sum|W_i|^2+|E|a^2/c_*)^{-1/2},\\
- V_i=h W_i,\quad e=Ea^2h^2/c_*,\quad f=|E|a^2h^2/c_*,
+ h=(1+\sum|W_i|^2+|E|a^2/c_*)^{-1/2},\\ V_i=h W_i,\quad e=Ea^2h^2/c_*,\quad f=|E|a^2h^2/c_*,
  \qquad d\sigma/ds=C h/a^3 .
 \end{gathered}
 ```
@@ -75,9 +74,7 @@ Take the partial derivatives $`X_i=F_{V_i}`$, $`Y_i=-F_{U_i}`$ with $`h,e`$ held
 
 ```math
 \begin{split}
- \Delta&=\sum_i[L(X_i)V_i+L(U_i)Y_i],\\
- P_i^*&=d_i X_i,\qquad D_i=d_i[Y_i-L(U_i)^t\Delta],\\
- \gamma&=\sum_i U_i\cdot P_i^*,\qquad
+ \Delta&=\sum_i[L(X_i)V_i+L(U_i)Y_i],\\ P_i^*&=d_i X_i,\qquad D_i=d_i[Y_i-L(U_i)^t\Delta],\\ \gamma&=\sum_i U_i\cdot P_i^*,\qquad
  \chi=\sum_i V_i\cdot D_i+f\gamma .
 \end{split}
 ```
@@ -86,9 +83,7 @@ Direct substitution in (1), differentiating with the current scale factors froze
 
 ```math
 \begin{split}
- U_i'&=P_i^*-\gamma U_i,\qquad V_i'=D_i-\chi V_i,\\
- h'&=-\chi h,\quad e'=2(\gamma-\chi)e,\quad f'=2(\gamma-\chi)f,\\
- a'&=\gamma a,\qquad t'=C a^3 h\Pi .
+ U_i'&=P_i^*-\gamma U_i,\qquad V_i'=D_i-\chi V_i,\\ h'&=-\chi h,\quad e'=2(\gamma-\chi)e,\quad f'=2(\gamma-\chi)f,\\ a'&=\gamma a,\qquad t'=C a^3 h\Pi .
 \end{split}
 \tag{2}
 ```
@@ -151,9 +146,7 @@ We give explicit majorants. Use the maximum of the Euclidean norm of the twelve 
 ```math
 \begin{split}
  K_i&=|V_i|^2-k_i h^2,\qquad
- B_i=2(g_{ij}\rho_k Z_j+g_{ik}\rho_j Z_k),\\
- A_i&=\rho_j K_k+\rho_k K_j+2g_{jk} Z_j\cdot Z_k-e\rho_j\rho_k,\\
- X_i&=2\rho_j\rho_k V_i+L(U_i)^tB_i,\qquad
+ B_i=2(g_{ij}\rho_k Z_j+g_{ik}\rho_j Z_k),\\ A_i&=\rho_j K_k+\rho_k K_j+2g_{jk} Z_j\cdot Z_k-e\rho_j\rho_k,\\ X_i&=2\rho_j\rho_k V_i+L(U_i)^tB_i,\qquad
  Y_i=-2A_iU_i-L(V_i)^tB_i .
 \end{split}
 ```

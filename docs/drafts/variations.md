@@ -22,10 +22,7 @@ For a trial tube $`|v|\le d`$, propagate $`b_i,d_i`$ up the graph as bounds on t
 
 ```math
 \begin{aligned}
- b_{ij}&=p_i b_j+p_j b_i+b_i b_j,\\
- L_{ij}&=b_i d_j+b_j d_i+d_i d_j,\\
- d_{ij}&=p_i d_j+p_j d_i+L_{ij},\\
- n_{ij}&=p_i n_j+p_j n_i+L_{ij}.
+ b_{ij}&=p_i b_j+p_j b_i+b_i b_j,\\ L_{ij}&=b_i d_j+b_j d_i+d_i d_j,\\ d_{ij}&=p_i d_j+p_j d_i+L_{ij},\\ n_{ij}&=p_i n_j+p_j n_i+L_{ij}.
 \end{aligned}
 ```
 
@@ -35,8 +32,7 @@ If $`|v(0)|\le e`$, check
 
 ```math
  \begin{split}
- l &= \exp(A)\big(Re+R_0+|w|n_{\rm out}\big),\\
- He+l&<d .
+ l &= \exp(A)\big(Re+R_0+|w|n_{\rm out}\big),\\ He+l&<d .
  \end{split}                                                        \tag{SV1}
 ```
 
@@ -70,7 +66,7 @@ For position and velocity uncertainty alone one can initialize the individual Ho
 
 ## Stress tests
 
-The variation verifier (`verify_variations.py`) uses the signed matrix backend (`global_variations.hpp`), interface (`global_variations.py`) and affine lift (`affine_launch.py`). The benchmark has masses $`(3,4,5)`$, with the spatial velocities of the seven-encounter experiment. All radii are **independent absolute radii** per input coordinate. The cutoff is $`3/5`$. We give upper bounds on full widths.
+The variation verifier (`verify_variations.py`) uses the signed matrix backend, interface (`global_variations.py`) and affine lift (`affine_launch.py`). The [shared matrix routines](../../checks/src/global_variations.hpp) are included here. The full variation experiment is separate. The benchmark has masses $`(3,4,5)`$, with the spatial velocities of the seven-encounter experiment. All radii are **independent absolute radii** per input coordinate. The cutoff is $`3/5`$. We give upper bounds on full widths.
 
 | Horizon | Uncertain coordinates | Radius | Method | Minima | Largest width of either observable |
 |--:|:--|--:|:--|--:|--:|

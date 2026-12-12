@@ -86,8 +86,7 @@ by comparison about a point minimizing $`Y^2`$ as in AA. Hence the speed is boun
 
 ```math
  m |\dot R|\le
- \max\left\{m\sqrt{2K},\
-       \sqrt{2\mu_+(Kb^2+c_* b)}+\tfrac32 m\sqrt{\nu_+}V\right\}.
+ \max\left\{m\sqrt{2K},\ \sqrt{2\mu_+(Kb^2+c_* b)}+\tfrac32 m\sqrt{\nu_+}V\right\}.
 ```
 
 Use energy where all gaps exceed $`b`$. Otherwise use the inner contribution $`\mu|x||\dot x|/R`$ and the exterior contribution. The bound increases with $`m`$. Replace it by $`\delta`$ throughout and integrate from the sample, starting with $`mR\le\delta^2`$. This bounds every weighted centered component even if the prefix after the sample is never numerically advanced.
@@ -127,8 +126,7 @@ For $`V'`$ the finite computation and escape certificate give
 
 ```math
  \begin{split}
- 6.1311978\,10^{-20}&<M<6.1311979\,10^{-20},\\
- 9.198652544\,10^{-27}&<1-t_*<9.198652545\,10^{-27}.
+ 6.1311978\,10^{-20}&<M<6.1311979\,10^{-20},\\ 9.198652544\,10^{-27}&<1-t_*<9.198652545\,10^{-27}.
  \end{split}
 ```
 

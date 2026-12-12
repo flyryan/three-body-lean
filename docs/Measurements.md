@@ -45,13 +45,13 @@ The proposed physical application uses a small neighborhood of the [spatial exam
 
 ### What Lean proves
 
-The formal theorem takes a map $F$ from twelve real numbers to fourteen readings. It uses the largest absolute coordinate as the norm. For each choice $J$ of twelve readings, a [certificate](../ThreeBody/ReadingInverse.lean#L30) supplies a linear map $B$ and a constant $q<1$. Throughout the box the derivative of $x\mapsto x-BF_J(x)$ must have norm at most $q$, and $\|B\|\le (1-q)L$.
+The formal theorem takes a map $F$ from twelve real numbers to fourteen readings. It uses the largest absolute coordinate as the norm. For each choice $J$ of twelve readings, a [certificate](../ThreeBody/ReadingInverse.lean#L30) supplies a linear map $B$ and a constant $q<1$. Throughout the box the derivative of $x\mapsto x-BF_J(x)$ must have norm at most $q$, and $`\|B\|\le (1-q)L`$.
 
 A straight segment between any two states stays in the box. Integrating the derivative bound along it gives [a contraction estimate](../ThreeBody/ReadingInverse.lean#L43). The triangle inequality then gives the [inverse bound](../ThreeBody/ReadingInverse.lean#L49)
 
-$$
+```math
 \|x-z\|_\infty \le L\|F_J(x)-F_J(z)\|_\infty .
-$$
+```
 
 * If the same [two readings are missing](../ThreeBody/ReadingErrors.lean#L61), both states must fit the same twelve remaining readings.
 * With [one unknown error](../ThreeBody/ReadingErrors.lean#L67), one candidate might blame the third reading and the other the eighth. They must still agree within the allowed errors on at least twelve readings. If each good reading is accurate to $\epsilon$, the two states differ by at most $2L\epsilon$. With [exact good readings](../ThreeBody/ReadingErrors.lean#L75) they coincide.
@@ -60,7 +60,7 @@ $$
 
 ### What the numerical work still has to establish
 
-There are [91 choices](../ThreeBody/ReadingErrors.lean#L17) of twelve readings. The draft proposes $L=71000$ on a box of radius $2^{-25}$ in the chosen coordinates. If all 91 certificates hold for the actual encounter map there, Lean gives the [bound $142000\epsilon$](../ThreeBody/ReadingErrors.lean#L83) on the diameter of compatible states with one bad reading.
+There are [91 choices](../ThreeBody/ReadingErrors.lean#L17) of twelve readings. The draft proposes $L=71000$ on a box of radius $2^{-25}$ in the chosen coordinates. If all 91 certificates hold for the actual encounter map there, Lean gives the [bound](../ThreeBody/ReadingErrors.lean#L83) $142000\epsilon$ on the diameter of compatible states with one bad reading.
 
 The Lean proof does not supply those physical derivative estimates, check the coordinate frame, or prove existence of a state fitting an arbitrary report. It does not guarantee recovery far from the benchmark. The separate [work estimate](EncounterBudget.md) concerns computing the readings in the forward direction.
 
@@ -81,16 +81,14 @@ The coordinates use body numbers 0, 1 and 2. Hold body 0 fixed in position and v
 
 For a set of twelve readings, write $A$ for the matrix of the retained linear coefficients and $Q$ for the matrix of their 78 retained quadratic coefficients. The script inverts $A$ using rational elimination and rounds the proposed $B$ to 128 fractional bits. It then bounds the effect of rounding using the actual matrix $I-BA$. For each row it calculates
 
-$$
+```math
 \begin{aligned}
-C_i &= \sum_k |(I-BA)_{ik}| + \sum_j |B_{ij}|e_{1j},\\
-L_i &= 2\left(\sum_k |(BQ)_{ik}|+\sum_j |B_{ij}|e_{2j}\right),\\
-H_i &= \frac{27}{4}\sum_j |B_{ij}|K_j .
+C_i &= \sum_k |(I-BA)_{ik}| + \sum_j |B_{ij}|e_{1j},\\ L_i &= 2\left(\sum_k |(BQ)_{ik}|+\sum_j |B_{ij}|e_{2j}\right),\\ H_i &= \frac{27}{4}\sum_j |B_{ij}|K_j .
 \end{aligned}
-$$
+```
 
 Here $e_{1j}$ and $e_{2j}$ are the stored bounds on linear and quadratic coefficient errors. $K_j$ is a stored bound on the cubic and higher terms divided by the cube of the radius. The bound must hold throughout a complex neighborhood of radius $2^{-20}$. The factor $27/4$ comes from applying Cauchy's derivative estimate on a circle of radius $r/2$ about a point in the box of radius $r$. The circle stays within $3r/2$ of the origin. Dividing $(3r/2)^3$ by $r/2$ gives $27r^2/4$.
 
-The script rounds the contribution of $H_i$ upward and takes the maximum of $C_i+L_i r+H_i r^2$ over the rows. It checks $\|B\|/(1-q)$ **for each selection separately**. The largest matrix norm and largest derivative bound may come from different selections.
+The script rounds the contribution of $H_i$ upward and takes the maximum of $C_i+L_i r+H_i r^2$ over the rows. It checks $`\|B\|/(1-q)`$ **for each selection separately**. The largest matrix norm and largest derivative bound may come from different selections.
 
 The calculations verify the arithmetic given the supplied data. They do not establish the complex remainder estimates, the association of each row with a true Newtonian encounter, or the assumptions on the derivative in [`Recovery.Certificate`](../ThreeBody/ReadingInverse.lean#L30). Those are the parts still needed for a physical recovery theorem.

@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Technical drafts](../docs/drafts/README.md) · [Run Lean separately](../docs/Verification.md)
 
-The [nine Python checks](#run-from-the-repository-root) cover close encounters, uncertainty, recovery from measurements and collapse. Two checks run separately. The [lineup calculation](#checking-prescribed-lineups) also uses C++. The [seven-pass calculation](../docs/Verification.md#checking-the-seven-pass-calculation) uses only the Python standard library.
+The [nine Python checks](#run-from-the-repository-root) cover close encounters, uncertainty, recovery from measurements and collapse. Three checks run separately. The [lineup](#checking-prescribed-lineups) and [flyby](#checking-the-almost-symmetric-flyby) calculations also use C++. The [seven-pass calculation](../docs/Verification.md#checking-the-seven-pass-calculation) uses only the Python standard library.
 
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.
 
@@ -63,6 +63,28 @@ The checker compares the exact bounds against the [mesh table](../docs/drafts/ex
 | Unequal | 384 | 0.009625 | 0.693473 |
 
 The [mathematical argument](../docs/drafts/exact_words_check.md) explains why these finite checks would control the joins in an infinite sequence. The [fixed-clock draft](../docs/drafts/inertia_alphabet.md) uses the unequal-mass bounds for a second purpose. The checker verifies the timing inequalities and the separation of its three size ranges. Both arguments still need independent review.
+
+## Checking the almost symmetric flyby
+
+Use the same C++17 compiler and GMP libraries as the [lineup calculation](#checking-prescribed-lineups). From the repository root, run
+
+```sh
+python3.12 -I -B \
+  checks/research/verify_isosceles_escape.py
+```
+
+The [checker](research/verify_isosceles_escape.py) verifies the [example’s exact starting data](../docs/AlmostSymmetric.md#an-example-with-exact-starting-data), compares the equations with physical accelerations at 64 states and tests 128 deliberately incorrect signs. It then uses interval bounds for the whole range of squared tilts from zero through one millionth. The proposed collision-free result requires a **nonzero** tilt.
+
+The two runs should give the following results and finish with **ISOSCELES ESCAPE CHECKS PASSED**.
+
+| Precision | Steps | Shape factor below |
+| --- | ---: | ---: |
+| 196 bits | 336 | 3.133 |
+| 224 bits | 464 | 3.085 |
+
+The factor multiplies the absolute tilt parameter to bound the sine of the distance from the isosceles circle during the computed interval. The [argument for the unbounded interval](../docs/drafts/near_isosceles.md#the-infinite-tail) uses a factor of four. Both calculations enclose the same endpoint using different grids and polynomial degrees.
+
+These checks use the same [equations](src/near_isosceles.py) and [error estimates](src/global_variations.hpp). The numerical bounds and the arithmetic for the escape estimates can be repeated. Extending those bounds to all time requires the written proof.
 
 ## Counting distant encounters
 

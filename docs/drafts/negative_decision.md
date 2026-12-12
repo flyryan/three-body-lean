@@ -56,8 +56,7 @@ Take the planar isosceles problem with unit base masses and apex mass $`a`$. Use
  \begin{gathered}
  V(\theta)=\frac1{\sqrt2\cos\theta}
        +\frac{2\sqrt2\,a}{\sqrt{1+(2/a)\sin^2\theta}},\qquad
- v^2+u^2=2V+2hr,\\
- r'=rv,\quad \theta'=u,\quad v'=u^2/2+hr,\quad
+ v^2+u^2=2V+2hr,\\ r'=rv,\quad \theta'=u,\quad v'=u^2/2+hr,\quad
  u'=V_\theta-vu/2 .
  \end{gathered}
  \tag{M2}
@@ -68,8 +67,7 @@ At base collisions use the analytic equations of the isosceles scattering constr
 ```math
  \begin{split}
   r_\sigma&=rv\chi,\quad t_\sigma=r^{3/2}\chi,\quad
-   \theta_\sigma=w,\quad v_\sigma=\sqrt W-\chi v^2/2+2\chi hr,\\
- w_\sigma&=\sin\theta\big(-1+\cos\theta\,(v^2-2hr)/W\big)
+   \theta_\sigma=w,\quad v_\sigma=\sqrt W-\chi v^2/2+2\chi hr,\\ w_\sigma&=\sin\theta\big(-1+\cos\theta\,(v^2-2hr)/W\big)
    +(\cos\theta-w^2/2)W_\theta/W-\chi vw/2 .
  \end{split}
 ```

@@ -41,8 +41,7 @@ At an input use trial bounds $`e_i`$ on the modulus of $`e`$ and put $`n_i=0`$. 
 
 ```math
  \begin{aligned}
- L_{ij}&=b_i(d_j+e_j)+b_j(d_i+e_i)+d_i e_j+d_j e_i+e_i e_j,\\
- e_{ij}&=p_i e_j+p_j e_i+L_{ij},\qquad
+ L_{ij}&=b_i(d_j+e_j)+b_j(d_i+e_i)+d_i e_j+d_j e_i+e_i e_j,\\ e_{ij}&=p_i e_j+p_j e_i+L_{ij},\qquad
  n_{ij}=p_i n_j+p_j n_i+L_{ij}.
  \end{aligned}
 ```
@@ -84,9 +83,7 @@ At a nominal critical point $`s_*`$ let $`g`$ be the radial polynomial, $`k=t_s`
 
 ```math
  \begin{aligned}
- h&=b-\frac{g''_0 b^2}{2L_0},\\
- f_t^{\rm event}&=t+k h+\frac12 k'_0 b^2,\\
- f_d^{\rm event}&=f_d-\frac12 D_0 L_0 b^2 .
+ h&=b-\frac{g''_0 b^2}{2L_0},\\ f_t^{\rm event}&=t+k h+\frac12 k'_0 b^2,\\ f_d^{\rm event}&=f_d-\frac12 D_0 L_0 b^2 .
  \end{aligned}                                                     \tag{RC4}
 ```
 
@@ -113,8 +110,7 @@ The integral remainder for $`g`$ gives $`|h-b|\le\sup|g''|H^2/(2\ell)`$. Hence $
 
 ```math
  \begin{aligned}
- &\sup|k|E+\tfrac12(\sup|k'-k'_0|H^2+|k'_0|J),\\
- &\tfrac12\big(\sup_{u,v}|D(u)g'(v)-D_0L_0|H^2+|D_0L_0|J\big).
+ &\sup|k|E+\tfrac12(\sup|k'-k'_0|H^2+|k'_0|J),\\ &\tfrac12\big(\sup_{u,v}|D(u)g'(v)-D_0L_0|H^2+|D_0L_0|J\big).
  \end{aligned}
 ```
 

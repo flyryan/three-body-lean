@@ -28,8 +28,7 @@ Use the two mass-normalized Jacobi vectors $`X,Y`$ for the pair displacement $`q
 ```math
  \begin{gathered}
  m=m_1+m_2,\quad \alpha=m_1/m,\quad\beta=1-\alpha,\quad
- \mu=m\alpha\beta,\quad \nu=mm_3/(m+m_3),\\
- r=m_3/(m+m_3),\qquad u=\sqrt{\nu/\mu},\qquad c=(\alpha-\beta)u,\qquad
+ \mu=m\alpha\beta,\quad \nu=mm_3/(m+m_3),\\ r=m_3/(m+m_3),\qquad u=\sqrt{\nu/\mu},\qquad c=(\alpha-\beta)u,\qquad
  H=u^3/(1-r),\qquad R=Hr .
  \end{gathered}
 ```
@@ -56,8 +55,7 @@ Use an auxiliary variable $`w`$ taking values $`-\beta u,\alpha u`$ with probabi
 
 ```math
 \begin{split}
-   (D+2)(D-1)U&=-2U/|U|^3+2Hs^4\langle w B/|B|^3\rangle,\\
-   D(D-3)Y&=-2Hs^6\langle B/|B|^3\rangle .
+   (D+2)(D-1)U&=-2U/|U|^3+2Hs^4\langle w B/|B|^3\rangle,\\ D(D-3)Y&=-2Hs^6\langle B/|B|^3\rangle .
 \end{split}                                                        \tag{BI1}
 ```
 
@@ -81,12 +79,8 @@ The independent rows through degree fourteen are
 
 ```math
 \begin{aligned}
- j_3&=2p,\qquad j_6=V-2H/9-2z/5,\qquad j_8=z^2/175,\qquad j_9=-2Hp/27,\\
- 7875j_{10}&=8(25C+z^3),\\
- 32744250 j_{12}&=-606375H(V-2H/9)+1819125Hp^2
-                  +551250D_3-264600Cz+6966z^4,\\
- 91j_{13}&=-4R(5px^2-p-2xy),\\
- 197071875 j_{14}&=590625K-1575000D_3z-22000Cz^2+9704z^5 .
+ j_3&=2p,\qquad j_6=V-2H/9-2z/5,\qquad j_8=z^2/175,\qquad j_9=-2Hp/27,\\ 7875j_{10}&=8(25C+z^3),\\ 32744250 j_{12}&=-606375H(V-2H/9)+1819125Hp^2
+                  +551250D_3-264600Cz+6966z^4,\\ 91j_{13}&=-4R(5px^2-p-2xy),\\ 197071875 j_{14}&=590625K-1575000D_3z-22000Cz^2+9704z^5 .
 \end{aligned}                                                       \tag{BI2}
 ```
 
@@ -108,8 +102,7 @@ For each sign of $`z`$, two necessary equations follow by eliminating $`x^2,c^2`
 
 ```math
 \begin{split}
- (Hu^2-4R)(R+C)(5C-4R)^2-27HRD_3^2&=0,\\
- (Hu^2-3R)(35C^2-20RC-28R^2)-9HRK&=0.
+ (Hu^2-4R)(R+C)(5C-4R)^2-27HRD_3^2&=0,\\ (Hu^2-3R)(35C^2-20RC-28R^2)-9HRK&=0.
 \end{split}                                                        \tag{BI3}
 ```
 

@@ -58,8 +58,7 @@ Write $`N=Y^tY`$, $`\langle A,B\rangle=\operatorname{tr}(A^t B)`$ and $`\|Z\|_B^
 ```math
 \begin{split}
  {\cal A}(Y)-{\cal A}(X)-\tfrac12\langle S(T),N(T)-H(T)\rangle
- =\int_0^T\! \big[&\tfrac12\|\dot Y-Y S C\|_B^2\\
- &+V(N)-V(H)-\langle\nabla V(H),N-H\rangle\big]\,dt .
+ =\int_0^T\! \big[&\tfrac12\|\dot Y-Y S C\|_B^2\\ &+V(N)-V(H)-\langle\nabla V(H),N-H\rangle\big]\,dt .
 \end{split}
 \tag{2}
 ```

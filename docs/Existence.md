@@ -12,17 +12,17 @@ A tempting shortcut is to aim for a succession of thinner triangles and take the
 
 Use the columns $X=(x,y)$ of the [normalized coordinate system](FirstAlignment.md#coordinates). The endpoint is a pair of independent vectors $p,q$. For now replace each factor $1/r$ in the potential by $1/\sqrt{\delta+r^2}$ with $\delta>0$. The force is smooth even when two positions agree. Parameterize the trip on $0\le s\le1$ and minimize over the physical duration $T>0$ as well as the path.
 
-$$
+```math
 A_\delta(X,T)=\frac{K_x+K_y}{T}+T\int_0^1 V_\delta(X(s))\,ds,\qquad
 K_x=\frac12\int_0^1\lVert x'(s)\rVert^2\,ds.
-$$
+```
 
 Here is a detail that matters in the formal proof. The minimizing sequence has good control over positions. We do not have uniform convergence of its derivatives. [Kinetic](../ThreeBody/Kinetic.lean) therefore describes bounds on the kinetic cost by tests involving only positions. For each smooth test path $u$ with the same endpoints the constraints include
 
-$$
+```math
 K_x\ \ge\ K_u-\int_0^1\langle u'',x-u\rangle\,ds+
 \frac12\lVert x(t)-u(t)\rVert^2,\qquad 0\le t\le1 .
-$$
+```
 
 This follows by completing a square and bounding the displacement of $x-u$ by its integrated kinetic energy. The constraints also include a bound on the displacement between any two times. They are closed under uniform convergence. They admit paths smooth on either side of one corner, a fact used below.
 

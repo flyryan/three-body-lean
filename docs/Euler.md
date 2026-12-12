@@ -12,7 +12,7 @@ For a middle mass $m$ between two unit masses, $m=55/4$ is the dividing line. At
 
 ## Precise statement
 
-Work in relative coordinates for three positive masses and $G>0$. Removing the center of mass leaves two vector coordinates, each in $\mathbb R^d$, with $d\ge 2$. Let $X_*$ be a collinear central configuration of unit mass norm. In orthonormal coordinates aligned with it, a configuration is $(x,y)$, with $X_*=(e,0)$ for a unit vector $e$. Write
+Work in relative coordinates for three positive masses and $G>0$. Removing the center of mass leaves two vector coordinates, each in $\mathbb R^d$, with $d\ge 2$. Let $`X_*`$ be a collinear central configuration of unit mass norm. In orthonormal coordinates aligned with it, a configuration is $`(x,y)`$, with $`X_*=(e,0)`$ for a unit vector $e$. Write
 
 $$
 V(x,y)=\sum_i\frac{c_i}{\lVert x+z_i y\rVert},\qquad
@@ -31,9 +31,9 @@ $$
 
 Choose any $T>0$. Among all absolutely continuous paths from $(0,0)$ to $(r(T)e,0)$ with **arbitrary positive duration** $S$, the Euler ray minimizes
 
-$$
+```math
 \mathcal A_h=\int_0^S\left(\frac{\lVert\dot x\rVert^2+\lVert\dot y\rVert^2}{2}+V(x,y)+h\right)\,dt
-$$
+```
 
 **if and only if $8L\le 9U$.** This includes equality. When the inequality is reversed strictly, there is a path of the very same duration $T$ with strictly smaller action.
 
@@ -69,11 +69,11 @@ The choice $3/4$ can be found by using a general coefficient $\alpha$ in place o
 
 Define the position-dependent function
 
-$$
+```math
 S_\epsilon(x,y)=\int_0^{\sqrt{\rho}} 2\sqrt{2h z^2+2U}\,dz.
-$$
+```
 
-Its gradient is $\sqrt{2h\rho+2U}\,(x,\tfrac34 y)/\rho^{3/2}$. Since $P\le\rho^2$,
+Its gradient is $`\sqrt{2h\rho+2U}\,(x,\tfrac34 y)/\rho^{3/2}`$. Since $P\le\rho^2$,
 
 $$
 \frac12\lVert\nabla S_\epsilon\rVert^2
@@ -90,15 +90,15 @@ The essential steps are in [Model](../ThreeBody/Model.lean), [Action](../ThreeBo
 
 Suppose $8L>9U$. Pick $k>0$ so that $\mu=1/4+k^2<2L/(9U)$. Applying the mean value theorem to $r\sqrt r$ on $[0,t]$ gives
 
-$$
+```math
 r(t)^3=\tfrac92\big(U+h\,r(c)\big)t^2\qquad(0<c<t).
-$$
+```
 
 Consequently $L/r(t)^3>\mu/t^2$ for all sufficiently small positive $t$. Choose $0<b<T$ in this range and $a=b\exp(-\pi/k)$. Define
 
-$$
+```math
 f(t)=\sqrt t\,\sin\big(k\log(t/a)\big)\quad(a\le t\le b)
-$$
+```
 
 and extend by zero. It is absolutely continuous and strictly positive in the interior. The derivatives may jump at $a,b$. On the open test interval, $f''=-\mu f/t^2$, so integrating $(ff')'$ gives $\int_a^b f'^2=\int_a^b \mu f^2/t^2$.
 
@@ -111,9 +111,9 @@ $$
 
 Rationalizing the difference gives the **exact** potential change $-u^2 Q(r,u)/2$. At zero displacement, $Q(r,0)=L/r^3$. Compactness of $[a,b]$ and continuity give one $\delta>0$ such that $Q(r(t),\delta f(t))>\mu/t^2$ throughout this interval. The action change is therefore
 
-$$
+```math
 \frac{\delta^2}{2}\int_a^b\big(f'^2-Q(r,\delta f) f^2\big)\,dt < 0.
-$$
+```
 
 This is an actual cheaper path. The compactness step guarantees a suitable amplitude without estimating how large it can be.
 
@@ -152,16 +152,16 @@ $$
 
 The [coordinate proof](../ThreeBody/Coordinates.lean) and the [path transformation](../ThreeBody/Physical.lean) check both directions. [Newton](../ThreeBody/Newton.lean) derives the two gap acceleration equations. [Clock](../ThreeBody/Clock.lean) constructs the ray by inverting the strictly increasing time integral
 
-$$
+```math
 t(s)=\int_0^s\frac{2z^2}{\sqrt{2hz^2+2U}}\,dz,\qquad s=\sqrt{r}.
-$$
+```
 
 At zero energy one can use $r(t)=(9U/2)^{1/3}t^{2/3}$ directly.
 
 For $(m_1,m_2,m_3)=(1,m,1)$ the normalized gaps are $a=b=1/\sqrt 2$. The two coefficients are
 
-$$
+```math
 U=2\sqrt2\,G(m+1/4),\qquad L=2\sqrt2\,G(m+2).
-$$
+```
 
 Thus $8L\le9U$ is equivalent to $m\ge55/4$. For three unit masses $L/U=12/5$, on the strictly unstable side for the action. The ratio $55/4$ appears in [Moeckel's earlier isosceles result](References.md). Questions about priority for broader statements are welcome.

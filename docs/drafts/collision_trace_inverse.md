@@ -15,9 +15,7 @@ Let bodies 1 and 2 collide, with all three masses and $`G`$ positive. Use Jacobi
 ```math
 \begin{gathered}
  x=q_2-q_1,\qquad y=q_3-\frac{m_1q_1+m_2q_2}{m},\qquad
- m=m_1+m_2,\qquad \mu=\frac{m_1m_2}{m},\qquad \nu=\frac{mm_3}{m+m_3},\\
- \alpha=\frac{m_1}{m},\qquad \beta=\frac{m_2}{m},\qquad \kappa=Gm_1m_2,\qquad C_*=Gmm_3,\\
- V(x,y)=-Gm_3\left(\frac{m_1}{|y+\beta x|}+\frac{m_2}{|y-\alpha x|}\right),\qquad
+ m=m_1+m_2,\qquad \mu=\frac{m_1m_2}{m},\qquad \nu=\frac{mm_3}{m+m_3},\\ \alpha=\frac{m_1}{m},\qquad \beta=\frac{m_2}{m},\qquad \kappa=Gm_1m_2,\qquad C_*=Gmm_3,\\ V(x,y)=-Gm_3\left(\frac{m_1}{|y+\beta x|}+\frac{m_2}{|y-\alpha x|}\right),\qquad
  I=\mu|x|^2+\nu|y|^2.
 \end{gathered} \tag{1}
 ```
@@ -115,10 +113,8 @@ Only coefficients of $`h_b`$ through degree eight are needed. In particular the 
 
 ```math
 \begin{aligned}
- q_{-2}&=2\kappa/a,& q_0&=4E+2C_*/Y+2A_0/5,\\
- q_4-[s^4]\mathcal F_0&=-\frac{16}{9}a^2B_0,&
- q_6-[s^6]\mathcal F_{B_0}&=-\frac{20}{11}a^3D_0,\\
- q_7&=-\frac{40}{21}a^2B_1.&&
+ q_{-2}&=2\kappa/a,& q_0&=4E+2C_*/Y+2A_0/5,\\ q_4-[s^4]\mathcal F_0&=-\frac{16}{9}a^2B_0,&
+ q_6-[s^6]\mathcal F_{B_0}&=-\frac{20}{11}a^3D_0,\\ q_7&=-\frac{40}{21}a^2B_1.&&
 \end{aligned} \tag{8}
 ```
 
@@ -215,10 +211,7 @@ comparison gives
 ```math
 \begin{array}{c|l}
  \text{degree in }s & \text{coefficient}\\ \hline
- 2& 2z^2/35\\
- 4&4(-50p+z^3)/225\\
- 6&(-61250l+29400pz+387z^4)/67375\\
- 8&4(-590625k+393750lz+5500pz^2+1213z^5)/2559375 .
+ 2& 2z^2/35\\ 4&4(-50p+z^3)/225\\ 6&(-61250l+29400pz+387z^4)/67375\\ 8&4(-590625k+393750lz+5500pz^2+1213z^5)/2559375 .
 \end{array}
 \tag{11}
 ```

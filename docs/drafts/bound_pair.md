@@ -37,8 +37,7 @@ The origin in this section is the instant of the test. Initial observations carr
 ```math
  \begin{split}
  v&=\sqrt{\dot Y_0^2-2P/W_0}>0,\qquad
- V=|\dot y_0|+P/(v W_0),\qquad q=C d^2/W_0^3,\\
- B_\pm&=B_{*0}\pm qV/v,\qquad B_- - q>L .
+ V=|\dot y_0|+P/(v W_0),\qquad q=C d^2/W_0^3,\\ B_\pm&=B_{*0}\pm qV/v,\qquad B_- - q>L .
  \end{split}
 \tag{AK2}
 ```
@@ -48,8 +47,7 @@ If the two strict tests hold, the motion continues forever, with analytic contin
 ```math
  \begin{split}
     r&\le d,\qquad v\le\dot Y\le |\dot y|\le V,\qquad
-    B_-\le B_*\le B_+,\qquad |b-B_*|\le C d^2/W^3,\\
-    |H-H_0|&\le \tau=\frac{C d^2}{\nu v}
+    B_-\le B_*\le B_+,\qquad |b-B_*|\le C d^2/W^3,\\ |H-H_0|&\le \tau=\frac{C d^2}{\nu v}
            \left(\frac{3}{2W_0^2}+\frac{ad}{W_0^3}\right),
                  \qquad H=y\times\dot y .
  \end{split}
@@ -155,9 +153,7 @@ These hypotheses exclude circular and radial degeneracies. Put
 
 ```math
  \begin{split}
- F_0&=2Gm_k d,\qquad W_b=Gm_k c\sqrt{2\mu/L},\\
- N(b)&=\sqrt p\,(2b/c)^{3/2},\qquad N'_*=(3/c)\sqrt{2p(B_++q)/c},\\
- C_\ell&=\frac{2d W_b}{c e_*}+
+ F_0&=2Gm_k d,\qquad W_b=Gm_k c\sqrt{2\mu/L},\\ N(b)&=\sqrt p\,(2b/c)^{3/2},\qquad N'_*=(3/c)\sqrt{2p(B_++q)/c},\\ C_\ell&=\frac{2d W_b}{c e_*}+
         (1+1/e_*)\left(\frac{dF_0}{\sqrt{p a_*}}+\frac{W_b}{2L}\right).
  \end{split}
 ```
@@ -202,8 +198,7 @@ Invert $`u-e\sin u=\ell\bmod 2\pi`$ on $`[0,2\pi]`$ by interval bisection, since
 
 ```math
  \begin{split}
- x&=a_o\big((\cos u-e)e_1+\sqrt{1-e^2}\sin u\,e_2\big),\\
- \dot x&=\frac{\sqrt{p a_o}}{r}\big(-\sin u\,e_1+
+ x&=a_o\big((\cos u-e)e_1+\sqrt{1-e^2}\sin u\,e_2\big),\\ \dot x&=\frac{\sqrt{p a_o}}{r}\big(-\sin u\,e_1+
                                 \sqrt{1-e^2}\cos u\,e_2\big).
  \end{split}                                                     \tag{AK9}
 ```
@@ -217,8 +212,7 @@ The escape and phase tests (`bound_pair.py`) and distant readout (`kepler_tail.p
 ```math
  \begin{gathered}
  m=(1,2,3),\quad G=1/3,\quad x_0=(1,0,0),\quad
- \dot x_0=(1/2,1,0),\\
- y_0=2^D(3,4,12)/13,\qquad
+ \dot x_0=(1/2,1,0),\\ y_0=2^D(3,4,12)/13,\qquad
  \dot y_0=(1,2,2)/10 .
  \end{gathered}
 ```

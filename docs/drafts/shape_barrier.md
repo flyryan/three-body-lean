@@ -48,8 +48,7 @@ In reversing the direction the left side changes sign. This measures the radial 
 Choose $`0<a<\sigma_{\rm eq}`$. Get a lower bound $`L>\kappa`$ on $`\mathcal U`$ for the shell $`\sigma\le a`$. Suppose the terminal data imply $`d\le d_0<L`$ there, for instance by bounding $`d_0`$ by the **terminal** normalized potential. Along the entire arc $`d`$ cannot exceed its terminal bound. A line-up, including a binary, requires travel in the shell from $`a`$ to zero and then from zero up to at least $`\min(a,\sigma_{\rm end})`$. The map $`\sigma`$ is 1-Lipschitz for shape length, by the norm of the cofactor of $`Y`$ in the plane or by the exterior product rule on the unit sphere. Thus a necessary condition for any line-up is
 
 ```math
-  \sqrt{d_0}-\sqrt\kappa\ \ge\
-       \tfrac12\big(a+\min(a,\sigma_{\rm end})\big)\sqrt{L-d_0}.
+  \sqrt{d_0}-\sqrt\kappa\ \ge\ \tfrac12\big(a+\min(a,\sigma_{\rm end})\big)\sqrt{L-d_0}.
  \tag{S2}
 ```
 

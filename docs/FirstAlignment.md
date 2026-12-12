@@ -52,11 +52,11 @@ The common pole at the initial collision is excluded when discussing intersectio
 
 Write $X=(x,y)$ for the two mass-normalized Jacobi columns. In the equal-mass units used in the code,
 
-$$
+```math
 V(X)=\frac{1}{\lVert x+\sqrt3\,y\rVert}
 +\frac{1}{\lVert x-\sqrt3\,y\rVert}
 +\frac{1}{2\lVert x\rVert}.
-$$
+```
 
 These are the conventions of [`Euler.symmetric`](../ThreeBody/Parabolic.lean) at $m=1$ and $g=1$. Each of the three linear combinations represents a specified pair. The time unit sets the gravitational coupling to $G=1/\sqrt{2}$.
 
@@ -91,9 +91,9 @@ is $-\lVert q-(t-a)Rq\rVert^2-(t-a)^2q^\top L_Xq$. Moving $a$ to either endpoint
 
 Now compare two motions $X,Y$ over the same time interval. Define
 
-$$
+```math
 G=4D_Y-3D_X-\operatorname{tr}(R\,Y^\top Y).
-$$
+```
 
 The [derivative calculation](../ThreeBody/Comparison.lean) gives
 

@@ -47,10 +47,8 @@ There is also a quantitative version. For an equilateral limit put $`d=2`$ and t
 ```math
   \begin{aligned}
        |\det D_\xi p_j(\xi)| &\sim C_\pm(\xi)|j|^\nu,\qquad
-                                      0<C_\pm(\xi)<\infty,\\
-   \text{equilateral:}\quad
-         \nu&=\sqrt{1+8\lambda_1/\kappa}+\sqrt{1+8\lambda_2/\kappa},\\
-   \text{Euler:}\quad
+                                      0<C_\pm(\xi)<\infty,\\ \text{equilateral:}\quad
+         \nu&=\sqrt{1+8\lambda_1/\kappa}+\sqrt{1+8\lambda_2/\kappa},\\ \text{Euler:}\quad
          \nu&=\sqrt{9+16\lambda/U_*}.
   \end{aligned}                                                 \tag{AU2}
 ```
@@ -82,10 +80,8 @@ The shape metric is $`|dz|^2/D^2`$. With primes in $`\tau`$ the equations are
 ```math
  \begin{split}
     r'&=rv,\qquad b'=-vb/2,\qquad
-    \alpha'=b-\operatorname{Im}(\bar z w)/D,\\
-    v'&=(b^2+|w|^2/D^2)/2+hr,\qquad
-             v^2+b^2+|w|^2/D^2=2V(z)+2hr,\\
-    w'&=2\bar z w^2/D+D^2\nabla_z V-(v/2+2i b)w .
+    \alpha'=b-\operatorname{Im}(\bar z w)/D,\\ v'&=(b^2+|w|^2/D^2)/2+hr,\qquad
+             v^2+b^2+|w|^2/D^2=2V(z)+2hr,\\ w'&=2\bar z w^2/D+D^2\nabla_z V-(v/2+2i b)w .
  \end{split}
 \tag{AU4}
 ```
@@ -141,8 +137,7 @@ Take $`u''=a u/q`$ with $`u\sim t^p`$ at zero, $`p=(1+\sqrt{1+8a})/2=2\gamma`$. 
 
 ```math
  Y=\begin{pmatrix}
- \Delta^2+3\Delta+6a\cos t & 2\sin t(3\cos t+2\Delta)\\
- 6a\sin t & 2q(3(\cos t+1)+\Delta)
+ \Delta^2+3\Delta+6a\cos t & 2\sin t(3\cos t+2\Delta)\\ 6a\sin t & 2q(3(\cos t+1)+\Delta)
  \end{pmatrix}\binom{u}{u'} .                                    \tag{AU7}
 ```
 
@@ -218,8 +213,7 @@ We give the limiting linear estimate used on each long interval of length $`l`$.
 ```math
  \begin{array}{c|cc}
              &\sigma_-&\sigma_+\\ \hline
-    \text{equilateral}&\gamma_1+\gamma_2&\gamma_1+\gamma_2-1\\
-    \text{Euler}&\gamma&\gamma-1/2 .
+    \text{equilateral}&\gamma_1+\gamma_2&\gamma_1+\gamma_2-1\\ \text{Euler}&\gamma&\gamma-1/2 .
  \end{array}                                                   \tag{AU11}
 ```
 
@@ -284,9 +278,7 @@ For reproducibility, regard $`z,w`$ as real two-vectors where convenient. Write 
 
 ```math
  \begin{split}
- B_i&=(1-k_i+2a_i\cdot z)z-D a_i,\qquad F=\sum c_i d_i^{-3}B_i,\\
- 1-d_i^{-3}&=(d_i^2-1)(d_i^2+d_i+1)/(d_i^3(d_i+1)),\\
- DF&=\sum c_i d_i^{-3}\left[(1-k_i+2a_i\cdot z)\mathrm{Id}
+ B_i&=(1-k_i+2a_i\cdot z)z-D a_i,\qquad F=\sum c_i d_i^{-3}B_i,\\ 1-d_i^{-3}&=(d_i^2-1)(d_i^2+d_i+1)/(d_i^3(d_i+1)),\\ DF&=\sum c_i d_i^{-3}\left[(1-k_i+2a_i\cdot z)\mathrm{Id}
        +2(za_i^t-a_i z^t)+3B_iB_i^t/(DA_i)\right].
  \end{split}
 ```
@@ -316,8 +308,7 @@ Indeed the off-diagonal block of the symmetric part after dividing by $`g`$ is $
  \begin{split}
  g\bigg(&\frac{\|DF-F_0\|_F}{\sqrt K}
   +\frac{2|w|^2}{\sqrt K}\left(\frac1D+\frac{2|z|^2}{D^2}\right)
-  +\frac{4|z||w|}D+2|w|\|d\sqrt P\|\bigg)\\
- &+\|dg\|\big(\sqrt K |w|+|F|+2|z||w|^2/D+2\sqrt P |w|\big).
+  +\frac{4|z||w|}D+2|w|\|d\sqrt P\|\bigg)\\ &+\|dg\|\big(\sqrt K |w|+|F|+2|z||w|^2/D+2\sqrt P |w|\big).
  \end{split}
 ```
 

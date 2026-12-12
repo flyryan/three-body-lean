@@ -108,8 +108,7 @@ Use the integral equations (R7) with these fixed boundary terms. Their contracti
 
 ```math
  \begin{split}
- I_T(\eta,\alpha)&=u_{\rm in}(\eta,k_d e^{-T})-u(0),\\
- B_T(\eta,\alpha)&=b_{\rm fin},\qquad
+ I_T(\eta,\alpha)&=u_{\rm in}(\eta,k_d e^{-T})-u(0),\\ B_T(\eta,\alpha)&=b_{\rm fin},\qquad
  A_T(\eta,\alpha)= e^{T/4}a_{\rm fin}.
  \end{split}
 ```
@@ -128,9 +127,7 @@ We spell out the uniform estimates used for counting zeros. Denote the local sta
 ```math
  \begin{split}
  I_T&=i(\eta)+O(e^{-cT}),\qquad
-       i(\eta)=u_{\rm in}(\eta,0)-\mathcal S(Y_{\rm in}(\eta,0)),\\
- B_T&=B(\alpha)+O(e^{-cT}),\\
- A_T&=C(\eta,\alpha)\cos(\beta T)+
+       i(\eta)=u_{\rm in}(\eta,0)-\mathcal S(Y_{\rm in}(\eta,0)),\\ B_T&=B(\alpha)+O(e^{-cT}),\\ A_T&=C(\eta,\alpha)\cos(\beta T)+
             F(\eta,\alpha)\sin(\beta T)+O(e^{-cT}).
  \end{split}                                                       \tag{U4}
 ```

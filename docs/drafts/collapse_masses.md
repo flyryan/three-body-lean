@@ -74,8 +74,7 @@ Suppose $`3a=2b`$, $`A\ne0`$. Set $`l=a/2=(\sqrt{337}-5)/52`$, so $`26l^2+5l-3=0
 
 ```math
  \begin{array}{ll}
-    f_6=cX+dN^2,& f_7=jYN,\\
-    f_8=k_0+kX^2+hXN^2,& f_9=YN(pX+tN^2).
+    f_6=cX+dN^2,& f_7=jYN,\\ f_8=k_0+kX^2+hXN^2,& f_9=YN(pX+tN^2).
  \end{array}                                                        \tag{Z1}
 ```
 
@@ -84,10 +83,7 @@ Here the constants depend only on $`l`$. For convenient exact sign checks the ne
 ```math
 \begin{split}
  c&=(494312l+392028)/654264,\quad d=3Q/8,\quad
- j=(18013l+8895)/9243,\\
- k&=(31728791413933900l-84365126284122996)/58740701964399936,\\
- dp-tc&=(37659911970400l+108768331780599)/229905590613660>0,\\
- \frac{hc}{kd}-1&=(8319749057012276l+3077193056474445)/
+ j=(18013l+8895)/9243,\\ k&=(31728791413933900l-84365126284122996)/58740701964399936,\\ dp-tc&=(37659911970400l+108768331780599)/229905590613660>0,\\ \frac{hc}{kd}-1&=(8319749057012276l+3077193056474445)/
                                  1146708977363073>1 .
 \end{split}
 ```
@@ -102,9 +98,7 @@ Let $`q=1/3`$, $`H=[r]F`$, $`U=A^2`$, $`P=XA^3`$. Brackets mean the coefficient 
 
 ```math
 \begin{split}
- [r^{3/2}]F &=35P/48,\\
- [r^2]F &=-3(439P^2/U+8HU-83U^2)/640,\\
- [r^{5/2}]F &=-7P(3604P^2/U^2+133H-788U)/2880 .
+ [r^{3/2}]F &=35P/48,\\ [r^2]F &=-3(439P^2/U+8HU-83U^2)/640,\\ [r^{5/2}]F &=-7P(3604P^2/U^2+133H-788U)/2880 .
 \end{split}                                                         \tag{Z2}
 ```
 
@@ -128,9 +122,7 @@ We record an elementary bound for the exponent. Place the three masses $`A,m,B`$
 
 ```math
 \begin{split}
- B(1+3x+3x^2)&=A x^3(x^2+3x+3)+m(x^3-1)(x+1)^2,\\
- \mu&=m+A-B(x^{-2}-(x+1)^{-2}),\\
- \mu+\lambda&=A+m+(m+B)/x^3+(A+B)/(x+1)^3 .
+ B(1+3x+3x^2)&=A x^3(x^2+3x+3)+m(x^3-1)(x+1)^2,\\ \mu&=m+A-B(x^{-2}-(x+1)^{-2}),\\ \mu+\lambda&=A+m+(m+B)/x^3+(A+B)/(x+1)^3 .
 \end{split}
 ```
 
@@ -139,8 +131,7 @@ Eliminate $`B`$ to obtain
 ```math
 \begin{split}
  \tfrac12(3x^2+3x+1)(8\mu-\lambda)
- &=\frac{A(x-1)^2(2x^2+5x+2)}{(x+1)^2}\\
- &\quad+\frac{m(x^2+4x+2)(2x^3+x^2+2x+2)}{x^2(x+1)}>0 .
+ &=\frac{A(x-1)^2(2x^2+5x+2)}{(x+1)^2}\\ &\quad+\frac{m(x^2+4x+2)(2x^3+x^2+2x+2)}{x^2(x+1)}>0 .
 \end{split}
 ```
 
@@ -180,10 +171,7 @@ Here is an explicit monotonicity check, so no root choice for the mass ratios is
 ```math
  \frac{\nu_3^2}{\nu_2^3}=\frac{u P^2}{Q R},
  \quad\begin{aligned}
- P&=t(u^3+11u^2+37u+35)+5u^3+55u^2+205u+259,\\
- Q&=4u^2+30u+56-t(u^2+6u+7),\\
- R&=t^2(u^5+16u^4+98u^3+284u^2+385u+196)\\
-  &\quad-t(4u^5+58u^4+318u^3+810u^2+938u+392)
+ P&=t(u^3+11u^2+37u+35)+5u^3+55u^2+205u+259,\\ Q&=4u^2+30u+56-t(u^2+6u+7),\\ R&=t^2(u^5+16u^4+98u^3+284u^2+385u+196)\\ &\quad-t(4u^5+58u^4+318u^3+810u^2+938u+392)
               +16u^2+112u+196.
  \end{aligned}                                                     \tag{Z4}
 ```
@@ -204,8 +192,7 @@ and endpoint values
 
 ```math
 \begin{split}
- H(0)&=4(2u+7)^2(15u^3+150u^2+490u+518),\\
- H(8)&=4u^2(12u^4+186u^3+1078u^2+2779u+2702).
+ H(0)&=4(2u+7)^2(15u^3+150u^2+490u+518),\\ H(8)&=4u^2(12u^4+186u^3+1078u^2+2779u+2702).
 \end{split}
 ```
 

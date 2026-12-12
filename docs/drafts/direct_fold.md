@@ -47,8 +47,7 @@ For an equilateral placement the two extremes agree with $`E_*`$. These are exac
 
 ```math
  \begin{gathered}
- g=\frac{1+r}{1-r},\qquad p=\frac{Lg-1}{Lg+1},\qquad W=L\sqrt{Bg},\\
- \Delta=\frac{27}{32}\frac{(1-p^2)^3}{(1-3p^2/4+p^3/4)^2}
+ g=\frac{1+r}{1-r},\qquad p=\frac{Lg-1}{Lg+1},\qquad W=L\sqrt{Bg},\\ \Delta=\frac{27}{32}\frac{(1-p^2)^3}{(1-3p^2/4+p^3/4)^2}
                        \frac{27W}{(2+W)^3}.
  \end{gathered}
 ```
@@ -150,8 +149,7 @@ Here $`1`$ in a matrix formula denotes the identity. The following system holds 
 ```math
  \begin{aligned}
    u M'&=\mathcal D_t B_x,&
-   \mathcal D_t C&=\operatorname{sym}(C G_x^{-1}),\\
-   B_x'&=3\mathcal C_t M,&
+   \mathcal D_t C&=\operatorname{sym}(C G_x^{-1}),\\ B_x'&=3\mathcal C_t M,&
    \mathcal C_t N&=\sum_i U_i(n_i^t N n_i)n_i n_i^t .
  \end{aligned}                                                   \tag{AO7}
 ```
@@ -267,8 +265,7 @@ In the [direct fold solver](../../checks/src/direct_fold.py) the initial search 
 
 ```math
  0\le e_1-E_*\le\max\left\{
-   (e_0-e_1)\frac{u_1-u_2}{u_0-u_1},\
-   (e_2-e_1)\frac{u_0-u_1}{u_1-u_2}\right\}.
+   (e_0-e_1)\frac{u_1-u_2}{u_0-u_1},\ (e_2-e_1)\frac{u_0-u_1}{u_1-u_2}\right\}.
 ```
 
 Indeed each secant continued across the opposite interval lies below the convex graph there. A separate proof covers the whole duration box for the velocity, with (AO10) giving an additional enclosure. To locate a crossing we require strict opposite inequalities at its two ends.

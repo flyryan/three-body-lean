@@ -61,8 +61,7 @@ $`\alpha\beta=-2B(0)/9`$. We seek a convergent pair of odd power series $`(x,p)`
 ```math
  \begin{array}{c|c|c|c}
     &z_1&z_2&x_{\rm lin}\\ \hline
- \alpha<\beta&a e^{-\alpha s}&b e^{-\beta s}&z_1+z_2\\
- \alpha=\beta&(b+as)e^{-\alpha s}&(a/\epsilon)e^{-\alpha s}&z_1
+ \alpha<\beta&a e^{-\alpha s}&b e^{-\beta s}&z_1+z_2\\ \alpha=\beta&(b+as)e^{-\alpha s}&(a/\epsilon)e^{-\alpha s}&z_1
  \end{array}
  \qquad \epsilon=1/24 .
 ```
@@ -73,8 +72,7 @@ For rigor take the norm given by the sum of absolute coefficients weighted by $`
 
 ```math
      C=\begin{cases}
-          1/(2\alpha(3\alpha-\beta)),&\alpha<\beta,\\
-          24,&\alpha=\beta.
+          1/(2\alpha(3\alpha-\beta)),&\alpha<\beta,\\ 24,&\alpha=\beta.
         \end{cases}
 ```
 

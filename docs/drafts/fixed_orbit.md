@@ -29,8 +29,7 @@ Use the two ordinary central coordinates at each interior site, and the radial v
 
 ```math
  \begin{split}
-    v(c_i)-Q_{\rm ret}(\alpha(c_{i-1}),\beta(c_i)+2\pi n_{i-1}),\\
-    u(c_i)-P(\alpha(c_i),\beta(c_{i+1})+2\pi n_i).
+    v(c_i)-Q_{\rm ret}(\alpha(c_{i-1}),\beta(c_i)+2\pi n_{i-1}),\\ u(c_i)-P(\alpha(c_i),\beta(c_{i+1})+2\pi n_i).
  \end{split}                                                    \tag{AJ1}
 ```
 

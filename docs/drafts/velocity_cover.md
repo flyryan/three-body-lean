@@ -19,8 +19,7 @@ Here is a fixed positive-energy example with three different masses. Set
 
 ```math
  \begin{split}
-  (m_0,m_1,m_2)&=(1,101/100,51/50),\qquad G=h=1,\\
-  (q_0,q_1,q_2)&=((0,0),(1,0),(49/100,1/20)).
+  (m_0,m_1,m_2)&=(1,101/100,51/50),\qquad G=h=1,\\ (q_0,q_1,q_2)&=((0,0),(1,0),(49/100,1/20)).
  \end{split}
 ```
 
@@ -69,10 +68,8 @@ Then $`|D-1|\le \rho\delta/W_*<0.01`$ and $`0\le\psi(D)\le(D-1)^2`$ by Taylor's 
 ```math
  \begin{split}
  V-\kappa&=\sqrt{W_*D/M}
-        \left(\sum w_i\psi(u_i)-W_*\psi(D)\right)\\
- &\ge\sqrt{(W_*-\rho\delta)/M}\,
-       \max\left(0,\min_i w_i\,(V_e-3)-\rho^2\delta^2/W_*\right),\\
- V_e&\ge (1+\rho)^{-1/2}+2(1-\rho/2)^{-1/2}.
+        \left(\sum w_i\psi(u_i)-W_*\psi(D)\right)\\ &\ge\sqrt{(W_*-\rho\delta)/M}\,
+       \max\left(0,\min_i w_i\,(V_e-3)-\rho^2\delta^2/W_*\right),\\ V_e&\ge (1+\rho)^{-1/2}+2(1-\rho/2)^{-1/2}.
  \end{split}                                                      \tag{S13}
 ```
 
@@ -119,8 +116,7 @@ Take $`P=W_{12}-n W_3/a`$ on either hemisphere. A reflection takes both $`a`$ an
  \begin{gathered}
     M_k\ge 2\sqrt{2\kappa},\qquad
     |P|^2\le8(V-\kappa)/a^2,\qquad
-    (n-p)\cdot P\ge0,\\
-  (n-\tilde n)\cdot(P-\tilde P+C_0(n-\tilde n))\ge0,\qquad
+    (n-p)\cdot P\ge0,\\ (n-\tilde n)\cdot(P-\tilde P+C_0(n-\tilde n))\ge0,\qquad
       C_0=\frac{3(V_{\max}-\kappa)}{a_{\min}^2\sqrt{2\kappa}} .
  \end{gathered}                                                     \tag{S14}
 ```
@@ -151,8 +147,7 @@ The cover code (`velocity_cover.cpp`) uses (S5) in reverse with $`u=(2(d+k))^{-1
 ```math
  \begin{split}
      S_\xi&=-u W,\qquad
-     W_\xi=u\big[(n\cdot g+|W|^2)S-(g,0)\big]+W/2,\\
-     d_\xi&=-|W|^2/8,\qquad k_\xi=-k .
+     W_\xi=u\big[(n\cdot g+|W|^2)S-(g,0)\big]+W/2,\\ d_\xi&=-|W|^2/8,\qquad k_\xi=-k .
  \end{split}
 ```
 

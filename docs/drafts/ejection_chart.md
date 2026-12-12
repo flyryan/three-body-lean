@@ -59,10 +59,8 @@ With $`dt=r^{3/2}d\tau`$, write $`W=dS/d\tau`$, $`u=1/(\sqrt r\,\dot r)`$, $`k=h
 ```math
 \begin{split}
  S'&=uW,\qquad
- W'=u\bigl((g,0)-(\langle n,g\rangle+|W|^2)S\bigr)-W/2,\\
- u'&=-u^3(|W|^2/8+k),\qquad
- D_i'=-\tfrac12D_i^3\langle\beta_i,S'_{12}\rangle,\\
- k'&=k,\qquad b'=u-3b/2 .
+ W'=u\bigl((g,0)-(\langle n,g\rangle+|W|^2)S\bigr)-W/2,\\ u'&=-u^3(|W|^2/8+k),\qquad
+ D_i'=-\tfrac12D_i^3\langle\beta_i,S'_{12}\rangle,\\ k'&=k,\qquad b'=u-3b/2 .
 \end{split}                                                     \tag{S5}
 ```
 

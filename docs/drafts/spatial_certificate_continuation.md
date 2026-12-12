@@ -40,8 +40,7 @@ those open sets, respectively, choose the following circle representatives:
 
 ```math
  \begin{array}{ll}
- u_1=\sqrt{(r+Z)/2},&u_2=(X-iY)/(2u_1),\\
- u_2=\sqrt{(r-Z)/2},&u_1=(X+iY)/(2u_2).
+ u_1=\sqrt{(r+Z)/2},&u_2=(X-iY)/(2u_1),\\ u_2=\sqrt{(r-Z)/2},&u_1=(X+iY)/(2u_2).
  \end{array}
 ```
 

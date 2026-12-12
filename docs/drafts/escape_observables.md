@@ -33,9 +33,7 @@ At that pair's own binary use the regular exterior formula. At a binary involvin
 
 ```math
  \begin{split}
-     \| X(s)-sV_\infty\|&\le3R_0+C_V s^{2/3},\\
-     |b_i(s)-B_i|&\le C_B/R(s),\\
-     \|V_\infty\|^2/2 &= E+\sum_i B_i.
+     \| X(s)-sV_\infty\|&\le3R_0+C_V s^{2/3},\\ |b_i(s)-B_i|&\le C_B/R(s),\\ \|V_\infty\|^2/2 &= E+\sum_i B_i.
  \end{split}
 \tag{AH1}
 ```
@@ -65,11 +63,8 @@ Write $`\mu_i,\nu_i`$ for the inner and outer reduced masses, $`c_i=Gm_jm_k`$ fo
 ```math
  \begin{split}
    A&=\kappa^{1/3},\qquad d=(8\sqrt{\max(\mu_+,\nu_+)})^{-1},
-             \qquad a=dA/2,\\
-   C_0&=(2\sum c_i/a)^{1/2},\\
-   C_1&=C_0+\frac{3\sqrt{\nu_+} G M_t}{2(6d A)^2},\qquad
-   C_2=\max\{C_1,3C_0+(4/3)\sqrt{\mu_+}a\},\\
-   C_V&=3C_2+2\sqrt{\mu_+}a .
+             \qquad a=dA/2,\\ C_0&=(2\sum c_i/a)^{1/2},\\ C_1&=C_0+\frac{3\sqrt{\nu_+} G M_t}{2(6d A)^2},\qquad
+   C_2=\max\{C_1,3C_0+(4/3)\sqrt{\mu_+}a\},\\ C_V&=3C_2+2\sqrt{\mu_+}a .
  \end{split}
 ```
 
@@ -171,8 +166,7 @@ These are exact alternatives. In descriptions using real input names, strictly p
 At $`E\ge0`$ start the estimate at the minimum time $`t_*`$ of AG, or at any certified later time. With $`R_0=M\le R(0)`$, a dyadic elapsed time greater than
 
 ```math
-        \max\left\{6R(0)/\delta,\ (2 C_V/\delta)^3,\
-                            (C_B/(A\delta))^{3/2}\right\}
+        \max\left\{6R(0)/\delta,\ (2 C_V/\delta)^3,\ (C_B/(A\delta))^{3/2}\right\}
 ```
 
 makes each tail error less than $`\delta`$. One can use an **ordinary fixed query time** larger than this bound plus the upper bound in (AG5). Compute $`t_*`$ separately and divide the centered positions at the query by elapsed time from $`t_*`$. There is no need to start a new ordinary integration at the minimum itself. At this observation $`b_i`$ is computable with the same bit order. When a pair is very close use its exterior formula. For the other two pairs one may either allow the small bound $`c_i/r_i`$ as an error, choosing the horizon larger by a fixed factor, or use the ordinary expression when separated from every binary. Specifically, a hierarchy test at $`dR`$ with overlapping thresholds $`dR/2,dR`$ suffices. All pairs not selected have $`b_i\le 2c_+/(dR)`$. The exterior observation is regular and has the cubic clock modulus with the scale loss in AA. All divisions, products and the uncertainty in $`t_*`$ can be accommodated with $`O(n+B_{\rm init}+\log(2+1/M))`$ internal readout places by (AA2). Theorem AF now gives (AH2).

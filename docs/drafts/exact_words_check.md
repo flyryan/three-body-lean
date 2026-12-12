@@ -35,9 +35,7 @@ Here $`\omega`$ is a parameter width in the proof. The sum $`M`$ of masses equal
 
 ```math
  \begin{split}
- L&=j^2(1+10^{-18}/4),\\
- q_1&=(0,0),\qquad q_2=(L,0),\\
- q_3&=L\left(\tfrac12+10^{-30},
+ L&=j^2(1+10^{-18}/4),\\ q_1&=(0,0),\qquad q_2=(L,0),\\ q_3&=L\left(\tfrac12+10^{-30},
          \frac{\lfloor\sqrt{3\cdot10^{80}}\rfloor}{2\cdot10^{40}}\right).
  \end{split}                                                    \tag{AW1}
 ```
@@ -81,11 +79,8 @@ Use the following polynomial system, with the last variable accumulating elapsed
 
 ```math
 \begin{split}
- n' &=w,\qquad g=-2\sum k_i d_i^3\beta_i,\\
- w' &=g-(n\cdot g+w\cdot w)n-vw/2-2b\, n\times w,\\
- v' &=(b^2-a^2)/2+w\cdot w/8,\qquad
- a'=va/2,\quad b'=-vb/2,\\
- d_i'&=-d_i^3(\beta_i\cdot w)/2,\qquad t'=a^3 .
+ n' &=w,\qquad g=-2\sum k_i d_i^3\beta_i,\\ w' &=g-(n\cdot g+w\cdot w)n-vw/2-2b\, n\times w,\\ v' &=(b^2-a^2)/2+w\cdot w/8,\qquad
+ a'=va/2,\quad b'=-vb/2,\\ d_i'&=-d_i^3(\beta_i\cdot w)/2,\qquad t'=a^3 .
 \end{split}                                                     \tag{AW2}
 ```
 
@@ -107,8 +102,7 @@ At $`v=0`$ take $`z=(n_1-p_1,n_2-p_2,w_1,w_2)`$. Work in the northern hemisphere
 ```math
  \begin{split}
  n_3&=\sqrt{1-n_1^2-n_2^2},\qquad
- w_3=-(n_1w_1+n_2w_2)/n_3,\\
- F&=2V-w\cdot w/4,\qquad
+ w_3=-(n_1w_1+n_2w_2)/n_3,\\ F&=2V-w\cdot w/4,\qquad
  b=s\sqrt{(F+\sqrt{F^2-4j^2})/2},\qquad a=j/|b| .
  \end{split}                                                   \tag{AW3}
 ```
@@ -143,8 +137,7 @@ The [rational centers](../../checks/research/lineup_centers.json) are read as un
 At the two candidate line-ups take the residual
 
 ```math
- \Phi_i=\left(n_{3,L},n_{3,R},a_L-a_R,\
-             [C,n_L-n_R],v_L+v_R,\ [n_L,w_L]+[n_R,w_R]\right),   \tag{AW5}
+ \Phi_i=\left(n_{3,L},n_{3,R},a_L-a_R,\ [C,n_L-n_R],v_L+v_R,\ [n_L,w_L]+[n_R,w_R]\right),   \tag{AW5}
 ```
 
 where $`[u,v]=u_1 v_2-u_2 v_1`$ and $`C`$ is the nominal final shape of either half. The dot product of the two-coordinate projection of the shape with that of $`C`$ is verified positive at both ends. Thus (AW5) at zero matches the first two coordinates on the unit circle. The energy and signs match the remaining normal speed. In fact after the physical reversal and reflection the second leg has the same signed spin as the first, and the two terminal $`w_3`$ before those operations are both negative. This verifies all four reduced state coordinates on the line and the two equations putting the endpoints on it.
@@ -159,7 +152,7 @@ For each signed letter the checker gives a real invertible six by six matrix $`B
 
 The six normalized coordinates at this site have modulus at most one. The incoming amplitudes from the neighboring sites can be arbitrary complex numbers with modulus at most four, in their actual units. This is the part of the check that allows independent choices of the other letters.
 
-We give the details of the enclosure. Constants and guesses are rational or enclosed using integer square roots. Scaled integers in the polynomial work represent multiples of $`2^{-b_*}`$ with $`b_*`$ the specified precision. The [driver](../../checks/src/lineup.py), [complex comparison](../../checks/src/lineup.hpp), [polynomial arithmetic](../../checks/src/global_taylor.cpp) and differentiation rules (`global_variations.hpp`) give the implementation.
+We give the details of the enclosure. Constants and guesses are rational or enclosed using integer square roots. Scaled integers in the polynomial work represent multiples of $`2^{-b_*}`$ with $`b_*`$ the specified precision. The [driver](../../checks/src/lineup.py), [complex comparison](../../checks/src/lineup.hpp), [polynomial arithmetic](../../checks/src/global_taylor.cpp) and [differentiation rules](../../checks/src/global_variations.hpp) give the implementation.
 
 ### Fixed nominal length
 
@@ -253,8 +246,7 @@ Write $`\delta=10^{-9}`$. Use a bar for the shape and momentum coordinate $`b`$ 
 ```math
  \begin{gathered}
  \|D\|_\infty <5\cdot10^{25},\quad
- \left|\bar b-b_0+\delta^2/8\right|<10^{-8}\delta^2,\\
- \left\|D\big(\bar n_{12}-p_{12}-H_+^x\alpha_0\big)\right\|_\infty<2.9,
+ \left|\bar b-b_0+\delta^2/8\right|<10^{-8}\delta^2,\\ \left\|D\big(\bar n_{12}-p_{12}-H_+^x\alpha_0\big)\right\|_\infty<2.9,
  \qquad |z|_\infty\le 2\cdot10^{-21}.
  \end{gathered}
 \tag{AW8}
@@ -266,8 +258,7 @@ For clarity we verify the small-time analytic estimates that let us impose the p
 
 ```math
  \begin{split}
- \|n_{12}(\tau)-n_{12}(0)\|_\infty&\le 4d\delta,\\
- |b(\tau)-b_0+\tau^2/8|&<10^{-7}\delta^2 .
+ \|n_{12}(\tau)-n_{12}(0)\|_\infty&\le 4d\delta,\\ |b(\tau)-b_0+\tau^2/8|&<10^{-7}\delta^2 .
  \end{split}
 \tag{AW9}
 ```

@@ -19,8 +19,7 @@ Use Euclidean three-space or a fixed plane. Take masses and $`G`$ in any fixed c
 
 ```math
  \begin{split}
- \Gamma&=H E_-^{3/2},\\
- B&=2+\left\lceil\log_2\left(2+H+\max_i(|q_i(0)|+|\dot q_i(0)|)
+ \Gamma&=H E_-^{3/2},\\ B&=2+\left\lceil\log_2\left(2+H+\max_i(|q_i(0)|+|\dot q_i(0)|)
        +1/\min_{i<j}r_{ij}(0)+1/\min_{0\le t\le H}R(t)\right)\right\rceil .
  \end{split}                                                    \tag{AA1}
 ```
@@ -80,8 +79,7 @@ We shall construct steps with a scale $`V>0`$ satisfying $`V^2\ge1/R_0`$ up to c
 ```math
  \begin{gathered}
      cS\le\Delta t\le CS,\qquad R\asymp R_0,\qquad
-     |I'|\lesssim R_0 V,\\
-     I''+4E_- =4E_++2U\ \gtrsim V^2
+     |I'|\lesssim R_0 V,\\ I''+4E_- =4E_++2U\ \gtrsim V^2
                     \quad\text{almost everywhere}.
  \end{gathered}
 \tag{AA3}
@@ -159,9 +157,7 @@ We use the spatial Kustaanheimo–Stiefel equations in the following form. In an
 ```math
  \begin{split}
  u_s&=w,\qquad w_s=h u/(2\mu)+r L(u)^t f/2,\qquad
- h_s=2\mu L(u)w\cdot f,\\
- y_s&=r\dot y,\qquad (\dot y)_s=r\ddot y,\qquad t_s=r,\\
-       2|w|^2&=p+h r/\mu .
+ h_s=2\mu L(u)w\cdot f,\\ y_s&=r\dot y,\qquad (\dot y)_s=r\ddot y,\qquad t_s=r,\\ 2|w|^2&=p+h r/\mu .
  \end{split}                                                     \tag{AA9}
 ```
 
@@ -200,9 +196,7 @@ Use inner units $`b`$ in (AA9), write $`\eta=b h`$ for the scaled inner energy a
 ```math
  \begin{split}
  u_\theta&=w/\omega,\qquad
- w_\theta=-\omega u+(b/R_0)^2\rho L(u)^tF/(2\omega),\\
- \eta_\theta&=2\mu (b/R_0)^2 L(u)w\cdot F/\omega,\\
- Y_\theta&=d v\rho/\omega,\qquad
+ w_\theta=-\omega u+(b/R_0)^2\rho L(u)^tF/(2\omega),\\ \eta_\theta&=2\mu (b/R_0)^2 L(u)w\cdot F/\omega,\\ Y_\theta&=d v\rho/\omega,\qquad
  v_\theta=d A_y\rho/(\omega R_0 V^2),\qquad
  \tau_\theta=d\rho/\omega .
  \end{split}                                                      \tag{AA11}

@@ -117,8 +117,7 @@ Here $`V(0)`$ means the potential at $`\theta=0`$. At $`\tau=T`$ the checks give
 
 ```math
  \begin{split}
- 1.8\theta^2+.35w^2&\le W\le3.2\theta^2+.65w^2,\\
- W'&=(.3-v/2)w^2+.3\theta V_\theta+.0375\theta^2w^2\le-W/3 .
+ 1.8\theta^2+.35w^2&\le W\le3.2\theta^2+.65w^2,\\ W'&=(.3-v/2)w^2+.3\theta V_\theta+.0375\theta^2w^2\le-W/3 .
  \end{split}
 ```
 

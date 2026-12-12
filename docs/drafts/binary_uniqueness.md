@@ -38,9 +38,7 @@ We may order the pair to make $`x_1>0`$, allowing $`c`$ of either sign. Define
 ```math
 \begin{split}
  a&=x_1-x_0>0,\qquad b=x_1+x_0>0,\qquad
- A=a^2,\quad B=b^2,\quad S=A+B<4,\\
- L&=c/(a\zeta),\qquad Z=1/r>1,\qquad t=r/\zeta^2>0,\qquad J=t+A L^2,\\
- R_0&=Hr/\zeta^3=2/(75ab),\qquad \zeta^{-2}=tZ.
+ A=a^2,\quad B=b^2,\quad S=A+B<4,\\ L&=c/(a\zeta),\qquad Z=1/r>1,\qquad t=r/\zeta^2>0,\qquad J=t+A L^2,\\ R_0&=Hr/\zeta^3=2/(75ab),\qquad \zeta^{-2}=tZ.
 \end{split}
 ```
 
@@ -58,8 +56,7 @@ Equality of $`j_{13}`$ gives $`x_1y_1-x_0y_0=(5/2)p_0(x_1^2-x_0^2)`$. Therefore 
 ```math
  \begin{split}
  p_i&=\zeta^{3/2}\sqrt{ab}\,P,\qquad
- y_i=\zeta^{3/2}\sqrt{ab}\big((5/2)P x_i+Q x_{1-i}\big),\\
- V_i&=\zeta^3\big(ab W+(-1)^i(2/5)tZ\big).
+ y_i=\zeta^{3/2}\sqrt{ab}\big((5/2)P x_i+Q x_{1-i}\big),\\ V_i&=\zeta^3\big(ab W+(-1)^i(2/5)tZ\big).
  \end{split}                                                        \tag{BU2}
 ```
 
@@ -75,8 +72,7 @@ It is even in every nonzero term used here. Replace $`\zeta^{-2}`$ by $`t Z`$. C
 
 ```math
 \begin{split}
-  88 Z &=96-72S+A L(300-125 A-375 B),\\
-  (13125S-22500)J&=1008+(6000-5000A-2500S)L .
+  88 Z &=96-72S+A L(300-125 A-375 B),\\ (13125S-22500)J&=1008+(6000-5000A-2500S)L .
 \end{split}                                                         \tag{BU3}
 ```
 
@@ -158,8 +154,7 @@ the polynomial $`-w^3g F`$ after this substitution has **120 strictly positive**
 
 ```math
  \begin{gathered}
- X=A(1+|L|),\qquad U=\frac{|L|}{1+|L|},\qquad h=1-U,\\
- A=Xh,\quad L=\sigma U/h,\quad S=Xh+B,\qquad
+ X=A(1+|L|),\qquad U=\frac{|L|}{1+|L|},\qquad h=1-U,\\ A=Xh,\quad L=\sigma U/h,\quad S=Xh+B,\qquad
  N=1008h+(6000-5000Xh-2500S)\sigma U,\qquad J=N/(dh).
  \end{gathered}
 ```

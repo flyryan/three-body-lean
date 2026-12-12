@@ -28,7 +28,7 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 
 ## Exact lineups and close approaches
 
-* [AV · Can every prescribed sequence of lineups occur?](exact_syzygies.md) — Matching one crossing at a time and keeping the joins free of extra crossings.
+* [AV · Can every prescribed sequence of lineups occur?](exact_syzygies.md) — Matching one crossing at a time, keeping the joins free of extra crossings and fixing the starting triangle.
 * [AW · Prescribed lineups from one fixed triangle](exact_words_check.md) — A computer-assisted argument for two choices of masses and angular momentum.
 * [AU · Limits of close passes with small angular momentum](spin_matching.md) — Which outgoing motions can approach the same incoming collision at fixed energy and orientation?
 * [AR · Rotation at zero angular momentum](geometric_phase.md) — How two choices near an equilateral shape can change a later direction in space.
@@ -69,7 +69,7 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 
 ## Escape and long-term predictions
 
-* [AY · Almost isosceles motion with an escaping body](near_isosceles.md) — A proposed counterexample to Question 3. Bounded motion remains a separate problem.
+* [AY · Almost isosceles motion with an escaping body](near_isosceles.md) — A proposed counterexample to Question 3, including exact rational starting data. Bounded motion remains a separate problem.
 * [W · Sending a target to infinity](distant_targets.md) — What happens to the best launch as the destination recedes at positive energy?
 * [Computing a launch for a distant target](distant_computation.md) — The case in which the separation of two bodies has a finite limit.
 * [X · A second mass threshold at zero energy](zero_boundary.md) — Why the set of limiting launch rules may be a point, an interval or a disk.

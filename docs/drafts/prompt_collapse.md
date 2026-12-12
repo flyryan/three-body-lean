@@ -48,8 +48,7 @@ Use the same orthonormal Jacobi axes throughout. Up to the first alignment this 
 
 ```math
  \begin{aligned}
- a_i&=m_jm_k/W,\quad k_i=P_m|b_i|^2/2,\\
- f_i&=(P_m/2)(b_{i1}^2-b_{i2}^2,\,2b_{i1}b_{i2},\,0),\quad
+ a_i&=m_jm_k/W,\quad k_i=P_m|b_i|^2/2,\\ f_i&=(P_m/2)(b_{i1}^2-b_{i2}^2,\,2b_{i1}b_{i2},\,0),\quad
  \Lambda=\lambda_{\max}\Big(\sum_i a_i f_i f_i^t\Big).
  \end{aligned}
 ```
@@ -58,8 +57,7 @@ The hypotheses are
 
 ```math
 \begin{gathered}
- V_0=R_0U_0/\kappa\le1.012,\quad s_0\le0.117,\quad p_3\ge0.997,\\
- \max k_i\le1.06,\quad\Lambda\le0.534,\qquad
+ V_0=R_0U_0/\kappa\le1.012,\quad s_0\le0.117,\quad p_3\ge0.997,\\ \max k_i\le1.06,\quad\Lambda\le0.534,\qquad
  V=RU/\kappa\ge1.12\quad\text{when }\sigma\le1/4 .
 \end{gathered}
 \tag{AP1}
@@ -102,8 +100,7 @@ In incoming time set $`x=HR/\kappa`$, $`z=-\sqrt R\,\dot R/\sqrt\kappa`$, $`D=x+
 ```math
  \begin{aligned}
   B_0&=\|w\|^2/2=V-D,\quad
-  x'=-zx,\quad z'=x-B_0,\quad D'=-z B_0,\\
-  \xi'&=x^{3/2},\qquad |s'|\le\sqrt{2B_0}.
+  x'=-zx,\quad z'=x-B_0,\quad D'=-z B_0,\\ \xi'&=x^{3/2},\qquad |s'|\le\sqrt{2B_0}.
  \end{aligned}
 \tag{AP3}
 ```
@@ -115,8 +112,7 @@ Here is a useful strengthening of the delay estimate. If $`x<1`$ and a later inc
 ```math
  \begin{aligned}
     \xi_{\rm remaining}&\ge \frac{\pi b}{\sqrt2}-F_b(x)
-                      \ \ge \frac{\pi}{\sqrt2}-F_1(x),\\
-    F_b(x)&=\int_0^x \sqrt{\frac{y}{2(b-y)}}\,dy
+                      \ \ge \frac{\pi}{\sqrt2}-F_1(x),\\ F_b(x)&=\int_0^x \sqrt{\frac{y}{2(b-y)}}\,dy
         =\frac{b}{\sqrt2}
            \left(\arcsin\sqrt{x/b}-\sqrt{(x/b)(1-x/b)}\right).
  \end{aligned}                                                      \tag{AP4}
@@ -127,8 +123,7 @@ One may truncate at the upper endpoint and then take the limit. Consequently, an
 On any final nonincreasing leg one has $`D\ge1`$. If at its start $`\sigma\ge1/4`$, $`x\le X<1`$, $`D\le A<1.12`$, a necessary condition for a line-up is
 
 ```math
-                  \sqrt A-1\ \ge\
-                     \tfrac14\sqrt{(1-X)(1.12-A)} .               \tag{AP5}
+                  \sqrt A-1\ \ge\ \tfrac14\sqrt{(1-X)(1.12-A)} .               \tag{AP5}
 ```
 
 This is (S2) applied with the two traversals of the quarter-area shell. The same inequality at nonnegative energy holds with $`X=0`$ and $`D`$ replaced by the corresponding normalized $`d`$ of (S1). It is violated for $`A=1.012`$ and $`X=0`$. This proves the nonnegative-energy assertion by the direct theorem.

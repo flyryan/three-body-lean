@@ -1,4 +1,4 @@
-"""Compile the lineup checker in a temporary directory and encode its input."""
+"""Compile the lineup and flyby checker in a temporary directory and encode its input."""
 
 import os
 import shlex
@@ -32,7 +32,7 @@ def _backend():
     if build.returncode:
         directory.cleanup()
         raise RuntimeError(
-            "The lineup check requires C++17 and GMP with gmpxx.\n" + build.stderr
+            "The lineup and flyby checks require C++17 and GMP with gmpxx.\n" + build.stderr
         )
     return directory, exe
 

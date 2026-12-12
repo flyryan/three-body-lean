@@ -71,8 +71,7 @@ since $`|D|<3hT_0/2`$ by (E1) and $`1\le u\le4/3`$. Thus $`R(u)-R(v)\ge3hT_0(v-u
 At a prescribed rational $`u`$, if $`R(u)`$ is enclosed in $`[l,r]`$, every possible matching $`u_*`$ satisfies
 
 ```math
- u+\min(0,l)/(3hT_0)\ \le u_*\le\
- u+\max(0,r)/(3hT_0).
+ u+\min(0,l)/(3hT_0)\ \le u_*\le\ u+\max(0,r)/(3hT_0).
  \tag{E3}
 ```
 

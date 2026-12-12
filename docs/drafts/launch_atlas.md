@@ -49,8 +49,7 @@ It vanishes at $`z=w=0`$ for every sufficiently small $`k`$.
 Use the two matrices
 
 ```math
- R_\pm=-\tfrac14\mathrm{Id}\ \pm\
- \sqrt{\tfrac1{16}\mathrm{Id}+4u_0^2(\mathrm{Id}-pp^t)H}.
+ R_\pm=-\tfrac14\mathrm{Id}\ \pm\ \sqrt{\tfrac1{16}\mathrm{Id}+4u_0^2(\mathrm{Id}-pp^t)H}.
 ```
 
 The square root is the positive spectral one. Both matrices are self-adjoint in the $`H`$ inner product. The eigenvalues of $`R_+`$ are positive, those of $`R_-`$ negative. The square root needs no eigenvector choices even at equal masses. For the matrix $`C`$ under the root one can use
@@ -67,8 +66,7 @@ For a prescribed disk displacement $`z_0`$ at $`s=0`$ iterate the equations
 
 ```math
  \begin{split}
- \mathcal Y(s)&=\int_{-\infty}^s e^{R_-(s-v)}g(x(v),y(v),k_0e^v)\,dv,\\
- \mathcal X(s)&=e^{R_+s}(z_0-\mathcal Y(0))
+ \mathcal Y(s)&=\int_{-\infty}^s e^{R_-(s-v)}g(x(v),y(v),k_0e^v)\,dv,\\ \mathcal X(s)&=e^{R_+s}(z_0-\mathcal Y(0))
       -\int_s^0 e^{R_+(s-v)}f(x(v),y(v),k_0e^v)\,dv .
  \end{split}                                                     \tag{S9}
 ```

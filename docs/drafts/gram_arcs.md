@@ -121,9 +121,7 @@ Write $`W_T(H_0,H_1)`$ for the joint value and $`w(z)=W_1(zH_0,zH_1)`$. The posi
 
 ```math
  \begin{split}
-    z&=T^{-4/3},\qquad W_T=T^{1/3}w(z),\\
-    D(T)&=\int_0^T(2K-U)\,dt=2z^{3/4}w'(z),\\
-    E(T)&=\tfrac{\sqrt z}{3}(4zw'(z)-w(z)).
+    z&=T^{-4/3},\qquad W_T=T^{1/3}w(z),\\ D(T)&=\int_0^T(2K-U)\,dt=2z^{3/4}w'(z),\\ E(T)&=\tfrac{\sqrt z}{3}(4zw'(z)-w(z)).
  \end{split}
 ```
 

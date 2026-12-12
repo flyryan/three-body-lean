@@ -31,10 +31,8 @@ Retain the units and variables $`P,K,\eta`$ of (AE10). Use a second scale $`L`$ 
 
 ```math
  \begin{split}
- L &= \frac{\kappa}{R}+\frac{P+E}{2}+\frac{D^2+|J|^2}{R^2},\\
- d\Sigma&=\frac{\kappa}{RK}\sqrt{L/K}\,d\eta
-       =\frac1{2\pi}\frac{\sqrt L}{R}(1+U/K)\,dt,\\
- \zeta&=\eta+\sinh\Sigma .
+ L &= \frac{\kappa}{R}+\frac{P+E}{2}+\frac{D^2+|J|^2}{R^2},\\ d\Sigma&=\frac{\kappa}{RK}\sqrt{L/K}\,d\eta
+       =\frac1{2\pi}\frac{\sqrt L}{R}(1+U/K)\,dt,\\ \zeta&=\eta+\sinh\Sigma .
  \end{split}
 \tag{AL1}
 ```
@@ -45,8 +43,7 @@ The notation $`J`$ is for the conserved angular momentum, $`D=\dot I/2`$, $`E`$ 
 
 ```math
  \boxed{\displaystyle
- B_i+\log(2+\zeta(H))\ \asymp\
- B_i+\log(2+H)+\mathcal T(H).}                                 \tag{AL2}
+ B_i+\log(2+\zeta(H))\ \asymp\ B_i+\log(2+H)+\mathcal T(H).}                                 \tag{AL2}
 ```
 
 As in AA the constants are uniform on a fixed compact positive mass and gravity range. The physical position and extremum queries, and the compressed description of AA, have polynomial work and linear input precision in
@@ -178,8 +175,7 @@ For the linear input precision, the positive-energy scales here and in AA are co
 For clarity take fixed $`E<0`$ and $`J\ne0`$. On a given solution choose a large threshold in (AI1) for the outer distance $`\rho`$ of the unique distant body, with the pair selection unambiguous throughout the high region. Let $`L_j`$ be the durations of the maximal high intervals cut to $`[0,H]`$, and $`T_c`$ the total duration of the rest. Then, with constants now allowed to depend on the fixed starting data,
 
 ```math
- \log(2+H)+\mathcal T(H)\ \asymp\
-          \log(2+H)+T_c+\sum_j\log(1+L_j).                    \tag{AL10}
+ \log(2+H)+\mathcal T(H)\ \asymp\ \log(2+H)+T_c+\sum_j\log(1+L_j).                    \tag{AL10}
 ```
 
 The logarithmic charge concerns an entire excursion, however many revolutions the pair makes during it.
@@ -197,9 +193,7 @@ Suppose (AK2) holds at time zero with $`E<0`$. Use the notation of AK for $`Y_0,
 ```math
  \begin{split}
  r_0&=\sqrt\nu\,Y_0,\quad A=\sqrt{2\mu c d},\quad
- F=(\sqrt\nu V+A/r_0)^2,\\
- K_+&=|E|+\kappa/r_0+F,\qquad L_+=3\kappa/(2r_0)+F,\\
- a&=\max(0,\nu Y_0 V+A-D(0)),\qquad b=\nu V^2+2|E| .
+ F=(\sqrt\nu V+A/r_0)^2,\\ K_+&=|E|+\kappa/r_0+F,\qquad L_+=3\kappa/(2r_0)+F,\\ a&=\max(0,\nu Y_0 V+A-D(0)),\qquad b=\nu V^2+2|E| .
  \end{split}
 ```
 
@@ -208,8 +202,7 @@ Then $`K\le K_+`$ and $`L\le L_+`$ by the same four-component product inequality
 ```math
  \begin{split}
  \frac{|E|^{3/2}H}{2\pi\kappa}\le\eta(H)
-    &\le\frac{\sqrt{K_+}}{2\pi\kappa}[(K_++b)H+a],\\
- \Sigma(H)&\le\frac{\sqrt{L_+}}{2\pi\sqrt\nu}
+    &\le\frac{\sqrt{K_+}}{2\pi\kappa}[(K_++b)H+a],\\ \Sigma(H)&\le\frac{\sqrt{L_+}}{2\pi\sqrt\nu}
   \left[\left(1+\frac b{|E|}\right)
         \frac{\log(1+\lambda H/Y_0)}{\lambda}
             +\frac a{|E|Y_0}\right].

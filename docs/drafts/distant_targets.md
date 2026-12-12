@@ -80,8 +80,7 @@ For two full-rank rays from the **same initial Gram**, write $`P_X=X^{-1}\dot X`
 
 ```math
  \begin{aligned}
-  \mathcal B &= \operatorname{tr}\big((P_X-P_Y)(H_X-H_Y)\big),\\
-  \dot{\mathcal B}
+  \mathcal B &= \operatorname{tr}\big((P_X-P_Y)(H_X-H_Y)\big),\\ \dot{\mathcal B}
     &=\operatorname{tr}\big((P_X-P_Y)^2(H_X+H_Y)\big)
      -\operatorname{tr}\big((L_X-L_Y)(H_X-H_Y)\big)\ \ge0.
  \end{aligned}
@@ -141,8 +140,7 @@ $`t\le\min(T_n,A\nu_n^{-3})`$, with the latter cutoff infinite at $`\nu_n=0`$, (
 ```math
  \begin{gathered}
      \ddot x=-kx/r^3+f,\qquad |f|\le C r/t^3,\qquad
-         |\dot x|\le C(1+r^{-1/2}),\\
-     |\dot\ell|\le C_A t^{-5/3},\qquad
+         |\dot x|\le C(1+r^{-1/2}),\\ |\dot\ell|\le C_A t^{-5/3},\qquad
      |\dot{\mathbf e}|\le C_A t^{-5/3},\qquad
      \frac{x}{r}\cdot\mathbf e=\ell^2/(kr)-1 .
  \end{gathered}
@@ -180,8 +178,7 @@ at a fixed noncollinear start is strictly increasing. Here each angle is assigne
 ```math
  \begin{gathered}
     r=\beta t^{2/3}+O(1),\quad \dot r=\tfrac23\beta t^{-1/3}+O(t^{-1}),
-     \quad |y|=vt+O(\log t),\quad (|y|)^{\displaystyle\cdot}=v+O(t^{-1}),\\
-    (H_X)_{12}/t^{5/3}\to \beta v\cos\theta_\infty,\qquad
+     \quad |y|=vt+O(\log t),\quad (|y|)^{\displaystyle\cdot}=v+O(t^{-1}),\\ (H_X)_{12}/t^{5/3}\to \beta v\cos\theta_\infty,\qquad
     (P_X)_{12}t^{5/3}\to-\frac{\ell_\infty}{\beta v\sin\theta_\infty}.
  \end{gathered}
 ```

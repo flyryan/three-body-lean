@@ -28,10 +28,8 @@ In this section $`K`$ is a scale, not the kinetic energy. From initial readings 
 
 ```math
  \begin{split}
- d\eta&=\sqrt K\,(K+U)\,dt,\\
- d\sigma&=\left(\frac1{RK}+
-             \left(\frac{P-E}{K}\right)^{3/2}\right)d\eta,\\
- \xi&=\eta+\sinh\sigma .
+ d\eta&=\sqrt K\,(K+U)\,dt,\\ d\sigma&=\left(\frac1{RK}+
+             \left(\frac{P-E}{K}\right)^{3/2}\right)d\eta,\\ \xi&=\eta+\sinh\sigma .
  \end{split}
 \tag{AE2}
 ```
@@ -66,8 +64,7 @@ This is unconditional on ordinary initial data. No lower bound on angular moment
 
 ```math
  \begin{split}
-   B_i+\log(2+\xi(H))&\asymp B_i+\sigma(H),\\
-   B+\Gamma&\lesssim B_i+\sigma(H)\lesssim (1+\Gamma) B ,
+   B_i+\log(2+\xi(H))&\asymp B_i+\sigma(H),\\ B+\Gamma&\lesssim B_i+\sigma(H)\lesssim (1+\Gamma) B ,
 
  \end{split}
 \tag{AE5}
@@ -84,8 +81,7 @@ The scalar $`D`$ extends continuously across a binary. In mass Jacobi coordinate
 On ordinary intervals the formulas imply
 
 ```math
- \frac{d\sigma}{dt}\ \ge\
-       \max\left\{\frac{\sqrt K}{R},\ (P-E)^{3/2}\right\},
+ \frac{d\sigma}{dt}\ \ge\ \max\left\{\frac{\sqrt K}{R},\ (P-E)^{3/2}\right\},
  \qquad
  \left|\frac{d\log R}{dt}\right|\le \frac{\sqrt K}{R},
  \qquad \frac{\sqrt K}{R}\ge R^{-3/2}.
@@ -203,8 +199,7 @@ The numerical size of (AE3) depends on the units used. A useful convention is to
 ```math
  \begin{split}
     P&=(E^2+\kappa^2/R^2)^{1/2},\qquad
-    K=P+(D^2+|J|^2)/R^2,\\
-    d\eta&=\frac{\sqrt K(K+U)}{2\pi\kappa}\,dt,\qquad
+    K=P+(D^2+|J|^2)/R^2,\\ d\eta&=\frac{\sqrt K(K+U)}{2\pi\kappa}\,dt,\qquad
     d\sigma=\left(\frac{\kappa}{RK}
            +\left(\frac{P-E}{K}\right)^{3/2}\right)d\eta,\qquad
     \xi=\eta+\sinh\sigma .

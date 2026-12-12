@@ -63,7 +63,7 @@ The number 13.75 [already appears in the symmetric problem](docs/References.md#t
 
 **These five proposals need independent review.** The links separate the mathematical arguments from the calculations you can repeat.
 
-* **[Can we prescribe every lineup?](docs/LineupSequences.md)** Each time the bodies line up, write down which one is in the middle. For equal or nearly equal masses, a draft proposes that any sequence can occur exactly as written, with no extra lineups. The motion is planar with negative energy and small nonzero angular momentum. A [second argument for two systems](docs/LineupSequences.md#could-we-keep-the-starting-triangle-fixed) even keeps the starting positions fixed. Both address the first part of [Moeckel and Montgomery’s Question 4](https://arxiv.org/pdf/1412.2263#page=17).
+* **[Can we prescribe every lineup?](docs/LineupSequences.md)** Each time the bodies line up, write down which one is in the middle. For equal or nearly equal masses, a draft proposes that any sequence can occur exactly as written, with no extra lineups. The motion is planar with negative energy and small nonzero angular momentum. The [fixed-position proposal](docs/LineupSequences.md#could-we-keep-the-starting-triangle-fixed) gives at least two launches per future sequence in a specified energy range. This addresses the first part of [Moeckel and Montgomery’s Question 4](https://arxiv.org/pdf/1412.2263#page=17).
 * **[Can a triangle stay almost symmetric forever?](docs/AlmostSymmetric.md)** A proposed counterexample to [Question 3](docs/References.md#almost-isosceles-motion) starts with three unequal sides. The shape stays arbitrarily close to isosceles as one body flies past the other two and escapes. The case where all three stay bounded remains open here.
 * **[How many launches lead to collapse?](docs/NegativeEnergy.md)** For some triangles, two possible arrival times appear to merge into one as energy decreases. Below that point the draft predicts no direct collapse. The [calculation for masses 8, 9 and 10](checks/README.md#negative-energy) finds two distinct times even when the triangle starts by shrinking in both cases.
 * **[How far ahead can we predict?](docs/Prediction.md)** One proposed method crosses many revolutions of a tight pair in one calculation. In two [reproducible examples](checks/README.md#counting-distant-encounters), it counts 699,970,842,190 approaches of that pair without listing each one. Both require a very distant third body.
@@ -91,7 +91,7 @@ cd three-body-lean
 
 The [verification script](verify.sh) builds the library and replays all **142 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **254 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
-The [calculation guide](checks/README.md) covers nine Python checks, a [separate lineup check](checks/README.md#checking-prescribed-lineups) that also uses C++, and a [seven-pass check](docs/data/check_readings.py) that uses only the Python standard library.
+The [calculation guide](checks/README.md) covers nine Python checks, two checks for [lineups](checks/README.md#checking-prescribed-lineups) and [flybys](checks/README.md#checking-the-almost-symmetric-flyby) that also use C++, and a [seven-pass check](docs/data/check_readings.py) that uses only the Python standard library.
 
 ## All findings
 
@@ -159,6 +159,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Draft.** For bodies [released from rest](docs/References.md#a-distinct-initial-condition) at fixed energy, the first lineup with its size retained would determine the starting triangle.
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.
+* **Computer-assisted draft.** An [example with exact fractional starting data](docs/AlmostSymmetric.md#an-example-with-exact-starting-data) starts on a line and then has three unequal sides. The draft bounds the shape’s distance from the isosceles circle by 0.00046°. [Two grids](checks/README.md#checking-the-almost-symmetric-flyby) check the flyby. A separate argument covers the rest of time.
 * **Draft.** For equal masses, negative energy and zero angular momentum, [a family of flybys](docs/AlmostSymmetric.md) could stay as close as desired to one particular isosceles shape circle for all time. The third body escapes in both directions of time.
 
 [First lineups and releases from rest](docs/drafts/README.md#starting-velocities-and-first-lineups)
@@ -169,6 +170,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <summary><strong>Exact sequences of lineups and motion near total collision</strong> · Drafts and calculation checks</summary>
 
 * **Draft.** In a range of masses including equal masses, [any prescribed sequence of middle bodies](docs/LineupSequences.md) would be possible under the stated energy and angular momentum conditions. For repeating sequences the resulting motion would return up to a rotation, possibly after two repetitions.
+* **Draft.** Pick [any starting triangle](docs/drafts/exact_syzygies.md#prescribing-the-starting-positions-as-well) with equal or nearly equal masses. For energies strictly between the minimum direct-collapse energy and zero, and sufficiently small nonzero angular momentum, at least two distinct launches would give the same prescribed future sequence.
 * **Computer-assisted draft.** In [two specific systems](docs/LineupSequences.md#could-we-keep-the-starting-triangle-fixed), changing only the starting velocities would let us choose the entire future lineup sequence. The [lineup check](checks/README.md#checking-prescribed-lineups) tests six local cases per system. The argument joining them into an infinite motion needs independent review.
 * **Draft.** A [close pass with small angular momentum](docs/drafts/spin_matching.md) could join an incoming collapse to different outgoing motions in the limit. The proposed construction keeps the energy and limiting labeled shape and orientation fixed.
 * **Draft.** In a [family with split masses](docs/drafts/geometric_phase.md), different paths through shape changes can turn the triangle in physical space even at zero total angular momentum.

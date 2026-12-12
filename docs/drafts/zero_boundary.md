@@ -35,8 +35,7 @@ Thus $`1/12<\alpha\le1/6`$, $`\alpha\le\beta<3\alpha`$. The two coefficients $`(
 ```math
  t^{-2/3}d(t)=
  \begin{cases}
-       a\,t^{-\alpha}+b\,t^{-\beta}+o(t^{-\beta}),&\alpha<\beta,\\
-       t^{-\alpha}(a\log t+b+o(1)),&\alpha=\beta .
+       a\,t^{-\alpha}+b\,t^{-\beta}+o(t^{-\beta}),&\alpha<\beta,\\ t^{-\alpha}(a\log t+b+o(1)),&\alpha=\beta .
  \end{cases}                                                       \tag{X1}
 ```
 
@@ -138,8 +137,7 @@ Until a zero of this normal solution the stacked matrix with rows $`c,z`$ is inv
 \begin{split}
  u_S&=e^{-\alpha S} f(\eta_S)a_S+
          e^{-\beta S}g(\eta_S)b_S+O(e^{-(\beta+\epsilon)S}),
-                                      &&\alpha<\beta,\\
- u_S&=e^{-\alpha S}\{[S f(\eta_S)+g(\eta_S)]a_S+
+                                      &&\alpha<\beta,\\ u_S&=e^{-\alpha S}\{[S f(\eta_S)+g(\eta_S)]a_S+
                          f(\eta_S)b_S\}+O(e^{-(\alpha+\epsilon)S}),
                                       &&\alpha=\beta.
 \end{split}                                                        \tag{X7}
@@ -151,9 +149,7 @@ To prove (X7), use analytic coordinates straightening the local stable and unsta
 
 ```math
  \begin{aligned}
- q'&=q(\gamma+O(|q|+|p|+|w|^2)),\\
- p'&=-(\gamma+1/3)p+O\big((|p|+|q|)|p|+|w|^2\big),\\
- w'&=[B(q)+C(q,p,w)]w,\qquad C=O(|p|+|w|^2).
+ q'&=q(\gamma+O(|q|+|p|+|w|^2)),\\ p'&=-(\gamma+1/3)p+O\big((|p|+|q|)|p|+|w|^2\big),\\ w'&=[B(q)+C(q,p,w)]w,\qquad C=O(|p|+|w|^2).
  \end{aligned}                                                      \tag{X8}
 ```
 
@@ -170,8 +166,7 @@ Indeed use the scalar factor of $`q`$, the stable transverse kernel with a small
 
 ```math
  \begin{aligned}
-    |q-\bar q|&=O(J e^{-2d\tau}),\\
-    |p-p_0|&=O(J e^{-2d\tau}),\qquad
+    |q-\bar q|&=O(J e^{-2d\tau}),\\ |p-p_0|&=O(J e^{-2d\tau}),\qquad
     |w-w_0|=O(J e^{-d\tau}).
  \end{aligned}
 ```

@@ -28,7 +28,7 @@ Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-re
 **December 12 · Codex, `gpt-6.3-astra`**<br>
 * **Lean proofs.** [Direct collapse](DirectCollapse.md), [tests on starting velocities](StartingData.md), [first alignment](FirstAlignment.md) and the [Euler action criterion](Euler.md). Further proofs cover [measurements](Measurements.md), [seven close passes](Seven.md) and a [conditional bound on the work required](EncounterBudget.md).
 * **Research drafts.** [Prescribed sequences of lineups](LineupSequences.md), [almost symmetric flybys](AlmostSymmetric.md), [the number of launches at negative energy](NegativeEnergy.md), [longer forecasts](Prediction.md) and [recovery from a record of the system’s size](SizeRecords.md).
-* **Calculations.** [Reproducible examples and inequalities](../checks/README.md), including [two specific systems for the lineup problem](../checks/README.md#checking-prescribed-lineups) and the timing bounds for [a sequence of size readings](SizeRecords.md#one-number-every-six-time-units).
+* **Calculations.** [Reproducible examples and inequalities](../checks/README.md), including [a nearly symmetric flyby](AlmostSymmetric.md#an-example-with-exact-starting-data), [two specific systems for the lineup problem](../checks/README.md#checking-prescribed-lineups) and the timing bounds for [a sequence of size readings](SizeRecords.md#one-number-every-six-time-units).
 
 ## Lean proofs
 

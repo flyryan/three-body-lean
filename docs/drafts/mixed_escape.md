@@ -121,8 +121,7 @@ Use $`Q_0=\max(|q_0|,|q_\infty|)`$ and $`R_0=z_0(|r_0|+3L_0)`$ so that $`|q|\le 
 
 ```math
  \begin{split}
- D_o&=A Q_0^2+B_2R_0^2+3A^2p_0^2|q_\infty|+B_2 Q_0 R_0,\\
- D_i&=z_0\big(Ap_0^2+B_2 z_0^2 Q_0^2+z_0(L_0+2z_0D_o)\big).
+ D_o&=A Q_0^2+B_2R_0^2+3A^2p_0^2|q_\infty|+B_2 Q_0 R_0,\\ D_i&=z_0\big(Ap_0^2+B_2 z_0^2 Q_0^2+z_0(L_0+2z_0D_o)\big).
  \end{split}
 ```
 
@@ -160,8 +159,7 @@ The last column comes from a separate initial-value check. It integrates rescale
 ```math
  \begin{split}
  L''+\tfrac13 L'-\tfrac29 L
-      &=-G p_m f(L)+Gm_2 z^2[f(N-bzL)-f(N+azL)],\\
- N''+N'&=-G(p_m+m_2)z^3[b f(N+azL)+a f(N-bzL)] .
+      &=-G p_m f(L)+Gm_2 z^2[f(N-bzL)-f(N+azL)],\\ N''+N'&=-G(p_m+m_2)z^3[b f(N+azL)+a f(N-bzL)] .
  \end{split}
 ```
 

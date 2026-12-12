@@ -51,8 +51,7 @@ An enclosure $`I_2`$ for $`u_2(\widehat\tau)`$, enlarged on both sides by $`(L/m
 **Closest distance.** Over the entire certified bracket,
 
 ```math
- \frac{a^2}{1+(L/m)^2}\ \le\
- \min_\tau |q_2(\tau)-q_1(\tau)|\ \le\ a^2.
+ \frac{a^2}{1+(L/m)^2}\ \le\ \min_\tau |q_2(\tau)-q_1(\tau)|\ \le\ a^2.
 ```
 
 The upper bound is the section value. For every $`\tau`$ in the bracket,
@@ -91,8 +90,7 @@ Then $`x=(-a^2,0)`$, and for small $`|a|`$, the exterior distances are $`R-\beta
 ```math
 \begin{aligned}
  A_2&=\frac{1}{8\mu}+\frac{a^4}{8\nu R^2},&
- A_1&=\frac{a^3 J}{2\nu R^2},\\
- A_0&=-\kappa+a^2\left(\frac{J^2}{2\nu R^2}-\frac{c_1}{R-\beta a^2}
+ A_1&=\frac{a^3 J}{2\nu R^2},\\ A_0&=-\kappa+a^2\left(\frac{J^2}{2\nu R^2}-\frac{c_1}{R-\beta a^2}
                          -\frac{c_2}{R+\alpha a^2}-E\right).
 \end{aligned}
 ```

@@ -111,8 +111,7 @@ satisfies $`Z''=\nabla^2U(X)Z`$, with $`Z(1)=X(1)/2`$ and $`Z'(1)=-\dot X(1)/4`$
 ```math
  \begin{aligned}
  Q+D/4 &\le\int_0^1
-       \big(|(fZ)'|^2+\nabla^2 U(X)[fZ,fZ]\big)\,dt\\
-       &=-D/8+\int_0^1 f'^2 |Z|^2\,dt .
+       \big(|(fZ)'|^2+\nabla^2 U(X)[fZ,fZ]\big)\,dt\\ &=-D/8+\int_0^1 f'^2 |Z|^2\,dt .
  \end{aligned}                                                     \tag{NC6}
 ```
 
@@ -133,8 +132,7 @@ uses $`2K=I''+2h`$. Two integrations by parts eliminate the entire interior mome
 
 ```math
  \begin{aligned}
- B&=\int_s^1 u^{-4/3}|Z(1-u)|^2\,du\\
-  &=\tfrac{3}{4v}\left[J(s)-\tfrac34s J'(s)\right]
+ B&=\int_s^1 u^{-4/3}|Z(1-u)|^2\,du\\ &=\tfrac{3}{4v}\left[J(s)-\tfrac34s J'(s)\right]
                           +\tfrac{27}{40}h(1-s^{5/3}).
  \end{aligned}
 \tag{NC8}

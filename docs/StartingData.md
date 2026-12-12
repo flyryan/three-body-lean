@@ -18,9 +18,9 @@ Use gravity constant $G=1$ and an equilateral triangle of side one. The table gi
 | B | 2 | $(1,0)$ | $(-4-p,0)$ |
 | C | 5 | $(1/2,\sqrt{3}/2)$ | $(-2,-2\sqrt{3})$ |
 
-**At $p=0$**, each velocity is $-4$ times its position. All three relative velocities pass the test. The centered energy is zero. Lean proves [a direct collision at exactly $T=1/6$](../ThreeBody/UnitTriangle.lean#L97) and [the same time for any admissible collision from these data](../ThreeBody/UnitTriangle.lean#L82).
+**At $p=0$**, each velocity is $-4$ times its position. All three relative velocities pass the test. The centered energy is zero. Lean proves [a direct collision](../ThreeBody/UnitTriangle.lean#L97) at exactly $T=1/6$. [Any admissible collision from these data](../ThreeBody/UnitTriangle.lean#L82) must occur at that same time.
 
-**At every $p>0$**, the system still has [zero angular momentum](../ThreeBody/UnitTriangle.lean#L62). Its mass-weighted squared size is [decreasing](../ThreeBody/UnitTriangle.lean#L57). Its centered energy is [$8p+3p^2$](../ThreeBody/UnitTriangle.lean#L49). Yet [triple collision is impossible](../ThreeBody/UnitTriangle.lean#L72). In the horizontal direction the velocity of B relative to A would require a contraction rate of $4+3p$. The velocity of C relative to B would require $4+2p$. Those rates disagree however small $p$ is.
+**At every $p>0$**, the system still has [zero angular momentum](../ThreeBody/UnitTriangle.lean#L62). Its mass-weighted squared size is [decreasing](../ThreeBody/UnitTriangle.lean#L57). Its [centered energy](../ThreeBody/UnitTriangle.lean#L49) is $8p+3p^2$. Yet [triple collision is impossible](../ThreeBody/UnitTriangle.lean#L72). In the horizontal direction the velocity of B relative to A would require a contraction rate of $4+3p$. The velocity of C relative to B would require $4+2p$. Those rates disagree however small $p$ is.
 
 This is one way a rounded input can change a yes-or-no answer. A small error in a velocity can matter even when a simulation still shows a very close approach.
 
@@ -37,13 +37,13 @@ The bodies are point masses with [positive masses and gravity](../ThreeBody/Mass
 
 Write $M=m_1+m_2+m_3$, $w_{ij}=m_i m_j/M$, $P=\sum_{i<j}w_{ij}$ and $\kappa=GMP\sqrt P$. Set $x_{ij}=q_j-q_i$ and $u_{ij}=v_j-v_i$. Define
 
-$$
+```math
 I=\sum_{i<j} w_{ij}\|x_{ij}\|^2,\qquad
 K=\sum_{i<j} w_{ij}\|u_{ij}\|^2,\qquad
 d=-\sum_{i<j}w_{ij}\langle x_{ij},u_{ij}\rangle .
-$$
+```
 
-Here $I$ measures squared size, $K$ is twice the kinetic energy, and $d=-I'/2$. Put $U=G\sum_{i<j}m_i m_j/\|x_{ij}\|$ and $e=K/2-U$. See [`Masses.relative`](../ThreeBody/PhysicalData.lean#L43), [`Masses.spread`](../ThreeBody/PhysicalData.lean#L48), [`Masses.inward`](../ThreeBody/PhysicalData.lean#L49) and [`Masses.energyOf`](../ThreeBody/PhysicalData.lean#L55).
+Here $I$ measures squared size, $K$ is twice the kinetic energy, and $d=-I'/2$. Put $`U=G\sum_{i<j}m_i m_j/\|x_{ij}\|`$ and $e=K/2-U$. See [`Masses.relative`](../ThreeBody/PhysicalData.lean#L43), [`Masses.spread`](../ThreeBody/PhysicalData.lean#L48), [`Masses.inward`](../ThreeBody/PhysicalData.lean#L49) and [`Masses.energyOf`](../ThreeBody/PhysicalData.lean#L55).
 
 **At any energy**, a single nonzero component of [angular momentum](../ThreeBody/Momentum.lean#L20) [rules out triple collision](../ThreeBody/Sundman.lean#L94). For a proposed collision time $T$, another necessary condition is [the quadratic inequality](../ThreeBody/Sundman.lean#L72)
 
@@ -76,11 +76,11 @@ The third equality follows by addition. For given nonnegative energy and center 
 
 ## Why the bounds work
 
-**Angular momentum.** Put $R=I'/2$ and $W=R-et$. At ordinary times Newton's equations give $I'=2(W+et)$ and $W'=K/2$. A [comparison argument](../ThreeBody/RegularPieces.lean#L24) carries monotonicity across the allowed binary collisions. Integrating the lower bound on $I'$ gives [the quadratic inequality](../ThreeBody/CollapseBarrier.lean#L42). As $I$ tends to zero it also gives an upper bound on $W$ and [$I(t)\le C(T-t)$](../ThreeBody/CollapseBarrier.lean#L70) for a finite constant $C$.
+**Angular momentum.** Put $R=I'/2$ and $W=R-et$. At ordinary times Newton's equations give $I'=2(W+et)$ and $W'=K/2$. A [comparison argument](../ThreeBody/RegularPieces.lean#L24) carries monotonicity across the allowed binary collisions. Integrating the lower bound on $I'$ gives [the quadratic inequality](../ThreeBody/CollapseBarrier.lean#L42). As $I$ tends to zero it also gives an upper bound on $W$ and the [linear estimate](../ThreeBody/CollapseBarrier.lean#L70) $I(t)\le C(T-t)$ for a finite constant $C$.
 
-Each fixed angular component satisfies [$J^2\le A I K$](../ThreeBody/Momentum.lean#L60). A nonzero $J$ would force $K$ to grow at least as fast as a positive constant divided by $T-t$. Over the first half of **every** remaining time interval, $W$ would have to increase by at least the same positive amount. This contradicts its upper bound. The [formal argument](../ThreeBody/CollapseBarrier.lean#L82) needs no limit for the velocities at collision.
+Each component of angular momentum satisfies the [inequality](../ThreeBody/Momentum.lean#L60) $J^2\le A I K$. A nonzero $J$ would force $K$ to grow at least as fast as a positive constant divided by $T-t$. Over the first half of **every** remaining time interval, $W$ would have to increase by at least the same positive amount. This contradicts its upper bound. The [formal argument](../ThreeBody/CollapseBarrier.lean#L82) needs no limit for the velocities at collision.
 
-**Inward speed.** At fixed $I$ the binding $U$ is smallest for equal side lengths. Lean proves [$U\sqrt I\ge\kappa$](../ThreeBody/ShapeMinimum.lean#L77) by summing a tangent inequality over the three pairs. At $e\ge 0$ the quadratic inequality gives $R<0$ at every earlier ordinary time. Therefore
+**Inward speed.** At fixed $I$ the binding $U$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L77) $U\sqrt I\ge\kappa$ by summing a tangent inequality over the three pairs. At $e\ge 0$ the quadratic inequality gives $R<0$ at every earlier ordinary time. Therefore
 
 $$
 \frac{d}{dt}\big(2eI+2\kappa\sqrt I-R^2\big)
@@ -89,7 +89,7 @@ $$
 
 The quantity in parentheses on the left is [nondecreasing](../ThreeBody/RadialBound.lean#L27) and bounded above by $2eI+2\kappa\sqrt I$, which tends to zero. This proves the [inward-speed bound](../ThreeBody/RadialBound.lean#L81). It also implies that $I^{3/4}$ decreases at least as fast as $(3/2)\sqrt{2\kappa}$, giving the [upper time bound](../ThreeBody/CollapseClock.lean#L43).
 
-**Equality.** At an equilateral start [$U\sqrt I=\kappa$](../ThreeBody/ShapeMinimum.lean#L87), so $d^2\ge IK$. Cauchy–Schwarz gives $d^2\le IK$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
+**Equality.** An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L87) $U\sqrt I=\kappa$, so $d^2\ge IK$. Cauchy–Schwarz gives $d^2\le IK$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
 
 ## Why the printed digits matter
 

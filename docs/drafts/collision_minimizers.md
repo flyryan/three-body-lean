@@ -18,8 +18,7 @@ Work in the center-of-mass frame and reverse time so that total collision is the
  \begin{gathered}
  I=\|X\|_F^2,\quad K=\tfrac12\|\dot X\|_F^2,\quad
  U(X)=\sum_a c_a/|Xb_a|,\quad
- L(X)=\sum_a c_a b_a b_a^t/|Xb_a|^3,\\
- \ddot X=-X L(X),\qquad E=K-U,\qquad
+ L(X)=\sum_a c_a b_a b_a^t/|Xb_a|^3,\\ \ddot X=-X L(X),\qquad E=K-U,\qquad
  \mathcal A(X)=\int_0^T(K+U)\,dt .
  \end{gathered}
 ```
@@ -64,8 +63,7 @@ If $`s=1`$ and actions agree, then $`Y^tY=X^tX`$ at every time.
 By strict convexity of $`r\mapsto r^{-1/2}`$ for positive *squared* lengths $`r`$,
 
 ```math
- U(Y)-U(X)\ \ge\
- -\tfrac12\operatorname{tr}(Y L(X)Y^t-X L(X)X^t).
+ U(Y)-U(X)\ \ge\ -\tfrac12\operatorname{tr}(Y L(X)Y^t-X L(X)X^t).
 ```
 
 Apply this inequality under the integral. Put $`Z=Y-sX\in H^1_0`$ and expand the resulting difference of quadratic forms. The cross term vanishes, giving (1). Equality in the potential comparison requires equality of all squared distances almost everywhere, hence everywhere by continuity. These determine the Gram matrix in centered coordinates by polarization. $`\square`$
@@ -78,8 +76,7 @@ Let $`X`$ have energy $`h\ge0`$ and satisfy the form hypothesis. Put $`\mathcal 
 
 ```math
  \sqrt s\,[\mathcal A_h(\widetilde Y)-\mathcal A_h(X)]
- \ \ge\
- \tfrac D2(s^2+3-4\sqrt s)
+ \ \ge\ \tfrac D2(s^2+3-4\sqrt s)
       +hT(s^{-1}+2\sqrt s-3).
  \tag{2}
 ```

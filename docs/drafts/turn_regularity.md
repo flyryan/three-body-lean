@@ -41,8 +41,7 @@ For Lagrange use $`\gamma=\gamma_2`$ of (AD1), and for Euler use the force ratio
 ```math
  \begin{array}{ll}
  L:\ \gamma=(1+\sqrt{1+8\lambda_2/\kappa})/4,
-       & (1+\sqrt{13})/4\le\gamma<3/2,\\
- E_u:\ \gamma=(1+\sqrt{1+8(1+2\rho)})/4,
+       & (1+\sqrt{13})/4\le\gamma<3/2,\\ E_u:\ \gamma=(1+\sqrt{1+8(1+2\rho)})/4,
        & 3/2<\gamma<(1+\sqrt{137})/4 .
  \end{array}                                                      \tag{AM1}
 ```
@@ -87,8 +86,7 @@ The trace is $`L=a+b+(b+c)/x^3+(a+c)/(x+1)^3`$, and $`\rho=L/\mu-1`$. Substituti
 
 ```math
 \begin{split}
- x^2(x+1)^2(L-2\mu)&=a x^2(x^2+3x+3)+b(x+1)(x^3-1),\\
- x^2(x+1)^2(3x^2+3x+1)(9\mu-L)/2
+ x^2(x+1)^2(L-2\mu)&=a x^2(x^2+3x+3)+b(x+1)(x^3-1),\\ x^2(x+1)^2(3x^2+3x+1)(9\mu-L)/2
  &=a x^2(x-1)^2(2x+1)(x+2)+b\,P_6(x),
 \end{split}
 ```
@@ -122,8 +120,7 @@ Write $`\tau_j,m_j,Y_j`$ for time to minimum, minimum size and centered endpoint
 
 ```math
 \begin{split}
- (M,X_*)&=r_0\sum_{j\ge0} w_j e^{-s_j}(m_j,Y_j),\\
- t_*-t_0&=r_0^{3/2}\sum_{j\ge0} e^{-3s_j/2}
+ (M,X_*)&=r_0\sum_{j\ge0} w_j e^{-s_j}(m_j,Y_j),\\ t_*-t_0&=r_0^{3/2}\sum_{j\ge0} e^{-3s_j/2}
  \left[\chi_{j+1}\int_0^b e^{-3u/2}G_0(s_j+u)\,du
                        +w_j \tau_j\right].
 \end{split}
@@ -185,13 +182,10 @@ With $`m,\tau`$ the normalized minimum and remaining time functions, put $`G_*=1
 ```math
  \begin{split}
  \lim_{\epsilon\to0^\pm}\frac{M(\epsilon)}{r_0|\epsilon|^{1/\gamma}}
-      &=e^{-b}m(Z_{\pm a}(b))>0,\\
- \lim_{\epsilon\to0^\pm}
+      &=e^{-b}m(Z_{\pm a}(b))>0,\\ \lim_{\epsilon\to0^\pm}
  \frac{t_*(\epsilon)-t_*(0)-\epsilon L_0}{r_0^{3/2}|\epsilon|^{3/(2\gamma)}}
-      &=C(\pm a),\\
- C(A)&=\int_{-\infty}^b e^{-3t/2}
-                  [G_0(Z_A(t))-G_*]\,dt\\
-     &\hspace{8mm}+e^{-3b/2}\,[\tau(Z_A(b))-2G_*/3],
+      &=C(\pm a),\\ C(A)&=\int_{-\infty}^b e^{-3t/2}
+                  [G_0(Z_A(t))-G_*]\,dt\\ &\hspace{8mm}+e^{-3b/2}\,[\tau(Z_A(b))-2G_*/3],
  \end{split}
 \tag{AM5}
 ```
@@ -208,8 +202,7 @@ Set $`G=m_1=m_2=m_3=1`$, $`E=0`$, $`r(0)=1`$. Use the isosceles mass-orthonormal
 
 ```math
  \begin{split}
- F(u)&=\tfrac13[(1+\sin 2u)^{-1/2}+2(1-\sin(2u)/2)^{-1/2}],\\
- w&=\sqrt{F-p^2},\qquad p_u=-w/2,\qquad
+ F(u)&=\tfrac13[(1+\sin 2u)^{-1/2}+2(1-\sin(2u)/2)^{-1/2}],\\ w&=\sqrt{F-p^2},\qquad p_u=-w/2,\qquad
                  (\log r)_u=-p/w .
  \end{split}
 \tag{AM6}
@@ -272,8 +265,7 @@ With $`T_0=2/(3\sqrt{2U})`$, $`p_0=p(0)\ge99/100`$ and $`u_*`$ the angle at the 
 ```math
 \begin{split}
  1+\frac{t_*-T_0}{T_0 M^{3/2}}
- &=3\int_0^{p_0} (r/M)^{3/2}\frac{1-p}{F-p^2}\,dp\\
- &\ge 3\left(\log(1+p_0)-\tfrac12\int_0^{u_*}\sqrt{F-1}\,du\right).
+ &=3\int_0^{p_0} (r/M)^{3/2}\frac{1-p}{F-p^2}\,dp\\ &\ge 3\left(\log(1+p_0)-\tfrac12\int_0^{u_*}\sqrt{F-1}\,du\right).
 \end{split}
 ```
 

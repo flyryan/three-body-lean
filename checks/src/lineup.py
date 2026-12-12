@@ -151,7 +151,7 @@ class Equations:
         zero = I.point(0, self.bits)
         return (*z[:2], s, *z[2:], u, zero, zero, zero, *D, zero)
 
-    def flow(self, length, step, order, init, error=None, parts=1, guard=20):
+    def flow(self, length, step, order, init, error=None, parts=1, guard=20, *, transport=False):
         length, step = _rational(length), _rational(step)
         n = ceil(length / step)
         h = length / n
@@ -176,8 +176,13 @@ class Equations:
         lines.extend(" ".join(map(str, row)) for row in init)
         if proof:
             lines.append(" ".join(map(str, error)))
+        mode = "lineup" if proof else "lineup_guess"
+        if transport:
+            if not proof:
+                raise ValueError("Need a radius for signed transport")
+            mode = "lineup_transport"
         p = subprocess.run(
-            [gt._backend()[1], "lineup" if proof else "lineup_guess"],
+            [gt._backend()[1], mode],
             input="\n".join(lines) + "\n",
             check=False,
             capture_output=True,

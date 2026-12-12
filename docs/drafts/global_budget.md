@@ -26,10 +26,8 @@ Use $`m_i`$, $`M=\sum m_i`$, $`m_*=\max m_i`$, $`w_{ij}=m_i m_j`$, $`W=\sum w_{i
 
 ```math
  \begin{gathered}
- D=6b,\quad K_b=E_++c_S/b,\qquad A=2GM,\\
- V=\max\{\sqrt{2K_b/\nu_{\min}},\ \sqrt{2A/b},\ V_{\rm init}\},
- \qquad V_o=3V/2,\\
- L_b=\sqrt{2\mu_{\max}(K_b b^2+c_* b)} .
+ D=6b,\quad K_b=E_++c_S/b,\qquad A=2GM,\\ V=\max\{\sqrt{2K_b/\nu_{\min}},\ \sqrt{2A/b},\ V_{\rm init}\},
+ \qquad V_o=3V/2,\\ L_b=\sqrt{2\mu_{\max}(K_b b^2+c_* b)} .
  \end{gathered}
 ```
 
@@ -58,10 +56,7 @@ Write $`r_m=\sqrt I`$, $`R`$ for the perimeter and $`w_0=\min w_i`$. The followi
 
 ```math
 \begin{split}
- B_* &= \max\{\sqrt{2 K_b},\ L_b/(D\sqrt{w_0/M})+\sqrt{\nu_{\max}}V_o\},\\
- r_{\rm top} &=r_m(0)+B_* H,\qquad R_{\rm top}=3\sqrt{M/w_0}\,r_{\rm top},\\
- P_*&=m_*K_b/2+m_* c_* /(2D)+\nu_{\max}^2V_o^2/4,\\
- L_h^2&=(2D)^{-1}+|E|/c_*+\alpha_* P_* /(2c_*) .
+ B_* &= \max\{\sqrt{2 K_b},\ L_b/(D\sqrt{w_0/M})+\sqrt{\nu_{\max}}V_o\},\\ r_{\rm top} &=r_m(0)+B_* H,\qquad R_{\rm top}=3\sqrt{M/w_0}\,r_{\rm top},\\ P_*&=m_*K_b/2+m_* c_* /(2D)+\nu_{\max}^2V_o^2/4,\\ L_h^2&=(2D)^{-1}+|E|/c_*+\alpha_* P_* /(2c_*) .
 \end{split}
 ```
 
@@ -70,8 +65,7 @@ Indeed $`r_m\ge D\sqrt{w_0/M}`$. Bound $`I'/2`$ in Jacobi coordinates and use $`
 Let $`J_U=\int_0^H U\,dt`$. One bound is $`J_U\le B_*r_{\rm top}-I'(0)/2+2E_- H`$ by the virial identity. Here and below use the initial derivative in the chosen time direction. To get a bound independent of the initial size, set $`V_b=\sqrt{2(E_++2c_S/b)/\mu_{\min}}`$. Consider episodes with $`r<b`$ reaching $`b/2`$ or closer, intersected with the time interval. There are at most $`1+2HV_b/b`$ of them, since every entrance except a possible initial episode spends at least $`b/(2V_b)`$ in the outer part of the band. In any such episode the inner virial equation gives
 
 ```math
-       \mu(x\cdot\dot x)' \ \ge\
-       c_i/r -2E_- -\nu_{\max}V_o^2-G\mu_{\max}m_* /(8b).
+       \mu(x\cdot\dot x)' \ \ge\ c_i/r -2E_- -\nu_{\max}V_o^2-G\mu_{\max}m_* /(8b).
 ```
 
 Indeed $`2K_{\rm in}=2E+2U-\nu|\dot y|^2`$, and each outside acceleration has magnitude at most $`Gm_* /(4b)^2`$. The singular virial derivative is integrable across binaries and the inner virial itself is continuous. On summing and bounding all remaining potential terms everywhere by $`2c_S/b`$ we obtain
@@ -139,12 +133,7 @@ Use the 30 bounded variables and scaled steps $`\Delta=2^{-14}`$. Include the ni
 ```math
 \begin{split}
   j&=\max\{14,\lceil\log_2(512R_{\rm top}/\epsilon)\rceil,
-                            \lceil\log_2(2^{24}/b_0)\rceil\},\quad \delta=2^{-j},\\
- p_*&=\left[2(2+R_{\rm top}/R(0)+H/(C a(0)^3))\right]^{-1},\\
- L_*&=2^{16}\max(1,R(0),C a(0)^3)/p_*^4,\\
- \eta&=\min\{1/16,\epsilon/8,c_t\delta^3/8\},\\
- p_{\rm out}&=4+\lceil\log_2\max(8/p_*, L_*/\eta)\rceil,\\
- k&=p_{\rm out}+n+12,\qquad
+                            \lceil\log_2(2^{24}/b_0)\rceil\},\quad \delta=2^{-j},\\ p_*&=\left[2(2+R_{\rm top}/R(0)+H/(C a(0)^3))\right]^{-1},\\ L_*&=2^{16}\max(1,R(0),C a(0)^3)/p_*^4,\\ \eta&=\min\{1/16,\epsilon/8,c_t\delta^3/8\},\\ p_{\rm out}&=4+\lceil\log_2\max(8/p_*, L_*/\eta)\rceil,\\ k&=p_{\rm out}+n+12,\qquad
  P=k+40000+4\lceil\log_2(k+2)\rceil.
 \end{split}
 \tag{G4}
@@ -179,12 +168,7 @@ Sample each block at mesh $`\delta`$ including its endpoints by exact rational e
 
 ```math
 \begin{array}{lr}
- b & 2^{-26}\\
- S_* & <2.809\,10^{15}\\
- n & <4.602\,10^{19}\\
- p_{\rm out},\ j & 592,\quad 96\\
- \text{Taylor work} & <6.39\,10^{63}\\
- \text{work including windows} & <2.63\,10^{66}.
+ b & 2^{-26}\\ S_* & <2.809\,10^{15}\\ n & <4.602\,10^{19}\\ p_{\rm out},\ j & 592,\quad 96\\ \text{Taylor work} & <6.39\,10^{63}\\ \text{work including windows} & <2.63\,10^{66}.
 \end{array}
 ```
 

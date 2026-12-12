@@ -26,10 +26,8 @@ These are 22 independent real inputs. For instance the perturbation can reverse 
 ```math
  \begin{gathered}
      B=\max(b,40),\quad N=\lceil(B+164)/3\rceil,\quad
-     P=3N+\lceil\log_2(N+1)\rceil+80,\\
-     \text{cells}=864,\qquad \Delta s=1/12,\qquad
-     \text{product terms}=864\cdot397 (N+1)(N+2)/2,\\
-     \text{state evaluations}\ \le 865+7(B+7).
+     P=3N+\lceil\log_2(N+1)\rceil+80,\\ \text{cells}=864,\qquad \Delta s=1/12,\qquad
+     \text{product terms}=864\cdot397 (N+1)(N+2)/2,\\ \text{state evaluations}\ \le 865+7(B+7).
  \end{gathered}                                                      \tag{Z1}
 ```
 

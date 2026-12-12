@@ -31,8 +31,7 @@ Here $`d=2`$ or $`3`$, $`Y`$ is viewed as a $`d`$ by 2 matrix for gap evaluation
 
 ```math
  \begin{array}{ll}
-  d\mu=\delta(\mathcal H-e)\,dX\,dP, & k=2d,\\
-  d\mu=\delta(\mathcal H-e)\delta(J)\,dX\,dP,& d=2,\ k=3 .
+  d\mu=\delta(\mathcal H-e)\,dX\,dP, & k=2d,\\ d\mu=\delta(\mathcal H-e)\delta(J)\,dX\,dP,& d=2,\ k=3 .
  \end{array}
 ```
 
@@ -44,11 +43,8 @@ Define the constants
  \begin{split}
   C_m&=\sum c_i/|b_i|=\sum_{i=1}^3\frac{m_jm_k}{W}
         \sqrt{\frac{m_jm_k}{(m_j+m_k)P_m}}\ \le 1 ,
-       \quad W=\sum_{i<j}m_i m_j,\quad P_m=W/\sum m_i,\\
-  V_p&=C_m\left(\frac{\mathrm B((d-p)/2,d/2)}
-                           {\mathrm B(d/2,d/2)}\right)^{1/p},\\
-  F(a)&=\sigma_{2d-1}\omega_{k-1}\,2^p(V_p+e_+ a)^p,\\
-  L(a)&=\sigma_{2d-1}\sigma_{k-1}\,2^q(V_p+e_+ a)^q/(p+3/2).
+       \quad W=\sum_{i<j}m_i m_j,\quad P_m=W/\sum m_i,\\ V_p&=C_m\left(\frac{\mathrm B((d-p)/2,d/2)}
+                           {\mathrm B(d/2,d/2)}\right)^{1/p},\\ F(a)&=\sigma_{2d-1}\omega_{k-1}\,2^p(V_p+e_+ a)^p,\\ L(a)&=\sigma_{2d-1}\sigma_{k-1}\,2^q(V_p+e_+ a)^q/(p+3/2).
  \end{split}                                                     \tag{AT1}
 ```
 

@@ -187,4 +187,63 @@ void run(Graph &g, int count, bool proof) {
         std::cout << '\n';
     }
 }
+// Retain signs over the entire arc using a matrix for the effect of each
+// previous local error. The graph linearization is about a real point.
+// Absolute magnitudes in lift_box work equally for complex deviations.
+void transported(Graph &g, int count) {
+    const int n = order, m = pieces;
+    int cols;
+    if (!(std::cin >> cols) || cols < 0 || cols > 9 || dim != 13 || step_num <= 0 || m < 1 || m > n)
+        throw std::runtime_error("Invalid transport data");
+    pieces=1;
+    Vec center(dim);
+    Mat factors(cols,Vec(dim)), errors(1,Vec(dim));
+    for (auto &x : center) if (!(std::cin>>x)) throw std::runtime_error("Missing initial state");
+    for (auto &row:factors) for(auto &x:row)
+        if (!(std::cin>>x)) throw std::runtime_error("Missing column");
+    for (auto &x : errors[0]) if (!(std::cin>>x) || x<0) throw std::runtime_error("Missing radius");
+    order=m;
+    std::vector<int> outputs;
+    Graph deriv=differential(g,outputs);
+    Graph h=g;
+    for (auto& a:h) a.p.resize(m+1);
+    std::vector<Mat> maps(1,identity_matrix());
+    std::cout<<std::hex;
+    for(int cell=0;cell<count;++cell) {
+        order=n;
+        predict(g,center);
+        Vec residual=defect(g);
+        order=m;
+        Vec b(dim),p,tube;
+        for(int i=0;i<dim;++i) {
+            for(int j=0;j<=m;++j) h[i].p[j]=g[i].p[j];
+            for(int j=m+1;j<=n;++j) b[i]+=abs(g[i].p[j]);
+        }
+        Z saved=guard;
+        guard=0;
+        Mat A=jacobian(h,0,&p);
+        guard=saved;
+        Variation V=linear_model(h,deriv,outputs);
+        if(!lift_box(h,p,b,A,V,maps,errors,tube,&residual,&factors))
+            throw std::runtime_error("Lineup transport failed at cell "+std::to_string(cell));
+        for(int i=0;i<dim;i++) {
+            Z delta=tube[i];
+            for (int k=1;k<=n;k++) delta+=abs(g[i].p[k]);
+            std::cout<<center[i]<<" "<<delta<<" ";
+            center[i]=0;
+            for(const Z& a:g[i].p) center[i]+=a;
+        }
+        std::cout<<'\n';
+        for(Mat& M:maps) left_multiply(V.end,M);
+        maps.push_back(identity_matrix());
+    }
+    order=n;
+    auto print_row=[](const Vec& row){
+        for(const auto& a:row) std::cout<<a<<" ";
+        std::cout<<'\n';
+    };
+    print_row(center);
+    for(const auto& v:factors) print_row(v);
+    print_row(transport(maps,errors));
+}
 } // namespace lineup

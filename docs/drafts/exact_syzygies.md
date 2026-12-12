@@ -18,6 +18,7 @@ The proposed answer to [Question 4](https://arxiv.org/pdf/1412.2263#page=17) rel
 * [AD · Near misses and the pair left behind](near_miss_law.md)
 * [AM · Sensitivity at closest approach](turn_regularity.md)
 * [AU · Limits of close passes with small angular momentum](spin_matching.md)
+* [NC · An interval with exactly two direct launches](negative_count.md)
 
 </details>
 
@@ -136,8 +137,7 @@ Both components of $`\widetilde z`$ are therefore decreasing with speeds bounded
 Run one ejection forward from the positive hemisphere and another from the negative hemisphere, reversing the latter at its hit. The same argument works with the hemispheres interchanged. In the rotation quotient they join at the line if and only if the following four equations hold:
 
 ```math
-    \Phi=\big(\theta_1-\theta_2,\ r_1-r_2,\
-                         v_1+v_2,\ w_1+w_2\big)=0.               \tag{AV7}
+    \Phi=\big(\theta_1-\theta_2,\ r_1-r_2,\ v_1+v_2,\ w_1+w_2\big)=0.               \tag{AV7}
 ```
 
 Indeed the two tangential components of velocity are then equal after reversal. The two remaining components are the rigid rotation speed determined by angular momentum, and the normal speed determined up to sign by the energy. The sign is fixed by the prescribed crossing. To see this directly, use the orthonormal matrix basis with rows in the physical directions $`e,e^\perp`$ and Jacobi directions $`c,c'`$. At a line, spin fixes the $`e^\perp c^t`$ component and area derivative fixes the sign of the $`e^\perp(c')^t`$ component. This description works just as well when the first leg has spin $`j`$ and the reversal of the second leg also has spin $`j`$.
@@ -172,3 +172,29 @@ At the zeros the regular matching in (AV7) makes this a single orbit. Uniqueness
 Finally exhaust a prescribed bi-infinite word by longer central strings completed to even periods. At fixed nonzero $`j`$ use the compact crossing states, or take a diagonal subsequence of the parameters of every fixed letter. Each matching equation involves only finitely many neighbors, so all equations continue to hold. The positive lower time bound gives a complete two-sided trajectory. This proves Theorem AV. $`\square`$
 
 For a reduced free homotopy class take its reduced cyclic word and select the starting hemisphere as in the [word correspondence of Moeckel and Montgomery](https://arxiv.org/pdf/1412.2263#page=2). In the full-alphabet range this gives the class with the prescribed crossings exactly, without cancellations. For a word with repetitions the same proof preserves the repetitions. No assertion of uniqueness or dynamical stability is involved.
+
+## Prescribing the starting positions as well
+
+There is a further use of the first-hit construction. Let $`q`$ be **any** ordinary noncollinear starting triangle, with arbitrary positive masses. Write $`E_q(T)`$ for the energy of its direct collapse of duration $`T`$, and $`E_{\min}(q)`$ for the minimum of this function.
+
+**Fixed-placement consequence.** Suppose $`E_{\min}(q)<h<0`$. For all sufficiently small prescribed nonzero momenta, every prescribed one-sided sequence on $`\mathcal A`$ occurs from this same $`q`$ at energy $`h`$, with at least two distinct choices of velocity at fixed center velocity. The whole future in the centered frame is bounded and collision-free. In particular the assertion holds if
+
+```math
+                    0<-h R(q)<\kappa
+```
+
+or at the right endpoint if the triangle is not equilateral. With equal or sufficiently close masses all three labels are available. The small-momentum threshold may depend on the triangle and energy, but is independent of the sequence.
+
+To see the energy range, put $`H=-h`$ and use the rectilinear equilateral ejection and return at energy $`h`$, of period $`P=\pi\kappa/(\sqrt2 H^{3/2})`$. Its maximum radius is $`\kappa/H`$. The radial comparison (NC3) shows that $`E_q(P/2)<h`$ under the stated size test. At equality of the sizes a higher energy would make the comparison strict, and equality of energy would require the equilateral motion. The minimum is attained since the limits at short and long times are $`+\infty`$ and zero, and the curve is negative at long times.
+
+Take disjoint compact duration intervals on either side of a minimum, with $`E_q-h`$ of opposite signs at the endpoints of each and $`E_q`$ strictly negative throughout each interval. Such intervals exist by continuity and uniqueness of the parabolic duration. Use oriented shape coordinates $`z`$ centered at $`q`$, and $`q(z)`$ a local choice of representative of the same mass radius $`R(q)`$. The strict tests persist on a small closed coordinate disk. On each duration interval form the direct ejections to $`q(z)`$ in time $`T`$ and dilate their positions by $`E_{q(z)}(T)/h`$, with the corresponding time scaling. These have the prescribed energy. The residual for the **starting** position, before reversing the ejection, in the rotation quotient is
+
+```math
+              \left(z,\ R(q)(E_{q(z)}(T)/h-1)\right).             \tag{AV8}
+```
+
+It has degree of absolute value one on each disk times interval, since on $`z=0`$ its last component changes sign. No derivative test on the duration roots is required.
+
+Regard this family run backward as the prefix of the desired word. As for the ordinary half arcs, cut it at a small uniform radius in its Lagrange chart. Use the two-ended rule to connect this prefix to the first outgoing half. At the external end of the prefix, integrate back from the chosen section for the **same elapsed time** as on that part of the unperturbed family. The resulting position residual converges uniformly to (AV8). There are no syzygies on that prefix because of compactness and its fixed hemisphere. The orientation now fixes which sign to use before the first letter. For a finite initial string use the ordinary boxes at all its letters, completing the last join by a fixed outgoing graph datum. The maximum-norm degree argument applies to the product with (AV8) in place of a missing prior letter. Take a diagonal subsequence for the infinite string. At each zero a single rotation and the prescribed translation align the triangle to $`q`$.
+
+At zero spin the velocities from the two compact sets of duration roots are disjoint by uniqueness of an ordinary initial value problem until total collision. By compactness they remain separated for small momentum, uniformly in all completions. This proves the assertion. More generally any finite number of disjoint duration intervals with strict sign changes gives that many families. This argument concerns the existence of velocities. The quantitative construction of AW supplies a computable choice on explicit boxes.

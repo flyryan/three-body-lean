@@ -32,28 +32,28 @@ $$
 \kappa=G\sqrt{\frac{(m_1m_2+m_1m_3+m_2m_3)^3}{m_1+m_2+m_3}}.
 $$
 
-The [two-launch argument](drafts/negative_count.md) proposes **exactly two direct launches** whenever $0<x\le x_*$, where $x_*=(1-\cos\theta_*)/2$ and $3\sin\theta_*=\theta_*$ for $0<\theta_*<\pi$. This includes every $x$ up to 0.82. For $0<x<1$ it proposes at least two. These statements leave open additional launches with earlier lineups.
+The [two-launch argument](drafts/negative_count.md) proposes **exactly two direct launches** whenever $`0<x\le x_*`$, where $`x_*=(1-\cos\theta_*)/2`$ and $`3\sin\theta_*=\theta_*`$ for $`0<\theta_*<\pi`$. This includes every $x$ up to 0.82. For $0<x<1$ it proposes at least two. These statements leave open additional launches with earlier lineups.
 
 ## When two answers merge into one
 
-**Draft with reproducible examples.** For triangles that pass either of [two geometric tests](drafts/direct_fold.md#the-count-and-two-geometric-tests), the proposed energy curve has a single lowest point. Call that energy $E_*$. As the chosen energy drops through this value, the two possible times come together and disappear.
+**Draft with reproducible examples.** For triangles that pass either of [two geometric tests](drafts/direct_fold.md#the-count-and-two-geometric-tests), the proposed energy curve has a single lowest point. Call that energy $`E_*`$. As the chosen energy drops through this value, the two possible times come together and disappear.
 
 | Chosen energy | Proposed number of direct launches |
 | --- | ---: |
-| Below $E_*$ | 0 |
-| Exactly $E_*$ | 1 |
-| Above $E_*$ but below zero | 2 |
+| Below $`E_*`$ | 0 |
+| Exactly $`E_*`$ | 1 |
+| Above $`E_*`$ but below zero | 2 |
 | Zero or higher | 1 |
 
-For the example above the calculated minimum lies between **−9.579469011004478425** and **−9.579469011004478418**. The second energy in the table is just above that interval. An energy measurement whose uncertainty straddles the minimum cannot distinguish zero, one and two answers.
+For the example above the calculated minimum lies between **−9.579469011004478425** and **−9.579469011004478418**. The energy −9.579469011004 used in the second example lies just above that interval. An energy measurement whose uncertainty straddles the minimum cannot distinguish zero, one and two answers.
 
 ## What changes if the bodies line up first?
 
 A lineup or an earlier two-body collision can create another route to total collapse. The [deadline argument](drafts/prompt_collapse.md) proposes additional tests that exclude such routes for a limited time. Its reference period is
 
-$$
+```math
 P=\frac{\pi\kappa}{\sqrt{2}\,H^{3/2}}.
-$$
+```
 
 For the same masses and triangle, the proposed count **by the corresponding deadline** $P$ is two for each row above, one at the minimum and zero at energy −9.60. At −9.60 there are physically possible starting velocities. The claim concerns whether any of them bring the bodies together by the deadline. The [arithmetic replay](../checks/research/verify_prompt_collapse.py) checks the geometric bounds and comparisons used in this argument.
 

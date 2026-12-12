@@ -223,8 +223,7 @@ A line-up near the reference time is given by either $`\operatorname{Re}\widetil
  \frac{x}{y}=
  \begin{cases}
  -\ell^2c_1^2\epsilon^2/(|y(T)|\cos^2\theta)+O(|\epsilon|^3),
-                  & c_1\epsilon>0,\\
- \phantom{-}\ell^2c_1^2\epsilon^2/(|y(T)|\sin^2\theta)+O(|\epsilon|^3),
+                  & c_1\epsilon>0,\\ \phantom{-}\ell^2c_1^2\epsilon^2/(|y(T)|\sin^2\theta)+O(|\epsilon|^3),
                   & c_1\epsilon<0.
  \end{cases}
 ```

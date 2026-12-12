@@ -25,8 +25,7 @@ This section concerns nonnegative centered energy, fixed positive masses and gra
 **Theorem AN.** There exist $`C>0`$, $`\alpha>0`$, $`\beta\in\mathbb Q`$ and an integer $`l\ge0`$ such that, writing $`S=\log(1/\epsilon)`$,
 
 ```math
-       \Pr(M\le\epsilon)\ \sim\
-              C\,\epsilon^\alpha S^\beta(\log S)^l .           \tag{AN1}
+       \Pr(M\le\epsilon)\ \sim\ C\,\epsilon^\alpha S^\beta(\log S)^l .           \tag{AN1}
 ```
 
 The exponent $`\alpha`$ belongs to the rational span of the growth rates $`(\gamma_1,\gamma_2,1/2,\ldots,1/2)`$ in (AD4). There are $`j`$ copies of $`1/2`$. It satisfies $`\alpha\le\Lambda`$ from (AD1). The exponents are independent of the density. If no growth rate is the sum of two growth rates, $`\beta`$ is a nonnegative integer and $`l=0`$.
@@ -70,10 +69,7 @@ There is a real analytic change of the unstable coordinates, invertible near the
 
 ```math
  \begin{split}
- y'&=-A_0 y+O((|y|+|u|)^2),\\
- u_i'&=w_i u_i+N_i(u)+R_i(y,u),\\
- N_i(u)&=\sum_{w_j+w_k=w_i}N_{ijk}[u_j,u_k],\\
- |R_i(y,u)|&\le C\,n(u)^{w_i+\delta},
+ y'&=-A_0 y+O((|y|+|u|)^2),\\ u_i'&=w_i u_i+N_i(u)+R_i(y,u),\\ N_i(u)&=\sum_{w_j+w_k=w_i}N_{ijk}[u_j,u_k],\\ |R_i(y,u)|&\le C\,n(u)^{w_i+\delta},
               \qquad n(u)=\max_i |u_i|^{1/w_i}.
  \end{split}
 \tag{AN4}
@@ -235,8 +231,7 @@ One can also move the placement through the fold. Let $`d`$ be a smooth transver
 The sign and nonvanishing follow from transversality. Denote by $`P_d`$ the contribution of a sufficiently small fixed neighborhood of the fold. When $`d/\epsilon^\gamma\to z`$ finite, we have
 
 ```math
- \frac{P_d(M\le\epsilon)}{\epsilon^{3\gamma/2}}\ \longrightarrow\
-       C_0\int_{\mathbb R^2}
+ \frac{P_d(M\le\epsilon)}{\epsilon^{3\gamma/2}}\ \longrightarrow\ C_0\int_{\mathbb R^2}
       {\bf1}_{r_0 m(a,b^2+c z)\le1}\,da\,db ,\qquad C_0>0 .    \tag{AN10}
 ```
 
@@ -334,10 +329,8 @@ Use $`s=\sin\theta`$, $`c=\cos\theta`$, $`z=c w`$, $`A=(1+2s^2)^{-1/2}`$ and $`l
 
 ```math
 \begin{split}
- s'&=cz,\quad c'=-s z,\quad A'=-2scz A^3,\quad l'=-vc,\\
- z'&=-s/\sqrt2-4\sqrt2 s c A+s c v^2
-                         -4\sqrt2 s c^3 A^3-c v z/2,\\
- v'&=1/\sqrt2+2\sqrt2 c A-c v^2/2 .
+ s'&=cz,\quad c'=-s z,\quad A'=-2scz A^3,\quad l'=-vc,\\ z'&=-s/\sqrt2-4\sqrt2 s c A+s c v^2
+                         -4\sqrt2 s c^3 A^3-c v z/2,\\ v'&=1/\sqrt2+2\sqrt2 c A-c v^2/2 .
 \end{split}
 ```
 

@@ -130,8 +130,7 @@ In the symmetric plane take $`|x|/r=c=\cos\theta`$, $`y_{\rm signed}/r=s=\sin\th
 ```math
  \begin{gathered}
   V=\frac1{\sqrt2\,c}+\frac{2\sqrt2}{\sqrt{1+2s^2}},\qquad
-   v^2+w^2=2V,\qquad r'=rv,\\
-  \theta'=w,\qquad w'=V_\theta-vw/2,\qquad v'=w^2/2 .
+   v^2+w^2=2V,\qquad r'=rv,\\ \theta'=w,\qquad w'=V_\theta-vw/2,\qquad v'=w^2/2 .
  \end{gathered}
  \tag{K4}
 ```
@@ -175,8 +174,7 @@ Then $`\gamma/\omega=\sqrt{5/51}`$ and
 ```math
  \begin{split}
  y'&=-\gamma y+\omega z_0,\qquad
- z_0'=-\omega y-\gamma z_0+F,\\
- F&=s\left[\frac1{\sqrt2 c}-\frac{4\sqrt2 c^2}{(1+2s^2)^{3/2}}
+ z_0'=-\omega y-\gamma z_0+F,\\ F&=s\left[\frac1{\sqrt2 c}-\frac{4\sqrt2 c^2}{(1+2s^2)^{3/2}}
                        +\frac7{\sqrt2}-w^2\right]+(v_E-v)u/2 .
  \end{split}
 ```

@@ -95,9 +95,7 @@ Use shape and shape-velocity coordinates centered at the Euler state, with two c
 
 ```math
  \begin{split}
-  u_x&=\nu u+f(q,k),\\
-  y_x&=A y+g(q,k),\qquad A=\operatorname{diag}(-\xi,-\mathrm{Id}/4+\beta J),\\
-  f(0,k)&=g(0,k)=0,\qquad \|D_q(f,g)\|\le C(|q|+k).
+  u_x&=\nu u+f(q,k),\\ y_x&=A y+g(q,k),\qquad A=\operatorname{diag}(-\xi,-\mathrm{Id}/4+\beta J),\\ f(0,k)&=g(0,k)=0,\qquad \|D_q(f,g)\|\le C(|q|+k).
  \end{split}                                                   \tag{R4}
 ```
 
@@ -132,8 +130,7 @@ Here the error and its first two length derivatives at fixed $`p`$ are bounded u
 ```math
 \begin{split}
  u(s)&=e^{-\nu(T-s)}G(\omega,b,h)-
-       \int_s^T e^{-\nu(\sigma-s)} f(q(\sigma),k(\sigma))\,d\sigma,\\
- y(s)&=e^{As}F(\alpha,k_d e^{-T})+
+       \int_s^T e^{-\nu(\sigma-s)} f(q(\sigma),k(\sigma))\,d\sigma,\\ y(s)&=e^{As}F(\alpha,k_d e^{-T})+
        \int_0^s e^{A(s-\sigma)} g(q(\sigma),k(\sigma))\,d\sigma .
 \end{split}                                                       \tag{R7}
 ```

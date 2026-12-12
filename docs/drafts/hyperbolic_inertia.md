@@ -233,8 +233,7 @@ For the second equation, all parallel terms through $`Y_2`$ already agree. The o
 ```math
  \begin{aligned}
  \Delta U_3={}&-\langle Y_0 H(z),W\rangle
-             -\operatorname{tr}(D T H(z))\\
-             &+\tfrac32 Q_p^{-5/2}\langle Y_0 J_D,Y_1\rangle .
+             -\operatorname{tr}(D T H(z))\\ &+\tfrac32 Q_p^{-5/2}\langle Y_0 J_D,Y_1\rangle .
  \end{aligned}                                                    \tag{HI11}
 ```
 

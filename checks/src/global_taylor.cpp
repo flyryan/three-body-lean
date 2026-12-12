@@ -1,6 +1,6 @@
 // A dyadic polynomial predictor and rigorous residual check for a polynomial DAG.
 // All integer products, divisions and inequalities affecting the proof use GMP.
-// Inputs come from global_taylor.py. See docs/drafts/exact_words_check.md.
+// Inputs come from global_taylor.py. See docs/drafts/exact_words_check.md and docs/drafts/near_isosceles.md.
 #include <gmpxx.h>
 #include <algorithm>
 #include <iostream>
@@ -203,71 +203,7 @@ Vec propagate(const Mat& A, Vec r) {
 void read_box(Box& v) {
     if (!(std::cin>>v.lo>>v.hi) || v.hi<v.lo) throw std::runtime_error("invalid interval");
 }
-
-// Extend the arithmetic graph to D(P) Phi * u, keeping P fixed.
-Graph differential(const Graph& g, std::vector<int>& indices) {
-    Graph a(2*dim);
-    std::vector<int> p(g.size()),d(g.size());
-    for(int i=0;i<2*dim;++i) { a[i].op='i'; a[i].i=i; }
-    for(int i=0;i<dim;++i) { p[i]=i; d[i]=dim+i; }
-    auto add=[&](char op,int i,int j) {
-        int ix=static_cast<int>(a.size());
-        a.emplace_back();
-        Node& u=a.back();
-        u.op=op; u.i=i; u.j=j;
-        return ix;
-    };
-    int zero=add('c',0,0);
-    for(size_t k=dim;k<g.size();++k) {
-        const Node& v=g[k];
-        int i=v.i,j=v.j;
-        p[k]=add(v.op,p[i],p[j]);
-        if(v.op=='s'||v.op=='c') {
-            a.back().c=v.c; a.back().split();
-        }
-        if(v.op=='c') d[k]=zero;
-        else if(v.op=='s') {
-            d[k]=add('s',d[i],0);
-            a.back().c=v.c; a.back().split();
-        }
-        else if(v.op=='+') d[k]=add('+',d[i],d[j]);
-        else if(v.op=='*') {
-            int x=add('*',d[i],p[j]), y=add('*',p[i],d[j]);
-            d[k]=add('+',x,y);
-        }
-        else throw std::runtime_error("unsupported node in differential");
-    }
-    indices.assign(dim,zero);
-    for(int i:out) indices.push_back(d[i]);
-    return a;
-}
-
-// Bounds for nominal error b, nonlinear increment d and its part n left
-// after subtraction of the linearization at the polynomial, node by node.
-Vec nonlinear(const Graph& g,const Vec& p,const Vec& initial,const Vec& tube) {
-    Vec b(g.size()),d(g.size()),n(g.size());
-    for(size_t k=0;k<g.size();++k) {
-        const Node& v=g[k];
-        int i=v.i,j=v.j;
-        if(v.op=='i') {
-            b[k]=initial[k]; d[k]=tube[k];
-        } else if (v.op=='+') {
-            b[k]=b[i]+b[j]; d[k]=d[i]+d[j]; n[k]=n[i]+n[j];
-        } else if(v.op=='s') {
-            Z a=v.c.magnitude();
-            b[k]=up(a*b[i]); d[k]=up(a*d[i]); n[k]=up(a*n[i]);
-        } else if(v.op=='*') {
-            Z rem=b[i]*d[j]+b[j]*d[i]+d[i]*d[j];
-            b[k]=up(p[i]*b[j]+p[j]*b[i]+b[i]*b[j]);
-            d[k]=up(p[i]*d[j]+p[j]*d[i]+rem);
-            n[k]=up(p[i]*n[j]+p[j]*n[i]+rem);
-        } else if(v.op!='c') throw std::runtime_error("bad node");
-    }
-    Vec r(dim);
-    for(int i=0;i<dim;++i) r[i]=ceil_div(abs(step_num)*n[out[i]],step_den);
-    return r;
-}
-
+#include "global_variations.hpp"
 #include "lineup.hpp"
 
 void run(const std::string& mode) {
@@ -298,11 +234,15 @@ void run(const std::string& mode) {
     out.resize(dim);
     for(int& i:out) if(!(std::cin>>i) || i<0 || i>=nodes)
         throw std::runtime_error("invalid field index");
+    if(mode=="lineup_transport") {
+        lineup::transported(g,count);
+        return;
+    }
     if(mode=="lineup" || mode=="lineup_guess") {
         lineup::run(g,count,mode=="lineup");
         return;
     }
-    throw std::runtime_error("expected lineup or lineup_guess");
+    throw std::runtime_error("expected lineup, lineup_guess or lineup_transport");
 }
 }
 int main(int argc, char** argv) {

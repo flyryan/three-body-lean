@@ -64,8 +64,7 @@ For the expansion let $`F_T(X,Y)`$ denote the straightened mixed map. Add a fixe
 
 ```math
  \begin{split}
-   (x_1,y_2)&=F(x_2,y_1),\\
-         x_2&=A_s(X,y_2),\qquad y_1=B_s(x_1,Y).
+   (x_1,y_2)&=F(x_2,y_1),\\ x_2&=A_s(X,y_2),\qquad y_1=B_s(x_1,Y).
  \end{split}
 ```
 

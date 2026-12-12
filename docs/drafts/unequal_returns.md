@@ -54,8 +54,7 @@ Along either meridional connection let $`\beta=\delta b`$ be a transverse variat
 ```math
  \begin{split}
  \beta''+\tfrac v2\beta'&=J\beta,\quad
- J=4(V_{bb}-nV_n-u^2),\quad u=\theta',\quad u^2=2V-v^2,\\
- V_n&=-\tfrac12(1+n)^{-3/2}+\sqrt2 D^{-3/2},\qquad
+ J=4(V_{bb}-nV_n-u^2),\quad u=\theta',\quad u^2=2V-v^2,\\ V_n&=-\tfrac12(1+n)^{-3/2}+\sqrt2 D^{-3/2},\qquad
  V_{bb}=\tfrac32\sqrt2(2+a)D^{-5/2}.
  \end{split}
  \tag{P2}
@@ -92,8 +91,7 @@ Write $`Y_1=\delta y`$, $`Y_2=\delta p_y`$. Their linear equations in $`\zeta`$ 
 
 ```math
  \begin{split}
- Y_{1,\zeta}&=Y_2,\qquad Y_{2,\zeta}=J_cY_1-(vg/2)Y_2,\\
- J_c&=\tfrac12 P_{yy}\big|_{y=0}
+ Y_{1,\zeta}&=Y_2,\qquad Y_{2,\zeta}=J_cY_1-(vg/2)Y_2,\\ J_c&=\tfrac12 P_{yy}\big|_{y=0}
        =\partial_s(P_1+sP_2-4v^2s/H^2)+6C s^2P_2/K^2 .
  \end{split}
  \tag{P4}

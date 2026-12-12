@@ -23,8 +23,7 @@ Use deterministic bit computation. A real has a polynomial-time name if an appro
 
 ```math
   \begin{array}{ll}
-  (q_2-q_1)_x(4k+3)>g & \text{if } b_k=1,\\
-  (q_2-q_1)_x(4k+3)<-g & \text{if } b_k=0.
+  (q_2-q_1)_x(4k+3)>g & \text{if } b_k=1,\\ (q_2-q_1)_x(4k+3)<-g & \text{if } b_k=0.
   \end{array}                                                   \tag{AS1}
 ```
 
@@ -89,8 +88,7 @@ The radial variable is known at each step. The remainders vanish at zero and hav
 ```math
  \begin{split}
   \widetilde x_i &= E_+^{i-N}X-
-             \sum_{k=i}^{N-1} E_+^{i-1-k} f_k(W_k),\\
-  \widetilde y_i &= E_-^i H_l(x_0)+
+             \sum_{k=i}^{N-1} E_+^{i-1-k} f_k(W_k),\\ \widetilde y_i &= E_-^i H_l(x_0)+
              \sum_{k=0}^{i-1} E_-^{i-1-k} g_k(W_k).
  \end{split}                                                       \tag{AS3}
 ```

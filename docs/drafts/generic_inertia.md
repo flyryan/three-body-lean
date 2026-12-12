@@ -101,8 +101,7 @@ Set $`f=\varepsilon/r_1^3`$, $`g=\varepsilon/r_2^3`$, $`h=\varepsilon/r_3^3`$. I
 
 ```math
  \begin{array}{ll}
- x''=A x+B y,& A=-(m+n)f-p h,\quad B=-p(g-h),\\
- y''=C_1 x+D y,&C_1=-n(f-h),\quad D=-(m+p)g-n h .
+ x''=A x+B y,& A=-(m+n)f-p h,\quad B=-p(g-h),\\ y''=C_1 x+D y,&C_1=-n(f-h),\quad D=-(m+p)g-n h .
  \end{array}
 ```
 
@@ -110,11 +109,7 @@ Differentiation of scalar products gives
 
 ```math
 \begin{aligned}
- \lambda'&=C_1 a+(D-A)c-Bb,\\
- a'''&=4Aa'+2A'a+2B'c+2B(2c'-\lambda),\\
- b'''&=4Db'+2D'b+2C_1'c+2C_1(2c'+\lambda),\\
- c'''&=(A+D)'c+2(A+D)c'+(A-D)\lambda\\
-     &\hspace{16mm}+B'b+2Bb'+C_1'a+2C_1a'.
+ \lambda'&=C_1 a+(D-A)c-Bb,\\ a'''&=4Aa'+2A'a+2B'c+2B(2c'-\lambda),\\ b'''&=4Db'+2D'b+2C_1'c+2C_1(2c'+\lambda),\\ c'''&=(A+D)'c+2(A+D)c'+(A-D)\lambda\\ &\hspace{16mm}+B'b+2Bb'+C_1'a+2C_1a'.
 \end{aligned}                                                      \tag{GI4}
 ```
 
@@ -123,9 +118,7 @@ The part of $`a'''`$ containing the central coefficient $`f`$ is exactly $`2(m+n
 ```math
  \begin{aligned}
  x\cdot x'&=a'/2,\quad y\cdot y'=b'/2,\quad
- x\cdot y'=(c'+\lambda)/2,\quad x'\cdot y=(c'-\lambda)/2,\\
- x'^2&=a''/2-Aa-Bc,\qquad y'^2=b''/2-C_1c-Db,\\
- 2x'\cdot y'&=c''-(A+D)c-Bb-C_1a .
+ x\cdot y'=(c'+\lambda)/2,\quad x'\cdot y=(c'-\lambda)/2,\\ x'^2&=a''/2-Aa-Bc,\qquad y'^2=b''/2-C_1c-Db,\\ 2x'\cdot y'&=c''-(A+D)c-Bb-C_1a .
  \end{aligned}                                                     \tag{GI5}
 ```
 
@@ -144,8 +137,7 @@ By (GI2) the leading term of $`C`$ is $`k\varepsilon^{-\alpha}`$ for a nonzero f
 Thus $`W=O(1)`$, the leading coefficient of $`f`$ is a nonzero constant, and the order of $`f`$ is $`1-3\alpha`$. Differentiating (GI6), using $`C'=0`$ exactly, gives
 
 ```math
- \varepsilon^{-3\alpha} a''' \ \longrightarrow\
-                     -2(mn)^2 k^{-3} W_0''' .                       \tag{GI7}
+ \varepsilon^{-3\alpha} a''' \ \longrightarrow\ -2(mn)^2 k^{-3} W_0''' .                       \tag{GI7}
 ```
 
 An arrow in this section denotes the coefficient at order zero after scaling. Subscript zero denotes the constant coefficient for a bounded quantity.
@@ -236,8 +228,7 @@ The remaining leading equations are
 
 ```math
 \begin{aligned}
- (X^{-2})'''&=-2p\left[L (Y^3)' +(2L'-\lambda_0)Y^3\right],\\
- (Y^{-2})'''&=-2n\left[L (X^3)' +(2L'+\lambda_0)X^3\right].
+ (X^{-2})'''&=-2p\left[L (Y^3)' +(2L'-\lambda_0)Y^3\right],\\ (Y^{-2})'''&=-2n\left[L (X^3)' +(2L'+\lambda_0)X^3\right].
 \end{aligned}                                                     \tag{GI10}
 ```
 
@@ -360,8 +351,7 @@ For the spatial example in the first row the other state has approximately
 
 ```math
  \begin{aligned}
- q_1&=(2.995252,0,0), & q_2&=(0.013221,4.008898,0),\\
- v_1&=(3.023310,-3.031999,2.916924),&
+ q_1&=(2.995252,0,0), & q_2&=(0.013221,4.008898,0),\\ v_1&=(3.023310,-3.031999,2.916924),&
  v_2&=(4.095336,7.979777,3.888218).
  \end{aligned}
 ```

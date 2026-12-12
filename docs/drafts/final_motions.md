@@ -138,8 +138,7 @@ For given functions $`w,\psi`$ solve the energy equation pointwise. At a fixed p
 ```math
  \begin{split}
   w_{\rm new}(z)&=R_z^3\int_z^\infty y
-    \left((y^2+r(y)^2)^{-3/2}-R_y^{-3}\right)\,dy,\\
-  \psi_{\rm new}(z)&=\int_0^z\frac{R_y^{1/2}}{\sqrt{2m}}
+    \left((y^2+r(y)^2)^{-3/2}-R_y^{-3}\right)\,dy,\\ \psi_{\rm new}(z)&=\int_0^z\frac{R_y^{1/2}}{\sqrt{2m}}
    \left(\Omega(y)(1+w(y)/R_y^2)^{-1/2}-1/2\right)\,dy .
  \end{split}
 \tag{AI7}
@@ -152,8 +151,7 @@ Here are bounds for contraction, including complex phases for control of a deriv
 ```math
  \begin{split}
  |L-1|&\le10^5\epsilon e R_z^{-3},\qquad
- |r-1|\le4e,\qquad |r-1+e\cos\theta|\le 20e^2,\\
- |\Omega-1/2|&\le10^4(\epsilon/e) R_z^{-3}.
+ |r-1|\le4e,\qquad |r-1+e\cos\theta|\le 20e^2,\\ |\Omega-1/2|&\le10^4(\epsilon/e) R_z^{-3}.
  \end{split}
 \tag{AI8}
 ```
@@ -164,8 +162,7 @@ Since $`|r^2-1|\le9e`$, the first output in (AI7) has norm at most $`6e`$, using
 
 ```math
                      \begin{pmatrix}
-                       0.06 &48e\\
-                       1.51 &1208e
+                       0.06 &48e\\ 1.51 &1208e
                      \end{pmatrix}.
 ```
 
@@ -252,8 +249,7 @@ The join requires exactly
 
 ```math
  \begin{split}
- R(c_j)&=P(\alpha_j,\beta_{j+1})-P_+(\alpha_j),\\
- L(c_{j+1})&=Q(\alpha_j,\beta_{j+1})-P_-(\beta_{j+1}).
+ R(c_j)&=P(\alpha_j,\beta_{j+1})-P_+(\alpha_j),\\ L(c_{j+1})&=Q(\alpha_j,\beta_{j+1})-P_-(\beta_{j+1}).
  \end{split}                                                   \tag{AI14}
 ```
 

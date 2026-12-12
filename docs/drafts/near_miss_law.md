@@ -38,8 +38,7 @@ Put
 ```math
  \begin{split}
  \lambda_{1,2}&=\frac{3\kappa}{2}
-       \left(1\mp\sqrt{1-3 W/M_{\rm tot}^2}\right),\\
- \gamma_i&=\frac{1+\sqrt{1+8\lambda_i/\kappa}}4,\qquad
+       \left(1\mp\sqrt{1-3 W/M_{\rm tot}^2}\right),\\ \gamma_i&=\frac{1+\sqrt{1+8\lambda_i/\kappa}}4,\qquad
  \Lambda=\gamma_1+\gamma_2+j/2 .
  \end{split}
 \tag{AD1}
@@ -51,8 +50,7 @@ Let $`M`$ be the infimum of $`r`$ over the future. Write $`B_i`$ for the final b
 
 ```math
  \begin{split}
-    \Pr(M\le\epsilon)&= C\epsilon^\Lambda+o(\epsilon^\Lambda),\\
-    \Pr(B_i\ge1/\epsilon)&= C_i\epsilon^\Lambda+o(\epsilon^\Lambda),
+    \Pr(M\le\epsilon)&= C\epsilon^\Lambda+o(\epsilon^\Lambda),\\ \Pr(B_i\ge1/\epsilon)&= C_i\epsilon^\Lambda+o(\epsilon^\Lambda),
             \qquad 0<C<\infty,\qquad 0\le C_i<\infty .
  \end{split}
 \tag{AD2}
@@ -107,9 +105,7 @@ Here $`h`$ denotes a vector measuring the velocity mismatch, no longer the energ
 
 ```math
  \begin{split}
- x_s&=f(x,h,k)=-A x+f_2(x,h,k),\qquad A=\operatorname{diag}(\beta_1,\beta_2),\\
- h_s&=g(x,h,k)=L h+g_2(x,h,k),\qquad k_s=-k,                   \\
- f_2&=O((|x|+|h|+k)^2),\quad
+ x_s&=f(x,h,k)=-A x+f_2(x,h,k),\qquad A=\operatorname{diag}(\beta_1,\beta_2),\\ h_s&=g(x,h,k)=L h+g_2(x,h,k),\qquad k_s=-k,                   \\ f_2&=O((|x|+|h|+k)^2),\quad
  g_2=O((|x|+|h|+k)|h|),\qquad \operatorname{tr} L=\Lambda .
  \end{split}
 \tag{AD4}
@@ -127,8 +123,7 @@ Choose a small fixed $`\eta>0`$ and exit at $`|h|=\eta`$. Choose identical local
 
 ```math
  \begin{split}
- x(t)&=e^{-At}\chi(h(0))+\int_0^t e^{-A(t-u)} f_2(x,h,k)(u)\,du,\\
- h(t)&=e^{-L(S-t)}a-\int_t^S e^{-L(u-t)}g_2(x,h,k)(u)\,du .
+ x(t)&=e^{-At}\chi(h(0))+\int_0^t e^{-A(t-u)} f_2(x,h,k)(u)\,du,\\ h(t)&=e^{-L(S-t)}a-\int_t^S e^{-L(u-t)}g_2(x,h,k)(u)\,du .
  \end{split}
 \tag{AD5}
 ```
@@ -170,8 +165,7 @@ Let $`x_u(a)`$ denote the limiting exit coordinate in the shifted description. D
 ```math
   C_0 e^{-\Lambda S}\,[w(a)+o(1)]\,dS\,dA(a),\qquad
   \begin{cases}
-    C_0=p(0)e^{-c_{\rm in}}>0,\\
-    w(a)=e^{-c_{\rm out}(a)}(a/\eta)\cdot g(x_u(a),a,0)>0 .
+    C_0=p(0)e^{-c_{\rm in}}>0,\\ w(a)=e^{-c_{\rm out}(a)}(a/\eta)\cdot g(x_u(a),a,0)>0 .
   \end{cases}                                                   \tag{AD8}
 ```
 
@@ -198,8 +192,7 @@ In (AD8) set $`u=r_0 e^{-S}/\epsilon`$. Divide by $`\epsilon^\Lambda`$ and pass 
 
 ```math
  \begin{split}
- C&=\frac{C_0}{\Lambda r_0^\Lambda}\int w(a)m(a)^{-\Lambda}\,dA(a),\\
- C_i&=\frac{C_0}{\Lambda r_0^\Lambda}\int w(a)b_i(a)^\Lambda\,dA(a).
+ C&=\frac{C_0}{\Lambda r_0^\Lambda}\int w(a)m(a)^{-\Lambda}\,dA(a),\\ C_i&=\frac{C_0}{\Lambda r_0^\Lambda}\int w(a)b_i(a)^\Lambda\,dA(a).
  \end{split}
 \tag{AD10}
 ```

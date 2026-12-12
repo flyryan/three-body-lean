@@ -33,10 +33,8 @@ Then $`A(0),B(0)`$ are just $`u(0),z(0)`$. With $`\rho=u\cdot u`$, $`x=Q(u)`$ an
 
 ```math
  \begin{split}
- g_1&=\mathcal G(Y+d\beta x),\qquad g_2=\mathcal G(Y-d\alpha x),\\
- f&=Gm_3 d^2(g_2-g_1),\qquad
- f_y=-G(m_1+m_2+m_3)d^2(\alpha g_1+\beta g_2),\\
- b&=W^2 z\cdot L(u)^t f/2,\qquad
+ g_1&=\mathcal G(Y+d\beta x),\qquad g_2=\mathcal G(Y-d\alpha x),\\ f&=Gm_3 d^2(g_2-g_1),\qquad
+ f_y=-G(m_1+m_2+m_3)d^2(\alpha g_1+\beta g_2),\\ b&=W^2 z\cdot L(u)^t f/2,\qquad
  P=W^2\rho L(u)^t f/2+z b .
  \end{split}
 ```
@@ -93,8 +91,7 @@ and use the symmetric seed. For the unequal test set
 ```math
  \begin{gathered}
    m=(1,2,3),\quad G=2/3,\quad
-   u(0)=(3/5,0,0,0),\quad z(0)=(0,0,4/5,0),\\
-   Y_0=(2,1,2)/3,\qquad v(0)=(-1,2,2)/3 .
+   u(0)=(3/5,0,0,0),\quad z(0)=(0,0,4/5,0),\\ Y_0=(2,1,2)/3,\qquad v(0)=(-1,2,2)/3 .
  \end{gathered}
 ```
 

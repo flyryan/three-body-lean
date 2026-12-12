@@ -61,7 +61,7 @@ $$
 
 product terms. The probe limit is $865+7(B+7)$. The [quadratic and linear bounds](../ThreeBody/SevenPlan.lean#L72) concern these two operation counts. They assume the specified 864-cell grid and arithmetic with 397 series products per cell.
 
-For errors measured with coefficient weights $8^j$, Lean checks [the roundoff allowance](../ThreeBody/SevenAccuracy.lean#L16) $(N+1)8^N 2^{-P}\le 2^{-80}$. It also checks [rounding down to a binary grid during polynomial evaluation](../ThreeBody/SevenAccuracy.lean#L61). If the unrounded prediction is within $2^8\,8^{-N}2^{120}$ of the true value, the [rounded result](../ThreeBody/SevenAccuracy.lean#L73) is within $\eta$. Establishing that prediction error requires a bound on how errors grow through all 864 cells.
+For errors measured with coefficient weights $8^j$, Lean checks [the roundoff allowance](../ThreeBody/SevenAccuracy.lean#L16) $(N+1)8^N 2^{-P}\le 2^{-80}$. It also checks [rounding down to a binary grid during polynomial evaluation](../ThreeBody/SevenAccuracy.lean#L61). If the unrounded prediction is within $`2^8\,8^{-N}2^{120}`$ of the true value, the [rounded result](../ThreeBody/SevenAccuracy.lean#L73) is within $\eta$. Establishing that prediction error requires a bound on how errors grow through all 864 cells.
 
 ## What remains outside Lean
 

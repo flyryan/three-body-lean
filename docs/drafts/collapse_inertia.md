@@ -97,8 +97,7 @@ Use $`s=\log r`$ and subscripts $`s`$ for differentiation, $`k=er`$, $`M=v^2/(2\
 
 ```math
 \begin{split}
-  M_s+M &=F=V-1+2k,\qquad k_s=k,\\
- (1+M)(u_{ss}+u_s/2)+M_su_s/2+4(V+k-1-M)u
+  M_s+M &=F=V-1+2k,\qquad k_s=k,\\ (1+M)(u_{ss}+u_s/2)+M_su_s/2+4(V+k-1-M)u
       &=2(\mathrm{Id}-uu^t)\nabla V .
 \end{split}                                                        \tag{Y5}
 ```
@@ -175,9 +174,7 @@ To avoid radicals in the edge variables use the three-dimensional algebra of fun
 
 ```math
 \begin{split}
- l_1^2&=q+(-2X+h/2)l_1+(j/2)l_2,\\
- l_1 l_2&=(-Y+j/2)l_1+(-X-h/2)l_2,\\
- l_2^2&=Q-(h/2)l_1+(-2Y-j/2)l_2 .
+ l_1^2&=q+(-2X+h/2)l_1+(j/2)l_2,\\ l_1 l_2&=(-Y+j/2)l_1+(-X-h/2)l_2,\\ l_2^2&=Q-(h/2)l_1+(-2Y-j/2)l_2 .
 \end{split}
 ```
 
