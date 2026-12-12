@@ -65,3 +65,15 @@ open ThreeBody
 #print axioms Shapes.foliation
 #print axioms Shapes.planar_foliation
 #print axioms Shapes.spatial_foliation
+#print axioms Flight.hr
+#print axioms Flight.spent_start
+#print axioms Flight.still
+#print axioms Flight.balance_deriv
+#print axioms Flight.velocity_unique
+#print axioms Flight.strict_support
+#print axioms Flight.radial_growth
+#print axioms Flight.folded
+#print axioms Flight.duration_bound
+#print axioms Flight.energy_unique
+#print axioms Flight.dilation_unique
+#print axioms Flight.pair_unique

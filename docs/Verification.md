@@ -55,6 +55,17 @@ Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actua
 | Prescribed boundary point and normalized curves | [Boundary](../ThreeBody/Boundary.lean), [Disk](../ThreeBody/Disk.lean), [History](../ThreeBody/History.lean), [Conjecture50](../ThreeBody/Conjecture50.lean) |
 | Continuous variation of the entire family | [MovingTime](../ThreeBody/MovingTime.lean), [EndpointAngles](../ThreeBody/EndpointAngles.lean), [PolarDisk](../ThreeBody/PolarDisk.lean), [DiskHomeo](../ThreeBody/DiskHomeo.lean) |
 
+## Inspecting direct collapse
+
+Read [the argument and scope](DirectCollapse.md) alongside the definition [`Flight`](../ThreeBody/Flight.lean). In the files, time runs **out** from the collision. The velocity at the specified triangle has the opposite sign to the inward launch velocity.
+
+| Subject | Sources |
+| --- | --- |
+| Energy conservation, zero spin and endpoint limits | [Flight](../ThreeBody/Flight.lean), [FlightInitial](../ThreeBody/FlightInitial.lean), [FlightEnd](../ThreeBody/FlightEnd.lean) |
+| Same time, different energies | [FlightCompare](../ThreeBody/FlightCompare.lean), [Supports](../ThreeBody/Supports.lean) |
+| Changing the duration and reversing the test path | [FlightScale](../ThreeBody/FlightScale.lean), [FlightWindow](../ThreeBody/FlightWindow.lean), [Fold](../ThreeBody/Fold.lean) |
+| Strict ordering and the two-measurement theorem | [ClockOrder](../ThreeBody/ClockOrder.lean), [DirectPair](../ThreeBody/DirectPair.lean) |
+
 ## Reading the formal statements
 
 | File | Start with | What to inspect |

@@ -1,6 +1,6 @@
 # Three bodies under gravity
 
-[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Timeline](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
+[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Direct collapse](docs/DirectCollapse.md) · [Timeline](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
 
 Given the masses, positions and velocities of three bodies, how accurately can we predict what gravity will do to them? This project includes computer-checked proofs about how they move apart after a collision and calculations that follow them through close encounters.
 
@@ -20,7 +20,7 @@ The [research map](docs/ResearchMap.md) explains [Sundman’s 1912 solution](doc
 | --- | --- |
 | When does a straight expansion minimize action? | [Lean proof and short argument](docs/Euler.md) |
 | Can every first lineup be reached, and does it determine the whole earlier shape history? | [Lean proof for zero-energy ejections](docs/FirstAlignment.md) |
-| Which starting velocities lead to total collapse? | [Proposed theorems and examples](docs/ResearchMap.md#2-can-we-work-backward-from-triple-collapse) |
+| Which starting velocities lead to total collapse? | [Lean proof of uniqueness for direct collapse](docs/DirectCollapse.md) |
 | Can we predict through a two-body collision or many close encounters? | [Method and computational results](docs/ResearchMap.md#3-can-we-predict-through-a-collision) |
 | Can measurements of overall size reveal the original triangle and velocities? | [Local recovery and its limits](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal) |
 | When is exact knowledge of the starting numbers necessary? | [Questions about decidability](docs/ResearchMap.md#6-which-questions-might-require-more-information) |
@@ -44,6 +44,14 @@ Start three equal masses at a common point and let them fly apart with zero tota
 Picture a map of all possible triangle shapes. An equilateral triangle sits at the center of a disk. The lineups sit on the rim. The [whole-disk proof](docs/FirstAlignment.md#how-the-paths-fit-together) shows how to bend the straight paths from the center to the rim into the paths gravity follows. The paths never cross away from the center. Knowing one intermediate shape tells you which lineup comes next and what fraction of the journey has passed.
 
 This is the project's formulation of [Hsiang and Straume's Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md) explains why two paths cannot cross. The [existence proof](docs/Existence.md) explains why every lineup is possible. The [Lean statement](ThreeBody/Conjecture50.lean) has concrete planar and spatial versions. Specialists can help check the connection between the paper's sphere and the disk used here.
+
+## Can two launches lead to the same collapse?
+
+Fix the masses, the starting triangle and the motion of the center of mass. Let the bodies meet at a single point without lining up first. This is a *direct collapse*.
+
+**If you specify when the collapse happens, at most one set of starting velocities works.** Even without a deadline, two numbers together can identify that launch if it exists. They are the total energy and the initial rate of change of the system’s squared size, weighted by mass.
+
+[The proof](docs/DirectCollapse.md) includes the case where the triangle expands before it shrinks. It leaves open how to test an arbitrary launch that may pass through earlier alignments or two-body collisions.
 
 ## Why I'm sharing this
 
@@ -81,6 +89,8 @@ I chose the questions and asked for checks. The models developed the arguments a
 | Can we prescribe the final lineup, even a binary collision? | [`Variational.BasisPair.hit`](ThreeBody/Boundary.lean) |
 | Does an intermediate shape determine the journey and elapsed fraction? | [`Shapes.unique_interior`](ThreeBody/History.lean) |
 | Does every changing triangle in the stated class reach a line? | [`Motion.first_hit`](ThreeBody/First.lean) |
+| Can two direct collapses use different velocities for the same time? | [`Flight.velocity_unique`](ThreeBody/FlightCompare.lean) |
+| Which starting measurements determine both time and velocity? | [`Flight.pair_unique`, `Flight.energy_unique` and `Flight.dilation_unique`](ThreeBody/DirectPair.lean) |
 | Can two different shape curves cross before alignment? | [`FirstHit.meet_inside`](ThreeBody/Arc.lean) |
 | What if the final alignment is a two-body collision? | [`FirstHit.meet_end`](ThreeBody/Arc.lean) |
 

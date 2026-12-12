@@ -30,7 +30,9 @@ These results leave plenty to do. A convergent series can take an impractical nu
 
 Imagine running a film of three bodies flying apart backward. They start as a triangle and meet at one point. If they never line up before they meet, that is a **direct collapse**. The triangle can expand first and then shrink. If two of the bodies meet earlier, the collapse falls outside this definition.
 
-**Written argument.** Fix the three masses, their starting positions and the motion of their center of mass. Pick a deadline. Is there exactly one set of velocities that makes the three bodies collapse directly at that time? The proposed theorem says yes. The draft also considers two other ways of narrowing down the velocities. One specifies the total energy. The other specifies how fast the triangle is shrinking at the start. Each is predicted to give a unique answer when the chosen quantity is nonnegative.
+**Lean.** Fix the three masses, the starting triangle and the motion of the center of mass. [At most one set of velocities](DirectCollapse.md) can produce a direct collapse at a given time. At most one also works if we specify the energy alone when it is nonnegative, or the initial inward dilation alone when it is nonnegative. Dilation measures how fast the system’s mass-weighted squared size is shrinking. Specifying both energy and dilation gives uniqueness at **any** signs, including when the triangle initially grows.
+
+**Written argument.** The stronger claim that a direct launch always exists for any prescribed positive remaining time, nonnegative energy or nonnegative inward dilation requires an additional existence argument.
 
 **Computation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41, place the bodies at $(0,0)$, $(1,0)$ and $(3/5,7/10)$. At centered energy $-35/8$ the project found two launches that lead to triple collision. One shrinks immediately and arrives around $1.106$. The other expands first and arrives around $6.152$. Other velocities can lead to permanent escape. These observations are specific to the prescribed input and the velocity certificates in the working materials.
 

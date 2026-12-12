@@ -1,0 +1,87 @@
+# Which velocities take a triangle to total collision?
+
+[Research map](ResearchMap.md) · [Proof checks](Verification.md) · [Starting assumptions](../ThreeBody/Flight.lean) · [Uniqueness theorems](../ThreeBody/DirectPair.lean)
+
+Fix the three masses, the position of each body and the velocity of the center of mass. Start with a triangle. A **direct collapse** is a motion in which the three bodies meet at one point without ever lining up earlier. The triangle can grow before it shrinks. A collision of just two bodies on the way would rule out a direct collapse.
+
+## What determines the launch?
+
+A triangle has several ways to change shape, even while its overall size shrinks at a known rate. It might seem that knowing just a few numbers about the motion would leave many ways to aim it at total collision. The requirement that the triangle never flatten on the way puts a strong constraint on the velocities.
+
+| Extra information at the start | Lean result for a direct collapse |
+| --- | --- |
+| Time remaining, any positive value | [At most one set of velocities](../ThreeBody/FlightCompare.lean) |
+| Energy, if zero or positive | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
+| Inward dilation, if zero or positive | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
+| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
+
+The **inward dilation** measures how fast the system’s mass-weighted squared size $I$ is decreasing. In the direction of collapse it is $-I'/2$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.
+
+**At most one** allows the possibility that no launch fits. Knowing that a pair of numbers identifies at most one successful launch also leaves another question. Do the actual velocity vectors match that launch? Two sets of vectors can have the same energy and dilation.
+
+## Why negative energy needs care
+
+For one example with masses 17, 26 and 41, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
+
+## The argument
+
+Read the motion backward, with total collision at time zero and the prescribed triangle at time $T$. In coordinates that remove the center of mass and normalize the kinetic energy, write $P=(x,y)$ for the two position columns. Let
+
+$$
+I=\lVert P\rVert^2,\qquad d=\langle P,P'\rangle,\qquad
+e=\tfrac12\lVert P'\rVert^2-V(P),\qquad W_P=2d(T)-3eT.
+$$
+
+Here $V$ is the positive sum of gravitational terms. In this time convention $d(T)$ equals the inward dilation of the original launch. [Flight](../ThreeBody/Flight.lean) requires a continuous departure from zero, full rank at positive times through the endpoint, Newton’s equations in the interior and finite limiting velocities at the regular end. It imposes no value of the energy or angular momentum.
+
+The [initial estimates](../ThreeBody/FlightInitial.lean) prove that $K(t)=d(t)-et$ starts at zero, has derivative $\lVert P'(t)\rVert^2/2$, and obeys $I(t)\le 2tK(t)$. Angular momentum vanishes. Full rank then gives a symmetric matrix $R_P$ satisfying $P'=P R_P$. Write $R_P[Q]=\operatorname{tr}(R_P Q^\top Q)$.
+
+### Two paths of the same duration
+
+For two direct paths $P,Q$ with energies $e_P,e_Q$, set
+
+$$
+B(t)=4d_Q(t)-3d_P(t)-R_P(t)[Q(t)]+6(e_P-e_Q)t.
+$$
+
+The [comparison identity](../ThreeBody/FlightCompare.lean) gives $B'$ as a sum of two nonnegative terms. One is $\lVert Q'-QR_P\rVert^2$. The other comes from convexity of the potential as a function of the squared pair distances. The bound $R_P(t)\preceq \mathrm{Id}/t$ and the initial estimates give $\liminf_{t\downarrow 0}B(t)\ge0$.
+
+At a common endpoint the two comparisons with $P$ and $Q$ exchanged sum to zero. Both must vanish throughout. The square term forces equality of the velocities at the endpoint. This argument compares **all** direct solutions satisfying the hypotheses.
+
+If $Q(T)=sP(T)$ for $s>0$, the same calculation gives
+
+$$
+2W_Q\ge 2W_P+(s^2-1)d_P(T).
+$$
+
+For $s\ne1$ the inequality is strict. Equality would force every pair distance to agree. Applying the [inequality in both directions](../ThreeBody/Supports.lean) gives $d_Q(T)>s^2d_P(T)$ for $s>1$. [Newtonian scaling](../ThreeBody/FlightScale.lean) multiplies time by $u^3$, positions by $u^2$, dilation by $u$ and energy by $1/u^2$. These facts give [strict ordering for nonnegative dilation or energy](../ThreeBody/ClockOrder.lean).
+
+### Why the two numbers suffice even for an expanding start
+
+The [out-and-back comparison](../ThreeBody/Fold.lean) gives a bound that does not even require a common endpoint. Compare $P$ of duration $T$ with any direct arc $Q$ of duration $T/2$. Follow $Q$ forward for half the interval and backward for the other half. Apply the inequality on each open half separately. The comparison value changes by $-4W_Q$ at the turn. At time $T$ the comparison path has returned to zero. The result is
+
+$$
+2W_P-d_P(T)\le 4W_Q.
+$$
+
+No physical reversal of velocity is proposed. This is a test path in an inequality.
+
+Suppose two arcs of durations $T>S$ have equal energy $e$ and equal dilation $d<0$. Rescale the shorter arc using $T=2c^3 S$. The bound becomes $2W_P-d\le 4cW_Q$. If $c\ge1$, then $W_P\ge2c^3W_Q$ from the formula for $W$, contradicting $d<0$ and $W_Q>0$. Thus $T<2S$.
+
+Now impose the common endpoint and put $T=u^3 S$. Then $1<u<2$. Comparing the longer arc with the rescaled shorter arc at the common time gives
+
+$$
+0<(4u-3-u^4)d+6eS(u^3-u).
+$$
+
+But $eS\le d<0$ since $K(S)\ge0$, and
+
+$$
+6(u^3-u)-(u^4-4u+3)=(u-1)(-u^3+5u^2+5u+3)>0.
+$$
+
+The right side of the strict inequality is therefore negative. This rules out different durations. Fixed-time uniqueness finishes [`Flight.pair_unique`](../ThreeBody/DirectPair.lean).
+
+## Scope of the formalization
+
+The Lean results use the two-column model with a finite, nonempty collection of positive inverse-distance terms. The [coordinate transformations](../ThreeBody/Coordinates.lean) give the mass metric and potential for three positive masses. [Masses](../ThreeBody/Masses.lean) supplies a frame for every ordering. The proof operates on the reduced equations and reads the incoming problem in reverse time. A full end-to-end test of supplied physical velocities, including launches with previous alignments, is a separate task.
