@@ -8,7 +8,29 @@ Start three equal masses at one point and let them move apart under Newtonian gr
 
 These statements address the geometry in [Hsiang and Straume, Conjecture 50, p. 71](https://arxiv.org/pdf/math-ph/0608060#page=71). We work with the image of the shape curve, using physical time. We do not assume a parameterization by initial longitude or an analytic expansion at collision.
 
-## Statements to read
+## From measurements to shapes
+
+The [physical statement](../ThreeBody/PhysicalAlignment.lean#L23) uses three position vectors and three velocity vectors. The [initial conditions and equations](../ThreeBody/Eject.lean#L21) allow any positive common mass and any positive gravitational constant. The kinetic energy is measured in the center-of-mass frame. Only the interior of the trajectory is required to be noncollinear. At first contact the positions have limits and the speeds can diverge.
+
+Write $A,B,C$ for the squared distances of pairs $12,23,13$ in that order. Let $S=A+B+C$. For $S>0$ the two [coordinates of a labeled shape](../ThreeBody/MeasuredShape.lean#L26) are
+
+$$
+\left(\frac{3C}{2S},\frac{\sqrt{3}(B-A)}{2S}\right).
+$$
+
+[`Uniform.shape_iff`](../ThreeBody/MeasuredShape.lean#L49) says that two such observations agree exactly when all three squared distances have the same ratios. [`Uniform.pole_iff`](../ThreeBody/MeasuredShape.lean#L62) identifies the equilateral triangle. [`Uniform.same_pairs`](../ThreeBody/BinaryLineup.lean#L41) also works when one distance is zero and identifies which pair coincides.
+
+A [lineup](../ThreeBody/Eject.lean#L31) allows either gap to vanish or the two gaps to cancel. In the plane and in space, [`Uniform.planar_line`](../ThreeBody/PhysicalLineup.lean#L73) and [`Uniform.spatial_line`](../ThreeBody/PhysicalLineup.lean#L77) give exactly one history for every prescribed lineup with $S>0$. For example, take $q_1=q_2$ and $q_3$ anywhere else. The theorem allows that endpoint. [`Uniform.planar_binary`](../ThreeBody/BinaryLineup.lean#L55) and [`Uniform.spatial_binary`](../ThreeBody/BinaryLineup.lean#L58) explicitly include all three choices of pair. [`Uniform.Alignment.cross`](../ThreeBody/PhysicalLineup.lean#L83) compares any two histories at any positive fractions of their journeys, up to and including their first lineups.
+
+## How the equations match
+
+The [equivalence theorem](../ThreeBody/RestoreEjection.lean#L73) checks that these physical histories are precisely the ones in the normalized proof below. First set the mass to one and the gravitational constant to $1/\sqrt{2}$. The [acceleration](../ThreeBody/EqualFrame.lean#L61) and [energy](../ThreeBody/EqualFrame.lean#L69) match after the change of coordinates. [`Uniform.view_project`](../ThreeBody/MeasuredShape.lean#L112) proves the distance formula above is exactly the normalized Gram formula.
+
+For common mass $m$ and gravitational constant $G$, multiply time by $\sqrt{\sqrt{2}Gm}$ to obtain normalized time. [`Uniform.Eject.normalize`](../ThreeBody/Eject.lean#L77) and [`Uniform.Eject.denormalize`](../ThreeBody/Eject.lean#L84) check the equations and energy under this change. Fractions of elapsed time are unchanged. [`Uniform.Eject.first`](../ThreeBody/PhysicalFirst.lean#L51) extends a given physical segment to first alignment while preserving the original positions on the closed segment and the velocities throughout its interior, even for a moving center of mass.
+
+The two physical versions are [`Uniform.planar`](../ThreeBody/PhysicalAlignment.lean#L44) and [`Uniform.spatial`](../ThreeBody/PhysicalAlignment.lean#L47). The full disk correspondences are [`Uniform.planar_disk`](../ThreeBody/PhysicalAlignment.lean#L66) and [`Uniform.spatial_disk`](../ThreeBody/PhysicalAlignment.lean#L70).
+
+## Statements in the normalized proof
 
 Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean). Its five fields are finite first alignment, continuity and endpoint conditions for each arc, unique coverage of the boundary, nonintersection, and unique coverage of the punctured interior. The theorems `Shapes.planar` and `Shapes.spatial` have no hypotheses. They assert these properties for the families of solutions in the definitions, with the mass, sign and energy conventions described below.
 
@@ -116,9 +138,9 @@ A finite supremum alone does not prove contact. The [construction](../ThreeBody/
 
 If a traveler takes a fraction $s$ of the time from ejection to first alignment, where are they in the disk of shapes? The [disk homeomorphism theorem](../ThreeBody/DiskHomeo.lean) gives a single continuous answer for all endpoints. Its inverse is continuous too. If $p$ is the center, $b$ the chosen boundary point and $f_b$ the normalized history, the unique map $\Phi$ satisfies
 
-$
+$$
 \Phi\big(p+s(b-p)\big)=f_b(s),\qquad 0\le s\le1 .
-$
+$$
 
 The center and every boundary point stay fixed. This is stronger than proving each arc continuous separately. Small changes in time and in the desired lineup can happen together, including at binary directions. The parameter $s$ measures elapsed time, so the map need not preserve distance from the center.
 

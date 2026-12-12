@@ -38,6 +38,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Written arguments for review.** Once earlier alignments and binary encounters are allowed, the direct-collapse uniqueness question changes. The project studies the count of possible launches, including a proposed finite count at zero energy, families of nearly flat triangles with many launches, and bounds on how many alignments can occur before the final approach. It also studies which zero-spin motions avoid future alignment and how to prescribe the velocities of escaping bodies at infinity.
 
+**Written arguments for starts on a line.** Fix the energy at zero or above. The draft counts separately the launches that stay on the original line and those that leave it. It predicts finitely many of the first kind, with exactly one avoiding all two-body collisions. For some orderings it predicts infinitely many of the second kind, even when a plane through the line is fixed. In those orderings, small deviations from a line are predicted to make the count finite, with logarithmic growth as the triangle flattens. This concerns collapse after any number of alignments. The direct-collapse theorem starts from a triangle and excludes previous alignments.
+
 ## 3. Can we predict through a collision?
 
 **Computation.** In the spatial example two bodies meet at exactly $t=1/4096$. A separate construction supplies the exact collision time as a check. The solver starts with ordinary incoming data. It gives intervals enclosing the positions before the collision, at the collision and on the outgoing branch selected by binary regularization. An ordinary velocity for the colliding pair at the instant of contact is not part of that claim.

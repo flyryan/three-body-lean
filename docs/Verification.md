@@ -39,10 +39,14 @@ Axiom checks cannot tell whether the statement being proved is the one a mathema
 
 ## Inspecting the shape result
 
-Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.
+Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.
 
 | Subject | Sources |
 | --- | --- |
+| Physical equations, choice of units and release from collision | [EqualFrame](../ThreeBody/EqualFrame.lean), [EqualUnits](../ThreeBody/EqualUnits.lean), [Eject](../ThreeBody/Eject.lean) |
+| Distance ratios and the two directions of the coordinate change | [MeasuredShape](../ThreeBody/MeasuredShape.lean), [ProjectEjection](../ThreeBody/ProjectEjection.lean), [RestoreEjection](../ThreeBody/RestoreEjection.lean) |
+| Center of mass, extension and physical conclusions | [MovingCenter](../ThreeBody/MovingCenter.lean), [PhysicalFirst](../ThreeBody/PhysicalFirst.lean), [PhysicalAlignment](../ThreeBody/PhysicalAlignment.lean) |
+| Prescribed lineups and coincidence of a specific pair | [PhysicalLineup](../ThreeBody/PhysicalLineup.lean), [BinaryLineup](../ThreeBody/BinaryLineup.lean) |
 | Force, virial and angular momentum | [Quadratic](../ThreeBody/Quadratic.lean), [Ejection](../ThreeBody/Ejection.lean), [Spin](../ThreeBody/Spin.lean), [Endpoints](../ThreeBody/Endpoints.lean) |
 | Symmetric velocity matrix and bounds | [Frame](../ThreeBody/Frame.lean), [Riccati](../ThreeBody/Riccati.lean) |
 | Comparing two motions through their endpoints | [Comparison](../ThreeBody/Comparison.lean), [Rigidity](../ThreeBody/Rigidity.lean), [Similarity](../ThreeBody/Similarity.lean) |

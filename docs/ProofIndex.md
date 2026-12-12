@@ -25,17 +25,19 @@ The [argument](DirectCollapse.md) uses classical existence. It supplies no gener
 
 ## 2. First alignment
 
-Read [the equal-mass potential](../ThreeBody/EqualBounds.lean#L19), [the zero-energy equations](../ThreeBody/Ejection.lean#L70), [the first contact](../ThreeBody/Crossing.lean#L86), [the history of shapes](../ThreeBody/History.lean#L23), [the five conclusions](../ThreeBody/Conjecture50.lean#L66) and [the disk map](../ThreeBody/DiskHomeo.lean#L134). The bodies start together. One labeled hemisphere is used. The fractions in a history are fractions of physical time.
+The [common mass and gravitational constant](../ThreeBody/EqualUnits.lean#L18) can be any positive numbers. The [equations](../ThreeBody/Eject.lean#L21) start all three bodies at one point and impose zero energy and a noncollinear triangle in the interior. The [shape](../ThreeBody/MeasuredShape.lean#L26) uses only the labeled distances. [A history](../ThreeBody/ProjectEjection.lean#L81) ends at its first [lineup](../ThreeBody/Eject.lean#L31). The [five conclusions](../ThreeBody/PhysicalAlignment.lean#L23) and [disk map](../ThreeBody/PhysicalAlignment.lean#L51) use fractions of physical time. The disk describes one hemisphere of labeled triangle shapes.
 
 | Question | Lean |
 | --- | --- |
-| Does a nonconstant triangle reach a line in finite time? | [`Motion.first_hit`](../ThreeBody/First.lean#L104) |
-| Is each possible first lineup realized by a unique history? | [`Shapes.unique_alignment`](../ThreeBody/History.lean#L101) |
+| Does a nonconstant triangle reach a line in finite time? | [`Uniform.Eject.first`](../ThreeBody/PhysicalFirst.lean#L51) |
+| Is each possible first lineup realized by a unique history? | [`Uniform.planar_line`](../ThreeBody/PhysicalLineup.lean#L73), [`Uniform.spatial_line`](../ThreeBody/PhysicalLineup.lean#L77) |
+| Does this include a lineup with two bodies at the same position? | [`Uniform.planar_binary`](../ThreeBody/BinaryLineup.lean#L55), [`Uniform.spatial_binary`](../ThreeBody/BinaryLineup.lean#L58), [`Uniform.same_pairs`](../ThreeBody/BinaryLineup.lean#L41) |
+| Can two different histories have the same labeled shape? | [`Uniform.Alignment.cross`](../ThreeBody/PhysicalLineup.lean#L83) |
 | Does an intermediate shape fix the history and elapsed fraction? | [`Shapes.unique_interior`](../ThreeBody/History.lean#L107) |
-| Do all five statements hold in the plane and in space? | [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L93), [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L96) |
-| Is the correspondence continuous with continuous inverse on the whole closed disk? | [`Shapes.planar_foliation`](../ThreeBody/DiskHomeo.lean#L163), [`Shapes.spatial_foliation`](../ThreeBody/DiskHomeo.lean#L167) |
+| Do all five statements hold in the plane and in space? | [`Uniform.planar`](../ThreeBody/PhysicalAlignment.lean#L44), [`Uniform.spatial`](../ThreeBody/PhysicalAlignment.lean#L47) |
+| Is the correspondence continuous with continuous inverse on the whole closed disk? | [`Uniform.planar_disk`](../ThreeBody/PhysicalAlignment.lean#L66), [`Uniform.spatial_disk`](../ThreeBody/PhysicalAlignment.lean#L70) |
 
-The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
+[`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73) proves equality of the physical and reduced families of histories. Read [the normalized formulation](../ThreeBody/Conjecture50.lean#L66), [its definition of history](../ThreeBody/History.lean#L23) and [the normalized planar disk result](../ThreeBody/DiskHomeo.lean#L163) for the underlying argument. The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
 
 ## 3. Euler’s straight path
 
@@ -53,7 +55,7 @@ The [proof](Euler.md) defines the two coefficients in the inequality. The [liter
 
 ## Complete axiom audit
 
-These 117 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 145 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -150,6 +152,49 @@ These 117 declarations are grouped by their role in the proofs. The [verificatio
 * [`negative_interval`](../ThreeBody/InverseLaunch.lean#L111)
 
 ### First alignment
+
+**Physical forces, energy and changes of mass and time units**
+
+* [`Uniform.project_accel`](../ThreeBody/EqualFrame.lean#L61)
+* [`Uniform.energy`](../ThreeBody/EqualFrame.lean#L69)
+* [`Uniform.Units.accel`](../ThreeBody/EqualUnits.lean#L41)
+* [`Uniform.Units.energy`](../ThreeBody/EqualUnits.lean#L66)
+* [`Uniform.Eject.normalize`](../ThreeBody/Eject.lean#L77)
+* [`Uniform.Eject.denormalize`](../ThreeBody/Eject.lean#L84)
+
+**Collinearity, distance ratios and the equilateral shape**
+
+* [`Uniform.line_iff`](../ThreeBody/Eject.lean#L34)
+* [`Uniform.shape_iff`](../ThreeBody/MeasuredShape.lean#L49)
+* [`Uniform.pole_iff`](../ThreeBody/MeasuredShape.lean#L62)
+* [`Uniform.view_project`](../ThreeBody/MeasuredShape.lean#L112)
+
+**Conversion between physical paths and normalized histories in both directions**
+
+* [`Uniform.Eject.motion`](../ThreeBody/ProjectEjection.lean#L49)
+* [`Uniform.Eject.hit`](../ThreeBody/ProjectEjection.lean#L70)
+* [`Uniform.rebuild`](../ThreeBody/RestoreEjection.lean#L40)
+* [`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73)
+* [`Uniform.Eject.uniform_center`](../ThreeBody/MovingCenter.lean#L37)
+* [`Uniform.Eject.first`](../ThreeBody/PhysicalFirst.lean#L51)
+
+**Planar and spatial statements with the physical equations**
+
+* [`Uniform.planar`](../ThreeBody/PhysicalAlignment.lean#L44)
+* [`Uniform.spatial`](../ThreeBody/PhysicalAlignment.lean#L47)
+* [`Uniform.planar_disk`](../ThreeBody/PhysicalAlignment.lean#L66)
+* [`Uniform.spatial_disk`](../ThreeBody/PhysicalAlignment.lean#L70)
+
+**Every labeled lineup, intersections and the three binary cases**
+
+* [`Uniform.on_rim`](../ThreeBody/PhysicalLineup.lean#L33)
+* [`Uniform.Eject.positive`](../ThreeBody/PhysicalLineup.lean#L44)
+* [`Uniform.planar_line`](../ThreeBody/PhysicalLineup.lean#L73)
+* [`Uniform.spatial_line`](../ThreeBody/PhysicalLineup.lean#L77)
+* [`Uniform.Alignment.cross`](../ThreeBody/PhysicalLineup.lean#L83)
+* [`Uniform.same_pairs`](../ThreeBody/BinaryLineup.lean#L41)
+* [`Uniform.planar_binary`](../ThreeBody/BinaryLineup.lean#L55)
+* [`Uniform.spatial_binary`](../ThreeBody/BinaryLineup.lean#L58)
 
 **Inertia, clocks and the limiting equilateral shape**
 

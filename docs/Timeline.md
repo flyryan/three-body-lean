@@ -37,3 +37,4 @@ Direct collapse, action along straight paths, first alignment, and calculations 
 * [Direct collapse and the two-measurement uniqueness theorem](https://github.com/flyryan/three-body-lean/tree/e44e0741bbdbfa4a0c149c9392578d21f7526691)
 * [Existence and continuity of the direct launch at any positive time](https://github.com/flyryan/three-body-lean/tree/6fcedf68f91e4022a6389a05d2cd74867067b7c7)
 * [Unique launches at nonnegative energy and multiple launches just below zero](https://github.com/flyryan/three-body-lean/tree/0ad66126af17c7b7b8039aeee1be914770c18751)
+* [Direct launches in all three physical positions and velocities](https://github.com/flyryan/three-body-lean/tree/eafcec2cb1fa0987cedd016ff27513fb03510aaf)

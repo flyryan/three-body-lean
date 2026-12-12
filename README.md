@@ -23,11 +23,13 @@ These theorems use all three positions and velocities. Lean also checks the [cha
 
 ### 2. Can a single lineup tell us the whole history of a triangle?
 
-**Lean checked** · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Exact statement](ThreeBody/Conjecture50.lean#L66)
+**Lean checked** · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Physical statement](ThreeBody/PhysicalAlignment.lean#L23)
 
-Start three equal masses together and let them fly apart at zero total energy. If they form a triangle that changes shape, they eventually line up. **Every first lineup determines exactly one earlier sequence of shapes**, even when two bodies meet at the lineup. We keep the labels, choose one orientation and ignore position, rotation and scale. [`Shapes.planar`](ThreeBody/Conjecture50.lean#L93) · [`Shapes.spatial`](ThreeBody/Conjecture50.lean#L96)
+Start three equal masses together and let them fly apart at zero total energy. If they form a triangle that changes shape, they eventually line up. **Every first lineup determines exactly one earlier sequence of shapes**, even when two bodies meet at the lineup. We keep the labels, choose one orientation and ignore position, rotation and scale. [`Uniform.planar`](ThreeBody/PhysicalAlignment.lean#L44) · [`Uniform.spatial`](ThreeBody/PhysicalAlignment.lean#L47)
 
-Picture a disk with the equilateral triangle at its center and every lineup on its rim. Each route from the center follows a different history. Away from the center, each shape tells you which route you’re on and what fraction of the time has passed. This correspondence is continuous in both directions, including at the rim. [`Shapes.planar_foliation`](ThreeBody/DiskHomeo.lean#L163) · [`Shapes.spatial_foliation`](ThreeBody/DiskHomeo.lean#L167)
+Picture a disk with the equilateral triangle at its center and every lineup on its rim. Each route from the center follows a different history. Away from the center, each shape tells you which route you’re on and what fraction of the time has passed. This correspondence is continuous in both directions, including at the rim. [`Uniform.planar_disk`](ThreeBody/PhysicalAlignment.lean#L66) · [`Uniform.spatial_disk`](ThreeBody/PhysicalAlignment.lean#L70)
+
+You can specify a lineup using just the three labeled distances. A zero distance identifies the pair that met. [`Uniform.planar_line`](ThreeBody/PhysicalLineup.lean#L73) · [`Uniform.spatial_line`](ThreeBody/PhysicalLineup.lean#L77) · [`Uniform.same_pairs`](ThreeBody/BinaryLineup.lean#L41)
 
 This is the project’s formulation of [Hsiang and Straume’s Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). I’d particularly welcome a check of the [translation from their shape sphere to this disk](docs/FirstAlignment.md#review-boundary).
 
@@ -77,6 +79,8 @@ The three sections above cover the main Lean theorems. Here’s the rest of the 
 * **Draft.** At zero energy, the proposed count of collapse velocities is finite for every starting triangle, allowing previous lineups and isolated two-body collisions.
 * **Draft.** At nonnegative energy, the proposed count is finite, odd and stable under small changes at regular starting triangles. At these triangles the solutions remain separated when the inputs change.
 * **Draft.** Examples would realize every positive odd count, even for some unequal masses. Two solutions can merge in a symmetric family. The number of launches can grow without bound as a triangle flattens.
+* **Draft.** For bodies starting on a line at nonnegative energy, finitely many collapse launches would stay on that line. Exactly one avoids earlier two-body collisions. In certain orderings infinitely many other launches leave the line before returning to collapse.
+* **Draft.** For fixed size and nonnegative energy, a compact region of noncollinear shapes would contain only finitely many possible exceptions to finite counts. Near a line in an ordering with oscillating transverse motion, the count would grow logarithmically as the triangle flattens.
 * **Draft.** Under bounds on the normalized potential and energy, the proposed bound on earlier lineups grows logarithmically as the starting triangle flattens. A separate test uses changes in shape to rule out collapse.
 * **Draft.** A proposed procedure represents all nonnegative-energy launches by polynomial equations on a finite collection of regions. It isolates individual solutions at regular triangles. A finite description alone does not give an exact count at every exceptional triangle.
 
@@ -89,6 +93,8 @@ The three sections above cover the main Lean theorems. Here’s the rest of the 
 
 * **Lean checked.** A changing triangle in the equal-mass ejection problem reaches a line in finite time. Histories cannot cross in the interior or arrive independently at the same binary endpoint. [`Motion.first_hit`](ThreeBody/First.lean#L104) · [`FirstHit.meet_inside`](ThreeBody/Arc.lean#L96) · [`FirstHit.meet_end`](ThreeBody/Arc.lean#L110)
 * **Lean checked.** Every lineup occurs, and each interior shape other than the equilateral one fixes both the route and the time fraction. [`Shapes.unique_alignment`](ThreeBody/History.lean#L101) · [`Shapes.unique_interior`](ThreeBody/History.lean#L107)
+* **Lean checked.** The disk coordinates preserve exactly the ratios of the three labeled side lengths. Changing the common mass or the strength of gravity changes the clock. The normalized histories stay the same. [`Uniform.shape_iff`](ThreeBody/MeasuredShape.lean#L49) · [`Uniform.observed_iff`](ThreeBody/RestoreEjection.lean#L73)
+* **Lean checked.** All three choices of colliding pair occur as first lineups. The proof allows a zero distance at the endpoint. [`Uniform.planar_binary`](ThreeBody/BinaryLineup.lean#L55) · [`Uniform.spatial_binary`](ThreeBody/BinaryLineup.lean#L58)
 * **Draft · no Lean.** For unequal masses, the proposed alternatives are that every first lineup is reachable or one closed interval is missing. In the second case one exceptional motion approaches a line forever.
 * **Draft · no Lean.** For bodies [released from rest](docs/References.md#a-distinct-initial-condition) at fixed energy, the first lineup with its size retained would determine the starting triangle.
 * **Draft · no Lean.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
