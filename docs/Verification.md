@@ -1,0 +1,61 @@
+# How to check the project
+
+[Project](../README.md) · [Euler argument](Euler.md) · [References](References.md)
+
+## Run from source
+
+The project pins [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The [Lake manifest](../lake-manifest.json) records exact dependency commits.
+
+Install [elan](https://github.com/leanprover/elan) and Git, then run these commands in a Bash shell. A fresh run needs network access and several gigabytes of free space for Lean, mathlib and compiled artifacts.
+
+```sh
+git clone https://github.com/flyryan/three-body-lean.git
+cd three-body-lean
+./verify.sh
+```
+
+The [script](../verify.sh) fetches mathlib's compiled dependencies for the imported modules, builds the project, runs [Audit.lean](../Audit.lean), checks the list of axioms and replays each proof module. After the dependencies are available locally, `./verify.sh --offline` skips the cache download.
+
+To inspect the build and the axiom reports separately after the first run, use
+
+```sh
+lake build ThreeBody
+lake env lean Audit.lean
+```
+
+To replay a single module using Lean's kernel, run
+
+```sh
+lake env leanchecker --verbose ThreeBody.Necessity
+```
+
+Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's `leanchecker` crashed while replaying multiple modules in a single invocation. Running each module in a fresh process avoids that failure. The root [ThreeBody.lean](../ThreeBody.lean) is an import list.
+
+## What these checks mean
+
+Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). The script fails if the audited declarations have a different axiom list.
+
+Axiom checks cannot tell whether the statement being proved is the one a mathematician intended. Read the definitions and the theorem together. In particular, inspect what is quantified universally and which conditions are supplied as hypotheses.
+
+## Reading the formal statements
+
+| File | Start with | What to inspect |
+| --- | --- | --- |
+| [Model](../ThreeBody/Model.lean) | `Euler`, `support_weighted` | Positive pair coefficients, mixed moment, lower bound |
+| [Action](../ThreeBody/Action.lean) | `Euler.Finite`, `Euler.Minimizes`, `lower_bound` | Absolutely continuous paths, derivatives almost everywhere, arbitrary durations |
+| [Orbit](../ThreeBody/Orbit.lean) | `Ray`, `axis_attains` | What follows from the ejection law, including endpoint integrability |
+| [Parabolic](../ThreeBody/Parabolic.lean) | `parabolic` | The explicit zero-energy solution |
+| [Hardy](../ThreeBody/Hardy.lean) | `Test.ac`, `Test.ae_deriv`, `Test.negative` | Compact perturbation and endpoint jumps |
+| [Window](../ThreeBody/Window.lean) | `Ray.strong_window` | The orbital interval on which the strict test applies |
+| [Loss](../ThreeBody/Loss.lean) | `transverse_drop`, `uniform_loss` | Exact nonlinear change and common positive amplitude |
+| [Necessity](../ThreeBody/Necessity.lean) | `destabilize`, `minimizes_iff` | The finite, strictly cheaper path and the converse |
+| [Coordinates](../ThreeBody/Coordinates.lean) | `Gaps`, `isometry`, `potential_eq` | The physical mass metric, balance and coordinate map |
+| [Physical](../ThreeBody/Physical.lean) | `Admissible`, `Least`, `least_iff` | All admissible relative paths correspond in both directions |
+| [Masses](../ThreeBody/Masses.lean) | `Masses.exists_euler`, `inertia`, `potential` | Existence for arbitrary masses and removal of center-of-mass motion |
+| [Newton](../ThreeBody/Newton.lean) | `Masses.central`, `Masses.newton` | The relative Newton equations away from collision |
+| [Clock](../ThreeBody/Clock.lean) | `Clock.ray`, `Clock.reaches`, `Gaps.all_energies` | Construction at any nonnegative energy and any target radius |
+| [Symmetric](../ThreeBody/Symmetric.lean) | `Outer.represents`, `Outer.sharp` | Physical masses $1,m,1$ and the sharp threshold |
+
+In Lean, division by zero is total. Both definitions of admissibility explicitly require that all three separations be nonzero almost everywhere. This prevents a path from spending a positive amount of time in collision and obtaining spurious zero potential. At the initial collision the differential equation is imposed only on the open time interval.
+
+The formulas use relative positions and velocities. `Masses.inertia` checks the kinetic decomposition that separates uniform translation. The existence theorem for an Euler shape requires no numerical root finder. It does not assert uniqueness of that root. The criterion applies to every balanced, normalized pair of positive gaps.
