@@ -1,6 +1,6 @@
 # How close are we to a general solution?
 
-[Project](../README.md) · [Timeline and evidence](Timeline.md) · [Formal checks](Verification.md) · [Literature](References.md)
+[Project](../README.md) · [Timeline](Timeline.md) · [Formal checks](Verification.md) · [Literature](References.md)
 
 Put three stars in a computer. Specify their masses, starting positions and velocities. Where are they twelve years later? Will two collide? Will all three eventually fall into one point? Could you work backward from a measurement of the size of the system to find out how it started?
 

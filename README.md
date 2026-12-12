@@ -1,6 +1,6 @@
 # Three bodies under gravity
 
-[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Project history](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
+[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Timeline](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
 
 If I tell you where three bodies are and how fast they are moving, can you tell me where they will be later? What if two of them hit each other along the way? What if all three fall into the same point?
 
@@ -47,18 +47,17 @@ My experience with AI has given me a pretty good sense of when a model is bluffi
 
 The Euler criterion is the first result from that experiment that I felt was worth putting in front of the wider mathematical community. There was a specific question in the literature, a short argument I could point people to, and a way for someone else to inspect exactly what the computer checked. If there's a mistake in how we've translated the physics into mathematics, or a paper that already settles this, I'd like to know.
 
-### What the model records show
+## Timeline
 
-| 2026, UTC | Recorded model | Work in this project |
-| --- | --- | --- |
-| July 16 | `gpt-5.6-sol`, thread metadata | Earliest verified request to design a three-body test with explicit success criteria. |
-| July 16–17 and September 6 | No model named in the saved packages | Figure-eight simulation, recovery of a state from size measurements and exact arithmetic checks. |
-| September 9 | `gpt-6-astra` | Audited the evidence, investigated ambiguity in the measurements and tested a solver through two-body collisions in a plane. |
-| November 18 | `gpt-6.2-sol` | Reconstruction at a two-body collision, a spatial solver and bounds on the time to total collapse. |
-| November 18–19 | `gpt-6.2-astra` | Changing-shape collapse with unequal masses, possible starting velocities and repeated close encounters in space. |
-| December 12 | `gpt-6.3-astra` | Direct collapse, the Euler criterion, first alignment and a simultaneous treatment of all possible colliding pairs. A separate session with the same model reviewed the claims and wrote the Lean proofs. |
+**July 16, 2026.** I asked `gpt-5.6-sol` in Codex to help me design a three-body test. I wanted a problem hard enough to expose a model's weaknesses and a way to check its answer. I tried the figure-eight orbit and then got interested in a different question. If I could only watch how the overall size of the system changed, how much could I figure out about the three bodies?
 
-I chose the questions, directed the work and requested checks. AI systems developed the arguments, wrote the code and helped prepare these notes. The [timeline and evidence](docs/Timeline.md) explain how the dates were verified, which model changes are recorded for individual turns, and why the July files are listed separately.
+**September.** I took that question further in ChatGPT. On September 9, I brought the work into Codex and asked `gpt-6-astra` to check it. I also wanted to see how well it could follow two bodies through a collision.
+
+**November 18–19.** I asked `gpt-6.2-sol` to take the solver into three dimensions. With `gpt-6.2-astra` I pushed it through seven close encounters and asked what it would take for three unequal masses to collapse together while their triangle changed shape.
+
+**December 12.** I gave `gpt-6.3-astra` the project and asked it to try again. Working backward from collapse led to the Euler result and the question of when the bodies first line up. I opened a separate session with the same model to challenge the proofs and translate the arguments into Lean.
+
+I chose the questions and kept asking for checks. The models did the mathematical derivations and wrote the code. I put more detail about each stage in the [full timeline](docs/Timeline.md).
 
 ## What to check first
 
