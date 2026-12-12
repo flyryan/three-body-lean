@@ -4,17 +4,23 @@
 
 Start three equal masses at one point and let them move apart under Newtonian gravity at zero energy. Watch only the shape of their triangle. Keep the labels and discard its size, position and overall rotation. When the three bodies first line up, record where the middle body sits between the other two. A two-body collision is allowed at that instant.
 
-There are two directions to the question. Does **each changing triangle** get to a first alignment? Can **each prescribed alignment** be reached? The results here concern the first direction, uniqueness in the second direction, and crossings. They give a finite first alignment for every such ejection and at most one shape history for a specified endpoint. They leave existence for every specified endpoint as a separate question.
+**Every changing triangle in this class reaches a first alignment in finite time. Every prescribed alignment is reached by exactly one earlier shape history.** There is also exactly one history and one normalized time for every triangle shape between the pole and the boundary. A history retains the labels and chooses a single starting hemisphere.
 
-This is the geometry in [Hsiang and Straume, Conjecture 50, p. 71](https://arxiv.org/pdf/math-ph/0608060#page=71). We work with the image of the shape curve, using physical time. We do not assume a parameterization by initial longitude or an analytic expansion at collision.
+These statements address the geometry in [Hsiang and Straume, Conjecture 50, p. 71](https://arxiv.org/pdf/math-ph/0608060#page=71). We work with the image of the shape curve, using physical time. We do not assume a parameterization by initial longitude or an analytic expansion at collision.
 
 ## Statements to read
+
+Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean). Its five fields are finite first alignment, continuity and endpoint conditions for each arc, unique coverage of the boundary, nonintersection, and unique coverage of the punctured interior. The theorems `Shapes.planar` and `Shapes.spatial` have no hypotheses. They assert these properties for the families of solutions in the definitions, with the mass, sign and energy conventions described below.
+
+[`Shapes.History`](../ThreeBody/History.lean) requires a single actual Newtonian solution for the entire curve. The parameter $u$ runs from 0 to 1 and represents physical time divided by the time of first alignment. The value at zero is defined to be the pole and justified by the shape limit. The function is extended constantly outside this interval just to make equality of functions unambiguous. No second crossing or physical continuation is encoded.
 
 * [`Motion` and `Unaligned`](../ThreeBody/Ejection.lean) specify the equations on the open interval. The columns start at zero, have continuous positions at both ends and are independent in the interior. Endpoint velocities are unrestricted. The zero-energy equation is pointwise in the interior.
 * [`Motion.first_hit`](../ThreeBody/First.lean) takes any such equal-mass segment with one nonequilateral interior observation. It constructs an extension to its first collinear configuration in finite physical time, with an explicit upper bound. The extension agrees with the given motion throughout the open segment and with its two terminal **positions**.
 * [`Motion.shape_limit` and `FirstHit.latitude`](../ThreeBody/Arc.lean) give the equilateral limit and exactly one visit to each intermediate latitude.
 * [`Motion.history`](../ThreeBody/Similarity.lean) applies even beyond equal masses in the stated normalized model. When two full-rank prefixes end in similar configurations, the clock ratio is fixed by the size ratio. All earlier pair lengths agree up to that same scale.
 * [`FirstHit.meet_end` and `FirstHit.meet_inside`](../ThreeBody/Arc.lean) state the implications for equal masses directly in shape coordinates. Equal boundary shapes give identical earlier shapes at equal fractions of the total duration. Any common interior shape gives the same final shape. [`FirstHit.simple`](../ThreeBody/Shapes.lean) excludes self-intersections.
+
+* [`Variational.BasisPair.hit`](../ThreeBody/Boundary.lean) constructs a motion to every prescribed nonzero collinear endpoint. [`Shapes.unique_alignment` and `Shapes.unique_interior`](../ThreeBody/History.lean) address the entire boundary and punctured interior. The [existence argument](Existence.md) explains the two limits that make this possible.
 
 The common pole at the initial collision is excluded when discussing intersections. A solution that stays equilateral forever has no first alignment. A motion that stays on a line belongs to another family.
 
@@ -108,4 +114,4 @@ A finite supremum alone does not prove contact. The [construction](../ThreeBody/
 
 ## Review boundary
 
-The formal statements concern actual zero-energy motions with positive rank in the interior and continuous endpoint positions. A first contact at a binary means a limiting labeled configuration. There is no assumption that classical velocities exist at a binary and no choice of continuation through that collision. These statements do not assert that every boundary point is realized, nor do they classify triple collisions from arbitrary starting data.
+The formal statements concern actual zero-energy motions with positive rank in the interior and continuous endpoint positions. A first contact at a binary means a limiting labeled configuration. There is no assumption that classical velocities exist at a binary and no choice of continuation through that collision. The source uses arc length on a sphere. The proof here uses labeled Gram coordinates on a single hemisphere and fractions of physical time. First contact and intersection depend only on the ordered shapes along each arc. The disk description identifies the two mirror copies unless one fixes a starting hemisphere. Checking this dictionary against the intended family in the paper is a particularly useful human review. The code does not derive the paper's initial-longitude parametrization or classify arbitrary starting data.

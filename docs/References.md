@@ -16,7 +16,13 @@ The proof here uses a single weighted radial function and treats arbitrary posit
 
 ## Related work on shape curves
 
-Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. The [first-alignment argument](FirstAlignment.md) addresses finiteness, uniqueness and nonintersection directly. The additional existence assertion for every equator point is separate.
+Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. The [first-alignment argument](FirstAlignment.md) and [construction of the paths](Existence.md) give a formal statement of the geometry on a single labeled hemisphere. The source uses arc length. The formal proof uses normalized physical time.
+
+The same authors' [*Global geometry of 3-body motions with vanishing angular momentum, I*, Problems 7.7 and 7.8](https://arxiv.org/pdf/math-ph/0609076#page=57) ask related questions about shortest paths and the organization of first-alignment arcs for given masses. A proof for equal masses does not automatically transfer to every mass ratio.
+
+## A distinct initial condition
+
+Starting from rest at an ordinary triangle is called a brake orbit. It has negative energy. See R. Moeckel, R. Montgomery and A. Venturelli, [*From Brake to Syzygy*](https://arxiv.org/abs/1109.1089), and the 2026 preprint by M. Link, L. Osburg, M. Scholz and M. Quaschner, [*Dropping Three Bodies*](https://arxiv.org/abs/2611.41774). Their starting conditions matter when comparing claims about first alignment.
 
 ## Background for the other investigations
 

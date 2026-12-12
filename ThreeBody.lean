@@ -1,4 +1,4 @@
 module
 
 public import ThreeBody.Symmetric
-public import ThreeBody.First
+public import ThreeBody.Conjecture50

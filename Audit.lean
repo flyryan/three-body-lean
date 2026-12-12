@@ -36,3 +36,25 @@ open ThreeBody
 #print axioms FirstHit.noncrossing
 #print axioms FirstHit.meet_inside
 #print axioms FirstHit.meet_end
+
+#print axioms Variational.exists_best
+#print axioms Variational.Best.solve
+#print axioms Variational.soft_arc
+#print axioms Fan.sample
+#print axioms Fan.spread
+#print axioms Variational.separation
+#print axioms Variational.newton_limit
+#print axioms Variational.positive_duration
+#print axioms Variational.cluster
+#print axioms Variational.exact_open
+#print axioms Variational.no_flat_limit
+#print axioms Variational.BasisPair.hit
+#print axioms Shapes.reach_rim
+#print axioms Shapes.reach_interior
+#print axioms Shapes.History.no_crossing
+#print axioms Shapes.unique_alignment
+#print axioms Shapes.unique_interior
+#print axioms Shapes.curve_cont
+#print axioms Shapes.conjecture50
+#print axioms Shapes.planar
+#print axioms Shapes.spatial

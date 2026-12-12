@@ -39,7 +39,7 @@ Axiom checks cannot tell whether the statement being proved is the one a mathema
 
 ## Inspecting the shape result
 
-Start with the [first-alignment argument](FirstAlignment.md) and the actual definition of [`Motion`](../ThreeBody/Ejection.lean). Then inspect these groups of modules.
+Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.
 
 | Subject | Sources |
 | --- | --- |
@@ -49,6 +49,10 @@ Start with the [first-alignment argument](FirstAlignment.md) and the actual defi
 | Equality of shapes and ordinary uniqueness | [Field](../ThreeBody/Field.lean), [Crossing](../ThreeBody/Crossing.lean), [Shapes](../ThreeBody/Shapes.lean), [Arc](../ThreeBody/Arc.lean) |
 | Equal-mass estimates and the equilateral limit | [EqualBounds](../ThreeBody/EqualBounds.lean), [EqualGeometry](../ThreeBody/EqualGeometry.lean), [Area](../ThreeBody/Area.lean), [Growth](../ThreeBody/Growth.lean), [Pole](../ThreeBody/Pole.lean) |
 | First contact in finite time | [Horizon](../ThreeBody/Horizon.lean), [FiniteEnd](../ThreeBody/FiniteEnd.lean), [Energy](../ThreeBody/Energy.lean), [Join](../ThreeBody/Join.lean), [Continuation](../ThreeBody/Continuation.lean), [First](../ThreeBody/First.lean) |
+| Minimization at positive smoothing | [Kinetic](../ThreeBody/Kinetic.lean), [CompactCurves](../ThreeBody/CompactCurves.lean), [Mix](../ThreeBody/Mix.lean), [SoftCost](../ThreeBody/SoftCost.lean), [Direct](../ThreeBody/Direct.lean), [Parameter](../ThreeBody/Parameter.lean), [Variation](../ThreeBody/Variation.lean), [Mirror](../ThreeBody/Mirror.lean), [SoftArc](../ThreeBody/SoftArc.lean) |
+| Uniform bounds and interior regularity | [Fan](../ThreeBody/Fan.lean), [Spread](../ThreeBody/Spread.lean), [Impact](../ThreeBody/Impact.lean), [VelocityLimit](../ThreeBody/VelocityLimit.lean), [NewtonLimit](../ThreeBody/NewtonLimit.lean) |
+| Taking a limit and restoring physical time | [Duration](../ThreeBody/Duration.lean), [CurveLimit](../ThreeBody/CurveLimit.lean), [TrackBounds](../ThreeBody/TrackBounds.lean), [ArcLimit](../ThreeBody/ArcLimit.lean), [PhysicalArc](../ThreeBody/PhysicalArc.lean) |
+| Prescribed boundary point and normalized curves | [Boundary](../ThreeBody/Boundary.lean), [Disk](../ThreeBody/Disk.lean), [History](../ThreeBody/History.lean), [Conjecture50](../ThreeBody/Conjecture50.lean) |
 
 ## Reading the formal statements
 

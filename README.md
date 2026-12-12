@@ -1,6 +1,6 @@
 # Three bodies under gravity
 
-[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Project history](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
+[Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Project history](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
 
 If I tell you where three bodies are and how fast they are moving, can you tell me where they will be later? What if two of them hit each other along the way? What if all three fall into the same point?
 
@@ -15,7 +15,7 @@ The [plain-language research map](docs/ResearchMap.md) covers all six lines of w
 | Question | Evidence in this repository |
 | --- | --- |
 | When does a straight expansion minimize action? | [Lean proof and short argument](docs/Euler.md) |
-| Does the first lineup of three equal masses determine their earlier shapes? | [Lean proof for zero-energy ejections](docs/FirstAlignment.md) |
+| Can every first lineup be reached, and does it determine the whole earlier shape history? | [Lean proof for zero-energy ejections](docs/FirstAlignment.md) |
 | Which starting velocities lead to total collapse? | [Proposed theorems and examples](docs/ResearchMap.md#2-can-we-work-backward-from-triple-collapse) |
 | Can we predict through a two-body collision or many close encounters? | [Method and computational results](docs/ResearchMap.md#3-can-we-predict-through-a-collision) |
 | Can measurements of overall size reveal the original triangle and velocities? | [Local recovery and its limits](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal) |
@@ -33,7 +33,9 @@ Pick a point on that motion and freeze the picture. Could the same three bodies 
 
 The same project led to a second question. Imagine three equal masses flying apart from a common point at zero energy. They make a triangle that changes shape. Will they eventually line up? Could two different triangle histories arrive at the same first alignment?
 
-**They must line up in finite time. The first alignment determines the history of the triangle's shape.** Fix the labels and the starting orientation. Rescaling the entire picture also rescales the clock. The argument even handles an alignment at which two of the bodies collide. [The first-alignment note](docs/FirstAlignment.md) explains the connection to Hsiang and Straume's Conjecture 50. The existence of a path to every prescribed alignment remains a separate question.
+**Every possible first lineup is reached, and each determines one earlier shape history.** That includes a lineup in which two bodies collide. Keep the labels fixed and choose a starting orientation. Measure time as a fraction of the journey to the first lineup. A single intermediate shape also tells you which journey you are on and how far through it you are.
+
+This is the project's formulation of [Hsiang and Straume's Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md) explains why two paths cannot cross. The [existence proof](docs/Existence.md) explains why every lineup is possible. The [Lean statement](ThreeBody/Conjecture50.lean) has concrete planar and spatial versions. Specialists can help check the connection between the paper's sphere and the disk used here.
 
 ## Why I'm sharing this
 
@@ -70,6 +72,9 @@ I chose the questions, directed the work and requested checks. AI systems develo
 | What is the criterion for arbitrary masses at any nonnegative energy? | [`Gaps.all_energies`](ThreeBody/Clock.lean) |
 | Where does the equal-outer-mass threshold enter? | [`Outer.sharp`](ThreeBody/Symmetric.lean) |
 | Can I inspect the path that beats the straight one? | [`Euler.destabilize`](ThreeBody/Necessity.lean) |
+| Where is the full first-alignment statement? | [`Shapes.Conjecture50`, `Shapes.planar` and `Shapes.spatial`](ThreeBody/Conjecture50.lean) |
+| Can we prescribe the final lineup, even a binary collision? | [`Variational.BasisPair.hit`](ThreeBody/Boundary.lean) |
+| Does an intermediate shape determine the journey and elapsed fraction? | [`Shapes.unique_interior`](ThreeBody/History.lean) |
 | Does every changing triangle in the stated class reach a line? | [`Motion.first_hit`](ThreeBody/First.lean) |
 | Can two different shape curves cross before alignment? | [`FirstHit.meet_inside`](ThreeBody/Arc.lean) |
 | What if the final alignment is a two-body collision? | [`FirstHit.meet_end`](ThreeBody/Arc.lean) |
