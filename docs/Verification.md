@@ -1,6 +1,6 @@
 # How to check the project
 
-[Project](../README.md) · [Euler argument](Euler.md) · [References](References.md)
+[Project](../README.md) · [Proof index](ProofIndex.md) · [Direct collapse](DirectCollapse.md) · [First alignment](FirstAlignment.md) · [Euler argument](Euler.md) · [References](References.md)
 
 ## Run from source
 
@@ -68,8 +68,10 @@ Read [the argument and scope](DirectCollapse.md) alongside the definition [`Flig
 | Minimization for fixed time | [FixedMinimum](../ThreeBody/FixedMinimum.lean), [FixedVariation](../ThreeBody/FixedVariation.lean), [FixedMirror](../ThreeBody/FixedMirror.lean), [FixedBounds](../ThreeBody/FixedBounds.lean) |
 | Existence and the incoming velocity convention | [RegularFinish](../ThreeBody/RegularFinish.lean), [FlightExists](../ThreeBody/FlightExists.lean) |
 | Continuous dependence | [EndpointSpeeds](../ThreeBody/EndpointSpeeds.lean), [LaunchLimit](../ThreeBody/LaunchLimit.lean), [FlightGraph](../ThreeBody/FlightGraph.lean) |
+| Energy and dilation at short and long times | [LongSpeed](../ThreeBody/LongSpeed.lean), [DurationEstimates](../ThreeBody/DurationEstimates.lean) |
+| Unique nonnegative prescriptions and multiple negative-energy launches | [InverseLaunch](../ThreeBody/InverseLaunch.lean) |
 
-## Reading the formal statements
+## Reading the Euler statements
 
 | File | Start with | What to inspect |
 | --- | --- | --- |

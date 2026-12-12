@@ -1,0 +1,217 @@
+# Which claims does Lean check?
+
+[Project](../README.md) · [Run the checks](Verification.md) · [Axiom audit](../Audit.lean) · [Other findings](../README.md#all-findings)
+
+A **definition** spells out which motions or paths count. A **theorem** proves a claim about them. The first links in each section lead to the definitions, followed by the results. Each link opens the declaration itself. Its surrounding section supplies any shared variables and assumptions.
+
+The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The full library also contains supporting lemmas. The [script](../verify.sh) compiles them and separately replays all local modules. None of those checks establishes priority or equivalence to an informal statement in a paper.
+
+## 1. Direct collapse
+
+Use [the potential in normalized coordinates](../ThreeBody/Model.lean#L27), [two independent position columns](../ThreeBody/Mirror.lean#L19), [the equations and endpoint assumptions](../ThreeBody/Flight.lean#L21) and [the launch with reversed velocities](../ThreeBody/FlightExists.lean#L91). The ambient space in the existence theorems is a real inner product space with compact closed balls, including ordinary two- and three-dimensional space. The potential has a finite nonempty set of positive inverse-distance terms. Masses stay fixed. No earlier collinear position or two-body collision is allowed.
+
+| Prescribed quantity | Conclusion | Lean |
+| --- | --- | --- |
+| Any positive time | Exactly one launch | [`direct_time`](../ThreeBody/FlightExists.lean#L96) |
+| Vary the triangle and time | Continuous dependence of launch velocities | [`launch_graph`](../ThreeBody/FlightGraph.lean#L25) |
+| [Energy](../ThreeBody/InverseLaunch.lean#L24) at least zero | Exactly one launch and time | [`direct_energy`](../ThreeBody/InverseLaunch.lean#L61) |
+| [Inward dilation](../ThreeBody/InverseLaunch.lean#L27) at least zero | Exactly one launch and time | [`direct_dilation`](../ThreeBody/InverseLaunch.lean#L85) |
+| Both numbers, any signs | At most one launch and time | [`DirectLaunch.measure_unique`](../ThreeBody/InverseLaunch.lean#L46) |
+| Energy in some open interval immediately below zero | At least two launches with different times, for every starting triangle | [`negative_interval`](../ThreeBody/InverseLaunch.lean#L111) |
+
+The [argument](DirectCollapse.md) uses classical existence. It supplies no general algorithm for computing the velocity or recognizing a candidate from rounded coordinates. The negative-energy theorem supplies neither an exact count nor numerical endpoints of the interval.
+
+## 2. First alignment
+
+Read [the equal-mass potential](../ThreeBody/EqualBounds.lean#L19), [the zero-energy equations](../ThreeBody/Ejection.lean#L70), [the first contact](../ThreeBody/Crossing.lean#L86), [the history of shapes](../ThreeBody/History.lean#L23), [the five conclusions](../ThreeBody/Conjecture50.lean#L66) and [the disk map](../ThreeBody/DiskHomeo.lean#L134). The bodies start together. One labeled hemisphere is used. The fractions in a history are fractions of physical time.
+
+| Question | Lean |
+| --- | --- |
+| Does a nonconstant triangle reach a line in finite time? | [`Motion.first_hit`](../ThreeBody/First.lean#L104) |
+| Is each possible first lineup realized by a unique history? | [`Shapes.unique_alignment`](../ThreeBody/History.lean#L101) |
+| Does an intermediate shape fix the history and elapsed fraction? | [`Shapes.unique_interior`](../ThreeBody/History.lean#L107) |
+| Do all five statements hold in the plane and in space? | [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L93), [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L96) |
+| Is the correspondence continuous with continuous inverse on the whole closed disk? | [`Shapes.planar_foliation`](../ThreeBody/DiskHomeo.lean#L163), [`Shapes.spatial_foliation`](../ThreeBody/DiskHomeo.lean#L167) |
+
+The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
+
+## 3. Euler’s straight path
+
+Read [admissible paths](../ThreeBody/Physical.lean#L28), [the free-time comparison](../ThreeBody/Physical.lean#L36) and [finite action](../ThreeBody/Action.lean#L124). The outer and middle masses are positive. The candidate is a balanced ejection, the energy parameter is nonnegative, and there is a transverse direction in which to vary the path. Competitors can change duration.
+
+| Question | Lean |
+| --- | --- |
+| Can we find a balanced shape for any ordered mass triple? | [`Masses.exists_euler`](../ThreeBody/Masses.lean#L76), [`Masses.every_mass`](../ThreeBody/Masses.lean#L107) |
+| Does the path satisfy the relative Newton equations? | [`Masses.newton`](../ThreeBody/Newton.lean#L118) |
+| What is the test for arbitrary masses? | [`Gaps.all_energies`](../ThreeBody/Clock.lean#L153) |
+| With unit outer masses, where is the threshold? | [`Outer.sharp`](../ThreeBody/Symmetric.lean#L82) |
+| How can one lower the cost below the threshold? | [`Euler.destabilize`](../ThreeBody/Necessity.lean#L82) |
+
+The [proof](Euler.md) defines the two coefficients in the inequality. The [literature note](References.md) describes the earlier isosceles result.
+
+## Complete axiom audit
+
+These 94 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+
+### Direct collapse
+
+**Energy, behavior at collision and vanishing angular momentum**
+
+* [`Flight.hr`](../ThreeBody/Flight.lean#L63)
+* [`Flight.spent_start`](../ThreeBody/FlightInitial.lean#L41)
+* [`Flight.still`](../ThreeBody/FlightInitial.lean#L120)
+
+**Velocity comparison at common time and strict estimates under rescaling**
+
+* [`Flight.balance_deriv`](../ThreeBody/FlightCompare.lean#L25)
+* [`Flight.velocity_unique`](../ThreeBody/FlightCompare.lean#L99)
+* [`Flight.strict_support`](../ThreeBody/Supports.lean#L69)
+* [`Flight.radial_growth`](../ThreeBody/Supports.lean#L81)
+
+**Out-and-back test path and uniqueness for specified measurements**
+
+* [`Flight.folded`](../ThreeBody/Fold.lean#L75)
+* [`Flight.duration_bound`](../ThreeBody/DirectPair.lean#L36)
+* [`Flight.energy_unique`](../ThreeBody/DirectPair.lean#L97)
+* [`Flight.dilation_unique`](../ThreeBody/DirectPair.lean#L88)
+* [`Flight.pair_unique`](../ThreeBody/DirectPair.lean#L80)
+
+**Smoothed minimizers, rank and control at the regular endpoint**
+
+* [`Variational.Fixed.exists_best`](../ThreeBody/FixedMinimum.lean#L87)
+* [`Variational.Fixed.Best.solve`](../ThreeBody/FixedVariation.lean#L112)
+* [`Variational.Fixed.Fit.full`](../ThreeBody/FixedMirror.lean#L83)
+* [`Variational.Fixed.Fit.kinetic_cap`](../ThreeBody/FixedBounds.lean#L91)
+* [`Variational.regular_finish`](../ThreeBody/RegularFinish.lean#L68)
+
+**Limit, existence at each time and unique launch velocity**
+
+* [`Flight.select`](../ThreeBody/FlightExists.lean#L39)
+* [`Flight.exists_unit`](../ThreeBody/FlightExists.lean#L66)
+* [`Flight.exists_at`](../ThreeBody/FlightExists.lean#L79)
+* [`direct_time`](../ThreeBody/FlightExists.lean#L96)
+
+**Dependence on the prescribed triangle and duration**
+
+* [`Flight.trace_limit`](../ThreeBody/EndpointSpeeds.lean#L88)
+* [`Flight.launch_limit`](../ThreeBody/LaunchLimit.lean#L87)
+* [`launch_graph`](../ThreeBody/FlightGraph.lean#L25)
+* [`Schedule.observed`](../ThreeBody/FlightGraph.lean#L65)
+
+**Bounds for short and long journeys**
+
+* [`Flight.speed_bound`](../ThreeBody/LongSpeed.lean#L73)
+* [`Flight.duration_estimates`](../ThreeBody/DurationEstimates.lean#L26)
+* [`Schedule.small_negative`](../ThreeBody/DurationEstimates.lean#L114)
+
+**Identification by velocities, energy and dilation**
+
+* [`DirectLaunch.time_injective`](../ThreeBody/InverseLaunch.lean#L36)
+* [`DirectLaunch.measure_unique`](../ThreeBody/InverseLaunch.lean#L46)
+* [`direct_energy`](../ThreeBody/InverseLaunch.lean#L61)
+* [`direct_dilation`](../ThreeBody/InverseLaunch.lean#L85)
+* [`negative_interval`](../ThreeBody/InverseLaunch.lean#L111)
+
+### First alignment
+
+**Inertia, clocks and the limiting equilateral shape**
+
+* [`Motion.virial`](../ThreeBody/Endpoints.lean#L121)
+* [`Motion.common_clock`](../ThreeBody/Rigidity.lean#L51)
+* [`Motion.history`](../ThreeBody/Similarity.lean#L127)
+* [`Motion.pole_limit`](../ThreeBody/Pole.lean#L44)
+
+**The first time the triangle reaches a line**
+
+* [`Motion.duration_bound`](../ThreeBody/Horizon.lean#L100)
+* [`Motion.prolong`](../ThreeBody/Continuation.lean#L49)
+* [`Prefix.close`](../ThreeBody/FiniteEnd.lean#L121)
+* [`Motion.first_hit`](../ThreeBody/First.lean#L104)
+* [`Motion.shape_limit`](../ThreeBody/Arc.lean#L46)
+
+**Absence of crossings and agreement at a shared endpoint**
+
+* [`FirstHit.simple`](../ThreeBody/Shapes.lean#L78)
+* [`FirstHit.latitude`](../ThreeBody/Arc.lean#L76)
+* [`FirstHit.noncrossing`](../ThreeBody/Crossing.lean#L113)
+* [`FirstHit.meet_inside`](../ThreeBody/Arc.lean#L96)
+* [`FirstHit.meet_end`](../ThreeBody/Arc.lean#L110)
+
+**Existence for the smoothed variational problem**
+
+* [`Variational.exists_best`](../ThreeBody/Direct.lean#L71)
+* [`Variational.Best.solve`](../ThreeBody/Variation.lean#L82)
+* [`Variational.soft_arc`](../ThreeBody/SoftArc.lean#L107)
+
+**Separation and Newton’s equations in the limit**
+
+* [`Fan.sample`](../ThreeBody/Fan.lean#L118)
+* [`Fan.spread`](../ThreeBody/Spread.lean#L104)
+* [`Variational.separation`](../ThreeBody/Impact.lean#L64)
+* [`Variational.newton_limit`](../ThreeBody/NewtonLimit.lean#L79)
+
+**Positive duration and existence at prescribed boundary shapes**
+
+* [`Variational.positive_duration`](../ThreeBody/CurveLimit.lean#L97)
+* [`Variational.cluster`](../ThreeBody/ArcLimit.lean#L70)
+* [`Variational.exact_open`](../ThreeBody/ArcLimit.lean#L104)
+* [`Variational.no_flat_limit`](../ThreeBody/Boundary.lean#L51)
+* [`Variational.BasisPair.hit`](../ThreeBody/Boundary.lean#L108)
+
+**Coverage, uniqueness and continuity of normalized histories**
+
+* [`Shapes.reach_rim`](../ThreeBody/Disk.lean#L75)
+* [`Shapes.reach_interior`](../ThreeBody/Disk.lean#L83)
+* [`Shapes.History.no_crossing`](../ThreeBody/History.lean#L86)
+* [`Shapes.unique_alignment`](../ThreeBody/History.lean#L101)
+* [`Shapes.unique_interior`](../ThreeBody/History.lean#L107)
+* [`Shapes.curve_cont`](../ThreeBody/Conjecture50.lean#L17)
+
+**The five properties in general, planar and spatial form**
+
+* [`Shapes.conjecture50`](../ThreeBody/Conjecture50.lean#L79)
+* [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L93)
+* [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L96)
+
+**Joint continuity and the homeomorphism of the disk**
+
+* [`Shapes.moving_view`](../ThreeBody/MovingTime.lean#L92)
+* [`Shapes.continuous_family`](../ThreeBody/EndpointAngles.lean#L119)
+* [`Shapes.radial_surj`](../ThreeBody/PolarDisk.lean#L72)
+* [`Shapes.disk_homeomorphism`](../ThreeBody/DiskHomeo.lean#L79)
+* [`Shapes.foliation`](../ThreeBody/DiskHomeo.lean#L141)
+* [`Shapes.planar_foliation`](../ThreeBody/DiskHomeo.lean#L163)
+* [`Shapes.spatial_foliation`](../ThreeBody/DiskHomeo.lean#L167)
+
+### Euler action
+
+**Lower bound, the path that attains it and the converse**
+
+* [`Euler.lower_bound`](../ThreeBody/Action.lean#L160)
+* [`Euler.axis_attains`](../ThreeBody/Orbit.lean#L102)
+* [`Euler.minimizes`](../ThreeBody/Orbit.lean#L117)
+* [`Euler.destabilize`](../ThreeBody/Necessity.lean#L82)
+* [`Euler.minimizes_iff`](../ThreeBody/Necessity.lean#L94)
+* [`Euler.parabolic_iff`](../ThreeBody/Necessity.lean#L104)
+* [`Euler.symmetric_iff`](../ThreeBody/Necessity.lean#L109)
+
+**Translation to the two relative gaps**
+
+* [`Gaps.least_iff`](../ThreeBody/Physical.lean#L82)
+* [`Gaps.criterion`](../ThreeBody/Physical.lean#L108)
+* [`Gaps.parabolic_criterion`](../ThreeBody/Physical.lean#L115)
+
+**Mass metric, potential, balance and the Newton equations**
+
+* [`Masses.potential`](../ThreeBody/Masses.lean#L84)
+* [`Masses.inertia`](../ThreeBody/Masses.lean#L94)
+* [`Masses.every_mass`](../ThreeBody/Masses.lean#L107)
+* [`Masses.newton`](../ThreeBody/Newton.lean#L118)
+
+**Nonnegative energies and the exact equal-outer-mass threshold**
+
+* [`Clock.ray`](../ThreeBody/Clock.lean#L131)
+* [`Clock.reaches`](../ThreeBody/Clock.lean#L145)
+* [`Gaps.all_energies`](../ThreeBody/Clock.lean#L153)
+* [`Outer.represents`](../ThreeBody/Symmetric.lean#L38)
+* [`Outer.sharp`](../ThreeBody/Symmetric.lean#L82)

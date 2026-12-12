@@ -10,20 +10,23 @@ A triangle has several ways to change shape, even while its overall size shrinks
 
 | Extra information at the start | Lean result for a direct collapse |
 | --- | --- |
-| Time remaining, any positive value | [Exactly one set of velocities](../ThreeBody/FlightExists.lean) |
-| Energy, if zero or positive | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
-| Inward dilation, if zero or positive | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
-| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
+| Time remaining, any positive value | [Exactly one set of velocities](../ThreeBody/FlightExists.lean#L96) |
+| Energy, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/InverseLaunch.lean#L61) |
+| Inward dilation, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/InverseLaunch.lean#L85) |
+| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/InverseLaunch.lean#L46) |
+| Energy in a triangle-dependent interval immediately below zero | [At least two sets of velocities with different times](../ThreeBody/InverseLaunch.lean#L111) |
 
 The **inward dilation** measures how fast the system’s mass-weighted squared size $I$ is decreasing. In the direction of collapse it is $-I'/2$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.
 
 For prescribed time, [`launch_graph`](../ThreeBody/FlightGraph.lean) also proves continuity. With the masses fixed, small changes in the starting triangle and the time give small changes in the unique launch. This statement is local to triangles that are genuinely two-dimensional and times greater than zero. It gives no numerical error tolerance.
 
-**At most one** allows the possibility that no launch fits. Knowing that a pair of numbers identifies at most one successful launch also leaves another question. Do the actual velocity vectors match that launch? Two sets of vectors can have the same energy and dilation.
+In the row with two prescribed numbers, **at most one** allows the possibility that no launch fits. Knowing that a pair of numbers identifies at most one successful launch also leaves another question. Do the actual velocity vectors match that launch? Two sets of vectors can have the same energy and dilation.
 
 ## Why negative energy needs care
 
-For one example with masses 17, 26 and 41, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
+**Lean checked.** For every starting triangle there is some $e_0<0$ such that **every** energy between $e_0$ and zero admits at least two different direct launches. The theorem leaves open how many additional launches might exist. It gives no explicit value for $e_0$.
+
+**Separate calculation.** For masses 17, 26 and 41 with $G=1/378$, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
 
 ## The argument
 
@@ -92,13 +95,34 @@ If a minimizing path lined up before reaching its target, one could reflect the 
 
 Let $K_\delta$ be the integral of half the squared speed. The [uniform estimate](../ThreeBody/FixedBounds.lean) gives
 
-$
+$$
 K_\delta \le I(1)+V(P(1)).
-$
+$$
 
 The right side depends only on the prescribed triangle. This is what allows the softening to approach zero. The paths have a convergent subsequence. The [limit argument](../ThreeBody/FlightExists.lean) keeps the two columns independent at each positive time. The [endpoint velocities](../ThreeBody/RegularFinish.lean) have limits since the forces stay bounded near the final triangle. Scaling restores any positive duration.
 
 Finally, [convergence of the velocity vectors](../ThreeBody/EndpointSpeeds.lean) and [uniqueness of the limit](../ThreeBody/LaunchLimit.lean) give continuous dependence on both the prescribed triangle and the duration.
+
+### Why the answer changes at zero energy
+
+With the triangle fixed, let $e(T)$ and $d(T)$ be the energy and inward dilation of the unique launch with travel time $T$. They are [continuous](../ThreeBody/FlightGraph.lean#L65). To see what values they can take, fix a comparison arc $Q$ of duration $S$ and put $T=2u^3S$. Write $I$ for the squared size of the prescribed triangle. The [duration estimates](../ThreeBody/DurationEstimates.lean#L26) give
+
+$$
+\frac{I}{T}-\frac{4uW_Q}{3}\le d(T)\le\frac{I}{T},\qquad
+\frac{I}{2T}-\frac{4uW_Q}{3}\le e(T)T\le\frac{I}{2T}.
+$$
+
+For a [short enough trip](../ThreeBody/DurationEstimates.lean#L62), both quantities exceed any prescribed nonnegative number. For long trips the bounds force $e(T)$ close to zero. We still need its sign.
+
+Let $J=\det(P(T)^\top P(T))>0$. If $d(T)\ge0$, the positive semidefinite matrix $\mathrm{Id}-T R_P(T)$ gives the [speed estimate](../ThreeBody/LongSpeed.lean#L73)
+
+$$
+T^2\lVert P'(T)\rVert^2\le I+I^3/J.
+$$
+
+For large $T$ this forces the energy close to $-V(P(T))<0$, contradicting the approach to zero. Thus one can find arbitrarily long trips with $d(T)<0$. Since $d(T)-e(T)T\ge0$, their energy is negative. See [`Schedule.small_negative`](../ThreeBody/DurationEstimates.lean#L114).
+
+Continuous variation from a short trip to a long one now gives every nonnegative value of either $e$ or $d$. The earlier inequalities give uniqueness. To see why two trips occur at a common negative energy, pick one duration $b$ with $e(b)<0$. Any target strictly between $e(b)$ and zero is reached once or more **before** $b$ and again **after** $b$, on the way back toward zero. The velocities must differ because [one launch cannot have two direct collision times](../ThreeBody/InverseLaunch.lean#L36).
 
 ## Scope of the formalization
 

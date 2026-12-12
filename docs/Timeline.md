@@ -26,7 +26,7 @@ Three-dimensional collision tests, including positions at the instant of collisi
 Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-repeated-close-encounters), unequal masses collapsing while changing shape, and tests of starting velocities at different energies.
 
 **December 12 · Codex, `gpt-6.3-astra`**<br>
-Direct collapse, action along straight paths, first alignment, and calculations for a family of starting velocities. Separate proof review and Lean formalization.
+Direct collapse, action along straight paths, first alignment, and calculations for a family of starting velocities. Direct-launch proofs for prescribed time, energy or inward dilation, including multiple launches at energies just below zero. Separate proof review and Lean formalization.
 
 ## Lean proofs
 
@@ -35,3 +35,4 @@ Direct collapse, action along straight paths, first alignment, and calculations 
 * [Existence for every first alignment, including binary collisions](https://github.com/flyryan/three-body-lean/tree/3b9c33f63f3d45191d4598aa9a811d7e21ce289f)
 * [Continuous map of the entire shape disk](https://github.com/flyryan/three-body-lean/tree/ae057bebb570454cb20c74bfc4bcf713c158de8e)
 * [Direct collapse and the two-measurement uniqueness theorem](https://github.com/flyryan/three-body-lean/tree/e44e0741bbdbfa4a0c149c9392578d21f7526691)
+* [Existence and continuity of the direct launch at any positive time](https://github.com/flyryan/three-body-lean/tree/6fcedf68f91e4022a6389a05d2cd74867067b7c7)

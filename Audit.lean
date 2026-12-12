@@ -90,3 +90,11 @@ open ThreeBody
 #print axioms Flight.launch_limit
 #print axioms launch_graph
 #print axioms Schedule.observed
+#print axioms Flight.speed_bound
+#print axioms Flight.duration_estimates
+#print axioms Schedule.small_negative
+#print axioms DirectLaunch.time_injective
+#print axioms DirectLaunch.measure_unique
+#print axioms direct_energy
+#print axioms direct_dilation
+#print axioms negative_interval
