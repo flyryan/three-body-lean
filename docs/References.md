@@ -16,7 +16,7 @@ The proof here uses a single weighted radial function and treats arbitrary posit
 
 ## Related work on shape curves
 
-Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. A check of the Euler result alone does not settle it.
+Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. The [first-alignment argument](FirstAlignment.md) addresses finiteness, uniqueness and nonintersection directly. The additional existence assertion for every equator point is separate.
 
 ## What a useful correction looks like
 

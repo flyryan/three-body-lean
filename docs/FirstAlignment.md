@@ -1,0 +1,111 @@
+# The first time three equal masses line up
+
+[Project](../README.md) · [Source of the question](References.md) · [Run the checks](Verification.md)
+
+Start three equal masses at one point and let them move apart under Newtonian gravity at zero energy. Watch only the shape of their triangle. Keep the labels and discard its size, position and overall rotation. When the three bodies first line up, record where the middle body sits between the other two. A two-body collision is allowed at that instant.
+
+There are two directions to the question. Does **each changing triangle** get to a first alignment? Can **each prescribed alignment** be reached? The results here concern the first direction, uniqueness in the second direction, and crossings. They give a finite first alignment for every such ejection and at most one shape history for a specified endpoint. They leave existence for every specified endpoint as a separate question.
+
+This is the geometry in [Hsiang and Straume, Conjecture 50, p. 71](https://arxiv.org/pdf/math-ph/0608060#page=71). We work with the image of the shape curve, using physical time. We do not assume a parameterization by initial longitude or an analytic expansion at collision.
+
+## Statements to read
+
+* [`Motion` and `Unaligned`](../ThreeBody/Ejection.lean) specify the equations on the open interval. The columns start at zero, have continuous positions at both ends and are independent in the interior. Endpoint velocities are unrestricted. The zero-energy equation is pointwise in the interior.
+* [`Motion.first_hit`](../ThreeBody/First.lean) takes any such equal-mass segment with one nonequilateral interior observation. It constructs an extension to its first collinear configuration in finite physical time, with an explicit upper bound. The extension agrees with the given motion throughout the open segment and with its two terminal **positions**.
+* [`Motion.shape_limit` and `FirstHit.latitude`](../ThreeBody/Arc.lean) give the equilateral limit and exactly one visit to each intermediate latitude.
+* [`Motion.history`](../ThreeBody/Similarity.lean) applies even beyond equal masses in the stated normalized model. When two full-rank prefixes end in similar configurations, the clock ratio is fixed by the size ratio. All earlier pair lengths agree up to that same scale.
+* [`FirstHit.meet_end` and `FirstHit.meet_inside`](../ThreeBody/Arc.lean) state the implications for equal masses directly in shape coordinates. Equal boundary shapes give identical earlier shapes at equal fractions of the total duration. Any common interior shape gives the same final shape. [`FirstHit.simple`](../ThreeBody/Shapes.lean) excludes self-intersections.
+
+The common pole at the initial collision is excluded when discussing intersections. A solution that stays equilateral forever has no first alignment. A motion that stays on a line belongs to another family.
+
+## Coordinates
+
+Write $X=(x,y)$ for the two mass-normalized Jacobi columns. In the equal-mass units used in the code,
+
+$$
+V(X)=\frac{1}{\lVert x+\sqrt3\,y\rVert}
++\frac{1}{\lVert x-\sqrt3\,y\rVert}
++\frac{1}{2\lVert x\rVert}.
+$$
+
+These are the conventions of [`Euler.symmetric`](../ThreeBody/Parabolic.lean) at $m=1$ and $g=1$. Each of the three linear combinations represents a specified pair. The time unit sets the gravitational coupling to $G=1/\sqrt{2}$.
+
+Let $I=\lVert X\rVert^2$, the squared norm summed over the two columns. The Gram matrix $X^\top X/I$ has trace one. The entries $(\lVert x\rVert^2/I,\langle x,y\rangle/I)$ form a disk centered at $(1/2,0)$ of radius $1/2$. The two possible orientations of a planar triangle give two copies of this disk, meeting on their boundary. Fix one copy. The Lean coordinates record the disk and forget the sign. Within one open hemisphere the sign is fixed. A reflection exchanges the two hemispheres.
+
+The quantity $\zeta=4\det(X^\top X)/I^2$ is one at the center and zero on the boundary. The identity in [`shape_identity`](../ThreeBody/Arc.lean) gives squared distance to the center as $(1-\zeta)/4$. Two reflections suffice to carry one pair of columns to another with the same Gram matrix, even at rank one.
+
+## Why the clocks must agree
+
+For this part allow $V(X)=\sum_i c_i/\lVert Xb_i\rVert$ with positive weights and $b_i=(1,z_i)^\top$. Put
+
+$$
+L_X=\sum_i\frac{c_i b_i b_i^\top}{\lVert Xb_i\rVert^3},\qquad
+D_X=\langle X,X'\rangle .
+$$
+
+Newton's equation is $X''=-XL_X$, and zero energy means $\lVert X'\rVert^2=2V(X)$. Thus $I'=2D_X$ and $D_X'=V(X)>0$. Integrating a square, or applying the mean value theorem to a supporting linear function, gives
+
+$$
+\lVert X(b)-X(a)\rVert^2\le 2(b-a)\big(D_X(b)-D_X(a)\big).
+$$
+
+The virial $D_X$ tends to zero at the initial collision. Indeed, it is positive and increasing. If its initial limit is $d$, the chord bound gives $I(t)\le 2t(D_X(t)-d)$ while $I'(t)\ge2d$. Letting $t$ decrease to zero forces $d=0$. The conserved angular momentum is also zero, by sampling times with small $t\lVert X'\rVert^2$ near zero. See [Endpoints](../ThreeBody/Endpoints.lean) and [Spin](../ThreeBody/Spin.lean).
+
+Where the columns are independent there is consequently a symmetric matrix $R$ with $X'=XR$ and $R'=-R^2-L_X$. For any fixed vector $q$ and any time $a$, the derivative of
+
+$$
+(t-a)^2 q^\top R(t)q-(t-a)\lVert q\rVert^2
+$$
+
+is $-\lVert q-(t-a)Rq\rVert^2-(t-a)^2q^\top L_Xq$. Moving $a$ to either endpoint of $(0,T)$ yields $-\mathrm{Id}/(T-t)\le R\le\mathrm{Id}/t$. The upper bound gives $D_X(t)\le I(t)/t$ and hence a finite virial limit at a continuous terminal position. This works even when two bodies collide there.
+
+Now compare two motions $X,Y$ over the same time interval. Define
+
+$$
+G=4D_Y-3D_X-\operatorname{tr}(R\,Y^\top Y).
+$$
+
+The [derivative calculation](../ThreeBody/Comparison.lean) gives
+
+$$
+G'=\lVert Y'-YR\rVert^2+2V(Y)-3V(X)+\operatorname{tr}(L_XY^\top Y).
+$$
+
+The last three terms are a sum of $c_i(b-a)^2(b+2a)/(ba^3)$ where $a=\lVert Xb_i\rVert$ and $b=\lVert Yb_i\rVert$. Thus $G$ is nondecreasing. Its lower bound at the initial end is zero by the upper matrix bound and the chord estimate.
+
+Suppose $Y(T)=sX(T)$ for $s>0$. The error $E=Y-sX$ satisfies $\lVert E(t)\rVert^2/(T-t)\to0$ by the terminal chord estimates. Expanding the quadratic term in $G$ about $sX$ leaves a term bounded below by $-\lVert E\rVert^2/(T-t)$ and a cross term $2s\langle X',E\rangle$. On each shrinking final interval one can sample a time with $(T-t)\lVert X'\rVert^2$ tending to zero, since the virial has a finite limit. Monotonicity now gives
+
+$$
+0\le G(t)\le4D_Y(T)-(3+s^2)D_X(T).
+$$
+
+Swapping the roles of the curves gives the corresponding inequality with $1/s$. Together they force $(s^2-1)^2\le0$. At equality $G$ vanishes, so each of its derivative's nonnegative terms vanishes. In particular every pair length agrees. For different original clocks one first applies the Newtonian change of size and time. The result for original durations $T,S$ and original size ratio $s$ is $S^2=s^3T^2$.
+
+At an interior meeting the velocity identities pass to the meeting time by continuity. [Ordinary differential equation uniqueness](../ThreeBody/Crossing.lean) then gives the same future as well. This continuation step is used only at a regular shape.
+
+## Why alignment must occur
+
+For equal masses set $Z=2D_X-I\operatorname{tr}R$. Direct differentiation gives
+
+$$
+\zeta'=-2\zeta Z/I,\quad
+Z'= Z^2/I+ I\operatorname{tr}L_X-2V +4(2V-D_X^2/I).
+$$
+
+The final bracket is nonnegative by Cauchy–Schwarz. Two [elementary side-length estimates](../ThreeBody/EqualBounds.lean) give
+
+$$
+I\operatorname{tr}L_X-2V\ge(1-\zeta)V/5,
+\qquad
+I\operatorname{tr}L_X-2V\ge5V/4\quad\text{when }\zeta\le1/20 .
+$$
+
+In particular $Z$ increases weakly. The matrix bounds imply $-2D_X\le Z\le D_X+I/(T-t)$, so $Z\ge0$ and the latitude falls. If the limiting $\zeta$ at the initial collision were less than one, we would have $Z\ge kD_X$ for some constant $k>0$. Then $(\log\zeta)'\le-k/t$ by $I\le2tD_X$, which is inconsistent with $\zeta\le1$ near zero. [Pole](../ThreeBody/Pole.lean) checks this argument.
+
+If an ejection stayed off the line forever, $D_X$ would become arbitrarily large since $t\le8D_X(t)^3$. Once $\zeta(s)<1$, the first estimate forces $Z$ to grow at least as a positive multiple of $D_X$ after a sufficiently long time. The logarithmic bound then forces $\zeta\le1/20$. The second estimate eventually forces $Z>D_X$ by a fixed fraction of $D_X$. This contradicts the upper matrix bound as $T$ increases. [Horizon](../ThreeBody/Horizon.lean) gives a finite version of this contradiction using just one observation at time $s$. Its bound is very conservative.
+
+A finite supremum alone does not prove contact. The [construction](../ThreeBody/First.lean) joins compatible extensions. As $t$ approaches their supremum, $D_X(t)\le tI(s)/s^2$, so the chord estimate gives a limit for the positions. The limiting size is positive. If the limit had independent columns, the acceleration would be continuous there, the velocities would have limits, and a [local solution](../ThreeBody/Continuation.lean) could be joined across the endpoint with the same energy. That would contradict maximality. The limiting columns therefore lie on a line.
+
+## Review boundary
+
+The formal statements concern actual zero-energy motions with positive rank in the interior and continuous endpoint positions. A first contact at a binary means a limiting labeled configuration. There is no assumption that classical velocities exist at a binary and no choice of continuation through that collision. These statements do not assert that every boundary point is realized, nor do they classify triple collisions from arbitrary starting data.

@@ -21,3 +21,18 @@ open ThreeBody
 #print axioms Gaps.all_energies
 #print axioms Outer.represents
 #print axioms Outer.sharp
+
+#print axioms Motion.virial
+#print axioms Motion.common_clock
+#print axioms Motion.history
+#print axioms Motion.pole_limit
+#print axioms Motion.duration_bound
+#print axioms Motion.prolong
+#print axioms Prefix.close
+#print axioms Motion.first_hit
+#print axioms Motion.shape_limit
+#print axioms FirstHit.simple
+#print axioms FirstHit.latitude
+#print axioms FirstHit.noncrossing
+#print axioms FirstHit.meet_inside
+#print axioms FirstHit.meet_end

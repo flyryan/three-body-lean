@@ -37,6 +37,19 @@ Lean checks the source. The separate replay step uses Lean's own kernel to reche
 
 Axiom checks cannot tell whether the statement being proved is the one a mathematician intended. Read the definitions and the theorem together. In particular, inspect what is quantified universally and which conditions are supplied as hypotheses.
 
+## Inspecting the shape result
+
+Start with the [first-alignment argument](FirstAlignment.md) and the actual definition of [`Motion`](../ThreeBody/Ejection.lean). Then inspect these groups of modules.
+
+| Subject | Sources |
+| --- | --- |
+| Force, virial and angular momentum | [Quadratic](../ThreeBody/Quadratic.lean), [Ejection](../ThreeBody/Ejection.lean), [Spin](../ThreeBody/Spin.lean), [Endpoints](../ThreeBody/Endpoints.lean) |
+| Symmetric velocity matrix and bounds | [Frame](../ThreeBody/Frame.lean), [Riccati](../ThreeBody/Riccati.lean) |
+| Comparing two motions through their endpoints | [Comparison](../ThreeBody/Comparison.lean), [Rigidity](../ThreeBody/Rigidity.lean), [Similarity](../ThreeBody/Similarity.lean) |
+| Equality of shapes and ordinary uniqueness | [Field](../ThreeBody/Field.lean), [Crossing](../ThreeBody/Crossing.lean), [Shapes](../ThreeBody/Shapes.lean), [Arc](../ThreeBody/Arc.lean) |
+| Equal-mass estimates and the equilateral limit | [EqualBounds](../ThreeBody/EqualBounds.lean), [EqualGeometry](../ThreeBody/EqualGeometry.lean), [Area](../ThreeBody/Area.lean), [Growth](../ThreeBody/Growth.lean), [Pole](../ThreeBody/Pole.lean) |
+| First contact in finite time | [Horizon](../ThreeBody/Horizon.lean), [FiniteEnd](../ThreeBody/FiniteEnd.lean), [Energy](../ThreeBody/Energy.lean), [Join](../ThreeBody/Join.lean), [Continuation](../ThreeBody/Continuation.lean), [First](../ThreeBody/First.lean) |
+
 ## Reading the formal statements
 
 | File | Start with | What to inspect |
