@@ -35,6 +35,8 @@ The [first identity](../ThreeBody/MomentTrace.lean#L25) is the ordinary derivati
 
 This result compares candidates that satisfy the direct-collapse conditions. The two readings alone cannot tell us whether an arbitrary motion ends in a collision. The proof also requires exact derivatives, which a few noisy observations of size cannot supply.
 
+The [guide to size records](SizeRecords.md) considers what happens when the initial triangle or masses are unknown. Those extensions need separate review.
+
 ## Recovering a state from close passes
 
 Suppose a record lists the time and minimum distance for each of seven encounters. The pair labels and the order are known. A whole encounter can go missing, leaving twelve numbers. Or a single recorded number can be wrong, with no indication of which one it is.

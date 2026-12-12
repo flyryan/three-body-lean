@@ -2,6 +2,12 @@
 
 [Project](../README.md) · [Proof index](ProofIndex.md) · [Direct collapse](DirectCollapse.md) · [First alignment](FirstAlignment.md) · [Euler argument](Euler.md) · [References](References.md)
 
+## Choose a check
+
+* For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* For [the numerical and symbolic checks](../checks/README.md), use Python in a separate environment. The [lineup calculation](../checks/README.md#checking-prescribed-lineups) also needs C++17 and GMP. Each check lists the part of a draft it tests. These scripts run independently of Lean.
+* For the [seven-pass coefficient check](#checking-the-seven-pass-calculation), the Python standard library is enough. This checks the supplied numbers. Certifying the trajectories that produced them is a separate problem.
+
 ## Run from source
 
 The project pins [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The [Lake manifest](../lake-manifest.json) records exact dependency commits.

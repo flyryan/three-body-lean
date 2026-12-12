@@ -1,0 +1,190 @@
+// Polynomial paths affine in four free parameters. Included in global_taylor.cpp.
+// The negative diagonal in the error comparison is important on the long legs.
+namespace lineup {
+// A complex disc with real dyadic center. Inputs in the varying columns
+// may be complex. The independent time on each mesh cell stays real.
+struct Disc {
+    Z z, r;
+    static Disc box(const Box &b) {
+        Z mid = (b.lo + b.hi) >> 1;
+        return {mid, b.hi - mid};
+    }
+    Z magnitude() const { return abs(z) + r; }
+    Disc operator+(const Disc &b) const { return {z + b.z, r + b.r}; }
+    Disc operator*(const Disc &b) const {
+        if ((z == 0 && r == 0) || (b.z == 0 && b.r == 0))
+            return {};
+        Z prod = z * b.z;
+        Z center = down(prod);
+        Z err = prod - (center << bits);
+        return {center, up(err + abs(z) * b.r + abs(b.z) * r + r * b.r)};
+    }
+};
+using Discs = std::vector<Disc>;
+
+Mat comparison(const Graph &g, int part, const Vec &lin, Vec &diagonal) {
+    Box z{(unit * part) / pieces, ceil_div(unit * (part + 1), pieces)};
+    Discs b(g.size());
+    std::vector<Discs> D(g.size(), Discs(dim));
+    for (size_t a = 0; a < g.size(); ++a) {
+        const Node &v = g[a];
+        int i = v.i, j = v.j;
+        if (v.op == 'i') {
+            Box t{v.p[order], v.p[order]};
+            for (int k = order - 1; k >= 0; --k)
+                t = t * z + Box{v.p[k], v.p[k]};
+            b[a] = Disc::box(t);
+            b[a].r += guard + lin[i];
+            D[a][i] = {unit, 0};
+        } else if (v.op == 'c') {
+            b[a] = Disc::box(v.c);
+        } else if (v.op == '+') {
+            b[a] = b[i] + b[j];
+            for (int d = 0; d < dim; ++d)
+                D[a][d] = D[i][d] + D[j][d];
+        } else if (v.op == 's') {
+            Disc c = Disc::box(v.c);
+            b[a] = b[i] * c;
+            for (int d = 0; d < dim; ++d)
+                D[a][d] = D[i][d] * c;
+        } else if (v.op == '*') {
+            b[a] = b[i] * b[j];
+            for (int d = 0; d < dim; ++d)
+                D[a][d] = D[i][d] * b[j] + D[j][d] * b[i];
+        } else
+            throw std::runtime_error("Unsupported comparison node");
+    }
+    Mat A(dim, Vec(dim));
+    for (int i = 0; i < dim; ++i) {
+        const Disc &d = D[out[i]][i];
+        diagonal.push_back(ceil_div(step_num * (d.z + d.r), step_den * pieces));
+        for (int j = 0; j < dim; ++j)
+            if (i != j)
+                A[i][j] = ceil_div(step_num * D[out[i]][j].magnitude(), step_den * pieces);
+    }
+    return A;
+}
+
+void run(Graph &g, int count, bool proof) {
+    const int n = dim;
+    int cols;
+    if (!(std::cin >> cols) || cols < 1 || cols > 6 || n != 13 || step_num <= 0)
+        throw std::runtime_error("Invalid lineup data");
+    Mat init(1 + cols, Vec(n));
+    for (auto &p : init)
+        for (Z &a : p)
+            if (!(std::cin >> a))
+                throw std::runtime_error("Missing parameter");
+    Vec err(n);
+    if (proof)
+        for (Z &a : err)
+            if (!(std::cin >> a) || a < 0)
+                throw std::runtime_error("Missing initial error");
+    std::vector<int> ix;
+    Graph dg = differential(g, ix);
+    std::cout << std::hex;
+    for (int cell = 0; cell < count; cell++) {
+        for (const auto &x : init[0])
+            if (abs(x) > 64 * unit)
+                throw std::runtime_error("Lineup predictor left its numerical range at cell " +
+                                         std::to_string(cell));
+        predict(g, init[0]);
+        Vec residual(n), lin(n);
+        if (proof)
+            residual = defect(g);
+        Vec b(2 * n);
+        for (int i = 0; i < n; i++) {
+            dg[i].p = g[i].p;
+            b[i] = init[0][i];
+            if (proof)
+                g[i].extra.assign(order + 1, 0);
+        }
+        dim = 2 * n;
+        out.swap(ix);
+        for (int col = 1; col <= cols; col++) {
+            for (int i = 0; i < n; i++)
+                b[i + n] = init[col][i];
+            predict(dg, b, n);
+            if (proof) {
+                const Vec extra = defect(dg);
+                for (int i = 0; i < n; i++) {
+                    residual[i] += extra[i + n];
+                    for (int k = 0; k <= order; k++)
+                        g[i].extra[k] += abs(dg[i + n].p[k]);
+                }
+            }
+            for (int i = 0; i < n; i++) {
+                init[col][i] = 0;
+                for (auto &a : dg[i + n].p)
+                    init[col][i] += a;
+            }
+        }
+        out.swap(ix);
+        dim = n;
+        for (int i = 0; i < n; i++) {
+            init[0][i] = 0;
+            for (auto &a : g[i].p)
+                init[0][i] += a;
+        }
+        if (!proof)
+            continue;
+        // The absolute coefficient sums enclose the four varying columns
+        // over the full cell and the entire normalized parameter cube.
+        Vec p(g.size());
+        for (int i = 0; i < n; i++)
+            for (auto &a : g[i].extra)
+                lin[i] += a;
+        for (size_t k = 0; k < g.size(); k++)
+            p[k] = g[k].norm + g[k].err;
+        const Vec quad = nonlinear(g, p, Vec(n), lin);
+        for (int i = 0; i < n; i++)
+            residual[i] += quad[i];
+        Vec maximum(n);
+        for (int part = 0; part < pieces; part++) {
+            Vec diag;
+            Mat A = comparison(g, part, lin, diag);
+            Z c = 0;
+            for (auto &d : diag)
+                if (d < 0)
+                    c = std::max(c, Z(-d));
+            for (int i = 0; i < n; i++)
+                A[i][i] = diag[i] + c;
+            // Shift the componentwise comparison by c I. For the step
+            // endpoint exp(-c) multiplies the initial error. Bound from
+            // below exp(c) by the first nine terms with downward rounding.
+            Z sum = unit, term = unit;
+            for (int i = 1; i <= 8; i++) {
+                term = (c * term) / (unit * i);
+                sum += term;
+            }
+            for (int i = 0; i < n; i++)
+                err[i] = ceil_div(unit * err[i], sum) + ceil_div(residual[i], pieces);
+            err = propagate(A, err);
+            for (int i = 0; i < n; i++) {
+                Z interior = ceil_div(err[i] * sum, unit);
+                maximum[i] = std::max(maximum[i], interior);
+                if (interior >= guard)
+                    throw std::runtime_error("Lineup guard exceeded at cell " +
+                                             std::to_string(cell));
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            Z delta = maximum[i] + lin[i];
+            for (int k = 1; k <= order; k++)
+                delta += abs(g[i].p[k]);
+            std::cout << g[i].p[0] << " " << delta << " ";
+        }
+        std::cout << '\n';
+    }
+    for (const auto &p : init) {
+        for (const auto &a : p)
+            std::cout << a << " ";
+        std::cout << '\n';
+    }
+    if (proof) {
+        for (const auto &a : err)
+            std::cout << a << " ";
+        std::cout << '\n';
+    }
+}
+} // namespace lineup

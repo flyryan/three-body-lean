@@ -8,6 +8,8 @@ Start three equal masses at one point and let them move apart under Newtonian gr
 
 These statements address the geometry in [Hsiang and Straume, Conjecture 50, p. 71](https://arxiv.org/pdf/math-ph/0608060#page=71). We work with the image of the shape curve, using physical time. We do not assume a parameterization by initial longitude or an analytic expansion at collision.
 
+The [question of prescribing every lineup](LineupSequences.md) concerns a different family of motions that avoid collision. Those arguments are still drafts.
+
 ## From measurements to shapes
 
 The [physical statement](../ThreeBody/PhysicalAlignment.lean#L23) uses three position vectors and three velocity vectors. The [initial conditions and equations](../ThreeBody/Eject.lean#L21) allow any positive common mass and any positive gravitational constant. The kinetic energy is measured in the center-of-mass frame. Only the interior of the trajectory is required to be noncollinear. At first contact the positions have limits and the speeds can diverge.

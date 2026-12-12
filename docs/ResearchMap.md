@@ -14,9 +14,11 @@ Away from collisions, Newton's differential equations determine a unique local m
 
 These results leave plenty to do. A convergent series can take an impractical number of terms. An accurate simulation can miss an event between two samples. Predicting positions before a collision is a different task from deciding whether the collision will occur.
 
-## What to trust here
+## How to read the evidence
 
-**Lean** means the linked statement has been checked against its definitions. **Written argument** means the project has a proposed derivation for mathematical review. **Computation** means an example has a numerical or exact-arithmetic check in the research materials. Some questions have more than one kind of evidence. Only the linked Lean declarations carry a formal guarantee here. The early experimental software and full working papers are outside this proof library.
+* **Lean** checks the precise statements in the [proof index](ProofIndex.md). Some results assume numerical bounds. Applying them to a real trajectory requires a separate check of those bounds.
+* **Written arguments** are [research drafts](drafts/README.md) for independent review. Their mathematical claims can extend beyond what Lean has checked.
+* **Computations** test concrete examples or parts of a proof. The [calculation guide](../checks/README.md) lists the checks you can run here. The full trajectory solver and some earlier experiments are outside this repository.
 
 ## 1. Which paths are forced by an endpoint?
 
@@ -26,6 +28,10 @@ These results leave plenty to do. A convergent series can take an impractical nu
 
 **Written argument for unequal masses.** For three equal masses, every point on the rim can be the first lineup. The corresponding draft for unequal masses predicts two possibilities. Either the whole rim remains accessible or a continuous stretch of it becomes inaccessible to a changing triangle. In that second case, one exceptional path would approach a straight line forever without reaching it in finite time. This extension still needs a separate proof check. The [question of dropping a triangle from rest](References.md#a-distinct-initial-condition) has different starting conditions.
 
+**Could we choose every later lineup too?** Imagine writing down the middle body at each crossing. The record 1 2 3 would rule out even a brief extra pair of 2s. A [separate draft](LineupSequences.md) proposes that any exact record can occur for equal or nearly equal masses. It uses negative energy and small nonzero angular momentum. A [second argument](LineupSequences.md#could-we-keep-the-starting-triangle-fixed) keeps the starting triangle fixed in two specific systems. The Lean result above concerns one first lineup after triple collision at zero energy.
+
+**Does near symmetry force exact symmetry?** A [proposed counterexample](AlmostSymmetric.md) starts with three equal masses and three unequal sides. One body flies past the other two. As it escapes, the remaining pair takes up less and less of the overall shape. The draft argues that the shape can stay arbitrarily close to isosceles even during the flyby. This example leaves bounded motion open.
+
 ## 2. Can we work backward from triple collapse?
 
 Imagine running a film of three bodies flying apart backward. They start as a triangle and meet at one point. If they never line up before they meet, that is a **direct collapse**. The triangle can expand first and then shrink. If two of the bodies meet earlier, the collapse falls outside this definition.
@@ -34,7 +40,9 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Lean.** For every starting triangle, each energy in some interval immediately below zero admits [at least two distinct direct launches](DirectCollapse.md#why-the-answer-changes-at-zero-energy). They take different amounts of time. The result gives no numerical endpoints for that interval and leaves open whether more than two launches can occur.
 
-**Computation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41 and $G=1/378$, place the bodies at $(0,0)$, $(1,0)$ and $(3/5,7/10)$. At centered energy $-35/8$ the project found two launches that lead to triple collision. One shrinks immediately and arrives around $1.106$. The other expands first and arrives around $6.152$. Other velocities can lead to permanent escape. These observations are specific to the prescribed input and the velocity certificates in the working materials.
+**Computation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41 and $G=1/378$, place the bodies at $(0,0)$, $(1,0)$ and $(3/5,7/10)$. At centered energy $-35/8$ the project found two launches that lead to triple collision. One shrinks immediately and arrives around $1.106$. The other expands first and arrives around $6.152$. Other velocities can lead to permanent escape. These times apply to the exact velocities specified in the calculation. Rounding those velocities can change the outcome.
+
+**What if both launches start by shrinking?** For masses 8, 9 and 10, the [calculation at energy −9.579469011004](NegativeEnergy.md#one-triangle-two-arrival-times) gives two distinct arrival times even with that extra condition. A [proposed count](NegativeEnergy.md#when-two-answers-merge-into-one) explains when the two times would merge and when all direct launches would disappear.
 
 **Lean, with earlier lineups allowed.** Nonzero angular momentum rules out triple collision. At nonnegative energy the system must also [shrink fast enough](StartingData.md#tests-on-the-initial-state). For an equilateral start there is a complete test. In a [worked example](StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) the bodies meet at exactly one sixth of a time unit. Arbitrarily small changes can preserve zero angular momentum and initial shrinkage while preventing triple collision.
 
@@ -52,15 +60,15 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Computation.** For two equal-mass collapse tests the solver enclosed the exact answers $1/3$ and $\pi/4$. The second run had a promised upper time. Tests with a changing unequal-mass triangle use separate series calculations to check the remaining time. Passing through an isolated two-body event and choosing what happens after three bodies coincide are physically distinct questions.
 
+**Could a near miss tell us what comes out?** A [proposed matching argument](LineupSequences.md#what-this-means-for-a-triple-collision) allows several outgoing motions to approach the same incoming collapse. Fixing the energy, limiting shape and orientation may still leave a choice.
+
 ## 4. What happens after repeated close encounters?
 
 **Computation.** Consider the following spatial input with $G=1$.
 
-| Body | Mass | Position | Velocity |
-| --- | ---: | --- | --- |
-| A | 3 | $(1,3,0)$ | $(10^{-6},0,10^{-3})$ |
-| B | 4 | $(-2,-1,0)$ | $(-7.5\times10^{-7},0,-2\times10^{-3})$ |
-| C | 5 | $(1,-1,0)$ | $(0,0,10^{-3})$ |
+* **A** has mass 3, position $(1,3,0)$ and velocity $(10^{-6},0,10^{-3})$.
+* **B** has mass 4, position $(-2,-1,0)$ and velocity $(-7.5\times10^{-7},0,-2\times10^{-3})$.
+* **C** has mass 5, position $(1,-1,0)$ and velocity $(0,0,10^{-3})$.
 
 Find every local minimum of a pair's separation strictly below $0.6$ at times strictly between 0 and 12. Two recorded interval runs, using different step sizes and polynomial degrees, give these seven events. The values below are rounded for reading.
 
@@ -76,7 +84,7 @@ Find every local minimum of a pair's separation strictly below $0.6$ at times st
 
 **Why passing between samples matters.** A close pass can last less time than one step of the calculation. The solver puts bounds on the separation throughout each step. This lets it check whether the bodies came close and moved apart again between the two ends of that step. Two runs used 72 and 144 steps. Both found the seven events above.
 
-**Can we reuse that work?** Keep the masses and starting positions in the table. Multiply all three starting velocities by the same number from $-2$ to $2$. At zero the bodies start from rest. At $-1$ they start in the opposite directions. At $1$ we recover the example above.
+**Can we reuse that work?** Keep the same masses and starting positions. Multiply all three starting velocities by the same number from $-2$ to $2$. At zero the bodies start from rest. At $-1$ they start in the opposite directions. At $1$ we recover the example above.
 
 A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds.
 
@@ -90,6 +98,8 @@ A separate calculation for this entire family reports seven passes in the same o
 
 **What remains open?** The numerical guarantee for that range still needs verification. An unfamiliar system can have a different number of close passes, including two in the same step. Knowing only the closest separation does not tell us how much work will find them all.
 
+**When can we skip ahead?** A different experiment puts the third body so far away that the inner pair completes billions of revolutions before it feels much of a disturbance. The [repeatable calculation](Prediction.md#a-pair-with-a-very-distant-third-body) counts 699,970,842,190 close approaches in each of two examples. The seven-pass system changes partners, so it needs another method.
+
 ## 5. How much can one measurement reveal?
 
 **Lean.** Fix the initial triangle, masses and center motion. When we know the bodies will collapse without lining up earlier, [two exact derivatives of squared size](Measurements.md) identify at most one initial velocity triple and time. A single derivative can suffice under additional conditions.
@@ -102,13 +112,17 @@ The July calculation tested whether a short list of derivatives serves as a syst
 
 Further work examined unknown masses, ambiguous symmetric configurations, sensitivity to noisy observations, and reconstruction when a generic binary collision is visible in the exact record. Recovering a state locally, identifying a state globally and predicting from that state are three separate problems. The figure-eight simulation at the start of the experiment tested numerical accuracy on a [known orbit](https://arxiv.org/abs/math/0011268).
 
+**What happens when two bodies meet?** In a [worked example](SizeRecords.md#when-two-bodies-meet), two different motions give the same terms through degree 19 of the size record. The term at degree 20 distinguishes them. The [algebraic checks](../checks/README.md#recovering-motion-from-size) help test the proposed general bound.
+
+**How many input digits do we need?** A draft for unequal masses asks whether [size readings every six time units](SizeRecords.md#one-number-every-six-time-units) can encode any sequence of three symbols. Its proposed answer would force the precision of the starting velocities to grow with the number of readings in the worst case.
+
 ## 6. Which questions might require more information?
 
 **Written arguments for review.** If input is a program that will give you as many digits as you request, an exact yes-or-no decision may be harder than computing an approximation. Imagine checking whether a number is exactly zero. Every finite string of zeros you see could be followed by a nonzero digit. To turn this observation into a theorem about gravity one must construct actual initial conditions whose outcomes encode that distinction.
 
 A draft compares two outputs. The first is the entire path of the three bodies. The second is a single number that adds up the system’s squared size over time. Could computing that one number to any requested accuracy require as much information as computing the path? For this comparison only, positions are measured from the center of mass and recorded as zero from the instant of total collision onward. The zeros mark the end of the solution.
 
-The project studies three separate requests. Does a collapse ever occur? Does it occur before a deadline? Can positions be computed at a requested time that might equal the final instant? The latest drafts propose different computational limits for those requests, especially at negative energy. Their lower-bound arguments need specialist scrutiny. Claims about an unlimited stream of input digits do not by themselves establish an impossibility for a finite list of exact rational inputs.
+The project studies three separate requests. Does a collapse ever occur? Does it occur before a deadline? Can positions be computed at a requested time that might equal the final instant? The [drafts on escape and return](Prediction.md#what-happens-much-later) and [the information in an exact record](drafts/arbitrary_records.md) study how those limits change with the requested answer, especially at negative energy. Their lower-bound arguments need specialist scrutiny. Claims about an unlimited stream of input digits do not by themselves establish an impossibility for a finite list of exact rational inputs.
 
 ## What would count as a general solution here?
 

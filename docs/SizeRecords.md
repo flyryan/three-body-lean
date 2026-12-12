@@ -1,0 +1,70 @@
+# What can one measurement reveal about three bodies?
+
+[Project](../README.md) · [Measurements in Lean](Measurements.md) · [Run the checks](../checks/README.md#recovering-motion-from-size) · [Mathematical drafts](drafts/README.md#reading-the-motion-from-its-size)
+
+Imagine a recording with just one number at each instant. Take each body’s distance from the center of mass, square it, multiply by the body’s mass and add the three results. That number is the **moment of inertia** $I(t)$. It measures spread. It does not record which way the triangle faces.
+
+The question is whether the changes in that number reveal where the bodies were and how they were moving. The reconstruction results below require exact data in known units, with the gravitational constant known. A photograph or a few noisy measurements do not provide such a record. When the masses are unknown, the instrument would still have to supply the *mass-weighted* quantity.
+
+## A result verified in Lean
+
+Suppose we know the starting triangle, masses and center motion, and that all three bodies will meet without first lining up. In this class of motions, [the first two derivatives of size squared](Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) pick out **at most one** set of starting velocities and one collision time. The first derivative gives the rate of shrinkage and the second determines the energy.
+
+The restriction to direct collapse is important. Matching those two numbers alone cannot establish that an arbitrary motion will collapse.
+
+## One number every six time units
+
+Imagine taking just one reading of the system’s size at times **1, 7, 13, 19** and so on. Give the reading one of three labels according to which interval contains it. In this example, the endpoints are excluded.
+
+| Label | Range of the reading |
+| --- | --- |
+| 1 | 1.1306 to 1.1310 |
+| 2 | 1.1339 to 1.1343 |
+| 3 | 1.1372 to 1.1376 |
+
+**Research draft.** For [one choice of unequal masses and positions](drafts/inertia_alphabet.md), changing the exact starting velocities alone would let these labels follow any infinite sequence. For example, **3 1 1 2** would mean a high reading, two low ones and a middle one. The energy and angular momentum stay fixed across all the choices.
+
+The draft builds on [prescribed lineups](LineupSequences.md#could-we-keep-the-starting-triangle-fixed). Different crossings take slightly different amounts of time. The construction uses two additional crossings per reading to keep the clock on schedule. The [calculation](../checks/README.md#checking-prescribed-lineups) checks the local times, the size ranges and the arithmetic of the clock adjustment. The argument that this schedule can continue indefinitely still needs review.
+
+**Why it matters for prediction.** Two launches could agree to many decimal places and still give different readings much later. The draft proposes that the number of input digits needed in the worst case grows in proportion to the number of readings, even at a fixed accuracy. A [separate finite version](drafts/inertia_alphabet.md#precision-complexity-and-rational-finite-records) uses rational velocities for a nearby choice of fixed parameters and guarantees the readings only through the requested time.
+
+## How many derivatives might be enough more generally?
+
+**Research drafts.** Start at a time when no two bodies coincide. Include $I$ itself and every derivative up to the stated order. An entry of 7 means eight exact numbers, from $I$ through its seventh derivative.
+
+| Additional information | Plane | Space |
+| --- | ---: | ---: |
+| Known masses | 7 | 9 |
+| Known masses and either energy or squared angular momentum | 6 | 8 |
+| Known masses and both quantities | 5 | 7 |
+| Unknown masses | 10 | 12 |
+| Unknown masses and either quantity | 9 | 11 |
+| Unknown masses and both quantities | 8 | 10 |
+
+The [known-mass argument](drafts/generic_inertia.md) and [unknown-mass argument](drafts/mass_inertia.md) propose these as sharp orders for **generic** recovery. In this statement, generic means an open dense set of states in the specified problem. Exceptional states can behave differently. In the unknown-mass version the masses also vary.
+
+An earlier test could distinguish nearby states in a calculation. The stronger question is whether *any* distant alternative could produce exactly the same readings. These drafts claim uniqueness among all such competitors, within the plane for the planar problem or in space for the spatial problem.
+
+The record cannot locate the center of mass or detect a common velocity, a rotation or a mirror reflection. Relabeling identical masses has no visible effect. When masses are themselves unknown, a common relabeling of the masses and bodies also gives the same record.
+
+## When two bodies meet
+
+**Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
+
+* [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.
+* With known masses, degree 16 would leave at most two possibilities. Knowing the energy or the magnitude of angular momentum as well would remove that ambiguity.
+* With only the masses known, the [degree-20 argument](drafts/binary_uniqueness.md) aims to eliminate every remaining ambiguity. The [example calculation](../checks/research/verify_binary_cutoff.py) checks a pair of histories that agree through degree 19 and differ at degree 20.
+
+The [replays](../checks/README.md#recovering-motion-from-size) check symbolic elimination, the real bounds in the remaining cases and the example. The deduction from the physical collision equations to those algebraic tests needs independent review. The degree refers to a series in a transformed time variable. Recovering those coefficients from noisy observations is a separate problem.
+
+## When all three meet
+
+**Research drafts with coefficient checks.** Suppose two motions have identical exact size records around an ordinary time, and one reaches triple collision. With [known masses](drafts/collapse_inertia.md), the proposed result would determine the entire relative motion up to the symmetries above, even with earlier two-body collisions.
+
+If the shape also changes, the [mass recovery argument](drafts/collapse_masses.md) proposes recovering all three masses as well. A triangle that keeps exactly the same shape as it shrinks can lose the information needed to distinguish its masses. The [calculation](../checks/research/verify_collapse_inertia.py) checks coefficient identities and compares two series calculations. It does not establish the global uniqueness claim.
+
+## When all three escape
+
+The [escape draft](drafts/hyperbolic_inertia.md) treats three distinct limiting velocities. Viewed as three points with the bodies’ masses, they must avoid the special balanced configurations that can keep a fixed shape. Under that condition the draft proposes recovering the masses and relative motion from an exact size record over an ordinary open time interval. A [separate calculation](drafts/escape_computation.md) treats selected rational data at large times.
+
+The [seven-pass reconstruction](Measurements.md#recovering-a-state-from-close-passes) asks a different question. It starts with the times and distances of encounters, including which pair came close, and seeks a nearby state.

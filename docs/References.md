@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Euler argument](Euler.md) · [Verification](Verification.md)
 
-## The question that motivated this proof
+## Euler’s straight-line action problem
 
 Rick Moeckel, Richard Montgomery and Héctor Sánchez Morgado, [*Free time minimizers for the planar three-body problem*](https://arxiv.org/abs/1705.00723). See [page 2](https://arxiv.org/pdf/1705.00723#page=2) for the question about Euler parabolic homotheties and [page 3](https://arxiv.org/pdf/1705.00723#page=3) for the spiraling condition. The authors' results on the spiraling side and the relation to second variation are important context. The aim here is to check the global comparison for finite segments against arbitrary admissible competitors, as well as the converse.
 
@@ -19,6 +19,16 @@ The proof here uses a single weighted radial function and treats arbitrary posit
 Wu-Yi Hsiang and Eldar Straume, [*Kinematic geometry of triangles and the study of the three-body problem*](https://arxiv.org/abs/math-ph/0608060). Their [Conjecture 50 on PDF page 71](https://arxiv.org/pdf/math-ph/0608060#page=71) concerns nonconstant equal-mass, zero-energy triple-collision shape curves, their first collinear shapes and their intersections. This is a different question from Euler minimality. The [first-alignment argument](FirstAlignment.md) and [construction of the paths](Existence.md) give a formal statement of the geometry on a single labeled hemisphere. The source uses arc length. The formal proof uses normalized physical time.
 
 The same authors' [*Global geometry of 3-body motions with vanishing angular momentum, I*, Problems 7.7 and 7.8](https://arxiv.org/pdf/math-ph/0609076#page=57) ask related questions about shortest paths and the organization of first-alignment arcs for given masses. The [topological disk theorem](FirstAlignment.md#how-the-paths-fit-together) treats equal masses at zero energy. A proof for equal masses does not automatically transfer to every mass ratio.
+
+## Almost isosceles motion
+
+[Question 3 on page 17](https://arxiv.org/pdf/1412.2263#page=17) of Moeckel and Montgomery’s [2015 paper](https://doi.org/10.1088/0951-7715/28/6/1919) concerns equal masses, zero angular momentum and negative energy. Closeness is measured on the shape sphere over the entire motion. The [proposed counterexample](AlmostSymmetric.md) uses escape in both time directions. A version that also requires bounded motion would exclude these examples.
+
+## Exact sequences of lineups
+
+Richard Moeckel and Richard Montgomery, [*Realizing all reduced syzygy sequences in the planar three-body problem*](https://doi.org/10.1088/0951-7715/28/6/1919) (2015). Each symbol records which body is in the middle at a lineup. Deleting adjacent pairs of identical symbols gives a [reduced sequence](https://arxiv.org/pdf/1412.2263#page=3). Many physical sequences can have the same reduction.
+
+[Question 4 on page 17](https://arxiv.org/pdf/1412.2263#page=17) asks whether the extra repetitions can be avoided. The [lineup drafts](LineupSequences.md) propose a construction at small **nonzero** angular momentum. The [two numerical examples](drafts/exact_words_check.md) make very close approaches to triple collision, leaving the second part of Question 4 about staying far from it unresolved. The zero-angular-momentum problem is also separate. Both proposed arguments need independent review.
 
 ## A distinct initial condition
 

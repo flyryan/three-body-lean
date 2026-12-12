@@ -30,6 +30,8 @@ The [measurement argument](Measurements.md#two-derivatives-at-the-start-of-a-dir
 
 **Separate calculation.** For masses 17, 26 and 41 with $G=1/378$, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
 
+The [negative-energy guide](NegativeEnergy.md) explains a different example in which both launches begin by shrinking. It separates the arithmetic checks from the proposed exact count at each energy.
+
 ## What Lean checks in physical coordinates
 
 Take three labeled position vectors $q_1,q_2,q_3$ and initial velocities $v_1,v_2,v_3$. The [masses and gravitational constant](../ThreeBody/Masses.lean#L57) are positive. The [definition of a fall](../ThreeBody/Incoming.lean#L22) uses ordinary time, from the known triangle at $0$ to a single common position at $T$. The triangle has positive squared area on $[0,T)$. On $(0,T)$ the velocities are the derivatives of the positions and [the three accelerations](../ThreeBody/PhysicalForces.lean#L53) are
