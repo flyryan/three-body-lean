@@ -2,7 +2,7 @@
 
 [Timeline](Timeline.md) · [Lean verification](Verification.md)
 
-I kept the checksums of the packages I used in July and September so that someone with a copy can tell which version I'm referring to. The counts show how many files matched the listed checksums in each package.
+Each SHA-256 checksum identifies one ZIP file. The last column counts the files that match the checksums listed inside the package.
 
 | Package | SHA-256 | Matching entries in its top-level manifest |
 | --- | --- | ---: |

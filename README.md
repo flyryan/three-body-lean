@@ -2,15 +2,19 @@
 
 [Research map](docs/ResearchMap.md) · [Euler proof](docs/Euler.md) · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Timeline](docs/Timeline.md) · [Verify in Lean](docs/Verification.md) · [Literature](docs/References.md)
 
-If I tell you where three bodies are and how fast they are moving, can you tell me where they will be later? What if two of them hit each other along the way? What if all three fall into the same point?
+Given the masses, positions and velocities of three bodies, how accurately can we predict what gravity will do to them? This project includes computer-checked proofs about how they move apart after a collision and calculations that follow them through close encounters.
 
 ## How close are we to a general solution?
 
-**We can make precise predictions in some very difficult cases. We still lack a practical guarantee for arbitrary starting conditions.** In one test the bodies passed close to each other seven times in twelve units of time. The closest pair came within 0.00853 units. Two calculations using different step sizes agreed on all seven encounters. Their checks used the computed paths. We still want to know in advance how much work a reliable answer will take.
+**There’s no general test here that tells us whether three bodies will ever collide at one point.** We can prove what happens for certain kinds of motion and make accurate predictions over a fixed time in difficult examples.
 
-A [convergent series solution](docs/ResearchMap.md#what-already-existed) has existed for over a century when the system has nonzero total angular momentum. Getting useful answers efficiently, deciding whether all three bodies will collide and describing what happens at the final instant are different problems. A prediction *after* total collision would also require a physical rule for what comes out.
+Imagine checking the bodies’ positions once a second. Two could come close and separate again between checks. A simulation faces the same problem.
 
-The [plain-language research map](docs/ResearchMap.md) covers all six lines of work, with the seven-encounter input and results, examples of what can go wrong and the remaining gaps.
+In [one test](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters), the solver took 72 steps and checked the motion between them. It found seven close passes. A second run took 144 steps and found the same seven. A separate calculation gives formulas for the times and distances when we multiply all three starting velocities by the same factor from −2 to 2.
+
+Now change just one body’s velocity. **Before running the simulation, can we tell how many steps will guarantee we catch every close pass?** We don’t yet have a practical way to answer that for arbitrary starting conditions.
+
+The [research map](docs/ResearchMap.md) explains [Sundman’s 1912 solution](docs/ResearchMap.md#what-already-existed) and why predicting motion after total collision requires an extra physical assumption. Where a result below says **Lean**, you can [run a proof checker](docs/Verification.md) to verify the mathematics against the stated assumptions.
 
 | Question | Evidence in this repository |
 | --- | --- |
@@ -23,19 +27,21 @@ The [plain-language research map](docs/ResearchMap.md) covers all six lines of w
 
 ## When does the straight path win?
 
-Imagine three bodies moving apart from a common point. They stay on a line and the ratio of the two gaps stays the same. In celestial mechanics this is an *Euler homothetic ejection*.
+Imagine three bodies moving apart from a common point. They stay on a line, and the ratio of the two gaps stays the same. Mathematicians call this an *Euler homothetic ejection*.
 
-Pick a point on that motion and freeze the picture. Could the same three bodies get from the collision to that picture with less action if they bent away from the line? What if they also had as much or as little travel time as they wanted?
+Freeze the scene. Could the bodies have reached those same positions along a path that bends away from the line and has lower *action*? Action is a way to score a path. Moving faster adds to the score. So does spending time very close together. Here, competing paths can also take different amounts of time.
 
-**For two equal outer masses, the answer changes exactly when the middle mass is 13.75 times either outer mass.** At that ratio or above, the straight path minimizes action. Below it, there is a cheaper path, even with the original travel time. The proof also gives a criterion for three unequal masses and works at every nonnegative energy. A path here is a candidate in a variational problem. Its action counts both the cost of moving fast and the cost of keeping bodies close.
+**If the outer bodies have equal mass, the dividing line is 13.75 times the mass of either one.** When the middle body is that heavy or heavier, the straight path has the lowest possible action. Below that mass, a bent path can do better even in the same travel time.
+
+[Earlier work](docs/References.md#the-earlier-threshold-in-the-isosceles-problem) found the same number for a symmetric case. [The Lean proof](docs/Euler.md) allows paths that break the symmetry and gives a test for unequal masses at any nonnegative energy.
 
 ## What happens when the triangle changes shape?
 
-The same project led to a second question. Imagine three equal masses flying apart from a common point at zero energy. They make a triangle that changes shape. Will they eventually line up? Could two different triangle histories arrive at the same first alignment?
+Start three equal masses at a common point and let them fly apart with zero total energy. They form a triangle that changes shape. Will they eventually line up? Could two different histories reach the same first lineup?
 
-**Every possible first lineup is reached, and each determines one earlier shape history.** That includes a lineup in which two bodies collide. Keep the labels fixed and choose a starting orientation. Measure time as a fraction of the journey to the first lineup. A single intermediate shape also tells you which journey you are on and how far through it you are.
+**They will line up. Each possible first lineup determines exactly one earlier sequence of shapes.** This includes lineups in which two bodies meet. Here we keep track of which body is which and choose one orientation of the triangle. Its overall size, position and rotation don’t count as changes of shape.
 
-Picture the possible triangle shapes as points in a disk. The equilateral triangle sits at the center. Every lineup sits on the rim. The [proof for the whole disk](docs/FirstAlignment.md#how-the-paths-fit-together) shows that you can bend every straight radius into the corresponding gravitational path, keeping the center and the entire rim fixed. The transformation and its inverse are continuous.
+Picture a map of all possible triangle shapes. An equilateral triangle sits at the center of a disk. The lineups sit on the rim. The [whole-disk proof](docs/FirstAlignment.md#how-the-paths-fit-together) shows how to bend the straight paths from the center to the rim into the paths gravity follows. The paths never cross away from the center. Knowing one intermediate shape tells you which lineup comes next and what fraction of the journey has passed.
 
 This is the project's formulation of [Hsiang and Straume's Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md) explains why two paths cannot cross. The [existence proof](docs/Existence.md) explains why every lineup is possible. The [Lean statement](ThreeBody/Conjecture50.lean) has concrete planar and spatial versions. Specialists can help check the connection between the paper's sphere and the disk used here.
 
@@ -51,15 +57,12 @@ The Euler criterion is the first result from that experiment that I felt was wor
 
 ## Timeline
 
-**July 16–17, 2026.** I asked `gpt-5.6-sol` in Codex to help me design a three-body test. I wanted a problem hard enough to expose a model's weaknesses and a way to check its answer. I ran the actual experiment in ChatGPT. I tried the figure-eight orbit first. Then I got interested in a different question. If I could only watch how the overall size of the system changed, how much could I figure out about the three bodies?
+* **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
+* **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
+* **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. That led to the results on straight paths and first alignments.
 
-**September 6–9.** I went back to the same ChatGPT conversation and asked whether I could work out the masses too. On September 9, I brought the work into Codex and asked `gpt-6-astra` to check it. I also wanted to see how well it could follow two bodies through a collision.
-
-**November 18–19.** I asked `gpt-6.2-sol` to take the solver into three dimensions. With `gpt-6.2-astra` I pushed it through seven close encounters and asked what it would take for three unequal masses to collapse together while their triangle changed shape.
-
-**December 12.** I gave `gpt-6.3-astra` the project and asked it to try again. Working backward from collapse led to the Euler result and the question of when the bodies first line up. I opened a separate session with the same model to challenge the proofs and translate the arguments into Lean.
-
-I chose the questions and kept asking for checks. The models did the mathematical derivations and wrote the code. I put more detail about each stage in the [full timeline](docs/Timeline.md).
+I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
 ## What to check first
 

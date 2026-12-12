@@ -2,11 +2,11 @@
 
 [Project](../README.md) · [Timeline](Timeline.md) · [Formal checks](Verification.md) · [Literature](References.md)
 
-Put three stars in a computer. Specify their masses, starting positions and velocities. Where are they twelve years later? Will two collide? Will all three eventually fall into one point? Could you work backward from a measurement of the size of the system to find out how it started?
+Suppose you know the masses, positions and velocities of three stars. You can ask where they will be in twelve years. You can also ask whether all three will *ever* fall into the same point. A calculation that answers the first question can leave the second wide open.
 
-Those questions have different answers. **For prediction over a specified finite time, there is a working method on difficult examples and a proposed general construction up to total collision. For deciding the entire future from arbitrary input, large gaps remain.** There's no defensible percentage that combines these two kinds of progress.
+**The project can follow difficult examples for a specified length of time.** It also gives exact answers for some special kinds of motion. The main gaps are deciding which starting conditions lead to total collapse and knowing how much computation will guarantee an accurate prediction for an unfamiliar system.
 
-The mathematical model treats each body as a point and uses Newtonian gravity. Real stars have size and internal structure. The model contains no prescription for a merger, an explosion or the dissipation of energy when all three coincide.
+Throughout, each body is a point and gravity follows Newton’s law. Real stars have size and internal structure. The equations in this model give no rule for what comes out of a total collision.
 
 ## What already existed
 
@@ -24,13 +24,13 @@ These results leave plenty to do. A convergent series can take an impractical nu
 
 **Lean.** Start with equal masses and zero energy at triple collision. Follow a triangle that changes shape. It must reach a first alignment. [Every possible lineup is reached](Existence.md), even when two bodies coincide at contact. Each fixes the earlier shape history. In fact every intermediate shape other than the equilateral starting shape determines both a unique history and a unique time fraction. The [first-alignment proof](FirstAlignment.md) explains what is fixed and which symmetries are ignored. A [continuous, reversible map of the disk](FirstAlignment.md#how-the-paths-fit-together) describes how the entire family changes if we move the target lineup.
 
-**Written arguments.** Several related questions use the same idea of comparing paths via the squared side lengths. The drafts study the best path between two triangles of prescribed size and shape, the [distinct question of dropping a triangle from rest](References.md#a-distinct-initial-condition), and what changes when the masses differ. One prediction is especially testable. On one side of the mass threshold an entire interval of first alignments may become inaccessible. The equal-mass proof alone does not establish this extension.
+**Written argument for unequal masses.** For three equal masses, every point on the rim can be the first lineup. The corresponding draft for unequal masses predicts two possibilities. Either the whole rim remains accessible or a continuous stretch of it becomes inaccessible to a changing triangle. In that second case, one exceptional path would approach a straight line forever without reaching it in finite time. This extension still needs a separate proof check. The [question of dropping a triangle from rest](References.md#a-distinct-initial-condition) has different starting conditions.
 
 ## 2. Can we work backward from triple collapse?
 
-A **direct collapse** starts from a specified genuine triangle and reaches total collision without lining up on the way. The triangle may first grow, turn around and then shrink. A binary collision necessarily counts as an alignment.
+Imagine running a film of three bodies flying apart backward. They start as a triangle and meet at one point. If they never line up before they meet, that is a **direct collapse**. The triangle can expand first and then shrink. If two of the bodies meet earlier, the collapse falls outside this definition.
 
-**Written argument.** With the masses and center-of-mass motion fixed, the proposed direct-collapse theorem gives a unique velocity for a prescribed positive remaining time. The draft also gives uniqueness at prescribed nonnegative energy or prescribed nonnegative inward rate of change of half the squared size. These are alternative inputs. The proof compares two proposed paths globally. The full result includes existence, which is a separate obligation from proving that two candidates must agree.
+**Written argument.** Fix the three masses, their starting positions and the motion of their center of mass. Pick a deadline. Is there exactly one set of velocities that makes the three bodies collapse directly at that time? The proposed theorem says yes. The draft also considers two other ways of narrowing down the velocities. One specifies the total energy. The other specifies how fast the triangle is shrinking at the start. Each is predicted to give a unique answer when the chosen quantity is nonnegative.
 
 **Computation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41, place the bodies at $(0,0)$, $(1,0)$ and $(3/5,7/10)$. At centered energy $-35/8$ the project found two launches that lead to triple collision. One shrinks immediately and arrives around $1.106$. The other expands first and arrives around $6.152$. Other velocities can lead to permanent escape. These observations are specific to the prescribed input and the velocity certificates in the working materials.
 
@@ -66,9 +66,13 @@ Find every local minimum of a pair's separation at or below $0.6$ between times 
 | 9.962827 | A–C | 0.461677 |
 | 11.611852 | B–C | 0.165602 |
 
-A small error in the first pass can affect which side of another body the next pass takes. An enclosure is useful only if it contains the true path throughout. The two recorded simultaneous-regularization runs used 72 and 144 steps, respectively, at different orders and precisions. The earlier switched-coordinate solver took 1,422 steps out of a proposed allocation of 2,048. The cost of a step is different for each method.
+**Why passing between samples matters.** A close pass can last less time than one step of the calculation. The solver puts bounds on the separation throughout each step. This lets it check whether the bodies came close and moved apart again between the two ends of that step. Two runs used 72 and 144 steps. Both found the seven events above.
 
-**The gap.** In these tests, the proof that the chosen budget suffices uses the computed trajectory. Predicting the required work cheaply in advance from the starting numbers alone is a stronger question. Separate initial-data estimates cover a short prefix and provide much more conservative longer-horizon bounds. Counting all minima also requires excluding unobserved events between the reported ones.
+**Can we reuse that work?** Keep the masses and starting positions in the table. Multiply all three starting velocities by the same number from $-2$ to $2$. At zero the bodies start from rest. At $-1$ they start in the opposite directions. At $1$ we recover the example above.
+
+A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds. This is a result of the interval calculation. The proof checker has yet to verify the connection between those formulas and the equations of motion.
+
+**What remains open?** Preparing the formulas required solving for this family of motions. Suppose the starting triangle changes or just one body’s velocity changes. We would like to know how many steps would guarantee finding every pass *before* calculating the new path. A bound on the closest distance alone won’t do it. Two close passes can occur in one time interval, and the smallest distance tells us about only one of them.
 
 ## 5. How much can one measurement reveal?
 
@@ -82,15 +86,15 @@ Further work examined unknown masses, ambiguous symmetric configurations, sensit
 
 **Written arguments for review.** If input is a program that will give you as many digits as you request, an exact yes-or-no decision may be harder than computing an approximation. Imagine checking whether a number is exactly zero. Every finite string of zeros you see could be followed by a nonzero digit. To turn this observation into a theorem about gravity one must construct actual initial conditions whose outcomes encode that distinction.
 
-One recent draft considers returning the whole path, setting its centered positions to zero after the end of the physical solution. This is a way to put paths of different lengths on a common time axis. The zeros encode a stop signal and have no predictive meaning after collapse. Another proposed output is the accumulated squared size of the system. The draft asks whether requesting this one number can require the same information as requesting the entire history.
+A draft compares two outputs. The first is the entire path of the three bodies. The second is a single number that adds up the system’s squared size over time. Could computing that one number to any requested accuracy require as much information as computing the path? For this comparison only, positions are measured from the center of mass and recorded as zero from the instant of total collision onward. The zeros mark the end of the solution.
 
 The project studies three separate requests. Does a collapse ever occur? Does it occur before a deadline? Can positions be computed at a requested time that might equal the final instant? The latest drafts propose different computational limits for those requests, especially at negative energy. Their lower-bound arguments need specialist scrutiny. Claims about an unlimited stream of input digits do not by themselves establish an impossibility for a finite list of exact rational inputs.
 
 ## What would count as a general solution here?
 
-1. **Specify the input and the promise.** An exact formula, a sequence of increasingly precise approximations and a measured interval carry different information. A request for time strictly before collapse has a different guarantee from one that may land exactly at collapse.
-2. **Predict with verified error bounds.** Connect the regularized equations to Newton's equations through every isolated binary collision, verify the clock inversion and bound the cost in the physical units the caller uses.
-3. **Recognize the final approach.** Cover arbitrary mass ratios, zero angular momentum, negative-energy returns and histories that have already passed through alignments. State precisely where only an unresolved outcome can be justified.
-4. **Separate physical continuation from prediction.** If a question asks what emerges after total collapse, specify an additional physical law. A numerical rule for joining two solutions would be a modeling choice.
+1. **Decide what is known at the start.** An exact fraction, a stream of increasingly accurate digits and a laboratory measurement give different information.
+2. **Guarantee the accuracy of a prediction.** Follow the bodies through isolated two-body collisions and bound the work needed to reach the requested time and accuracy.
+3. **Decide whether all three will meet.** Account for starts that expand before collapsing, line up repeatedly or pass through earlier two-body collisions.
+4. **Specify what happens after total collapse, if required.** That takes an additional physical law.
 
 The most useful review now would connect the formal statements to the intended mechanics and test the remaining written claims against the literature. A single missing hypothesis can change the scope of a result.
