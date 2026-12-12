@@ -10,16 +10,16 @@ I’ve ranked these by what I’d most like a specialist to review. **Lean check
 
 ### 1. Which starting velocities lead to a triple collision?
 
-**Lean checked** · [Proof and assumptions](docs/DirectCollapse.md) · [Definition of a direct collapse](ThreeBody/FlightExists.lean#L91)
+**Lean checked** · [Proof and assumptions](docs/DirectCollapse.md) · [Newton’s equations and endpoints](ThreeBody/Incoming.lean#L22) · [Definition of a launch](ThreeBody/Incoming.lean#L33)
 
 Fix the masses, starting triangle and motion of the center of mass. A **direct collapse** means the bodies meet at one point without lining up earlier. They can spread apart before they fall together.
 
-* Pick any positive time for the collision. **Exactly one set of starting velocities works.** Small changes in the triangle or the time change the answer continuously. [`direct_time`](ThreeBody/FlightExists.lean#L96) · [`launch_graph`](ThreeBody/FlightGraph.lean#L25)
-* Specify the energy instead. At zero or positive energy, **exactly one launch and collision time** fit. The same is true if you specify how quickly the system’s squared size is shrinking, including a rate of zero. [`direct_energy`](ThreeBody/InverseLaunch.lean#L61) · [`direct_dilation`](ThreeBody/InverseLaunch.lean#L85)
-* Just below zero, **at least two different launches** give the same energy and different collision times. Every triangle has such an interval of energies. Its width can depend on the triangle and masses. [`negative_interval`](ThreeBody/InverseLaunch.lean#L111)
-* Give both energy and the rate of change of size. **At most one** direct launch fits, even when the bodies start by moving apart. Some combinations may give none. [`DirectLaunch.measure_unique`](ThreeBody/InverseLaunch.lean#L46)
+* Pick any positive time for the collision. **Exactly one set of starting velocities works.** Small changes in the triangle or the time change the answer continuously. [`physical_time`](ThreeBody/PhysicalLaunch.lean#L22) · [`physical_graph`](ThreeBody/PhysicalLaunch.lean#L89)
+* Specify the energy instead. At zero or positive energy, **exactly one launch and collision time** fit. The same is true if you specify how quickly the system’s mass-weighted squared size is shrinking, including a rate of zero. [`physical_energy`](ThreeBody/PhysicalLaunch.lean#L51) · [`physical_dilation`](ThreeBody/PhysicalLaunch.lean#L58)
+* Just below zero, **at least two different launches** give the same energy and different collision times. Every triangle has such an interval of energies. Its width can depend on the triangle and masses. [`physical_negative`](ThreeBody/PhysicalLaunch.lean#L66)
+* Give both energy and the rate of change of size. **At most one** direct launch fits, even when the bodies start by moving apart. Some combinations may give none. [`Collapse.measure_unique`](ThreeBody/LaunchReadings.lean#L52)
 
-This proof uses two relative position vectors and a mass-weighted measure of size. It doesn’t decide whether a set of velocities you supply will cause a collision after earlier lineups.
+These theorems use all three positions and velocities. Lean also checks the [change of coordinates in both directions](ThreeBody/RestoreFall.lean#L77). The proof leaves open how to test a given launch that passes through earlier lineups.
 
 ### 2. Can a single lineup tell us the whole history of a triangle?
 
@@ -60,6 +60,8 @@ The three sections above cover the main Lean theorems. Here’s the rest of the 
 <details>
 <summary><strong>Direct collapse, including a triangle that changes shape</strong> · Lean proofs and separate calculations</summary>
 
+* **Lean checked.** Newton’s three accelerations give the reduced force used in the proof. Every reduced direct solution can be converted back to a physical one. [`Masses.project_accel`](ThreeBody/PhysicalForces.lean#L72) · [`Flight.lift`](ThreeBody/RestoreFall.lean#L46)
+* **Lean checked.** The velocity at launch is the right-hand derivative of position. The formula for the rate of shrinkage agrees with the derivative of the mass-weighted squared size. [`Fall.starting_velocity`](ThreeBody/LaunchReadings.lean#L22) · [`Fall.starting_dilation`](ThreeBody/LaunchReadings.lean#L31)
 * **Lean checked.** A direct motion has zero angular momentum. Its energy is constant even though its speed need not stay bounded as it approaches collision. [`Flight.still`](ThreeBody/FlightInitial.lean#L120) · [`Flight.hr`](ThreeBody/Flight.lean#L63)
 * **Lean checked.** For a fixed starting triangle, very short trips require large positive energy. There are arbitrarily long trips that begin by expanding, with negative energies as close to zero as desired. [`Schedule.large_for_short`](ThreeBody/DurationEstimates.lean#L62) · [`Schedule.small_negative`](ThreeBody/DurationEstimates.lean#L114)
 * **Lean checked.** The comparison works for all direct solutions in the stated class, including those that initially expand. A velocity that works cannot give two different direct collision times. [`Flight.velocity_unique`](ThreeBody/FlightCompare.lean#L99) · [`DirectLaunch.time_injective`](ThreeBody/InverseLaunch.lean#L36)

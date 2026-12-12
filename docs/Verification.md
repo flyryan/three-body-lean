@@ -33,7 +33,7 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). The script fails if the audited declarations have a different axiom list.
+Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). The script checks the full axiom report for each named declaration, then compares the names with the [complete index](ProofIndex.md#complete-axiom-audit). Any discrepancy fails the run.
 
 Axiom checks cannot tell whether the statement being proved is the one a mathematician intended. Read the definitions and the theorem together. In particular, inspect what is quantified universally and which conditions are supplied as hypotheses.
 
@@ -57,10 +57,13 @@ Start with [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actua
 
 ## Inspecting direct collapse
 
-Read [the argument and scope](DirectCollapse.md) alongside the definition [`Flight`](../ThreeBody/Flight.lean). In the files, time runs **out** from the collision. The velocity at the specified triangle has the opposite sign to the inward launch velocity.
+Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the launch theorems](../ThreeBody/PhysicalLaunch.lean#L22). Physical time runs toward the collision. In the [reduced proof](../ThreeBody/Flight.lean#L21) time runs out from the collision. The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) checks both directions of this translation.
 
 | Subject | Sources |
 | --- | --- |
+| Physical accelerations and the mass coordinates | [ForceFrame](../ThreeBody/ForceFrame.lean), [PhysicalForces](../ThreeBody/PhysicalForces.lean), [Positions](../ThreeBody/Positions.lean) |
+| Reversing and reconstructing physical trajectories | [Incoming](../ThreeBody/Incoming.lean), [RestoreFall](../ThreeBody/RestoreFall.lean) |
+| Energy, inward rate, initial derivatives and launch counts | [PhysicalData](../ThreeBody/PhysicalData.lean), [LaunchReadings](../ThreeBody/LaunchReadings.lean), [PhysicalLaunch](../ThreeBody/PhysicalLaunch.lean) |
 | Energy conservation, zero spin and endpoint limits | [Flight](../ThreeBody/Flight.lean), [FlightInitial](../ThreeBody/FlightInitial.lean), [FlightEnd](../ThreeBody/FlightEnd.lean) |
 | Same time, different energies | [FlightCompare](../ThreeBody/FlightCompare.lean), [Supports](../ThreeBody/Supports.lean) |
 | Changing the duration and reversing the test path | [FlightScale](../ThreeBody/FlightScale.lean), [FlightWindow](../ThreeBody/FlightWindow.lean), [Fold](../ThreeBody/Fold.lean) |

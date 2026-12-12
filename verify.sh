@@ -18,12 +18,24 @@ esac
 lake build ThreeBody
 audit="$(lake env lean Audit.lean)"
 printf '%s\n' "$audit"
+# Require the precise names and standard axiom list, not just a line count.
 expected="$(grep -c '^#print axioms ' Audit.lean)"
-found="$(printf '%s\n' "$audit" | grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' || true)"
-if [ "$found" -ne "$expected" ] || [ "$expected" -eq 0 ]; then
+test "$expected" -gt 0
+reports="$(sed -n "s/^#print axioms \(.*\)$/'ThreeBody.\1' depends on axioms: [propext, Classical.choice, Quot.sound]/p" Audit.lean)"
+if [ "$audit" != "$reports" ]; then
   echo 'Unexpected axiom report. Inspect Audit.lean and the output above.' >&2
   exit 1
 fi
+
+# The public proof index lists each audited declaration once.
+names="$(awk '/^#print axioms / { print $3 }' Audit.lean | LC_ALL=C sort)"
+listed="$(awk -F '`' '/^## Complete axiom audit$/ { show = 1 }
+  show && /^\* \[/ { print $2 }' docs/ProofIndex.md | LC_ALL=C sort)"
+if [ "$names" != "$listed" ] || [ -n "$(printf '%s\n' "$names" | uniq -d)" ]; then
+  echo 'The list in docs/ProofIndex.md must match Audit.lean exactly.' >&2
+  exit 1
+fi
+printf 'All %s named axiom reports and proof index entries matched.\n' "$expected"
 # One process per proof module avoids a multi-module crash seen on macOS.
 # ThreeBody.lean just imports the library and declares no constants.
 LEAN_NUM_THREADS=1 lake env bash -euo pipefail -c '

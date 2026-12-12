@@ -1,6 +1,6 @@
 # Which velocities take a triangle to total collision?
 
-[Research map](ResearchMap.md) · [Proof checks](Verification.md) · [Starting assumptions](../ThreeBody/Flight.lean) · [Uniqueness theorems](../ThreeBody/DirectPair.lean)
+[Research map](ResearchMap.md) · [Proof checks](Verification.md) · [Physical assumptions](../ThreeBody/Incoming.lean#L22) · [Physical theorems](../ThreeBody/PhysicalLaunch.lean#L22) · [Equivalence proof](../ThreeBody/RestoreFall.lean#L77)
 
 Fix the three masses, the position of each body and the velocity of the center of mass. Start with a triangle. A **direct collapse** is a motion in which the three bodies meet at one point without ever lining up earlier. The triangle can grow before it shrinks. A collision of just two bodies on the way would rule out a direct collapse.
 
@@ -10,15 +10,15 @@ A triangle has several ways to change shape, even while its overall size shrinks
 
 | Extra information at the start | Lean result for a direct collapse |
 | --- | --- |
-| Time remaining, any positive value | [Exactly one set of velocities](../ThreeBody/FlightExists.lean#L96) |
-| Energy, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/InverseLaunch.lean#L61) |
-| Inward dilation, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/InverseLaunch.lean#L85) |
-| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/InverseLaunch.lean#L46) |
-| Energy in a triangle-dependent interval immediately below zero | [At least two sets of velocities with different times](../ThreeBody/InverseLaunch.lean#L111) |
+| Time remaining, any positive value | [Exactly one set of velocities](../ThreeBody/PhysicalLaunch.lean#L22) |
+| Energy, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/PhysicalLaunch.lean#L51) |
+| Inward dilation, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/PhysicalLaunch.lean#L58) |
+| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/LaunchReadings.lean#L52) |
+| Energy in a triangle-dependent interval immediately below zero | [At least two sets of velocities with different times](../ThreeBody/PhysicalLaunch.lean#L66) |
 
 The **inward dilation** measures how fast the system’s mass-weighted squared size $I$ is decreasing. In the direction of collapse it is $-I'/2$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.
 
-For prescribed time, [`launch_graph`](../ThreeBody/FlightGraph.lean) also proves continuity. With the masses fixed, small changes in the starting triangle and the time give small changes in the unique launch. This statement is local to triangles that are genuinely two-dimensional and times greater than zero. It gives no numerical error tolerance.
+For prescribed time, [`physical_graph`](../ThreeBody/PhysicalLaunch.lean#L89) also proves continuity. With the masses fixed, small changes in the starting triangle, the center velocity and the time give small changes in the unique launch. This statement is local to triangles that are genuinely two-dimensional and times greater than zero. It gives no numerical error tolerance.
 
 In the row with two prescribed numbers, **at most one** allows the possibility that no launch fits. Knowing that a pair of numbers identifies at most one successful launch also leaves another question. Do the actual velocity vectors match that launch? Two sets of vectors can have the same energy and dilation.
 
@@ -27,6 +27,20 @@ In the row with two prescribed numbers, **at most one** allows the possibility t
 **Lean checked.** For every starting triangle there is some $e_0<0$ such that **every** energy between $e_0$ and zero admits at least two different direct launches. The theorem leaves open how many additional launches might exist. It gives no explicit value for $e_0$.
 
 **Separate calculation.** For masses 17, 26 and 41 with $G=1/378$, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
+
+## What Lean checks in physical coordinates
+
+Take three labeled position vectors $q_1,q_2,q_3$ and initial velocities $v_1,v_2,v_3$. The [masses and gravitational constant](../ThreeBody/Masses.lean#L57) are positive. The [definition of a fall](../ThreeBody/Incoming.lean#L22) uses ordinary time, from the known triangle at $0$ to a single common position at $T$. The triangle has positive squared area on $[0,T)$. On $(0,T)$ the velocities are the derivatives of the positions and [the three accelerations](../ThreeBody/PhysicalForces.lean#L53) are
+
+$$
+\dot v_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{\lVert q_j-q_i\rVert^3}.
+$$
+
+Positions are continuous through both ends. Velocities tend to the specified starting values from the right. [`Fall.starting_velocity`](../ThreeBody/LaunchReadings.lean#L22) proves that these are the actual right derivatives. The definition leaves velocities at the singular end unconstrained.
+
+The [mass-weighted squared size](../ThreeBody/PhysicalData.lean#L67) $I$ is the sum of $m_i\lVert q_i-q_{\rm cm}\rVert^2$. The energy uses the same centered expression on velocities, divided by two, minus the positive gravitational potential. [`Fall.starting_dilation`](../ThreeBody/LaunchReadings.lean#L31) proves that the [pairwise formula for inward dilation](../ThreeBody/PhysicalData.lean#L49) is exactly $-I'(0+)/2$.
+
+To remove translation, take the gaps $q_2-q_1$ and $q_3-q_2$ and make a fixed linear change to two columns with the standard kinetic metric. [`Masses.project_accel`](../ThreeBody/PhysicalForces.lean#L72) proves that the original three accelerations become the two-column force. [`Gaps.xy_rank`](../ThreeBody/ForceFrame.lean#L81) preserves the noncollinearity test. [`Fall.flight`](../ThreeBody/Incoming.lean#L76) reverses a physical fall into a solution of the reduced equations. Conversely [`Flight.lift`](../ThreeBody/RestoreFall.lean#L46) restores the center of mass in uniform motion and checks all three equations, the starting velocities and the common endpoint. [`physical_iff`](../ThreeBody/RestoreFall.lean#L77) combines the two implications.
 
 ## The argument
 
@@ -126,4 +140,4 @@ Continuous variation from a short trip to a long one now gives every nonnegative
 
 ## Scope of the formalization
 
-The existence and continuity proofs assume a finite-dimensional real inner product space (Lean’s `ProperSpace` assumption here). This includes two and three spatial dimensions. The Lean results use the two-column model with a finite, nonempty collection of positive inverse-distance terms. The [coordinate transformations](../ThreeBody/Coordinates.lean) give the mass metric and potential for three positive masses. [Masses](../ThreeBody/Masses.lean) supplies a frame for every ordering. The proof operates on the reduced equations and reads the incoming problem in reverse time. A full end-to-end test of supplied physical velocities, including launches with previous alignments, is a separate task.
+The existence and continuity proofs assume a finite-dimensional real inner product space (Lean’s `ProperSpace` assumption here). This includes two and three spatial dimensions. The Lean results use the two-column model with a finite, nonempty collection of positive inverse-distance terms. The [coordinate transformations](../ThreeBody/Coordinates.lean) give the mass metric and potential for three positive masses. [Masses](../ThreeBody/Masses.lean) supplies a frame for every ordering. The [physical launch theorems](../ThreeBody/PhysicalLaunch.lean) specialize the reduced results to ordinary triples. They do not compute the velocities from a requested accuracy or search through previous alignments.

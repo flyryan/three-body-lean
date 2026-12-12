@@ -8,16 +8,18 @@ The index includes every declaration in the [axiom audit](../Audit.lean). Many a
 
 ## 1. Direct collapse
 
-Use [the potential in normalized coordinates](../ThreeBody/Model.lean#L27), [two independent position columns](../ThreeBody/Mirror.lean#L19), [the equations and endpoint assumptions](../ThreeBody/Flight.lean#L21) and [the launch with reversed velocities](../ThreeBody/FlightExists.lean#L91). The ambient space in the existence theorems is a real inner product space with compact closed balls, including ordinary two- and three-dimensional space. The potential has a finite nonempty set of positive inverse-distance terms. Masses stay fixed. No earlier collinear position or two-body collision is allowed.
+Start with [three positive masses and the gravitational constant](../ThreeBody/Masses.lean#L57), [the accelerations of the three labeled bodies](../ThreeBody/PhysicalForces.lean#L53), [noncollinearity](../ThreeBody/PhysicalForces.lean#L19), [a direct fall in physical time](../ThreeBody/Incoming.lean#L22) and [the starting velocities](../ThreeBody/Incoming.lean#L33). The time starts at the ordinary triangle. The three position limits coincide at the final time. Velocities have limits at the starting end. The space has compact closed balls and a real inner product, as in two and three dimensions.
 
 | Prescribed quantity | Conclusion | Lean |
 | --- | --- | --- |
-| Any positive time | Exactly one launch | [`direct_time`](../ThreeBody/FlightExists.lean#L96) |
-| Vary the triangle and time | Continuous dependence of launch velocities | [`launch_graph`](../ThreeBody/FlightGraph.lean#L25) |
-| [Energy](../ThreeBody/InverseLaunch.lean#L24) at least zero | Exactly one launch and time | [`direct_energy`](../ThreeBody/InverseLaunch.lean#L61) |
-| [Inward dilation](../ThreeBody/InverseLaunch.lean#L27) at least zero | Exactly one launch and time | [`direct_dilation`](../ThreeBody/InverseLaunch.lean#L85) |
-| Both numbers, any signs | At most one launch and time | [`DirectLaunch.measure_unique`](../ThreeBody/InverseLaunch.lean#L46) |
-| Energy in some open interval immediately below zero | At least two launches with different times, for every starting triangle | [`negative_interval`](../ThreeBody/InverseLaunch.lean#L111) |
+| Any positive time | Exactly one launch | [`physical_time`](../ThreeBody/PhysicalLaunch.lean#L22) |
+| Vary the triangle and time | Continuous dependence of launch velocities | [`physical_graph`](../ThreeBody/PhysicalLaunch.lean#L89) |
+| [Energy](../ThreeBody/PhysicalData.lean#L55) at least zero | Exactly one launch and time | [`physical_energy`](../ThreeBody/PhysicalLaunch.lean#L51) |
+| [Inward dilation](../ThreeBody/PhysicalData.lean#L49) at least zero | Exactly one launch and time | [`physical_dilation`](../ThreeBody/PhysicalLaunch.lean#L58) |
+| Both numbers, any signs | At most one launch and time | [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L52) |
+| Energy in some open interval immediately below zero | At least two launches with different times, for every starting triangle | [`physical_negative`](../ThreeBody/PhysicalLaunch.lean#L66) |
+
+The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) converts this problem to [a two-column path](../ThreeBody/Flight.lean#L21) in reverse time with [a prescribed endpoint velocity](../ThreeBody/FlightExists.lean#L91). The proof checks the equations in both directions. At time zero [the physical velocity](../ThreeBody/LaunchReadings.lean#L22) and [the rate of change of size](../ThreeBody/LaunchReadings.lean#L31) agree with the right derivatives.
 
 The [argument](DirectCollapse.md) uses classical existence. It supplies no general algorithm for computing the velocity or recognizing a candidate from rounded coordinates. The negative-energy theorem supplies neither an exact count nor numerical endpoints of the interval.
 
@@ -51,9 +53,44 @@ The [proof](Euler.md) defines the two coefficients in the inequality. The [liter
 
 ## Complete axiom audit
 
-These 94 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 117 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
+
+**Forces and area in the physical and reduced descriptions**
+
+* [`Gaps.resolved_x`](../ThreeBody/ForceFrame.lean#L66)
+* [`Gaps.resolved_y`](../ThreeBody/ForceFrame.lean#L73)
+* [`Gaps.xy_rank`](../ThreeBody/ForceFrame.lean#L81)
+* [`Masses.center_accel`](../ThreeBody/PhysicalForces.lean#L58)
+* [`Masses.project_accel`](../ThreeBody/PhysicalForces.lean#L72)
+
+**Restoring all three bodies and reversing time in both directions**
+
+* [`Masses.project_place`](../ThreeBody/Positions.lean#L55)
+* [`Masses.center_place`](../ThreeBody/Positions.lean#L58)
+* [`Masses.restore`](../ThreeBody/Positions.lean#L63)
+* [`Fall.flight`](../ThreeBody/Incoming.lean#L76)
+* [`Flight.lift`](../ThreeBody/RestoreFall.lean#L46)
+* [`physical_iff`](../ThreeBody/RestoreFall.lean#L77)
+
+**Centered energy, inward dilation and right derivatives at the ordinary start**
+
+* [`Masses.centered_formula`](../ThreeBody/PhysicalData.lean#L67)
+* [`Masses.inward_eq`](../ThreeBody/PhysicalData.lean#L79)
+* [`Masses.energy_eq`](../ThreeBody/PhysicalData.lean#L90)
+* [`Fall.starting_velocity`](../ThreeBody/LaunchReadings.lean#L22)
+* [`Fall.starting_dilation`](../ThreeBody/LaunchReadings.lean#L31)
+
+**Physical launches at specified time, energy and dilation**
+
+* [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L52)
+* [`Collapse.time_unique`](../ThreeBody/LaunchReadings.lean#L60)
+* [`physical_time`](../ThreeBody/PhysicalLaunch.lean#L22)
+* [`physical_energy`](../ThreeBody/PhysicalLaunch.lean#L51)
+* [`physical_dilation`](../ThreeBody/PhysicalLaunch.lean#L58)
+* [`physical_negative`](../ThreeBody/PhysicalLaunch.lean#L66)
+* [`physical_graph`](../ThreeBody/PhysicalLaunch.lean#L89)
 
 **Energy, behavior at collision and vanishing angular momentum**
 
