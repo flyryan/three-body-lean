@@ -10,12 +10,14 @@ A triangle has several ways to change shape, even while its overall size shrinks
 
 | Extra information at the start | Lean result for a direct collapse |
 | --- | --- |
-| Time remaining, any positive value | [At most one set of velocities](../ThreeBody/FlightCompare.lean) |
+| Time remaining, any positive value | [Exactly one set of velocities](../ThreeBody/FlightExists.lean) |
 | Energy, if zero or positive | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
 | Inward dilation, if zero or positive | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
 | Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/DirectPair.lean) |
 
 The **inward dilation** measures how fast the system’s mass-weighted squared size $I$ is decreasing. In the direction of collapse it is $-I'/2$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.
+
+For prescribed time, [`launch_graph`](../ThreeBody/FlightGraph.lean) also proves continuity. With the masses fixed, small changes in the starting triangle and the time give small changes in the unique launch. This statement is local to triangles that are genuinely two-dimensional and times greater than zero. It gives no numerical error tolerance.
 
 **At most one** allows the possibility that no launch fits. Knowing that a pair of numbers identifies at most one successful launch also leaves another question. Do the actual velocity vectors match that launch? Two sets of vectors can have the same energy and dilation.
 
@@ -82,6 +84,22 @@ $$
 
 The right side of the strict inequality is therefore negative. This rules out different durations. Fixed-time uniqueness finishes [`Flight.pair_unique`](../ThreeBody/DirectPair.lean).
 
+### Why a launch exists for any prescribed time
+
+First scale the duration to one. Replace each inverse distance $1/r$ in the potential by $1/\sqrt{r^2+\delta}$ with $\delta>0$. This keeps the force finite at collision. [Minimize](../ThreeBody/FixedMinimum.lean) the resulting action over paths from zero to the prescribed triangle. The [first variation](../ThreeBody/FixedVariation.lean) gives the softened equations of motion.
+
+If a minimizing path lined up before reaching its target, one could reflect the earlier part while fixing the lineup. This would leave the action unchanged. The reflected path would have to solve the same smooth equation through the join. [Uniqueness for that equation](../ThreeBody/FixedMirror.lean) would force the final triangle to lie on the same line.
+
+Let $K_\delta$ be the integral of half the squared speed. The [uniform estimate](../ThreeBody/FixedBounds.lean) gives
+
+$
+K_\delta \le I(1)+V(P(1)).
+$
+
+The right side depends only on the prescribed triangle. This is what allows the softening to approach zero. The paths have a convergent subsequence. The [limit argument](../ThreeBody/FlightExists.lean) keeps the two columns independent at each positive time. The [endpoint velocities](../ThreeBody/RegularFinish.lean) have limits since the forces stay bounded near the final triangle. Scaling restores any positive duration.
+
+Finally, [convergence of the velocity vectors](../ThreeBody/EndpointSpeeds.lean) and [uniqueness of the limit](../ThreeBody/LaunchLimit.lean) give continuous dependence on both the prescribed triangle and the duration.
+
 ## Scope of the formalization
 
-The Lean results use the two-column model with a finite, nonempty collection of positive inverse-distance terms. The [coordinate transformations](../ThreeBody/Coordinates.lean) give the mass metric and potential for three positive masses. [Masses](../ThreeBody/Masses.lean) supplies a frame for every ordering. The proof operates on the reduced equations and reads the incoming problem in reverse time. A full end-to-end test of supplied physical velocities, including launches with previous alignments, is a separate task.
+The existence and continuity proofs assume a finite-dimensional real inner product space (Lean’s `ProperSpace` assumption here). This includes two and three spatial dimensions. The Lean results use the two-column model with a finite, nonempty collection of positive inverse-distance terms. The [coordinate transformations](../ThreeBody/Coordinates.lean) give the mass metric and potential for three positive masses. [Masses](../ThreeBody/Masses.lean) supplies a frame for every ordering. The proof operates on the reduced equations and reads the incoming problem in reverse time. A full end-to-end test of supplied physical velocities, including launches with previous alignments, is a separate task.

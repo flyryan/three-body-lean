@@ -65,6 +65,9 @@ Read [the argument and scope](DirectCollapse.md) alongside the definition [`Flig
 | Same time, different energies | [FlightCompare](../ThreeBody/FlightCompare.lean), [Supports](../ThreeBody/Supports.lean) |
 | Changing the duration and reversing the test path | [FlightScale](../ThreeBody/FlightScale.lean), [FlightWindow](../ThreeBody/FlightWindow.lean), [Fold](../ThreeBody/Fold.lean) |
 | Strict ordering and the two-measurement theorem | [ClockOrder](../ThreeBody/ClockOrder.lean), [DirectPair](../ThreeBody/DirectPair.lean) |
+| Minimization for fixed time | [FixedMinimum](../ThreeBody/FixedMinimum.lean), [FixedVariation](../ThreeBody/FixedVariation.lean), [FixedMirror](../ThreeBody/FixedMirror.lean), [FixedBounds](../ThreeBody/FixedBounds.lean) |
+| Existence and the incoming velocity convention | [RegularFinish](../ThreeBody/RegularFinish.lean), [FlightExists](../ThreeBody/FlightExists.lean) |
+| Continuous dependence | [EndpointSpeeds](../ThreeBody/EndpointSpeeds.lean), [LaunchLimit](../ThreeBody/LaunchLimit.lean), [FlightGraph](../ThreeBody/FlightGraph.lean) |
 
 ## Reading the formal statements
 

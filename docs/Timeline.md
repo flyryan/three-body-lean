@@ -34,3 +34,4 @@ Direct collapse, action along straight paths, first alignment, and calculations 
 * [Finite first alignment and uniqueness](https://github.com/flyryan/three-body-lean/tree/33efcd3332c01d2bef8eefc7ef061c9ac815e9bb)
 * [Existence for every first alignment, including binary collisions](https://github.com/flyryan/three-body-lean/tree/3b9c33f63f3d45191d4598aa9a811d7e21ce289f)
 * [Continuous map of the entire shape disk](https://github.com/flyryan/three-body-lean/tree/ae057bebb570454cb20c74bfc4bcf713c158de8e)
+* [Direct collapse and the two-measurement uniqueness theorem](https://github.com/flyryan/three-body-lean/tree/e44e0741bbdbfa4a0c149c9392578d21f7526691)

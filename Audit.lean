@@ -77,3 +77,16 @@ open ThreeBody
 #print axioms Flight.energy_unique
 #print axioms Flight.dilation_unique
 #print axioms Flight.pair_unique
+#print axioms Variational.Fixed.exists_best
+#print axioms Variational.Fixed.Best.solve
+#print axioms Variational.Fixed.Fit.full
+#print axioms Variational.Fixed.Fit.kinetic_cap
+#print axioms Variational.regular_finish
+#print axioms Flight.select
+#print axioms Flight.exists_unit
+#print axioms Flight.exists_at
+#print axioms direct_time
+#print axioms Flight.trace_limit
+#print axioms Flight.launch_limit
+#print axioms launch_graph
+#print axioms Schedule.observed
