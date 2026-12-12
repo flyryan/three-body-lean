@@ -10,16 +10,14 @@ Suppose a calculation has to find every close pass during twelve units of time. 
 
 A target of 40 bits asks for time and distance intervals narrower than a trillionth of a unit. In the proposed method, the solver changes the clock so it can take short steps in physical time near a close encounter. It divides the new time interval into 864 equal parts. Each part is called a *cell*.
 
-| Quantity at 40 bits | Value | What it counts |
-| --- | ---: | --- |
-| Cells | 864 | Steps in the changed clock, each of length $1/12$ |
-| Polynomial degree | 68 | Highest power retained on a step |
-| Fractional bits | 291 | Digits after the binary point during the calculation |
-| Product terms | 828,364,320 | Individual coefficient products in 397 polynomial multiplications per cell |
-| State evaluations | At most 1,194 | 865 shared endpoints and at most 47 midpoint checks per pass |
-| Width per answer | $2^{-40}$ | About $9.1\times10^{-13}$ in time or distance |
+**At 40 bits the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations.**
 
-The [numerical values](../ThreeBody/SevenPlan.lean#L66) and the [coefficient count](../ThreeBody/SevenPlan.lean#L55) are exact. The [combined theorem](../ThreeBody/SevenOutput.lean#L64) is conditional on the [scan assumptions](../ThreeBody/SevenScan.lean#L31). The count excludes preparing and checking the bounds for the whole range, reading the input, additions and other operations. The cost of multiplying two integers depends on their sizes. No elapsed runtime follows from this table.
+* **Step size and precision.** Each step covers $1/12$ of a unit in the changed clock. The method uses polynomials through degree 68 and keeps 291 digits after the binary point.
+* **Products.** Each of the 864 steps involves 397 polynomial multiplications. The total counts the individual pairs of coefficients multiplied together.
+* **Evaluations.** Adjacent steps share endpoints. The method checks the state at 865 endpoints and at most 47 additional midpoints for each of the seven passes.
+* **Accuracy.** Each reported time or distance lies in an interval of width $2^{-40}$, about $9.1\times10^{-13}$ of a unit, provided the bounds below hold.
+
+The [numerical values](../ThreeBody/SevenPlan.lean#L66) and the [coefficient count](../ThreeBody/SevenPlan.lean#L55) are exact. The [combined theorem](../ThreeBody/SevenOutput.lean#L64) is conditional on the [scan assumptions](../ThreeBody/SevenScan.lean#L31). The count excludes preparing and checking the bounds for the whole range, reading the input, additions and other operations. The cost of multiplying two integers depends on their sizes. These counts alone cannot predict the running time.
 
 ## Why an uncertain sign can be enough
 

@@ -2,13 +2,11 @@
 
 [Project](../README.md) · [Direct collapse](DirectCollapse.md) · [Seven close passes](Seven.md) · [Proof index](ProofIndex.md)
 
-The first experiment recorded one number over time, a measure of how spread out the three bodies were. A later experiment records two numbers at each close pass, the time and the closest distance.
+The first experiment tracked how far the three bodies spread out. A second experiment recorded the time and distance of each close pass. In both cases, the information we can recover depends on what we already know about the bodies.
 
-| What is given? | What can be recovered? | Status |
-| --- | --- | --- |
-| Initial triangle, masses, center motion and the first two rates of change of squared size | At most one direct launch and collision time | Lean proof |
-| An arbitrary motion and a record of its size | How much of the state can be recovered depends on the case | Drafts and calculations |
-| Twelve of fourteen labeled encounter readings near the spatial example | At most one nearby state if the derivative bounds hold | Conditional Lean proof |
+* **Direct collapse · Lean proof.** Given the masses, starting triangle and motion of the center of mass, two exact measurements of how the system’s size changes can identify at most one direct launch and collision time.
+* **General motion · drafts and calculations.** A [record of the system’s size](ResearchMap.md#5-how-much-can-one-measurement-reveal) can help distinguish nearby starting conditions in some cases. Symmetries and measurement errors complicate the reconstruction.
+* **Seven close passes · conditional Lean proof.** Each pass gives two numbers, its time and the distance between the bodies. Any twelve of the fourteen exact readings identify at most one nearby state if the required derivative bounds hold.
 
 ## Two derivatives at the start of a direct collapse
 
@@ -35,7 +33,7 @@ $$
 
 The [first identity](../ThreeBody/MomentTrace.lean#L25) is the ordinary derivative of squared size. The [second](../ThreeBody/MomentTrace.lean#L31) is the Lagrange–Jacobi identity at launch. The proof starts from Newton's equations on the open time interval and takes a one-sided limit using the initial velocity. The [first reading](../ThreeBody/TraceLaunch.lean#L26) therefore fixes $d_0$ and the [second reading](../ThreeBody/TraceLaunch.lean#L37) fixes $e$. The [direct-launch theorems](DirectCollapse.md#what-determines-the-launch) then give the table.
 
-The two readings do not establish that a motion observed in the wild is headed for collapse. They distinguish between candidates already known to satisfy the direct-collapse conditions. A few noisy measurements of size do not give exact derivatives. The more general [reconstruction questions](ResearchMap.md#5-how-much-can-one-measurement-reveal) remain separate.
+This result compares candidates that satisfy the direct-collapse conditions. The two readings alone cannot tell us whether an arbitrary motion ends in a collision. The proof also requires exact derivatives, which a few noisy observations of size cannot supply.
 
 ## Recovering a state from close passes
 
@@ -68,10 +66,12 @@ The Lean proof does not supply those physical derivative estimates, check the co
 
 The [independent arithmetic check](data/check_readings.py) takes the [stored response coefficients](Seven.md#reproducing-the-coefficient-checks) as input. It recomputes the following numbers with exact rational arithmetic. The values in the table are rounded for reading.
 
-| Radius in the twelve unknowns | Selections | Largest $q$ | Largest $\lVert B\rVert/(1-q)$ | Upper bound used |
-| --- | ---: | ---: | ---: | ---: |
-| $2^{-25}$ | 91 | 0.216039 | 70,162.040 | 71,000 |
-| $2^{-24}$ | 91 | 0.724844 | 199,902.322 | 200,000 |
+For each radius the calculation checks all 91 selections. The last column is the chosen upper bound on $\lVert B\rVert/(1-q)$.
+
+| Radius | Max. $q$ | Max. $\lVert B\rVert/(1-q)$ | Bound |
+| --- | ---: | ---: | ---: |
+| $2^{-25}$ | 0.216039 | 70,162.040 | 71,000 |
+| $2^{-24}$ | 0.724844 | 199,902.322 | 200,000 |
 
 The coordinates use body numbers 0, 1 and 2. Hold body 0 fixed in position and velocity, put the triangle in the plane $z=0$, and hold the initial $y$ coordinate of body 1 fixed. The selected coordinates are the initial $x$ of body 1, $x,y$ of body 2, the six velocity components of bodies 1 and 2, then all three masses. They correspond to the zero-based indices $3,6,7,12,\ldots,20$ in the file.
 
