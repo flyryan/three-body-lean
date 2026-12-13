@@ -154,7 +154,7 @@ Read the [measurement guide](Measurements.md) for the information that must be k
 | [Masses](../ThreeBody/Masses.lean) | `Masses.exists_euler`, `inertia`, `potential` | Existence for arbitrary masses and removal of center-of-mass motion |
 | [Newton](../ThreeBody/Newton.lean) | `Masses.central`, `Masses.newton` | The relative Newton equations away from collision |
 | [Clock](../ThreeBody/Clock.lean) | `Clock.ray`, `Clock.reaches`, `Gaps.all_energies` | Construction at any nonnegative energy and any target radius |
-| [Symmetric](../ThreeBody/Symmetric.lean) | `Outer.represents`, `Outer.sharp` | Physical masses $1,m,1$ and the sharp threshold |
+| [Symmetric](../ThreeBody/Symmetric.lean) | `Outer.represents`, `Outer.sharp` | Physical masses $`1,m,1`$ and the sharp threshold |
 
 In Lean, division by zero is total. Both definitions of admissibility explicitly require that all three separations be nonzero almost everywhere. This prevents a path from spending a positive amount of time in collision and obtaining spurious zero potential. At the initial collision the differential equation is imposed only on the open time interval.
 

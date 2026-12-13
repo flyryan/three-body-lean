@@ -20,13 +20,13 @@ The [family calculation](drafts/priced_seven.md) and the [connection to the nume
 
 **Reported calculation.** Use the same masses and positions, but change the velocities. Start with the direct launch that gives triple collision at time 1. Reflect its velocity by a tiny amount while preserving energy, angular momentum and the initial rate of shrinkage.
 
-The [calculation on two grids](drafts/forecast_tests.md#a-close-triple-approach-with-902-pair-minima) reports a change of about $7.31\times10^{-24}$ in the mass-weighted velocity. The modified system misses total collision. The bodies of masses 3 and 5 stay bound to each other and their distance reaches **902 local minima** before time 1.
+The [calculation on two grids](drafts/forecast_tests.md#a-close-triple-approach-with-902-pair-minima) reports a change of about $`7.31\times10^{-24}`$ in the mass-weighted velocity. The modified system misses total collision. The bodies of masses 3 and 5 stay bound to each other and their distance reaches **902 local minima** before time 1.
 
 Those are minima of one pair, with no distance cutoff. The seven-pass experiment counted all pairs below a cutoff. The two totals answer different questions. The full two-grid calculation is outside the included replays.
 
 ### A pair with a very distant third body
 
-**Reproducible calculation.** In each of two special examples the inner pair reaches **699,970,842,190** local minima between time zero and $2^{40}$. The third body starts $2^{96}$ units from the pair’s center of mass. In one example the pair has unequal masses and stays apart. In the other it undergoes repeated two-body collisions.
+**Reproducible calculation.** In each of two special examples the inner pair reaches **699,970,842,190** local minima between time zero and $`2^{40}`$. The third body starts $`2^{96}`$ units from the pair’s center of mass. In one example the pair has unequal masses and stays apart. In the other it undergoes repeated two-body collisions.
 
 The [replay](../checks/research/verify_cycle_jump.py) computes an expansion that includes the third body’s pull. It brackets the time of the last minimum before the deadline and the first one after it. For the unequal pair those times round to 1,099,511,627,775.582 and 1,099,511,627,777.153. The deadline is 1,099,511,627,776.
 
@@ -44,9 +44,9 @@ A polynomial estimate can have large constants. The experiments test individual 
 
 ## When the closest approach could be a collision
 
-Let $R$ be the square root of the centered moment of inertia, a measure of the size of the whole system. Let $m(t)$ be the smallest $R$ reached up to time $t$. A collision of two bodies alone leaves $m(t)$ positive.
+Let $`R`$ be the square root of the centered moment of inertia, a measure of the size of the whole system. Let $`m(t)`$ be the smallest $`R`$ reached up to time $`t`$. A collision of two bodies alone leaves $`m(t)`$ positive.
 
-The [closest-approach draft](drafts/closest_record.md) proposes computing $m(t)$ and the centered positions multiplied by $m(t)$ to a chosen absolute error. Both outputs are set to zero from triple collision onward. They record that the trajectory has ended. If the exact minimum is positive we can divide by it, although doing so magnifies the numerical error.
+The [closest-approach draft](drafts/closest_record.md) proposes computing $`m(t)`$ and the centered positions multiplied by $`m(t)`$ to a chosen absolute error. Both outputs are set to zero from triple collision onward. They record that the trajectory has ended. If the exact minimum is positive we can divide by it, although doing so magnifies the numerical error.
 
 At nonnegative energy the stronger proposal computes the smallest size over the entire future, when it first occurs and the ordinary positions up to that time. Even a very accurate interval for the minimum may include both zero and small positive values. **Approximating the minimum and deciding whether it equals zero are different tasks.**
 
@@ -56,10 +56,10 @@ The [probability argument](drafts/forecast_probability.md#worked-uncertainty-mod
 
 In one example the masses are 3, 4 and 5. The motion is planar, the energy and angular momentum are zero, and the initial size is uniform between 1 and 2 in normalized units. The starting shape must pass a specified separation test. At that position the allowed velocity direction is sampled uniformly.
 
-Under **that distribution**, the proposed probability of the size ever falling below $2^{-54}$ is at most $2^{-53}$. The [arithmetic check](../checks/research/verify_flux_budget.py) verifies the constants and inequalities. The probability argument also needs a proof about how a distribution of states moves under gravity. This number says nothing about the odds for one particular measured triple.
+Under **that distribution**, the proposed probability of the size ever falling below $`2^{-54}`$ is at most $`2^{-53}`$. The [arithmetic check](../checks/research/verify_flux_budget.py) verifies the constants and inequalities. The probability argument also needs a proof about how a distribution of states moves under gravity. This number says nothing about the odds for one particular measured triple.
 
 ## What happens much later?
 
 * [Average velocities](drafts/escape_observables.md) and [a test for a permanent pair](drafts/bound_pair.md) address the long-term outcome. Two bodies can share the same average drift while continuing to orbit each other.
-* How does the [choice of launch](drafts/distant_targets.md) change as a destination recedes? At zero energy, the [proposed second threshold](drafts/zero_boundary.md) is $221/12$ times either outer mass in the equal-outer-mass example. It concerns a family of launch rules across triangles. The [Euler criterion in Lean](Euler.md) uses $55/4$ to decide whether a straight path minimizes action.
+* How does the [choice of launch](drafts/distant_targets.md) change as a destination recedes? At zero energy, the [proposed second threshold](drafts/zero_boundary.md) is $`221/12`$ times either outer mass in the equal-outer-mass example. It concerns a family of launch rules across triangles. The [Euler criterion in Lean](Euler.md) uses $`55/4`$ to decide whether a straight path minimizes action.
 * At negative energy, the [escape and return draft](drafts/final_motions.md) distinguishes permanent escape, bounded motion and repeated returns from arbitrarily far away. Two constructions study [hard predictions far from collisions](drafts/fixed_orbit.md) and [records near repeated close triple approaches](drafts/arbitrary_records.md). They encode information in real velocities specified by programs that supply further digits. They leave open what can be decided for a finite list of rational inputs.

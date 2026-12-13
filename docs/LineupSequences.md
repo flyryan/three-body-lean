@@ -27,7 +27,7 @@ The motion is planar, bounded and free of collisions. Fix a negative energy and 
 
 * An infinite record extending into both past and future would occur exactly as specified.
 * For a repeating block of even length, the positions and velocities would return after that block up to a common rotation. For an odd-length block the construction uses two copies. Each crossing reverses the orientation of the triangle.
-* For more unequal masses the argument gives a test for which labels it can use. An ordering qualifies when its Euler configuration satisfies $8\lambda_i>9U_i$. The [technical statement](drafts/exact_syzygies.md#statement) defines both quantities. The construction makes no claim that an excluded label is impossible in other orbits.
+* For more unequal masses the argument gives a test for which labels it can use. An ordering qualifies when its Euler configuration satisfies $`8\lambda_i>9U_i`$. The [technical statement](drafts/exact_syzygies.md#statement) defines both quantities. The construction makes no claim that an excluded label is impossible in other orbits.
 
 Even if the argument holds, a sequence may have many realizations. It supplies no general recipe for predicting the sequence from a measured set of velocities.
 

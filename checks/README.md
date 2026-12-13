@@ -144,9 +144,9 @@ These checks use the same [equations](src/near_isosceles.py) and [error estimate
 
 Run `python checks/run.py encounters`.
 
-The [late-encounter replay](research/verify_cycle_jump.py) uses [two specified systems](src/cycle_jump.py). The masses are 1, 2 and 3 in one and 1, 1 and 3 in the other. The distance from the third body to the inner pair’s center starts at $2^{96}$.
+The [late-encounter replay](research/verify_cycle_jump.py) uses [two specified systems](src/cycle_jump.py). The masses are 1, 2 and 3 in one and 1, 1 and 3 in the other. The distance from the third body to the inner pair’s center starts at $`2^{96}`$.
 
-Both runs should count **699,970,842,190** minima of the inner distance before time $2^{40}$. The checks use the times of the last minimum before that deadline and the first after it. They also compare two different expansion orders and reject invalid inputs. The symmetric example includes exact two-body collisions.
+Both runs should count **699,970,842,190** minima of the inner distance before time $`2^{40}`$. The checks use the times of the last minimum before that deadline and the first after it. They also compare two different expansion orders and reject invalid inputs. The symmetric example includes exact two-body collisions.
 
 Read the [indexing argument](../docs/drafts/cycle_jump.md#counting-minima-from-the-same-coefficients) for why there is one minimum per window. This replay omits the separate short integrations described in the note. It does not evaluate every minimum in sequence or resolve the seven-pass example.
 
@@ -181,7 +181,7 @@ Run `python checks/run.py collapse`.
 
 For masses 8, 9 and 10, the lines beginning with `Pair -9.575` should give times near **0.9788860153** and **1.0342265782**. The [negative-energy guide](../docs/NegativeEnergy.md) explains why the count near this minimum still needs review.
 
-For a second test, run `python checks/research/verify_negative_count.py`. It checks the [size criterion](src/two_direct.py), five pairs of arrival times and rejection of incompatible data. Each time interval has width at most $2\cdot10^{-11}$. The search receives no time estimates. For the triangle with masses 17, 26 and 41 at energy −35/8, look for **1.10596763579** and **6.15243830555**. The line for energy −9.90 uses masses 3, 4 and 5 and a size ratio above 0.82, inside the [larger exact range](../docs/TwoLaunches.md).
+For a second test, run `python checks/research/verify_negative_count.py`. It checks the [size criterion](src/two_direct.py), five pairs of arrival times and rejection of incompatible data. Each time interval has width at most $`2\cdot10^{-11}`$. The search receives no time estimates. For the triangle with masses 17, 26 and 41 at energy −35/8, look for **1.10596763579** and **6.15243830555**. The line for energy −9.90 uses masses 3, 4 and 5 and a size ratio above 0.82, inside the [larger exact range](../docs/TwoLaunches.md).
 
 Lean checks the [number of direct launches and the two initial signs](../ThreeBody/UnequalLaunch.lean#L62) in the 17–26–41 example at −35/8. The decimal times use [separate error estimates](../docs/drafts/collapse_action.md). The claims about earlier lineups in the [calculation](research/verify_negative_count.py) also rely on the [draft argument](../docs/drafts/negative_count.md).
 

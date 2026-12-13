@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Measurements in Lean](Measurements.md) · [Run the checks](../checks/README.md#recovering-motion-from-size) · [Mathematical drafts](drafts/README.md#reading-the-motion-from-its-size)
 
-Imagine a recording with just one number at each instant. Take each body’s distance from the center of mass, square it, multiply by the body’s mass and add the three results. That number is the **moment of inertia** $I(t)$. It measures spread. It does not record which way the triangle faces.
+Imagine a recording with just one number at each instant. Take each body’s distance from the center of mass, square it, multiply by the body’s mass and add the three results. That number is the **moment of inertia** $`I(t)`$. It measures spread. It does not record which way the triangle faces.
 
 The question is whether the changes in that number reveal where the bodies were and how they were moving. The reconstruction results below require exact data in known units, with the gravitational constant known. A photograph or a few noisy measurements do not provide such a record. When the masses are unknown, the instrument would still have to supply the *mass-weighted* quantity.
 
@@ -30,7 +30,7 @@ The draft builds on [prescribed lineups](LineupSequences.md#could-we-keep-the-st
 
 ## How many derivatives might be enough more generally?
 
-**Research drafts.** Start at a time when no two bodies coincide. Include $I$ itself and every derivative up to the stated order. An entry of 7 means eight exact numbers, from $I$ through its seventh derivative.
+**Research drafts.** Start at a time when no two bodies coincide. Include $`I`$ itself and every derivative up to the stated order. An entry of 7 means eight exact numbers, from $`I`$ through its seventh derivative.
 
 | Additional information | Plane | Space |
 | --- | ---: | ---: |

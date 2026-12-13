@@ -6,7 +6,7 @@ A **launch** is a set of starting velocities. Fix the masses, the starting trian
 
 ## Two launches with opposite starts
 
-Put masses 17, 26 and 41 at $(0,0)$, $(1,0)$ and $(3/5,7/10)$, with $G=1/378$. Fix the energy at $-35/8$. The first launch starts by shrinking the triangle’s mass-weighted size. The second starts by increasing it. Both eventually bring all three bodies together.
+Put masses 17, 26 and 41 at $`(0,0)`$, $`(1,0)`$ and $`(3/5,7/10)`$, with $`G=1/378`$. Fix the energy at $`-35/8`$. The first launch starts by shrinking the triangle’s mass-weighted size. The second starts by increasing it. Both eventually bring all three bodies together.
 
 | Direct launch | Lean proves | Separate calculation |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Put masses 17, 26 and 41 at $(0,0)$, $(1,0)$ and $(3/5,7/10)$, with $G=1/378$. F
 
 ## One triangle, two arrival times
 
-For a closer pair of arrivals, place masses 8, 9 and 10 at $(0,0,0)$, $(1,0,0)$ and $(13/20,9/20,3/5)$. Set the gravitational constant to $1/27$ and put the center of mass at rest. All three sides have different lengths.
+For a closer pair of arrivals, place masses 8, 9 and 10 at $`(0,0,0)`$, $`(1,0,0)`$ and $`(13/20,9/20,3/5)`$. Set the gravitational constant to $`1/27`$ and put the center of mass at rest. All three sides have different lengths.
 
 **At energy −9.575**, the launch that starts by shrinking reaches collapse at about **0.9788860153**. The launch that starts by expanding arrives at about **1.0342265782**.
 
@@ -40,17 +40,17 @@ The [minimum changes continuously](../ThreeBody/EnergyFloor.lean#L69) as the sta
 
 The test uses the initial size, masses, gravity and chosen energy. You can apply it without computing either path.
 
-Let $I$ be the initial mass-weighted squared distance from the center, summed over all three bodies, and put $R=\sqrt I$. At energy $-H<0$, compare the initial size with the gravitational scale $\kappa$. The ratio is $x=HR/\kappa$, where
+Let $`I`$ be the initial mass-weighted squared distance from the center, summed over all three bodies, and put $`R=\sqrt I`$. At energy $`-H<0`$, compare the initial size with the gravitational scale $`\kappa`$. The ratio is $`x=HR/\kappa`$, where
 
-$$
+```math
 \kappa=G\sqrt{\frac{(m_1m_2+m_1m_3+m_2m_3)^3}{m_1+m_2+m_3}}.
-$$
+```
 
-**For a positive ratio at most 0.82, there are exactly two direct launches.** In the 17–26–41 example [the squared ratio](../ThreeBody/UnequalData.lean#L49) is $34547/78400$, so the ratio is about 0.664. This is why the test works there.
+**For a positive ratio at most 0.82, there are exactly two direct launches.** In the 17–26–41 example [the squared ratio](../ThreeBody/UnequalData.lean#L49) is $`34547/78400`$, so the ratio is about 0.664. This is why the test works there.
 
-The [full Lean result](../ThreeBody/TwoNegative.lean#L62) goes slightly farther. It covers $0<x\le x_*$, where $x_*=(1-\cos\theta_*)/2$ and $3\sin\theta_*=\theta_*$ for $0<\theta_*<\pi$. For $0<x<1$ there are [at least two](../ThreeBody/NegativeLaunch.lean#L55). These counts allow the triangle to change shape and stop counting a route if it passes through a lineup first.
+The [full Lean result](../ThreeBody/TwoNegative.lean#L62) goes slightly farther. It covers $`0<x\le x_*`$, where $`x_*=(1-\cos\theta_*)/2`$ and $`3\sin\theta_*=\theta_*`$ for $`0<\theta_*<\pi`$. For $`0<x<1`$ there are [at least two](../ThreeBody/NegativeLaunch.lean#L55). These counts allow the triangle to change shape and stop counting a route if it passes through a lineup first.
 
-The [proof](TwoLaunches.md) separates possible arrivals into two time windows. One argument rules out a second early launch. Another shows that if two different trips have the same negative energy, the shorter one must satisfy $2HT^2\le3I$. That rules out a second late launch.
+The [proof](TwoLaunches.md) separates possible arrivals into two time windows. One argument rules out a second early launch. Another shows that if two different trips have the same negative energy, the shorter one must satisfy $`2HT^2\le3I`$. That rules out a second late launch.
 
 ## When two answers merge into one
 
@@ -73,6 +73,6 @@ A lineup or an earlier two-body collision can create another route to total coll
 P=\frac{\pi\kappa}{\sqrt{2}\,H^{3/2}}.
 ```
 
-For the 8–9–10 triangle, the proposed count **by the corresponding deadline** $P$ is two at each of the two example energies above, one at the minimum and zero at energy −9.60. At −9.60 there are physically possible starting velocities. The claim concerns whether any of them bring the bodies together by the deadline. The [arithmetic replay](../checks/research/verify_prompt_collapse.py) checks the geometric bounds and comparisons used in this argument.
+For the 8–9–10 triangle, the proposed count **by the corresponding deadline** $`P`$ is two at each of the two example energies above, one at the minimum and zero at energy −9.60. At −9.60 there are physically possible starting velocities. The claim concerns whether any of them bring the bodies together by the deadline. The [arithmetic replay](../checks/research/verify_prompt_collapse.py) checks the geometric bounds and comparisons used in this argument.
 
 The [longer-time draft](drafts/negative_atlas.md) studies how more launches might appear as the deadline grows. It proposes a finite description through one period for every noncollinear start and an enumeration at typical starting triangles over all future time. A finite description can include a continuous family of answers. Finding candidates also leaves a separate question of deciding whether a given exact velocity equals one of them.

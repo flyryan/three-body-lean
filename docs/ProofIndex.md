@@ -134,12 +134,12 @@ The [measurement guide](Measurements.md) separates the exact derivatives along a
 
 ## 11. Exactly two direct launches
 
-The [proof](TwoLaunches.md) requires a noncollinear start. Set $x=H\sqrt{I_0}/\kappa$ for energy $-H<0$. The [cutoff](../ThreeBody/ShortAngle.lean#L64) exceeds 0.82.
+The [proof](TwoLaunches.md) requires a noncollinear start. Set $`x=H\sqrt{I_0}/\kappa`$ for energy $`-H<0`$. The [cutoff](../ThreeBody/ShortAngle.lean#L64) exceeds 0.82.
 
 | Question | Lean |
 | --- | --- |
 | Which durations are impossible even with earlier lineups? | [Reference motion](../ThreeBody/KeplerArc.lean), [comparison at the singular endpoint](../ThreeBody/KeplerEndpoint.lean#L102), [excluded interval](../ThreeBody/KeplerTimes.lean#L95) |
-| Why is there a direct launch on each side of the gap for $0<x<1$? | [Energy at the midpoint](../ThreeBody/NegativeLaunch.lean#L20), [existence](../ThreeBody/NegativeLaunch.lean#L55) |
+| Why is there a direct launch on each side of the gap for $`0<x<1`$? | [Energy at the midpoint](../ThreeBody/NegativeLaunch.lean#L20), [existence](../ThreeBody/NegativeLaunch.lean#L55) |
 | Why is the early launch unique below and at the cutoff? | [Dilation](../ThreeBody/EarlyCollapse.lean#L66), [ordering](../ThreeBody/ShortBranch.lean#L47), [early uniqueness](../ThreeBody/EarlyCollapse.lean#L72) |
 | Why is there at most one late launch? | [Clock change](../ThreeBody/ActionClock.lean#L77), [comparison](../ThreeBody/TrialValue.lean#L106), [minimum test](../ThreeBody/ActionMinimum.lean#L90), [two trips](../ThreeBody/LateLaunch.lean#L68), [late uniqueness](../ThreeBody/TwoNegative.lean#L45) |
 | Is this a count of physical velocities with time free? | [Exactly two time and velocity pairs](../ThreeBody/TwoNegative.lean#L62), [cardinality under the rational test](../ThreeBody/TwoNegative.lean#L93) |

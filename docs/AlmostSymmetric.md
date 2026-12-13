@@ -21,13 +21,13 @@ In the [explicit example](drafts/near_isosceles.md#explicit-rational-counterexam
 <details>
 <summary>Exact positions and velocities</summary>
 
-Start the bodies at $(-1/2,0)$, $(1/2,0)$ and $(0,0)$, in that order.
+Start the bodies at $`(-1/2,0)`$, $`(1/2,0)`$ and $`(0,0)`$, in that order.
 
-1. Choose $n=10^6$. Set $s=2n/(n^2+1)$ and $c=(n^2-1)/(n^2+1)$. These fractions satisfy $s^2+c^2=1$.
-2. The third body’s velocity relative to the midpoint of the pair is $w=\frac{77}{20}(2sc,1-2s^2)$.
-3. Give the three bodies velocities $-w/3$, $-w/3$ and $2w/3$.
+1. Choose $`n=10^6`$. Set $`s=2n/(n^2+1)`$ and $`c=(n^2-1)/(n^2+1)`$. These fractions satisfy $`s^2+c^2=1`$.
+2. The third body’s velocity relative to the midpoint of the pair is $`w=\frac{77}{20}(2sc,1-2s^2)`$.
+3. Give the three bodies velocities $`-w/3`$, $`-w/3`$ and $`2w/3`$.
 
-Every component is an exact fraction. The energy is $-71/1200$ and the total angular momentum is zero.
+Every component is an exact fraction. The energy is $`-71/1200`$ and the total angular momentum is zero.
 
 </details>
 
@@ -43,7 +43,7 @@ This argument proposes a whole neighborhood of collision-free motions within tho
 
 ## What needs checking?
 
-The arithmetic for the [exactly symmetric reference flyby](drafts/near_isosceles.md#an-elementary-escaping-reference) is short. With unit masses and gravitational constant, the reference has energy $-71/1200$. At height $2/3$ the two lower estimates exceed their targets by $6533/30800$ and $153331/215600$, respectively.
+The arithmetic for the [exactly symmetric reference flyby](drafts/near_isosceles.md#an-elementary-escaping-reference) is short. With unit masses and gravitational constant, the reference has energy $`-71/1200`$. At height $`2/3`$ the two lower estimates exceed their targets by $`6533/30800`$ and $`153331/215600`$, respectively.
 
 * For the explicit family, do the [scaled equations](drafts/near_isosceles.md#equations-for-the-finite-certificate) give valid bounds even as the tilt approaches zero? Does the estimate at the last computed step imply escape with a positive minimum separation for every nonzero tilt in the stated range?
 * For the argument about an open set, do the bounds hold uniformly in both time directions? Does the volume argument exclude the unwanted starting conditions on the surface of fixed energy and zero angular momentum?

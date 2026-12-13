@@ -28,7 +28,7 @@ These results leave plenty to do. A convergent series can take an impractical nu
 
 ## 1. Which paths are forced by an endpoint?
 
-**Lean.** In the action problem, a fast path pays a high kinetic cost. A path that brings bodies close pays a high potential cost. To compare two paths, add these costs over the trip. For certain straight-line expansions out of collision the lowest possible cost is attained on the line. With equal outer masses the dividing value is a middle mass of $55/4$ times either one. The [Euler proof](Euler.md) handles arbitrary positive masses, includes equality, and allows the competitors to move in space and vary their travel time. The threshold itself has a [published precedent](References.md).
+**Lean.** In the action problem, a fast path pays a high kinetic cost. A path that brings bodies close pays a high potential cost. To compare two paths, add these costs over the trip. For certain straight-line expansions out of collision the lowest possible cost is attained on the line. With equal outer masses the dividing value is a middle mass of $`55/4`$ times either one. The [Euler proof](Euler.md) handles arbitrary positive masses, includes equality, and allows the competitors to move in space and vary their travel time. The threshold itself has a [published precedent](References.md).
 
 **Lean.** Start with equal masses and zero energy at triple collision. Follow a triangle that changes shape. It must reach a first alignment. [Every possible lineup is reached](Existence.md), even when two bodies coincide at contact. Each fixes the earlier shape history. In fact every intermediate shape other than the equilateral starting shape determines both a unique history and a unique time fraction. The [first-alignment proof](FirstAlignment.md) explains what is fixed and which symmetries are ignored. A [continuous, reversible map of the disk](FirstAlignment.md#how-the-paths-fit-together) describes how the entire family changes if we move the target lineup.
 
@@ -46,7 +46,7 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Lean.** Every starting triangle has a [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Each energy strictly between that minimum and zero admits [at least two distinct direct launches](../ThreeBody/DirectRange.lean#L50). They take different amounts of time. A [test using size, masses, gravity and energy](TwoLaunches.md) gives a range where exactly two work.
 
-**Lean and a separate calculation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41 and $G=1/378$, place the bodies at $(0,0)$, $(1,0)$ and $(3/5,7/10)$. At centered energy $-35/8$ Lean [proves there are exactly two direct launches](../ThreeBody/UnequalLaunch.lean#L62). One shrinks immediately and arrives before $1.11$. The other expands first and arrives after $6.145$. The [calculation](../checks/README.md#negative-energy) puts their times near $1.106$ and $6.152$. Other velocities can lead to permanent escape. These times apply to the exact velocities specified in the calculation. Rounding those velocities can change the outcome.
+**Lean and a separate calculation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41 and $`G=1/378`$, place the bodies at $`(0,0)`$, $`(1,0)`$ and $`(3/5,7/10)`$. At centered energy $`-35/8`$ Lean [proves there are exactly two direct launches](../ThreeBody/UnequalLaunch.lean#L62). One shrinks immediately and arrives before $`1.11`$. The other expands first and arrives after $`6.145`$. The [calculation](../checks/README.md#negative-energy) puts their times near $`1.106`$ and $`6.152`$. Other velocities can lead to permanent escape. These times apply to the exact velocities specified in the calculation. Rounding those velocities can change the outcome.
 
 **What if both launches start by shrinking?** For masses 8, 9 and 10, the [calculation at energy −9.579469011004](NegativeEnergy.md#one-triangle-two-arrival-times) gives two distinct arrival times even with that extra condition. A [proposed count](NegativeEnergy.md#when-two-answers-merge-into-one) explains when the two times would merge and when all direct launches would disappear.
 
@@ -60,23 +60,23 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 ## 3. Can we predict through a collision?
 
-**Computation.** In the spatial example two bodies meet at exactly $t=1/4096$. A separate construction supplies the exact collision time as a check. The solver starts with ordinary incoming data. It gives intervals enclosing the positions before the collision, at the collision and on the outgoing branch selected by binary regularization. An ordinary velocity for the colliding pair at the instant of contact is not part of that claim.
+**Computation.** In the spatial example two bodies meet at exactly $`t=1/4096`$. A separate construction supplies the exact collision time as a check. The solver starts with ordinary incoming data. It gives intervals enclosing the positions before the collision, at the collision and on the outgoing branch selected by binary regularization. An ordinary velocity for the colliding pair at the instant of contact is not part of that claim.
 
 **Written argument and computation.** A newer construction uses one polynomial system for all three possible pairs and a clock that slows physical time near a collision. It is intended to represent the orbit up to its first triple collapse, even with zero angular momentum. The duration in the new variable can be infinite while only finite time passes on the physical clock. To turn that representation into a useful prediction we need to bound how much transformed time and how much precision a particular request requires. A proof for the transformed equations alone cannot answer that.
 
-**Computation.** For two equal-mass collapse tests the solver enclosed the exact answers $1/3$ and $\pi/4$. The second run had a promised upper time. Tests with a changing unequal-mass triangle use separate series calculations to check the remaining time. Passing through an isolated two-body event and choosing what happens after three bodies coincide are physically distinct questions.
+**Computation.** For two equal-mass collapse tests the solver enclosed the exact answers $`1/3`$ and $`\pi/4`$. The second run had a promised upper time. Tests with a changing unequal-mass triangle use separate series calculations to check the remaining time. Passing through an isolated two-body event and choosing what happens after three bodies coincide are physically distinct questions.
 
 **Could a near miss tell us what comes out?** A [proposed matching argument](LineupSequences.md#what-this-means-for-a-triple-collision) allows several outgoing motions to approach the same incoming collapse. Fixing the energy, limiting shape and orientation may still leave a choice.
 
 ## 4. What happens after repeated close encounters?
 
-**Computation.** Consider the following spatial input with $G=1$.
+**Computation.** Consider the following spatial input with $`G=1`$.
 
-* **A** has mass 3, position $(1,3,0)$ and velocity $(10^{-6},0,10^{-3})$.
-* **B** has mass 4, position $(-2,-1,0)$ and velocity $(-7.5\times10^{-7},0,-2\times10^{-3})$.
-* **C** has mass 5, position $(1,-1,0)$ and velocity $(0,0,10^{-3})$.
+* **A** has mass 3, position $`(1,3,0)`$ and velocity $`(10^{-6},0,10^{-3})`$.
+* **B** has mass 4, position $`(-2,-1,0)`$ and velocity $`(-7.5\times10^{-7},0,-2\times10^{-3})`$.
+* **C** has mass 5, position $`(1,-1,0)`$ and velocity $`(0,0,10^{-3})`$.
 
-Find every local minimum of a pair's separation strictly below $0.6$ at times strictly between 0 and 12. Two recorded interval runs, using different step sizes and polynomial degrees, give these seven events. The values below are rounded for reading.
+Find every local minimum of a pair's separation strictly below $`0.6`$ at times strictly between 0 and 12. Two recorded interval runs, using different step sizes and polynomial degrees, give these seven events. The values below are rounded for reading.
 
 | Time | Pair | Closest separation |
 | ---: | :---: | ---: |
@@ -90,13 +90,13 @@ Find every local minimum of a pair's separation strictly below $0.6$ at times st
 
 **Why passing between samples matters.** A close pass can last less time than one step of the calculation. The solver puts bounds on the separation throughout each step. This lets it check whether the bodies came close and moved apart again between the two ends of that step. Two runs used 72 and 144 steps. Both found the seven events above.
 
-**Can we reuse that work?** Keep the same masses and starting positions. Multiply all three starting velocities by the same number from $-2$ to $2$. At zero the bodies start from rest. At $-1$ they start in the opposite directions. At $1$ we recover the example above.
+**Can we reuse that work?** Keep the same masses and starting positions. Multiply all three starting velocities by the same number from $`-2`$ to $`2`$. At zero the bodies start from rest. At $`-1`$ they start in the opposite directions. At $`1`$ we recover the example above.
 
 A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds.
 
 **What Lean checks.** The [seven-pass note](Seven.md) gives the exact numbers in the proof. At the original input each formula interval lies inside the corresponding intervals from both runs. Over the entire input range, the table preserves the time order and identifies the fifth pass as closest. The [counting theorem](Seven.md#what-would-prove-that-no-encounter-was-missed) also lists the conditions that would certify that no event was missed. The proof checker has yet to verify those conditions for the actual integration.
 
-**How far can the inputs change?** A separate draft varies [all 22 numbers independently](Seven.md#independent-changes-to-the-inputs), each by at most $2^{-16}$ from the original. Lean rules out triple collision throughout the range. The draft proposes that a solver can find exactly seven qualifying passes with 864 steps in a different time coordinate, choosing the work per step from the requested precision.
+**How far can the inputs change?** A separate draft varies [all 22 numbers independently](Seven.md#independent-changes-to-the-inputs), each by at most $`2^{-16}`$ from the original. Lean rules out triple collision throughout the range. The draft proposes that a solver can find exactly seven qualifying passes with 864 steps in a different time coordinate, choosing the work per step from the requested precision.
 
 **Lean and exact arithmetic.** Given certified intervals, the [conditional work proof](EncounterBudget.md) covers ambiguous signs in a search for the minimum. At 40 bits of requested accuracy the proposed 864 steps require 828,364,320 coefficient products and at most 1,194 state evaluations. An [independent check of the supplied coefficients](Seven.md#reproducing-the-coefficient-checks) confirms that the reported bounds imply a gap of more than three quarters of a time unit between successive encounters across the 22 input intervals.
 

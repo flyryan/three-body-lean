@@ -12,28 +12,28 @@ The first experiment tracked how far the three bodies spread out. A second exper
 
 Fix three positive masses, gravity, the starting triangle and the motion of its center of mass. A [direct collapse](DirectCollapse.md) means that all three meet at a single point without lining up earlier. The triangle can initially be growing. The question here is which initial velocities could produce that motion.
 
-The [moment of inertia](../ThreeBody/MomentTrace.lean#L19) $I$ measures the mass-weighted squared distances from the center of mass. The first derivative $I'$ tells us how fast that number is changing. The second derivative $I''$ tells us how fast its rate of change is changing. These are exact derivatives from the right at the starting instant.
+The [moment of inertia](../ThreeBody/MomentTrace.lean#L19) $`I`$ measures the mass-weighted squared distances from the center of mass. The first derivative $`I'`$ tells us how fast that number is changing. The second derivative $`I''`$ tells us how fast its rate of change is changing. These are exact derivatives from the right at the starting instant.
 
 | Measurement | Conclusion for direct launches |
 | --- | --- |
-| $I'(0)$ is given and is zero or negative | [Exactly one launch and time](../ThreeBody/TraceLaunch.lean#L51) |
-| $I''(0)$ is given and is at least $2U_0$ | [Exactly one launch and time](../ThreeBody/TraceLaunch.lean#L56) |
-| $I''(0)$ is below $4E_*+2U_0$ | [No direct launch](../ThreeBody/CurvatureRange.lean#L20) |
-| $I''(0)=4E_*+2U_0$ | [At least one launch](../ThreeBody/CurvatureRange.lean#L20) |
-| $4E_*+2U_0<I''(0)<2U_0$ | [At least two launches with different velocities and times](../ThreeBody/CurvatureRange.lean#L27) |
+| $`I'(0)`$ is given and is zero or negative | [Exactly one launch and time](../ThreeBody/TraceLaunch.lean#L51) |
+| $`I''(0)`$ is given and is at least $`2U_0`$ | [Exactly one launch and time](../ThreeBody/TraceLaunch.lean#L56) |
+| $`I''(0)`$ is below $`4E_*+2U_0`$ | [No direct launch](../ThreeBody/CurvatureRange.lean#L20) |
+| $`I''(0)=4E_*+2U_0`$ | [At least one launch](../ThreeBody/CurvatureRange.lean#L20) |
+| $`4E_*+2U_0<I''(0)<2U_0`$ | [At least two launches with different velocities and times](../ThreeBody/CurvatureRange.lean#L27) |
 | Both readings are given, with no sign restrictions | [At most one launch and time](../ThreeBody/MomentTrace.lean#L74) |
 
-Here $U_0$ is the magnitude of the initial gravitational potential energy and $E_*$ is the [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Both depend on the masses, gravity and starting triangle. The lower threshold [changes continuously](../ThreeBody/CurvatureRange.lean#L17) as the triangle changes.
+Here $`U_0`$ is the magnitude of the initial gravitational potential energy and $`E_*`$ is the [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Both depend on the masses, gravity and starting triangle. The lower threshold [changes continuously](../ThreeBody/CurvatureRange.lean#L17) as the triangle changes.
 
 ### Why two readings can suffice
 
-Write $d_0$ for the initial inward dilation and $e$ for the energy relative to the center of mass. For the [physical motion](../ThreeBody/Incoming.lean#L22), Lean proves the identities
+Write $`d_0`$ for the initial inward dilation and $`e`$ for the energy relative to the center of mass. For the [physical motion](../ThreeBody/Incoming.lean#L22), Lean proves the identities
 
-$$
+```math
 I'(0)=-2d_0,\qquad I''(0)=4e+2U_0.
-$$
+```
 
-The [first identity](../ThreeBody/MomentTrace.lean#L25) is the ordinary derivative of squared size. The [second](../ThreeBody/MomentTrace.lean#L31) is the Lagrange–Jacobi identity at launch. The proof starts from Newton's equations on the open time interval and takes a one-sided limit using the initial velocity. The [first reading](../ThreeBody/TraceLaunch.lean#L26) therefore fixes $d_0$ and the [second reading](../ThreeBody/TraceLaunch.lean#L37) fixes $e$. The [direct-launch theorems](DirectCollapse.md#what-determines-the-launch) then give the table.
+The [first identity](../ThreeBody/MomentTrace.lean#L25) is the ordinary derivative of squared size. The [second](../ThreeBody/MomentTrace.lean#L31) is the Lagrange–Jacobi identity at launch. The proof starts from Newton's equations on the open time interval and takes a one-sided limit using the initial velocity. The [first reading](../ThreeBody/TraceLaunch.lean#L26) therefore fixes $`d_0`$ and the [second reading](../ThreeBody/TraceLaunch.lean#L37) fixes $`e`$. The [direct-launch theorems](DirectCollapse.md#what-determines-the-launch) then give the table.
 
 This result compares candidates that satisfy the direct-collapse conditions. The two readings alone cannot tell us whether an arbitrary motion ends in a collision. The proof also requires exact derivatives, which a few noisy observations of size cannot supply.
 
@@ -47,7 +47,7 @@ The proposed physical application uses a small neighborhood of the [spatial exam
 
 ### What Lean proves
 
-The formal theorem takes a map $F$ from twelve real numbers to fourteen readings. It uses the largest absolute coordinate as the norm. For each choice $J$ of twelve readings, a [certificate](../ThreeBody/ReadingInverse.lean#L30) supplies a linear map $B$ and a constant $q<1$. Throughout the box the derivative of $x\mapsto x-BF_J(x)$ must have norm at most $q$, and $`\|B\|\le (1-q)L`$.
+The formal theorem takes a map $`F`$ from twelve real numbers to fourteen readings. It uses the largest absolute coordinate as the norm. For each choice $`J`$ of twelve readings, a [certificate](../ThreeBody/ReadingInverse.lean#L30) supplies a linear map $`B`$ and a constant $`q<1`$. Throughout the box the derivative of $`x\mapsto x-BF_J(x)`$ must have norm at most $`q`$, and $`\|B\|\le (1-q)L`$.
 
 A straight segment between any two states stays in the box. Integrating the derivative bound along it gives [a contraction estimate](../ThreeBody/ReadingInverse.lean#L43). The triangle inequality then gives the [inverse bound](../ThreeBody/ReadingInverse.lean#L49)
 
@@ -56,13 +56,13 @@ A straight segment between any two states stays in the box. Integrating the deri
 ```
 
 * If the same [two readings are missing](../ThreeBody/ReadingErrors.lean#L61), both states must fit the same twelve remaining readings.
-* With [one unknown error](../ThreeBody/ReadingErrors.lean#L67), one candidate might blame the third reading and the other the eighth. They must still agree within the allowed errors on at least twelve readings. If each good reading is accurate to $\epsilon$, the two states differ by at most $2L\epsilon$. With [exact good readings](../ThreeBody/ReadingErrors.lean#L75) they coincide.
+* With [one unknown error](../ThreeBody/ReadingErrors.lean#L67), one candidate might blame the third reading and the other the eighth. They must still agree within the allowed errors on at least twelve readings. If each good reading is accurate to $`\epsilon`$, the two states differ by at most $`2L\epsilon`$. With [exact good readings](../ThreeBody/ReadingErrors.lean#L75) they coincide.
 * A separate [correction bound](../ThreeBody/ReadingInverse.lean#L73) controls one update from a proposed state using the readings. It assumes the true state and the proposal are both in the box.
 * If two distinct states agree on eleven readings, [one report can fit both](../ThreeBody/ReadingErrors.lean#L94) with up to two corruptions per explanation. This implication requires the pair of states to exist.
 
 ### What the numerical work still has to establish
 
-There are [91 choices](../ThreeBody/ReadingErrors.lean#L17) of twelve readings. The draft proposes $L=71000$ on a box of radius $2^{-25}$ in the chosen coordinates. If all 91 certificates hold for the actual encounter map there, Lean gives the [bound](../ThreeBody/ReadingErrors.lean#L83) $142000\epsilon$ on the diameter of compatible states with one bad reading.
+There are [91 choices](../ThreeBody/ReadingErrors.lean#L17) of twelve readings. The draft proposes $`L=71000`$ on a box of radius $`2^{-25}`$ in the chosen coordinates. If all 91 certificates hold for the actual encounter map there, Lean gives the [bound](../ThreeBody/ReadingErrors.lean#L83) $`142000\epsilon`$ on the diameter of compatible states with one bad reading.
 
 The Lean proof does not supply those physical derivative estimates, check the coordinate frame, or prove existence of a state fitting an arbitrary report. It does not guarantee recovery far from the benchmark. The separate [work estimate](EncounterBudget.md) concerns computing the readings in the forward direction.
 
@@ -70,18 +70,18 @@ The Lean proof does not supply those physical derivative estimates, check the co
 
 The [independent arithmetic check](data/check_readings.py) takes the [stored response coefficients](Seven.md#reproducing-the-coefficient-checks) as input. It recomputes the following numbers with exact rational arithmetic. The values in the table are rounded for reading.
 
-For each radius the calculation checks all 91 selections. The last column is the chosen upper bound on $\lVert B\rVert/(1-q)$.
+For each radius the calculation checks all 91 selections. The last column is the chosen upper bound on $`\lVert B\rVert/(1-q)`$.
 
-| Radius | Max. $q$ | Max. $\lVert B\rVert/(1-q)$ | Bound |
+| Radius | Max. $`q`$ | Max. $`\lVert B\rVert/(1-q)`$ | Bound |
 | --- | ---: | ---: | ---: |
-| $2^{-25}$ | 0.216039 | 70,162.040 | 71,000 |
-| $2^{-24}$ | 0.724844 | 199,902.322 | 200,000 |
+| $`2^{-25}`$ | 0.216039 | 70,162.040 | 71,000 |
+| $`2^{-24}`$ | 0.724844 | 199,902.322 | 200,000 |
 
-The coordinates use body numbers 0, 1 and 2. Hold body 0 fixed in position and velocity, put the triangle in the plane $z=0$, and hold the initial $y$ coordinate of body 1 fixed. The selected coordinates are the initial $x$ of body 1, $x,y$ of body 2, the six velocity components of bodies 1 and 2, then all three masses. They correspond to the zero-based indices $3,6,7,12,\ldots,20$ in the file.
+The coordinates use body numbers 0, 1 and 2. Hold body 0 fixed in position and velocity, put the triangle in the plane $`z=0`$, and hold the initial $`y`$ coordinate of body 1 fixed. The selected coordinates are the initial $`x`$ of body 1, $`x,y`$ of body 2, the six velocity components of bodies 1 and 2, then all three masses. They correspond to the zero-based indices $`3,6,7,12,\ldots,20`$ in the file.
 
 ### What the script calculates
 
-For a set of twelve readings, write $A$ for the matrix of the retained linear coefficients and $Q$ for the matrix of their 78 retained quadratic coefficients. The script inverts $A$ using rational elimination and rounds the proposed $B$ to 128 fractional bits. It then bounds the effect of rounding using the actual matrix $I-BA$. For each row it calculates
+For a set of twelve readings, write $`A`$ for the matrix of the retained linear coefficients and $`Q`$ for the matrix of their 78 retained quadratic coefficients. The script inverts $`A`$ using rational elimination and rounds the proposed $`B`$ to 128 fractional bits. It then bounds the effect of rounding using the actual matrix $`I-BA`$. For each row it calculates
 
 ```math
 \begin{aligned}
@@ -89,8 +89,8 @@ C_i &= \sum_k |(I-BA)_{ik}| + \sum_j |B_{ij}|e_{1j},\\ L_i &= 2\left(\sum_k |(BQ
 \end{aligned}
 ```
 
-Here $e_{1j}$ and $e_{2j}$ are the stored bounds on linear and quadratic coefficient errors. $K_j$ is a stored bound on the cubic and higher terms divided by the cube of the radius. The bound must hold throughout a complex neighborhood of radius $2^{-20}$. The factor $27/4$ comes from applying Cauchy's derivative estimate on a circle of radius $r/2$ about a point in the box of radius $r$. The circle stays within $3r/2$ of the origin. Dividing $(3r/2)^3$ by $r/2$ gives $27r^2/4$.
+Here $`e_{1j}`$ and $`e_{2j}`$ are the stored bounds on linear and quadratic coefficient errors. $`K_j`$ is a stored bound on the cubic and higher terms divided by the cube of the radius. The bound must hold throughout a complex neighborhood of radius $`2^{-20}`$. The factor $`27/4`$ comes from applying Cauchy's derivative estimate on a circle of radius $`r/2`$ about a point in the box of radius $`r`$. The circle stays within $`3r/2`$ of the origin. Dividing $`(3r/2)^3`$ by $`r/2`$ gives $`27r^2/4`$.
 
-The script rounds the contribution of $H_i$ upward and takes the maximum of $C_i+L_i r+H_i r^2$ over the rows. It checks $`\|B\|/(1-q)`$ **for each selection separately**. The largest matrix norm and largest derivative bound may come from different selections.
+The script rounds the contribution of $`H_i`$ upward and takes the maximum of $`C_i+L_i r+H_i r^2`$ over the rows. It checks $`\|B\|/(1-q)`$ **for each selection separately**. The largest matrix norm and largest derivative bound may come from different selections.
 
 The calculations verify the arithmetic given the supplied data. They do not establish the complex remainder estimates, the association of each row with a true Newtonian encounter, or the assumptions on the derivative in [`Recovery.Certificate`](../ThreeBody/ReadingInverse.lean#L30). Those are the parts still needed for a physical recovery theorem.
