@@ -24,3 +24,4 @@ public import ThreeBody.OrderingIff
 public import ThreeBody.DropUnique
 public import ThreeBody.BoxCrossing
 public import ThreeBody.LongestSide
+public import ThreeBody.BrakeSize

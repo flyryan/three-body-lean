@@ -203,9 +203,22 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 | Why does the motion reach a regular lineup? | [Deadline](../ThreeBody/TriangleDeadline.lean#L75), [distance bound](../ThreeBody/SpinClearance.lean#L55), [continuation](../ThreeBody/Arrival.lean#L17) |
 | Does the order hold through the exact endpoint? | [Equal masses](../ThreeBody/EqualFirst.lean#L76), [classification including existence](../ThreeBody/LongestSide.lean#L83) |
 
+## 17. Recovering a release from its first lineup
+
+[Guide](BrakeMap.md) · [Release assumptions](../ThreeBody/BrakeContact.lean#L22) · [First lineup](../ThreeBody/FirstContact.lean#L19) · [Domain and distance record](../ThreeBody/BrakeMap.lean#L43)
+
+| Question | Lean |
+| --- | --- |
+| Does every triangle released from rest reach its first lineup? | [Existence](../ThreeBody/FirstContact.lean#L26) · [Uniqueness](../ThreeBody/FirstContact.lean#L56) |
+| How can the proof compare two trajectories at a collision? | [Displacement](../ThreeBody/BrakeAction.lean#L55) · [Limit](../ThreeBody/BrakeEndpoint.lean#L44) · [Comparison](../ThreeBody/BrakeComparison.lean#L48) |
+| Can two falls reach the same record at different times? | [Order by energy](../ThreeBody/BrakeInverse.lean#L54) · [Same time](../ThreeBody/BrakeInverse.lean#L64) |
+| What does the final record determine at fixed energy? | [Time and distances](../ThreeBody/BrakeInverse.lean#L78) · [Whole motion](../ThreeBody/ReleaseCongruence.lean#L70) · [Injective map](../ThreeBody/BrakeMap.lean#L88) |
+| Which releases end in a triple collision at first contact? | [Equilateral criterion](../ThreeBody/BrakeTriple.lean#L45) · [Zero record](../ThreeBody/BrakeTriple.lean#L57) |
+| Does inertia keep decreasing through impact? | [Strict decrease](../ThreeBody/BrakeContact.lean#L69) · [Final derivative](../ThreeBody/BrakeSize.lean#L25) |
+
 ## Complete axiom audit
 
-These 1087 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 1222 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -1572,3 +1585,156 @@ These 1087 declarations are grouped by their role in the proofs. The [verificati
 * [`Release.KeepsLongest.constraint`](../ThreeBody/LongestSide.lean#L56)
 * [`Release.keeps_longest_iff`](../ThreeBody/LongestSide.lean#L61)
 * [`Release.full_order_iff`](../ThreeBody/LongestSide.lean#L83)
+
+### A release with a possibly singular endpoint
+
+* [`Brake.Rest.zero`](../ThreeBody/BrakeArc.lean#L30)
+* [`Brake.Rest.radial`](../ThreeBody/BrakeArc.lean#L33)
+* [`Brake.Rest.binding`](../ThreeBody/BrakeArc.lean#L35)
+* [`Brake.tensor_continuous`](../ThreeBody/BrakeArc.lean#L38)
+* [`Brake.Arc.start`](../ThreeBody/BrakeArc.lean#L60)
+* [`Brake.Arc.fan`](../ThreeBody/BrakeArc.lean#L62)
+* [`Brake.Arc.regular`](../ThreeBody/BrakeArc.lean#L66)
+* [`Brake.Arc.radial_form`](../ThreeBody/BrakeArc.lean#L68)
+* [`Brake.Arc.hr`](../ThreeBody/BrakeArc.lean#L72)
+* [`Brake.Arc.speed`](../ThreeBody/BrakeArc.lean#L82)
+* [`Brake.Arc.radial_deriv`](../ThreeBody/BrakeArc.lean#L88)
+* [`Brake.Arc.spent_deriv`](../ThreeBody/BrakeArc.lean#L94)
+* [`Brake.force_strict`](../ThreeBody/BrakeShrink.lean#L16)
+* [`Brake.Arc.fixed_cont`](../ThreeBody/BrakeShrink.lean#L26)
+* [`Brake.Arc.nonpos`](../ThreeBody/BrakeShrink.lean#L30)
+* [`Brake.Arc.strictly_negative`](../ThreeBody/BrakeShrink.lean#L43)
+* [`Brake.Arc.falling`](../ThreeBody/BrakeShrink.lean#L55)
+* [`Brake.Arc.moving`](../ThreeBody/BrakeShrink.lean#L59)
+* [`Brake.Arc.decreasing`](../ThreeBody/BrakeShrink.lean#L68)
+* [`Brake.Arc.spent_mono`](../ThreeBody/BrakeAction.lean#L25)
+* [`Brake.Arc.spent_limit`](../ThreeBody/BrakeAction.lean#L29)
+* [`Brake.Arc.radial_limit`](../ThreeBody/BrakeAction.lean#L40)
+* [`Brake.Arc.chord`](../ThreeBody/BrakeAction.lean#L45)
+* [`Brake.Arc.final_chord`](../ThreeBody/BrakeAction.lean#L55)
+* [`Brake.Arc.tail_limit`](../ThreeBody/BrakeAction.lean#L66)
+* [`Brake.gauge_sq`](../ThreeBody/BrakeGauge.lean#L19)
+* [`Brake.gauge_add`](../ThreeBody/BrakeGauge.lean#L22)
+* [`Brake.gauge_difference`](../ThreeBody/BrakeGauge.lean#L45)
+* [`Brake.Match.symm`](../ThreeBody/BrakeEndpoint.lean#L20)
+* [`Brake.Arc.small_change`](../ThreeBody/BrakeEndpoint.lean#L30)
+* [`Brake.Arc.end_difference`](../ThreeBody/BrakeEndpoint.lean#L44)
+
+### Energy, duration and a common endpoint
+
+* [`Brake.Arc.loss_nonneg`](../ThreeBody/BrakeComparison.lean#L29)
+* [`Brake.Arc.zero_loss`](../ThreeBody/BrakeComparison.lean#L33)
+* [`Brake.Arc.difference_cont`](../ThreeBody/BrakeComparison.lean#L43)
+* [`Brake.Arc.symmetric_deriv`](../ThreeBody/BrakeComparison.lean#L48)
+* [`Brake.Arc.symmetric_mono`](../ThreeBody/BrakeComparison.lean#L60)
+* [`Brake.Arc.common_end`](../ThreeBody/BrakeComparison.lean#L72)
+* [`Brake.Arc.rigid`](../ThreeBody/BrakeComparison.lean#L81)
+* [`Brake.advance`](../ThreeBody/BrakeWait.lean#L21)
+* [`Brake.Arc.cut`](../ThreeBody/BrakeWait.lean#L29)
+* [`Brake.Arc.wait_deriv`](../ThreeBody/BrakeWait.lean#L41)
+* [`Brake.Arc.wait_positive`](../ThreeBody/BrakeWait.lean#L50)
+* [`Brake.Arc.energy_lt`](../ThreeBody/BrakeClock.lean#L20)
+* [`Brake.Arc.time_eq`](../ThreeBody/BrakeClock.lean#L43)
+* [`Brake.Arc.rest_locked`](../ThreeBody/BrakeClock.lean#L55)
+* [`Brake.Arc.lengths`](../ThreeBody/BrakeClock.lean#L61)
+* [`Brake.Arc.energy_eq`](../ThreeBody/BrakeClock.lean#L73)
+* [`Brake.history`](../ThreeBody/BrakeClock.lean#L82)
+
+### Recovering all three distances from the last three
+
+* [`Release.Drop.contact`](../ThreeBody/BrakeContact.lean#L30)
+* [`Release.FirstLine.contact`](../ThreeBody/BrakeContact.lean#L36)
+* [`Release.Contact.before`](../ThreeBody/BrakeContact.lean#L45)
+* [`Release.Contact.column_rest`](../ThreeBody/BrakeContact.lean#L51)
+* [`Release.Contact.arc`](../ThreeBody/BrakeContact.lean#L54)
+* [`Release.Contact.shrinks`](../ThreeBody/BrakeContact.lean#L69)
+* [`Release.Contact.inward`](../ThreeBody/BrakeContact.lean#L74)
+* [`Release.SameDistances.symm`](../ThreeBody/BrakeDistances.lean#L22)
+* [`Release.SameDistances.gram`](../ThreeBody/BrakeDistances.lean#L25)
+* [`Release.SameDistances.matching`](../ThreeBody/BrakeDistances.lean#L32)
+* [`Release.measured`](../ThreeBody/BrakeDistances.lean#L41)
+* [`Release.distances_of_columns`](../ThreeBody/BrakeDistances.lean#L58)
+* [`Release.Contact.initial_energy`](../ThreeBody/BrakeInverse.lean#L20)
+* [`Release.Contact.ordinary_energy`](../ThreeBody/BrakeInverse.lean#L26)
+* [`Release.Contact.longer`](../ThreeBody/BrakeInverse.lean#L33)
+* [`Release.Contact.clock`](../ThreeBody/BrakeInverse.lean#L40)
+* [`Release.Contact.compare_time`](../ThreeBody/BrakeInverse.lean#L54)
+* [`Release.Contact.same_clock`](../ThreeBody/BrakeInverse.lean#L64)
+* [`Release.Contact.inverse`](../ThreeBody/BrakeInverse.lean#L72)
+* [`Release.Contact.recover`](../ThreeBody/BrakeInverse.lean#L78)
+
+### Existence and uniqueness of a first contact
+
+* [`Release.subtract_columns`](../ThreeBody/BrakeBound.lean#L16)
+* [`Release.Drop.fixed_center`](../ThreeBody/BrakeBound.lean#L21)
+* [`Release.Drop.center_difference`](../ThreeBody/BrakeBound.lean#L30)
+* [`Release.Contact.spending`](../ThreeBody/BrakeBound.lean#L36)
+* [`Release.Contact.displacement`](../ThreeBody/BrakeBound.lean#L54)
+* [`Release.Drop.truncate`](../ThreeBody/BrakePrefix.lean#L22)
+* [`Release.Drop.agree`](../ThreeBody/BrakePrefix.lean#L27)
+* [`Release.Drop.bounded`](../ThreeBody/BrakePrefix.lean#L35)
+* [`Release.Drop.le_horizon`](../ThreeBody/BrakePrefix.lean#L49)
+* [`Release.OpenDrop.truncate`](../ThreeBody/BrakePrefix.lean#L59)
+* [`Release.Drop.full`](../ThreeBody/BrakePrefix.lean#L64)
+* [`Release.OpenDrop.position_limit`](../ThreeBody/BrakeLimit.lean#L20)
+* [`Release.OpenDrop.close`](../ThreeBody/BrakeLimit.lean#L36)
+* [`Release.maximal`](../ThreeBody/BrakeLimit.lean#L57)
+* [`Release.Contact.velocity_limit`](../ThreeBody/BrakeContinue.lean#L16)
+* [`Release.Contact.truncate`](../ThreeBody/BrakeContinue.lean#L41)
+* [`Release.Drop.attach`](../ThreeBody/BrakeContinue.lean#L46)
+* [`Release.Contact.more`](../ThreeBody/BrakeContinue.lean#L64)
+* [`Release.FirstLine.first`](../ThreeBody/FirstContact.lean#L23)
+* [`Release.first_contact`](../ThreeBody/FirstContact.lean#L26)
+* [`Release.Contact.agree`](../ThreeBody/FirstContact.lean#L35)
+* [`Release.Contact.positions_agree`](../ThreeBody/FirstContact.lean#L41)
+* [`Release.FirstContact.latest`](../ThreeBody/FirstContact.lean#L48)
+* [`Release.FirstContact.unique`](../ThreeBody/FirstContact.lean#L56)
+* [`Release.FirstContact.time_eq`](../ThreeBody/FirstContact.lean#L62)
+* [`Release.FirstContact.recover`](../ThreeBody/FirstContact.lean#L68)
+
+### The map from releases to first lineups
+
+* [`Release.place_left`](../ThreeBody/ReleasePlacement.lean#L22)
+* [`Release.place_right`](../ThreeBody/ReleasePlacement.lean#L25)
+* [`Release.place_distances`](../ThreeBody/ReleasePlacement.lean#L28)
+* [`Release.place_rank`](../ThreeBody/ReleasePlacement.lean#L33)
+* [`Release.SameDistances.rotation`](../ThreeBody/ReleasePlacement.lean#L39)
+* [`Release.SameDistances.placement`](../ThreeBody/ReleasePlacement.lean#L58)
+* [`Release.place_accel`](../ThreeBody/ReleaseCongruence.lean#L18)
+* [`Release.place_deriv`](../ThreeBody/ReleaseCongruence.lean#L24)
+* [`Release.place_motion`](../ThreeBody/ReleaseCongruence.lean#L30)
+* [`Release.Contact.place`](../ThreeBody/ReleaseCongruence.lean#L35)
+* [`Release.FirstContact.place`](../ThreeBody/ReleaseCongruence.lean#L47)
+* [`Release.Contact.congruent`](../ThreeBody/ReleaseCongruence.lean#L53)
+* [`Release.FirstContact.determined`](../ThreeBody/ReleaseCongruence.lean#L62)
+* [`Release.Contact.rigid_inverse`](../ThreeBody/ReleaseCongruence.lean#L70)
+* [`Release.distances_eq`](../ThreeBody/BrakeMap.lean#L22)
+* [`Release.line_distances`](../ThreeBody/BrakeMap.lean#L28)
+* [`Release.Realizes.unique`](../ThreeBody/BrakeMap.lean#L53)
+* [`Release.Realizes.injective`](../ThreeBody/BrakeMap.lean#L58)
+* [`Release.map_exists`](../ThreeBody/BrakeMap.lean#L67)
+* [`Release.firstMap_spec`](../ThreeBody/BrakeMap.lean#L74)
+* [`Release.firstMap_iff`](../ThreeBody/BrakeMap.lean#L77)
+* [`Release.firstMap_line`](../ThreeBody/BrakeMap.lean#L83)
+* [`Release.firstMap_injective`](../ThreeBody/BrakeMap.lean#L88)
+
+### Total collision and the final rate of shrinkage
+
+* [`Release.tangentStart_eq`](../ThreeBody/BrakeStart.lean#L23)
+* [`Release.start_deriv`](../ThreeBody/BrakeStart.lean#L26)
+* [`Release.tangent_deriv`](../ThreeBody/BrakeStart.lean#L51)
+* [`Release.from_right`](../ThreeBody/BrakeStart.lean#L64)
+* [`Release.distances_zero`](../ThreeBody/BrakeTriple.lean#L20)
+* [`Release.coincident_line`](../ThreeBody/BrakeTriple.lean#L26)
+* [`Release.Contact.triple`](../ThreeBody/BrakeTriple.lean#L31)
+* [`Release.first_of_total`](../ThreeBody/BrakeTriple.lean#L38)
+* [`Release.FirstContact.total_iff`](../ThreeBody/BrakeTriple.lean#L45)
+* [`Release.firstMap_origin`](../ThreeBody/BrakeTriple.lean#L57)
+* [`Brake.force_separated`](../ThreeBody/LastInertia.lean#L17)
+* [`Brake.Arc.fixed_end`](../ThreeBody/LastInertia.lean#L29)
+* [`Brake.Arc.end_negative`](../ThreeBody/LastInertia.lean#L46)
+* [`Brake.Arc.end_deriv`](../ThreeBody/LastInertia.lean#L62)
+* [`Release.surviving_pair`](../ThreeBody/BrakeSize.lean#L17)
+* [`Release.Contact.last_size`](../ThreeBody/BrakeSize.lean#L25)
+* [`Release.Contact.last_negative`](../ThreeBody/BrakeSize.lean#L47)
+* [`Release.FirstLine.inward_end`](../ThreeBody/BrakeSize.lean#L52)

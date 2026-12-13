@@ -77,6 +77,10 @@ Start with the [release conditions](../ThreeBody/NewtonDrop.lean#L49) and [quant
 
 For the [middle-body result](FirstMiddle.md), check the [closed interval and endpoint definition](../ThreeBody/FirstLine.lean#L19), [the open families of releases](../ThreeBody/Nudge.lean#L51) and [the continuation proof](../ThreeBody/Arrival.lean#L17). The proof treats [order on earlier segments](../ThreeBody/OrderingIff.lean#L79), [preservation through a first lineup](../ThreeBody/LongestSide.lean#L83) and [the weaker prediction of the middle body alone](../ThreeBody/LongestSide.lean#L61) separately.
 
+## Inspecting the first lineup map
+
+Check which information the [map](../ThreeBody/BrakeMap.lean#L43) keeps. The [existence proof](../ThreeBody/FirstContact.lean#L26) starts from an arbitrary noncollinear triangle. The [comparison of two falls](BrakeMap.md#how-the-proof-works) uses only continuous positions at the last instant. The [physical conclusion](../ThreeBody/ReleaseCongruence.lean#L70) applies a single isometry and translation to the whole history. The [lineup map is injective](../ThreeBody/BrakeMap.lean#L88) on the domain of actual labeled distance triples at a specified energy.
+
 ## Inspecting direct collapse
 
 Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the launch theorems](../ThreeBody/PhysicalLaunch.lean#L22). Physical time runs toward the collision. In the [reduced proof](../ThreeBody/Flight.lean#L21) time runs out from the collision. The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) checks both directions of this translation.

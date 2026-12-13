@@ -1,6 +1,6 @@
 # The first time three equal masses line up
 
-[Project](../README.md) · [Source of the question](References.md) · [Run the checks](Verification.md)
+[Project](../README.md) · [Source of the question](References.md) · [Run the checks](Verification.md) · [When the bodies start at rest](BrakeMap.md)
 
 Start three equal masses at one point and let them move apart under Newtonian gravity at zero energy. Watch only the shape of their triangle. Keep the labels and discard its size, position and overall rotation. When the three bodies first line up, record where the middle body sits between the other two. A two-body collision is allowed at that instant.
 
