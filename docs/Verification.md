@@ -127,6 +127,12 @@ For [uniqueness](../ThreeBody/OrbitUniqueness.lean#L67), check how [Newton’s e
 
 The [cubic angle formula](../ThreeBody/OrbitCubic.lean#L74) and [twelfth-power limit](../ThreeBody/OrbitTwelfth.lean#L22) use the [exact forces](../ThreeBody/OrbitProfile.lean#L39). The coefficient can vanish. Check which cases the [nonzero miss](../ThreeBody/OrbitTwelfth.lean#L58) excludes.
 
+## Checking almost isosceles motion
+
+Start with [the implication that fails](../ThreeBody/EscapeExample.lean#L45). Compare it with [Question 3](References.md#almost-isosceles-motion). Check the [three ordinary accelerations](../ThreeBody/PhysicalForces.lean#L53), [energy in the center-of-mass frame](../ThreeBody/PhysicalData.lean#L55), [angular momentum](../ThreeBody/Momentum.lean#L20) and the [three circles on the shape sphere](../ThreeBody/EscapeSides.lean#L70). The [complete witness](../ThreeBody/EscapeBodies.lean#L26) has both a bounded pair and a body escaping in both directions of time.
+
+The [guide](AlmostSymmetric.md) explains why the proof allows energy to vary when choosing the starting data. Check that the [exceptional set](../ThreeBody/FlyCollision.lean#L77) has zero volume in seven coordinates, that [the physical clock](../ThreeBody/FlyPhysicalTime.lean#L43) is onto, and that the [rescaling](../ThreeBody/EscapeUnits.lean#L27) gives any requested negative energy. The [axiom list](AuditEscape.md) includes the full argument.
+
 ## Checking the expanding triangle
 
 Compare the [starting values](../ThreeBody/GrowingExample.lean#L21) with [the theorem](../ThreeBody/GrowingMotion.lean#L66). Check that [strict growth](../ThreeBody/GrowingMotion.lean#L37) covers each entire interval, including the final instant. Inspect the [acceleration estimate](../ThreeBody/GrowingTube.lean#L65) and [the proof of the lower time bound](../ThreeBody/GrowingOrder.lean#L58). For a separate numerical check, run `python3 checks/verify_expanding.py`. The [step sizes and results](MovingLineup.md#numerical-check) are independent of the proof.

@@ -22,7 +22,7 @@ The same authors' [*Global geometry of 3-body motions with vanishing angular mom
 
 ## Almost isosceles motion
 
-[Question 3 on page 17](https://arxiv.org/pdf/1412.2263#page=17) of Moeckel and Montgomery’s [2015 paper](https://doi.org/10.1088/0951-7715/28/6/1919) concerns equal masses, zero angular momentum and negative energy. Closeness is measured on the shape sphere over the entire motion. The [proposed counterexample](AlmostSymmetric.md) uses escape in both time directions. A version that also requires bounded motion would exclude these examples.
+[Question 3 on page 17](https://arxiv.org/pdf/1412.2263#page=17) of Moeckel and Montgomery’s [2015 paper](https://doi.org/10.1088/0951-7715/28/6/1919) concerns equal masses, zero angular momentum and negative energy. Closeness is measured on the shape sphere over the entire motion. The [authors’ text](https://www-users.cse.umn.edu/~rmoeckel/research/allRealized9.pdf#page=17) imposes no boundedness condition. The [counterexample in Lean](AlmostSymmetric.md) stays near one fixed circle and escapes in both time directions. The [formal statement](../ThreeBody/EscapeExample.lean#L45) rules out a positive tolerance even if distance is measured to the union of all three circles. A version requiring bounded motion remains open here.
 
 ## Repeating orbits at zero angular momentum
 

@@ -345,9 +345,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Why do two similar triangles give very different outcomes? | [Opposite middle bodies](../ThreeBody/TiltComparison.lean#L37) · [The factor of 49](../ThreeBody/TiltComparison.lean#L76) |
 | Does the third body advance or delay the first alignment? | [Time correction](../ThreeBody/ObliqueAllTime.lean#L80) · [Sign and exceptional angles](../ThreeBody/TiltClock.lean#L37) |
 
+## 28. Almost isosceles motion for all time
+
+[Explanation and diagram](AlmostSymmetric.md) · [Original question](References.md#almost-isosceles-motion) · [Full declaration list](AuditEscape.md)
+
+| What to check | Lean |
+| --- | --- |
+| Which equation and quantifiers answer Question 3? | [Physical conditions](../ThreeBody/EscapeBodies.lean#L26) · [Existence](../ThreeBody/EscapeExample.lean#L25) · [No tolerance forces symmetry](../ThreeBody/EscapeExample.lean#L45) |
+| Does the sphere record exactly the right shapes? | [Similarity](../ThreeBody/EscapeSimilarity.lean#L91) · [All three circles](../ThreeBody/EscapeSides.lean#L70) · [Spherical distance](../ThreeBody/EscapeCircle.lean#L16) |
+| Why is there room to change the initial triangle? | [Reference flight](../ThreeBody/EscapeHeight.lean#L49) · [Open set](../ThreeBody/FlyZone.lean#L66) |
+| Can a collision occur arbitrarily far along the orbit? | [Dimension](../ThreeBody/EscapeSeven.lean#L25) · [Zero volume](../ThreeBody/FlyCollision.lean#L77) · [Every finite time](../ThreeBody/FlyAvoid.lean#L45) |
+| Does the solution extend in physical time? | [Escape](../ThreeBody/FlyBox.lean#L76) · [Lower bound on time](../ThreeBody/FlyGrowth.lean#L44) · [Inverse clock](../ThreeBody/FlyPhysicalTime.lean#L43) |
+| Where do the physical bodies reappear? | [Both relative equations](../ThreeBody/FlyJacobi.lean#L18) · [All three bodies](../ThreeBody/EscapePhysical.lean#L19) · [Both limits](../ThreeBody/EscapeShapeTail.lean#L79) |
+
 ## Complete axiom audit
 
-These 3166 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 3513 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -361,3 +374,4 @@ These 3166 declarations are grouped by their role in the proofs. The [verificati
 * [Flat starts and the three boundary curves](AuditBoundary.md)
 * [The shape, size and time limits near a close pair](AuditPower.md)
 * [A falling triangle with one distant body](AuditAngles.md)
+* [Almost isosceles motion for all time](AuditEscape.md)

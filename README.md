@@ -16,7 +16,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 3166 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 3513 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -123,6 +123,14 @@ With equal outer masses, the straight path wins or ties exactly when **the middl
 
 The number 13.75 [already appears in the symmetric problem](docs/References.md#the-earlier-threshold-in-the-isosceles-problem). The proof here allows paths that break symmetry and gives a criterion for arbitrary positive masses at any nonnegative energy. [`Gaps.all_energies`](ThreeBody/Clock.lean#L153)
 
+### 8. Can a triangle stay almost symmetric forever?
+
+**Lean checked** · [Explanation and diagram](docs/AlmostSymmetric.md) · [Physical assumptions](ThreeBody/EscapeBodies.lean#L26) · [Statement in Lean](ThreeBody/EscapeExample.lean#L45) · [Original question](https://arxiv.org/pdf/1412.2263#page=17)
+
+Pick any tolerance, however small. Three equal masses can stay that close to an isosceles shape for their entire history, even though at one instant **all three sides have different lengths**. The motion obeys Newton’s equations for all time. There are no collisions. Angular momentum is zero and you can prescribe any negative energy.
+
+This answers [Moeckel and Montgomery’s Question 3](docs/References.md#almost-isosceles-motion) as written. One body comes from far away, passes close to the other two, then escapes again. On both ends, the pair takes up less and less of the picture. The proof also covers the close pass. **The case where all three stay in a bounded region remains open here.**
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -142,7 +150,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 * **[What can we predict from the starting data?](docs/Motion.md)** The solver gives intervals for positions, velocities at ordinary times and distances over entire time windows. The proposed termination proof requires that the requested times lie before triple collapse. The [examples](checks/README.md#predicting-positions) include the exact instant of a two-body collision.
 * **[What if the measurements are uncertain?](docs/Uncertainty.md)** The drafts explain why the chance of visiting a region at any point during a time interval can be harder to calculate than the chance of being there at a specified instant.
 * **[Can we prescribe every lineup?](docs/LineupSequences.md)** Each time the bodies line up, write down which one is in the middle. For equal or nearly equal masses, a draft proposes that any sequence can occur exactly as written, with no extra lineups. The motion is planar with negative energy and small nonzero angular momentum. The [fixed-position proposal](docs/LineupSequences.md#could-we-keep-the-starting-triangle-fixed) gives at least two launches per future sequence in a specified energy range. This addresses the first part of [Moeckel and Montgomery’s Question 4](https://arxiv.org/pdf/1412.2263#page=17).
-* **[Can a triangle stay almost symmetric forever?](docs/AlmostSymmetric.md)** A proposed counterexample to [Question 3](docs/References.md#almost-isosceles-motion) starts with three unequal sides. The shape stays arbitrarily close to isosceles as one body flies past the other two and escapes. The case where all three stay bounded remains open here.
+* **[Can we give the starting numbers for a nearly symmetric flyby?](docs/AlmostSymmetric.md#an-example-with-exact-starting-data)** The draft gives a specific rational launch and a bound of 0.00046° on the shape sphere. The [Lean existence proof](ThreeBody/EscapeExample.lean#L25) uses a different construction.
 * **[How many launches lead to collapse?](docs/NegativeEnergy.md)** For some triangles, two possible arrival times appear to merge into one as energy decreases. Lean rules out direct collapse below the minimum. The draft studies whether the two branches meet only once. The [calculation for masses 8, 9 and 10](checks/README.md#negative-energy) finds two distinct times even when the triangle starts by shrinking in both cases.
 * **[How far ahead can we predict?](docs/Prediction.md)** One proposed method crosses many revolutions of a tight pair in one calculation. In two [reproducible examples](checks/README.md#counting-distant-encounters), it counts 699,970,842,190 approaches of that pair without listing each one. Both require a very distant third body.
 * **[Can one measurement reveal the whole motion?](docs/SizeRecords.md)** The drafts ask how much we can recover from a record of how spread out the bodies are. In a [two-body collision example](checks/README.md#recovering-motion-from-size), two histories agree through degree 19 of the expansion and first differ at degree 20.
@@ -169,7 +177,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **715 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **3166 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **779 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **3513 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -322,7 +330,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.
 * **Computer-assisted draft.** An [example with exact fractional starting data](docs/AlmostSymmetric.md#an-example-with-exact-starting-data) starts on a line and then has three unequal sides. The draft bounds the shape’s distance from the isosceles circle by 0.00046°. [Two grids](checks/README.md#checking-the-almost-symmetric-flyby) check the flyby. A separate argument covers the rest of time.
-* **Draft.** For equal masses, negative energy and zero angular momentum, [a family of flybys](docs/AlmostSymmetric.md) could stay as close as desired to one particular isosceles shape circle for all time. The third body escapes in both directions of time.
+* **Lean checked.** For equal masses, negative energy and zero angular momentum, [an orbit with a scalene starting triangle](docs/AlmostSymmetric.md) stays within any prescribed tolerance of a fixed isosceles circle for all time. [Both ends approach the same limiting shape](ThreeBody/EscapeExample.lean#L32). The pair never collides.
 
 [First lineups and releases from rest](docs/drafts/README.md#starting-velocities-and-first-lineups)
 
@@ -493,7 +501,7 @@ I chose the questions and asked for checks. The models developed the arguments a
 * **Counting collapse velocities.** Does the [argument for three, two and one](docs/drafts/first_lobe.md) exhaust the possible earlier lineups and handle the merger at the critical energy?
 * **Zero angular momentum.** In the [construction for reduced patterns](docs/drafts/zero_momentum_words.md), can every local passage be built on common balls with the [uniform derivative bounds](ThreeBody/PassageBalls.lean)?
 * **Exact lineup sequences.** Does the [proposed construction](docs/LineupSequences.md#what-needs-independent-review) keep every join free of extra crossings, with a bound independent of the length of the sequence?
-* **Almost symmetric motion.** Does the [volume estimate](docs/drafts/near_isosceles.md#removing-every-binary) on the surface of fixed energy and zero angular momentum justify a collision-free family for all time?
+* **Almost symmetric motion.** Does the [formal statement](ThreeBody/EscapeExample.lean#L45) match [Question 3](docs/References.md#almost-isosceles-motion)? Is there an earlier solution? What changes if all three bodies must stay bounded?
 * **Celestial mechanics.** Do the [direct-collapse assumptions](docs/DirectCollapse.md#scope-of-the-formalization) and the [rules for earlier two-body collisions](docs/StartingData.md#which-motions-count) cover the intended Newtonian motions? Has the change in the number of launches near zero energy been proved elsewhere?
 * **Shape geometry.** Does the [formal version of Conjecture 50](docs/FirstAlignment.md#review-boundary) match the original, especially at a binary collision?
 * **Calculus of variations.** Does the [class of competing paths](docs/Euler.md#precise-statement) match the free-time question, and is there an earlier proof for arbitrary masses?

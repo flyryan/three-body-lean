@@ -123,7 +123,7 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 
 ## Escape and long-term predictions
 
-* [AY · Almost isosceles motion with an escaping body](near_isosceles.md) — A proposed counterexample to Question 3, including exact rational starting data. Bounded motion remains a separate problem.
+* [AY · Almost isosceles motion with an escaping body](near_isosceles.md) — The [existence theorem is checked in Lean](../AlmostSymmetric.md). The draft also considers specific rational starting data and a neighborhood with a common minimum separation. Bounded motion remains a separate problem.
 * [W · Sending a target to infinity](distant_targets.md) — What happens to the best launch as the destination recedes at positive energy?
 * [Computing a launch for a distant target](distant_computation.md) — The case in which the separation of two bodies has a finite limit.
 * [X · A second mass threshold at zero energy](zero_boundary.md) — Why the set of limiting launch rules may be a point, an interval or a disk.

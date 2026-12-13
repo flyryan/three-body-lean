@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="518" viewBox="0 0 1140 518" role="img" aria-labelledby="title desc">
+<title id="title">The same base looks smaller as the third body moves away</title>
+<desc id="desc">Three example shapes with base length one. Rescale each drawing so the third body is the same distance from the midpoint. The distance to the isosceles circle falls as the third body recedes.</desc>
+<rect width="1140" height="518" fill="#f7fafc"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#142c41">
+<path d="M380 26V433M760 26V433M38 449H1102" fill="none" stroke="#ccdae4" stroke-width="1.8" />
+<text x="190" y="52" font-size="28" font-weight="700" fill="#183247" text-anchor="middle">Distance 1</text>
+<path d="M58 292L322 100L298 292" fill="none" stroke="#435e74" stroke-width="2.6" />
+<path d="M178 292L322 100" fill="none" stroke="#b17326" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M58 292H298" fill="none" stroke="#087165" stroke-width="5.3" />
+<circle cx="322" cy="100" r="10" fill="#b35a22" stroke="#f7fafc" stroke-width="1.2"/>
+<circle cx="58" cy="292" r="8" fill="#087165" stroke="#f7fafc" stroke-width="1.2"/>
+<circle cx="298" cy="292" r="8" fill="#087165" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="190" y="361" font-size="23" font-weight="400" fill="#495f72" text-anchor="middle">Angle to the circle</text>
+<text x="190" y="410" font-size="38" font-weight="700" fill="#066a60" text-anchor="middle">36.43°</text>
+<text x="570" y="52" font-size="28" font-weight="700" fill="#183247" text-anchor="middle">Distance 4</text>
+<path d="M483 292L657 100L543 292" fill="none" stroke="#435e74" stroke-width="2.6" />
+<path d="M513 292L657 100" fill="none" stroke="#b17326" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M483 292H543" fill="none" stroke="#087165" stroke-width="5.3" />
+<circle cx="657" cy="100" r="10" fill="#b35a22" stroke="#f7fafc" stroke-width="1.2"/>
+<circle cx="483" cy="292" r="8" fill="#087165" stroke="#f7fafc" stroke-width="1.2"/>
+<circle cx="543" cy="292" r="8" fill="#087165" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="570" y="361" font-size="23" font-weight="400" fill="#495f72" text-anchor="middle">Angle to the circle</text>
+<text x="570" y="410" font-size="38" font-weight="700" fill="#066a60" text-anchor="middle">14.37°</text>
+<text x="950" y="52" font-size="28" font-weight="700" fill="#183247" text-anchor="middle">Distance 16</text>
+<path d="M874.25 292L1025.75 100L889.25 292" fill="none" stroke="#435e74" stroke-width="2.6" />
+<path d="M881.75 292L1025.75 100" fill="none" stroke="#b17326" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M874.25 292H889.25" fill="none" stroke="#087165" stroke-width="5.3" />
+<circle cx="1025.75" cy="100" r="10" fill="#b35a22" stroke="#f7fafc" stroke-width="1.2"/>
+<circle cx="874.25" cy="292" r="5" fill="#087165" stroke="#f7fafc" stroke-width="1.2"/>
+<circle cx="889.25" cy="292" r="5" fill="#087165" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="950" y="361" font-size="23" font-weight="400" fill="#495f72" text-anchor="middle">Angle to the circle</text>
+<text x="950" y="410" font-size="38" font-weight="700" fill="#066a60" text-anchor="middle">3.71°</text>
+<text x="570" y="491" font-size="25" font-weight="400" fill="#304c61" text-anchor="middle">The green base is one unit long. The dashed line runs from its midpoint to body 3.</text>
+</g></svg>

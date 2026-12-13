@@ -166,6 +166,8 @@ The [mathematical argument](../docs/drafts/exact_words_check.md) explains why th
 
 ## Checking the almost symmetric flyby
 
+These calculations test the particular starting numbers in the draft. The [Lean theorem for all tolerances](../ThreeBody/EscapeExample.lean#L25) uses a separate proof and needs no numerical bounds from this calculation.
+
 Use the same C++17 compiler and GMP libraries as the [lineup calculation](#checking-prescribed-lineups). From the repository root, run
 
 ```sh

@@ -37,6 +37,8 @@ Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-re
 
 For [a falling triangle with one distant body](Angles.md), Lean checks the uniform angle law, the change in alignment time, and the unique angle that produces a collision. I also checked how a small error in that angle leaves a gap that can shrink as the twelfth power of the separation ratio. Two starts that put different bodies in the middle give a limiting gap ratio of 49.
 
+I also formalized [a counterexample to Question 3](AlmostSymmetric.md). It gives a collision-free orbit for any chosen tolerance. The [specific fractional example](AlmostSymmetric.md#an-example-with-exact-starting-data) uses a separate calculation.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
