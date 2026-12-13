@@ -259,7 +259,7 @@ For the [timing test](../checks/README.md#checking-entry-and-exit-times), check 
 
 For [changes to all 22 inputs](Families.md), inspect the [initial box](../ThreeBody/SpatialFamilyLaw.lean#L30), [product bounds](../ThreeBody/SpatialFamilyProducts.lean#L32), [force error](../ThreeBody/SpaceNewtonTightBudget.lean#L57), [comparison argument](../ThreeBody/SpaceNewtonTightCompare.lean#L57) and [theorem for every launch in the box](../ThreeBody/SpatialFamilyTest.lean#L59). The [two different generators](../checks/README.md#changing-all-the-inputs) share one Lean check.
 
-The [test of the speed formulas](../checks/README.md#checking-the-speed-formulas) uses a stricter list of time and distance intervals. Compare the [slope checks](../ThreeBody/SpatialResponseSlope.lean#L47) with the [conclusion for the motion](../ThreeBody/SpatialResponseResult.lean#L55). The two bounds on the multiplier serve different purposes.
+The [two checks of the speed formulas](Predictions.md) use the same [polynomial estimates](../ThreeBody/SpatialResponseSlope.lean#L47). The [version with scalar errors](../checks/README.md#checking-the-speed-formulas) uses a smaller range of initial speeds. The [version that tracks the direction of errors](../checks/README.md#tracking-signed-errors) checks 21 response curves per step and covers a wider range. Read [the conclusion for the motion](../ThreeBody/SpatialTransportPredictions.lean#L31) to see which inputs may vary at the same time.
 
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
 

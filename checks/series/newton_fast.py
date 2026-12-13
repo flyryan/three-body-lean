@@ -15,10 +15,12 @@ import newton_witness as ref
 
 
 class Jets:
-    def __init__(self, quiet):
+    def __init__(self, quiet, *, products=False):
+        self.products = products
         self.quiet = quiet
         self.child = subprocess.Popen(
-            [str(Path(".local/newton_jets").resolve(strict=True))],
+            [str(Path(".local/newton_jets").resolve(strict=True))]
+            + (["--products"] if products else []),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             bufsize=1 << 20,
@@ -35,7 +37,13 @@ class Jets:
 
     def __call__(self, m, G, q, v, H, n, D):
         start = monotonic()
-        if m != (3, 4, 5) or G != 1:
+        extra = ()
+        if self.products:
+            mu = [G * x * D for x in m]
+            if len(mu) != 3 or any(z <= 0 or z != int(z) for z in mu):
+                raise ValueError("positive products must be exactly representable")
+            extra = tuple(map(int, mu))
+        elif m != (3, 4, 5) or G != 1:
             raise ValueError("wrong initial system")
         k = D.bit_length() - 1
         if not (D == 1 << k and 2 <= n <= 32768 and k >= 8):
@@ -44,7 +52,9 @@ class Jets:
             raise ValueError("step must fit unsigned 32-bit integers")
         s = f"{k} {n} {H.numerator} {H.denominator} {self.quiet} "
         self.child.stdin.write(
-            (s + " ".join(format(x, "x") for x in (*q, *v)) + "\n").encode("ascii")
+            (s + " ".join(format(x, "x") for x in (*q, *v, *extra)) + "\n").encode(
+                "ascii"
+            )
         )
         self.child.stdin.flush()
         cols = []

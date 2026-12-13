@@ -93,7 +93,7 @@ def disk(gaps):
     raise ArithmeticError("no disk")
 
 
-def residual(h, p):
+def residual(h, p, M=M):
     gaps = {(i, j): [p[3 * j + a] - p[3 * i + a] for a in I] for i, j in PAIRS}
     r, polys, big, sep = disk(gaps)
     # This logarithm only chooses a proposed truncation order. The
@@ -140,17 +140,17 @@ class Step:
     distance: R
 
 
-def bound(file, stop=12):
-    oldq = list(map(R, X0))
-    oldv = list(map(R, V0))
+def bound(file, stop=12, *, path=None, masses=M, position=X0, velocity=V0):
+    oldq = list(map(R, position))
+    oldv = list(map(R, velocity))
     eq = ev = R(0)
     t = Q(0)
-    for length, p in parse(file):
+    for length, p in parse(file) if path is None else path:
         h = R(length)
         v = [z.derivative() * (1 / h) for z in p]
         ex = eq + mismatch(oldq, [z[0] for z in p])
         ey = ev + mismatch(oldv, [z[0] for z in v])
-        u, l, d, _ = residual(h, p)
+        u, l, d, _ = residual(h, p, masses)
         require(l < 2 and d > 0, "clearance")
         eq = (
             (ex + h * ey + u / 2) / (1 - l / 2) * (1 + R(2) ** (-48))
@@ -188,7 +188,7 @@ def delta(x, i, j):
     return [x[3 * j + k] - x[3 * i + k] for k in I]
 
 
-def acceleration(x):
+def acceleration(x, M=M):
     a = [R(0) for _ in range(9)]
     for i, j in PAIRS:
         g = delta(x, i, j)
@@ -218,21 +218,24 @@ def pair_data(step, pair, z):
     return dot(u, u) - CUTOFF**2, dot(u, w), x, u, w
 
 
-def isolate(step, pair, a, b, kind, slope):
+def isolate(step, pair, a, b, kind, slope, refinements=118):
     """A strictly monotone scalar on [a,b]. Test both endpoints."""
 
-    def get(x):
+    def get(x, extra=False):
         r = sign(pair_data(step, pair, R(x))[kind])
-        require(r != 0, "uncertain endpoint or bisection value")
+        require(extra or r != 0, "uncertain endpoint or bisection value")
         return r
 
     sa, sb = get(a), get(b)
     if sa == sb:
         return
     require(sb == slope, "wrong derivative sign")
-    for _ in range(118):
+    for j in range(max(118, refinements)):
         c = (a + b) / 2
-        if get(c) == sa:
+        sc = get(c, j >= 118)
+        if not sc:
+            break  # Keep the last pair of strictly opposite signs.
+        if sc == sa:
             a = c
         else:
             b = c
@@ -252,7 +255,7 @@ def isolate(step, pair, a, b, kind, slope):
     yield t, pair, label, d
 
 
-def events(step, pair, kind, a=START, b=END, depth=0):
+def events(step, pair, kind, a=START, b=END, depth=0, masses=M, refinements=118):
     z = R(a).union(R(b))
     y, g, x, u, w = pair_data(step, pair, z)
     if kind == 0:
@@ -262,18 +265,18 @@ def events(step, pair, kind, a=START, b=END, depth=0):
     else:
         if y > 0 or sign(g):
             return
-        f = acceleration(x)
+        f = acceleration(x, masses)
         slope = 0 if f is None else sign(dot(w, w) + dot(u, delta(f, *pair)))
     if slope:
-        yield from isolate(step, pair, a, b, kind, slope)
+        yield from isolate(step, pair, a, b, kind, slope, refinements)
         return
     require(depth < 50, "could not separate threshold from stationary point")
     c = (a + b) / 2
-    yield from events(step, pair, kind, a, c, depth + 1)
-    yield from events(step, pair, kind, c, b, depth + 1)
+    yield from events(step, pair, kind, a, c, depth + 1, masses, refinements)
+    yield from events(step, pair, kind, c, b, depth + 1, masses, refinements)
 
 
-def invariants(x, v):
+def invariants(x, v, M=M):
     for s in [x, v]:
         for a in I:
             yield sum(m * s[3 * i + a] for i, m in enumerate(M))
@@ -336,7 +339,7 @@ def confirm_summary(file, last, n, entries, stop):
             require(mismatch([p(1) for p in u], changed) > bound0, "terminal mutation")
 
 
-def observe(file, reference, bits, stop=12):
+def observe(file, reference, bits, stop=12, *, return_last=False):
     expected, gap_limit, e_q, e_v = LIMITS[stop]
     require(bits >= 576, "need at least 576 bits")
     ctx.prec = bits
@@ -396,7 +399,7 @@ def observe(file, reference, bits, stop=12):
         len(found),
         "events, 18 negative checks",
     )
-    return found
+    return (found, step) if return_last else found
 
 
 def match_output(row, x):

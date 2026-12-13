@@ -4,7 +4,7 @@
 
 **At the original velocities, the Lean program checked exactly seven close passes through time 12.** The [proof](Encounters.md) counts all local minima below 0.6 and shows that each occurred during its own visit. A higher-precision run [checked the fourteen predictions](../ThreeBody/SpatialNominalResult.lean#L49) for this input. Extending the count to every velocity multiplier in the experiment remains open.
 
-Over a short [interval of starting speeds](Predictions.md) around the original input, all seven encounters persist. The errors in their predicted times and distances are each less than a quarter of their allowance. This test covers $`|\lambda-1|\le 500\cdot2^{-256}`$.
+Over a short [interval of starting speeds](Predictions.md) around the original input, all seven encounters persist. The errors in their predicted times and distances are each less than a quarter of their allowance. This test covers $`|\lambda-1|\le 500\cdot2^{-144}`$.
 
 ![Curves of distance against time for all three pairs with the seven minima marked.](data/seven-passes.svg)
 
@@ -29,7 +29,7 @@ A second family varies the three masses, the gravitational constant, nine positi
 
 **Lean checked.** Across these 22 intervals the same [component of angular momentum](../ThreeBody/SevenNeighborhood.lean#L71) stays above $`1/100`$. Hence [no input in this range can lead to triple collision](../ThreeBody/SevenNeighborhood.lean#L104) in the [specified class of motions](StartingData.md#which-motions-count). This check uses only the starting data. It gives no lower bound on the distance between a particular pair.
 
-**Lean proof and program runs.** For a much smaller [box of 22 independent changes](Families.md), the same pair comes close each time, all seven visits survive through time 12 and the fifth remains closest. The absolute change allowed per input is $`2^{-256}`$. A second calculation checks 27 visits through time 49 with smaller input uncertainty.
+**Lean proof and program runs.** With [independent changes to all 22 inputs](Transport.md) of up to $`2^{-41}`$ each, all seven visits survive through time 12 and the fifth remains closest. An allowance of $`2^{-62}`$ per input preserves all 27 visits through time 49. The [higher precision calculation](Families.md) uses narrower ranges.
 
 **Work estimate with a conditional Lean proof.** A separate calculation proposes that every input in this range still has exactly seven qualifying passes. For rational inputs and a target of $`b`$ bits, it budgets 864 steps in a transformed time variable. The number of terms per step grows with the requested precision. The calculation uses a common set of bounds prepared for the entire range. The [work and precision proof](EncounterBudget.md) checks the search rule and work formulas. Establishing that every step stays within those bounds for the physical motion remains outside Lean. The earlier fourteen polynomials only apply to a common velocity multiplier.
 

@@ -6,6 +6,8 @@ Change the initial speed of one body. Move another slightly off its original pat
 
 **For sufficiently small changes, yes.** One successful check covers every combination in the indicated range, including the endpoints. The ranges in this calculation are extremely narrow. An input uncertainty of $`2^{-256}`$ is about $`8.6\times10^{-78}`$ in the units of the example.
 
+This calculation aims for very precise final positions and velocities. For the encounter sequence alone, [keeping track of the signs of errors](Transport.md) gives much larger ranges of starting data.
+
 | Forecast | Maximum change to each input | Visits | Threshold crossings | Closest visit | Final position and velocity error per body |
 | --- | ---: | ---: | ---: | --- | ---: |
 | [Through time 12](../ThreeBody/SpatialFamilySeven.lean#L36) | $`2^{-256}`$ | 7 | 14 | 5, B–C | $`<10^{-33}`$ |

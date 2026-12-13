@@ -1,3 +1,6 @@
+import ThreeBody.SpatialTransportWide
+import ThreeBody.SpatialTransportSharp
+import ThreeBody.SpatialTransportDistant
 import ThreeBody.SpatialResponseCase
 import ThreeBody.SpatialFamilyCases
 import ThreeBody.SpatialTimingSeven
@@ -36,6 +39,19 @@ def readVZ (a : IO.FS.Handle) : IO Vec := do
     let some z := (← readLine a).mapM String.toInt? | throw <| IO.userError "integer coefficients"
     pure z
   return (←one (),←one (),←one ())
+
+def readColumn (f : IO.FS.Handle) : IO Transport.Column := do
+  let q ← readVZ f
+  let r ← readVZ f
+  let s ← readVZ f
+  let w ← readVZ f
+  return ⟨(q,r,s),w⟩
+
+def readRow (f : IO.FS.Handle) : IO (Vector Transport.Column 3) := do
+  return ⟨#[←readColumn f,←readColumn f,←readColumn f],rfl⟩
+
+def readFrame (f : IO.FS.Handle) : IO (Transport.Table Transport.Column) := do
+  return ⟨#[←readRow f,←readRow f,←readRow f,←readRow f,←readRow f,←readRow f,←readRow f],rfl⟩
 
 def readPanel (a : IO.FS.Handle) (line : String) : IO Panel := do
   let [k,h,d,r,s] := line.trimAscii.toString.splitOn " " | throw <| IO.userError "header"
@@ -322,10 +338,101 @@ def checkFamily (plan : Family.Request) (path : String) : IO Unit := do
     IO.println s!"cross {w.a} {w.b} {w.c} {w.d}"
 
 /-- All event modes require complete coverage and separation between visits. -/
+def checkStudy (plan : Family.Study) (path columns : String) : IO Unit := do
+  let began ← IO.monoMsNow
+  let file ← IO.FS.Handle.mk path .read
+  let matrices ← IO.FS.Handle.mk columns .read
+  let mut s := plan.beginState
+  let mut n := 0
+  let mut rows := 0
+  let mut maxQ : ℚ := 0
+  let mut maxV : ℚ := 0
+  let mut gap : ℚ := 0
+  repeat
+    let line ← file.getLine
+    if line.isEmpty then break
+    let g ← NewtonFile.readPanel file line
+    let packet : Transport.Bundle := ⟨g,←NewtonFile.readFrame matrices⟩
+    let some next := plan.next s packet
+      | throw <| IO.userError s!"rejected step {n+1} at {s.track.box.time}"
+    s := next
+    maxQ := max maxQ g.dq
+    maxV := max maxV g.dv
+    gap := if n = 0 then g.gap else min gap g.gap
+    rows := rows + g.pos.1.1.length
+    n := n + 1
+    if n = 1 || n % 50 == 0 then
+      IO.eprintln s!"checked {n} at {s.track.box.time}, turns left {s.track.pending.length}, boundaries left {s.track.sweep.pending.length}, ms={(←IO.monoMsNow)-began}"
+  unless (←matrices.getLine).isEmpty do throw <| IO.userError "trailing response columns"
+  let some b := plan.finish s
+    | throw <| IO.userError "missing visits, separation tests or final requirements"
+  IO.eprintln s!"accepted {n} sections, {n*21} columns, ms={(←IO.monoMsNow)-began}"
+  IO.println s!"end {n} {b.time} {b.eq} {b.ev} {rows}"
+  IO.println s!"global {gap} {maxQ} {maxV}"
+  NewtonFile.emit b.q
+  NewtonFile.emit b.v
+  emitCounts plan.job.marks
+  for w in List.ofFn plan.job.brackets do
+    IO.println s!"cross {w.a} {w.b} {w.c} {w.d}"
+
+
+/-- Check two genuine panels and change the trajectory, the linear
+response, the force constants and the claimed error range separately. -/
+def testStudy (plan : Family.Study) (path columns : String) : IO Unit := do
+  let file ← IO.FS.Handle.mk path .read
+  let matrices ← IO.FS.Handle.mk columns .read
+  let read := fun _ : Unit => do
+    let g ← NewtonFile.readPanel file (←file.getLine)
+    let packet : Transport.Bundle := ⟨g,←NewtonFile.readFrame matrices⟩
+    pure packet
+  let b ← read ()
+  let c ← read ()
+  let s := plan.beginState
+  let forward := plan.next
+  let two := fun row => (forward s row).bind (fun t => forward t c)
+  let some expected := two b | throw <| IO.userError "rejected genuine first two steps"
+  unless expected.count == 2 do throw <| IO.userError "step count"
+  let bad := panelChanges b.g c.g
+  for (label,g) in bad do reject label (forward s {b with g := g}).isSome
+  reject "second step first" (forward s c).isSome
+  reject "duplicate" ((forward s b).bind (fun t => forward t b)).isSome
+  reject "swapped responses" (two {b with columns := c.columns}).isSome
+  let L := Family.gravityLaw
+  let γ := plan.job.floor
+  let K := plan.weight
+  let S := plan.scale
+  let δ := 7 * plan.job.radius
+  let j := plan.job
+  for P in [{L with a := L.a+1/1000}, {L with b := L.b-1/1000}, {L with c := L.c+1/1000}] do
+    reject "changed gravitational product" (Transport.step K S P δ γ s b).isSome
+  let enlarged := Transport.beginState S δ (Family.seed (plan.job.radius*4))
+    j.marks j.cuts j.brackets
+  reject "larger starting uncertainty" (forward enlarged b).isSome
+  reject "excessive separation" (Transport.step K S L δ (b.g.gap+1) s b).isSome
+  let change := fun (j : Transport.Axis) (v : Transport.Column) =>
+    {b with columns := Transport.tab (fun i => if i=j then v else b.col i)}
+  let e := b.col (0,0)
+  let broken := {e with pos := (([],e.pos.1.2),e.pos.2)}
+  reject "zero response" (forward s (change (0,0) broken)).isSome
+  let add := fun (v : List ℤ) => Local.plus v [0,0,(b.g.scale:ℤ)]
+  let twist := {e with pos := ((add e.pos.1.1,e.pos.1.2),e.pos.2)}
+  reject "correct start, wrong quadratic" (two (change (0,0) twist)).isSome
+  let d₀ := b.col (6,0)
+  let hidden := {d₀ with poles := (add d₀.poles.1,d₀.poles.2)}
+  reject "altered pole, same endpoint map" (two (change (6,0) hidden)).isSome
+  reject "early final time" (plan.finish expected).isSome
+  IO.println s!"accepted two steps, rejected {bad.length+12} changes"
+
 def main (args : List String) : IO Unit := do
   if let ["predict-12",path] := args then return ← checkFamily Family.exact12 path
   if let ["box-tests-12",path] := args then return ← testFamily Family.box12 path
   if let ["box-tests-49",path] := args then return ← testFamily Family.box49 path
+  if let ["transport-tests-12",path,cols] := args then return ← testStudy Family.wideStudy path cols
+  if let ["table-tests-12",path,cols] := args then return ← testStudy Family.sharpStudy path cols
+  if let ["transport-tests-49",path,cols] := args then return ← testStudy Family.distantStudy path cols
+  if let ["transport-12",path,cols] := args then return ← checkStudy Family.wideStudy path cols
+  if let ["table-12",path,cols] := args then return ← checkStudy Family.sharpStudy path cols
+  if let ["transport-49",path,cols] := args then return ← checkStudy Family.distantStudy path cols
   if let ["family-12",path] := args then return ← checkFamily Family.box12 path
   if let ["family-49",path] := args then return ← checkFamily Family.box49 path
   if let ["profile-49",path] := args then return ← profile49 path
@@ -340,7 +447,7 @@ def main (args : List String) : IO Unit := do
     | [mode,path] =>
       if ["seven","nominal","24","49","profile-12"].contains mode then pure (mode,path)
       else throw <| IO.userError "unknown mode"
-    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|family-12|family-49|box-tests-12|box-tests-49|predict-12|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
+    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|family-12|family-49|box-tests-12|box-tests-49|predict-12|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn or [transport-12|transport-49|table-12|transport-tests-12|transport-tests-49|table-tests-12] witness.wtn response.var"
   let start ← IO.monoMsNow
   let gs ← NewtonFile.readAll path
   IO.eprintln s!"read {gs.length} sections, ms={(←IO.monoMsNow)-start}"

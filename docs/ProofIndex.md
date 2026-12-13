@@ -661,9 +661,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | All fourteen errors, allowing simultaneous changes to other inputs | [`Family.calibrated`](../ThreeBody/SpatialResponseResult.lean#L43) |
 | A common multiplier in a closed interval | [`Family.interval`](../ThreeBody/SpatialResponseResult.lean#L55) |
 
+## 54. Tracking the direction of errors through close encounters
+
+[What survives a change to the inputs?](Transport.md) · [All supporting declarations](AuditTransport.md) · [Reproduction](../checks/README.md#tracking-signed-errors)
+
+| What is checked? | Declaration |
+| --- | --- |
+| The estimates apply to every real input in the box | [`Study.uniform`](../ThreeBody/SpatialTransportPhysical.lean#L25) |
+| The streamed check agrees with the mathematical test | [`Study.streaming`](../ThreeBody/SpatialTransportStudy.lean#L53) |
+| Each pass has the same identity and the fifth remains closest | [`rankWide`](../ThreeBody/SpatialTransportRankWide.lean#L30) |
+| The ninth is closest among 27 visits | [`rankDistant`](../ThreeBody/SpatialTransportRankDistant.lean#L30) |
+| How much each event can move between any two paths | [`event_spread`](../ThreeBody/SpatialTransportSpread.lean#L36) |
+| All fourteen error estimates as the multiplier and other inputs vary | [`table_test`](../ThreeBody/SpatialTransportPredictions.lean#L31) |
+
 ## Complete axiom audit
 
-These 7811 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7943 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -704,3 +717,4 @@ These 7811 declarations are grouped by their role in the proofs. The [verificati
 * [How long the bodies spend close together](AuditCrossings.md)
 * [Stability under independent changes to all 22 inputs](AuditFamilies.md)
 * [Checking the fourteen prediction formulas at changing launch speeds](AuditPredictions.md)
+* [Signed error bounds for the seven and twenty-seven close passes](AuditTransport.md)

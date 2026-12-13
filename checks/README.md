@@ -270,7 +270,7 @@ lake env lean --run RunTwelve.lean nominal-controls .local/precise.wtn
 python checks/series/newton_disks.py .local/precise.wtn .local/nominal.txt --bits 768
 ```
 
-After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L504) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
+After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L507) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
 
 | File | SHA-256 from our run |
 | --- | --- |
@@ -355,7 +355,7 @@ python checks/series/newton_disks.py .local/swift49.wtn .local/profile49.txt --s
 
 Expect 54 crossings and 110 altered crossing reports rejected. The reported time below 0.6 should be about 5.235923 units. Alongside the tests of event times and distances, the comparison script rejects missing, duplicated, reversed and misplaced crossing intervals. To retest these modes, use the generated step files. The shorter `.ports` and `.visits` files only supply numbers for comparison.
 
-Each `cross` line has four fractions. The first two bracket the arrival and the last two bracket the departure, in visit order. The program reads its own [fixed intervals for time 12](../ThreeBody/SpatialTimingSeven.lean#L18) or [time 49](../ThreeBody/SpatialTimingInputs.lean#L20). The [independent comparison](series/newton_disks.py#L443) uses a separate reconstruction of the forces and finds the crossings itself.
+Each `cross` line has four fractions. The first two bracket the arrival and the last two bracket the departure, in visit order. The program reads its own [fixed intervals for time 12](../ThreeBody/SpatialTimingSeven.lean#L18) or [time 49](../ThreeBody/SpatialTimingInputs.lean#L20). The [independent comparison](series/newton_disks.py#L446) uses a separate reconstruction of the forces and finds the crossings itself.
 
 ```text
 056da18c6e6b5208b2b674dcdf6f659ded19c0d948ebba63a70b3c3f6953cdb9  short12.ports
@@ -425,6 +425,75 @@ python checks/series/newton_disks.py .local/small12.wtn .local/pred12.txt
 ```
 
 The saved report has SHA-256 `a0382b4533fd5d3b465cdedb96f3d2cefb61eed31af8541370de065444cfb04f`. The independent calculation checked all 21 events on the original trajectory and rejected 30 altered crossing reports and 23 altered event reports. The [Lean implication](../ThreeBody/SpatialResponseResult.lean#L43) is what extends a successful program run to continuously varying inputs.
+
+## Tracking signed errors
+
+[What the three runs establish](../docs/Transport.md) · [Lean checker](../RunTwelve.lean) · [Proof steps](../docs/AuditTransport.md)
+
+Build [the C++ proposal program](#checking-the-longer-trajectories) from the current source. The corner tests use the version that accepts changes to the masses and gravity. Use the Python environment above. Run these commands from the root of the repository.
+
+**Generate the files.** Each `.wtn` contains proposed paths. The corresponding `.var` file has 21 response curves per step. The suffix on each name gives the exponent in the per-input error $`2^{-p}`$. Commands for different values of $`p`$ are independent.
+
+```sh
+python checks/series/newton_transport.py --out .local/transport41 --bits 112 --cube 41 --degree 18 --weight 128 --stop 12
+python checks/series/newton_transport_events.py .local/transport41 --bits 64
+
+python checks/series/newton_transport.py --out .local/transport144 --bits 224 --cube 144 --degree 18 --weight 128 --stop 12
+python checks/series/newton_propose.py .local/transport144.wtn --out .local/transport144.visits --time 34 --distance 33 --radius 1000
+python checks/series/newton_ports.py .local/transport144.wtn .local/transport144.visits --out .local/transport144.ports --digits 34
+
+python checks/series/newton_transport.py --out .local/transport62 --bits 144 --cube 62 --degree 18 --weight 512 --stop 49
+python checks/series/newton_transport_events.py .local/transport62 --bits 78
+```
+
+**Check the files.** The event intervals, final error allowances and input limits are fixed in Lean. The program consumes both files in step order. Progress messages go to standard error. The time-49 test can take about an hour under the Lean interpreter.
+
+```sh
+lake env lean --run RunTwelve.lean transport-12 .local/transport41.wtn .local/transport41.var > .local/result41.txt
+lake env lean --run RunTwelve.lean table-12 .local/transport144.wtn .local/transport144.var > .local/result144.txt
+lake env lean --run RunTwelve.lean transport-49 .local/transport62.wtn .local/transport62.var > .local/result62.txt
+```
+
+| Run | Steps | Response curves | Total bytes in the two files |
+| --- | ---: | ---: | ---: |
+| Seven visits | 478 | 10,038 | 48,734,948 |
+| Seven visits and [fourteen predictions](../docs/Predictions.md) | 478 | 10,038 | 128,383,254 |
+| 27 visits | 1,888 | 39,648 | 278,366,822 |
+
+The SHA-256 checksums cover the two input files and the report for each run.
+
+```text
+822699028efe57f96ba860f3d879f0da50cacde31fd3010828e839f705a07cdf  transport41.wtn
+b88460573c6c8d00a7c62609d6bca5ae8849cd59e1f90e3a2ba83feca5df4fde  transport41.var
+6a0c3445af9eeab022b0753ee5f778681cc6b54853045de6da2fcc53629f3739  result41.txt
+49a51d5e7e426c5526b9eaafb0de6cd6bbd182115db7bede53c5d197c387c910  transport144.wtn
+0f365b5fd51404c1a09e8ff51d62ab7eb771d90d8b71937323e8f8a693c92402  transport144.var
+660512ea86c9056016655468fdfe7fb0c54cb93dd8ea9b53feff64ccbeb79672  result144.txt
+fec5abd09a74f681edd6e1794d1f413632944f85d425d4bf9fb7774ed4cc3986  transport62.wtn
+3d45da5485d567d5763c5c3fc4198c0a3701ae485498559a8549d48403d1092c  transport62.var
+f3dd587b6041bebd459e8f423cba1da6891f346c389046dd0f260aa0c7567873  result62.txt
+```
+
+**Try damaged inputs.** These short tests accept the first two steps, then reject 23 changes each. They include changing the force, swapping responses and corrupting a quadratic term while keeping its initial value and slope intact.
+
+```sh
+lake env lean --run RunTwelve.lean transport-tests-12 .local/transport41.wtn .local/transport41.var
+lake env lean --run RunTwelve.lean table-tests-12 .local/transport144.wtn .local/transport144.var
+lake env lean --run RunTwelve.lean transport-tests-49 .local/transport62.wtn .local/transport62.var
+```
+
+**Recalculate particular trajectories.** Use the high-precision reference files from [the crossing checks](#checking-entry-and-exit-times). The [first script](series/newton_compare.py) verifies the unperturbed trajectory with independent interval bounds, compares every reported event to the generated intervals and tries altered reports. The [second script](series/newton_corners.py) keeps the reference step lengths and degrees but recomputes the path coefficients twice. It pushes all 22 numbers to the limits of their allowed changes, then reverses all 22 signs. For each trajectory it checks the events, final errors and conservation laws with interval arithmetic.
+
+```sh
+python checks/series/newton_compare.py .local/seven.wtn .local/profile12.txt --case 41 .local/result41.txt .local/transport41 --case 144 .local/result144.txt .local/transport144
+python checks/series/newton_corners.py .local/seven.wtn .local/result41.txt --cube 41
+python checks/series/newton_corners.py .local/seven.wtn .local/result144.txt --cube 144
+
+python checks/series/newton_compare.py .local/swift49.wtn .local/profile49.txt --case 62 .local/result62.txt .local/transport62
+python checks/series/newton_corners.py .local/swift49.wtn .local/result62.txt --cube 62
+```
+
+For $`p=41`$, the two corner trajectories differ by about $`1.49\times10^{-11}`$ in the time of their closest pass and $`2.81\times10^{-13}`$ in the distance. The [uniform bounds](../docs/Transport.md#how-far-can-a-pass-move) allow for every pair of inputs in the box. These two corner trajectories need not give the largest difference.
 
 ## Following the bodies after contact
 

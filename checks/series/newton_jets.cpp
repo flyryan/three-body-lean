@@ -1,4 +1,4 @@
-/* Dyadic Newtonian Taylor coefficients for the (3,4,5) test.
+/* Dyadic Newtonian Taylor coefficients for the (3,4,5) test and nearby inputs.
    This proposes coefficients. The Lean checker tests their residuals and
    propagates errors from the initial state. Build with C++17 and GMP. */
 #include <algorithm>
@@ -49,19 +49,28 @@ static void load(V<9> &a) {
   }
 }
 
-static void run(unsigned k, int n, unsigned hn, unsigned hd, unsigned quiet) {
+static void run(unsigned k, int n, unsigned hn, unsigned hd, unsigned quiet,
+                bool custom) {
   if (k < 8 || k > 8192 || quiet > 8192 || n < 2 || n > 32768 || !hn || !hd)
     throw std::invalid_argument("step");
   V<9> q, v;
   load(q);
   load(v);
+  V<3> mu;
+  if (custom) {
+    for (auto &m : mu) {
+      std::string s;
+      if (!(std::cin >> s) || m.set_str(s, 16) || m <= 0)
+        throw std::invalid_argument("positive dyadic gravitational product");
+    }
+  }
   Table<9> p, x;
   Table<3> z, w;
   reserve(p, n);
   reserve(x, n);
   reserve(z, n);
   reserve(w, n);
-  const Z a = Z(hn) * hn, den = (Z(hd) * hd) << k;
+  const Z a = Z(hn) * hn, den = (Z(hd) * hd) << (custom ? 2 * k : k);
   for (int i = 0; i < 9; ++i) {
     p[i][0] = q[i];
     p[i][1] = v[i] * hn;
@@ -110,8 +119,13 @@ static void run(unsigned k, int n, unsigned hn, unsigned hd, unsigned quiet) {
           f = 0;
           for (int t = 0; t <= r; ++t)
             accum(f, x[3 * i + j][t], w[i][r - t]);
-          mpz_addmul_ui(acc[3 * A + j].get_mpz_t(), f.get_mpz_t(), mass[B]);
-          mpz_submul_ui(acc[3 * B + j].get_mpz_t(), f.get_mpz_t(), mass[A]);
+          if (custom) {
+            accum(acc[3 * A + j], f, mu[B]);
+            mpz_submul(acc[3 * B + j].get_mpz_t(), f.get_mpz_t(), mu[A].get_mpz_t());
+          } else {
+            mpz_addmul_ui(acc[3 * A + j].get_mpz_t(), f.get_mpz_t(), mass[B]);
+            mpz_submul_ui(acc[3 * B + j].get_mpz_t(), f.get_mpz_t(), mass[A]);
+          }
         }
       }
     }
@@ -141,12 +155,15 @@ static void run(unsigned k, int n, unsigned hn, unsigned hd, unsigned quiet) {
     emit(c, n);
   std::cout.flush();
 }
-int main() {
+int main(int argc, char **argv) {
+  const bool custom = argc == 2 && std::string(argv[1]) == "--products";
+  if (argc != 1 && !custom)
+    return 2;
   std::ios_base::sync_with_stdio(false);
   std::cin.tie(nullptr);
   unsigned k, hn, hd, q;
   int n;
   while (std::cin >> k >> n >> hn >> hd >> q)
-    run(k, n, hn, hd, q);
+    run(k, n, hn, hd, q, custom);
   return 0;
 }

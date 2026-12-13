@@ -79,6 +79,8 @@ I tested [families of starting points](Families.md) by letting each of the 22 in
 
 I also tested the [seven predictions of time and seven of distance](Predictions.md) as the starting velocities varied together. Lean checked the error bound over a short continuous interval around the original speeds.
 
+I tried [keeping the signs of errors](Transport.md) as the bodies move. That let me check the same sequence of seven passes with much larger changes to all 22 inputs. A second test covered 27 passes.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
