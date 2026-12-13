@@ -101,6 +101,12 @@ For an observation **before** alignment, inspect [the physical motion](../ThreeB
 
 Start with the [motion assumptions](../ThreeBody/FreeMotion.lean#L21) and the [first lineup from initial data](../ThreeBody/InitialLineup.lean#L28). Check the [matrix estimate](../ThreeBody/FreeTrial.lean), the [mass factor](../ThreeBody/TimeFactors.lean#L66), the [strict comparison](../ThreeBody/TimeComparison.lean#L27) and the [example with rational endpoints](../ThreeBody/TimeExample.lean#L34). The check is against a formula that has been transcribed from [Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). Matching that transcription to the paper is a human review step.
 
+## Checking the boundary of the lineup map
+
+The [frontier](../ThreeBody/ClosedLineups.lean#L53) uses the plane of collinear triples. The original starts are triangles. [Adding their limiting positions](../ThreeBody/FlatSources.lean#L84) admits a collinear release with three distinct bodies. [The clock](../ThreeBody/ClosedRelease.lean#L73) is the lifetime of a joint system. [The Newtonian motion stays regular](../ThreeBody/FlatFall.lean#L41) through that time.
+
+Check [how the comparison form is obtained](../ThreeBody/EdgeSupport.lean#L45) before reading the [two-fall comparison](../ThreeBody/SupportClock.lean#L42). [The disk theorem](../ThreeBody/DiskBoundary.lean#L62) identifies the image and its entire frontier. The [three-arc theorem](../ThreeBody/BoundaryArcs.lean#L56) fixes the labels. The [numerical example](LineupBoundary.md#why-the-time-matters) uses an interval implementation of a transverse equation in a different set of coordinates.
+
 ## Checking the expanding triangle
 
 Compare the [starting values](../ThreeBody/GrowingExample.lean#L21) with [the theorem](../ThreeBody/GrowingMotion.lean#L66). Check that [strict growth](../ThreeBody/GrowingMotion.lean#L37) covers each entire interval, including the final instant. Inspect the [acceleration estimate](../ThreeBody/GrowingTube.lean#L65) and [the proof of the lower time bound](../ThreeBody/GrowingOrder.lean#L58). For a separate numerical check, run `python3 checks/verify_expanding.py`. The [step sizes and results](MovingLineup.md#numerical-check) are independent of the proof.

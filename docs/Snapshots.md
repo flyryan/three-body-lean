@@ -1,6 +1,6 @@
 # Can one snapshot tell you how the bodies got there?
 
-[Project](../README.md) · [Known energy](../ThreeBody/InteriorUnique.lean#L67) · [Known time](../ThreeBody/DatedSnapshot.lean#L48) · [At a collision](../ThreeBody/DatedCollision.lean#L47) · [Reproduce the example](../checks/verify_snapshot.py)
+[Project](../README.md) · [Known energy](../ThreeBody/InteriorUnique.lean#L67) · [Known time](../ThreeBody/DatedSnapshot.lean#L48) · [At a collision](../ThreeBody/DatedCollision.lean#L47) · [Limits from flat starts](LineupBoundary.md) · [Reproduce the example](../checks/verify_snapshot.py)
 
 Someone held three bodies still and let them go together. You have one picture taken **before the first time they line up**. It tells you the three labeled positions, including depth and scale. You know the masses and the strength of gravity. You have no velocity measurements.
 

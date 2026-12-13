@@ -47,6 +47,12 @@ Run `python3 checks/verify_expanding.py` with Python 3.10 or newer. This [moving
 
 Run `python3 -B checks/verify_snapshot.py` with Python 3.10 or later. The standard library is sufficient. For the [3–4–5 picture](../docs/Snapshots.md), the program solves once with fixed energy and once with fixed elapsed time. It checks the masses, final coordinates, kinetic energy and agreement after refinement. Use `--svg picture.svg` to draw the two trajectories. The output is numerical. Lean separately proves [existence, uniqueness and bounds for both falls](../ThreeBody/SnapshotExample.lean#L66).
 
+## Starting almost on a line
+
+Run `python3 -B checks/research/verify_brake_map.py` in the environment above. Leave Python assertions enabled. The [boundary example](../docs/LineupBoundary.md#why-the-time-matters) uses the masses 3, 4 and 5. As the initial height decreases from one tenth of the base to one billionth, the test encloses the first zero of a two-by-two determinant. For a flat start this is a transverse focus. The bodies remain collinear throughout.
+
+The [interval routine](src/brake_map.py) checks the sign before the root, a negative derivative on the crossing interval and positive final distances. The test also compares a symmetric case with an alternating series, checks the signs in four separate spatial integrations, exchanges two labels and tries inputs that should fail. Its ordinary chart can return `UnverifiedStep` near a singularity or with too little work. A failed enclosure gives no classification.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

@@ -6,7 +6,7 @@ Three equal masses are in a row. The gaps are both 0.9999. The total energy is c
 
 **No triangle released from rest at this energy can give this spacing at its first lineup.** Changing the velocities at the lineup cannot help. Even a sequence of such falls with final distances tending to these values is impossible.
 
-Moeckel, Montgomery and Venturelli described numerical evidence of a missing region in their [Remark on the Range](https://arxiv.org/pdf/1109.1089#page=2). Lean checks an explicit region that every release misses. It applies to all positive masses. The bound can be conservative. It does not identify the exact boundary of the reachable set.
+Moeckel, Montgomery and Venturelli described numerical evidence of a missing region in their [Remark on the Range](https://arxiv.org/pdf/1109.1089#page=2). Lean checks an explicit region that every release misses. It applies to all positive masses. The bound can be conservative. A [separate proof identifies the boundary](LineupBoundary.md) using the limiting motions from flat starts.
 
 ## The test
 

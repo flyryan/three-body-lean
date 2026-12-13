@@ -33,3 +33,4 @@ public import ThreeBody.AllBinary
 public import ThreeBody.MissingLine
 public import ThreeBody.InteriorUnique
 public import ThreeBody.SnapshotExample
+public import ThreeBody.LineWindow

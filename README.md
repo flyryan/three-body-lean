@@ -12,9 +12,11 @@ What if you just let go? Pick the body opposite the longest side of a triangle w
 
 A single picture can also tell you how the bodies got there. Suppose they started from rest and have yet to line up. Given their masses, their three positions and the time since release, [you can recover their starting positions and every velocity](docs/Snapshots.md). Knowing the total energy in place of the time works too.
 
+Which lineups can you reach by letting go? At a fixed energy, **[three curves mark the boundary](docs/LineupBoundary.md)**, one for each body that can end up in the middle. Every record on these curves can be approached as closely as you like by starting with a thinner and thinner triangle.
+
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 1794 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 1965 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -69,7 +71,7 @@ For masses 1, 2 and 3, the [worked example](ThreeBody/BoxCrossing.lean#L44) star
 
 ### 4. Can we recover a whole fall from one picture?
 
-**Lean checked** · [Two falls to the same triangle](docs/Snapshots.md) · [First lineup](docs/BrakeMap.md) · [Collisions](docs/BinaryLineups.md) · [Impossible lineups](docs/MissingLineups.md)
+**Lean checked** · [Two falls to the same triangle](docs/Snapshots.md) · [First lineup](docs/BrakeMap.md) · [Collisions](docs/BinaryLineups.md) · [Impossible lineups](docs/MissingLineups.md) · [The three boundary curves](docs/LineupBoundary.md)
 
 Three bodies of masses 3, 2 and 1 started from rest. In your picture they form a 3–4–5 triangle. You know which body is which, and they have never lined up. Can you tell how fast each body is moving?
 
@@ -79,6 +81,8 @@ What happens if the picture catches the [first lineup](ThreeBody/FirstContact.le
 
 * **A collision.** Choose which pair meets and how far away the third body is. [Every positive elapsed time works](ThreeBody/DatedCollision.lean#L47), even if all three meet. At fixed negative energy [existence for binary collisions was known](https://arxiv.org/pdf/1109.1089#page=3). Lean checks [uniqueness for each labeled pair](ThreeBody/AllBinary.lean#L62).
 * **Three separate bodies on a line.** Some spacings are [impossible even as limits](ThreeBody/UniformExclusion.lean#L24) at the specified energy. With equal masses, [one example](ThreeBody/MissingLine.lean#L87) passes the usual energy and angular momentum checks yet cannot be the first lineup of any fall from rest at that energy.
+
+Try lowering the top of the starting triangle toward the base. You might expect the wait for a lineup to shrink to zero. **It always tends to a positive time** if the three starting positions stay distinct and converge to a line at the same energy. In [one example](docs/LineupBoundary.md#why-the-time-matters), a body starts 40% of the way along the base and is only 3.31% of the way along it by the limiting time. Lean proves that the [limiting record determines the starting distances](ThreeBody/ClosedLineups.lean#L36). The numbers come from a separate interval calculation.
 
 ### 5. How long can moving bodies avoid a lineup?
 
@@ -160,7 +164,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **455 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1794 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **493 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1965 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -299,7 +303,9 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** Before the first alignment, every eligible triangle at [known energy](ThreeBody/InteriorUnique.lean#L67) or [known elapsed time](ThreeBody/DatedSnapshot.lean#L48) determines all positions and velocities back to release. At fixed energy the [inverse on distances is continuous](ThreeBody/SampleInverse.lean#L39).
 * **Lean checked.** For a fixed [triangle](ThreeBody/TimeEnergy.lean#L24) or [collision](ThreeBody/TimeEnergy.lean#L56), time and energy determine one another continuously. Of all first lineups, [only collisions occur at every positive duration](ThreeBody/DatedCollision.lean#L63). For three distinct points on a line [all sufficiently long times work](ThreeBody/DatedLine.lean#L67).
 * **Numerical check.** The [3–4–5 reconstruction](docs/Snapshots.md#the-same-photograph-two-histories) estimates two starting triangles and replays both falls. [Lean checks](ThreeBody/SnapshotExample.lean#L66) uniqueness and separate bounds for this example.
-* **Draft.** The [proposed description of all reachable lineups](docs/drafts/brake_map.md) uses a linear equation along releases that start on a line.
+* **Lean checked.** The first-lineup map [extends continuously in both directions](ThreeBody/ClosedLineups.lean#L31) to a [closed disk with three points removed](ThreeBody/DiskBoundary.lean#L62). Its [three disjoint boundary curves](ThreeBody/BoundaryArcs.lean#L56) come from flat starts. Every positive spacing ratio [occurs on the boundary](ThreeBody/LineWindow.lean#L54).
+* **Interval check.** For [a nearly flat triangle](docs/LineupBoundary.md#why-the-time-matters) of masses 3, 4 and 5, the [calculation](checks/research/verify_brake_map.py) checks approach to a limiting time from both sides of the line.
+* **Draft.** [Theorem D](docs/drafts/brake_map.md) also treats real analyticity and computes the boundary by a transverse linear equation.
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.
 * **Computer-assisted draft.** An [example with exact fractional starting data](docs/AlmostSymmetric.md#an-example-with-exact-starting-data) starts on a line and then has three unequal sides. The draft bounds the shape’s distance from the isosceles circle by 0.00046°. [Two grids](checks/README.md#checking-the-almost-symmetric-flyby) check the flyby. A separate argument covers the rest of time.
