@@ -16,7 +16,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 2974 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 3166 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -68,6 +68,8 @@ Under Newtonian gravity, **every unequal mass triple** admits [a family of count
 [Lean checks the equal-mass case](ThreeBody/EqualFirst.lean#L76) through the exact instant of alignment. For a single pair of sides, [order is guaranteed before alignment](ThreeBody/OrderingIff.lean#L67) precisely when the two masses at the ends they don’t share are equal.
 
 For masses 1, 2 and 3, the [worked example](ThreeBody/BoxCrossing.lean#L44) starts one billionth of a unit away from a symmetric triangle. Lean puts the crossing strictly between **0.000375 and 0.000548** time units. This [shorter example](docs/SideOrdering.md#a-specific-release) measures how soon the two shorter sides can exchange order.
+
+**One starting angle makes a close pair collide.** Fix the masses and the distance between two of them. Place the third far enough away, at a fixed distance from their center of mass. Release all three from rest. [Exactly one angle](docs/Angles.md#the-unique-collision-angle) makes the pair meet when the three first line up. Either side of that angle puts a different member of the pair in the middle. This holds for all positive masses.
 
 **Two similar starts can put opposite bodies in the middle.** Put two unequal masses one unit apart and a third far away, directly across from their center of mass. Release them. Now repeat with the distant mass equally far from both, keeping its distance from the pair’s center of mass fixed. Once the third mass is sufficiently far away, the heavier member ends up in the middle in the first experiment and the lighter one in the second. As the third body moves farther away, the first gap divided by the second [approaches 49](docs/Angles.md).
 
@@ -167,7 +169,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **667 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **2974 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **715 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **3166 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -312,7 +314,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** On a [boundary curve near a binary collision](docs/ClosePair.md), halving the starting fraction of the span occupied by the close pair reduces its final fraction by a factor approaching 128. The [seventh, eighth and ninth powers](ThreeBody/PairSeries.lean#L46) give the first three terms. After dividing out the leading mass factor, both corrections are independent of the masses. Lean also gives the exact exponents for the [size cutoff and minimum waiting time](ThreeBody/PairExponents.lean#L62).
 * **Interval check.** The [close-pair calculation](checks/verify_close_pair.py) tests 15 cases, down to a final spacing fraction of about $`2.55\times10^{-38}`$. [Two sets of equations](docs/ClosePair.md#numerical-check) agree in three additional cases.
 * **Lean checked.** For [a falling triangle with one distant body](docs/Angles.md), the remaining fraction of the close gap normally falls as the sixth power of the initial separation ratio. [Near a right angle](ThreeBody/TiltCritical.lean#L57) it falls as the eighth power or faster when the starting cosine is proportional to that ratio. The estimates cover [all starting angles at once](ThreeBody/TiltAll.lean#L67). The [time correction](ThreeBody/TiltClock.lean#L37) changes sign with the angle.
-* **Lean checked.** For every sufficiently small starting ratio there is [a direction that produces a collision](ThreeBody/TiltExistence.lean#L53) at first alignment. [Every such direction](ThreeBody/TiltCritical.lean#L44) lies near a right angle by an amount set by the mass difference. For equal pair masses, [only the right angle works](ThreeBody/TiltSymmetry.lean#L80).
+* **Lean checked.** For every sufficiently small starting ratio, [one angle produces a collision](ThreeBody/OrbitUniqueness.lean#L67) at first alignment. It [varies continuously and separates the two possible lineups](ThreeBody/OrbitDecision.lean#L69). For equal pair masses, [only the right angle works](ThreeBody/TiltSymmetry.lean#L80).
+* **Lean checked.** For unequal pair masses, aiming with the first term of the [collision formula](ThreeBody/OrbitCubic.lean#L74) leaves a gap that [shrinks as the twelfth power](ThreeBody/OrbitTwelfth.lean#L58) of the separation ratio. The [examples](docs/Angles.md#how-precisely-can-we-aim) show why the distance matters.
 * **Lean checked.** Two choices of angle [reverse the middle body](ThreeBody/TiltComparison.lean#L37) and give a [limiting gap ratio of 49](ThreeBody/TiltComparison.lean#L76). The [interval calculations](checks/verify_angles.py) compare 18 pairs of triangles. A second set of equations checks the time, gap and middle body for five individual starts.
 * **Interval check.** For [a nearly flat triangle](docs/LineupBoundary.md#why-the-time-matters) of masses 3, 4 and 5, the [calculation](checks/research/verify_brake_map.py) checks approach to a limiting time from both sides of the line.
 * **Draft.** [Theorem D](docs/drafts/brake_map.md) also treats real analyticity and computes the boundary by a transverse linear equation.

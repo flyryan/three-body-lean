@@ -248,9 +248,58 @@ def check_angles():
     print("Fourteen angle checks and four combined reflection and gravity checks.")
 
 
+def cubic_checks():
+    """Resolve two very small misses at exact rational starting cosines."""
+    from verify_close_pair import decimal_box, overlap
+
+    def aim(masses, e, factor):
+        l, m, n = masses
+        asym = F(m - l, l + m)
+        bend = 7 * asym * (6 - asym**2) / 4096
+        return -7 * asym * e / 16 + factor * bend * e**3
+
+    print("Masses, distance, linear gap, cubic gap, linear gap relative to its limit")
+    for masses in ((1, 2, 5), (8, 1, 4), (23, 22, 3)):
+        l, m, n = masses
+        sign = 1 if m > l else -1
+        asym = F(m - l, l + m)
+        bend = 7 * asym * (6 - asym**2) / 4096
+        predicted = (pi(320) * F(15 * n, 16 * (l + m)) * bend).square() / 2
+        for den in (4, 16, 64, 256, 1024, 4096):
+            e = F(1, den)
+            hits = [solve(masses, e, aim(masses, e, w), order=44, bits=320)
+                    for w in (0, 1)]
+            for hit in hits:
+                require(hit.gap.width < hit.gap.lower / 10**14, "Wide tiny-gap enclosure")
+            ratio = (hits[0].gap / e**12) * predicted.reciprocal()
+            print(masses, den, decimal_box(hits[0].gap, 66), decimal_box(hits[1].gap, 66),
+                  decimal_box(ratio, 7))
+            # At four units a leading term alone can even give the wrong side.
+            if den == 4 and masses == (1, 2, 5):
+                require(hits[0].side == sign and hits[1].gap.lower > hits[0].gap.upper,
+                        "Expected the finite-distance countercheck")
+            if den >= 16:
+                require(hits[0].side == -sign and hits[1].side == sign,
+                        "Unexpected middle body at one of the two aims")
+                require(hits[1].gap.upper < hits[0].gap.lower, "Cubic gap did not shrink")
+            if den == 4096:
+                require(inside(ratio, F(1), F(1, 200)), "Linear aim disagrees with limit")
+                for w, ref in enumerate(hits):
+                    fine = solve(masses, e, aim(masses, e, w), order=50, bits=384,
+                                 width=F(1, 32))
+                    require(fine.side == ref.side and overlap(ref.time, fine.time)
+                            and overlap(ref.gap, fine.gap), "Cubic refinement disagrees")
+                for step in (-1, 1):
+                    probe = solve(masses, e, aim(masses, e, 1 + F(step, 100)),
+                                  order=44, bits=320)
+                    require(probe.side == sign * step, "One-percent offsets do not switch")
+    print("Eighteen pairs of aims, six refinements and six one-percent offsets.")
+
+
 def main():
     compare_starts()
     check_angles()
+    cubic_checks()
     compare()
     try:
         solve((1, 1, 5), F(1, 64), 0)

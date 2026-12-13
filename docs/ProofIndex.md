@@ -338,13 +338,16 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Does one estimate cover all starting angles? | [Signed root](../ThreeBody/ObliqueAll.lean#L76) · [Physical statement](../ThreeBody/TiltAll.lean#L41) · [Uniform error](../ThreeBody/TiltAll.lean#L67) |
 | Which body is in the middle? | [Limiting angle](../ThreeBody/TiltOrder.lean#L83) · [Changing angles](../ThreeBody/TiltUniform.lean#L43) |
 | How small is the remaining gap? | [Sixth power](../ThreeBody/TiltClock.lean#L22) · [Eighth power](../ThreeBody/TiltCritical.lean#L57) · [Perpendicular start](../ThreeBody/TiltCritical.lean#L69) |
-| When does the pair collide? | [Necessary angle](../ThreeBody/TiltCritical.lean#L44) · [Existence at each small ratio](../ThreeBody/TiltExistence.lean#L53) · [Uniqueness for equal pair masses](../ThreeBody/TiltSymmetry.lean#L80) |
+| When does the pair collide? | [Existence](../ThreeBody/TiltExistence.lean#L53) · [Uniqueness for all masses](../ThreeBody/OrbitUniqueness.lean#L67) · [Right angle for equal pair masses](../ThreeBody/TiltSymmetry.lean#L80) |
+| Does the collision angle separate the two lineups? | [Continuity](../ThreeBody/OrbitContinuity.lean#L29) · [Test on arbitrary starting triangles](../ThreeBody/OrbitDecision.lean#L69) |
+| How can we compare two falls with unbounded closing speeds? | [Matching gaps](../ThreeBody/ObliqueCommonGap.lean#L23) · [Physical bounds](../ThreeBody/OrbitDistance.lean#L27) · [Agreement](../ThreeBody/OrbitComparison.lean#L34) |
+| What if we aim at the predicted angle? | [Cubic correction](../ThreeBody/OrbitCubic.lean#L74) · [Twelfth power](../ThreeBody/OrbitTwelfth.lean#L22) · [Unequal pair](../ThreeBody/OrbitTwelfth.lean#L58) |
 | Why do two similar triangles give very different outcomes? | [Opposite middle bodies](../ThreeBody/TiltComparison.lean#L37) · [The factor of 49](../ThreeBody/TiltComparison.lean#L76) |
 | Does the third body advance or delay the first alignment? | [Time correction](../ThreeBody/ObliqueAllTime.lean#L80) · [Sign and exceptional angles](../ThreeBody/TiltClock.lean#L37) |
 
 ## Complete axiom audit
 
-These 2974 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 3166 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)

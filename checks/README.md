@@ -77,6 +77,8 @@ The [moving triangle check](verify_angles.py) uses the [planar Levi-Civita equat
 
 It checks 18 matched pairs and repeats six individual cases at smaller steps. Further tests cover very flat triangles, changes of mass order and gravity, and agreement with [a second set of equations](src/brake_map.py) for five cases. Both formulations use the same interval integrator. A separate symmetric test must leave the two zeros unresolved. Assigning either member to the middle there would be an error.
 
+The [collision-angle check](../docs/Angles.md#how-precisely-can-we-aim) compares 18 pairs of starts using the first term and both terms of the formula. At 4,096 units, each pair runs again with smaller steps and higher precision. Moving the cubic correction one percent up or down puts opposite members of the pair in the middle in all three mass examples. The distances in this test are examples. The proof gives no numerical cutoff for the whole family.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

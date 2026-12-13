@@ -35,7 +35,7 @@ Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-re
 
 [The close-pair calculation](ClosePair.md) gives the first three powers of the spacing near the binary end of a boundary curve, and the rates at which the size and time limits change there. Lean checks the equations and the limits. A separate interval calculation checks the predictions for three choices of masses.
 
-For [a falling triangle with one distant body](Angles.md), Lean checks the uniform angle law, the change in alignment time, and the existence of collision-producing directions. Two starts that put different bodies in the middle give a limiting gap ratio of 49.
+For [a falling triangle with one distant body](Angles.md), Lean checks the uniform angle law, the change in alignment time, and the unique angle that produces a collision. I also checked how a small error in that angle leaves a gap that can shrink as the twelfth power of the separation ratio. Two starts that put different bodies in the middle give a limiting gap ratio of 49.
 
 ## Lean proofs
 
