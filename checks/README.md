@@ -156,6 +156,18 @@ lake env lean --run RunImpact.lean single 12 - 96 16 26 | tail -1
 
 The first check should report **6 ordinary starts, 114 input scalars, 6 impact outputs and 132 negative controls**. The `--hits` flag requires a certificate in every case. The `--resolve` flag checks that the starting gap is larger than four times the tolerance and that the answer moved by more than one tolerance. The last command deliberately sets the precision too low. Expect `limit`.
 
+## Crossing a collision
+
+The [crossing proof](../docs/Crossing.md) also checks rounding at the end of a calculation. To test this step on the same six fresh starts, run the following commands after the full-precision test above.
+
+```sh
+lake env lean --run RunImpact.lean short all both 192 960 26 > .local/short.txt
+python checks/series/impact.py --all --hits --resolve .local/short.txt
+wc -c .local/impacts.txt .local/short.txt
+```
+
+Expect the same six successes and 132 negative controls. The `short` mode uses half the error allowance for the solver and the rest for rounding. The output shrinks from 512,383 to 24,248 bytes with Unix line endings. This command tests the final rounding step on direct returns to contact.
+
 ## Many times in one run
 
 [RunWindow.lean](../RunWindow.lean) takes the same first 22 numbers as the [single-time program](#forecasting-from-positions-and-velocities). Next give **the positive tolerance first**, then one or more times. Each input line builds one table. After the filename, supply a step count for each direction, the exponent $`k`$ for a grid with $`2^k`$ subdivisions, and the number of accuracy bits. Smaller values can give `inconclusive`. The interpreter can take several minutes for these examples.

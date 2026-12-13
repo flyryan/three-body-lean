@@ -24,7 +24,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7074 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 7100 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -205,6 +205,8 @@ For several times at once, [run the shared table program](checks/README.md#many-
 
 Take a collision with a known answer. Move a short distance away from it and record the positions and velocities while all three bodies are apart. Now give the solver those data and the time back to contact. **It can recover the impact positions to any positive tolerance.** We proved this for three families of inputs, one for each possible pair, starting on either side of the collision. We [ran all six cases](docs/Impact.md#returning-to-contact) and asked for an error below $`10^{-26}`$. The largest error was below $`1.31\times10^{-36}`$.
 
+We also checked how to [carry the calculation through contact](docs/Crossing.md). One set of tables can answer questions about the approach, the impact and the departure. The error bound includes the uncertainty in the starting point and the rounding of the final answer.
+
 The solver was given the impact time. Finding the time of an unknown collision is still a separate question.
 
 ## What Lean checks in the research drafts
@@ -253,7 +255,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1220 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7074 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1226 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7100 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 

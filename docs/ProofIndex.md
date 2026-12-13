@@ -534,9 +534,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can a stored value change a starting coordinate? | [Same real value](../ThreeBody/SpaceReadPrime.lean#L25) · [Same motion](../ThreeBody/SpaceReadPrime.lean#L69) |
 | How do we know the returned positions are correct? | [General search](../ThreeBody/SpaceReadPrime.lean#L80) · [Contact](../ThreeBody/SpaceReadPrime.lean#L88) |
 
+## 43. Passing through contact with a shared table
+
+[Explanation](Crossing.md) · [All audited steps](AuditCrossing.md) · [Test the rounded answers](../checks/README.md#crossing-a-collision)
+
+| Question | Lean proof |
+| --- | --- |
+| What happens to the error when the clock has a different starting value? | [Shifted queries](../ThreeBody/SpaceSharedShift.lean#L55) · [Moving the center](../ThreeBody/SpaceSharedTravel.lean#L55) · [Return trip](../ThreeBody/SpaceSharedAlong.lean#L65) |
+| Does the trip start with all three bodies apart? | [Error at the starting point](../ThreeBody/SpaceReadTravel.lean#L40) · [Isolation for up to 21 steps](../ThreeBody/SpaceReadTravel.lean#L64) |
+| Are both parts of the calculation counted? | [Preparation and return](../ThreeBody/SpaceReadCross.lean#L51) |
+| Do the rounded positions still meet the tolerance? | [Any successful reading](../ThreeBody/SpaceReadShort.lean#L36) · [Exact impact time](../ThreeBody/SpaceReadShort.lean#L44) · [Fresh Cartesian inputs](../ThreeBody/SpaceReadShort.lean#L51) |
+
 ## Complete axiom audit
 
-These 7074 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7100 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -566,3 +577,4 @@ These 7074 declarations are grouped by their role in the proofs. The [verificati
 * [Guaranteeing a time interval at zero angular momentum](AuditSafety.md)
 * [Reconstructing a collision from ordinary Cartesian starting data](AuditImpact.md)
 * [Finding the impact positions with a bounded search](AuditRecovery.md)
+* [One series table on both sides of a collision](AuditCrossing.md)

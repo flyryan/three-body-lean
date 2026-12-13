@@ -39,6 +39,8 @@ The program used 64 terms, 960 bits of working precision and 480 bits for the co
 
 The numerical checks use exact fractions for the known impact positions and for each returned coordinate. The [reproduction instructions](../checks/README.md#reconstructing-a-collision) include a test that fails if the tolerance would hide the starting gap. See [all the bounded search proofs](AuditRecovery.md).
 
+The [shorter printout](Crossing.md#printing-fewer-digits) uses less than 5% of the space for the same error guarantee. Run [the rounding test](../checks/README.md#crossing-a-collision) to compare them.
+
 ## What the proof covers
 
 For each of these three [examples](../ThreeBody/SpaceReadModels.lean#L19), any rational $`u`$ with $`0<|u|\le 1/2`$ gives an ordinary start. The [unlimited solver](../ThreeBody/SpaceReadOffset.lean#L70) returns positions within the requested distance at the exact time of impact. A [limited search](../ThreeBody/SpaceReadOffset.lean#L76) has the same guarantee whenever it returns an answer.
