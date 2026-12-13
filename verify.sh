@@ -21,9 +21,27 @@ printf '%s\n' "$audit"
 # Pin the name and exact axiom set for every declaration.
 expected="$(grep -c '^#print axioms ' Audit.lean)"
 test "$expected" -gt 0
-reports="$(awk '/^#print axioms / {
-  deps = $3 == "Seven.Cube.separation" ? "propext" : "propext, Classical.choice, Quot.sound"
-  printf "%cThreeBody.%s%c depends on axioms: [%s]\n", 39, $3, 39, deps
+reports="$(awk 'BEGIN {
+  smaller["Crossings.normal_reached"] = ""
+  smaller["Matching.glue"] = "Quot.sound"
+  smaller["Seven.Cube.separation"] = "propext"
+  smaller["Crossings.normal_unique"] = "propext"
+  smaller["Crossings.letter"] = "propext"
+  smaller["Crossings.empty_block"] = "propext"
+  smaller["Crossings.middle"] = "propext"
+  smaller["Crossings.Passage.exact_record"] = "propext"
+  smaller["Crossings.Passage.across"] = "propext"
+  smaller["Crossings.repeat_record"] = "propext"
+  smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
+  smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
+  smaller["Matching.fixed_iff"] = "propext, Quot.sound"
+}
+/^#print axioms / {
+  deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"
+  if (deps == "")
+    printf "%cThreeBody.%s%c does not depend on any axioms\n", 39, $3, 39
+  else
+    printf "%cThreeBody.%s%c depends on axioms: [%s]\n", 39, $3, 39, deps
 }' Audit.lean)"
 if [ "$audit" != "$reports" ]; then
   echo 'Unexpected axiom report. Inspect Audit.lean and the output above.' >&2

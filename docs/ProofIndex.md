@@ -110,9 +110,24 @@ The [measurement guide](Measurements.md) separates the exact derivatives along a
 | What if a pair of readings is missing or one reading is bad? | [`Recovery.AllSelections.two_missing`](../ThreeBody/ReadingErrors.lean#L61), [`Recovery.AllSelections.one_bad`](../ThreeBody/ReadingErrors.lean#L67), [`Recovery.small_box`](../ThreeBody/ReadingErrors.lean#L83) |
 | When would two errors allow multiple explanations? | [`Recovery.ambiguous`](../ThreeBody/ReadingErrors.lean#L94) |
 
+## 8. The change from three launches to one
+
+[Guide and scope](CollisionCounts.md) · [Technical argument](drafts/first_lobe.md)
+
+* [Peak and curvature](../ThreeBody/Peak.lean) and [changes with energy](../ThreeBody/HeightWindow.lean) lead to the [count for the return window](../ThreeBody/LobeCount.lean).
+* The [physical correspondence](../ThreeBody/LaunchCount.lean) is a hypothesis. Its three parts are soundness, completeness and distinctness of the indirect velocities.
+* [Whole-window error](../ThreeBody/TurnError.lean), [tangent bounds](../ThreeBody/TangentBounds.lean) and [changes of log radius](../ThreeBody/LogRadius.lean) imply an [error bound for three samples](../ThreeBody/ThreeReadings.lean). See the [exact rational endpoints](../ThreeBody/CriticalInterval.lean) and the [application to a base-one triangle](../ThreeBody/LowTriangle.lean).
+
+## 9. Repeated crossings and joining passages
+
+[Guide and scope](PeriodicMotion.md) · [Technical argument](drafts/zero_momentum_words.md)
+
+* [Adjacent pair cancellation](../ThreeBody/Cancellation.lean) and [the block formula](../ThreeBody/PassageWords.lean) apply to arbitrary finite strings. They are independent of any claim about orbits.
+* The [uniform contraction theorem](../ThreeBody/Simultaneous.lean) gives a [match of neighboring passages](../ThreeBody/BlockMatching.lean) given [bounds on their derivatives and images](../ThreeBody/PassageBalls.lean). [Assembling the complete record](../ThreeBody/JoinedPassages.lean) requires a realization of the individual passages.
+
 ## Complete axiom audit
 
-These 254 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 308 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -535,3 +550,75 @@ These 254 declarations are grouped by their role in the proofs. The [verificatio
 * [`Seven.Cube.entries`](../ThreeBody/SevenCube.lean#L123)
 * [`Seven.Cube.separation`](../ThreeBody/SevenCube.lean#L128)
 * [`Seven.Cube.table`](../ThreeBody/SevenCube.lean#L139)
+
+### The maximum and number of crossings
+
+* [`Lobe.of_curvature`](../ThreeBody/Peak.lean#L31)
+* [`Lobe.Peak.count`](../ThreeBody/Peak.lean#L104)
+* [`Lobe.Peak.bracket`](../ThreeBody/Peak.lean#L117)
+* [`Lobe.Bounds.drop`](../ThreeBody/HeightWindow.lean#L88)
+* [`Lobe.Bounds.decreases`](../ThreeBody/HeightWindow.lean#L96)
+* [`Lobe.Bounds.cont`](../ThreeBody/HeightWindow.lean#L100)
+* [`Lobe.Bounds.crossing`](../ThreeBody/HeightWindow.lean#L117)
+* [`Lobe.Bounds.counts`](../ThreeBody/LobeCount.lean#L47)
+* [`Lobe.Bounds.critical`](../ThreeBody/LobeCount.lean#L67)
+* [`Lobe.Bounds.earlier`](../ThreeBody/LobeCount.lean#L78)
+
+### The direct velocity and the remaining launch correspondence
+
+* [`Lobe.one_direct`](../ThreeBody/LaunchCount.lean#L44)
+* [`Lobe.Correspondence.add_one`](../ThreeBody/LaunchCount.lean#L56)
+* [`Lobe.Correspondence.diagram`](../ThreeBody/LaunchCount.lean#L85)
+* [`Lobe.Correspondence.above`](../ThreeBody/LaunchCount.lean#L98)
+
+### From numerical readings to a rigorous error bound
+
+* [`Lobe.Bounds.turn_error`](../ThreeBody/TurnError.lean#L22)
+* [`Lobe.Bounds.three_readings`](../ThreeBody/TurnError.lean#L67)
+* [`Lobe.Clock.width`](../ThreeBody/TurnError.lean#L98)
+* [`Lobe.Bounds.parabola`](../ThreeBody/TangentBounds.lean#L73)
+* [`Lobe.Bounds.height_from_slope`](../ThreeBody/TangentBounds.lean#L87)
+* [`Lobe.LogRadius.fast`](../ThreeBody/LogRadius.lean#L33)
+* [`Lobe.LogRadius.step`](../ThreeBody/LogRadius.lean#L54)
+* [`Lobe.Shots.slope`](../ThreeBody/ThreeReadings.lean#L43)
+* [`Lobe.Shots.residual`](../ThreeBody/ThreeReadings.lean#L60)
+
+### The transition energy and the physical example
+
+* [`Lobe.endpoints`](../ThreeBody/CriticalInterval.lean#L23)
+* [`Lobe.narrower`](../ThreeBody/CriticalInterval.lean#L27)
+* [`Lobe.signs`](../ThreeBody/CriticalInterval.lean#L44)
+* [`Lobe.encloses`](../ThreeBody/CriticalInterval.lean#L65)
+* [`Lobe.bracketed_count`](../ThreeBody/CriticalInterval.lean#L82)
+* [`Lobe.physical_radius`](../ThreeBody/LowTriangle.lean#L27)
+* [`Lobe.example_direct`](../ThreeBody/LowTriangle.lean#L59)
+* [`Lobe.height_transition`](../ThreeBody/LowTriangle.lean#L66)
+* [`Lobe.example_count`](../ThreeBody/LowTriangle.lean#L78)
+* [`Lobe.concrete_counts`](../ThreeBody/LowTriangle.lean#L89)
+
+### Crossing records with arbitrary repetitions
+
+* [`Crossings.Erases.parity`](../ThreeBody/Cancellation.lean#L79)
+* [`Crossings.normal_reached`](../ThreeBody/Cancellation.lean#L138)
+* [`Crossings.normal_unique`](../ThreeBody/Cancellation.lean#L163)
+* [`Crossings.letter`](../ThreeBody/PassageWords.lean#L31)
+* [`Crossings.empty_block`](../ThreeBody/PassageWords.lean#L24)
+* [`Crossings.middle`](../ThreeBody/PassageWords.lean#L37)
+* [`Crossings.Passage.exact_record`](../ThreeBody/PassageWords.lean#L71)
+* [`Crossings.Passage.same_hemisphere`](../ThreeBody/PassageWords.lean#L75)
+* [`Crossings.Passage.across`](../ThreeBody/PassageWords.lean#L67)
+* [`Crossings.repeat_record`](../ThreeBody/PassageWords.lean#L83)
+
+### Matching the local passages on finite or infinite lists
+
+* [`Matching.Uniform.solve`](../ThreeBody/Simultaneous.lean#L72)
+* [`Matching.Uniform.error`](../ThreeBody/Simultaneous.lean#L88)
+* [`Matching.fixed_iff`](../ThreeBody/BlockMatching.lean#L36)
+* [`Matching.close`](../ThreeBody/BlockMatching.lean#L71)
+* [`Matching.approach`](../ThreeBody/BlockMatching.lean#L76)
+* [`Matching.locality`](../ThreeBody/BlockMatching.lean#L83)
+* [`Matching.LocalRule.small`](../ThreeBody/PassageBalls.lean#L50)
+* [`Matching.LocalRule.simultaneous`](../ThreeBody/PassageBalls.lean#L58)
+* [`Matching.periodic`](../ThreeBody/JoinedPassages.lean#L43)
+* [`Matching.glue`](../ThreeBody/JoinedPassages.lean#L27)
+* [`Matching.realize`](../ThreeBody/JoinedPassages.lean#L62)

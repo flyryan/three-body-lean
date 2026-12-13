@@ -14,6 +14,14 @@ Two questions about the list give different research problems. Do we need every 
 
 Two programs check the same connecting motion in different coordinates. [One](../checks/research/verify_zero_spin.py) works with shape variables on the limiting surface for collapse. [The other](../checks/research/audit_zero_spin.py) uses physical relative coordinates and a separate error calculation. The remaining mathematical question is whether the construction can join these passages into every required closed orbit, with positive distances between the bodies throughout.
 
+## What Lean proves
+
+**Cancellation.** The [block formula](../ThreeBody/PassageWords.lean#L31) works for every number of repetitions. For any finite linear record, [all complete sequences of pair deletions give the same answer](../ThreeBody/Cancellation.lean#L163). Joining blocks preserves that answer [even within a larger list](../ThreeBody/PassageWords.lean#L67). On a closed loop you still have to choose where to start reading.
+
+**Matching.** A passage tells us how two parts of the starting and ending state are related. Adjacent passages must agree on the entire shared state. The [formal matching proof](../ThreeBody/PassageBalls.lean#L58) assumes each passage stays in the chosen parameter balls and the size of its derivative is at most one third there. It finds a unique simultaneous match for a cycle of any length or for a list extending indefinitely in both directions. [After n iterations](../ThreeBody/BlockMatching.lean#L76), the error is at most the diameter of the domain divided by 3 to the power n.
+
+**Remaining step.** The [assembly theorem](../ThreeBody/JoinedPassages.lean#L62) requires a genuine passage for each permitted choice of its endpoint data. Neither the algebra of crossing lists nor the matching theorem establishes those passages in the Newtonian system. The numerical checks concern a particular connection used to construct them.
+
 ## Three related claims
 
 | What is prescribed? | What the draft proposes |

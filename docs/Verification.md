@@ -39,9 +39,13 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). The finite integer statement `Seven.Cube.separation` uses only `propext`. The other audited statements use all three. The script checks the full axiom report for each named declaration, then compares the names with the [complete index](ProofIndex.md#complete-axiom-audit). Any discrepancy fails the run.
+Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration, then compares the names with the [complete index](ProofIndex.md#complete-axiom-audit). Any discrepancy fails the run.
 
 Axiom checks cannot tell whether the statement being proved is the one a mathematician intended. Read the definitions and the theorem together. In particular, inspect what is quantified universally and which conditions are supplied as hypotheses.
+
+## Inspecting the partial proofs
+
+The [collapse diagram](ProofIndex.md#8-the-change-from-three-launches-to-one) has three main inputs. Read [the physical correspondence](../ThreeBody/LaunchCount.lean#L31), [analytic bounds](../ThreeBody/HeightWindow.lean) and [sample assumptions](../ThreeBody/ThreeReadings.lean) before the conclusion. The [periodic motion proof](ProofIndex.md#9-repeated-crossings-and-joining-passages) separates the unconditional statement about words from the conditional existence of matched passages.
 
 ## Inspecting the shape result
 

@@ -32,6 +32,27 @@ This picture only counts crossings near that peak. The [technical argument](draf
 * **The calculation checks inequalities.** The [verifier](../checks/research/verify_first_lobe.py) runs with two sets of step sizes and precisions. Both give the same narrow interval for the transition. It also rejects a deliberately displaced set of samples. A second mesh shares code with the first.
 * **The full count is a research draft.** It relies on the connection between Newton’s equations, the height graph and the exhaustive list of possibilities. The [extension to nearby unequal masses and scalene triangles](drafts/first_lobe.md#persistence-with-changes-of-masses-and-shape) gives no explicit radius for the neighborhood.
 
+## The conditional proof in Lean
+
+[Lean counts the physical velocity triples](../ThreeBody/LowTriangle.lean#L78) and [checks both example rows](../ThreeBody/LowTriangle.lean#L89) once three inputs have been supplied.
+
+1. [Derivative bounds](../ThreeBody/HeightWindow.lean) on the whole time and energy window. Lean proves there is a unique peak, controls how far it moves down with energy and counts both crossings without counting a merger twice.
+2. [Three readings](../ThreeBody/ThreeReadings.lean) on one profile, with a [relation between elapsed time and log radius](../ThreeBody/LogRadius.lean). The program checks numerical bounds on the readings. Relating its arithmetic to the exact flow is a separate step.
+3. [A correspondence with the indirect launches](../ThreeBody/LaunchCount.lean#L31). Each root must give a genuine indirect launch, each indirect launch must occur, and two different roots must give different velocities. Only this last step connects the extra solutions to the complete set of physical paths.
+
+### Why the interval is narrower
+
+The two outer readings are both below the middle reading. A first estimate uses the total time between the outer readings to bound how much higher the curve could rise between them. The [second estimate](../ThreeBody/TangentBounds.lean) keeps the two time gaps separate. The drops on each side limit the slope at the middle reading, which in turn limits how much higher the peak can be.
+
+The original outward-rounded interval has width 29 divided by 10 to the power 72. The [new interval](../ThreeBody/CriticalInterval.lean#L27) has width 32 divided by 10 to the power 74. It is over 90 times narrower, **conditional on the profile, clock and sample bounds**. The numerical calculation and the proof share their input data. This comparison measures precision, not independent confirmation of the dynamics.
+
+The [exact endpoints](../ThreeBody/CriticalInterval.lean) use denominator 10 to the power 74. Divide each of these integers by that denominator.
+
+```text
+5126394983418244385962783945791578320491531457584599612966368995374155953
+5126394983418244385962783945791578320491531457584599612966368995374155985
+```
+
 ## What about a different triangle?
 
 For every fixed noncollinear triangle the drafts propose dividing all nonnegative energies into finitely many intervals and individual exceptional energies. On each open interval the number of collapse velocities stays constant. Exceptional energies require their own analysis.

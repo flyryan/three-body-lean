@@ -103,6 +103,18 @@ def audit():
     print("Rational barriers and characteristic derivatives checked.")
 
 
+def check_readings(rows):
+    """Check the outward-rounded inputs to ThreeBody.Lobe.Shots."""
+    (xa, sa), (xb, sb), (xc, sc) = rows
+    y, _ = l.target(l.H_EXAMPLE, sb.bits)
+    for step in (xa - xb, xb - xc):
+        assert step.lower > 0 and step.upper < F(164, 10**39)
+    for outside in (sa, sc):
+        assert (sb - outside).lower > F(129, 10**77)
+    assert -F(1, 10**82) < (sb - y).lower <= (sb - y).upper < F(1, 10**82)
+    print("Three height and log-radius readings satisfy the Lean input bounds.")
+
+
 def main(refine=False):
     audit()
     verify_sector.audit()
@@ -133,6 +145,7 @@ def main(refine=False):
             else:
                 raise AssertionError("Bound outside scope")
         z, rows, width = l.close_up(theorem, chart)
+        check_readings(rows)
         a = F(".0512639498341824438596278394579157832049153145758459961296636899537415")
         l.bound(z, a, a + F(1, 10**70))
         assert z.width < F(3, 10**71) and width < F(5, 10**37)

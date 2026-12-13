@@ -292,6 +292,10 @@ def certify(mesh=0):
                         bound(row[2], -F(".16"), -F(".04"))
                     continue
                 bound(row[0], F(".14"), F(".16"))
+                # Lower bound in LogRadius.fast. Use a strict inequality
+                # on the entire measured window, not nominal states.
+                if row[3].lower <= F("2.44"):
+                    raise UnverifiedStep("Radial speed below the required margin")
                 # The jet variable has dell/dz=1/64.
                 bound(row[13] * 64, F("4.2"), F("6.5"))
                 st, sk, jtt, jtk, jkk = implicit(row)

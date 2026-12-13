@@ -78,6 +78,7 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 * [CH · Probabilities for one observation](phase_law.md) — Approximating the distribution of positions and velocities at a specified instant.
 * [CI · What is the chance of ever entering a region during a time interval?](visit_law.md) — Visit probabilities and the order of encounters.
 * [CJ · A hard counting problem in a short time interval](visit_counting.md) — Why computing the chance of a visit can require much more work than a single observation.
+* [CK · An exact experiment with 36 observations](clock_experiment.md) — Using a fast pair and a distant body to count the solutions to a logical test.
 
 ## Exact lineups and close approaches
 

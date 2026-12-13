@@ -8,3 +8,5 @@ public import ThreeBody.SevenOutput
 public import ThreeBody.TraceLaunch
 public import ThreeBody.ReadingErrors
 public import ThreeBody.SevenCube
+public import ThreeBody.LowTriangle
+public import ThreeBody.JoinedPassages

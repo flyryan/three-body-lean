@@ -56,7 +56,7 @@ python checks/research/verify_first_lobe.py \
   --refine
 ```
 
-The [energy example](../docs/CollisionCounts.md) uses a triangle of height 0.133. Look for **Deliberately shifted samples rejected** and two lines giving the energy bracket. Divide each printed endpoint by 10 to the power 72. On both meshes the resulting interval lies strictly between 0.05126394983418244 and 0.05126394983418245. The [verifier](research/verify_first_lobe.py) checks bounds over a region and then uses three closely spaced trajectories. The [argument excluding all remaining trajectories](../docs/drafts/first_lobe.md) needs mathematical review.
+The [energy example](../docs/CollisionCounts.md) uses a triangle of height 0.133. Look for **Deliberately shifted samples rejected** and two lines giving the energy bracket. Divide each printed endpoint by 10 to the power 72. On both meshes the resulting interval lies strictly between 0.05126394983418244 and 0.05126394983418245. The [verifier](research/verify_first_lobe.py) checks bounds over a region and then uses three closely spaced trajectories. On both runs, look for **Three height and log-radius readings satisfy the Lean input bounds.** These comparisons feed the [sharper conditional estimate](../docs/CollisionCounts.md#why-the-interval-is-narrower). The program prints the original, wider bracket. The [argument excluding all remaining trajectories](../docs/drafts/first_lobe.md) needs mathematical review.
 
 ## Orbits and lineups
 
@@ -78,6 +78,14 @@ Run these separately if you only want one comparison. The final command is much 
 * [Minimum separation](research/verify_word_boxes.py). The program rebuilds a table from [nine starting guesses per system](research/word_seeds.json). It checks 4,374 overlapping windows per mass choice and mesh. Both the primary and refined runs must pass for each system.
 
 The [periodic motion guide](../docs/PeriodicMotion.md) separates these calculations from the arguments about arbitrarily long sequences. Keep assertions enabled throughout.
+
+## The observation clock
+
+```sh
+python checks/research/verify_observation_clock.py
+```
+
+The [experiment](../docs/drafts/clock_experiment.md) combines 36 observation times into a question about ever visiting a region. The program should report 194,677 phase comparisons, nine assignments out of 32, and 64 formula controls. It also checks a single observation with two different initial distributions. Two separate step sizes test the beginning of the orbit in Cartesian coordinates. The later phase estimates use the written argument.
 
 ## Checking prescribed lineups
 
