@@ -99,6 +99,10 @@ Start with [the definition of the target](../ThreeBody/SpatialHours.lean#L54) an
 
 Read [the guarantee](../ThreeBody/SpatialFiniteAnswer.lean#L61) together with [the meaning of a successful answer](../ThreeBody/SpatialFiniteAnswer.lean#L43). [The work bound](../ThreeBody/SpatialTotalTerms.lean#L49) counts the coefficients for both ends of every candidate interval. The [test on one example](../checks/README.md#evaluating-the-position-budget) evaluates the formulas separately from Lean.
 
+## Checking the shared position table
+
+The [window theorem](../ThreeBody/SpaceSharedFast.lean#L62) quantifies over drivers that satisfy the stated error conditions. The [rational construction](../ThreeBody/SpaceSharedAll.lean#L50) supplies such a driver. Follow the [uncertain comparison](../ThreeBody/SpaceSharedSign.lean#L25) through the [two levels of bisection](../ThreeBody/SpaceSharedFour.lean#L25) to the [final error test](../ThreeBody/SpaceSharedWindow.lean#L29). In the [operation count](../ThreeBody/SpaceArithCircuitPrice.lean#L60), check the hypothesis on the instruction counts and the distinction between a precision attempt and an accepted result. The [reproduction guide](../checks/README.md#reusing-the-series) gives the numerical comparison.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

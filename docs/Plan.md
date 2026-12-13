@@ -54,6 +54,8 @@ Intervals that leave the allowed range $`[-1/2,1/2]`$ can be skipped. The guaran
 
 ## Counting the terms
 
+The count here covers an exhaustive search. [Reusing the series](Reuse.md) reduces the coefficient budget and covers all times in the same window.
+
 For $`m`$ half steps and one final step, let
 
 ```math

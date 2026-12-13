@@ -4,7 +4,7 @@
 
 A **definition** spells out which motions or paths count. A **theorem** proves a claim about them. The first links in each section lead to the definitions, followed by the results. Each link opens the declaration itself. Its surrounding section supplies any shared variables and assumptions.
 
-The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The full library also contains supporting lemmas. The [script](../verify.sh) compiles them and separately replays all local modules. None of those checks establishes priority or equivalence to an informal statement in a paper.
+The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
 ## 1. Direct collapse
 
@@ -478,9 +478,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can the answer include the center of mass? | [Translation error](../ThreeBody/SpatialAbsolute.lean#L56) · [Combined error](../ThreeBody/SpatialCartesian.lean#L43) |
 | Does the automatic program cover the seven-pass data? | [Time 12 to one millionth](../ThreeBody/SpatialSevenProgram.lean#L64) · [A whole family of starting velocities](../ThreeBody/SpatialSevenProgram.lean#L52) |
 
+## 38. Many times from one calculation
+
+[The guarantee](Reuse.md) · [All audited steps](AuditReuse.md) · [Reproduce the counts](../checks/README.md#reusing-the-series)
+
+| Question | Lean proof |
+| --- | --- |
+| How many times can one table answer? | [All times in a window](../ThreeBody/SpaceSharedFast.lean#L62) · [The seven-pass example](../ThreeBody/SpaceSharedFast.lean#L73) · [Executable from rational data](../ThreeBody/SpaceSharedAll.lean#L50) |
+| Why are four intervals enough? | [Uncertain comparisons](../ThreeBody/SpaceSharedCut.lean#L76) · [Four candidates](../ThreeBody/SpaceSharedFour.lean#L69) · [One must work](../ThreeBody/SpaceSharedWindow.lean#L33) |
+| What if I try a smaller table? | [Correctness for any successful query](../ThreeBody/SpaceSharedCartesian.lean#L62) |
+| What does the count measure? | [Term budgets](../ThreeBody/SpaceSharedCount.lean#L28) · [Comparisons](../ThreeBody/SpaceSharedQuery.lean#L37) · [Scalar recurrence](../ThreeBody/SpaceArithCircuitPrice.lean#L60) |
+
 ## Complete axiom audit
 
-These 6704 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 6857 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -505,3 +516,4 @@ These 6704 declarations are grouped by their role in the proofs. The [verificati
 * [Certified coefficients and position search from transformed inputs](AuditDyadic.md)
 * [A position program from masses, positions, velocities and a time](AuditCartesian.md)
 * [The position program on the seven-pass input and supporting lemmas](AuditCoverage.md)
+* [Reusing one calculation for many time queries](AuditReuse.md)

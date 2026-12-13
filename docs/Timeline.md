@@ -57,6 +57,8 @@ I then [ran the whole search from four transformed starting states](Dyadic.md). 
 
 I connected the [physical starting data to the final positions](Cartesian.md). The Lean program returned the same fractions in both search modes. An independent check based on Newton’s equations passed for each of the 36 position vectors. I also checked in Lean that the program [will finish at time 12 for the seven-pass input](Cartesian.md#the-seven-pass-input).
 
+I checked that a [single table of coefficients](Reuse.md) can answer any number of time queries in a chosen interval. On the seven-pass input, each query takes 19,651 comparisons to narrow the choice to four intervals. The guaranteed table is still far too large to build.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

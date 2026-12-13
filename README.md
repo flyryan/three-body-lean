@@ -24,7 +24,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 6704 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 6857 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -181,6 +181,8 @@ For the [seven-pass example](docs/Seven.md), twelve ordinary time units give an 
 
 For example, ask where the bodies are at time 12 within one millionth of a distance unit. The [bound on the number of steps](docs/Plan.md#what-happens-on-the-seven-pass-input) has **4,682 digits**. The guarantee applies even at a collision. It leaves a large gap between knowing a search will succeed and predicting how long it will actually take.
 
+For a whole sequence of times, we can [reuse one table of series coefficients](docs/Reuse.md). In the seven-pass example, once that table is built, **19,651 clock comparisons narrow each search to four intervals**. The same table would cover every instant from −12 to 12. Its guaranteed size still rules out building it in practice.
+
 ### 13. Can we run the proof on ordinary starting data?
 
 **Lean checked** · [What the program guarantees](docs/Cartesian.md) · [Rational inputs](ThreeBody/SpatialInputProgram.lean#L59) · [Computable inputs](ThreeBody/SpatialFullReturn.lean#L18) · [Run it](checks/README.md#forecasting-from-positions-and-velocities)
@@ -222,7 +224,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. The [executable calculation](docs/Cartesian.md) now starts from the physical inputs. Three questions remain central.
 
 1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
-2. **How much work will a reliable forecast take?** We can [bound the error over a given number of steps](docs/Steps.md). With nonzero angular momentum, we can [bound the work in series terms for a single position query](docs/Plan.md). That estimate can be astronomically large. The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
+2. **How much work will a reliable forecast take?** We can [bound the error over a given number of steps](docs/Steps.md). With nonzero angular momentum, we can bound the series terms for [one time](docs/Plan.md) or [an entire time window](docs/Reuse.md). Both estimates can be astronomically large. The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
 The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
@@ -239,7 +241,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1149 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **6704 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1179 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **6857 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -295,6 +297,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Reproduced calculation.** In the [adaptive search](checks/README.md#checking-a-rational-forecast) all 12 times were found without reference intervals. The programs also checked 1,755 interpolation weights and rejected 72 deliberately spoiled tests.
 * **Lean checked.** A nonzero component of angular momentum gives a [lower bound on the size of the whole system](ThreeBody/SpatialHorizonFloor.lean#L43) over a chosen interval. A [bound on the solver’s clock](docs/Horizon.md) follows, with no information about the number or order of encounters.
 * **Lean checked.** From the same data, [one finite search](ThreeBody/SpatialFiniteAnswer.lean#L61) gets all three positions to any requested accuracy. At least one interval works for [all permitted roundings](docs/Plan.md). This includes [the exact seven-pass input](ThreeBody/SpatialSevenForecast.lean#L53).
+* **Lean checked.** A [single table for many queries](ThreeBody/SpaceSharedAll.lean#L50) works on any prescribed finite time window at nonzero angular momentum. A search with uncertain clock readings [keeps just four candidates](ThreeBody/SpaceSharedFour.lean#L69).
 * **Reproduced calculation.** The [position budget](checks/README.md#evaluating-the-position-budget) and the [twelve-unit time bound](checks/README.md#bounding-the-second-clock) for the seven-pass input use no computed trajectory.
 * **Lean checked.** [Moving the center repeatedly](docs/Steps.md) keeps the error below a chosen limit. The proof covers roundoff at the start and after every step, including steps across a collision.
 * **Reproduced calculation.** Two ways to compute the series [agree on 160 steps](checks/README.md#moving-the-center). In three trials from ordinary starts, the position bounds at step 10 include the exact two-body collision.
