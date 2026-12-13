@@ -98,7 +98,7 @@ The [equilateral guide](RadialLaunches.md) connects the [shape comparison](../Th
 
 ## Inspecting tests on starting velocities
 
-After the build, `lake env lean --run RunLaunch.lean` runs the [exact examples](ExactLaunch.md). Compare the [input types](../ThreeBody/ExactGeometry.lean) and [meaning of each answer](../ThreeBody/ExactLaunch.lean#L58) with the [Newtonian definitions](StartingData.md#which-motions-count). The [examples checked by kernel reduction](../ThreeBody/ExactExamples.lean) do not depend on the command-line interface.
+After the build, `lake env lean --run RunLaunch.lean` runs the [exact examples](ExactLaunch.md). Compare the [input types](../ThreeBody/ExactGeometry.lean) and [meaning of each answer](../ThreeBody/ExactLaunch.lean#L58) with the [Newtonian definitions](StartingData.md#which-motions-count). The [energy examples](../ThreeBody/ExactExamples.lean) and [turning examples](../ThreeBody/TurnExamples.lean) use kernel reduction independently of the command-line interface. The [combined test](../ThreeBody/Assess.lean#L16) includes the [stronger speed comparison](../ThreeBody/RefinedLaunch.lean#L50) and all six orientations of the [side test](Turning.md).
 
 Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions and [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84) for a two-way test on the given launch. The [proof guide](StartingData.md) describes where the argument uses continuity across earlier collisions. The test in [`Sundman.EventuallyCollides.test`](../ThreeBody/Equilateral.lean#L27) gives necessary conditions for a wider range of starting triangles.
 
@@ -110,7 +110,7 @@ Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions 
 | Time bounds and the exact zero-energy case | [CollapseClock](../ThreeBody/CollapseClock.lean), [ParabolicClock](../ThreeBody/ParabolicClock.lean) |
 | Examples with rounded inputs, exact velocities and independent perturbations | [SevenVelocity](../ThreeBody/SevenVelocity.lean), [Scalene](../ThreeBody/Scalene.lean), [UnitTriangle](../ThreeBody/UnitTriangle.lean), [SevenNeighborhood](../ThreeBody/SevenNeighborhood.lean) |
 
-For a changing triangle, [start with the shape test](ShapeRate.md). Check the [change of coordinates](../ThreeBody/ShapeGain.lean#L48), [sign](../ThreeBody/RoundFall.lean#L66), [velocity bound](../ThreeBody/ShapeLaunch.lean#L62), [comparison at two times](../ThreeBody/ShapeDecay.lean#L84) and [limiting shape](../ThreeBody/ShapeLimit.lean#L97). The [unequal-mass example](../ThreeBody/SlowTriangle.lean#L94) gives exact inputs where the sign is right and the speed is too low.
+For a changing triangle, [start with the shape test](ShapeRate.md). Check the [change of coordinates](../ThreeBody/ShapeGain.lean#L48), [sign](../ThreeBody/RoundFall.lean#L66), [velocity bound](../ThreeBody/ShapeLaunch.lean#L71), [comparison at two times](../ThreeBody/ShapeDecay.lean#L84) and [limiting shape](../ThreeBody/ShapeLimit.lean#L97). The [unequal-mass example](../ThreeBody/SlowTriangle.lean#L94) gives exact inputs where the sign is right and the speed is too low.
 
 ## Checking the seven-pass calculation
 

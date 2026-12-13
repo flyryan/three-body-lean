@@ -21,10 +21,11 @@ lemma Flight.drift_limit {ι : Type*} [Fintype ι] {P : Path E} {D : Euler ι}
   have hc := H.pair_left (tendsto_const_nhds (x := u)) (tendsto_const_nhds (x := v))
   exact (H.radial_left.const_mul _).sub (hi.mul hc)
 
-theorem Fall.shape_bound (H : Fall M T q v) (hl : 1 ≤ L)
+theorem Fall.shape_bound_at {a ρ : ℝ} (H : Fall M T q v) (hl : 1 ≤ L)
     (hb : 2*M.energyOf (q 0) (v 0)*√(M.spread (q 0)) ≤ (L-1)*kappa M)
+    (ha₀ : a ≤ score (q 0)) (hρ : 0 < ρ) (hcost : cost L ρ ≤ multiplier a)
     (ht : t ∈ Ico 0 T) :
-    coeff M.light L*(1-score (q t))*M.inward (q t) (v t) ≤ M.shapeRate (q t) (v t) := by
+    M.light*ρ*(1-score (q t))*M.inward (q t) (v t) ≤ M.shapeRate (q t) (v t) := by
   obtain ⟨F,h⟩ := M.exists_euler
   obtain ⟨Z,hz,he⟩ := (H.rank 0 (left_mem_Ico.mpr H.time)).equilateral_exists
   let P := Fall.outward F T q v
@@ -33,14 +34,14 @@ theorem Fall.shape_bound (H : Fall M T q v) (hl : 1 ≤ L)
   let j := Uniform.d12 Z
   have G : Flight F.frame T P := H.flight h
   have aux (r : ℝ) (hr : r ∈ Ioc 0 T) :
-      coeff M.light L*Fall.missing T q r*P.radial r ≤ P.drift u w r/j := by
+      M.light*ρ*Fall.missing T q r*P.radial r ≤ P.drift u w r/j := by
     rcases hr.2.eq_or_lt with rfl|h'
     · apply le_of_tendsto_of_tendsto
         ((H.missing_end.const_mul _).mul G.radial_left)
         ((G.drift_limit u w).div_const j)
       filter_upwards [Ioo_mem_nhdsLT H.time] with a ha
-      exact H.rate_lower h hz he hl hb ha
-    exact H.rate_lower h hz he hl hb ⟨hr.1,h'⟩
+      exact H.rate_lower_at h hz he hl hb ha₀ hρ hcost ha
+    exact H.rate_lower_at h hz he hl hb ha₀ hρ hcost ⟨hr.1,h'⟩
   have hr : T-t ∈ Ioc 0 T := ⟨sub_pos.mpr ht.2,sub_le_self T ht.1⟩
   have R : Flight F.frame (T-t) P := by
     rcases hr.2.eq_or_lt with hu|hu
@@ -57,6 +58,14 @@ theorem Fall.shape_bound (H : Fall M T q v) (hl : 1 ≤ L)
   have hh := aux _ hr
   rw [hu,mul_div_cancel_left₀ _ (ref_pos hz he).ne',hd,Fall.missing,sub_sub_cancel] at hh
   exact hh
+
+theorem Fall.shape_bound (H : Fall M T q v) (hl : 1 ≤ L)
+    (hb : 2*M.energyOf (q 0) (v 0)*√(M.spread (q 0)) ≤ (L-1)*kappa M)
+    (ht : t ∈ Ico 0 T) :
+    coeff M.light L*(1-score (q t))*M.inward (q t) (v t) ≤ M.shapeRate (q t) (v t) := by
+  rw [base_coeff]
+  exact H.shape_bound_at hl hb (score_range (H.rank _ (left_mem_Ico.mpr H.time))).1.le
+    (div_pos one_pos (mul_pos (by norm_num) (zero_lt_one.trans_le hl))) (base_cost hl) ht
 
 /-- Necessary condition for a direct collapse, using just the launch. -/
 theorem Collapse.quantitative (H : Collapse M Q b T V) :

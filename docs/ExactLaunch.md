@@ -1,6 +1,6 @@
 # Test a launch with exact numbers
 
-[Project](../README.md) · [Starting data](StartingData.md) · [Why the shape matters](ShapeRate.md) · [Lean proofs](ProofIndex.md#14-exact-launch-tests-and-counts)
+[Project](../README.md) · [Starting data](StartingData.md) · [Why the shape matters](ShapeRate.md) · [Which way the sides turn](Turning.md) · [Lean proofs](ProofIndex.md#14-exact-launch-tests-and-counts)
 
 Give the program a triangle and three velocities. It answers two questions.
 
@@ -26,7 +26,18 @@ Centered energy     negative
 Direct launches     exactly two at this energy
 ```
 
-Double each velocity. The program now [leaves the proposed launch undecided](../ThreeBody/ExactExamples.lean#L119). It still proves that exactly one launch works at the new energy. The count tells us how many solutions there are. Identifying the solution requires additional information.
+Double each velocity. The shape [still changes too slowly](../ThreeBody/SpeedInterval.lean#L16). Double them once more and the speed tests pass. This time the program spots a different problem. One side needs to turn, and it doesn’t. Lean rules out [every possible speed along those same velocity directions](Turning.md#can-we-fix-the-launch-by-changing-the-speed).
+
+To see what remains open, try the following two launches. Each starts with the same 3–4–5 triangle and three equal masses. The final four numbers give the velocities of the second and third bodies.
+
+```sh
+lake env lean --run RunLaunch.lean test 2 1 1 1 1 \
+  0 0  3 0  0 4  0 0  0 -1/10  3/40 -2/5
+lake env lean --run RunLaunch.lean test 2 1 1 1 1 \
+  0 0  3 0  0 4  0 0  0 1/10  9/40 -2/5
+```
+
+The first launch [turns a side the wrong way](../ThreeBody/TurnExamples.lean#L46). The second [passes every test](../ThreeBody/TurnExamples.lean#L57). At least two launches work at the second energy. Whether this particular launch is one of them remains undecided.
 
 ## Enter a triangle
 
@@ -81,7 +92,9 @@ lake env lean --run RunLaunch.lean test 3 1 2 5 1 \
 | `triple collision excluded` | Even allowing earlier lineups and the [specified continuations through two-body collisions](../ThreeBody/TotalApproach.lean#L30), no such triple collision is possible. |
 | `undecided` | The data passed the exclusion tests. There is no conclusion about the proposed launch. |
 
-The [velocity test is complete](../ThreeBody/ExactLaunch.lean#L135) for direct collapse whenever the triangle starts equilateral or the relative velocities are all proportional to the corresponding relative positions by a common factor. In the equilateral case with nonnegative energy, it [also decides the broader question](../ThreeBody/ExactRadial.lean#L67).
+The [velocity test is complete](../ThreeBody/Assess.lean#L34) for direct collapse whenever the triangle starts equilateral or the relative velocities are all proportional to the corresponding relative positions by a common factor. In the equilateral case with nonnegative energy, it [also decides the broader question](../ThreeBody/ExactRadial.lean#L67).
+
+An [exact description](../ThreeBody/Assess.lean#L25) of the undecided cases includes the stronger bound on [shape change](ShapeRate.md#when-the-speed-test-gets-stronger) and the [turning test](Turning.md) in all six labelings.
 
 The [count rule](../ThreeBody/CountDecision.lean#L69) uses a conservative cutoff of $`0.82`$ in the [two-launch theorem](TwoLaunches.md). For a triangle with unequal sides, the count can remain undecided strictly between the energy of relative rest and $`-\kappa/\sqrt I`$. At some energies it establishes a lower bound of two without ruling out additional launches.
 
@@ -107,8 +120,8 @@ Change gravity by $`10^{-36}`$ in either direction. The three values round to th
 
 ## What the proof covers
 
-[The arithmetic](../ThreeBody/ExactSign.lean#L30) compares a rational number plus four signed square roots with zero. It checks signs before squaring, so equality and repeated roots are allowed. [The energy proof](../ThreeBody/ExactEnergy.lean#L26) connects these comparisons to the real-valued energy in Newton’s equations. There is no numerical integration in either test.
+[The arithmetic](../ThreeBody/ExactSign.lean#L30) compares a rational number plus four signed square roots with zero. It checks signs before squaring, so equality and repeated roots are allowed. A [further comparison](../ThreeBody/MixedRoots.lean#L17) handles the product of two roots in the stronger shape bound. [The energy proof](../ThreeBody/ExactEnergy.lean#L26) connects these comparisons to the real-valued energy in Newton’s equations. There is no numerical integration in either test.
 
-Lean checks [every outcome of the velocity function](../ThreeBody/ExactLaunch.lean#L66), [the count at the supplied velocities’ energy](../ThreeBody/ExactCount.lean#L21) and [the count at a rational target](../ThreeBody/ExactCount.lean#L79). The [examples](../ThreeBody/ExactExamples.lean) use `decide +kernel`, so their exact inputs and outputs can be checked independently of a run of the program.
+Lean checks [every outcome of the velocity function](../ThreeBody/Assess.lean#L16), [the count at the supplied velocities’ energy](../ThreeBody/ExactCount.lean#L21) and [the count at a rational target](../ThreeBody/ExactCount.lean#L79). The [energy examples](../ThreeBody/ExactExamples.lean) and [turning examples](../ThreeBody/TurnExamples.lean) use `decide +kernel`, so their exact inputs and outputs can be checked independently of a run of the program.
 
 [The command-line interface](../RunLaunch.lean) parses numbers and prints the results. The [interface tests](../checks/verify_launch.py) check parsing and output separately. Run them with `python3 checks/verify_launch.py` after the build. The theorems start with the rational numbers as Lean values. If a measurement has been rounded, the answer concerns the numbers entered. Nearby true values may have a different outcome.

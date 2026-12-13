@@ -165,7 +165,7 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 | --- | --- |
 | What does a single observation tell us? | [Normalized area](../ThreeBody/TriangleScore.lean#L22), [side readings](../ThreeBody/ScoreDerivative.lean#L21), [necessary sign](../ThreeBody/ShapeGain.lean#L59) |
 | What happens along a direct fall? | [Right derivative](../ThreeBody/RoundFall.lean#L59), [monotonicity](../ThreeBody/RoundFall.lean#L77), [strict improvement](../ThreeBody/RoundFall.lean#L89) |
-| How fast must the shape change? | [Force bound](../ThreeBody/PhysicalShapeForce.lean#L73), [singular end](../ThreeBody/ShapeComparisonRate.lean#L45), [general energy](../ThreeBody/ShapeLaunch.lean#L62), [nonpositive energy](../ThreeBody/ShapeLaunch.lean#L69) |
+| How fast must the shape change? | [Force bound](../ThreeBody/PhysicalShapeForce.lean#L93), [singular end](../ThreeBody/ShapeComparisonRate.lean#L99), [general energy](../ThreeBody/ShapeLaunch.lean#L71), [nonpositive energy](../ThreeBody/ShapeLaunch.lean#L78) |
 | Can we bound the shape later on? | [Sufficient exponent](../ThreeBody/ShapeExponent.lean#L16), [power bound](../ThreeBody/ShapeDecay.lean#L84), [side ratios](../ThreeBody/ShapeLimit.lean#L89), [disk coordinates](../ThreeBody/ShapeLimit.lean#L97) |
 | Does speed add anything to the sign test? | [Exact excess](../ThreeBody/SlowTriangle.lean#L69), [rejected launch](../ThreeBody/SlowTriangle.lean#L94), [all sides shorten](../ThreeBody/SlowTriangle.lean#L107), [two valid alternatives](../ThreeBody/SlowTriangle.lean#L118) |
 
@@ -174,12 +174,23 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 [Run the program](ExactLaunch.md) · [Interpret the conditions](StartingData.md) · [Command-line interface](../RunLaunch.lean)
 
 * [Rational inputs](../ThreeBody/ExactGeometry.lean), [physical observables](../ThreeBody/ExactReadings.lean), [exact comparisons](../ThreeBody/ExactSign.lean#L30) and [energy](../ThreeBody/ExactEnergy.lean#L26).
-* [Inward speed at equality](../ThreeBody/RadialEquality.lean#L65), [shape speed](../ThreeBody/ExactThresholds.lean#L81), [correctness of every verdict](../ThreeBody/ExactLaunch.lean#L66), [complete classes](../ThreeBody/ExactLaunch.lean#L135) and [remaining cases](../ThreeBody/ExactLaunch.lean#L98).
+* [Inward speed at equality](../ThreeBody/RadialEquality.lean#L65), [shape speed](../ThreeBody/ExactThresholds.lean#L81), [correctness of every verdict](../ThreeBody/Assess.lean#L16), [complete classes](../ThreeBody/Assess.lean#L34) and [remaining cases](../ThreeBody/Assess.lean#L25).
 * [Count rule](../ThreeBody/CountDecision.lean#L69), [level given by velocities](../ThreeBody/ExactCount.lean#L21), [level given as a number](../ThreeBody/ExactCount.lean#L79) and [examples](../ThreeBody/ExactExamples.lean).
+
+## 15. Which way the sides turn
+
+[Guide to the geometry](Turning.md) · [Stronger speed inequality](ShapeRate.md#when-the-speed-test-gets-stronger)
+
+| Question | Proofs |
+| --- | --- |
+| How do the pair quantities evolve? | [Zero angular momentum](../ThreeBody/PairSpin.lean), [acceleration](../ThreeBody/PairForce.lean), [differential equations](../ThreeBody/PairArc.lean#L69) |
+| How does the limiting shape constrain the launch? | [Limit](../ThreeBody/PairLimit.lean#L42), [threshold](../ThreeBody/PairThreshold.lean#L32), [comparison](../ThreeBody/PairBarrier.lean#L48) |
+| What can we test on each side? | [General rule](../ThreeBody/MiddleDirection.lean#L41), [middle side](../ThreeBody/MiddleDirection.lean#L54), [all six labelings](../ThreeBody/ExactDirection.lean) |
+| Which speeds can we exclude at once? | [Ratio bound](../ThreeBody/SharpLaunch.lean#L51), [exact radicals](../ThreeBody/MixedRoots.lean#L17), [one interval](../ThreeBody/SpeedInterval.lean#L55), [all real multipliers](../ThreeBody/TurnExamples.lean#L32) |
 
 ## Complete axiom audit
 
-These 730 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 876 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -977,8 +988,8 @@ These 730 declarations are grouped by their role in the proofs. The [verificatio
 
 * [`Round.pair_bound`](../ThreeBody/ShapeForce.lean#L14)
 * [`Round.pair_sum`](../ThreeBody/ShapeForce.lean#L32)
-* [`Round.combine`](../ThreeBody/ShapeForce.lean#L38)
-* [`Round.force_bound`](../ThreeBody/ShapeForce.lean#L66)
+* [`Round.combine`](../ThreeBody/ShapeForce.lean#L65)
+* [`Round.force_bound`](../ThreeBody/ShapeForce.lean#L73)
 * [`Gaps.term`](../ThreeBody/PhysicalShapeForce.lean#L18)
 * [`Gaps.quadratic`](../ThreeBody/PhysicalShapeForce.lean#L25)
 * [`Gaps.force_reference`](../ThreeBody/PhysicalShapeForce.lean#L35)
@@ -986,7 +997,7 @@ These 730 declarations are grouped by their role in the proofs. The [verificatio
 * [`Masses.factor_pos`](../ThreeBody/PhysicalShapeForce.lean#L59)
 * [`Masses.light_le`](../ThreeBody/PhysicalShapeForce.lean#L61)
 * [`Masses.factor_eq`](../ThreeBody/PhysicalShapeForce.lean#L66)
-* [`Masses.force_spread`](../ThreeBody/PhysicalShapeForce.lean#L73)
+* [`Masses.force_spread`](../ThreeBody/PhysicalShapeForce.lean#L93)
 * [`Masses.shape_rate_eq`](../ThreeBody/ShapePressure.lean#L25)
 * [`Masses.small`](../ThreeBody/ShapePressure.lean#L32)
 * [`Masses.large`](../ThreeBody/ShapePressure.lean#L42)
@@ -1001,16 +1012,16 @@ These 730 declarations are grouped by their role in the proofs. The [verificatio
 * [`Flight.radial_limit`](../ThreeBody/ShapeEnergy.lean#L49)
 * [`Round.ref_pos`](../ThreeBody/RateInputs.lean#L17)
 * [`Collapse.pressure`](../ThreeBody/RateInputs.lean#L23)
-* [`Flight.drift_estimate_physical`](../ThreeBody/RateInputs.lean#L39)
-* [`Flight.drift_rule`](../ThreeBody/RateInputs.lean#L50)
+* [`Flight.drift_estimate_physical`](../ThreeBody/RateInputs.lean#L51)
+* [`Flight.drift_rule`](../ThreeBody/RateInputs.lean#L88)
 * [`Fall.missing_deriv`](../ThreeBody/ShapeComparisonRate.lean#L24)
 * [`Fall.missing_end`](../ThreeBody/ShapeComparisonRate.lean#L32)
 * [`Fall.scalar_readings`](../ThreeBody/ShapeComparisonRate.lean#L38)
-* [`Fall.rate_lower`](../ThreeBody/ShapeComparisonRate.lean#L45)
+* [`Fall.rate_lower`](../ThreeBody/ShapeComparisonRate.lean#L99)
 * [`Flight.drift_limit`](../ThreeBody/ShapeLaunch.lean#L17)
-* [`Fall.shape_bound`](../ThreeBody/ShapeLaunch.lean#L24)
-* [`Collapse.quantitative`](../ThreeBody/ShapeLaunch.lean#L62)
-* [`Collapse.shape_speed`](../ThreeBody/ShapeLaunch.lean#L69)
+* [`Fall.shape_bound`](../ThreeBody/ShapeLaunch.lean#L62)
+* [`Collapse.quantitative`](../ThreeBody/ShapeLaunch.lean#L71)
+* [`Collapse.shape_speed`](../ThreeBody/ShapeLaunch.lean#L78)
 
 ### A power bound and the limiting shape at collision
 
@@ -1144,3 +1155,164 @@ These 730 declarations are grouped by their role in the proofs. The [verificatio
 * [`Exact.Examples.near_boundary`](../ThreeBody/ExactExamples.lean#L102)
 * [`Exact.Examples.other_branches`](../ThreeBody/ExactExamples.lean#L109)
 * [`Exact.Examples.one_remains`](../ThreeBody/ExactExamples.lean#L119)
+
+### Stronger lower bounds on the speed of shape change
+
+* [`Round.combine_at`](../ThreeBody/ShapeForce.lean#L38)
+* [`Masses.force_spread_at`](../ThreeBody/PhysicalShapeForce.lean#L73)
+* [`Flight.drift_estimate_at`](../ThreeBody/RateInputs.lean#L39)
+* [`Flight.drift_rule_at`](../ThreeBody/RateInputs.lean#L60)
+* [`Fall.rate_lower_at`](../ThreeBody/ShapeComparisonRate.lean#L45)
+* [`Fall.shape_bound_at`](../ThreeBody/ShapeLaunch.lean#L24)
+* [`Round.cap_pos`](../ThreeBody/ShapeEnvelope.lean#L14)
+* [`Round.cap_le`](../ThreeBody/ShapeEnvelope.lean#L16)
+* [`Round.pair_cap`](../ThreeBody/ShapeEnvelope.lean#L22)
+* [`Round.all_caps`](../ThreeBody/ShapeEnvelope.lean#L40)
+* [`Round.multiplier_zero`](../ThreeBody/ShapeEnvelope.lean#L57)
+* [`Round.multiplier_pos`](../ThreeBody/ShapeEnvelope.lean#L59)
+* [`Round.multiplier_lower`](../ThreeBody/ShapeEnvelope.lean#L64)
+* [`Round.force_at`](../ThreeBody/ShapeEnvelope.lean#L69)
+* [`Round.cost_cont`](../ThreeBody/SharpBarrier.lean#L14)
+* [`Round.sharp_barrier`](../ThreeBody/SharpBarrier.lean#L16)
+* [`Round.base_cost`](../ThreeBody/SharpBarrier.lean#L37)
+* [`Round.base_coeff`](../ThreeBody/SharpBarrier.lean#L43)
+* [`Round.ratio_bound`](../ThreeBody/SharpLaunch.lean#L16)
+* [`Round.demand_le`](../ThreeBody/SharpLaunch.lean#L28)
+* [`Collapse.improved`](../ThreeBody/SharpLaunch.lean#L43)
+* [`Collapse.ratio_test`](../ThreeBody/SharpLaunch.lean#L51)
+* [`Collapse.demand_test`](../ThreeBody/SharpLaunch.lean#L63)
+
+### Exact speed exclusions along a whole family of velocities
+
+* [`Exact.mixed_iff`](../ThreeBody/MixedRoots.lean#L17)
+* [`Exact.multiplier_formula`](../ThreeBody/MixedRoots.lean#L30)
+* [`Exact.demand_formula`](../ThreeBody/MixedRoots.lean#L41)
+* [`Exact.Parameters.lessThan_iff`](../ThreeBody/DemandCompare.lean#L26)
+* [`Exact.Parameters.insufficient_iff`](../ThreeBody/DemandCompare.lean#L51)
+* [`Exact.Parameters.ratio_cast`](../ThreeBody/RefinedLaunch.lean#L18)
+* [`Exact.Parameters.improves_iff`](../ThreeBody/RefinedLaunch.lean#L25)
+* [`Exact.Parameters.improved_exclusion`](../ThreeBody/RefinedLaunch.lean#L50)
+* [`Exact.Parameters.resolve_correct`](../ThreeBody/RefinedLaunch.lean#L65)
+* [`Exact.Parameters.preserves`](../ThreeBody/RefinedLaunch.lean#L71)
+* [`Exact.Parameters.remaining_iff`](../ThreeBody/RefinedLaunch.lean#L74)
+* [`Exact.Parameters.complete_resolve`](../ThreeBody/RefinedLaunch.lean#L82)
+* [`Round.gain_scale`](../ThreeBody/VelocityRay.lean#L15)
+* [`Masses.scale_inward`](../ThreeBody/VelocityRay.lean#L25)
+* [`Masses.scale_spread`](../ThreeBody/VelocityRay.lean#L29)
+* [`Masses.scale_ratio`](../ThreeBody/VelocityRay.lean#L34)
+* [`Masses.scale_energy_mono`](../ThreeBody/VelocityRay.lean#L42)
+* [`Masses.scale_mono`](../ThreeBody/VelocityRay.lean#L51)
+* [`exclude_below`](../ThreeBody/VelocityRay.lean#L62)
+* [`exclude_above`](../ThreeBody/VelocityRay.lean#L80)
+* [`Exact.embed_scale`](../ThreeBody/ExactRay.lean#L14)
+* [`Exact.Parameters.lower_ray`](../ThreeBody/ExactRay.lean#L28)
+* [`Exact.Parameters.upper_ray`](../ThreeBody/ExactRay.lean#L42)
+* [`Exact.Parameters.below_endpoint`](../ThreeBody/ExactRay.lean#L51)
+* [`Exact.Parameters.above_endpoint`](../ThreeBody/ExactRay.lean#L59)
+* [`Exact.Examples.doubled_answer`](../ThreeBody/SpeedInterval.lean#L13)
+* [`Exact.Examples.doubled`](../ThreeBody/SpeedInterval.lean#L16)
+* [`Exact.Examples.unresolved`](../ThreeBody/SpeedInterval.lean#L24)
+* [`Exact.Examples.checks_low`](../ThreeBody/SpeedInterval.lean#L32)
+* [`Exact.Examples.checks_high`](../ThreeBody/SpeedInterval.lean#L35)
+* [`Exact.Examples.neighboring_checks`](../ThreeBody/SpeedInterval.lean#L38)
+* [`Exact.Examples.no_direct_low`](../ThreeBody/SpeedInterval.lean#L45)
+* [`Exact.Examples.no_total_high`](../ThreeBody/SpeedInterval.lean#L51)
+* [`Exact.Examples.window`](../ThreeBody/SpeedInterval.lean#L55)
+
+### How a side turns during the motion
+
+* [`Axis.mass_pos`](../ThreeBody/PairAxes.lean#L32)
+* [`Axis.y_eq`](../ThreeBody/PairAxes.lean#L35)
+* [`Axis.area_eq`](../ThreeBody/PairAxes.lean#L40)
+* [`Axis.positive`](../ThreeBody/PairAxes.lean#L48)
+* [`Axis.projection`](../ThreeBody/PairAxes.lean#L52)
+* [`Axis.closer`](../ThreeBody/PairAxes.lean#L60)
+* [`Axis.weighted`](../ThreeBody/PairSpin.lean#L17)
+* [`Axis.resolution`](../ThreeBody/PairSpin.lean#L29)
+* [`Axis.resolved`](../ThreeBody/PairSpin.lean#L56)
+* [`Axis.accel`](../ThreeBody/PairForce.lean#L22)
+* [`Axis.force_pos`](../ThreeBody/PairForce.lean#L28)
+* [`Axis.area_deriv`](../ThreeBody/PairTurn.lean#L22)
+* [`Axis.root_deriv`](../ThreeBody/PairTurn.lean#L29)
+* [`Axis.turn_deriv`](../ThreeBody/PairTurn.lean#L36)
+* [`Axis.momentum_deriv`](../ThreeBody/PairTurn.lean#L45)
+* [`Axis.shear_deriv`](../ThreeBody/PairTurn.lean#L54)
+* [`Axis.barrier`](../ThreeBody/PairBarrier.lean#L15)
+* [`Axis.opposite`](../ThreeBody/PairBarrier.lean#L48)
+* [`Axis.area_score`](../ThreeBody/PairLimit.lean#L17)
+* [`Axis.shear_formula`](../ThreeBody/PairLimit.lean#L28)
+* [`Axis.target_nonpos`](../ThreeBody/PairLimit.lean#L37)
+* [`Axis.limit`](../ThreeBody/PairLimit.lean#L42)
+* [`Axis.axes_deriv`](../ThreeBody/PairArc.lean#L20)
+* [`Axis.of_fall`](../ThreeBody/PairArc.lean#L35)
+* [`Axis.Segment.continuous`](../ThreeBody/PairArc.lean#L51)
+* [`Axis.Segment.equations`](../ThreeBody/PairArc.lean#L69)
+* [`Axis.slope_nonneg`](../ThreeBody/PairCriterion.lean#L15)
+* [`Axis.torque_nonneg`](../ThreeBody/PairCriterion.lean#L21)
+* [`Axis.Segment.outward`](../ThreeBody/PairCriterion.lean#L28)
+* [`Fall.turn_required`](../ThreeBody/PairCriterion.lean#L36)
+* [`Collapse.turn_test`](../ThreeBody/PairCriterion.lean#L47)
+* [`Axis.turn_scale`](../ThreeBody/PairCriterion.lean#L55)
+* [`Axis.exclude_line`](../ThreeBody/PairCriterion.lean#L60)
+* [`Unequal.projection_position`](../ThreeBody/UnequalTurn.lean#L15)
+* [`Unequal.pair_velocity`](../ThreeBody/UnequalTurn.lean#L23)
+* [`Unequal.necessary_turn`](../ThreeBody/UnequalTurn.lean#L30)
+* [`Unequal.no_pair_radial`](../ThreeBody/UnequalTurn.lean#L34)
+* [`Unequal.all_speeds`](../ThreeBody/UnequalTurn.lean#L43)
+* [`Unequal.other_solution`](../ThreeBody/UnequalTurn.lean#L46)
+* [`Relabel.cycle_rank`](../ThreeBody/Relabel.lean#L23)
+* [`Relabel.flip_rank`](../ThreeBody/Relabel.lean#L34)
+* [`Relabel.pull_swap`](../ThreeBody/Relabel.lean#L42)
+* [`Relabel.cycle_accel`](../ThreeBody/Relabel.lean#L45)
+* [`Relabel.flip_accel`](../ThreeBody/Relabel.lean#L50)
+* [`Relabel.cycle_fall`](../ThreeBody/Relabel.lean#L55)
+* [`Relabel.flip_fall`](../ThreeBody/Relabel.lean#L68)
+* [`Relabel.cycle_direct`](../ThreeBody/Relabel.lean#L81)
+* [`Relabel.flip_direct`](../ThreeBody/Relabel.lean#L86)
+
+### The middle side and a test for the other two sides
+
+* [`Axis.high_pos`](../ThreeBody/PairBand.lean#L17)
+* [`Axis.low_high`](../ThreeBody/PairBand.lean#L19)
+* [`Axis.high_anti`](../ThreeBody/PairBand.lean#L24)
+* [`Axis.low_mono`](../ThreeBody/PairBand.lean#L29)
+* [`Axis.band_anti`](../ThreeBody/PairBand.lean#L37)
+* [`Axis.band_bound`](../ThreeBody/PairBand.lean#L52)
+* [`Axis.band_one`](../ThreeBody/PairBand.lean#L59)
+* [`Axis.normal_pos`](../ThreeBody/PairThreshold.lean#L18)
+* [`Axis.normalized`](../ThreeBody/PairThreshold.lean#L21)
+* [`Axis.threshold_anti`](../ThreeBody/PairThreshold.lean#L32)
+* [`Axis.threshold_one`](../ThreeBody/PairThreshold.lean#L36)
+* [`Axis.threshold_contact`](../ThreeBody/PairThreshold.lean#L42)
+* [`Axis.torque_pos`](../ThreeBody/PairThreshold.lean#L53)
+* [`Axis.above_threshold`](../ThreeBody/PairThreshold.lean#L66)
+* [`Axis.square_test`](../ThreeBody/TurningSide.lean#L19)
+* [`Axis.between`](../ThreeBody/TurningSide.lean#L31)
+* [`Axis.root_score`](../ThreeBody/TurningSide.lean#L55)
+* [`Axis.threshold_iff`](../ThreeBody/TurningSide.lean#L62)
+* [`Fall.turn_bound`](../ThreeBody/MiddleDirection.lean#L15)
+* [`Axis.direction_eq`](../ThreeBody/MiddleDirection.lean#L36)
+* [`Collapse.side_test`](../ThreeBody/MiddleDirection.lean#L41)
+* [`Collapse.middle_side`](../ThreeBody/MiddleDirection.lean#L54)
+* [`Collapse.middle_nonradial`](../ThreeBody/MiddleDirection.lean#L59)
+
+### Testing all six orientations with exact inputs
+
+* [`Exact.direction_cast`](../ThreeBody/ExactDirection.lean#L19)
+* [`Exact.forced_iff`](../ThreeBody/ExactDirection.lean#L28)
+* [`Exact.Parameters.side_exclusion`](../ThreeBody/ExactDirection.lean#L39)
+* [`Exact.Parameters.rotate_direct`](../ThreeBody/ExactDirection.lean#L49)
+* [`Exact.Parameters.reverse_direct`](../ThreeBody/ExactDirection.lean#L54)
+* [`Exact.Parameters.pair_exclusion`](../ThreeBody/ExactDirection.lean#L62)
+* [`Exact.Parameters.turn_exclusion`](../ThreeBody/ExactDirection.lean#L72)
+* [`Exact.Parameters.assess_correct`](../ThreeBody/Assess.lean#L16)
+* [`Exact.Parameters.keeps`](../ThreeBody/Assess.lean#L22)
+* [`Exact.Parameters.assess_undecided`](../ThreeBody/Assess.lean#L25)
+* [`Exact.Parameters.complete_assess`](../ThreeBody/Assess.lean#L34)
+* [`Exact.Parameters.zero_turn`](../ThreeBody/TurnExamples.lean#L12)
+* [`Exact.Examples.side_fixed`](../ThreeBody/TurnExamples.lean#L27)
+* [`Exact.Examples.all_multipliers`](../ThreeBody/TurnExamples.lean#L32)
+* [`Exact.Examples.three_speeds`](../ThreeBody/TurnExamples.lean#L36)
+* [`Exact.Examples.wrong_way`](../ThreeBody/TurnExamples.lean#L46)
+* [`Exact.Examples.wrong_impossible`](../ThreeBody/TurnExamples.lean#L52)
+* [`Exact.Examples.open_case`](../ThreeBody/TurnExamples.lean#L57)

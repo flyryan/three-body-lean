@@ -42,12 +42,13 @@ lemma scalar_readings (T : ℝ) (q v : ℝ → Bodies E) (h : M.Represents F) (t
   simp only [outward,Path.I,Path.radial,Path.h,Path.energy2,Masses.energyOf,Masses.inward,
     M.spread_eq h,M.relative_eq h,M.binding_eq h,norm_neg,inner_neg_right,neg_add,and_self]
 
-lemma rate_lower (h : M.Represents F) (hz : triangle Z) (he : Uniform.equilateral Z)
+lemma rate_lower_at {a ρ : ℝ} (h : M.Represents F) (hz : triangle Z) (he : Uniform.equilateral Z)
     (hl : 1 ≤ L)
     (hb : 2*M.energyOf (q 0) (v 0)*√(M.spread (q 0)) ≤ (L-1)*kappa M)
+    (ha : a ≤ score (q 0)) (hρ : 0 < ρ) (hcost : cost L ρ ≤ multiplier a)
     (ht : t ∈ Ioo 0 T) :
     let P := outward F T q v
-    coeff M.light L * missing T q t * P.radial t ≤
+    M.light*ρ * missing T q t * P.radial t ≤
       P.drift (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z := by
   let P := outward F T q v
   have G : Flight F.frame T P := H.flight h
@@ -55,8 +56,8 @@ lemma rate_lower (h : M.Represents F) (hz : triangle Z) (he : Uniform.equilatera
   let w := (F.project Z).2
   let j := Uniform.d12 Z
   have hj : 0 < j := ref_pos hz he
-  let k := coeff M.light L
-  have hk : 0 < k := div_pos M.light_pos (mul_pos (by norm_num) (zero_lt_one.trans_le hl))
+  let k := M.light*ρ
+  have hk : 0 < k := mul_pos M.light_pos hρ
   have hstart : Tendsto (fun t => -k*|P.radial t|) (𝓝[>] 0) (𝓝 0) := by
     have hr := start_tendsto H.time G.radial_cont
     rw [G.radial_zero] at hr
@@ -91,8 +92,20 @@ lemma rate_lower (h : M.Represents F) (hz : triangle Z) (he : Uniform.equilatera
   have hu := Ioo_subset_Ico_self (Reverse.inside hs)
   have C := H.later hu
   rw [sub_sub_cancel] at C
-  exact G.drift_rule h hs hl hscale C (H.rank _ hu) hz he rfl rfl
+  exact G.drift_rule_at h hs hl hscale C (H.rank _ hu) hz he
+    (ha.trans (H.score_mono (left_mem_Ico.mpr H.time) hu hu.1)) hρ hcost rfl rfl
     (by simp only [P,outward,neg_neg,Prod.mk.eta]) hn
+
+lemma rate_lower (h : M.Represents F) (hz : triangle Z) (he : Uniform.equilateral Z)
+    (hl : 1 ≤ L)
+    (hb : 2*M.energyOf (q 0) (v 0)*√(M.spread (q 0)) ≤ (L-1)*kappa M)
+    (ht : t ∈ Ioo 0 T) :
+    let P := outward F T q v
+    coeff M.light L * missing T q t * P.radial t ≤
+      P.drift (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z := by
+  simp only [base_coeff]
+  exact H.rate_lower_at h hz he hl hb (score_range (H.rank _ (left_mem_Ico.mpr H.time))).1.le
+    (div_pos one_pos (mul_pos (by norm_num) (zero_lt_one.trans_le hl))) (base_cost hl) ht
 
 end Fall
 end ThreeBody

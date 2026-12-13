@@ -8,7 +8,7 @@ If you choose an energy instead of a time, **two different launches can work**. 
 
 Now start with the velocities. Will the three bodies ever meet? For an equilateral triangle there’s an [exact test for direct collapse at every energy](docs/RadialLaunches.md). At zero or positive energy the [test also covers earlier lineups](docs/StartingData.md). The [Lean program](docs/ExactLaunch.md) can test your own triangle using exact fractions. Some inputs still return `undecided`.
 
-The [proof index](docs/ProofIndex.md) links all 730 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 876 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -41,11 +41,13 @@ Start with an **equilateral triangle**. For direct collapse, every pair must mov
 
 For **any triangle with unequal sides**, a direct collapse requires the shape to become more equilateral. [Lean bounds how fast it must change](docs/ShapeRate.md). In the 17–26–41 example, a third proposed launch has the right energy and zero angular momentum. All three sides are shrinking. The shape improves too slowly, so [that launch cannot work](ThreeBody/SlowTriangle.lean#L94) without a lineup first.
 
+**Which way do the sides turn?** Pick the side of middle length and look along it from the end farther from the third body. The line of sight [must start turning away from the third body](docs/Turning.md). This holds for any masses. In the 17–26–41 example, a stronger rule for individual sides rules out [every common multiplier of the proposed velocities](ThreeBody/TurnExamples.lean#L32).
+
 For example, masses 1, 2 and 5 at the corners of a triangle with all sides of length one [meet at exactly one sixth of a time unit](docs/StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) with the specified velocities. An arbitrarily small change can prevent the collision even when the system is still shrinking and has zero angular momentum. [`UnitTriangle.exact_launch`](ThreeBody/UnitTriangle.lean#L97) · [`UnitTriangle.perturbed`](ThreeBody/UnitTriangle.lean#L72)
 
 For **any starting triangle**, [nonzero angular momentum](ThreeBody/Sundman.lean#L94) rules out triple collision. At zero or positive energy Lean also gives a minimum inward speed and [a deadline](ThreeBody/CollapseClock.lean#L67). [Only a uniformly shrinking equilateral triangle can meet the speed bound exactly](ThreeBody/RadialEquality.lean#L65). Even a triangle that passes these tests might miss the collision.
 
-[Try these tests in Lean](docs/ExactLaunch.md). The program checks the proposed velocities and counts direct launches at the same energy. In [one example](ThreeBody/ExactExamples.lean#L29) it rules out the supplied velocities and proves that exactly two others work. [Double the velocities](ThreeBody/ExactExamples.lean#L119) and it proves that exactly one launch works, while leaving the proposed one undecided.
+[Try these tests in Lean](docs/ExactLaunch.md). The program checks the proposed velocities and counts direct launches at the same energy. In [one example](ThreeBody/ExactExamples.lean#L29) it rules out the supplied velocities and proves that exactly two others work. In [another example](ThreeBody/TurnExamples.lean#L57), at least two launches work at the given energy. Whether the proposed one works is still open.
 
 ### 3. What does the first lineup tell us about the past?
 
@@ -113,7 +115,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **240 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **730 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **266 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **876 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -134,7 +136,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <details>
 <summary><strong>Collapse across a range of energies</strong> · Direct launch in Lean, conditional proof for earlier lineups</summary>
 
-* **Lean checked.** For exact rational inputs, the [velocity test](ThreeBody/ExactLaunch.lean#L66) and [energy count](ThreeBody/ExactCount.lean#L79) distinguish proved answers from unresolved cases. The count concerns real velocities. [Run an example](docs/ExactLaunch.md)
+* **Lean checked.** For exact rational inputs, the [velocity test](ThreeBody/Assess.lean#L16) and [energy count](ThreeBody/ExactCount.lean#L79) distinguish proved answers from unresolved cases. The count concerns real velocities. [Run an example](docs/ExactLaunch.md)
 * **Lean checked.** Every noncollinear triangle has exactly one direct launch at each nonnegative energy when the masses and center velocity are fixed. [Physical statement](ThreeBody/PhysicalLaunch.lean#L51)
 * **Conditional Lean proof.** [The exact count](./ThreeBody/LowTriangle.lean#L89) includes the merger itself. The [tighter interval](./ThreeBody/CriticalInterval.lean#L27) uses the separate spacings of three samples and both curvature bounds.
 * **Reproduced calculation.** With three unit masses at the corners of a triangle of base 1 and height 0.133, [two meshes bracket the same critical energy](checks/README.md#the-collapse-threshold). The proposed count changes from three to two to one. The [exclusion of all other histories](docs/drafts/first_lobe.md) still requires review.
@@ -372,9 +374,10 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 <details>
 <summary><strong>What can a computer decide from the starting data?</strong> · Lean test for exact inputs, other cases in draft</summary>
 
-* **Lean checked.** The [sign](ThreeBody/ShapeGain.lean#L59) and [speed](ThreeBody/ShapeLaunch.lean#L62) of the initial shape change can rule out direct collapse. In a [worked example](ThreeBody/SlowTriangle.lean#L118) the speed test excludes one proposed launch even though two others work.
+* **Lean checked.** The [sign](ThreeBody/ShapeGain.lean#L59) and [speed](ThreeBody/ShapeLaunch.lean#L71) of the initial shape change can rule out direct collapse. In a [worked example](ThreeBody/SlowTriangle.lean#L118) the speed test excludes one proposed launch even though two others work.
 * **Lean checked.** For [radial velocities on any triangle](ThreeBody/RadialDecision.lean#L44), and for [any velocities on an equilateral triangle](ThreeBody/RadialDecision.lean#L73), a direct collapse test works at every energy.
 * **Lean checked.** For equilateral starts at nonnegative energy the [test](docs/StartingData.md#tests-on-the-initial-state) uses only the supplied positions and velocities. It requires exact equality. [`Sundman.equilateral_test`](ThreeBody/Equilateral.lean#L84)
+* **Lean checked.** The [sharper speed inequality](ThreeBody/SharpLaunch.lean#L51) and [turning test](ThreeBody/MiddleDirection.lean#L41) detect different failures. The [middle side](ThreeBody/MiddleDirection.lean#L54) obeys the same rule for every choice of masses. [Proof and examples](docs/Turning.md)
 * **Reported calculation.** A separate test for exact fractional inputs returns collapse, no collapse or undecided.
 * **Draft.** For inputs supplied one digit at a time, deciding exact collision can require knowing whether an infinite stream ever contains a 1. The draft treats the distinction between a binary encounter and a near miss, and a separate nonnegative-energy collapse question.
 * **Draft.** At negative energy the proposed test for eventual collapse is as hard as deciding whether an infinite stream contains only finitely many 1s. The proposed lower bounds include unequal masses, fixed scalene triangles and motions without binary collisions.

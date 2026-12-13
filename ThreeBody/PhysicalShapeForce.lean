@@ -1,6 +1,6 @@
 module
 
-public import ThreeBody.ShapeForce
+public import ThreeBody.ShapeEnvelope
 
 /-! # Force comparison in terms of the three actual side lengths -/
 @[expose] public section
@@ -70,8 +70,9 @@ lemma factor_eq (h : M.Represents F) : F.d^2 = M.factor := by
   unfold total
   ring
 
-theorem force_spread (h : M.Represents F) (hq : triangle Q) (he : equilateral Z) :
-    d12 Z * (M.light/2 * (1-Round.score Q) * M.binding Q) ≤
+theorem force_spread_at {a : ℝ} (h : M.Represents F) (hq : triangle Q) (he : equilateral Z)
+    (ha : a ≤ Round.score Q) :
+    d12 Z * (M.light*Round.multiplier a * (1-Round.score Q) * M.binding Q) ≤
     M.spread Q *
       (F.frame.force (F.project Q).1 (F.project Q).2).Q (F.project Z).1 (F.project Z).2 -
       M.spread Z*M.binding Q := by
@@ -81,13 +82,22 @@ theorem force_spread (h : M.Represents F) (hq : triangle Q) (he : equilateral Z)
     rw [h.2.2.2,h.1,h.2.1,h.2.2.1,Sundman.binding_eq]
   have hi (Q : Bodies E) : M.spread Q = F.p*d12 Q+F.q*d23 Q+F.s*d13 Q := by
     simp only [spread,relative,h.1,h.2.1,h.2.2.1,d12,d23,d13,real_inner_self_eq_norm_sq]
-  have hu := Round.force_bound hp hb hc M.light_pos hx hy hz (Round.score_eq hq)
+  have hu := Round.force_at hp hb hc M.light_pos hx hy hz ha (Round.score_eq hq)
   have hv := mul_le_mul_of_nonneg_left hu
     (mul_nonneg F.hk.le (show 0 ≤ d12 Z from sq_nonneg _))
   rw [hi Q,hi Z,← he.2,← he.1,F.force_reference Q he,hk]
   unfold d12 d23 d13
   unfold d12 at hv
   linarith only [hv]
+
+theorem force_spread (h : M.Represents F) (hq : triangle Q) (he : equilateral Z) :
+    d12 Z * (M.light/2 * (1-Round.score Q) * M.binding Q) ≤
+    M.spread Q *
+      (F.frame.force (F.project Q).1 (F.project Q).2).Q (F.project Z).1 (F.project Z).2 -
+      M.spread Z*M.binding Q := by
+  have hh := M.force_spread_at h hq he (Round.score_range hq).1.le
+  rw [Round.multiplier_zero] at hh
+  linarith only [hh]
 
 end Masses
 end ThreeBody

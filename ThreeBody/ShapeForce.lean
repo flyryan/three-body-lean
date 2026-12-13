@@ -35,11 +35,11 @@ lemma pair_sum (x y z : ℝ) :
 
 def defect (x y z : ℝ) := (x^2-y^2)^2 + (y^2-z^2)^2 + (z^2-x^2)^2
 
-lemma combine {x y z p q r m : ℝ} (hp : m ≤ p) (hq : m ≤ q) (hr : m ≤ r)
-    (hm : 0 < m) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
-    m*defect x y z*(p/x+q/y+r/z) ≤ (x^2+y^2+z^2)^2 *
+lemma combine_at {x y z p q r m s : ℝ} (hp : m ≤ p) (hq : m ≤ q) (hr : m ≤ r)
+    (hm : 0 < m) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hxy : x^2+y^2 ≤ s) (hyz : y^2+z^2 ≤ s) (hzx : z^2+x^2 ≤ s) :
+    m*defect x y z*(p/x+q/y+r/z) ≤ s^2 *
       (p*q*pair x y+q*r*pair y z+r*p*pair z x) := by
-  let s := x^2+y^2+z^2
   have edge {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b)
       (hc : m ≤ c) (hd : m ≤ d) (hh : a^2+b^2 ≤ s) :
       3*m*(a^2-b^2)^2*(c/a+d/b) ≤ s^2*(c*d*pair a b) := by
@@ -50,18 +50,25 @@ lemma combine {x y z p q r m : ℝ} (hp : m ≤ p) (hq : m ≤ q) (hr : m ≤ r)
     have hv := mul_le_mul_of_nonneg_left hc (show 0 ≤ (a^2-b^2)^2*(d/b) by positivity)
     simp only [div_eq_mul_inv] at hk hu hv ⊢
     linarith only [hk,hu,hv]
-  have ha := edge hx hy hp hq (by unfold s;linarith only [sq_nonneg z])
-  have hb := edge hy hz hq hr (by unfold s;linarith only [sq_nonneg x])
-  have hc := edge hz hx hr hp (by unfold s;linarith only [sq_nonneg y])
+  have ha := edge hx hy hp hq hxy
+  have hb := edge hy hz hq hr hyz
+  have hc := edge hz hx hr hp hzx
   have h₁ := mul_le_mul_of_nonneg_left (pair_sum (x^2) (y^2) (z^2))
     (mul_pos hm (div_pos (hm.trans_le hp) hx)).le
   have h₂ := mul_le_mul_of_nonneg_left (pair_sum (y^2) (z^2) (x^2))
     (mul_pos hm (div_pos (hm.trans_le hq) hy)).le
   have h₃ := mul_le_mul_of_nonneg_left (pair_sum (z^2) (x^2) (y^2))
     (mul_pos hm (div_pos (hm.trans_le hr) hz)).le
-  change _ ≤ s^2*_
   unfold defect
   linarith only [ha,hb,hc,h₁,h₂,h₃]
+
+lemma combine {x y z p q r m : ℝ} (hp : m ≤ p) (hq : m ≤ q) (hr : m ≤ r)
+    (hm : 0 < m) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    m*defect x y z*(p/x+q/y+r/z) ≤ (x^2+y^2+z^2)^2 *
+      (p*q*pair x y+q*r*pair y z+r*p*pair z x) := by
+  exact combine_at hp hq hr hm hx hy hz
+    (by linarith only [sq_nonneg z]) (by linarith only [sq_nonneg x])
+    (by linarith only [sq_nonneg y])
 
 theorem force_bound {x y z p q r m l : ℝ} (hp : m ≤ p) (hq : m ≤ q) (hr : m ≤ r)
     (hm : 0 < m) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)

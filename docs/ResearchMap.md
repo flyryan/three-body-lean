@@ -46,13 +46,15 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Lean.** Every starting triangle has a [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Each energy strictly between that minimum and zero admits [at least two distinct direct launches](../ThreeBody/DirectRange.lean#L50). They take different amounts of time. A [test using size, masses, gravity and energy](TwoLaunches.md) gives a range where exactly two work.
 
-**Lean.** With rational starting data, the [launch program](ExactLaunch.md) checks for full exclusion, direct exclusion or direct collapse. When its tests are inconclusive it says so. The companion count applies to all real velocities at a given energy. A [specific input](../ThreeBody/ExactExamples.lean#L119) shows why counting solutions can be easier than recognizing one.
+**Lean.** With rational starting data, the [launch program](ExactLaunch.md) checks for full exclusion, direct exclusion or direct collapse. When its tests are inconclusive it says so. The companion count applies to all real velocities at a given energy. On a [3–4–5 triangle](../ThreeBody/TurnExamples.lean#L57), Lean proves that at least two choices work but leaves the proposed one undecided.
 
 **Lean and a separate calculation.** The distinction matters at negative energy. In an example with masses 17, 26 and 41 and $`G=1/378`$, place the bodies at $`(0,0)`$, $`(1,0)`$ and $`(3/5,7/10)`$. At centered energy $`-35/8`$ Lean [proves there are exactly two direct launches](../ThreeBody/UnequalLaunch.lean#L62). One shrinks immediately and arrives before $`1.11`$. The other expands first and arrives after $`6.145`$. The [calculation](../checks/README.md#negative-energy) puts their times near $`1.106`$ and $`6.152`$. Other velocities can lead to permanent escape. These times apply to the exact velocities specified in the calculation. Rounding those velocities can change the outcome.
 
 **What if both launches start by shrinking?** For masses 8, 9 and 10, the [calculation at energy −9.579469011004](NegativeEnergy.md#one-triangle-two-arrival-times) gives two distinct arrival times even with that extra condition. A [proposed count](NegativeEnergy.md#when-two-answers-merge-into-one) explains when the two times would merge and when all direct launches would disappear.
 
 **Lean, for direct motion.** The [equilateral case](RadialLaunches.md) has an exact test on the velocities and a complete count at every energy. A radial launch from any other triangle cannot lead to direct collapse.
+
+**Lean, for the direction of motion.** The [side of middle length](Turning.md) must start turning away from the third body when viewed from the farther endpoint. In one example a [single pair](../ThreeBody/UnequalTurn.lean#L34) rules out direct collapse regardless of the velocity of the remaining body.
 
 **Lean, for changing shapes.** In a direct fall the three sides become equal in proportion. A [bound on the rate of change](ShapeRate.md) can rule out proposed velocities even if the triangle is changing in the right direction.
 

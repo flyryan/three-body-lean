@@ -1,6 +1,6 @@
 module
 
-public import ThreeBody.ShapeEnergy
+public import ThreeBody.SharpBarrier
 
 /-! # Physical inputs to the differential comparison -/
 @[expose] public section
@@ -36,16 +36,54 @@ namespace Flight
 variable (H : Flight F.frame T P) (h : M.Represents F)
 include H h
 
+lemma drift_estimate_at {a : ℝ} (ht : t ∈ Ioo 0 T)
+    (hq : triangle Q) (hz : triangle Z) (he : Uniform.equilateral Z)
+    (ha : a ≤ score Q)
+    (hx : P.x t = (F.project Q).1) (hy : P.y t = (F.project Q).2) :
+    M.light*multiplier a * (1-score Q) * F.frame.V (P.x t) (P.y t) ≤
+      P.driftRate F.frame (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z := by
+  apply (le_div_iff₀ (ref_pos hz he)).mpr
+  have hu := M.force_spread_at h hq he ha
+  rw [M.spread_eq h,M.spread_eq h,M.binding_eq h,← hx,← hy] at hu
+  rw [mul_comm]
+  exact hu.trans (H.drift_force _ _ ht)
+
 lemma drift_estimate_physical (ht : t ∈ Ioo 0 T)
     (hq : triangle Q) (hz : triangle Z) (he : Uniform.equilateral Z)
     (hx : P.x t = (F.project Q).1) (hy : P.y t = (F.project Q).2) :
     M.light/2 * (1-score Q) * F.frame.V (P.x t) (P.y t) ≤
       P.driftRate F.frame (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z := by
-  apply (le_div_iff₀ (ref_pos hz he)).mpr
-  have hu := M.force_spread h hq he
-  rw [M.spread_eq h,M.spread_eq h,M.binding_eq h,← hx,← hy] at hu
-  rw [mul_comm]
-  exact hu.trans (H.drift_force _ _ ht)
+  have hh := H.drift_estimate_at h ht hq hz he (score_range hq).1.le hx hy
+  rw [multiplier_zero] at hh
+  linarith only [hh]
+
+lemma drift_rule_at {a ρ : ℝ} (ht : t ∈ Ioo 0 T) (hl : 1 ≤ L)
+    (hb : 2*P.h F.frame T*√(P.I T) ≤ (L-1)*kappa M)
+    (C : Collapse M Q b t V) (hq : triangle Q)
+    (hz : triangle Z) (he : Uniform.equilateral Z)
+    (ha₀ : a ≤ score Q) (hρ : 0 < ρ) (hk : cost L ρ ≤ multiplier a)
+    (hx : P.x t = (F.project Q).1) (hy : P.y t = (F.project Q).2)
+    (hv : F.project V = (-P.v t,-P.w t))
+    (hn : P.drift (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z -
+      M.light*ρ * (1-score Q)*P.radial t < 0) :
+    0 ≤ P.driftRate F.frame (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z -
+      M.light*ρ*(Round.rate Q V*P.radial t+
+        (1-score Q)*(F.frame.V (P.x t) (P.y t)+2*P.h F.frame T)) := by
+  have hd := (H.radial_limit h ht hl hb).1
+  have hi := H.positive_size (Ioo_subset_Ioc_self ht)
+  have hs : P.radial t ^ 2 ≤ (L+1)*P.I t*F.frame.V (P.x t) (P.y t) := by
+    have hh := P.kinetic_gap hi
+    rw [H.speed ht] at hh
+    linarith only [hh,mul_le_mul_of_nonneg_left hd hi.le]
+  obtain ⟨hw,ha⟩ := C.pressure hq
+  rw [M.spread_eq h,← hx,← hy] at ha
+  have hu := binding_pos M (ordinary_triangle M hq)
+  rw [M.binding_eq h,← hx,← hy] at hu
+  rw [(H.restrict ht).shape_rate h hq he hx hy hv,
+    mul_div_cancel_left₀ _ (ref_pos hz he).ne'] at hn
+  exact sharp_barrier M.light_pos hi
+    (sub_nonneg.mpr (score_range hq).2) hu hw ha
+    (H.drift_estimate_at h ht hq hz he ha₀ hx hy) hd hs hρ hk hn
 
 lemma drift_rule (ht : t ∈ Ioo 0 T) (hl : 1 ≤ L)
     (hb : 2*P.h F.frame T*√(P.I T) ≤ (L-1)*kappa M)
@@ -58,16 +96,10 @@ lemma drift_rule (ht : t ∈ Ioo 0 T) (hl : 1 ≤ L)
     0 ≤ P.driftRate F.frame (F.project Z).1 (F.project Z).2 t / Uniform.d12 Z -
       coeff M.light L*(Round.rate Q V*P.radial t+
         (1-score Q)*(F.frame.V (P.x t) (P.y t)+2*P.h F.frame T)) := by
-  obtain ⟨hd,hs⟩ := H.radial_limit h ht hl hb
-  obtain ⟨hw,ha⟩ := C.pressure hq
-  rw [M.spread_eq h,← hx,← hy] at ha
-  have hu := binding_pos M (ordinary_triangle M hq)
-  rw [M.binding_eq h,← hx,← hy] at hu
-  rw [(H.restrict ht).shape_rate h hq he hx hy hv,
-    mul_div_cancel_left₀ _ (ref_pos hz he).ne'] at hn
-  exact barrier_rate M.light_pos hl (H.positive_size (Ioo_subset_Ioc_self ht))
-    (sub_nonneg.mpr (score_range hq).2) hu hw ha
-    (H.drift_estimate_physical h ht hq hz he hx hy) hd hs hn
+  rw [base_coeff] at hn ⊢
+  exact H.drift_rule_at h ht hl hb C hq hz he (score_range hq).1.le
+    (div_pos one_pos (mul_pos (by norm_num) (zero_lt_one.trans_le hl))) (base_cost hl)
+    hx hy hv hn
 
 end Flight
 end ThreeBody

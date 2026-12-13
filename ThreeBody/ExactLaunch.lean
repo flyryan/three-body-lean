@@ -16,7 +16,7 @@ inductive Exclusion where
 deriving DecidableEq, Repr
 
 inductive DirectExclusion where
-  | nonradial | shapeDirection | shapeSpeed
+  | nonradial | shapeDirection | shapeSpeed | pairTurn
 deriving DecidableEq, Repr
 
 inductive Verdict where

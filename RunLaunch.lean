@@ -1,8 +1,8 @@
-import ThreeBody.ExactExamples
+import ThreeBody.TurnExamples
 
 /-!
 Run with "lake env lean --run RunLaunch.lean". The text reader and the
-labels below are a user interface. The verified functions are classify,
+labels below are a user interface. The verified functions are assess,
 count and countAt. All rational examples have a separate kernel check.
 -/
 
@@ -23,6 +23,7 @@ def verdictName : Verdict → String
   | .noDirect .nonradial => "direct collapse excluded (nonradial velocity)"
   | .noDirect .shapeDirection => "direct collapse excluded (shape direction)"
   | .noDirect .shapeSpeed => "direct collapse excluded (shape improves too slowly)"
+  | .noDirect .pairTurn => "direct collapse excluded (turning direction)"
   | .undecided => "undecided"
 
 def countName : Count → String
@@ -34,7 +35,7 @@ def countName : Count → String
   | .undecided => "undecided"
 
 def report {n : ℕ} (p : Parameters) (Q V : Triple n) : IO Unit := do
-  IO.println s!"Given velocities    {verdictName (p.classify Q V)}"
+  IO.println s!"Given velocities    {verdictName (p.assess Q V)}"
   if regular Q then
     IO.println s!"Centered energy     {signName (p.energy Q V)}"
     IO.println s!"Direct launches     {countName (p.count Q V)} at this energy"
@@ -45,6 +46,11 @@ def demo : IO Unit := do
   report uneven triangle17 (closing (1/2))
   IO.println "\nDouble each velocity."
   report uneven triangle17 (closing 1)
+  IO.println "\nDouble each velocity again. Check which way the sides turn."
+  report uneven triangle17 (closing 2)
+  IO.println "\nTwo launches on the same 3-4-5 triangle with unit masses."
+  report unitMass legs wrong
+  report unitMass legs survives
   IO.println "\nKeep the triangle and choose an energy."
   for e in [(-27/4:ℚ),-20/3,-19/3,-35/8,0] do
     IO.println s!"  {e}   {countName (uneven.countAt triangle17 e)}"

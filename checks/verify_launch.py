@@ -1,4 +1,4 @@
-"""Test the command-line interface against the examples in ExactExamples.lean.
+"""Test the command-line interface against the kernel-checked launch examples.
 
 Use after lake build ThreeBody. The kernel checks the example results
 independently of these interface tests.
@@ -37,7 +37,17 @@ def main() -> None:
         f"test {triangle} 0 0 -7459/15000 -287/60000 -2263/7500 -10409/30000",
         "direct collapse excluded (shape improves too slowly)",
     )
-    check(f"test {triangle} 0 0 -7459/7500 -287/30000 -2263/3750 -10409/15000", "undecided")
+    check(
+        f"test {triangle} 0 0 -7459/7500 -287/30000 -2263/3750 -10409/15000",
+        "direct collapse excluded (shape improves too slowly)",
+    )
+    check(
+        f"test {triangle} 0 0 -7459/3750 -287/15000 -2263/1875 -10409/7500",
+        "direct collapse excluded (turning direction)",
+    )
+    legs = "test 2 1 1 1 1 0 0 3 0 0 4 0 0"
+    check(f"{legs} 0 -1/10 3/40 -2/5", "direct collapse excluded (turning direction)")
+    check(f"{legs} 0 1/10 9/40 -2/5", "undecided\nCentered energy     negative\nDirect launches     at least two")
     check("test 3 1 2 5 1 0 0 0 1 1 0 1 0 1 0 0 0 2 2 0 2 0 2", "direct collapse")
     check(
         "test 4 1 2 5 1 0 0 0 0 1 0 0 0 1/2 1/2 1/2 1/2 0 0 0 0 4 0 0 0 2 2 2 2",
@@ -49,7 +59,7 @@ def main() -> None:
     check("test 2 1 1 1 1 0 0 1 0 2 0", "number of coordinates", 2)
     check("test 2 1 1 1 1 0 0 1 0 0 1 0 0 1 1 2 2 2", "number of coordinates", 2)
     check("count 1 1 1 1 1 0 0 1 0", "at least 2", 2)
-    print("All 15 launch interface checks passed.")
+    print("All 18 launch interface checks passed.")
 
 
 if __name__ == "__main__":

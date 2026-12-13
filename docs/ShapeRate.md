@@ -57,7 +57,7 @@ B=\frac{fS}{4z}z',\qquad
 L=1+\max\left(0,\frac{2e\sqrt{I(0)}}{\kappa}\right),
 ```
 
-where $`e`$ is energy relative to the center of mass. In particular $`L=1`$ whenever $`e\le 0`$. Every direct launch [must satisfy](../ThreeBody/ShapeLaunch.lean#L62)
+where $`e`$ is energy relative to the center of mass. In particular $`L=1`$ whenever $`e\le 0`$. Every direct launch [must satisfy](../ThreeBody/ShapeLaunch.lean#L71)
 
 ```math
 4 L B\ \ge\ m(1-z)D .
@@ -72,6 +72,36 @@ m(1-z)D-4 B=\frac{1870641461}{1378125000}s>0.
 ```
 
 This excludes every positive multiple of the velocity triple in the table for which the energy stays nonpositive.
+
+## When the speed test gets stronger
+
+If $`D>0`$ and $`z<1`$, use the initial values to form the ratios
+
+```math
+r=\frac{B}{m(1-z)D},\qquad C=\frac{2+\sqrt{1-z}}{3}.
+```
+
+The [sharper necessary condition](../ThreeBody/SharpLaunch.lean#L51) is
+
+```math
+r>0,\qquad r\big(L+2r(L+1)\big)\ \ge\ \frac{1}{2C^2}.
+```
+
+The first test requires $`r\ge 1/(4L)`$. At that value the left side of the new inequality is [at most one half](../ThreeBody/SharpBarrier.lean#L37). The right side is strictly larger than one half for every nondegenerate triangle. The improvement grows as the initial shape approaches equilateral.
+
+The reason is geometric. Once we know the initial shape, we have a [bound on the sum of any two squared sides](../ThreeBody/ShapeEnvelope.lean#L40) throughout a direct fall. It cannot exceed $`C`$ times the sum of all three. In the force calculation below, replace $`S`$ by $`CS`$ in the scalar inequality. This gives [the stronger estimate](../ThreeBody/ShapeEnvelope.lean#L69) $`-B'\ge m(1-z)U/(2C^2)`$. Also $`D^2\le(L+1)IU`$. The [comparison argument](../ThreeBody/SharpBarrier.lean#L16) now works for every positive coefficient $`\rho`$ with $`\rho(L+2\rho(L+1))\le 1/(2C^2)`$. It gives $`r\ge\rho`$ for all such coefficients, which yields the stated test.
+
+### What if we change every speed by the same factor?
+
+For a positive factor, the ratio $`r`$ stays fixed. Slowing the bodies down can only decrease $`L`$. Thus a failure of this test [excludes all slower launches in that family](../ThreeBody/ExactRay.lean#L28). Reversal and relative rest already fail the sign test. A separate [upper exclusion](../ThreeBody/ExactRay.lean#L42) uses the minimum inward speed at nonnegative energy.
+
+For the table at the top of this page, these two tests alone [restrict the multiplier](../ThreeBody/SpeedInterval.lean#L55) to
+
+```math
+1.146420606783<s<7.726643608454.
+```
+
+Lean checks the [endpoints and adjacent trillionths](../ThreeBody/SpeedInterval.lean#L32). The upper exclusion also rules out the broader collision model with earlier lineups. The open interval only tells us which speeds these two tests leave to check. A [different test using the direction of a single side](Turning.md#can-we-fix-the-launch-by-changing-the-speed) excludes direct collapse on the entire interval.
 
 ## How the bound controls the entire fall
 
@@ -89,7 +119,7 @@ Since $`I(t)\to0`$ as the collision approaches, $`y(t)\to0`$. Equivalently, [eac
 
 Use forward physical time here. The [fixed equilateral reference comparison](RadialLaunches.md#why-a-direct-fall-must-keep-the-equilateral-shape) runs backward, so its nondecreasing quantity becomes nonincreasing. Divide it by the squared side length of the reference triangle. [Changing coordinates](../ThreeBody/ShapePressure.lean#L66) gives precisely $`B`$ above. The comparison gives $`B\ge0`$ with equality only at an equilateral state.
 
-Let $`x_i=\sqrt{a_i}`$ be the three side lengths, indexed by pair. The kinetic contribution to $`-B'`$ is nonnegative. The [force contribution](../ThreeBody/PhysicalShapeForce.lean#L73) is
+Let $`x_i=\sqrt{a_i}`$ be the three side lengths, indexed by pair. The kinetic contribution to $`-B'`$ is nonnegative. The [force contribution](../ThreeBody/PhysicalShapeForce.lean#L93) is
 
 ```math
 GM\sum_{i<j}p_i p_j(x_i^2-x_j^2)(x_j^{-3}-x_i^{-3}).
@@ -102,7 +132,7 @@ S^2(x^2-y^2)(y^{-3}-x^{-3})
 \ \ge\ 3(x^2-y^2)^2(1/x+1/y).
 ```
 
-It follows by clearing positive denominators, using $`S\ge x^2+y^2\ge 2xy`$ and $`4(x^2+xy+y^2)\ge3(x+y)^2`$. Collect the terms with each $`1/x_i`$. For each fixed $`i`$, three times the sum of the two squared differences involving $`a_i`$ dominates the sum of all three squared differences. Since $`U=GM\sum_i p_i/x_i`$, [summing](../ThreeBody/ShapeForce.lean#L66) gives
+It follows by clearing positive denominators, using $`S\ge x^2+y^2\ge 2xy`$ and $`4(x^2+xy+y^2)\ge3(x+y)^2`$. Collect the terms with each $`1/x_i`$. For each fixed $`i`$, three times the sum of the two squared differences involving $`a_i`$ dominates the sum of all three squared differences. Since $`U=GM\sum_i p_i/x_i`$, [summing](../ThreeBody/ShapeForce.lean#L73) gives
 
 ```math
 -B'\ge \frac m2(1-z)U.
@@ -117,7 +147,7 @@ m I z'D \le 2BD < 2k(1-z)D^2
 \le m(1-z)IU.
 ```
 
-Consequently $`z'D\le(1-z)U`$. Substitution shows that $`B-k(1-z)D`$ has [nonpositive derivative wherever it is negative](../ThreeBody/ShapeBarrier.lean#L47). It could never rise back to zero. Yet $`B\ge0`$ and $`D\to0`$ at the collision. The [one-sided comparison](../ThreeBody/ShapeComparisonRate.lean#L45) rules out that possibility without requiring a velocity at the singularity.
+Consequently $`z'D\le(1-z)U`$. Substitution shows that $`B-k(1-z)D`$ has [nonpositive derivative wherever it is negative](../ThreeBody/ShapeBarrier.lean#L47). It could never rise back to zero. Yet $`B\ge0`$ and $`D\to0`$ at the collision. The [one-sided comparison](../ThreeBody/ShapeComparisonRate.lean#L99) rules out that possibility without requiring a velocity at the singularity.
 
 Finally $`mS\le I`$. Combining this with the bound on $`B`$ gives $`n I z'\ge 2D(1-z)z`$ when $`D\ge0`$. The sign test gives the same inequality when $`D<0`$. [Differentiating](../ThreeBody/ShapeDecay.lean#L17) shows that $`y^n/I`$ is nonincreasing. This yields the claimed power bound.
 
