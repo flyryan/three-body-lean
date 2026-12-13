@@ -545,9 +545,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Are both parts of the calculation counted? | [Preparation and return](../ThreeBody/SpaceReadCross.lean#L51) |
 | Do the rounded positions still meet the tolerance? | [Any successful reading](../ThreeBody/SpaceReadShort.lean#L36) · [Exact impact time](../ThreeBody/SpaceReadShort.lean#L44) · [Fresh Cartesian inputs](../ThreeBody/SpaceReadShort.lean#L51) |
 
+## 44. Earliest possible triple collision at negative energy
+
+[Explanation and examples](RadialTime.md) · [All audited steps](AuditRadialTime.md) · [Independent checks](../checks/README.md#checking-the-radial-time)
+
+| Question | Lean proof |
+| --- | --- |
+| What is the complete theorem? | [Time and two tests](../ThreeBody/SpatialRadialCentral.lean#L48) · [Guarantee, equality and domain](../ThreeBody/SpatialRadialInterval.lean#L74) |
+| Why can the estimate only increase? | [Derivative](../ThreeBody/SpatialRadialDuration.lean#L55) · [Positive coefficient](../ThreeBody/SpatialRadialWeight.lean#L39) · [Across binary contacts](../ThreeBody/SpatialRadialClock.lean#L37) |
+| Can we reach any earlier time? | [Size bound](../ThreeBody/SpatialRadialFloor.lean#L59) · [Both directions](../ThreeBody/SpatialRadialSafety.lean#L29) · [Position budget](../ThreeBody/SpatialRadialSafety.lean#L55) |
+| What rules out equality? | [Strict extension](../ThreeBody/SpatialRadialGain.lean#L58) · [Velocity](../ThreeBody/SpatialRadialResidual.lean#L53) · [Acceleration](../ThreeBody/SpatialRadialRigidity.lean#L49) · [Starting test](../ThreeBody/SpatialRadialCentral.lean#L61) |
+| Is the time sharp? | [Exact arc](../ThreeBody/SpatialRadialFit.lean#L81) · [Newton’s equations](../ThreeBody/SpatialRadialLaws.lean#L31) · [Equality in both directions](../ThreeBody/SpatialRadialEnd.lean#L66) · [Full time interval](../ThreeBody/SpatialRadialInterval.lean#L65) |
+
 ## Complete axiom audit
 
-These 7100 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7182 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -578,3 +590,4 @@ These 7100 declarations are grouped by their role in the proofs. The [verificati
 * [Reconstructing a collision from ordinary Cartesian starting data](AuditImpact.md)
 * [Finding the impact positions with a bounded search](AuditRecovery.md)
 * [One series table on both sides of a collision](AuditCrossing.md)
+* [The earliest possible triple collision at negative energy](AuditRadialTime.md)

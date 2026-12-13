@@ -132,6 +132,16 @@ python checks/series/cartesian.py .local/certified.txt
 
 Expect **274 cases, four exact ties and 79 inconclusive results** in the first test. Of the 195 guaranteed queries, 67 have zero angular momentum. The [independent checker](series/screen.py) chooses rational pair distances so that it can compare the endpoints and any interior minimum with exact fractions. The second test checks 36 positions for twelve short queries, six at zero angular momentum.
 
+## Checking the radial time
+
+The [theorem](../docs/RadialTime.md) covers any ordinary start at negative energy. The script below checks the formula against a separate calculation in specific examples.
+
+```sh
+python checks/series/radial_time.py
+```
+
+Expect **281 radial Kepler arcs** with inward, stationary and outward starting velocities. A deliberate time shift of $`10^{-70}`$ must fail each comparison. The script also checks two starts with the same time estimate and different outcomes, 512 starts with a nonradial component, and four perturbations as small as $`10^{-40}`$. It uses exact fractions for the sample data and 512-bit interval arithmetic for the comparisons.
+
 ## Reconstructing a collision
 
 The [six test inputs](../docs/Impact.md) include all three choices of a colliding pair. Each starts at a time when the three bodies are still apart, either before or after contact. Run the commands from the root after building the project.

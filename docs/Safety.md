@@ -15,6 +15,8 @@ In this example the lower bound is $`2-2t^2`$. At time 0.99 the bodies still hav
 * Lean checks that the test [passes at 0.99](../ThreeBody/SpatialWindowExample.lean#L25) and that one table can [answer every rational query from 0 to 0.99](../ThreeBody/SpatialWindowExample.lean#L30) to any chosen positive rational tolerance.
 * Lean also checks that the test [declines to certify time 1](../ThreeBody/SpatialWindowExample.lean#L28). That tells us where this estimate runs out. It leaves the actual collision time open.
 
+At negative energy we can [go further](RadialTime.md#a-case-where-the-extra-time-matters). For this example the new estimate reaches the exact collapse time, about 1.11072. The quadratic test is the one implemented by `RunPositions.lean screen`.
+
 ## Why the curve works
 
 Write $`I`$ for the moment of inertia about the center of mass. Let $`r=I'/2`$ and let $`E`$ be the total energy after removing the motion of that center. Write $`K`$ for the corresponding kinetic energy and $`U`$ for the positive magnitude of the gravitational potential energy, so $`E=K-U`$.

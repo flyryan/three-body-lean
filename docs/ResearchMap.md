@@ -90,6 +90,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Clock bound in Lean.** With nonzero angular momentum, the starting data [bound the amount of auxiliary time](Horizon.md) needed to reach a chosen physical time. This gives a [finite budget for a single position query](Plan.md) at any positive tolerance. Even in the seven-pass case the bound is far too large to use directly.
 
+**Earliest triple collision in Lean.** At negative energy, a [lower bound with an exact equality test](RadialTime.md) applies even after a two-body collision. If both scaling tests pass, it gives the whole interval of motion. Otherwise the system lasts strictly longer than the bound.
+
 **Zero angular momentum in Lean.** An [exact check](Safety.md) can certify that a given time lies within the motion. A positive lower bound on the total size for the interval from the start to that time gives a finite search budget. The check does not always succeed.
 
 **Exact impact time in Lean.** In [three families](Impact.md), the solver starts with all three bodies apart and recovers their positions at a known collision. This tests both directions of time.

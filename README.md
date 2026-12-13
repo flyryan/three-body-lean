@@ -8,6 +8,8 @@
 
 **[Try the Lean program](checks/README.md#forecasting-from-positions-and-velocities)** with masses, positions, velocities, a time and a tolerance. It gives nine coordinates in your original frame. With nonzero angular momentum, the [automatic calculation](docs/Cartesian.md) is guaranteed to finish at every finite time. At zero angular momentum, an [exact test](docs/Safety.md) can still guarantee an answer for a chosen time before computing any of the motion.
 
+**How early could all three bodies meet?** At negative energy, [a formula using the starting data](docs/RadialTime.md) gives a time before which triple collapse is impossible. [Lean checks exactly when collapse occurs at that time](ThreeBody/SpatialRadialInterval.lean#L74). If the conditions fail, the bodies survive longer. A later collapse is still possible.
+
 The series can be slow. [Starting a new series at each step](docs/Steps.md) can cut the work dramatically. Lean bounds how much rounding error builds up each time. With nonzero angular momentum, we can [bound the number of series terms before tracing the motion](docs/Plan.md). The bound can be far too large to guide a real calculation.
 
 Place three bodies of known positive masses at the corners of a triangle. Fix the velocity of their center of mass and choose a future time for them to meet. **Exactly one set of starting velocities brings all three to the same point at that time without first lining up.** [Lean checks the proof](ThreeBody/PhysicalLaunch.lean#L22).
@@ -24,7 +26,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7100 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 7182 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -50,7 +52,9 @@ Lean checks the [change of coordinates in both directions](ThreeBody/RestoreFall
 
 **Lean checked** · [Starting data and examples](docs/StartingData.md) · [Assumptions at collisions](ThreeBody/TotalApproach.lean#L30)
 
-Start with an **equilateral triangle**. For direct collapse, every pair must move along the line between them, with all three sides changing by the same fraction per unit time. The rule works for any positive masses.
+At **negative energy**, the [earliest-time test](docs/RadialTime.md#what-decides-the-answer) works for any three distinct positions, including a line. In the frame of the center of mass, every velocity must be the same multiple of its position, and every acceleration must be another common multiple. Both tests together decide collapse at the time given by the formula. [Two examples](docs/RadialTime.md#same-time-estimate-different-outcomes) have identical energy, angular momentum, size and growth rate but give different answers.
+
+For the question of **direct collapse** with no earlier lineup, start with an **equilateral triangle**. For direct collapse, every pair must move along the line between them, with all three sides changing by the same fraction per unit time. The rule works for any positive masses.
 
 * At **negative energy**, the sides can shrink, stay momentarily at rest or grow. In the [worked example](docs/RadialLaunches.md), reversing the velocities makes the trip about ten times longer. [Test and proof](ThreeBody/RadialDecision.lean#L73) · [Exact times](ThreeBody/UnitNegative.lean#L95)
 * At **zero or positive energy**, the sides must shrink. Here the test also decides whether a collision can occur with earlier lineups allowed. [Test and proof](ThreeBody/Equilateral.lean#L84)
@@ -255,7 +259,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1226 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7100 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1245 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7182 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
