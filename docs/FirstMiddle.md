@@ -66,9 +66,7 @@ Two hazards remain. A collision might happen first, or the three bodies might ke
 * **Distance.** The base is now the shortest pair. The magnitude of its turning momentum cannot decrease. Conservation of energy and [a squared angular momentum identity](../ThreeBody/SpinClearance.lean#L32) give a [positive lower bound](../ThreeBody/SpinClearance.lean#L55) on every distance after $`r`$.
 
 ```math
-r_{ij}(t)\ \ge\
-\frac{m_2m_3\,J(r)^2}
-{2MG(m_1m_2+m_2m_3+m_1m_3)}.
+r_{ij}(t)\ge \frac{m_2m_3\,J(r)^2}{2MG(m_1m_2+m_2m_3+m_1m_3)}.
 ```
 
 * **Time.** The diagonal rate $`A`$ starts at zero, and [its equation](../ThreeBody/JacobiRiccati.lean#L38) gives $`A'<-A^2`$. Consequently $`A(r)<0`$. A noncollinear segment cannot persist [as far as](../ThreeBody/TriangleDeadline.lean#L75) $`r-1/A(r)`$.
