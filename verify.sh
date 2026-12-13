@@ -51,10 +51,15 @@ fi
 
 # The public proof index lists each audited declaration once.
 names="$(awk '/^#print axioms / { print $3 }' Audit.lean | LC_ALL=C sort)"
-listed="$(awk -F '`' '/^## Complete axiom audit$/ { show = 1 }
-  show && /^\* \[/ { print $2 }' docs/ProofIndex.md | LC_ALL=C sort)"
+for page in docs/Audit*.md; do
+  if ! grep -Fq "($(basename "$page"))" docs/ProofIndex.md; then
+    echo "Missing proof index link to $page." >&2
+    exit 1
+  fi
+done
+listed="$(awk -F '`' '/^\* \[`/ { print $2 }' docs/Audit*.md | LC_ALL=C sort)"
 if [ "$names" != "$listed" ] || [ -n "$(printf '%s\n' "$names" | uniq -d)" ]; then
-  echo 'The list in docs/ProofIndex.md must match Audit.lean exactly.' >&2
+  echo 'The declaration lists linked from docs/ProofIndex.md must match Audit.lean exactly.' >&2
   exit 1
 fi
 printf 'All %s named axiom reports and proof index entries matched.\n' "$expected"
