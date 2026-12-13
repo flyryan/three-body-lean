@@ -1,3 +1,5 @@
+import ThreeBody.SpatialTimingSeven
+import ThreeBody.SpatialTimingInputs
 import ThreeBody.SpatialLongScan
 import ThreeBody.SpatialTwentySeven
 import ThreeBody.SpatialNominalResult
@@ -215,8 +217,49 @@ def stream49 (path : String) : IO Unit := do
   NewtonFile.emit b.v
   emitCounts plan.marks
 
+/-- Read one panel, check motion, minima and threshold crossings.
+The acceptance state is exactly the one used in Surface.fast.
+The other accumulators provide statistics only. -/
+def profile49 (path : String) : IO Unit := do
+  let began ← IO.monoMsNow
+  let plan := Extended.time49
+  let p := problem 1
+  let L := laws p
+  let file ← IO.FS.Handle.mk path .read
+  let mut s := Surface.beginScan p plan.marks plan.cuts Extended.clock49
+  let mut n := 0
+  let mut rows := 0
+  let mut maxQ : ℚ := 0
+  let mut maxV : ℚ := 0
+  let mut gap : ℚ := 0
+  repeat
+    let line ← file.getLine
+    if line.isEmpty then break
+    let g ← NewtonFile.readPanel file line
+    let some next := Surface.fastAdvance L (1/2500) s g
+      | throw <| IO.userError s!"rejected step {n+1} at {s.1.box.time}"
+    s := next
+    maxQ := max maxQ g.dq
+    maxV := max maxV g.dv
+    gap := if n = 0 then g.gap else min gap g.gap
+    rows := rows + g.pos.1.1.length
+    n := n + 1
+    if n = 1 || n % 50 == 0 then
+      IO.eprintln s!"checked {n} at {s.1.box.time}, turns left {s.1.pending.length}, boundaries left {s.2.pending.length}, ms={(←IO.monoMsNow)-began}"
+  let some b := Surface.finishScan p plan.finish (1/2500) (1/10^50) (1/10^50) plan.marks plan.cuts Extended.clock49 s
+    | throw <| IO.userError "missing visits, separation tests or final requirements"
+  IO.eprintln s!"accepted {n} sections, ms={(←IO.monoMsNow)-began}"
+  IO.println s!"end {n} {b.time} {b.eq} {b.ev} {rows}"
+  IO.println s!"global {gap} {maxQ} {maxV}"
+  NewtonFile.emit b.q
+  NewtonFile.emit b.v
+  emitCounts plan.marks
+  for w in List.ofFn Extended.clock49 do
+    IO.println s!"cross {w.a} {w.b} {w.c} {w.d}"
+
 /-- All event modes require complete coverage and separation between visits. -/
 def main (args : List String) : IO Unit := do
+  if let ["profile-49",path] := args then return ← profile49 path
   if let ["stream-49",path] := args then return ← stream49 path
   if let ["24-controls",path] := args then return ← controls path Extended.time24.marks
   if let ["49-controls",path] := args then return ← controls path Extended.time49.marks
@@ -226,13 +269,14 @@ def main (args : List String) : IO Unit := do
   let (mode,path) ← match args with
     | [path] => pure ("positions",path)
     | [mode,path] =>
-      if ["seven","nominal","24","49"].contains mode then pure (mode,path)
+      if ["seven","nominal","24","49","profile-12"].contains mode then pure (mode,path)
       else throw <| IO.userError "unknown mode"
-    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
+    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
   let start ← IO.monoMsNow
   let gs ← NewtonFile.readAll path
   IO.eprintln s!"read {gs.length} sections, ms={(←IO.monoMsNow)-start}"
   let result := match mode with
+    | "profile-12" => Extended.profile12 gs
     | "24" => Extended.accept Extended.time24 gs
     | "49" => Extended.precise Extended.time49 gs
     | "seven" => sevenCheck gs
@@ -245,3 +289,7 @@ def main (args : List String) : IO Unit := do
   if mode == "nominal" then emitCounts Nominal.list
   if mode == "24" then emitCounts Extended.time24.marks
   if mode == "49" then emitCounts Extended.time49.marks
+  if mode == "profile-12" then
+    emitCounts records
+    for w in List.ofFn Extended.clock12 do
+      IO.println s!"cross {w.a} {w.b} {w.c} {w.d}"

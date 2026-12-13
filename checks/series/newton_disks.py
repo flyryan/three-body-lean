@@ -317,7 +317,9 @@ def confirm_summary(file, last, n, entries, stop):
         "summary limits",
     )
     require(
-        len(rows) == 9 + expected or (stop == 12 and len(rows) == 8), "output length"
+        len(rows) in (9 + expected, 9 + 2 * expected)
+        or (stop == 12 and len(rows) == 8),
+        "output length",
     )
     for k, (u, bound0) in enumerate([(last.p, dq), (last.v, dv)]):
         values = [R(Q(t)) for line in rows[2 + 3 * k : 5 + 3 * k] for t in line.split()]
@@ -438,15 +440,79 @@ def check_reports(hits, lines):
         )
 
 
-def compare_encounters(found, reference, visits, stop):
+def check_crossings(found, lines, stop):
+    require(3 * len(lines) == len(found), "crossing count")
+    total = R(0)
+    lo = hi = Q(0)
+    previous = Q(0)
+    for j, line in enumerate(lines):
+        tag, *fields = line.split()
+        require(tag == "cross" and len(fields) == 4, "crossing fields")
+        a, b, c, d = map(Q, fields)
+        entry, turn, leave = found[3 * j : 3 * j + 3]
+        require(
+            previous < a < entry[0] < b < turn[0] < c < leave[0] < d < stop,
+            "crossing times",
+        )
+        previous = d
+        total += leave[0] - entry[0]
+        lo += c - b
+        hi += d - a
+    require(lo < total < hi, "sum of durations")
+    return total
+
+
+def compare_crossings(found, lines, ports, stop):
+    total = check_crossings(found, lines, stop)
+    if ports is not None:
+        proposal = ["cross " + s for s in Path(ports).read_text().splitlines()]
+        require(proposal == lines, "crossing proposals differ")
+    print(
+        "PASS",
+        2 * len(lines),
+        "crossings, total time",
+        total.str(37),
+        "percentage",
+        (100 * total / stop).str(37),
+    )
+
+    rejected = 0
+
+    def reject(changed):
+        nonlocal rejected
+        try:
+            check_crossings(found, changed, stop)
+        except ArithmeticError:
+            rejected += 1
+            return
+        raise ArithmeticError("accepted changed crossing")
+
+    reject(lines[:-1])
+    reject([*lines, lines[-1]])
+    for j, line in enumerate(lines):
+        _, a, b, c, d = line.split()
+        for altered in [
+            f"cross {b} {a} {c} {d}",
+            f"cross {a} {b} {d} {c}",
+            f"cross 0 {a} {c} {d}",
+            f"cross {a} {b} {d} {stop}",
+        ]:
+            reject([*lines[:j], altered, *lines[j + 1 :]])
+    print(f"PASS {rejected} altered crossing reports rejected")
+
+
+def compare_encounters(found, reference, visits, stop, ports=None):
     extra = Path(reference).read_text().splitlines()[8:]
     if not extra:
-        require(visits is None and stop == 12, "missing event report")
+        require(ports is None and visits is None and stop == 12, "missing event report")
         return
     hits = [z for z in found if z[2] == "min"]
     n = len(hits)
     require(extra[0] == f"counts {n} {n} threshold 3/5", "event and component counts")
-    lines = extra[1:]
+    lines = extra[1 : 1 + n]
+    crossings = extra[1 + n :]
+    if crossings or ports is not None:
+        compare_crossings(found, crossings, ports, stop)
     check_reports(hits, lines)
     print(f"PASS {n} reported times and {n} distances in their exact output intervals")
     winner = 4 if stop == 12 else 8
@@ -502,6 +568,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--visits", help="exact list and separator times from newton_propose.py"
     )
+    parser.add_argument("--ports", help="entry and exit bounds from newton_ports.py")
     parser.add_argument("--bits", type=int)
     args = parser.parse_args()
     precision = (
@@ -509,4 +576,4 @@ if __name__ == "__main__":
     )
     found = observe(args.witness, args.report, precision, args.stop)
     match_all(found[:21])
-    compare_encounters(found, args.report, args.visits, args.stop)
+    compare_encounters(found, args.report, args.visits, args.stop, args.ports)

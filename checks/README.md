@@ -270,7 +270,7 @@ lake env lean --run RunTwelve.lean nominal-controls .local/precise.wtn
 python checks/series/newton_disks.py .local/precise.wtn .local/nominal.txt --bits 768
 ```
 
-After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L441) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
+After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L504) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
 
 | File | SHA-256 from our run |
 | --- | --- |
@@ -328,10 +328,41 @@ f84030da9450325a5340d3282e070839c0ff975ce1917a75836bee83b2992324  long24.wtn
 f5a2bf4947d42e4fb45409b9ee13d93573c721ed38964b3f7837cf43405982ff  long49.wtn
 b6c70a960de4ff685ed074f8056dc7b182b20663a309af1a488b7c1d5f95c286  swift49.wtn
 6859d6f408ca1b75642d3d27ece230cecba44f100bb735e3216188a1fb9740e3  long49.visits
+b7a6ed035a57a50fa19469173eff420ad4ab8776352ec5da3c21edb9fa502d79  long49.txt
 9c7c2a445f1da14ee68c9a94119704d9cbbb7f329639940a7610c02a2d533433  stream49.txt
 ```
 
 The [mathematical conclusions](../ThreeBody/SpatialLongConfirm.lean) depend on acceptance of the parsed steps. The parser, generators, compiled execution and checksums are outside Lean’s kernel. A different valid proposal can have a different digest.
+
+## Checking entry and exit times
+
+Use the generated `seven.wtn` from [time 12](#following-the-orbit-to-time-12) or `swift49.wtn` and `long49.visits` from [the long run](#checking-the-longer-trajectories). The profile modes check the trajectory, visits and threshold crossings together. [The proof](../docs/Crossings.md) explains how to turn those crossings into durations.
+
+```sh
+python checks/series/newton_propose.py .local/seven.wtn --time 20 --distance 18 --radius 3 --out .local/short12.visits
+python checks/series/newton_ports.py .local/seven.wtn .local/short12.visits --digits 19 --out .local/short12.ports
+lake env lean --run RunTwelve.lean profile-12 .local/seven.wtn > .local/profile12.txt
+python checks/series/newton_disks.py .local/seven.wtn .local/profile12.txt --visits .local/short12.visits --ports .local/short12.ports
+```
+
+Expect 14 crossings and 30 deliberately changed crossing reports rejected. The first 12 units include about 1.214491 units below the threshold.
+
+```sh
+python checks/series/newton_ports.py .local/swift49.wtn .local/long49.visits --digits 34 --out .local/long49.ports
+lake env lean --run RunTwelve.lean profile-49 .local/swift49.wtn > .local/profile49.txt
+python checks/series/newton_disks.py .local/swift49.wtn .local/profile49.txt --stop 49 --visits .local/long49.visits --ports .local/long49.ports
+```
+
+Expect 54 crossings and 110 altered crossing reports rejected. The reported time below 0.6 should be about 5.235923 units. Alongside the tests of event times and distances, the comparison script rejects missing, duplicated, reversed and misplaced crossing intervals. To retest these modes, use the generated step files. The shorter `.ports` and `.visits` files only supply numbers for comparison.
+
+Each `cross` line has four fractions. The first two bracket the arrival and the last two bracket the departure, in visit order. The program reads its own [fixed intervals for time 12](../ThreeBody/SpatialTimingSeven.lean#L18) or [time 49](../ThreeBody/SpatialTimingInputs.lean#L20). The [independent comparison](series/newton_disks.py#L443) uses a separate reconstruction of the forces and finds the crossings itself.
+
+```text
+056da18c6e6b5208b2b674dcdf6f659ded19c0d948ebba63a70b3c3f6953cdb9  short12.ports
+88bc8fc8f37d5d3d4350dfa586728f020cd0bd58595fbff3ee09ff8f7f3bc2fe  profile12.txt
+e0b49cbb5510f1a59c1743c536b3d375493733f6ad7d2dadeac93e6c6df01c92  long49.ports
+d4dd31dbdc7baade9fa994e9f20745ab2c5aa3abfdb3d6050032deafb2f2fa49  profile49.txt
+```
 
 ## Following the bodies after contact
 

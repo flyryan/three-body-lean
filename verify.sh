@@ -143,6 +143,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Local.peak"] = "propext, Quot.sound"
   smaller["Space.Newton.cost_plus"] = "propext, Quot.sound"
   smaller["Space.Newton.cost_mul"] = "propext, Quot.sound"
+  smaller["Space.Newton.Surface.arranged_ok"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

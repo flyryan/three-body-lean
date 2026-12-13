@@ -255,6 +255,8 @@ For the [encounter tests](../checks/README.md#counting-all-seven-encounters), ch
 
 The [longer calculation](LongRun.md) uses the same starting conditions. Compare the [full and streaming statements](../ThreeBody/SpatialLongConfirm.lean#L41). Check how [the shorter lists follow](../ThreeBody/SpatialLongHistory.lean#L45) and how [the global minimum](../ThreeBody/SpatialGlobalClosest.lean) accounts for the endpoints. The [instructions](../checks/README.md#checking-the-longer-trajectories) give the file hashes and negative tests.
 
+For the [timing test](../checks/README.md#checking-entry-and-exit-times), check the [exact meaning of a crossing](../ThreeBody/SpaceNewtonSurfaceNumber.lean#L41), the [profile of each visit](../ThreeBody/SpaceNewtonSurfaceProfile.lean#L42), the [sum of the durations](../ThreeBody/SpatialVisitDuration.lean#L46) and [all conclusions for time 49](../ThreeBody/SpatialTimingResult.lean#L49).
+
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
 
 | Subject | Sources |

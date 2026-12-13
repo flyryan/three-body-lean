@@ -623,9 +623,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | The same result when reading the steps one at a time | [`Extended.stream49`](../ThreeBody/SpatialLongConfirm.lean#L67) |
 | Recovery of the two shorter lists and the early predictions | [`Extended.history49`](../ThreeBody/SpatialLongHistory.lean#L45) |
 
+## 51. Crossings and duration of the close visits
+
+[The results](Crossings.md) · [All supporting declarations](AuditCrossings.md) · [Reproduction](../checks/README.md#checking-entry-and-exit-times)
+
+| What is checked? | Declaration |
+| --- | --- |
+| Direction, uniqueness and order of entries and exits | [`Surface.Profile`](../ThreeBody/SpaceNewtonSurfaceProfile.lean#L42) |
+| Total time equals the sum of the disjoint visit lengths | [`Extended.duration_eq`](../ThreeBody/SpatialVisitDuration.lean#L46) |
+| Shares by pair and by observation time | [`Extended.durations`](../ThreeBody/SpatialTimingShare.lean#L34) |
+| Fourteen crossings and seven minima through time 12 | [`Extended.schedule12`](../ThreeBody/SpatialTimingSeven.lean#L31) |
+| All 81 events through time 49 | [`Extended.schedule49`](../ThreeBody/SpatialTimingResult.lean#L49) |
+
 ## Complete axiom audit
 
-These 7608 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7702 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -663,3 +675,4 @@ These 7608 declarations are grouped by their role in the proofs. The [verificati
 * [Seven minima, seven separate visits and fourteen predictions](AuditEncounters.md)
 * [Two examples checked entirely by the Lean kernel](AuditKernelRuns.md)
 * [Twenty-seven encounters through time 49](AuditLongRun.md)
+* [How long the bodies spend close together](AuditCrossings.md)

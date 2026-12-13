@@ -73,6 +73,8 @@ I made [two examples small enough for Lean’s kernel to evaluate in full](Kerne
 
 I followed [the same three bodies through time 49](LongRun.md). They made 27 close passes. The ninth took B and C about twenty times closer than any pass in the first twelve time units. I checked all 1,888 steps in two ways and compared the results with an independent calculation of the forces and error bounds.
 
+I checked [when each close pass starts and ends](Crossings.md). That put the total time the pairs spend close together between 10.68555% and 10.68556% of the 49 time units.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

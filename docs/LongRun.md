@@ -10,6 +10,8 @@ At time 12, it would be natural to guess what happens next. B and C have made fo
 
 A visit lasts as long as at least one pair is closer than 0.6 units. We also count every local minimum below 0.6. For this trajectory, each visit involves only one pair and contains one such minimum. A and B stay at least 0.6 apart throughout. The distances use the same units as the starting triangle, whose sides are 3, 4 and 5.
 
+[How long do the visits last?](Crossings.md) Checking both ends of every visit gives 54 threshold crossings and a total of about 5.236 units of close time.
+
 ## How much longer can we follow the same motion?
 
 Each run starts at time zero from the same positions and velocities. The program uses more precision at the start of the longer forecasts to allow for the growth of error.

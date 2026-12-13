@@ -71,3 +71,5 @@ public import ThreeBody.SpatialInitialResult
 public import ThreeBody.SpatialFlybyTurns
 public import ThreeBody.SpatialFlybyControls
 public import ThreeBody.SpatialLongConfirm
+public import ThreeBody.SpatialTimingSeven
+public import ThreeBody.SpatialTimingResult
