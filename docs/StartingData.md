@@ -74,6 +74,8 @@ The last inequality measures how much of the velocity must point inward. [Equali
 
 Both inequalities are [strict at positive energy](../ThreeBody/RadialSeriesImprovement.lean#L38). At zero energy a pure contraction attains the lower bound and an [equilateral collapse attains both](../ThreeBody/RadialSeriesExtremes.lean#L51). A bound on the time of a collision says little about the number of solver steps needed to reach it.
 
+For a [maximal spatial motion](Future.md), reaching the upper deadline is equivalent to avoiding total collapse forever. The [rational input test](../checks/README.md#testing-the-whole-future) can certify that conclusion even when angular momentum is zero.
+
 **For an equilateral start at $`e\ge 0`$**, compute $`c=d_0/I_0`$. The [necessary and sufficient test](../ThreeBody/Equilateral.lean#L84) is
 
 ```math

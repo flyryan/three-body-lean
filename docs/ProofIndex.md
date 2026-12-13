@@ -689,9 +689,23 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Both simpler bounds are strict at positive energy | [`positive_bounds`](../ThreeBody/RadialSeriesImprovement.lean#L38) |
 | At zero energy the first term suffices | [`zero_bounds`](../ThreeBody/RadialSeriesImprovement.lean#L48) |
 
+## 56. One deadline to test the whole future
+
+[What the test can decide](Future.md) · [All supporting declarations](AuditFuture.md) · [Reproduction](../checks/README.md#testing-the-whole-future)
+
+| Question | Lean proof |
+| --- | --- |
+| When is reaching one time equivalent to a complete future? | [`one_time`](../ThreeBody/SpatialPositiveTest.lean#L30), [`fourth_test`](../ThreeBody/SpatialPositiveTest.lean#L63) |
+| How do we compute that time with rational numbers? | [`observation_iff`](../ThreeBody/SpatialPositiveObservation.lean#L47) |
+| Is there a finite successful search limit precisely for complete futures at nonnegative energy? | [`completeFuture_iff`](../ThreeBody/SpatialPositiveDecision.lean#L31) |
+| When does the inward speed alone settle the question? | [`lacksSpeed_all`](../ThreeBody/SpatialPositiveEscape.lean#L39) |
+| How do rational estimates guarantee a query time? | [`early_safe`](../ThreeBody/SpatialPositiveEarly.lean#L24), [`early_iff`](../ThreeBody/SpatialPositiveComplete.lean#L42) |
+| Does the extended program return valid positions and preserve the existing answers? | [`secure_ok`](../ThreeBody/SpatialPositiveAnswer.lean#L40), [`secure_extends`](../ThreeBody/SpatialPositiveAnswer.lean#L53) |
+| Can Lean check examples with zero angular momentum? | [`reachable`](../ThreeBody/SpatialPositiveExamples.lean#L51), [`entire`](../ThreeBody/SpatialPositiveExamples.lean#L65) |
+
 ## Complete axiom audit
 
-These 8042 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 8138 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -734,3 +748,4 @@ These 8042 declarations are grouped by their role in the proofs. The [verificati
 * [Checking the fourteen prediction formulas at changing launch speeds](AuditPredictions.md)
 * [Signed error bounds for the seven and twenty-seven close passes](AuditTransport.md)
 * [Sharp time bounds for total collision at nonnegative energy](AuditPositiveTime.md)
+* [One observation for the entire future and a stronger forecast test](AuditFuture.md)

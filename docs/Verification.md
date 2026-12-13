@@ -98,6 +98,8 @@ The [rational endpoint decision](../ThreeBody/SpatialRadialVerdict.lean#L42) com
 
 The [time test](Safety.md) checks a lower bound on the moment of inertia. Inspect the [threshold](../ThreeBody/SpatialQuadraticTest.lean#L72), its [exact implementation](../ThreeBody/SpatialExactWindow.lean#L60) and the [separate test cases](../checks/README.md#checking-a-time-before-running-the-forecast). In the equality cases it must leave the question open. A positive result certifies [the whole interval in the chosen direction](../ThreeBody/SpatialExactWindow.lean#L79).
 
+For [the complete future test](Future.md), compare the [single deadline](../ThreeBody/SpatialPositiveTest.lean#L63) with [the program’s success condition](../ThreeBody/SpatialPositiveDecision.lean#L31). The latter quantifies over all finite search limits. A negative answer at one limit has no such meaning. [Two line examples](../ThreeBody/SpatialPositiveExamples.lean#L37) exercise the tests directly in Lean’s kernel. [Independent arithmetic](../checks/README.md#testing-the-whole-future) checks four choices of precision on 495 inputs.
+
 ## Checking error after a sequence of steps
 
 [Start with the rounding conditions](../ThreeBody/SpatialChain.lean#L32). Each step approximates a finite sum evaluated from the stored state. Check the [center correction](../ThreeBody/SpaceTightNorm.lean#L58), the [one-step bound](../ThreeBody/SpaceTightLocal.lean#L16) and the [induction](../ThreeBody/SpaceTightChain.lean#L16). The [comparison](../ThreeBody/SpaceTightCost.lean#L51) fixes an instant in the auxiliary clock. The [physical test](../ThreeBody/SpatialAdaptive.lean#L73) separately handles the requested time.

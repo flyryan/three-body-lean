@@ -80,6 +80,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **When could all three meet?** At nonnegative energy, [two time estimates](PositiveTime.md) bracket any triple collision. Lean checks both equality cases. The bounds still apply when two bodies have met earlier and the motion obeys the [continuation assumptions](../ThreeBody/TotalApproach.lean#L30).
 
+**Can we rule out a future collapse?** In three dimensions reaching [one calculated deadline](Future.md) implies a complete future at zero or positive energy. A search with increasing limits will find a proof whenever that is true for rational inputs. A motion that ends at triple collision will leave that search inconclusive at every limit.
+
 **Calculation and partial Lean proof.** A [scalene example](StartingData.md#why-the-printed-digits-matter) at positive energy has three reported launches. One reaches collision directly and the others pass through a lineup first. Lean proves the direct count and rules out the printed six-decimal approximations as exact inputs. The two additional launches and the full count of three still need independent verification.
 
 **Written arguments for review.** Once earlier alignments and binary encounters are allowed, the direct-collapse uniqueness question changes. The project studies the count of possible launches, including a proposed finite count at zero energy, families of nearly flat triangles with many launches, and bounds on how many alignments can occur before the final approach. It also studies which zero-spin motions avoid future alignment and how to prescribe the velocities of escaping bodies at infinity.

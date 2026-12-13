@@ -79,3 +79,5 @@ public import ThreeBody.SpatialResponseResult
 public import ThreeBody.SpatialTransportPredictions
 public import ThreeBody.SpatialTransportWidths
 public import ThreeBody.RadialSeriesImprovement
+public import ThreeBody.SpatialPositiveComplete
+public import ThreeBody.SpatialPositiveExamples

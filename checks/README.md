@@ -142,6 +142,45 @@ python checks/series/radial_time.py
 
 Expect **281 radial Kepler arcs** with inward, stationary and outward starting velocities. A deliberate time shift of $`10^{-70}`$ must fail each comparison. The script also checks two starts with the same time estimate and different outcomes, 512 starts with a nonradial component, and four perturbations as small as $`10^{-40}`$. It uses exact fractions for the sample data and 512-bit interval arithmetic for the comparisons.
 
+## Testing the whole future
+
+[What the answers mean](../docs/Future.md) · [Lean program](../RunPositions.lean) · [Proof of the tests](../docs/AuditFuture.md)
+
+**`inspect n`** reads the [24 numbers for a position query](#forecasting-from-positions-and-velocities). It checks the input without constructing a trajectory. The integer `n` controls the number of terms of the lower time estimate and the number of bisections for the energy. A lower estimate is printed only for inward motion at nonnegative energy. A positive floor on the moment of inertia is printed when the time passes the series test. The verdict also considers spin, the quadratic bound and any deficit in inward speed.
+
+**`future b limit`** reads the first 22 numbers of each query. Omit time and tolerance. The program rounds the deadline upward to a multiple of $`2^{-b}`$. It first tries the immediate checks. For zero angular momentum and nonnegative energy it can try the position solver at that deadline, with the specified level limit. Use `0` to keep the test short. A higher limit can require much more work. At negative energy this command can certify a complete future using nonzero angular momentum. Treat every `undecided` as inconclusive.
+
+```sh
+mkdir -p .local
+python checks/series/future.py .local/future
+lake env lean --run RunPositions.lean .local/future.positions inspect 3 > .local/future.inspected
+lake env lean --run RunPositions.lean .local/future.states future 8 0 > .local/future.tested
+python checks/series/future.py .local/future --check
+```
+
+The [independent test](series/future.py) groups equal square roots up to rational factors and bounds the remaining radicals by rational intervals. It checks each reported field, including the direction of time, rounding, strict inequalities and the floor. The 495 inputs include seven boundary and comparison cases and the 488 states from the [endpoint tests](#testing-the-collapse-time). This set was chosen to exercise the code. Its success rate says little about randomly selected systems.
+
+| Series terms | Horizon bits | Guaranteed query times | Additional guarantees beyond spin and quadratic | Complete futures |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 416 | 1 | 300 |
+| 2 | 6 | 417 | 2 | 300 |
+| 3 | 8 | 419 | 4 | 300 |
+| 8 | 24 | 419 | 4 | 300 |
+
+For the other rows change `inspect` and `future` accordingly, regenerate both outputs and pass `--terms n --bits b` to the last command. The level limit stays at zero. In every row the 300 positive answers are explained by spin and speed alone. Of those 300, 66 have zero angular momentum. The general guarantee for increasing the search limit is a [theorem](../ThreeBody/SpatialPositiveDecision.lean#L31).
+
+**`forecast n`** actually computes the positions on guaranteed queries. Use the small [position tests](#forecasting-from-positions-and-velocities) for this step. Some times in the larger file would be prohibitively expensive.
+
+```sh
+python checks/series/cartesian.py > .local/positions.txt
+lake env lean --run RunPositions.lean .local/positions.txt forecast 3 > .local/forecast.txt
+python checks/series/cartesian.py .local/forecast.txt
+lake env lean --run RunPositions.lean .local/positions.txt certified > .local/certified.txt
+cmp .local/forecast.txt .local/certified.txt
+```
+
+All twelve small queries pass, including the independent check on 36 position vectors. The outputs agree byte for byte.
+
 ## Checking the collapse time bounds
 
 At [zero and positive energy](../docs/PositiveTime.md), the time of a total collision lies between two sums. The following test uses `python-flint`. It compares both series to a separate expression for the integral of radial fall time. It also computes the time from the acceleration of one outer body on a symmetric line.

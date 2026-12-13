@@ -12,7 +12,7 @@ For several times at once, the [shared table program](Reuse.md#running-a-smaller
 
 **If the total angular momentum about the center of mass is nonzero**, the three bodies can never all meet. The [exact test](../ThreeBody/SpatialSpinCriterion.lean#L46) checks this condition on the input fractions. The [automatic program](../ThreeBody/SpatialSpinTest.lean#L38) is then guaranteed to return positions for any requested time and positive tolerance.
 
-**If the angular momentum is zero**, the motion could end when all three meet. The [quadratic test](Safety.md) can guarantee an answer by ruling out a triple meeting up to the requested time. Use [`screen`](../checks/README.md#checking-a-time-before-running-the-forecast) to check the input alone. Use `certified` to run only queries with a guarantee.
+**If the angular momentum is zero**, the motion could end when all three meet. The [quadratic test](Safety.md) can rule out a triple meeting up to the requested time. At zero or positive energy the [speed and time tests](Future.md) can go further. Use [`inspect`](../checks/README.md#testing-the-whole-future) to check the input alone. Use `forecast` to compute positions only when a test guarantees an answer. Use `future` to test whether the motion continues for all future times.
 
 The [program with a level limit](../ThreeBody/SpatialLimited.lean#L16) lets you try a finite search. [All sufficiently high levels succeed](../ThreeBody/SpatialLimited.lean#L38) for any time inside the motion. No level can give a successful answer outside that interval. A failed attempt at one level cannot tell you which case you are in.
 

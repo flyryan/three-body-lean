@@ -28,7 +28,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8042 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8138 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -197,7 +197,9 @@ The [program](RunPositions.lean) takes the three masses, the strength of gravity
 
 If angular momentum is zero, a triple collision can end the motion. For every time before that endpoint, [a sufficiently high search limit works](ThreeBody/SpatialLimited.lean#L38). If the calculation stops at a lower limit without an answer, we still do not know whether the requested time is reachable.
 
-To check a time first, [run the input test](checks/README.md#checking-a-time-before-running-the-forecast). It uses a lower bound on how far the bodies are spread out. As long as that bound stays positive, all three cannot meet. Out of 274 test queries, the calculation guaranteed an answer in **67 cases with zero angular momentum**. It left 79 cases undecided.
+At zero or positive energy, [one successful forecast can rule out every future triple collision](docs/Future.md). Compute a deadline from the starting positions, gravity and masses. If the motion reaches that time, it exists for the whole future. Every such motion eventually passes the search, but a failed attempt with a finite limit leaves the question open.
+
+To check a time before calculating a trajectory, [run the input tests](checks/README.md#testing-the-whole-future). In a set of 495 starting states the tests guaranteed 419 requested times. They also ruled out any future triple collision in 300 cases, including 66 with zero angular momentum. The two questions are different. The bodies can reach the requested time and still collide later.
 
 For the [seven-pass starting data](docs/Cartesian.md#the-seven-pass-input), the automatic series program is guaranteed to return positions at time 12 to within one millionth of a distance unit. A [faster calculation using Newton’s equations](docs/Twelve.md) passed all 478 steps. The final position error is below $`6\times10^{-24}`$ for each body. The [encounter check](docs/Encounters.md) also accounts for the motion between steps.
 
@@ -255,7 +257,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. The [executable calculation](docs/Cartesian.md) now starts from the physical inputs. Three questions remain central.
 
-1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse. The [time test](docs/Safety.md) can rule out a collapse up to a particular time without deciding the entire future.
+1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. At zero or positive energy [a search can confirm every case with a complete future](docs/Future.md). It may run forever when a triple collision actually occurs. We still need a general way to recognize those collisions. Negative energy also allows much longer histories. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) explores how the answer varies with energy.
 2. **How much work will a reliable forecast take?** With nonzero angular momentum, we can bound the number of terms for [one time](docs/Plan.md) or [an entire time window](docs/Reuse.md). Those bounds can be astronomically large. We know the [27-visit calculation](docs/LongRun.md) took 1,888 steps because we ran it. The [cost estimate for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. We still need a practical way to predict the work from the starting data alone.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
@@ -273,7 +275,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1472 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8042 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1499 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8138 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -332,6 +334,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** A nonzero component of angular momentum gives a [lower bound on the size of the whole system](ThreeBody/SpatialHorizonFloor.lean#L43) over a chosen interval. A [bound on the solver’s clock](docs/Horizon.md) follows, with no information about the number or order of encounters.
 * **Lean checked.** From the same data, [one finite search](ThreeBody/SpatialFiniteAnswer.lean#L61) gets all three positions to any requested accuracy. At least one interval works for [all permitted roundings](docs/Plan.md). This includes [the exact seven-pass input](ThreeBody/SpatialSevenForecast.lean#L53).
 * **Lean checked and tested.** An [exact test on the starting data](ThreeBody/SpatialExactWindow.lean#L60) can guarantee a whole interval at zero angular momentum. The test and [independent minimization](checks/series/screen.py) agreed on all 274 cases.
+* **Lean checked and tested.** At zero or positive energy, [survival to one calculated time](docs/Future.md) is equivalent to survival for all future times. [Lean theorem](ThreeBody/SpatialPositiveTest.lean#L63) · [Finite search](ThreeBody/SpatialPositiveDecision.lean#L31) · [Run the checks](checks/README.md#testing-the-whole-future)
+* **Lean checked and tested.** The [rational forecast test](ThreeBody/SpatialPositiveComplete.lean#L42) detects every requested duration strictly below the initial time bound when the speed test leaves collapse possible. The [new program](ThreeBody/SpatialPositiveAnswer.lean#L53) preserves every answer guaranteed by the quadratic and angular momentum tests.
 * **Lean checked.** A [single table for many queries](ThreeBody/SpaceSharedAll.lean#L50) works on any prescribed finite time window at nonzero angular momentum. A search with uncertain clock readings [keeps just four candidates](ThreeBody/SpaceSharedFour.lean#L69).
 * **Lean checked and tested.** The [program for multiple times](docs/Reuse.md#running-a-smaller-table) shares the starting series in both directions. Lean checks the [printed fractions](ThreeBody/SpatialWindowShort.lean#L32) against the requested error. An independent test checked all 57 positions.
 * **Reproduced calculation.** The [position budget](checks/README.md#evaluating-the-position-budget) and the [twelve-unit time bound](checks/README.md#bounding-the-second-clock) for the seven-pass input use no computed trajectory.

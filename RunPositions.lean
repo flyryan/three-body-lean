@@ -1,4 +1,4 @@
-import ThreeBody.SpatialCertifiedTime
+import ThreeBody.SpatialPositiveAnswer
 import ThreeBody.SpatialRadialVerdict
 
 /-! Position queries with rational physical input. See docs/Cartesian.md. -/
@@ -30,17 +30,28 @@ inductive Mode where
   | screen
   | radial
   | certified
+  | forecast (terms : ℕ)
+  | inspect (terms : ℕ)
+  | future (bits limit : ℕ)
 
 def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
   let fields := (line.replace "\t" " " |>.splitOn " ").filter (!·.isEmpty)
   let needed := match mode with
-    | .radial => 22
+    | .radial | .future .. => 22
     | _ => 24
   unless fields.length == needed do
     throw <| IO.userError s!"query {index} needs {needed} numbers, got {fields.length}"
   let q := (← fields.mapM parse).toArray
   let d : Problem := ⟨q[0]!,q[1]!,q[2]!,q[3]!,bodies q 4,bodies q 13⟩
   if h : d.Valid then
+    if let .future bits limit := mode then
+      let p := d.parameters h
+      let nonneg := p.energy d.X d.V != .lt
+      let endTime := if nonneg then toString (d.horizon h bits) else "n/a"
+      let deficit := p.lacksSpeed d.X d.V 0
+      let verdict := if d.completeFuture h bits limit then "complete" else "undecided"
+      IO.println s!"query {index} nonnegative {nonneg} horizon {endTime} spin {d.spin h} speedDeficit {deficit} future {verdict}"
+      return
     if let .radial := mode then
       let p := d.parameters h
       let status := match d.boundTest h with
@@ -52,6 +63,15 @@ def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
     let t := q[22]!
     let ε := q[23]!
     unless 0 < ε do throw <| IO.userError "position tolerance must be positive"
+    if let .inspect n := mode then
+      let p := d.parameters h
+      let applies := p.energy d.X d.V != .lt && ThreeBody.Exact.Parameters.directed t (p.relative d.X d.V) < 0
+      let estimate := if applies then toString (p.lowerTime d.X d.V n) else "n/a"
+      let early := p.early d.X d.V t n
+      let floor := if early then toString (p.earlyFloor d.X d.V t n) else "n/a"
+      let verdict := if d.advanced h t n then "guaranteed" else "undecided"
+      IO.println s!"query {index} time {t} spin {d.spin h} quadratic {d.protectedTime h t} speedDeficit {p.lacksSpeed d.X d.V t} lower {estimate} early {early} floor {floor} verdict {verdict}"
+      return
     if let .screen := mode then
       IO.println s!"query {index} time {t} spin {d.spin h} quadratic {d.protectedTime h t} guaranteed {d.guaranteed h t}"
       return
@@ -59,10 +79,11 @@ def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
       | .auto => d.run t ε 3
       | .bounded n => d.limited t ε n
       | .certified => d.certified h t ε
-      | .screen | .radial => none
+      | .forecast n => d.secure h t ε n
+      | .screen | .radial | .inspect _ | .future .. => none
     let some r := response |
       match mode with
-      | .certified => IO.println s!"inconclusive {index}"
+      | .certified | .forecast _ => IO.println s!"inconclusive {index}"
       | .bounded n => IO.println s!"limit {index} {n}"
       | _ => IO.println s!"limit {index} 3"
       return
@@ -82,10 +103,20 @@ def main (args : List String) : IO Unit := do
   | [file,"screen"] => pure (file,.screen)
   | [file,"radial"] => pure (file,.radial)
   | [file,"certified"] => pure (file,.certified)
+  | [file,"future",b,l] => do
+    let some bits := b.toNat? | throw <| IO.userError "expected horizon precision"
+    let some limit := l.toNat? | throw <| IO.userError "expected level limit"
+    pure (file,.future bits limit)
+  | [file,"inspect",n] => do
+    let some terms := n.toNat? | throw <| IO.userError "expected a nonnegative term count"
+    pure (file,.inspect terms)
+  | [file,"forecast",n] => do
+    let some terms := n.toNat? | throw <| IO.userError "expected a nonnegative term count"
+    pure (file,.forecast terms)
   | [file,n] => do
     let some limit := n.toNat? | throw <| IO.userError "expected auto, screen, radial, certified or a level limit"
     pure (file,.bounded limit)
-  | _ => throw <| IO.userError "usage: RunPositions.lean input.txt [auto | screen | radial | certified | maximum-level]" : IO (String × CartesianCLI.Mode))
+  | _ => throw <| IO.userError "usage: RunPositions.lean input.txt [auto | screen | radial | certified | maximum-level | future bits limit | inspect terms | forecast terms]" : IO (String × CartesianCLI.Mode))
   let contents ← IO.FS.readFile file
   let mut index := 0
   for raw in contents.splitOn "\n" do
