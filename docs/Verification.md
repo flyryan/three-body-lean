@@ -103,6 +103,8 @@ Read [the guarantee](../ThreeBody/SpatialFiniteAnswer.lean#L61) together with [t
 
 The [window theorem](../ThreeBody/SpaceSharedFast.lean#L62) quantifies over drivers that satisfy the stated error conditions. The [rational construction](../ThreeBody/SpaceSharedAll.lean#L50) supplies such a driver. Follow the [uncertain comparison](../ThreeBody/SpaceSharedSign.lean#L25) through the [two levels of bisection](../ThreeBody/SpaceSharedFour.lean#L25) to the [final error test](../ThreeBody/SpaceSharedWindow.lean#L29). In the [operation count](../ThreeBody/SpaceArithCircuitPrice.lean#L60), check the hypothesis on the instruction counts and the distinction between a precision attempt and an accepted result. The [reproduction guide](../checks/README.md#reusing-the-series) gives the numerical comparison.
 
+To check [the program that prints short fractions](../RunWindow.lean), start at [the final error bound](../ThreeBody/SpatialWindowShort.lean#L32). The program uses `buildStore` and `readShort` with the same plan and initial data. The [separate tests](../checks/README.md#many-times-in-one-run) use the original positions, velocities and accelerations, without the series recurrence.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

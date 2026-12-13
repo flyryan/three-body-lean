@@ -60,7 +60,7 @@ def inputs():
             print(*m, g, *sum(x, ()), *sum(v, ()), t, TOL)
 
 
-def local_bound(m, g, x, v, t):
+def local_bound(m, g, x, v, t, tol=TOL):
     # Before any pair comes within d/2 the acceleration is bounded by A.
     # The displacement bound then prevents a first such crossing.
     d = min(max(abs(x[i][k] - x[j][k]) for k in I) for i in I for j in I if i < j)
@@ -72,7 +72,7 @@ def local_bound(m, g, x, v, t):
     # relative speed, itself at most 2*(speed + A*|t|).
     jerk = 64 * mu * (speed + A * abs(t)) / d**3
     remainder = jerk * abs(t) ** 3 / 6
-    require(remainder < TOL / 1000, "third-order remainder")
+    require(remainder < tol / 1000, "third-order remainder")
     ans = []
     for i in I:
         acc = [R(0)] * 3

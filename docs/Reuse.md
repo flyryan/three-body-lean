@@ -32,6 +32,25 @@ Generating a coefficient takes many scalar operations. For a circuit with [496 p
 
 scalar arithmetic operations in the coefficient recurrence. For instance, twenty tables of 91 terms cost [81,995,400 such operations](../ThreeBody/SpaceArithCircuitPrice.lean#L70) if each succeeds on its first pass. The calculation may need [retries at higher precision](../ThreeBody/SpaceSharedRetry.lean#L53). The count omits the work of reading the polynomials, rounding, moving data and carrying out each scalar operation on long integers.
 
+## Running a smaller table
+
+The [Lean program](../RunWindow.lean) takes the masses and initial motion, a tolerance and a list of times. It builds the table once, then reads it for each time. You choose the maximum number of half steps, the grid resolution and the precision. An output of `inconclusive` means these choices did not produce an answer for that time.
+
+The two directions share [the first series](../ThreeBody/SpaceSharedJoint.lean#L46), for a total of $`(2S+1)N`$ stored vector terms. During bisection [a single polynomial](../ThreeBody/SpaceSharedClock.lean#L68) for the clock gives the same choice as reading the full 26 entries. The [arithmetic count](../ThreeBody/SpaceSharedFull.lean#L43) includes retries at higher precision. We still lack a practical bound on how many retries an arbitrary start will need.
+
+The program spends half the position tolerance on the motion. It reserves the other half for [rounding the output](../ThreeBody/SpatialWindowOutput.lean#L40) to fractions whose denominators are powers of two. [Lean proves the final error bound](../ThreeBody/SpatialWindowShort.lean#L32) whenever a query succeeds. A [sufficient plan](../ThreeBody/SpatialWindowShort.lean#L54) for a full window with nonzero angular momentum uses half the requested tolerance in the budget. The counts below for the seven-pass window use the unrounded version.
+
+We [ran two tests](../checks/README.md#many-times-in-one-run) with much smaller tables. These are short forecasts in physical time.
+
+| Test | Times | Terms stored per table | Comparisons per time | Position tolerance |
+| --- | ---: | ---: | ---: | ---: |
+| [Four starting systems](Cartesian.md#what-we-ran), one table for each | 3 each | 188 | 235 | $`10^{-26}`$ |
+| Seven-pass starting data with two steps each way | 7 | 755 | 184 | $`10^{-20}`$ |
+
+In the second test the times were $`0,\pm10^{-8},\pm4\times10^{-8},\pm8\times10^{-8}`$. The two outermost queries used a new series on either side of the starting point. The other five used the central series. The five series took five precision attempts in total and 56,484,750 scalar operations in the recurrence.
+
+All 57 position vectors passed an [independent check using Newton’s equations](Cartesian.md#how-we-checked-the-answers-independently). The checker rejected 171 separate changes to individual coordinates. The shorter test on four systems also ran with just three bits of precision. All twelve queries then returned `inconclusive`.
+
 ## The seven-pass input
 
 For the [same starting positions and velocities](Seven.md), the [theorem in Lean](../ThreeBody/SpaceSharedFast.lean#L73) covers **every time from −12 to 12**. The tolerance is one millionth of a distance unit for each body.

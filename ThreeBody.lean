@@ -57,3 +57,4 @@ public import ThreeBody.SpatialCauchy
 public import ThreeBody.SpatialSevenProgram
 public import ThreeBody.SpaceSharedAll
 public import ThreeBody.SpaceSearchMaterial
+public import ThreeBody.SpatialWindowShort

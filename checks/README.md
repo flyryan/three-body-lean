@@ -114,6 +114,24 @@ python checks/series/cartesian.py .local/automatic.txt
 
 Expect identical output and **12 queries and 36 absolute position vectors** to pass. The [independent check](series/cartesian.py) uses the initial acceleration and a bound on its rate of change. It verifies that all eight nonzero-time queries resolve the effect of gravity.
 
+## Many times in one run
+
+[RunWindow.lean](../RunWindow.lean) takes the same first 22 numbers as the [single-time program](#forecasting-from-positions-and-velocities). Next give **the positive tolerance first**, then one or more times. Each input line builds one table. After the filename, supply a step count for each direction, the exponent $`k`$ for a grid with $`2^k`$ subdivisions, and the number of accuracy bits. Smaller values can give `inconclusive`. The interpreter can take several minutes for these examples.
+
+```sh
+mkdir -p .local
+python checks/series/window.py > .local/window.txt
+lake env lean --run RunWindow.lean .local/window.txt 0 116 178 > .local/window.out
+python checks/series/window.py .local/window.out
+python checks/series/window.py --chain > .local/chain.txt
+lake env lean --run RunWindow.lean .local/chain.txt 2 90 141 > .local/chain.out
+python checks/series/window.py --chain .local/chain.out
+```
+
+Expect **12 and 7 successful queries** and **108 and 63 altered coordinates rejected**. The [checker](series/window.py) compares against [a direct Newtonian estimate](../docs/Cartesian.md#how-we-checked-the-answers-independently) for the short times in these tests. It also checks the denominator of each printed fraction, which centers were used and the recorded operation counts. The first run uses 17,515,355 scalar recurrence operations per table. The second uses 56,484,750. See [what the count includes](../docs/Reuse.md#running-a-smaller-table).
+
+As a negative control, repeat the first run with `0 2 3` in place of `0 116 178`. Expect twelve `inconclusive` lines. [Lean proves correctness](../ThreeBody/SpatialWindowShort.lean#L32) of successful outputs even for small plans. The command-line parser and the Python tests run separately.
+
 ## Finding positions from one series
 
 After setting up Python above, run these two additional checks from the repository root.

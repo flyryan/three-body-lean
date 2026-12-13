@@ -24,7 +24,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 6857 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 6895 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -195,6 +195,8 @@ On the [seven-pass starting data](docs/Cartesian.md#the-seven-pass-input), Lean 
 
 In [twelve short tests](docs/Cartesian.md#what-we-ran), all 36 position vectors passed a separate check using Newton’s equations in the original coordinates. Two of the four systems had zero angular momentum.
 
+For several times at once, [run the shared table program](checks/README.md#many-times-in-one-run). On the seven-pass starting data it found positions at seven times between $`-8\times10^{-8}`$ and $`8\times10^{-8}`$. It used three different centers. All 21 positions passed a separate check to within $`10^{-20}`$ per body. These are short tests near the start of the motion.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -241,7 +243,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1179 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **6857 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1188 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **6895 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -298,6 +300,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** A nonzero component of angular momentum gives a [lower bound on the size of the whole system](ThreeBody/SpatialHorizonFloor.lean#L43) over a chosen interval. A [bound on the solver’s clock](docs/Horizon.md) follows, with no information about the number or order of encounters.
 * **Lean checked.** From the same data, [one finite search](ThreeBody/SpatialFiniteAnswer.lean#L61) gets all three positions to any requested accuracy. At least one interval works for [all permitted roundings](docs/Plan.md). This includes [the exact seven-pass input](ThreeBody/SpatialSevenForecast.lean#L53).
 * **Lean checked.** A [single table for many queries](ThreeBody/SpaceSharedAll.lean#L50) works on any prescribed finite time window at nonzero angular momentum. A search with uncertain clock readings [keeps just four candidates](ThreeBody/SpaceSharedFour.lean#L69).
+* **Lean checked and tested.** The [program for multiple times](docs/Reuse.md#running-a-smaller-table) shares the starting series in both directions. Lean checks the [printed fractions](ThreeBody/SpatialWindowShort.lean#L32) against the requested error. An independent test checked all 57 positions.
 * **Reproduced calculation.** The [position budget](checks/README.md#evaluating-the-position-budget) and the [twelve-unit time bound](checks/README.md#bounding-the-second-clock) for the seven-pass input use no computed trajectory.
 * **Lean checked.** [Moving the center repeatedly](docs/Steps.md) keeps the error below a chosen limit. The proof covers roundoff at the start and after every step, including steps across a collision.
 * **Reproduced calculation.** Two ways to compute the series [agree on 160 steps](checks/README.md#moving-the-center). In three trials from ordinary starts, the position bounds at step 10 include the exact two-body collision.

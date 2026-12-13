@@ -489,9 +489,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What if I try a smaller table? | [Correctness for any successful query](../ThreeBody/SpaceSharedCartesian.lean#L62) |
 | What does the count measure? | [Term budgets](../ThreeBody/SpaceSharedCount.lean#L28) · [Comparisons](../ThreeBody/SpaceSharedQuery.lean#L37) · [Scalar recurrence](../ThreeBody/SpaceArithCircuitPrice.lean#L60) |
 
+## 39. A program for multiple times
+
+[The calculation](Reuse.md#running-a-smaller-table) · [All audited steps](AuditWindow.md) · [Run the tests](../checks/README.md#many-times-in-one-run)
+
+| Question | Lean proof |
+| --- | --- |
+| How much work does the program record? | [Shared first series](../ThreeBody/SpaceSharedJoint.lean#L87) · [Price of retries](../ThreeBody/SpaceSharedFull.lean#L43) · [Scalar count](../ThreeBody/SpaceSharedBatch.lean#L99) |
+| Can it compare times without reading all 26 numbers? | [Same four candidates](../ThreeBody/SpaceSharedClock.lean#L68) |
+| Does it find the positions? | [Any successful query](../ThreeBody/SpaceSharedBatch.lean#L79) · [All queries in the prescribed window](../ThreeBody/SpaceSharedFull.lean#L71) |
+| What about the shorter printed fractions? | [Error from rounding](../ThreeBody/SpatialWindowOutput.lean#L40) · [Final guarantee](../ThreeBody/SpatialWindowShort.lean#L32) · [Plan for the window](../ThreeBody/SpatialWindowShort.lean#L54) |
+
 ## Complete axiom audit
 
-These 6857 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 6895 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -517,3 +528,4 @@ These 6857 declarations are grouped by their role in the proofs. The [verificati
 * [A position program from masses, positions, velocities and a time](AuditCartesian.md)
 * [The position program on the seven-pass input and supporting lemmas](AuditCoverage.md)
 * [Reusing one calculation for many time queries](AuditReuse.md)
+* [Computing many positions with common coefficients](AuditWindow.md)

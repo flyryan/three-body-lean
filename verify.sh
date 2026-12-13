@@ -94,6 +94,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Horizon.Shared.Driver.counted_eq"] = "propext"
   smaller["Space.Horizon.Shared.pair_size"] = "propext"
   smaller["Space.Horizon.Shared.Driver.single_eq"] = "propext"
+  smaller["Space.Horizon.Shared.uniqueCost_save"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -128,6 +129,8 @@ reports="$(awk 'BEGIN {
   smaller["Space.Horizon.Shared.shortlist_count"] = "propext, Quot.sound"
   smaller["Space.Horizon.Shared.Cache.only_ticket"] = "propext, Quot.sound"
   smaller["Space.Horizon.Shared.shortlist_only"] = "propext, Quot.sound"
+  smaller["Space.Horizon.Shared.cutBits_eq"] = "propext, Quot.sound"
+  smaller["Space.Horizon.Shared.bitDepth_mod"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

@@ -6,6 +6,8 @@ Give the program the masses, the strength of gravity, three starting positions a
 
 [Lean verifies the program](../ThreeBody/SpatialInputProgram.lean#L59) for Newtonian point masses in three dimensions, with positive masses and gravity and three distinct starting positions. We use [explicit rules](Spatial.md) for continuing through a two-body collision. The guarantee includes the instant of contact.
 
+For several times at once, the [shared table program](Reuse.md#running-a-smaller-table) uses the same starting data. It lets you set the amount of series work and reports which times it could certify.
+
 ## When will it finish?
 
 **If the total angular momentum about the center of mass is nonzero**, the three bodies can never all meet. The [exact test](../ThreeBody/SpatialSpinCriterion.lean#L46) checks this condition on the input fractions. The [automatic program](../ThreeBody/SpatialSpinTest.lean#L38) is then guaranteed to return positions for any requested time and positive tolerance.

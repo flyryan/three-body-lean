@@ -59,6 +59,8 @@ I connected the [physical starting data to the final positions](Cartesian.md). T
 
 I checked that a [single table of coefficients](Reuse.md) can answer any number of time queries in a chosen interval. On the seven-pass input, each query takes 19,651 comparisons to narrow the choice to four intervals. The guaranteed table is still far too large to build.
 
+I ran the [shared table program](Reuse.md#running-a-smaller-table) on 19 short forecasts. The two most distant queries used series centered on opposite sides of the starting point. All 57 positions passed a separate check.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
