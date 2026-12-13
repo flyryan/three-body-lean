@@ -106,7 +106,20 @@ lake env lean --run RunSeries.lean --seed .local/rational.seed 8 > .local/rows.t
 python checks/series/rational.py .local/rows.txt 8
 ```
 
-The input has one line per example. Each line gives eight parameters and a starting row of 26 numbers as signed numerators and positive denominators. [Lean](../RunSeries.lean#L190) evaluates the field and computes nine rows per example, including the starting row. The [independent calculation](series/rational.py) checks **104 field entries, 936 series entries and 12 deliberate changes**. The [guide](../docs/Arithmetic.md) explains why the impact examples can use fractions throughout.
+The input has one line per example. Each line gives eight parameters and a starting row of 26 numbers as signed numerators and positive denominators. [Lean](../RunSeries.lean#L191) evaluates the field and computes nine rows per example, including the starting row. The [independent calculation](series/rational.py) checks **104 field entries, 936 series entries and 12 deliberate changes**. The [guide](../docs/Arithmetic.md) explains why the impact examples can use fractions throughout.
+
+## Searching from transformed inputs
+
+The [integer program](../docs/Dyadic.md) takes the same four input lines as the exact coefficient test. It generates all the rows needed by the time search. The only input file is the seed. From the repository root, run the commands in order.
+
+```sh
+mkdir -p .local
+python checks/series/rational.py --seed > .local/rational.seed
+lake env lean --run RunSeries.lean --dyadic .local/rational.seed > .local/forecasts.txt
+python checks/series/dyadic.py .local/forecasts.txt
+```
+
+Expect **12 forecasts, 16,224 entries and 5,408 distinct indices**. The [driver](../RunSeries.lean#L208) uses masses 1, 2 and 5. It tests a deliberately inadequate working precision on each input. The [independent calculation](series/dyadic.py) uses the gradient of the Hamiltonian and a separate time search. It checks the negative, zero and positive times for every input.
 
 ## Checking a rational forecast
 

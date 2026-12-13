@@ -24,11 +24,13 @@ Take the rows through order $`n`$. Regard them as a polynomial in a variable $`u
 
 The program [stores the rows together](../ThreeBody/SpaceArithTable.lean#L25). It can evaluate the [finite sum](../ThreeBody/SpaceArithTable.lean#L63) several times from the same table. If two ways of storing a number [agree on the four operations](../ThreeBody/SpaceArithMap.lean#L15), then changing the representation [commutes with computing the entries](../ThreeBody/SpaceArithTable.lean#L40). For example, we can work at one chosen precision throughout a calculation instead of keeping instructions for every possible precision.
 
+The [integer interval version](Dyadic.md) implements the same recurrence by multiplying series directly. It can increase the precision until every entry meets a given error tolerance.
+
 ## An exact cross-check
 
 The [four examples](../checks/series/cases.py) all have masses 1, 2 and 5. One starts with an unequal-sided triangle whose relative velocities leave its plane. The other three start **at** a two-body collision, once for each pair. Their coordinates were chosen to make the transformed starting data rational.
 
-We gave [the Lean program](../RunSeries.lean#L190) just the parameters and the starting rows. A separate Python calculation [differentiated the Hamiltonian](../checks/series/equations.py#L167) and [multiplied power series directly](../checks/series/recurrence.py#L60). It recovered the same fractions.
+We gave [the Lean program](../RunSeries.lean#L191) just the parameters and the starting rows. A separate Python calculation [differentiated the Hamiltonian](../checks/series/equations.py#L167) and [multiplied power series directly](../checks/series/recurrence.py#L60). It recovered the same fractions.
 
 | Quantity compared | Exact matches |
 | --- | ---: |

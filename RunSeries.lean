@@ -1,3 +1,4 @@
+import ThreeBody.SpatialDirectCertificate
 import ThreeBody.SpaceArithRat
 import ThreeBody.SpaceArithTable
 import ThreeBody.SpaceSearchBounded
@@ -196,12 +197,44 @@ def generate (path : String) (n : ℕ) : IO Unit := do
 
 end RationalTest
 
+namespace DyadicTest
+
+open ThreeBody.Space.Arithmetic ThreeBody.Space.Enclosures RationalTest
+
+def emit (xs : Array ℚ) : IO Unit := do
+  IO.println (String.intercalate " " <| xs.toList.map fun x => s!"{x.num} {x.den}")
+
+/-- All four seeds use masses 1, 2, 5. Supply a time and starting data only. -/
+def run (path : String) : IO Unit := do
+  let data ← cases path
+  let c := Circuit.prepared
+  for (a,id) in data.zipIdx do
+    let init := fromFractions a.nums a.init
+    let dt : ℚ := if id == 0 then 1/10^11 else 1/10^35
+    let tol : ℚ := if id == 0 then 1/10^17 else 1/10^27
+    unless (attemptRows c init.input 8 100 4).isNone do
+      throw <| IO.userError "four working bits should have failed"
+    for time in [-dt,0,dt] do
+      let r : Request := ⟨init,known time,known (1/4),known (5/8)⟩
+      let some p := r.upTo tol 3 | throw <| IO.userError s!"level limit at {id} {time}"
+      let some answer := p.verify tol | throw <| IO.userError "certificate failed"
+      let b := p.box
+      unless b.N == stageOrder 1 || b.N == stageOrder 2 || b.N == stageOrder 3 do
+        throw <| IO.userError "unexpected order"
+      IO.println s!"{id} {b.N} {b.k}"
+      emit #[p.time,b.l,b.r,p.f,p.g]
+      emit (coords answer)
+      for i in List.finRange b.N do emitRow (p.coeff i)
+
+end DyadicTest
+
 def main (args : List String) : IO Unit := do
+  if let ["--dyadic",path] := args then return ← DyadicTest.run path
   if let ["--seed",path,degree] := args then
     let some n := degree.toNat? | throw <| IO.userError "degree must be a natural number"
     return ← RationalTest.generate path n
   if args == ["--weights"] then return ← weights
-  if args.isEmpty then throw <| IO.userError "supply packet paths, --weights, or --seed file degree"
+  if args.isEmpty then throw <| IO.userError "supply packet paths, --weights, --seed file degree, or --dyadic file"
   for path in args do
     let batch ← PacketTest.read path
     replay batch

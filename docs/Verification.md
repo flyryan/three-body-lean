@@ -75,6 +75,10 @@ Read the [input error contract](../ThreeBody/SpaceSearch.lean#L29) and the [ineq
 
 [Run the tests](../checks/README.md#checking-a-rational-forecast) to check the program against numerical data. The [test harness](../RunSeries.lean) and [table generator](../checks/series/packets.py) sit outside the proof library. The [guide](Search.md) gives the expected results and the accuracy assumptions.
 
+## Checking a forecast from the transformed inputs
+
+Read [the input relation](../ThreeBody/SpatialDirectProgram.lean#L38), [the program](../ThreeBody/SpatialDirectProgram.lean#L28) and [the guarantee on returned positions](../ThreeBody/SpatialDirectCertificate.lean#L33). The [coefficient proof](../ThreeBody/SpatialCompute.lean#L42) quantifies over any finite order. The [numerical tests](../checks/README.md#searching-from-transformed-inputs) exercise the program on four inputs, including three transformed rows centered on a collision.
+
 ## Checking error after a sequence of steps
 
 [Start with the rounding conditions](../ThreeBody/SpatialChain.lean#L32). Each step approximates a finite sum evaluated from the stored state. Check the [center correction](../ThreeBody/SpaceTightNorm.lean#L58), the [one-step bound](../ThreeBody/SpaceTightLocal.lean#L16) and the [induction](../ThreeBody/SpaceTightChain.lean#L16). The [comparison](../ThreeBody/SpaceTightCost.lean#L51) fixes an instant in the auxiliary clock. The [physical test](../ThreeBody/SpatialAdaptive.lean#L73) separately handles the requested time.

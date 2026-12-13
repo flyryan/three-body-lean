@@ -6,6 +6,8 @@ A series gives positions and a clock together. We usually know the time we want,
 
 [An executable Lean program](../ThreeBody/SpaceSearchBounded.lean#L25) finds the time using fractions. When it succeeds, it returns **positions and the finite data needed to repeat the calculation**. Its inputs include a way to ask for more precise coefficients. The [accuracy requirement](../ThreeBody/SpaceSearch.lean#L29) matters. A table of numbers by itself cannot establish that it describes the intended motion.
 
+The [integer version](Dyadic.md) computes its own tables from the transformed starting state. We also tested the time search in isolation to check its decisions independently of the coefficient generator.
+
 ## What happened in the tests
 
 The three impact examples each start the search at a time before the collision. We ask for positions just before, exactly at and just after contact. A fourth example starts with a [triangle whose relative velocities leave its plane](../checks/series/cases.py). For each of its three target times all three bodies are apart.

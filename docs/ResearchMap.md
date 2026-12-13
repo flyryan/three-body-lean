@@ -92,6 +92,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Executable Lean arithmetic.** [Lean computes the series coefficients](Arithmetic.md) from the transformed starting state and system parameters. In the exact fraction tests on four starts, all 936 entries through order eight agreed with an independent calculation.
 
+**From one row to the answer.** The [integer interval program](Dyadic.md) generates its own coefficient table at each level. All twelve position forecasts passed an independent check. These tests include three starts at contact.
+
 **Executable Lean search.** When supplied with sufficiently accurate coefficients, [the search](Search.md) chooses a bracket and certifies the resulting positions. For the four examples above it found all twelve requested times. A [finite run](../ThreeBody/SpaceSearchBounded.lean#L25) can also end without an answer.
 
 **Computation.** In the spatial example two bodies meet at exactly $`t=1/4096`$. A separate construction supplies the exact collision time as a check. The solver starts with ordinary incoming data. It gives intervals enclosing the positions before the collision, at the collision and on the outgoing branch selected by binary regularization. An ordinary velocity for the colliding pair at the instant of contact is not part of that claim.

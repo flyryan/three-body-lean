@@ -453,9 +453,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | When can we change the representation? | [Four identities](../ThreeBody/SpaceArithMap.lean#L15) · [Before or after tabulation](../ThreeBody/SpaceArithTable.lean#L40) |
 | What if all the inputs are fractions? | [Exact arithmetic](../ThreeBody/SpaceArithRat.lean#L34) |
 
+## 36. From starting rows to positions
+
+[The program](Dyadic.md) · [Every audited step](AuditDyadic.md) · [Twelve forecasts](../checks/README.md#searching-from-transformed-inputs)
+
+| Question | Lean proof |
+| --- | --- |
+| What do the starting numbers mean? | [Physical inputs](../ThreeBody/SpatialDirectProgram.lean#L38) · [Executable request](../ThreeBody/SpatialDirectProgram.lean#L28) |
+| Are the rounded coefficients accurate enough? | [Integer arithmetic](../ThreeBody/SpatialProduct.lean#L83) · [Simultaneous convergence](../ThreeBody/SpatialCompute.lean#L42) · [Returned rows](../ThreeBody/SpatialReadout.lean#L61) |
+| What justifies the faster calculation? | [Verified instructions](../ThreeBody/SpaceArithCircuitProposal.lean#L65) · [Series multiplication](../ThreeBody/SpaceArithCircuitConvolution.lean#L36) · [Table theorem](../ThreeBody/SpaceArithCircuitTable.lean#L56) |
+| Can we use a new table at each level? | [Supplying the rows](../ThreeBody/SpatialBatch.lean#L64) · [One table per level](../ThreeBody/SpaceSearchTry.lean#L63) |
+| When does the program succeed? | [Increasing the level limit](../ThreeBody/SpatialDirectCertificate.lean#L39) · [Unbounded search](../ThreeBody/SpatialDirectCertificate.lean#L46) · [Physical positions](../ThreeBody/SpatialDirectCertificate.lean#L57) |
+
 ## Complete axiom audit
 
-These 5495 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5673 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -477,3 +489,4 @@ These 5495 declarations are grouped by their role in the proofs. The [verificati
 * [A bound on the auxiliary clock from initial positions and velocities](AuditHorizon.md)
 * [A position search with a budget fixed by the starting data](AuditPlan.md)
 * [Computing the polynomial field and series coefficients in Lean](AuditArithmetic.md)
+* [Certified coefficients and position search from transformed inputs](AuditDyadic.md)
