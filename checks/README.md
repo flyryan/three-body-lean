@@ -35,6 +35,10 @@ After installation, the checks run locally. For the separate [seven-pass calcula
 python3 -B docs/data/check_readings.py
 ```
 
+## When two sides exchange order
+
+Run `python3 checks/verify_side_order.py` with Python 3.10 or newer. It uses standard-library decimal arithmetic to integrate a [release from rest](../docs/SideOrdering.md#a-specific-release) with masses 1, 2 and 3 at two step sizes. It estimates a crossing at about 0.00044474959. The [Lean proof](../ThreeBody/BoxCrossing.lean#L44) independently proves exactly one crossing through time 0.001 and places it strictly between 0.000375 and 0.000548.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

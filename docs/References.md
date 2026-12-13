@@ -42,7 +42,7 @@ The [turning test](Turning.md) also uses two relative vectors, as in [the pair-c
 
 ## A distinct initial condition
 
-Starting from rest at an ordinary triangle is called a brake orbit. It has negative energy. See R. Moeckel, R. Montgomery and A. Venturelli, [*From Brake to Syzygy*](https://arxiv.org/abs/1109.1089), and the 2026 preprint by M. Link, L. Osburg, M. Scholz and M. Quaschner, [*Dropping Three Bodies*](https://arxiv.org/abs/2611.41774). Their starting conditions matter when comparing claims about first alignment.
+Starting from rest at an ordinary triangle is called a brake orbit. It has negative energy. See R. Moeckel, R. Montgomery and A. Venturelli, [*From Brake to Syzygy*](https://arxiv.org/abs/1109.1089), and the 2026 preprint by M. Link, L. Osburg, M. Scholz and M. Quaschner, [*Dropping Three Bodies*](https://arxiv.org/abs/2611.41774). The [side-ordering classification](SideOrdering.md) treats these same starting conditions in Newtonian gravity. It concerns strictly ordered lengths prior to alignment. [Section 5.2 of the preprint](https://arxiv.org/pdf/2611.41774#page=20) mentions unequal masses. The [shortest-pair](../ThreeBody/DropFamilies.lean#L51) and [longest-pair](../ThreeBody/DropFamilies.lean#L60) examples rule out universal preservation for unequal masses. Neither example contradicts the equal-mass theorem.
 
 ## Total collision and equilateral motion
 

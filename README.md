@@ -8,7 +8,9 @@ If you choose an energy instead of a time, **two different launches can work**. 
 
 Now start with the velocities. Will the three bodies ever meet? For an equilateral triangle there’s an [exact test for direct collapse at every energy](docs/RadialLaunches.md). At zero or positive energy the [test also covers earlier lineups](docs/StartingData.md). The [Lean program](docs/ExactLaunch.md) can test your own triangle using exact fractions. Some inputs still return `undecided`.
 
-The [proof index](docs/ProofIndex.md) links all 876 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+What if you just let go? With three different side lengths, **equal masses are the only masses that always preserve the order of those lengths** until the bodies line up. For unequal masses, Lean proves that [even the two longest sides can trade places](docs/SideOrdering.md) before any lineup.
+
+The [proof index](docs/ProofIndex.md) links all 958 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -49,7 +51,17 @@ For **any starting triangle**, [nonzero angular momentum](ThreeBody/Sundman.lean
 
 [Try these tests in Lean](docs/ExactLaunch.md). The program checks the proposed velocities and counts direct launches at the same energy. In [one example](ThreeBody/ExactExamples.lean#L29) it rules out the supplied velocities and proves that exactly two others work. In [another example](ThreeBody/TurnExamples.lean#L57), at least two launches work at the given energy. Whether the proposed one works is still open.
 
-### 3. What does the first lineup tell us about the past?
+### 3. If all three bodies start at rest, which side stays longest?
+
+**Lean checked** · [Proof and example](docs/SideOrdering.md) · [Exact statement](ThreeBody/OrderingIff.lean#L79) · [Literature](docs/References.md#a-distinct-initial-condition)
+
+Link, Osburg, Scholz and Quaschner [proved that equal masses keep the original side order](https://arxiv.org/pdf/2611.41774#page=3). They [asked about unequal masses](https://arxiv.org/pdf/2611.41774#page=20). Under Newtonian gravity, for **every unequal mass triple** there are starting triangles where the order changes before any collision or lineup. The two shortest sides can swap, and so can the two longest.
+
+The rule for an individual pair of sides is simpler. If the two masses at the ends they don’t share are equal, [those two sides keep their order](ThreeBody/OrderingIff.lean#L67) for every release. The third mass can be anything.
+
+For masses 1, 2 and 3, the [worked example](ThreeBody/BoxCrossing.lean#L44) starts one billionth of a unit away from a symmetric triangle. Lean puts the crossing strictly between **0.000375 and 0.000548** time units. This example tests an early change of order. The identity of the middle body at the first lineup is a separate question.
+
+### 4. What does the first lineup tell us about the past?
 
 **Lean checked** · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Physical statement](ThreeBody/PhysicalAlignment.lean#L23)
 
@@ -61,7 +73,7 @@ You can specify a lineup using just the three labeled distances. A zero distance
 
 This is the project’s formulation of [Hsiang and Straume’s Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md#review-boundary) explains how the disk corresponds to one hemisphere of the authors’ shape sphere.
 
-### 4. When does a straight path minimize action?
+### 5. When does a straight path minimize action?
 
 **Lean checked** · [Euler proof](docs/Euler.md) · [What counts as a competing path](ThreeBody/Physical.lean#L36)
 
@@ -115,7 +127,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **266 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **876 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **283 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **958 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -235,8 +247,9 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>First alignments, motion from rest, symmetry and escape</strong> · Lean proofs for equal masses at zero energy, other cases in draft</summary>
+<summary><strong>First alignments, motion from rest, symmetry and escape</strong> · Lean proofs from rest and from triple collision, further cases in draft</summary>
 
+* **Lean checked.** The masses are equal if and only if [every scalene release from rest preserves all three side comparisons](ThreeBody/OrderingIff.lean#L79) before alignment. With unequal masses, [nearby scalene examples](ThreeBody/ShiftApex.lean#L60) reverse an order arbitrarily quickly. A [separate numerical calculation](checks/verify_side_order.py) checks the [example with a proved time interval](docs/SideOrdering.md#a-specific-release).
 * **Lean checked.** A changing triangle in the equal-mass ejection problem reaches a line in finite time. Histories cannot cross in the interior or arrive independently at the same binary endpoint. [`Motion.first_hit`](ThreeBody/First.lean#L104) · [`FirstHit.meet_inside`](ThreeBody/Arc.lean#L96) · [`FirstHit.meet_end`](ThreeBody/Arc.lean#L110)
 * **Lean checked.** Every lineup occurs, and each interior shape other than the equilateral one fixes both the route and the time fraction. [`Shapes.unique_alignment`](ThreeBody/History.lean#L101) · [`Shapes.unique_interior`](ThreeBody/History.lean#L107)
 * **Lean checked.** The disk coordinates preserve exactly the ratios of the three labeled side lengths. Changing the common mass or the strength of gravity changes the clock. The normalized histories stay the same. [`Uniform.shape_iff`](ThreeBody/MeasuredShape.lean#L49) · [`Uniform.observed_iff`](ThreeBody/RestoreEjection.lean#L73)
@@ -411,6 +424,7 @@ I chose the questions and asked for checks. The models developed the arguments a
 
 ## Questions for independent review
 
+* **Release from rest.** Does the [ordering classification](docs/SideOrdering.md) address the intended unequal-mass question in [Section 5.2](https://arxiv.org/pdf/2611.41774#page=20)? Is there an earlier proof of the crossing near an isosceles release?
 * **Counting collapse velocities.** Does the [argument for three, two and one](docs/drafts/first_lobe.md) exhaust the possible earlier lineups and handle the merger at the critical energy?
 * **Zero angular momentum.** In the [construction for reduced patterns](docs/drafts/zero_momentum_words.md), can every local passage be built on common balls with the [uniform derivative bounds](ThreeBody/PassageBalls.lean)?
 * **Exact lineup sequences.** Does the [proposed construction](docs/LineupSequences.md#what-needs-independent-review) keep every join free of extra crossings, with a bound independent of the length of the sequence?

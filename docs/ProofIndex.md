@@ -188,9 +188,20 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 | What can we test on each side? | [General rule](../ThreeBody/MiddleDirection.lean#L41), [middle side](../ThreeBody/MiddleDirection.lean#L54), [all six labelings](../ThreeBody/ExactDirection.lean) |
 | Which speeds can we exclude at once? | [Ratio bound](../ThreeBody/SharpLaunch.lean#L51), [exact radicals](../ThreeBody/MixedRoots.lean#L17), [one interval](../ThreeBody/SpeedInterval.lean#L55), [all real multipliers](../ThreeBody/TurnExamples.lean#L32) |
 
+## 16. Side ordering from rest
+
+[Explanation and references](SideOrdering.md) · [Numerical check](../checks/verify_side_order.py)
+
+| Question | Proofs |
+| --- | --- |
+| What is a release and what is preserved? | [Newtonian motion](../ThreeBody/NewtonDrop.lean#L49), [uniqueness](../ThreeBody/DropUnique.lean#L42), [side comparisons](../ThreeBody/OrderingIff.lean#L23) |
+| Which masses guarantee preservation? | [One pair](../ThreeBody/OrderingIff.lean#L67), [all pairs](../ThreeBody/OrderingIff.lean#L79), [an unequal-mass sufficient condition](../ThreeBody/DropOrder.lean#L46) |
+| How close can a crossing be to the start? | [Equal arms](../ThreeBody/SideDifference.lean#L59), [uniform time](../ThreeBody/LocalFlow.lean#L17), [sign change](../ThreeBody/Reversal.lean#L46), [actual scalene examples](../ThreeBody/ShiftApex.lean#L60) |
+| Can we see it with fixed rational inputs? | [Existence](../ThreeBody/BoxCrossing.lean#L19), [curvature](../ThreeBody/BoxCurvature.lean#L58), [unique crossing](../ThreeBody/BoxCrossing.lean#L44) |
+
 ## Complete axiom audit
 
-These 876 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 958 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -1316,3 +1327,97 @@ These 876 declarations are grouped by their role in the proofs. The [verificatio
 * [`Exact.Examples.wrong_way`](../ThreeBody/TurnExamples.lean#L46)
 * [`Exact.Examples.wrong_impossible`](../ThreeBody/TurnExamples.lean#L52)
 * [`Exact.Examples.open_case`](../ThreeBody/TurnExamples.lean#L57)
+
+### Newtonian motion from rest and uniqueness
+
+* [`Release.flow_near`](../ThreeBody/LocalFlow.lean#L17)
+* [`Release.pull_smooth`](../ThreeBody/NewtonDrop.lean#L19)
+* [`Release.accel_regular`](../ThreeBody/NewtonDrop.lean#L24)
+* [`Release.field_regular`](../ThreeBody/NewtonDrop.lean#L34)
+* [`Release.field_smooth`](../ThreeBody/NewtonDrop.lean#L38)
+* [`Release.nearby_triangle`](../ThreeBody/NewtonDrop.lean#L41)
+* [`Release.from_rest`](../ThreeBody/NewtonDrop.lean#L56)
+* [`Release.unique_regular`](../ThreeBody/DropUnique.lean#L12)
+* [`Release.Drop.unique`](../ThreeBody/DropUnique.lean#L42)
+* [`Release.Drop.columns`](../ThreeBody/DropSpin.lean#L19)
+* [`Release.Drop.no_spin`](../ThreeBody/DropSpin.lean#L31)
+* [`Release.Drop.segment`](../ThreeBody/DropSpin.lean#L41)
+* [`Release.Drop.cycle`](../ThreeBody/DropSpin.lean#L49)
+* [`Release.Drop.reverse`](../ThreeBody/DropSpin.lean#L60)
+
+### A strict crossing before any alignment
+
+* [`Release.rate_rest`](../ThreeBody/SideDifference.lean#L19)
+* [`Release.curvature_rest`](../ThreeBody/SideDifference.lean#L20)
+* [`Release.gap_cont`](../ThreeBody/SideDifference.lean#L24)
+* [`Release.curvature_cont`](../ThreeBody/SideDifference.lean#L26)
+* [`Release.arms_deriv`](../ThreeBody/SideDifference.lean#L33)
+* [`Release.Drop.gap_deriv`](../ThreeBody/SideDifference.lean#L41)
+* [`Release.Drop.rate_deriv`](../ThreeBody/SideDifference.lean#L48)
+* [`Release.equal_arms`](../ThreeBody/SideDifference.lean#L59)
+* [`Release.compare_zero`](../ThreeBody/SideGrowth.lean#L14)
+* [`Release.Drop.rate_bound`](../ThreeBody/SideGrowth.lean#L22)
+* [`Release.Drop.gap_bound`](../ThreeBody/SideGrowth.lean#L33)
+* [`Release.Drop.unique_crossing`](../ThreeBody/SideGrowth.lean#L46)
+* [`Release.Drop.restrict`](../ThreeBody/Reversal.lean#L29)
+* [`Release.Extreme.near`](../ThreeBody/Reversal.lean#L35)
+* [`Release.crossing_near`](../ThreeBody/Reversal.lean#L46)
+* [`Release.force_order`](../ThreeBody/BentTriangle.lean#L18)
+* [`Release.signed_curvature`](../ThreeBody/BentTriangle.lean#L29)
+* [`Release.isosceles_near`](../ThreeBody/BentTriangle.lean#L47)
+* [`Release.gap_inner`](../ThreeBody/ShiftApex.lean#L17)
+* [`Release.gap_shift`](../ThreeBody/ShiftApex.lean#L24)
+* [`Release.shift_tendsto`](../ThreeBody/ShiftApex.lean#L34)
+* [`Release.actual_crossings`](../ThreeBody/ShiftApex.lean#L41)
+* [`Release.exists_near`](../ThreeBody/ShiftApex.lean#L60)
+* [`Release.scalene_of`](../ThreeBody/DropFamilies.lean#L21)
+* [`Release.Reverses.separated`](../ThreeBody/DropFamilies.lean#L26)
+* [`Release.tent_geometry`](../ThreeBody/DropFamilies.lean#L40)
+* [`Release.shortest_pair`](../ThreeBody/DropFamilies.lean#L51)
+* [`Release.longest_pair`](../ThreeBody/DropFamilies.lean#L60)
+
+### The mass classification for side ordering
+
+* [`Release.offset_cont`](../ThreeBody/DropOrder.lean#L16)
+* [`Release.offset_iff`](../ThreeBody/DropOrder.lean#L23)
+* [`Release.impulse_zero`](../ThreeBody/DropOrder.lean#L28)
+* [`Release.Drop.outward`](../ThreeBody/DropOrder.lean#L31)
+* [`Release.Drop.keep_order`](../ThreeBody/DropOrder.lean#L46)
+* [`Release.Drop.equal_order`](../ThreeBody/DropOrder.lean#L54)
+* [`Release.Drop.order_product`](../ThreeBody/DropOrder.lean#L58)
+* [`Release.cycle_sides`](../ThreeBody/OrderingIff.lean#L35)
+* [`Release.cycle_scalene`](../ThreeBody/OrderingIff.lean#L42)
+* [`Release.gap_cycle`](../ThreeBody/OrderingIff.lean#L48)
+* [`Release.gap_twice`](../ThreeBody/OrderingIff.lean#L52)
+* [`Release.Drop.same_order`](../ThreeBody/OrderingIff.lean#L56)
+* [`Release.keeps_arms_iff`](../ThreeBody/OrderingIff.lean#L67)
+* [`Release.keeps_order_iff`](../ThreeBody/OrderingIff.lean#L79)
+
+### A crossing time bounded from both sides
+
+* [`Release.enclosed_curve`](../ThreeBody/EnclosedFlow.lean#L19)
+* [`Release.confined`](../ThreeBody/EnclosedFlow.lean#L38)
+* [`Release.Box.radius_val`](../ThreeBody/OrderBox.lean#L25)
+* [`Release.Box.small_val`](../ThreeBody/OrderBox.lean#L26)
+* [`Release.Box.lengths`](../ThreeBody/OrderBox.lean#L28)
+* [`Release.Box.initial`](../ThreeBody/OrderBox.lean#L36)
+* [`Release.Box.gap_initial`](../ThreeBody/OrderBox.lean#L46)
+* [`Release.Box.component_bounds`](../ThreeBody/OrderBox.lean#L51)
+* [`Release.Box.close`](../ThreeBody/OrderBox.lean#L59)
+* [`Release.Box.lengths_near`](../ThreeBody/OrderBox.lean#L66)
+* [`Release.Box.power_range`](../ThreeBody/BoxBounds.lean#L15)
+* [`Release.Box.squares`](../ThreeBody/BoxBounds.lean#L19)
+* [`Release.Box.cubes`](../ThreeBody/BoxBounds.lean#L29)
+* [`Release.Box.rank`](../ThreeBody/BoxBounds.lean#L37)
+* [`Release.Box.longest`](../ThreeBody/BoxBounds.lean#L49)
+* [`Release.Box.small_force`](../ThreeBody/BoxBounds.lean#L53)
+* [`Release.Box.acceleration`](../ThreeBody/BoxBounds.lean#L58)
+* [`Release.Box.field_bound`](../ThreeBody/BoxBounds.lean#L67)
+* [`Release.Box.formula`](../ThreeBody/BoxCurvature.lean#L15)
+* [`Release.Box.speed_gap`](../ThreeBody/BoxCurvature.lean#L28)
+* [`Release.Box.quotient_neg`](../ThreeBody/BoxCurvature.lean#L36)
+* [`Release.Box.quotient_pos`](../ThreeBody/BoxCurvature.lean#L47)
+* [`Release.Box.bending`](../ThreeBody/BoxCurvature.lean#L58)
+* [`Release.Box.motion`](../ThreeBody/BoxCrossing.lean#L19)
+* [`Release.Box.enclosure`](../ThreeBody/BoxCrossing.lean#L32)
+* [`Release.Box.example_crossing`](../ThreeBody/BoxCrossing.lean#L44)

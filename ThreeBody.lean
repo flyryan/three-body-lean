@@ -20,3 +20,6 @@ public import ThreeBody.SlowTriangle
 public import ThreeBody.ExactExamples
 public import ThreeBody.UnequalTurn
 public import ThreeBody.TurnExamples
+public import ThreeBody.OrderingIff
+public import ThreeBody.DropUnique
+public import ThreeBody.BoxCrossing
