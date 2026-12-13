@@ -8,6 +8,8 @@ For nonzero total angular momentum, [Lean checks that you can](../ThreeBody/Spat
 
 The price of this general guarantee can be enormous. On the [seven-pass input](Seven.md), the bound on the number of short steps has **4,682 decimal digits**. Treat it as a mathematical guarantee. A useful estimate for this example would need to be much smaller.
 
+The [quadratic test](Safety.md) supplies another way to guarantee a position budget. It can work even at zero angular momentum, for times when the test proves a positive size bound.
+
 ## What the proof gives you
 
 For three positive masses with distinct starting positions in space, choose a nonzero component of angular momentum about the center of mass. Choose any finite physical time $`T`$ and positive position tolerance $`\varepsilon`$.

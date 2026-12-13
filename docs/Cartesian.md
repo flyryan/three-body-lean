@@ -12,9 +12,11 @@ For several times at once, the [shared table program](Reuse.md#running-a-smaller
 
 **If the total angular momentum about the center of mass is nonzero**, the three bodies can never all meet. The [exact test](../ThreeBody/SpatialSpinCriterion.lean#L46) checks this condition on the input fractions. The [automatic program](../ThreeBody/SpatialSpinTest.lean#L38) is then guaranteed to return positions for any requested time and positive tolerance.
 
-**If the angular momentum is zero**, the motion could end when all three meet. The [program with a level limit](../ThreeBody/SpatialLimited.lean#L16) lets you try a finite search. [All sufficiently high levels succeed](../ThreeBody/SpatialLimited.lean#L38) for any time inside the motion. No level can give a successful answer outside that interval. A failed attempt at one level cannot tell you which case you are in.
+**If the angular momentum is zero**, the motion could end when all three meet. The [quadratic test](Safety.md) can guarantee an answer by ruling out a triple meeting up to the requested time. Use [`screen`](../checks/README.md#checking-a-time-before-running-the-forecast) to check the input alone. Use `certified` to run only queries with a guarantee.
 
-Both guarantees concern eventual success. One series can need an enormous number of coefficients, even if the bodies remain well apart. Start with the level limit when trying unfamiliar data. That option is available at any angular momentum.
+The [program with a level limit](../ThreeBody/SpatialLimited.lean#L16) lets you try a finite search. [All sufficiently high levels succeed](../ThreeBody/SpatialLimited.lean#L38) for any time inside the motion. No level can give a successful answer outside that interval. A failed attempt at one level cannot tell you which case you are in.
+
+These guarantees concern eventual success. One series can need an enormous number of coefficients, even if the bodies remain well apart. Start with the level limit when trying unfamiliar data. That option is available at any angular momentum.
 
 ## The seven-pass input
 

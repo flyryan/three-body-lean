@@ -500,9 +500,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Does it find the positions? | [Any successful query](../ThreeBody/SpaceSharedBatch.lean#L79) · [All queries in the prescribed window](../ThreeBody/SpaceSharedFull.lean#L71) |
 | What about the shorter printed fractions? | [Error from rounding](../ThreeBody/SpatialWindowOutput.lean#L40) · [Final guarantee](../ThreeBody/SpatialWindowShort.lean#L32) · [Plan for the window](../ThreeBody/SpatialWindowShort.lean#L54) |
 
+## 40. Checking a time before running the forecast
+
+[Explanation](Safety.md) · [All audited steps](AuditSafety.md) · [Try the test](../checks/README.md#checking-a-time-before-running-the-forecast)
+
+| Question | Lean proof |
+| --- | --- |
+| How small could the whole system get? | [Quadratic bound in both directions](../ThreeBody/SpatialInertiaParabola.lean#L71) · [Minimum over the interval](../ThreeBody/SpatialInertiaMinimum.lean#L74) |
+| Why must the motion last long enough? | [Clock argument](../ThreeBody/SpatialClockWindow.lean#L31) · [Using a size bound](../ThreeBody/SpatialSizeDeadline.lean#L51) |
+| Is the arithmetic exact? | [Critical coefficient](../ThreeBody/SpatialQuadraticTest.lean#L72) · [Signs at arbitrary distinct positions](../ThreeBody/SpatialEnergyComparison.lean#L19) · [Equivalence of the program and the inequality](../ThreeBody/SpatialExactWindow.lean#L60) |
+| How much of the other time direction has to be safe? | [One direction is enough](../ThreeBody/SpatialDirectional.lean#L62) · [Every rational time in that interval](../ThreeBody/SpatialExactWindow.lean#L79) |
+| What does the certified mode promise? | [When it returns an answer](../ThreeBody/SpatialCertifiedTime.lean#L44) · [Physical error bound](../ThreeBody/SpatialCertifiedTime.lean#L49) |
+| Can I see a case with no angular momentum? | [Three bodies at rest on a line](../ThreeBody/SpatialWindowExample.lean#L15) · [An interval of guaranteed queries](../ThreeBody/SpatialWindowExample.lean#L30) |
+
 ## Complete axiom audit
 
-These 6895 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 6955 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -529,3 +542,4 @@ These 6895 declarations are grouped by their role in the proofs. The [verificati
 * [The position program on the seven-pass input and supporting lemmas](AuditCoverage.md)
 * [Reusing one calculation for many time queries](AuditReuse.md)
 * [Computing many positions with common coefficients](AuditWindow.md)
+* [Guaranteeing a time interval at zero angular momentum](AuditSafety.md)

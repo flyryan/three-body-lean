@@ -61,6 +61,8 @@ I checked that a [single table of coefficients](Reuse.md) can answer any number 
 
 I ran the [shared table program](Reuse.md#running-a-smaller-table) on 19 short forecasts. The two most distant queries used series centered on opposite sides of the starting point. All 57 positions passed a separate check.
 
+I added an [exact check on the requested time](Safety.md). It guaranteed 67 forecasts with zero angular momentum among 274 test queries. A separate calculation using fractions agreed with the program on all 274, including four exact ties.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

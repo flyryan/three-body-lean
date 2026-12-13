@@ -114,6 +114,24 @@ python checks/series/cartesian.py .local/automatic.txt
 
 Expect identical output and **12 queries and 36 absolute position vectors** to pass. The [independent check](series/cartesian.py) uses the initial acceleration and a bound on its rate of change. It verifies that all eight nonzero-time queries resolve the effect of gravity.
 
+## Checking a time before running the forecast
+
+Use the [same 24 input numbers](#forecasting-from-positions-and-velocities). With `screen` the [program](../RunPositions.lean) computes no part of the trajectory. The `spin` field tests for nonzero angular momentum. The `quadratic` field checks whether the [lower bound on size](../docs/Safety.md) stays strictly positive. Either condition gives `guaranteed true`. A false result is inconclusive.
+
+With `certified`, the program runs a search without a level limit on each guaranteed query and prints `inconclusive` for the others. A guaranteed computation can be very slow. For the large comparison file below, use `screen` only.
+
+```sh
+mkdir -p .local
+python checks/series/screen.py > .local/screen.txt
+lake env lean --run RunPositions.lean .local/screen.txt screen > .local/screen.out
+python checks/series/screen.py .local/screen.out
+python checks/series/cartesian.py > .local/positions.txt
+lake env lean --run RunPositions.lean .local/positions.txt certified > .local/certified.txt
+python checks/series/cartesian.py .local/certified.txt
+```
+
+Expect **274 cases, four exact ties and 79 inconclusive results** in the first test. Of the 195 guaranteed queries, 67 have zero angular momentum. The [independent checker](series/screen.py) chooses rational pair distances so that it can compare the endpoints and any interior minimum with exact fractions. The second test checks 36 positions for twelve short queries, six at zero angular momentum.
+
 ## Many times in one run
 
 [RunWindow.lean](../RunWindow.lean) takes the same first 22 numbers as the [single-time program](#forecasting-from-positions-and-velocities). Next give **the positive tolerance first**, then one or more times. Each input line builds one table. After the filename, supply a step count for each direction, the exponent $`k`$ for a grid with $`2^k`$ subdivisions, and the number of accuracy bits. Smaller values can give `inconclusive`. The interpreter can take several minutes for these examples.

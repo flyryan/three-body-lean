@@ -1,4 +1,4 @@
-import ThreeBody.SpatialLimited
+import ThreeBody.SpatialCertifiedTime
 
 /-! Position queries with rational physical input. See docs/Cartesian.md. -/
 
@@ -23,7 +23,13 @@ def triple (q : Array ℚ) (j : ℕ) : Search.Point := ![q[j]!,q[j+1]!,q[j+2]!]
 def bodies (q : Array ℚ) (j : ℕ) : Search.Positions :=
   (triple q j,triple q (j+3),triple q (j+6))
 
-def report (line : String) (index : ℕ) (auto : Bool) (limit : ℕ) : IO Unit := do
+inductive Mode where
+  | bounded (limit : ℕ)
+  | auto
+  | screen
+  | certified
+
+def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
   let fields := (line.replace "\t" " " |>.splitOn " ").filter (!·.isEmpty)
   unless fields.length == 24 do
     throw <| IO.userError s!"query {index} needs 24 numbers, got {fields.length}"
@@ -33,8 +39,20 @@ def report (line : String) (index : ℕ) (auto : Bool) (limit : ℕ) : IO Unit :
   let ε := q[23]!
   if h : d.Valid then
     unless 0 < ε do throw <| IO.userError "position tolerance must be positive"
-    let response := if auto then d.run t ε limit else d.limited t ε limit
-    let some r := response | IO.println s!"limit {index} {limit}"; return
+    if let .screen := mode then
+      IO.println s!"query {index} time {t} spin {d.spin h} quadratic {d.protectedTime h t} guaranteed {d.guaranteed h t}"
+      return
+    let response := match mode with
+      | .auto => d.run t ε 3
+      | .bounded n => d.limited t ε n
+      | .certified => d.certified h t ε
+      | .screen => none
+    let some r := response |
+      match mode with
+      | .certified => IO.println s!"inconclusive {index}"
+      | .bounded n => IO.println s!"limit {index} {n}"
+      | _ => IO.println s!"limit {index} 3"
+      return
     let p := r.certificate
     unless (p.verify (ε/2)).isSome do throw <| IO.userError "packet failed recheck"
     IO.println s!"query {index} time {t} tolerance {ε} spin {d.spin h} terms {p.box.N} bits {p.box.k}"
@@ -45,18 +63,20 @@ def report (line : String) (index : ℕ) (auto : Bool) (limit : ℕ) : IO Unit :
 end CartesianCLI
 
 def main (args : List String) : IO Unit := do
-  let (file,auto,limit) ← match args with
-  | [file] => pure (file,false,3)
-  | [file,"auto"] => pure (file,true,3)
+  let (file,mode) ← (match args with
+  | [file] => pure (file,.bounded 3)
+  | [file,"auto"] => pure (file,.auto)
+  | [file,"screen"] => pure (file,.screen)
+  | [file,"certified"] => pure (file,.certified)
   | [file,n] => do
-    let some limit := n.toNat? | throw <| IO.userError "expected auto or a level limit"
-    pure (file,false,limit)
-  | _ => throw <| IO.userError "usage: RunPositions.lean input.txt [auto | maximum-level]"
+    let some limit := n.toNat? | throw <| IO.userError "expected auto, screen, certified or a level limit"
+    pure (file,.bounded limit)
+  | _ => throw <| IO.userError "usage: RunPositions.lean input.txt [auto | screen | certified | maximum-level]" : IO (String × CartesianCLI.Mode))
   let contents ← IO.FS.readFile file
   let mut index := 0
   for raw in contents.splitOn "\n" do
     let s := raw.trimAscii.toString
     unless s.isEmpty || s.startsWith "#" do
       index := index+1
-      CartesianCLI.report s index auto limit
+      CartesianCLI.report s index mode
   if index == 0 then throw <| IO.userError "empty query file"

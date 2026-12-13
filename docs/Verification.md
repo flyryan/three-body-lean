@@ -85,6 +85,8 @@ Read [the input relation](../ThreeBody/SpatialDirectProgram.lean#L38), [the prog
 
 Read [the input test](../ThreeBody/SpatialRationalData.lean), [the exact angular momentum criterion](../ThreeBody/SpatialSpinCriterion.lean#L46) and [the physical theorem](../ThreeBody/SpatialInputProgram.lean#L59). The [general version](../ThreeBody/SpatialFullReturn.lean#L18) permits inputs described by approximations. The [command-line example](../checks/README.md#forecasting-from-positions-and-velocities) runs the rational version in both modes and checks it with independent Newtonian bounds.
 
+The [time test](Safety.md) checks a lower bound on the moment of inertia. Inspect the [threshold](../ThreeBody/SpatialQuadraticTest.lean#L72), its [exact implementation](../ThreeBody/SpatialExactWindow.lean#L60) and the [separate test cases](../checks/README.md#checking-a-time-before-running-the-forecast). In the equality cases it must leave the question open. A positive result certifies [the whole interval in the chosen direction](../ThreeBody/SpatialExactWindow.lean#L79).
+
 ## Checking error after a sequence of steps
 
 [Start with the rounding conditions](../ThreeBody/SpatialChain.lean#L32). Each step approximates a finite sum evaluated from the stored state. Check the [center correction](../ThreeBody/SpaceTightNorm.lean#L58), the [one-step bound](../ThreeBody/SpaceTightLocal.lean#L16) and the [induction](../ThreeBody/SpaceTightChain.lean#L16). The [comparison](../ThreeBody/SpaceTightCost.lean#L51) fixes an instant in the auxiliary clock. The [physical test](../ThreeBody/SpatialAdaptive.lean#L73) separately handles the requested time.

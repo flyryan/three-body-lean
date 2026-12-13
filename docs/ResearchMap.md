@@ -90,6 +90,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Clock bound in Lean.** With nonzero angular momentum, the starting data [bound the amount of auxiliary time](Horizon.md) needed to reach a chosen physical time. This gives a [finite budget for a single position query](Plan.md) at any positive tolerance. Even in the seven-pass case the bound is far too large to use directly.
 
+**Zero angular momentum in Lean.** An [exact check](Safety.md) can certify that a given time lies within the motion. A positive lower bound on the total size for the interval from the start to that time gives a finite search budget. The check does not always succeed.
+
 **Many queries in Lean.** One [table of coefficients](Reuse.md) covers every time in a prescribed window at a given tolerance. Repeatedly halving the search interval leaves just four candidates to test, even with error in the clock readings.
 
 **Short steps in Lean.** A [sequence of short series](Steps.md) controls the error after every restart. In a twenty-step comparison the sufficient term count for 80 bits of state accuracy falls from more than 135 billion to 1,820. The physical time reached depends on the motion.
