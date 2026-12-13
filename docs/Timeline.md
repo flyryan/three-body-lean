@@ -63,7 +63,7 @@ I ran the [shared table program](Reuse.md#running-a-smaller-table) on 19 short f
 
 I added an [exact check on the requested time](Safety.md). It guaranteed 67 forecasts with zero angular momentum among 274 test queries. A separate calculation using fractions agreed with the program on all 274, including four exact ties.
 
-I checked [six starts near a collision](Impact.md), one on either side for each choice of pair. Lean proves that the starting positions and velocities determine the correct impact positions at the supplied time. [All six forecasts](Impact.md#returning-to-contact) returned positions within the requested distance of the known answers. I also checked how to [restart a calculation before impact and carry it across contact](Crossing.md).
+I checked [six starts near a collision](Impact.md), one on either side for each choice of pair. Lean proves that the starting positions and velocities determine the correct impact positions at the supplied time. [All six forecasts](Impact.md#returning-to-contact) returned positions within the requested distance of the known answers. I then [followed all six paths across contact](Passage.md) and checked where each body was as the pair separated. I also tested a [second method](Crossing.md#testing-the-round-trip) that reuses one set of tables.
 
 I worked out an [earliest possible time of collapse at negative energy](RadialTime.md) and checked exactly when the bodies reach it together. Two starting states on a line share the same time estimate. One collapses at that instant and the other continues.
 

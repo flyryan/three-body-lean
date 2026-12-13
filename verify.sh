@@ -131,6 +131,8 @@ reports="$(awk 'BEGIN {
   smaller["Space.Horizon.Shared.shortlist_only"] = "propext, Quot.sound"
   smaller["Space.Horizon.Shared.cutBits_eq"] = "propext, Quot.sound"
   smaller["Space.Horizon.Shared.bitDepth_mod"] = "propext, Quot.sound"
+  smaller["Space.Local.peak_aux"] = "propext, Quot.sound"
+  smaller["Space.Local.peak"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

@@ -557,9 +557,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What rules out equality? | [Strict extension](../ThreeBody/SpatialRadialGain.lean#L58) · [Velocity](../ThreeBody/SpatialRadialResidual.lean#L53) · [Acceleration](../ThreeBody/SpatialRadialRigidity.lean#L49) · [Starting test](../ThreeBody/SpatialRadialCentral.lean#L61) |
 | Is the time sharp? | [Exact arc](../ThreeBody/SpatialRadialFit.lean#L81) · [Newton’s equations](../ThreeBody/SpatialRadialLaws.lean#L31) · [Equality in both directions](../ThreeBody/SpatialRadialEnd.lean#L66) · [Full time interval](../ThreeBody/SpatialRadialInterval.lean#L65) |
 
+## 45. Following the bodies as they separate
+
+[Six paths](Passage.md) · [All audited steps](AuditPassage.md) · [Reproduce them](../checks/README.md#following-the-bodies-after-contact)
+
+| Question | Proof |
+| --- | --- |
+| What checks the proposed polynomial? | [Derivative bound](../ThreeBody/SpaceLocalCell.lean#L63) · [Test](../ThreeBody/SpaceLocalStep.lean#L55) · [Every point](../ThreeBody/SpaceLocalStep.lean#L69) |
+| Does a sequence of steps retain the error bound? | [Step end](../ThreeBody/SpaceLocalStep.lean#L90) · [Sequence](../ThreeBody/SpaceLocalTrace.lean#L57) |
+| What ties the answer to the physical time? | [Clock bracket](../ThreeBody/SpaceLocalClock.lean#L83) · [Search](../ThreeBody/SpaceLocalTrace.lean#L88) · [Physical error](../ThreeBody/SpaceLocalCartesian.lean#L66) |
+| Are the bodies apart on opposite sides of a real collision? | [Separation](../ThreeBody/SpaceLocalClear.lean#L53) · [Crossing](../ThreeBody/SpaceLocalCrossing.lean#L62) |
+
 ## Complete axiom audit
 
-These 7182 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7269 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -591,3 +602,4 @@ These 7182 declarations are grouped by their role in the proofs. The [verificati
 * [Finding the impact positions with a bounded search](AuditRecovery.md)
 * [One series table on both sides of a collision](AuditCrossing.md)
 * [The earliest possible triple collision at negative energy](AuditRadialTime.md)
+* [Taking longer steps through contact from ordinary inputs](AuditPassage.md)

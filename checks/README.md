@@ -178,6 +178,28 @@ wc -c .local/impacts.txt .local/short.txt
 
 Expect the same six successes and 132 negative controls. The `short` mode uses half the error allowance for the solver and the rest for rounding. The output shrinks from 512,383 to 24,248 bytes with Unix line endings. This command tests the final rounding step on direct returns to contact.
 
+To test a complete [trip through contact](../docs/Crossing.md#testing-the-round-trip) on the shared tables, run the following. Allow about half an hour on a laptop. The executable moves away from a known collision, stores a bounded approximation to the internal state and comes back through the collision in reverse time.
+
+```sh
+lake env lean --run RunCrossing.lean 23 - 2 96 388 24 > .local/crossing.txt
+python checks/series/crossing.py .local/crossing.txt
+```
+
+Expect seven queries, 63 position coordinates and 75 negative checks. The arguments select the pair, direction of travel, two half steps of preparation, a mesh with $`2^{96}`$ subdivisions, 388 bits and a tolerance of $`2\times10^{-24}`$.
+
+## Following the bodies after contact
+
+For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.
+
+```sh
+lake env lean --run RunPassage.lean all both 960 5 40 > .local/passage.txt
+python checks/series/passage.py --full .local/passage.txt
+```
+
+Each run starts at series parameter −1/257 or 1/257. The sign selects the starting side. The solver works at 960 bits. It starts with a short step of length $`10^{-6}`$ using 24 terms, then takes five steps of length 16 using 40 terms each. These lengths refer to the internal clock. The first answer (tag `-1`) is halfway from the starting point to impact in physical time. Tag `0` means contact. The other four tags give the elapsed physical time beyond contact.
+
+Expect 36 answers, 324 coordinates, 354 negative checks and 1,344 coefficient vectors across all six paths. The [checker](series/passage.py) reads both clock uncertainties, verifies that the first step crosses zero and checks the positions against [a separate integration](series/defects.py). It tests 324 changes to individual coordinates and rejects reuse of the contact positions at the 30 other queries. As failure controls, `12 - 960 0 40` leaves the first query beyond contact unresolved and `12 - 960 5 2` fails the step check.
+
 ## Many times in one run
 
 [RunWindow.lean](../RunWindow.lean) takes the same first 22 numbers as the [single-time program](#forecasting-from-positions-and-velocities). Next give **the positive tolerance first**, then one or more times. Each input line builds one table. After the filename, supply a step count for each direction, the exponent $`k`$ for a grid with $`2^k`$ subdivisions, and the number of accuracy bits. Smaller values can give `inconclusive`. The interpreter can take several minutes for these examples.

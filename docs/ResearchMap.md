@@ -94,7 +94,7 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Zero angular momentum in Lean.** An [exact check](Safety.md) can certify that a given time lies within the motion. A positive lower bound on the total size for the interval from the start to that time gives a finite search budget. The check does not always succeed.
 
-**Exact impact time in Lean.** In [three families](Impact.md), the solver starts with all three bodies apart and recovers their positions at a known collision. This tests both directions of time.
+**Passing through a collision in Lean.** In [three families](Impact.md), the solver starts with all three bodies apart and recovers their positions at a known collision. We [ran all six paths through contact](Passage.md) and checked positions as the pair separated, with both directions of time represented.
 
 **Many queries in Lean.** One [table of coefficients](Reuse.md) covers every time in a prescribed window at a given tolerance. Repeatedly halving the search interval leaves just four candidates to test, even with error in the clock readings.
 
