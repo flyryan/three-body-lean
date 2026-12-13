@@ -87,6 +87,19 @@ def check_count(clauses, primes=PRIMES, bits=192, inner=1, detail=False):
             < F(35413688179032, 10**29)
         )
         assert c.box.turns > 7 * 10**171
+        # These are the schedule and error tolerances used by the Lean proof.
+        assert c.box.turns == 15015 * ((2**192)**3 // (33 * 15015))
+        assert c.read_error < F(1, 10**30)
+        assert 2 * (c.box.pi.upper - c.box.pi.lower) * cert.sigma < F(1, 10**30)
+        assert cert.lower == 18 * (cert.sigma - cert.sigma**2) / 15015
+        assert cert.upper == 18 * (cert.sigma + cert.sigma**2) / 15015
+        expected = {(p, r) for p in (3, 5, 7, 11, 13) for r in range(2, p)}
+        expected.update(((33, 22), (65, 0), (105, 1), (105, 21), (429, 78), (1001, 638)))
+        assert set(oc.encode(primes, clauses)) == expected
+        assert cert.decode(56) == (9, F(25, 2**56), F(26, 2**56))
+        for precision in range(1, 56):
+            require_rejection(cert.decode, precision)
+        print("Smallest resolving dyadic grid has 56 fractional bits")
         require_rejection(cert.decode, 40)
         require_rejection(oc.avoid, c, replace(target, weight=0))
         require_rejection(oc.avoid, c, oc.readings(c, probes[:1] + probes))

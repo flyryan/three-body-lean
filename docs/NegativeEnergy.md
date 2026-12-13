@@ -19,10 +19,11 @@ Place masses 8, 9 and 10 at $(0,0,0)$, $(1,0,0)$ and $(13/20,9/20,3/5)$. Set the
 At any prescribed positive time [exactly one direct launch](../ThreeBody/PhysicalLaunch.lean#L22) reaches collapse. We can therefore ask what energy that launch has as we vary the time.
 
 * Any [zero or positive energy](../ThreeBody/PhysicalLaunch.lean#L51) gives exactly one direct launch and time.
-* Every starting triangle has an interval of energies [immediately below zero](../ThreeBody/PhysicalLaunch.lean#L66) with **at least two** launches and different arrival times. The interval can depend on the triangle and masses.
+* The energy curve has a [negative minimum](../ThreeBody/EnergyFloor.lean#L38). It occurs at a finite, positive travel time. [No direct launch has lower energy](../ThreeBody/DirectRange.lean#L59).
+* At every energy strictly between that minimum and zero, there are [at least two launches](../ThreeBody/DirectRange.lean#L50). If a trip with the lowest energy takes one hour, for example, one of the two trips takes less than an hour and the other takes longer.
 * At any energy, [giving the exact rate of change of squared size as well](../ThreeBody/LaunchReadings.lean#L52) leaves at most one direct launch.
 
-The general Lean result does not give a numerical width for the interval or an upper bound of two. The following proposed results go further.
+The [minimum changes continuously](../ThreeBody/EnergyFloor.lean#L69) as the starting triangle changes. A small change in the minimum could still change the number of possible launches at a fixed energy. The [proof](DirectCollapse.md#why-there-is-a-lowest-energy) does not give an upper bound of two.
 
 ## A proposed interval for every triangle
 

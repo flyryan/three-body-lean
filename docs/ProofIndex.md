@@ -17,7 +17,9 @@ Start with [three positive masses and the gravitational constant](../ThreeBody/M
 | [Energy](../ThreeBody/PhysicalData.lean#L55) at least zero | Exactly one launch and time | [`physical_energy`](../ThreeBody/PhysicalLaunch.lean#L51) |
 | [Inward dilation](../ThreeBody/PhysicalData.lean#L49) at least zero | Exactly one launch and time | [`physical_dilation`](../ThreeBody/PhysicalLaunch.lean#L58) |
 | Both numbers, any signs | At most one launch and time | [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L52) |
-| Energy in some open interval immediately below zero | At least two launches with different times, for every starting triangle | [`physical_negative`](../ThreeBody/PhysicalLaunch.lean#L66) |
+| A proposed energy, of either sign | A direct launch exists exactly when the energy is at least the minimum for this triangle | [`Placement.range_iff`](../ThreeBody/DirectRange.lean#L59) |
+| Energy strictly between the minimum and zero | At least two launches with different times for every starting triangle | [`Placement.two_launches`](../ThreeBody/DirectRange.lean#L50) |
+| Vary the starting triangle | The minimum energy varies continuously | [`Placement.leastEnergy_cont`](../ThreeBody/EnergyFloor.lean#L69) |
 
 The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) converts this problem to [a two-column path](../ThreeBody/Flight.lean#L21) in reverse time with [a prescribed endpoint velocity](../ThreeBody/FlightExists.lean#L91). The proof checks the equations in both directions. At time zero [the physical velocity](../ThreeBody/LaunchReadings.lean#L22) and [the rate of change of size](../ThreeBody/LaunchReadings.lean#L31) agree with the right derivatives.
 
@@ -125,9 +127,14 @@ The [measurement guide](Measurements.md) separates the exact derivatives along a
 * [Adjacent pair cancellation](../ThreeBody/Cancellation.lean) and [the block formula](../ThreeBody/PassageWords.lean) apply to arbitrary finite strings. They are independent of any claim about orbits.
 * The [uniform contraction theorem](../ThreeBody/Simultaneous.lean) gives a [match of neighboring passages](../ThreeBody/BlockMatching.lean) given [bounds on their derivatives and images](../ThreeBody/PassageBalls.lean). [Assembling the complete record](../ThreeBody/JoinedPassages.lean) requires a realization of the individual passages.
 
+## 10. Observation times and probability
+
+* [The formula and forbidden residues](../ThreeBody/ClockResidues.lean) give [exactly nine surviving centers](../ThreeBody/ClockCount.lean). [Phase arithmetic](../ThreeBody/ClockPhase.lean) separates [entire intervals](../ThreeBody/ProbeSeparation.lean) around the centers.
+* [The distance tests](../ThreeBody/ProbeGeometry.lean) and [interval lengths](../ThreeBody/ProbeEvents.lean) give [bounds on the no-visit probability](../ThreeBody/ProbeProbability.lean) under the stated error assumptions. See the [worked example](Uncertainty.md#a-worked-example) for the limits of this result.
+
 ## Complete axiom audit
 
-These 308 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 362 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -622,3 +629,63 @@ These 308 declarations are grouped by their role in the proofs. The [verificatio
 * [`Matching.periodic`](../ThreeBody/JoinedPassages.lean#L43)
 * [`Matching.glue`](../ThreeBody/JoinedPassages.lean#L27)
 * [`Matching.realize`](../ThreeBody/JoinedPassages.lean#L62)
+
+### All possible energies for direct collapse
+
+* [`Window.enclose`](../ThreeBody/TimeWindow.lean#L25)
+* [`Flight.negative_window`](../ThreeBody/TimeWindow.lean#L59)
+* [`Placement.at_time`](../ThreeBody/DirectEnergy.lean#L52)
+* [`Placement.joint`](../ThreeBody/DirectEnergy.lean#L63)
+* [`Placement.slow`](../ThreeBody/DirectEnergy.lean#L93)
+* [`Placement.window`](../ThreeBody/EnergyFloor.lean#L22)
+* [`Placement.minimum_exists`](../ThreeBody/EnergyFloor.lean#L38)
+* [`Placement.minimizes`](../ThreeBody/EnergyFloor.lean#L60)
+* [`Placement.leastEnergy_cont`](../ThreeBody/EnergyFloor.lean#L69)
+* [`Placement.straddle`](../ThreeBody/DirectRange.lean#L21)
+* [`Placement.realize`](../ThreeBody/DirectRange.lean#L37)
+* [`Placement.two_launches`](../ThreeBody/DirectRange.lean#L50)
+* [`Placement.range_iff`](../ThreeBody/DirectRange.lean#L59)
+* [`Placement.lower_bound`](../ThreeBody/DirectRange.lean#L75)
+* [`Flight.early_order`](../ThreeBody/ShortBranch.lean#L33)
+* [`Collapse.early_order`](../ThreeBody/ShortBranch.lean#L47)
+* [`Trace.leastCurvature_cont`](../ThreeBody/CurvatureRange.lean#L17)
+* [`Trace.curvature_range`](../ThreeBody/CurvatureRange.lean#L20)
+* [`Trace.ambiguous`](../ThreeBody/CurvatureRange.lean#L27)
+
+### Counting the surviving phases in 36 observations
+
+* [`Probes.schedule`](../ThreeBody/ClockResidues.lean#L39)
+* [`Probes.bits`](../ThreeBody/ClockResidues.lean#L42)
+* [`Probes.row`](../ThreeBody/ClockResidues.lean#L58)
+* [`Probes.decode`](../ThreeBody/ClockResidues.lean#L73)
+* [`Probes.read_eq`](../ThreeBody/ClockResidues.lean#L81)
+* [`Probes.nine`](../ThreeBody/ClockCount.lean#L11)
+* [`Probes.solutions`](../ThreeBody/ClockCount.lean#L21)
+* [`Probes.satisfying_count`](../ThreeBody/ClockCount.lean#L33)
+* [`Probes.survives`](../ThreeBody/ClockCount.lean#L35)
+* [`Probes.all_centers`](../ThreeBody/ClockCount.lean#L47)
+* [`Probes.exact_phase`](../ThreeBody/ClockPhase.lean#L26)
+* [`Probes.slip_bound`](../ThreeBody/ClockPhase.lean#L34)
+* [`Probes.near`](../ThreeBody/ClockPhase.lean#L51)
+* [`Probes.far`](../ThreeBody/ClockPhase.lean#L63)
+* [`Probes.size`](../ThreeBody/ProbeSeparation.lean#L16)
+* [`Probes.motion`](../ThreeBody/ProbeSeparation.lean#L32)
+* [`Probes.hit`](../ThreeBody/ProbeSeparation.lean#L50)
+* [`Probes.miss`](../ThreeBody/ProbeSeparation.lean#L63)
+* [`Probes.classify`](../ThreeBody/ProbeSeparation.lean#L79)
+* [`Probes.chord_bounds`](../ThreeBody/ProbeGeometry.lean#L24)
+* [`Probes.chord_sq`](../ThreeBody/ProbeGeometry.lean#L36)
+* [`Probes.inner_test`](../ThreeBody/ProbeGeometry.lean#L47)
+* [`Probes.outer_test`](../ThreeBody/ProbeGeometry.lean#L56)
+* [`Probes.later_hit`](../ThreeBody/ProbeGeometry.lean#L80)
+* [`Probes.later_miss`](../ThreeBody/ProbeGeometry.lean#L90)
+* [`Probes.Reliable.sandwich`](../ThreeBody/ProbeEvents.lean#L56)
+* [`Probes.readings`](../ThreeBody/ProbeEvents.lean#L80)
+* [`Probes.length`](../ThreeBody/ProbeEvents.lean#L93)
+* [`Probes.Reliable.enclosure`](../ThreeBody/ProbeProbability.lean#L23)
+* [`Probes.decimal`](../ThreeBody/ProbeProbability.lean#L33)
+* [`Probes.dyadic`](../ThreeBody/ProbeProbability.lean#L38)
+* [`Probes.decode80`](../ThreeBody/ProbeProbability.lean#L43)
+* [`Probes.decode56`](../ThreeBody/ProbeProbability.lean#L68)
+* [`Probes.fails55`](../ThreeBody/ProbeProbability.lean#L76)
+* [`Probes.precision`](../ThreeBody/ProbeProbability.lean#L89)

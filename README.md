@@ -6,7 +6,7 @@ Place three bodies of known positive masses at the corners of a triangle. Fix th
 
 Now reverse the question. Given the velocities, can we tell whether the three bodies will ever meet? There’s an [exact test for an equilateral triangle at zero or positive energy](docs/StartingData.md). The general case remains open in this project.
 
-The [proof index](docs/ProofIndex.md) links all 308 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 362 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -20,7 +20,7 @@ A **launch** is a set of starting velocities. In a **direct collapse**, all thre
 
 * Pick any positive time for the collision. **Exactly one set of starting velocities works.** Small changes in the triangle or the time change the answer continuously. [`physical_time`](ThreeBody/PhysicalLaunch.lean#L22) · [`physical_graph`](ThreeBody/PhysicalLaunch.lean#L89)
 * Specify the energy instead. At zero or positive energy, **exactly one launch and collision time** fit. There is also exactly one launch and time for any prescribed nonnegative rate of shrinkage of the mass-weighted squared size. [`physical_energy`](ThreeBody/PhysicalLaunch.lean#L51) · [`physical_dilation`](ThreeBody/PhysicalLaunch.lean#L58)
-* At energies just below zero, **at least two different launches** have the same energy and different collision times. Every triangle has such an interval of energies. Its width can depend on the triangle and masses. [`physical_negative`](ThreeBody/PhysicalLaunch.lean#L66)
+* Every triangle has a **lowest energy for direct collapse**. Below it, no launch works. At the minimum, at least one works. At every energy strictly between the minimum and zero, **at least two different launches** work and arrive at different times. The minimum varies continuously with the starting triangle. [Energy range](ThreeBody/DirectRange.lean#L59) · [Two launches](ThreeBody/DirectRange.lean#L50) · [Continuity](ThreeBody/EnergyFloor.lean#L69)
 * Give both energy and the rate of change of size. **At most one** direct launch fits, even when the bodies start by moving apart. Some combinations may give none. [`Collapse.measure_unique`](ThreeBody/LaunchReadings.lean#L52)
 
 Once the masses and starting triangle are known, the [first two derivatives of the system’s squared size](docs/Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) tell us how fast that size is changing and how much energy the system has. [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L74)
@@ -65,8 +65,9 @@ The number 13.75 [already appears in the symmetric problem](docs/References.md#t
 | --- | --- | --- |
 | [Why do three ways to collapse become one?](docs/CollisionCounts.md) | [The count and a narrow interval for the transition](./ThreeBody/LowTriangle.lean#L78) follow from explicit bounds and a description of the indirect paths. | Do the numerical bounds hold over the full window, and does the graph include every indirect path exactly once? |
 | [Which orbits repeat at zero angular momentum?](docs/PeriodicMotion.md) | [Extra crossings cancel in pairs](./ThreeBody/PassageWords.lean#L31) for arbitrary repetitions. [Passages fit together](./ThreeBody/PassageBalls.lean#L58) if their endpoint maps satisfy the stated derivative and range bounds. | Can Newtonian trajectories supply the required local passages with the same bounds for every pattern? |
+| [What can 36 observations reveal?](docs/Uncertainty.md#a-worked-example) | [Nine ranges of starting speeds pass the arithmetic test](ThreeBody/ProbeSeparation.lean#L79). With bounds on the measurement errors, [56 fractional bits suffice](ThreeBody/ProbeProbability.lean#L89) to recover nine from the probability. | Do the physical trajectories stay within the error bounds for the full experiment? |
 
-The complete physical claims in both rows remain drafts. The linked proofs make the assumptions explicit.
+The complete physical claims in this table remain drafts. Each proof identifies the assumptions it needs.
 
 ## Research drafts
 
@@ -102,7 +103,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **158 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **308 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **171 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **362 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 The [calculation guide](checks/README.md) lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
 
@@ -149,8 +150,10 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>Uncertain measurements and the probability of an encounter</strong> · Drafts and reproduced calculation</summary>
+<summary><strong>Uncertain measurements and the probability of an encounter</strong> · Lean proofs, calculations and drafts</summary>
 
+* **Lean checked.** For the [36 observations](docs/Uncertainty.md#a-worked-example), exactly nine out of 15,015 candidate intervals survive the arithmetic tests. Their centers encode all nine solutions to a problem with five yes-or-no choices. [Congruences](ThreeBody/ClockResidues.lean) · [Count](ThreeBody/ClockCount.lean) · [Whole intervals](ThreeBody/ProbeSeparation.lean#L79)
+* **Conditional Lean proof.** Given the stated error bounds, the probability of avoiding the target falls between two explicit numbers. For this example, 56 fractional bits are necessary and sufficient to recover nine by rounding every value in a binary interval. [Error bounds](ThreeBody/ProbeEvents.lean#L80) · [Precision](ThreeBody/ProbeProbability.lean#L89)
 * **Reproduced calculation.** In the [36-observation experiment](docs/Uncertainty.md#a-worked-example), the interval calculation and a separate enumeration both give nine solutions to a five-variable logic problem.
 * **Draft.** The [distance to initial states that collapse by a deadline](docs/drafts/condition_distance.md) matters when searching [a whole range of starting states](docs/drafts/uniform_prediction.md). The [family prediction](docs/drafts/family_positions.md) gives different guarantees with and without a lower bound on size.
 * **Draft.** Errors at the expected collapse time behave differently [near a regular launch](docs/drafts/endpoint_phase.md) and [where two launches merge](docs/drafts/merging_endpoint.md). The [zero-momentum examples](docs/drafts/zero_deadline.md) include a [family of nearby trajectories that avoid collisions](docs/drafts/ordinary_deadline.md).
@@ -175,9 +178,10 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>Negative energy and the number of collapse velocities</strong> · Drafts and reproduced calculations</summary>
+<summary><strong>Negative energy and the number of collapse velocities</strong> · Lean proofs, drafts and calculations</summary>
 
-* **Draft.** For any starting triangle, a [test using its size, masses and energy](docs/drafts/negative_count.md) would identify a range of negative energies with exactly two direct launches. Lean proves at least two in an interval near zero.
+* **Lean checked.** The [lowest energy](docs/NegativeEnergy.md#what-lean-establishes-for-every-triangle) is negative and attained at a finite time. For every energy strictly between that value and zero, at least one launch arrives earlier and another arrives later. [Time bounds](ThreeBody/TimeWindow.lean#L59) · [Minimum](ThreeBody/EnergyFloor.lean#L38) · [Two launches](ThreeBody/DirectRange.lean#L50)
+* **Draft.** For any starting triangle, a [test using its size, masses and energy](docs/drafts/negative_count.md) would identify a range of negative energies with exactly two direct launches.
 * **Draft.** Two [geometric tests](docs/drafts/direct_fold.md#the-count-and-two-geometric-tests) would give the full number of direct launches at each energy for a wider set of examples, including triangles with unequal sides and unequal masses.
 * **Reproduced calculation.** At energy −9.575, the [triangle with masses 8, 9 and 10](docs/NegativeEnergy.md#one-triangle-two-arrival-times) reaches collapse at about 0.979 or 1.034. At energy −9.579469011004 both launches start by shrinking and arrive less than a millionth of a time unit apart.
 * **Draft with arithmetic checks.** A [deadline test](docs/drafts/prompt_collapse.md) would exclude additional routes through earlier lineups or two-body collisions for a specific range of starting configurations. The [checks](checks/README.md#negative-energy) test the bounds used in the argument.
@@ -299,7 +303,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal). Each derivative measures how quickly the previous measurement is changing.
 
 * **Lean checked.** For direct collapse, the [first two right derivatives](docs/Measurements.md) determine the initial rate of shrinkage and energy. With the masses, triangle and center motion fixed, at most one direct launch fits both readings. [`Trace.first`](ThreeBody/MomentTrace.lean#L25) · [`Trace.second`](ThreeBody/MomentTrace.lean#L31) · [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L74)
-* **Lean checked.** The first derivative alone determines one direct launch if it is zero or negative. The second derivative alone determines one above a threshold, including equality. Just below the threshold at least two launches share the second derivative. [`Trace.by_slope`](ThreeBody/TraceLaunch.lean#L51) · [`Trace.by_curvature`](ThreeBody/TraceLaunch.lean#L56) · [`Trace.below_threshold`](ThreeBody/TraceLaunch.lean#L64)
+* **Lean checked.** The first derivative alone determines one direct launch if it is zero or negative. The second derivative alone determines one above a threshold, including equality. Between the lowest possible second derivative and that threshold, at least two launches share the reading. [`Trace.by_slope`](ThreeBody/TraceLaunch.lean#L51) · [`Trace.by_curvature`](ThreeBody/TraceLaunch.lean#L56) · [`Trace.curvature_range`](ThreeBody/CurvatureRange.lean#L20) · [`Trace.ambiguous`](ThreeBody/CurvatureRange.lean#L27)
 * **Reported calculation.** Reproducing the known figure-eight orbit tested the numerical method. Exact determinant calculations then tested whether changes in size distinguish nearby states.
 * **Draft.** With conserved quantities fixed, derivatives through order four in the plane or six in space would distinguish nearby states at regular points after removing symmetries.
 * **Draft.** For motions that keep their shape, four measurements of size and its derivatives would identify the possible states at fixed energy and angular momentum, including circular motion. Separate work treats nearby symmetric states where a linear test fails.

@@ -4,7 +4,7 @@
 
 Two predictions sound similar. Where is the third body at noon? Did it enter a particular region at any time before noon? A fast pair can complete many turns between observations. The second question can depend on every one of them.
 
-**These are proposed mathematical results.** They use explicit bounds on the inputs, a specified model for the measurement errors and a stated accuracy. The probability arguments still need independent review.
+**Lean checks parts of the 36-observation example.** The wider results remain drafts. They use explicit bounds on the inputs, a specified model for the measurement errors and a stated accuracy. The probability arguments still need independent review.
 
 ## How much can a small error matter?
 
@@ -19,6 +19,15 @@ Take the starting velocities that lead to a triple collision at a known time. Ch
 A [three-body experiment](drafts/clock_experiment.md) uses a tight pair as a clock. Small differences in its initial speed change how many turns it makes. At 36 observation times a position test rules out some of the possible starting speeds. The nine surviving ranges correspond to nine ways to satisfy a logic problem with five yes-or-no decisions.
 
 The [program](../checks/README.md#the-observation-clock) checks the phase comparisons and separately tries all 32 answers to the logic problem. Both calculations recover the same nine answers. A direct integration checks only the start of the motion. The argument for all later turns uses estimates on the changing orbit. The example starts with extreme length and speed scales. It does not establish the general complexity claim below.
+
+### Which steps are checked in Lean?
+
+1. **Nine possible answers.** There are 15,015 candidate intervals. One observation restricts the starting speed to those intervals. The remaining 35 test remainders after division by small integers. [Lean proves](../ThreeBody/ClockCount.lean) that precisely nine integers pass these tests. Their five remainders give precisely the nine solutions of the written formula.
+2. **Whole intervals.** The [phase calculation](../ThreeBody/ProbeSeparation.lean#L79) covers each candidate interval, including shifts away from its center. The [distance calculation](../ThreeBody/ProbeGeometry.lean) translates turns around a circle into distance from a target.
+3. **Measurement errors.** Suppose every measured distance in the scaled coordinates differs from its reference value by at most $10^{-30}$, and the first test radius differs from its ideal value by at most that much. Lean [places the passing set between two collections of intervals](../ThreeBody/ProbeEvents.lean#L56). For a uniform starting value on the specified interval the [resulting probability](../ThreeBody/ProbeProbability.lean#L23) lies strictly between $3.5413688179009\times10^{-16}$ and $3.5413688179032\times10^{-16}$.
+4. **Recovering nine.** Enclose this probability between two binary fractions, multiply by $15015^4/2$ and round to the nearest integer. [Lean proves the exact precision cutoff](../ThreeBody/ProbeProbability.lean#L89) for this rule. At 56 fractional bits the two enclosing fractions are $25/2^{56}$ and $26/2^{56}$. Every value between them gives nine. At 55 or fewer fractional bits no such guarantee is possible. Other ways to encode or infer the answer may have different requirements.
+
+The [physical error estimate](drafts/clock_experiment.md) still needs review. The checks use rational arithmetic for the estimates and integrate only the first part of the physical motion. Lean does not yet derive the full error bounds from Newton's equations.
 
 ## How much work does a probability take?
 

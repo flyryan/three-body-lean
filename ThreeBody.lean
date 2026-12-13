@@ -10,3 +10,6 @@ public import ThreeBody.ReadingErrors
 public import ThreeBody.SevenCube
 public import ThreeBody.LowTriangle
 public import ThreeBody.JoinedPassages
+public import ThreeBody.ShortBranch
+public import ThreeBody.CurvatureRange
+public import ThreeBody.ProbeProbability

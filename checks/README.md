@@ -85,7 +85,7 @@ The [periodic motion guide](../docs/PeriodicMotion.md) separates these calculati
 python checks/research/verify_observation_clock.py
 ```
 
-The [experiment](../docs/drafts/clock_experiment.md) combines 36 observation times into a question about ever visiting a region. The program should report 194,677 phase comparisons, nine assignments out of 32, and 64 formula controls. It also checks a single observation with two different initial distributions. Two separate step sizes test the beginning of the orbit in Cartesian coordinates. The later phase estimates use the written argument.
+The [experiment](../docs/drafts/clock_experiment.md) combines 36 observation times into a question about ever visiting a region. The program should report 194,677 phase comparisons, nine assignments out of 32, and 64 formula controls. It checks that the schedule, interval lengths and distance tolerances match the [Lean inputs](../docs/Uncertainty.md#which-steps-are-checked-in-lean). For this example the decoder succeeds with 56 fractional bits and rejects precisions from 1 to 55. It also checks a single observation with two different initial distributions. Two separate step sizes test the beginning of the orbit in Cartesian coordinates. The later phase estimates use the written argument.
 
 ## Checking prescribed lineups
 

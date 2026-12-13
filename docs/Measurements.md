@@ -18,10 +18,12 @@ The [moment of inertia](../ThreeBody/MomentTrace.lean#L19) $I$ measures the mass
 | --- | --- |
 | $I'(0)$ is given and is zero or negative | [Exactly one launch and time](../ThreeBody/TraceLaunch.lean#L51) |
 | $I''(0)$ is given and is at least $2U_0$ | [Exactly one launch and time](../ThreeBody/TraceLaunch.lean#L56) |
-| $I''(0)$ is just below $2U_0$ | [At least two launches with different velocities and times](../ThreeBody/TraceLaunch.lean#L64) |
+| $I''(0)$ is below $4E_*+2U_0$ | [No direct launch](../ThreeBody/CurvatureRange.lean#L20) |
+| $I''(0)=4E_*+2U_0$ | [At least one launch](../ThreeBody/CurvatureRange.lean#L20) |
+| $4E_*+2U_0<I''(0)<2U_0$ | [At least two launches with different velocities and times](../ThreeBody/CurvatureRange.lean#L27) |
 | Both readings are given, with no sign restrictions | [At most one launch and time](../ThreeBody/MomentTrace.lean#L74) |
 
-Here $U_0$ is the magnitude of the initial gravitational potential energy. It is positive and can be computed from the starting positions and masses. “Just below” means that for **every** starting triangle there is a nonempty open interval immediately below the threshold where the conclusion holds. The theorem gives no common width for those intervals.
+Here $U_0$ is the magnitude of the initial gravitational potential energy and $E_*$ is the [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Both depend on the masses, gravity and starting triangle. The lower threshold [changes continuously](../ThreeBody/CurvatureRange.lean#L17) as the triangle changes.
 
 ### Why two readings can suffice
 

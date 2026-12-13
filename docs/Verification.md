@@ -47,6 +47,8 @@ Axiom checks cannot tell whether the statement being proved is the one a mathema
 
 The [collapse diagram](ProofIndex.md#8-the-change-from-three-launches-to-one) has three main inputs. Read [the physical correspondence](../ThreeBody/LaunchCount.lean#L31), [analytic bounds](../ThreeBody/HeightWindow.lean) and [sample assumptions](../ThreeBody/ThreeReadings.lean) before the conclusion. The [periodic motion proof](ProofIndex.md#9-repeated-crossings-and-joining-passages) separates the unconditional statement about words from the conditional existence of matched passages.
 
+For the [observation experiment](Uncertainty.md#a-worked-example), read [the error assumptions](../ThreeBody/ProbeEvents.lean#L80) before [the probability bound](../ThreeBody/ProbeProbability.lean#L23). The count of nine in the arithmetic model and [the rounding threshold](../ThreeBody/ProbeProbability.lean#L89) can be checked independently of the Newtonian estimates.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.
@@ -87,6 +89,8 @@ Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the 
 | Continuous dependence | [EndpointSpeeds](../ThreeBody/EndpointSpeeds.lean), [LaunchLimit](../ThreeBody/LaunchLimit.lean), [FlightGraph](../ThreeBody/FlightGraph.lean) |
 | Energy and dilation at short and long times | [LongSpeed](../ThreeBody/LongSpeed.lean), [DurationEstimates](../ThreeBody/DurationEstimates.lean) |
 | Unique nonnegative prescriptions and multiple negative-energy launches | [InverseLaunch](../ThreeBody/InverseLaunch.lean) |
+
+For the full range of energies, follow the [uniform bound on time](../ThreeBody/TimeWindow.lean#L59), [joint continuity](../ThreeBody/DirectEnergy.lean#L63), [existence and continuity of the minimum](../ThreeBody/EnergyFloor.lean) and [physical velocities at a given energy](../ThreeBody/DirectRange.lean). The [second derivative test](../ThreeBody/CurvatureRange.lean) gives the corresponding measurement thresholds.
 
 ## Inspecting tests on starting velocities
 

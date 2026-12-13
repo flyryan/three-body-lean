@@ -14,7 +14,9 @@ A triangle has several ways to change shape, even while its overall size shrinks
 | Energy, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/PhysicalLaunch.lean#L51) |
 | Inward dilation, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/PhysicalLaunch.lean#L58) |
 | Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/LaunchReadings.lean#L52) |
-| Energy in a triangle-dependent interval immediately below zero | [At least two sets of velocities with different times](../ThreeBody/PhysicalLaunch.lean#L66) |
+| Energy below the minimum for this triangle | [No direct launch](../ThreeBody/DirectRange.lean#L59) |
+| Energy at the minimum | [At least one direct launch](../ThreeBody/EnergyFloor.lean#L38) |
+| Energy strictly between the minimum and zero | [At least two launches with different times](../ThreeBody/DirectRange.lean#L50) |
 
 The **inward dilation** measures how fast the system’s mass-weighted squared size $I$ is decreasing. In the direction of collapse it is $-I'/2$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.
 
@@ -26,7 +28,7 @@ The [measurement argument](Measurements.md#two-derivatives-at-the-start-of-a-dir
 
 ## Why negative energy needs care
 
-**Lean checked.** For every starting triangle there is some $e_0<0$ such that **every** energy between $e_0$ and zero admits at least two different direct launches. The theorem leaves open how many additional launches might exist. It gives no explicit value for $e_0$.
+**Lean checked.** For each starting triangle there is a [lowest possible energy](../ThreeBody/DirectRange.lean#L59) for direct collapse. This number is negative. It [varies continuously](../ThreeBody/EnergyFloor.lean#L69) with the initial positions for fixed masses and gravity. The theorem leaves open whether more than one launch reaches the minimum and whether more than two can have any given energy between there and zero.
 
 **Separate calculation.** For masses 17, 26 and 41 with $G=1/378$, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
 
@@ -141,6 +143,18 @@ $$
 For large $T$ this forces the energy close to $-V(P(T))<0$, contradicting the approach to zero. Thus one can find arbitrarily long trips with $d(T)<0$. Since $d(T)-e(T)T\ge0$, their energy is negative. See [`Schedule.small_negative`](../ThreeBody/DurationEstimates.lean#L114).
 
 Continuous variation from a short trip to a long one now gives every nonnegative value of either $e$ or $d$. The earlier inequalities give uniqueness. To see why two trips occur at a common negative energy, pick one duration $b$ with $e(b)<0$. Any target strictly between $e(b)$ and zero is reached once or more **before** $b$ and again **after** $b$, on the way back toward zero. The velocities must differ because [one launch cannot have two direct collision times](../ThreeBody/InverseLaunch.lean#L36).
+
+### Why there is a lowest energy
+
+Take a reference arc of duration one with action $W>0$. Fix any $a>0$ and a positive lower bound $i$ on initial squared size. Put $C=1+W/a$. The [comparison estimate](../ThreeBody/TimeWindow.lean#L25) gives a finite interval for every trip with $e(T)\le -a$ and $I\ge i$.
+
+$$
+\frac{i}{4CW}<T<2C^3.
+$$
+
+Choose one trip of negative energy and use that energy as $-a$. Every trip with lower energy lies inside this same interval. The [minimum on the closed interval](../ThreeBody/EnergyFloor.lean#L38) is therefore the global minimum. A nearby triangle still has squared size bounded below by a common positive number. This lets the [continuity argument](../ThreeBody/EnergyFloor.lean#L69) compare minima on a common interval. It does not require the time of the minimum to be unique.
+
+The [two-launch theorem](../ThreeBody/DirectRange.lean#L50) now applies to the entire interval strictly between that minimum and zero. One more comparison gives a useful test. If a trip at energy $e\le0$ and duration $T$ starts with inward dilation at least $-eT$, [every shorter direct trip has higher energy](../ThreeBody/ShortBranch.lean#L47).
 
 ## Scope of the formalization
 
