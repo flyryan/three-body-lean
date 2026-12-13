@@ -52,6 +52,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Lean, for direct motion.** The [equilateral case](RadialLaunches.md) has an exact test on the velocities and a complete count at every energy. A radial launch from any other triangle cannot lead to direct collapse.
 
+**Lean, for changing shapes.** In a direct fall the three sides become equal in proportion. A [bound on the rate of change](ShapeRate.md) can rule out proposed velocities even if the triangle is changing in the right direction.
+
 **Lean, with earlier lineups allowed.** Nonzero angular momentum rules out triple collision. At nonnegative energy the system must also [shrink fast enough](StartingData.md#tests-on-the-initial-state). For an equilateral start there is a complete test. In a [worked example](StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) the bodies meet at exactly one sixth of a time unit. Arbitrarily small changes can preserve zero angular momentum and initial shrinkage while preventing triple collision.
 
 **Calculation and partial Lean proof.** A [scalene example](StartingData.md#why-the-printed-digits-matter) at positive energy has three reported launches. One reaches collision directly and the others pass through a lineup first. Lean proves the direct count and rules out the printed six-decimal approximations as exact inputs. The two additional launches and the full count of three still need independent verification.

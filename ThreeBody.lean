@@ -15,3 +15,5 @@ public import ThreeBody.CurvatureRange
 public import ThreeBody.ProbeProbability
 public import ThreeBody.UnequalLaunch
 public import ThreeBody.UnitNegative
+public import ThreeBody.ShapeLimit
+public import ThreeBody.SlowTriangle

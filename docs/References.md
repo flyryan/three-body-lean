@@ -34,6 +34,10 @@ Richard Moeckel and Richard Montgomery, [*Realizing all reduced syzygy sequences
 
 [Question 4 on page 17](https://arxiv.org/pdf/1412.2263#page=17) asks whether the extra repetitions can be avoided. The [lineup drafts](LineupSequences.md) propose a construction at small **nonzero** angular momentum. The [two numerical examples](drafts/exact_words_check.md) make very close approaches to triple collision, leaving the second part of Question 4 about staying far from it unresolved. The zero-angular-momentum problem is also separate. Both proposed arguments need independent review.
 
+## Triangle shape during collapse
+
+Richard Montgomery’s [syzygy theorem](https://people.ucsc.edu/~rmont/papers/noSyzygies.pdf) uses normalized height. Moeckel, Montgomery and Venturelli compare two height conventions on [page 16](https://arxiv.org/pdf/1109.1089#page=16) and give a monotonicity result in [Proposition 8](https://arxiv.org/pdf/1109.1089#page=21) for the negative-energy problem. The [shape comparison](ShapeRate.md) uses squared area and side lengths, gives a necessary velocity inequality, and bounds the change between two instants before direct collapse at any energy.
+
 ## A distinct initial condition
 
 Starting from rest at an ordinary triangle is called a brake orbit. It has negative energy. See R. Moeckel, R. Montgomery and A. Venturelli, [*From Brake to Syzygy*](https://arxiv.org/abs/1109.1089), and the 2026 preprint by M. Link, L. Osburg, M. Scholz and M. Quaschner, [*Dropping Three Bodies*](https://arxiv.org/abs/2611.41774). Their starting conditions matter when comparing claims about first alignment.

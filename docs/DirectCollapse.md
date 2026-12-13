@@ -4,6 +4,8 @@
 
 Fix the three masses, the position of each body and the velocity of the center of mass. Start with a triangle. A **direct collapse** is a motion in which the three bodies meet at one point without ever lining up earlier. The triangle can grow before it shrinks. A collision of just two bodies on the way would rule out a direct collapse.
 
+All direct falls [approach an equilateral shape](ShapeRate.md#how-the-bound-controls-the-entire-fall). The speed of that approach gives a [test on proposed velocities](ShapeRate.md#calculating-the-test-from-one-observation) even if the masses and all three side lengths differ.
+
 ## What determines the launch?
 
 A triangle has several ways to change shape, even while its overall size shrinks at a known rate. It might seem that knowing just a few numbers about the motion would leave many ways to aim it at total collision. The requirement that the triangle never flatten on the way puts a strong constraint on the velocities.

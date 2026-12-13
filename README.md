@@ -8,7 +8,7 @@ If you choose an energy instead of a time, **two different launches can work**. 
 
 Now start with the velocities. Will the three bodies ever meet? For an equilateral triangle there’s an [exact test for direct collapse at every energy](docs/RadialLaunches.md). At zero or positive energy the [test also covers earlier lineups](docs/StartingData.md). A test for arbitrary starting positions and velocities remains open here.
 
-The [proof index](docs/ProofIndex.md) links all 548 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 645 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -39,7 +39,7 @@ Start with an **equilateral triangle**. For direct collapse, every pair must mov
 * At **negative energy**, the sides can shrink, stay momentarily at rest or grow. In the [worked example](docs/RadialLaunches.md), reversing the velocities makes the trip about ten times longer. [Test and proof](ThreeBody/RadialDecision.lean#L73) · [Exact times](ThreeBody/UnitNegative.lean#L95)
 * At **zero or positive energy**, the sides must shrink. Here the test also decides whether a collision can occur with earlier lineups allowed. [Test and proof](ThreeBody/Equilateral.lean#L84)
 
-If the triangle has **unequal sides** and the bodies start at rest relative to one another, [direct collapse is impossible](ThreeBody/RadialDecision.lean#L59). A collision after a lineup is a separate question.
+For **any triangle with unequal sides**, a direct collapse requires the shape to become more equilateral. [Lean bounds how fast it must change](docs/ShapeRate.md). In the 17–26–41 example, a third proposed launch has the right energy and zero angular momentum. All three sides are shrinking. The shape improves too slowly, so [that launch cannot work](ThreeBody/SlowTriangle.lean#L94) without a lineup first.
 
 For example, masses 1, 2 and 5 at the corners of a triangle with all sides of length one [meet at exactly one sixth of a time unit](docs/StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) with the specified velocities. An arbitrarily small change can prevent the collision even when the system is still shrinking and has zero angular momentum. [`UnitTriangle.exact_launch`](ThreeBody/UnitTriangle.lean#L97) · [`UnitTriangle.perturbed`](ThreeBody/UnitTriangle.lean#L72)
 
@@ -111,7 +111,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **209 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **548 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **226 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **645 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 The [calculation guide](checks/README.md) lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
 
@@ -174,6 +174,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 
 * **Lean checked.** Newton’s three accelerations give the reduced force used in the proof. Every reduced direct solution can be converted back to a physical one. [`Masses.project_accel`](ThreeBody/PhysicalForces.lean#L72) · [`Flight.lift`](ThreeBody/RestoreFall.lean#L46)
 * **Lean checked.** The velocity at launch is the right-hand derivative of position. The formula for the rate of shrinkage agrees with the derivative of the mass-weighted squared size. [`Fall.starting_velocity`](ThreeBody/LaunchReadings.lean#L22) · [`Fall.starting_dilation`](ThreeBody/LaunchReadings.lean#L31)
+* **Lean checked.** A triangle in direct collapse [approaches an equilateral shape](ThreeBody/ShapeLimit.lean#L89), regardless of the masses or energy. A [bound between any two times](ThreeBody/ShapeDecay.lean#L84) measures its progress. [Proof and example](docs/ShapeRate.md)
+* **Lean checked.** [Releasing the bodies from relative rest](ThreeBody/RadialDecision.lean#L59) gives direct collapse exactly when all three sides are equal.
 * **Lean checked.** A direct motion has zero angular momentum. Its energy is constant even though its speed need not stay bounded as it approaches collision. [`Flight.still`](ThreeBody/FlightInitial.lean#L120) · [`Flight.hr`](ThreeBody/Flight.lean#L63)
 * **Lean checked.** For a fixed starting triangle, very short trips require large positive energy. There are arbitrarily long trips that begin by expanding, with negative energies as close to zero as desired. [`Schedule.large_for_short`](ThreeBody/DurationEstimates.lean#L62) · [`Schedule.small_negative`](ThreeBody/DurationEstimates.lean#L114)
 * **Lean checked.** The comparison works for all direct solutions in the stated class, including those that initially expand. A velocity that works cannot give two different direct collision times. [`Flight.velocity_unique`](ThreeBody/FlightCompare.lean#L99) · [`DirectLaunch.time_injective`](ThreeBody/InverseLaunch.lean#L36)
@@ -361,6 +363,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 <details>
 <summary><strong>What can a computer decide from the starting data?</strong> · Lean test for exact inputs, other cases in draft</summary>
 
+* **Lean checked.** The [sign](ThreeBody/ShapeGain.lean#L59) and [speed](ThreeBody/ShapeLaunch.lean#L62) of the initial shape change can rule out direct collapse. In a [worked example](ThreeBody/SlowTriangle.lean#L118) the speed test excludes one proposed launch even though two others work.
 * **Lean checked.** For [radial velocities on any triangle](ThreeBody/RadialDecision.lean#L44), and for [any velocities on an equilateral triangle](ThreeBody/RadialDecision.lean#L73), a direct collapse test works at every energy.
 * **Lean checked.** For equilateral starts at nonnegative energy the [test](docs/StartingData.md#tests-on-the-initial-state) uses only the supplied positions and velocities. It requires exact equality. [`Sundman.equilateral_test`](ThreeBody/Equilateral.lean#L84)
 * **Reported calculation.** A separate test for exact fractional inputs returns collapse, no collapse or undecided.

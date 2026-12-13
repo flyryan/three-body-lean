@@ -25,6 +25,10 @@ For a closer pair of arrivals, place masses 8, 9 and 10 at $`(0,0,0)`$, $`(1,0,0
 
 **What the calculation checks.** The [example checker](../checks/research/verify_direct_fold.py) uses separate intervals for each time, checks the energy bounds and compares the velocities. The calculations rely on the [mathematical argument for the enclosures](drafts/collapse_action.md). A printed decimal velocity can miss the collision entirely, as the [rounding example](StartingData.md) illustrates.
 
+## A third launch at the same energy
+
+In the 17–26–41 example, consider a different way to aim the bodies. All three sides start to shrink. The energy is still −35/8 and the angular momentum is zero. The [shape changes too slowly](ShapeRate.md#a-launch-that-fails-the-test) for a direct collapse. Lean proves this from the initial velocities alone and [distinguishes that launch from both that work](../ThreeBody/SlowTriangle.lean#L118).
+
 ## What Lean establishes for every triangle
 
 At any prescribed positive time [exactly one direct launch](../ThreeBody/PhysicalLaunch.lean#L22) reaches collapse. We can therefore ask what energy that launch has as we vary the time.

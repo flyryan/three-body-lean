@@ -108,6 +108,8 @@ Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions 
 | Time bounds and the exact zero-energy case | [CollapseClock](../ThreeBody/CollapseClock.lean), [ParabolicClock](../ThreeBody/ParabolicClock.lean) |
 | Examples with rounded inputs, exact velocities and independent perturbations | [SevenVelocity](../ThreeBody/SevenVelocity.lean), [Scalene](../ThreeBody/Scalene.lean), [UnitTriangle](../ThreeBody/UnitTriangle.lean), [SevenNeighborhood](../ThreeBody/SevenNeighborhood.lean) |
 
+For a changing triangle, [start with the shape test](ShapeRate.md). Check the [change of coordinates](../ThreeBody/ShapeGain.lean#L48), [sign](../ThreeBody/RoundFall.lean#L66), [velocity bound](../ThreeBody/ShapeLaunch.lean#L62), [comparison at two times](../ThreeBody/ShapeDecay.lean#L84) and [limiting shape](../ThreeBody/ShapeLimit.lean#L97). The [unequal-mass example](../ThreeBody/SlowTriangle.lean#L94) gives exact inputs where the sign is right and the speed is too low.
+
 ## Checking the seven-pass calculation
 
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.

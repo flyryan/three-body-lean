@@ -8,6 +8,8 @@ Give the three bodies positions and velocities. Can we tell whether they will ev
 
 **If there is no earlier lineup**, the [equilateral test covers negative energy too](RadialLaunches.md). The bodies can start at relative rest or even move apart, provided that all relative velocities are proportional to the corresponding sides with the same multiplier. On a triangle with unequal sides, any such launch rules out direct collapse.
 
+For **any triangle with unequal sides**, you can [measure the rate of shape change](ShapeRate.md) using just the starting data. During a direct collapse the triangle must become more equilateral, and it must do so fast enough. A launch can fail that test with all three pair distances decreasing and zero angular momentum.
+
 For more general starting data the checks below can rule out many launches. Passing them can leave the answer open. A separate [existence and uniqueness theorem](DirectCollapse.md) counts launches when there is no earlier lineup.
 
 ## A collision at exactly one sixth of a time unit

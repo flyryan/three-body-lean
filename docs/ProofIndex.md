@@ -157,9 +157,21 @@ The [guide](RadialLaunches.md) gives the test and a worked example. All masses c
 | How many direct launches fit? | [Every energy](../ThreeBody/LaunchCounts.lean#L43), [every second derivative](../ThreeBody/LaunchCounts.lean#L80), [other triangles at the reference energy](../ThreeBody/StrictSize.lean#L94) |
 | What are the velocities and times? | [Signed rates](../ThreeBody/RadialFormula.lean#L67), [relative rest](../ThreeBody/UnitNegative.lean#L82), [inward](../ThreeBody/UnitNegative.lean#L95), [outward](../ThreeBody/UnitNegative.lean#L103) |
 
+## 13. Shape change during direct collapse
+
+The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates and works through an exact example.
+
+| Question | Lean |
+| --- | --- |
+| What does a single observation tell us? | [Normalized area](../ThreeBody/TriangleScore.lean#L22), [side readings](../ThreeBody/ScoreDerivative.lean#L21), [necessary sign](../ThreeBody/ShapeGain.lean#L59) |
+| What happens along a direct fall? | [Right derivative](../ThreeBody/RoundFall.lean#L59), [monotonicity](../ThreeBody/RoundFall.lean#L77), [strict improvement](../ThreeBody/RoundFall.lean#L89) |
+| How fast must the shape change? | [Force bound](../ThreeBody/PhysicalShapeForce.lean#L73), [singular end](../ThreeBody/ShapeComparisonRate.lean#L45), [general energy](../ThreeBody/ShapeLaunch.lean#L62), [nonpositive energy](../ThreeBody/ShapeLaunch.lean#L69) |
+| Can we bound the shape later on? | [Sufficient exponent](../ThreeBody/ShapeExponent.lean#L16), [power bound](../ThreeBody/ShapeDecay.lean#L84), [side ratios](../ThreeBody/ShapeLimit.lean#L89), [disk coordinates](../ThreeBody/ShapeLimit.lean#L97) |
+| Does speed add anything to the sign test? | [Exact excess](../ThreeBody/SlowTriangle.lean#L69), [rejected launch](../ThreeBody/SlowTriangle.lean#L94), [all sides shorten](../ThreeBody/SlowTriangle.lean#L107), [two valid alternatives](../ThreeBody/SlowTriangle.lean#L118) |
+
 ## Complete axiom audit
 
-These 548 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 645 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -918,3 +930,112 @@ These 548 declarations are grouped by their role in the proofs. The [verificatio
 * [`UnitTriangle.from_rest`](../ThreeBody/UnitNegative.lean#L82)
 * [`UnitTriangle.inwards`](../ThreeBody/UnitNegative.lean#L95)
 * [`UnitTriangle.outwards`](../ThreeBody/UnitNegative.lean#L103)
+
+### A shape test in the starting positions and velocities
+
+* [`Round.mix_self`](../ThreeBody/ShapeForms.lean#L33)
+* [`Round.mix_change`](../ThreeBody/ShapeForms.lean#L37)
+* [`Round.gram_change`](../ThreeBody/ShapeForms.lean#L42)
+* [`Round.variation_change`](../ThreeBody/ShapeForms.lean#L51)
+* [`Round.numerator_change`](../ThreeBody/ShapeForms.lean#L64)
+* [`Round.numerator_tensor`](../ThreeBody/ShapeForms.lean#L72)
+* [`Round.half_eq`](../ThreeBody/TriangleScore.lean#L26)
+* [`Round.half_pos`](../ThreeBody/TriangleScore.lean#L32)
+* [`Round.det_pos`](../ThreeBody/TriangleScore.lean#L36)
+* [`Round.score_eq`](../ThreeBody/TriangleScore.lean#L38)
+* [`Round.score_range`](../ThreeBody/TriangleScore.lean#L50)
+* [`Round.perfect`](../ThreeBody/TriangleScore.lean#L56)
+* [`Round.model_eq`](../ThreeBody/TriangleScore.lean#L70)
+* [`Round.model_factor`](../ThreeBody/TriangleScore.lean#L79)
+* [`Gaps.shape_y`](../ThreeBody/ShapeGain.lean#L20)
+* [`Gaps.shape_sides`](../ThreeBody/ShapeGain.lean#L26)
+* [`Gaps.shape_jet`](../ThreeBody/ShapeGain.lean#L32)
+* [`Gaps.gain_eq`](../ThreeBody/ShapeGain.lean#L38)
+* [`Flight.gain_eq`](../ThreeBody/ShapeGain.lean#L48)
+* [`Collapse.shape_test`](../ThreeBody/ShapeGain.lean#L59)
+* [`Round.gain_distances`](../ThreeBody/ScoreDerivative.lean#L21)
+* [`Round.gain_radial`](../ThreeBody/ScoreDerivative.lean#L36)
+* [`Round.det_half`](../ThreeBody/ScoreDerivative.lean#L41)
+* [`Round.score_deriv`](../ThreeBody/ScoreDerivative.lean#L61)
+* [`Collapse.gain_sign`](../ThreeBody/RoundFall.lean#L19)
+* [`Fall.tail`](../ThreeBody/RoundFall.lean#L31)
+* [`Fall.later`](../ThreeBody/RoundFall.lean#L55)
+* [`Fall.score_slope`](../ThreeBody/RoundFall.lean#L59)
+* [`Fall.score_sign`](../ThreeBody/RoundFall.lean#L66)
+* [`Fall.score_mono`](../ThreeBody/RoundFall.lean#L77)
+* [`Fall.score_strict`](../ThreeBody/RoundFall.lean#L89)
+
+### How quickly must the triangle change shape?
+
+* [`Round.pair_bound`](../ThreeBody/ShapeForce.lean#L14)
+* [`Round.pair_sum`](../ThreeBody/ShapeForce.lean#L32)
+* [`Round.combine`](../ThreeBody/ShapeForce.lean#L38)
+* [`Round.force_bound`](../ThreeBody/ShapeForce.lean#L66)
+* [`Gaps.term`](../ThreeBody/PhysicalShapeForce.lean#L18)
+* [`Gaps.quadratic`](../ThreeBody/PhysicalShapeForce.lean#L25)
+* [`Gaps.force_reference`](../ThreeBody/PhysicalShapeForce.lean#L35)
+* [`Masses.light_pos`](../ThreeBody/PhysicalShapeForce.lean#L54)
+* [`Masses.factor_pos`](../ThreeBody/PhysicalShapeForce.lean#L59)
+* [`Masses.light_le`](../ThreeBody/PhysicalShapeForce.lean#L61)
+* [`Masses.factor_eq`](../ThreeBody/PhysicalShapeForce.lean#L66)
+* [`Masses.force_spread`](../ThreeBody/PhysicalShapeForce.lean#L73)
+* [`Masses.shape_rate_eq`](../ThreeBody/ShapePressure.lean#L25)
+* [`Masses.small`](../ThreeBody/ShapePressure.lean#L32)
+* [`Masses.large`](../ThreeBody/ShapePressure.lean#L42)
+* [`Flight.shape_rate`](../ThreeBody/ShapePressure.lean#L66)
+* [`Flight.drift_force`](../ThreeBody/ShapePressure.lean#L83)
+* [`Round.open_barrier`](../ThreeBody/ShapeBarrier.lean#L15)
+* [`Round.barrier_rate`](../ThreeBody/ShapeBarrier.lean#L47)
+* [`Masses.scale_ge`](../ThreeBody/ShapeEnergy.lean#L21)
+* [`Masses.scale_bound`](../ThreeBody/ShapeEnergy.lean#L24)
+* [`Masses.scale_one`](../ThreeBody/ShapeEnergy.lean#L29)
+* [`Flight.size_le_start`](../ThreeBody/ShapeEnergy.lean#L39)
+* [`Flight.radial_limit`](../ThreeBody/ShapeEnergy.lean#L49)
+* [`Round.ref_pos`](../ThreeBody/RateInputs.lean#L17)
+* [`Collapse.pressure`](../ThreeBody/RateInputs.lean#L23)
+* [`Flight.drift_estimate_physical`](../ThreeBody/RateInputs.lean#L39)
+* [`Flight.drift_rule`](../ThreeBody/RateInputs.lean#L50)
+* [`Fall.missing_deriv`](../ThreeBody/ShapeComparisonRate.lean#L24)
+* [`Fall.missing_end`](../ThreeBody/ShapeComparisonRate.lean#L32)
+* [`Fall.scalar_readings`](../ThreeBody/ShapeComparisonRate.lean#L38)
+* [`Fall.rate_lower`](../ThreeBody/ShapeComparisonRate.lean#L45)
+* [`Flight.drift_limit`](../ThreeBody/ShapeLaunch.lean#L17)
+* [`Fall.shape_bound`](../ThreeBody/ShapeLaunch.lean#L24)
+* [`Collapse.quantitative`](../ThreeBody/ShapeLaunch.lean#L62)
+* [`Collapse.shape_speed`](../ThreeBody/ShapeLaunch.lean#L69)
+
+### A power bound and the limiting shape at collision
+
+* [`Masses.exponent_exists`](../ThreeBody/ShapeExponent.lean#L19)
+* [`Masses.exponent.pos`](../ThreeBody/ShapeExponent.lean#L23)
+* [`Collapse.shape_differential`](../ThreeBody/ShapeExponent.lean#L29)
+* [`Round.dev_nonneg`](../ThreeBody/ShapeExponent.lean#L65)
+* [`Round.dev_eq_zero`](../ThreeBody/ShapeExponent.lean#L68)
+* [`Round.quotient_step`](../ThreeBody/ShapeDecay.lean#L17)
+* [`Fall.ratio_step`](../ThreeBody/ShapeDecay.lean#L46)
+* [`Fall.ratio_mono`](../ThreeBody/ShapeDecay.lean#L59)
+* [`Fall.shape_decay`](../ThreeBody/ShapeDecay.lean#L84)
+* [`Round.side_error`](../ThreeBody/ShapeLimit.lean#L20)
+* [`Fall.zero_size`](../ThreeBody/ShapeLimit.lean#L41)
+* [`Fall.deviation_limit`](../ThreeBody/ShapeLimit.lean#L48)
+* [`Fall.round_limit`](../ThreeBody/ShapeLimit.lean#L65)
+* [`Fall.ratio_limit`](../ThreeBody/ShapeLimit.lean#L74)
+* [`Fall.side_limits`](../ThreeBody/ShapeLimit.lean#L89)
+* [`Fall.shape_limit`](../ThreeBody/ShapeLimit.lean#L97)
+
+### A launch that approaches the right shape too slowly
+
+* [`Unequal.sides_close`](../ThreeBody/SlowTriangle.lean#L23)
+* [`Unequal.slow_spin`](../ThreeBody/SlowTriangle.lean#L30)
+* [`Unequal.slow_inward`](../ThreeBody/SlowTriangle.lean#L35)
+* [`Unequal.slow_kinetic`](../ThreeBody/SlowTriangle.lean#L40)
+* [`Unequal.score_data`](../ThreeBody/SlowTriangle.lean#L46)
+* [`Unequal.slow_gain`](../ThreeBody/SlowTriangle.lean#L56)
+* [`Unequal.slow_reading`](../ThreeBody/SlowTriangle.lean#L63)
+* [`Unequal.shortfall`](../ThreeBody/SlowTriangle.lean#L69)
+* [`Unequal.too_slow`](../ThreeBody/SlowTriangle.lean#L76)
+* [`Unequal.multiplier_pos`](../ThreeBody/SlowTriangle.lean#L84)
+* [`Unequal.target`](../ThreeBody/SlowTriangle.lean#L89)
+* [`Unequal.exclusion_by_shape`](../ThreeBody/SlowTriangle.lean#L94)
+* [`Unequal.all_shortening`](../ThreeBody/SlowTriangle.lean#L107)
+* [`Unequal.alternatives`](../ThreeBody/SlowTriangle.lean#L118)
