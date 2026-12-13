@@ -85,6 +85,8 @@ The [first term](../ThreeBody/SpatialRead.lean#L20) comes from the given positio
 
 The first term on the right is zero for $`n=0,1`$. The brackets mean “take the coefficient of the indicated power.” The polynomial inside has degree at most $`10n`$. [Evaluation at the integers from 0 through 10n](../ThreeBody/SpaceFieldSamples.lean#L64) and rational interpolation recover that coefficient exactly. These evaluations use the known polynomial, so none requires a future observation.
 
+The [executable Lean calculation](Arithmetic.md) implements this recurrence. It stores the rows so they can be reused for different values of the argument.
+
 ### 4. Check the error at a physical time
 
 For rational endpoints $`-1<l<r<1`$, let $`q=\max(|l|,|r|)`$. Keep the first $`N`$ terms, ending with power $`N-1`$. The proof uses two allowances,

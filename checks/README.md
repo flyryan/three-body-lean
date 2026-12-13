@@ -95,6 +95,19 @@ Both commands print a summary. Add `--output report.json` to either to save the 
 
 [The proof guide](../docs/Series.md) relates the checks to the [exact examples](../ThreeBody/SpatialCaseProof.lean#L42). The two Python programs have finite budgets and run separately from Lean. The short times are useful for checking an exact impact. They do not measure the cost of predicting a distant event.
 
+## Computing coefficients in Lean
+
+After building the library and installing the Python dependencies above, run these commands from the repository root.
+
+```sh
+mkdir -p .local
+python checks/series/rational.py --seed > .local/rational.seed
+lake env lean --run RunSeries.lean --seed .local/rational.seed 8 > .local/rows.txt
+python checks/series/rational.py .local/rows.txt 8
+```
+
+The input has one line per example. Each line gives eight parameters and a starting row of 26 numbers as signed numerators and positive denominators. [Lean](../RunSeries.lean#L190) evaluates the field and computes nine rows per example, including the starting row. The [independent calculation](series/rational.py) checks **104 field entries, 936 series entries and 12 deliberate changes**. The [guide](../docs/Arithmetic.md) explains why the impact examples can use fractions throughout.
+
 ## Checking a rational forecast
 
 Build the Lean library with [the verification instructions](../docs/Verification.md#run-from-source) and use the Python environment above. From the root of the repository run

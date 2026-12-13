@@ -65,6 +65,10 @@ The [finite certificate](../ThreeBody/SpaceCertificate.lean#L50) involves ration
 
 The [three exact examples](../ThreeBody/SpatialCaseProof.lean#L42) prove contact and the change of center. The [separate Python checks](../checks/README.md#finding-positions-from-one-series) test arithmetic and the choice of brackets. The [guide](Series.md) explains which conclusions use the numerical runs.
 
+## Checking the coefficient generator
+
+Check the [meaning of the stored inputs](../ThreeBody/SpaceArithData.lean#L37) and the [statement about the resulting rows](../ThreeBody/SpaceArithTable.lean#L58). In [the version for fractions](../ThreeBody/SpaceArithRat.lean#L34) each entry is exactly equal to the corresponding real coefficient. The [independent calculation](../checks/README.md#computing-coefficients-in-lean) covers four starting states.
+
 ## Checking the rational search
 
 Read the [input error contract](../ThreeBody/SpaceSearch.lean#L29) and the [inequalities checked by the program](../ThreeBody/SpaceSearch.lean#L61). For a single successful answer, inspect the [assumptions on its finite data](../ThreeBody/SpaceSearchPacket.lean#L34) and the [proof for physical positions](../ThreeBody/SpatialPacket.lean#L29). For termination, inspect [the search at increasing precision](../ThreeBody/SpaceSearchStage.lean#L97) and [the equivalence with membership in the time interval](../ThreeBody/SpatialPacket.lean#L68).

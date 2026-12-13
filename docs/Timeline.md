@@ -51,6 +51,8 @@ I used the starting positions and velocities to [bound how much time passes on t
 
 I then [bounded the number of series terms](Plan.md) for a single position forecast from the same starting data. For the seven-pass input the step limit has 4,682 digits.
 
+I ran the [Lean coefficient generator](Arithmetic.md) on four starting states. I compared the fractions it returned with a separate calculation from the Hamiltonian. All 936 coefficients agreed exactly.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

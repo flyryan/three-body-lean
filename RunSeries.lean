@@ -1,3 +1,5 @@
+import ThreeBody.SpaceArithRat
+import ThreeBody.SpaceArithTable
 import ThreeBody.SpaceSearchBounded
 import ThreeBody.SpaceWeight
 
@@ -147,9 +149,59 @@ def weights : IO Unit := do
       let q := Samples.weight n j
       IO.println s!"{n} {j} {q.num} {q.den}"
 
+namespace RationalTest
+open ThreeBody.Space.Arithmetic
+
+
+def indices : Array Coord := Id.run do
+  let mut coords := #[]
+  for i in List.finRange 2 do
+    for j in List.finRange 3 do
+      for k in List.finRange 4 do
+        coords := coords.push (.inl (i,j,k))
+  return coords ++ #[.inr 0,.inr 1]
+
+structure Seed where
+  nums : Params ℚ
+  init : Coord → ℚ
+
+def readSeed (s : String) : IO Seed := do
+  let ns ← PacketTest.row s 68
+  let mut a := #[]
+  for i in [:34] do
+    a := a.push (← PacketTest.fraction ns i)
+  let p := a
+  return ⟨⟨p[0]!,p[1]!,p[2]!,p[3]!,p[4]!,p[5]!,p[6]!,p[7]!⟩,
+    fun i => p[8 + PacketTest.slot i]!⟩
+
+def cases (path : String) : IO (List Seed) := do
+  let data := (← IO.FS.readFile path).trimAscii.toString.splitOn "\n"
+  unless data.length == 4 do throw <| IO.userError "expected four 26-coordinate seeds"
+  unless indices.size == 26 && indices.toList.map PacketTest.slot == List.range 26 do
+    throw <| IO.userError "wrong coordinate order"
+  data.mapM readSeed
+
+def emitRow (v : Coord → ℚ) : IO Unit := do
+  let words := indices.toList.map fun i =>
+    let a := v i
+    s!"{a.num} {a.den}"
+  IO.println (String.intercalate " " words)
+
+def generate (path : String) (n : ℕ) : IO Unit := do
+  for a in ← cases path do
+    let f := vectorField rational a.nums (input a.init)
+    emitRow (output f)
+    let t := tabulate rational a.nums a.init n
+    for k in [:n+1] do emitRow (t.entry k)
+
+end RationalTest
+
 def main (args : List String) : IO Unit := do
+  if let ["--seed",path,degree] := args then
+    let some n := degree.toNat? | throw <| IO.userError "degree must be a natural number"
+    return ← RationalTest.generate path n
   if args == ["--weights"] then return ← weights
-  if args.isEmpty then throw <| IO.userError "supply packet paths or --weights"
+  if args.isEmpty then throw <| IO.userError "supply packet paths, --weights, or --seed file degree"
   for path in args do
     let batch ← PacketTest.read path
     replay batch

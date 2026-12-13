@@ -441,9 +441,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | How many complete series terms suffice? | [Counting both endpoints](../ThreeBody/SpatialTotalTerms.lean#L49) |
 | Does the proof apply to the seven-pass input? | [Nonzero velocity multipliers](../ThreeBody/SpatialSevenForecast.lean#L44) · [Original velocities at time 12](../ThreeBody/SpatialSevenForecast.lean#L53) |
 
+## 35. Computing the coefficients
+
+[Explanation](Arithmetic.md) · [All audited steps](AuditArithmetic.md) · [Exact comparison](../checks/README.md#computing-coefficients-in-lean)
+
+| Question | Lean proof |
+| --- | --- |
+| What must a number system guarantee? | [Four operations](../ThreeBody/SpaceArithData.lean#L21) · [Parameters](../ThreeBody/SpaceArithData.lean#L37) |
+| How are the equations evaluated? | [Field](../ThreeBody/SpaceArithField.lean#L86) · [Interpolated coefficient](../ThreeBody/SpaceArithNodes.lean#L38) |
+| Does the executable table match the formula? | [Stored coefficients](../ThreeBody/SpaceArithTable.lean#L58) · [Horner evaluation](../ThreeBody/SpaceArithTable.lean#L63) |
+| When can we change the representation? | [Four identities](../ThreeBody/SpaceArithMap.lean#L15) · [Before or after tabulation](../ThreeBody/SpaceArithTable.lean#L40) |
+| What if all the inputs are fractions? | [Exact arithmetic](../ThreeBody/SpaceArithRat.lean#L34) |
+
 ## Complete axiom audit
 
-These 5390 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5495 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -464,3 +476,4 @@ These 5390 declarations are grouped by their role in the proofs. The [verificati
 * [Following a flight with many short series](AuditSteps.md)
 * [A bound on the auxiliary clock from initial positions and velocities](AuditHorizon.md)
 * [A position search with a budget fixed by the starting data](AuditPlan.md)
+* [Computing the polynomial field and series coefficients in Lean](AuditArithmetic.md)

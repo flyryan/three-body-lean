@@ -22,7 +22,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 5390 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 5495 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -159,6 +159,8 @@ The [test](ThreeBody/SpaceCertificate.lean#L50) checks that the time lies betwee
 
 [Three exact examples in Lean](ThreeBody/SpatialCaseProof.lean#L42) cover all three possible colliding pairs. An [executable Lean search](docs/Search.md) takes approximate coefficients and finds positions just before, at and just after each impact. It chose 64 terms for each of the nine queries and checked the answer with fractions. A [separate interval calculation](checks/README.md#checking-a-rational-forecast) supplied the coefficients. These are short tests. Far from the starting point, one series can require an enormous number of terms.
 
+Lean can also [generate the coefficients](docs/Arithmetic.md). Starting with the transformed data at three impacts and one ordinary instant, the program calculated every coefficient through the eighth power. An independent calculation gave **the same fraction for all 936 entries**.
+
 ### 11. Can we keep the errors under control if we restart the calculation?
 
 **Lean checked** · [Explanation and graph](docs/Steps.md) · [Error after each step](ThreeBody/SpaceTightChain.lean#L41) · [Positions at a chosen time](ThreeBody/SpatialAdaptive.lean#L73) · [Reproduce the calculation](checks/README.md#moving-the-center)
@@ -223,7 +225,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1074 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5390 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1093 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5495 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -269,6 +271,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <summary><strong>Computing a whole path and bounding its cost</strong> · Lean proofs, numerical tests and draft bounds</summary>
 
 * **Lean checked.** A [series from ordinary starting data](docs/Series.md) gives the longest spatial flight. The [coefficient rule](ThreeBody/SpaceSeriesTerm.lean#L43) uses previously calculated terms. The [error test](ThreeBody/SpatialForecast.lean#L62) covers all physical times inside the flight, including a collision of any pair.
+* **Lean checked.** The [executable coefficient generator](ThreeBody/SpaceArithTable.lean#L58) implements the recurrence for any arithmetic that satisfies four conditions. [Exact fractions](ThreeBody/SpaceArithRat.lean#L34) are one example.
+* **Reproduced calculation.** The [exact comparison](checks/README.md#computing-coefficients-in-lean) covers 104 entries of the equations of motion and 936 series entries.
 * **Lean checked.** With the stated bounds on its inputs, the [rational search](docs/Search.md) finds an answer at a finite level exactly when the requested time lies inside the flight. The [record of a successful test](ThreeBody/SpaceSearchPacket.lean#L53) can be checked independently.
 * **Reproduced calculation.** In the [adaptive search](checks/README.md#checking-a-rational-forecast) all 12 times were found without reference intervals. The programs also checked 1,755 interpolation weights and rejected 72 deliberately spoiled tests.
 * **Lean checked.** A nonzero component of angular momentum gives a [lower bound on the size of the whole system](ThreeBody/SpatialHorizonFloor.lean#L43) over a chosen interval. A [bound on the solver’s clock](docs/Horizon.md) follows, with no information about the number or order of encounters.

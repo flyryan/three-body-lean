@@ -50,3 +50,5 @@ public import ThreeBody.SpaceTightCost
 public import ThreeBody.SpatialHours
 public import ThreeBody.SpatialTotalTerms
 public import ThreeBody.SpatialSevenForecast
+public import ThreeBody.SpaceArithTable
+public import ThreeBody.SpaceArithRat
