@@ -43,6 +43,10 @@ Run `python3 checks/verify_side_order.py` with Python 3.10 or newer. It uses sta
 
 Run `python3 checks/verify_expanding.py` with Python 3.10 or newer. This [moving example](../docs/MovingLineup.md) uses masses 3, 2 and 1. Two fourth-order Runge–Kutta calculations give a first sign change of the oriented area near time 0.999906814. The program checks the order at the lineup and the growth of the distances at sampled times. The [Lean theorem](../ThreeBody/GrowingMotion.lean#L66) independently proves the time window, order and strict increase for the full interval.
 
+## Reconstructing two falls to one triangle
+
+Run `python3 -B checks/verify_snapshot.py` with Python 3.10 or later. The standard library is sufficient. For the [3–4–5 picture](../docs/Snapshots.md), the program solves once with fixed energy and once with fixed elapsed time. It checks the masses, final coordinates, kinetic energy and agreement after refinement. Use `--svg picture.svg` to draw the two trajectories. The output is numerical. Lean separately proves [existence, uniqueness and bounds for both falls](../ThreeBody/SnapshotExample.lean#L66).
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

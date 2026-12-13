@@ -254,9 +254,33 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | An interval of positive binary distances requires a positive minimum starting area | [Torque](../ThreeBody/SignedTorque.lean#L51) · [Last instant](../ThreeBody/BinaryImpulse.lean#L27) · [Area](../ThreeBody/BinaryThickness.lean#L43) |
 | Exactly one triangle per binary record at a given energy | [Small distances](../ThreeBody/BrakeOrigin.lean#L60) · [All distances](../ThreeBody/BinaryRay.lean#L50) · [Every pair](../ThreeBody/AllBinary.lean#L62) |
 
+## 21. Ordinary lineups excluded at fixed energy
+
+[Guide](MissingLineups.md) · [The reference energy and distances](../ThreeBody/HillGap.lean) · [A concrete counterexample](../ThreeBody/MissingLine.lean#L87)
+
+| Question | Proof |
+| --- | --- |
+| How soon can a triangle released from rest flatten? | [Starting distances](../ThreeBody/MinimumTime.lean#L18) · [Energy alone](../ThreeBody/MinimumTime.lean#L34) |
+| How much kinetic energy must it gain? | [Comparison path](../ThreeBody/TrialCurve.lean#L18) · [Uniform inequality](../ThreeBody/UniformGain.lean#L38) · [End of the fall](../ThreeBody/FlightSchedule.lean#L45) |
+| Which limits can be excluded? | [Diameter estimate](../ThreeBody/HillClosure.lean#L59) · [Mass estimate](../ThreeBody/UniformExclusion.lean#L24) · [Every shape](../ThreeBody/UniformExclusion.lean#L43) |
+
+## 22. Reconstructing one fall from a photograph
+
+[Guide and example](Snapshots.md) · [Motions before alignment](../ThreeBody/NewtonDrop.lean#L49) · [At alignment](../ThreeBody/DatedLine.lean#L27)
+
+| Question | Proof |
+| --- | --- |
+| Why does every eligible shape occur? | [One-to-one](../ThreeBody/SliceShape.lean#L68) · [Open](../ThreeBody/SliceOpen.lean#L77) · [Closed](../ThreeBody/SliceClosed.lean#L75) · [Onto](../ThreeBody/SliceCover.lean#L28) |
+| How does a picture give the velocities? | [Fixed coordinates](../ThreeBody/InteriorVelocity.lean#L54) · [Last velocity](../ThreeBody/InteriorUnique.lean#L43) · [All positions and velocities](../ThreeBody/InteriorUnique.lean#L67) |
+| Do nearby measurements give nearby release lengths and times? | [Forward](../ThreeBody/ReleaseSample.lean#L65) · [Inverse](../ThreeBody/SampleInverse.lean#L39) · [Domain](../ThreeBody/ReadSnapshot.lean#L28) |
+| Can the time be supplied instead? | [Scaling](../ThreeBody/ChangeScale.lean#L22) · [Intermediate value](../ThreeBody/ScaleClock.lean#L28) · [Every positive time](../ThreeBody/DatedSnapshot.lean#L48) |
+| Which times work at alignment? | [All sufficiently late times](../ThreeBody/DatedLine.lean#L67) · [Early exclusion](../ThreeBody/DatedLine.lean#L76) · [Every time exactly at collision targets](../ThreeBody/DatedCollision.lean#L63) |
+| Can time and energy be interchanged continuously? | [Triangle](../ThreeBody/TimeEnergy.lean#L24) · [Collision](../ThreeBody/TimeEnergy.lean#L56) |
+| What is proved in the 3–4–5 example? | [Known energy](../ThreeBody/SnapshotExample.lean#L66) · [Known time](../ThreeBody/SnapshotExample.lean#L79) |
+
 ## Complete axiom audit
 
-These 1563 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 1794 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -2168,3 +2192,276 @@ These 1563 declarations are grouped by their role in the proofs. The [verificati
 * [`Release.Binary.Reachable.cycle`](../ThreeBody/AllBinary.lean#L43)
 * [`Release.Binary.Reachable.unique`](../ThreeBody/AllBinary.lean#L55)
 * [`Release.Binary.all_binary`](../ThreeBody/AllBinary.lean#L62)
+
+### The transverse motion and the earliest possible lineup
+
+* [`Release.perpendicular`](../ThreeBody/ProjectLine.lean#L18)
+* [`Release.project_in_triangle`](../ThreeBody/ProjectLine.lean#L34)
+* [`Release.gap_projection`](../ThreeBody/ProjectLine.lean#L55)
+* [`Release.rateCap_pos`](../ThreeBody/ProjectForce.lean#L20)
+* [`Release.project_force`](../ThreeBody/ProjectForce.lean#L26)
+* [`Release.traversal`](../ThreeBody/TransverseTime.lean#L18)
+* [`Release.Contact.transverse`](../ThreeBody/TransverseTime.lean#L59)
+* [`Release.SeparatedBy.move`](../ThreeBody/NearStart.lean#L19)
+* [`Release.force_size`](../ThreeBody/NearStart.lean#L25)
+* [`Release.gravity_ceiling`](../ThreeBody/NearStart.lean#L32)
+* [`Release.half_clear`](../ThreeBody/NearStart.lean#L54)
+* [`Release.Contact.early`](../ThreeBody/NearStart.lean#L60)
+* [`Release.Contact.initial_delay`](../ThreeBody/MinimumTime.lean#L18)
+* [`Release.minimumTime_pos`](../ThreeBody/MinimumTime.lean#L31)
+* [`Release.Contact.time_floor`](../ThreeBody/MinimumTime.lean#L34)
+
+### A lower speed estimate and a forbidden region from the diameter
+
+* [`Release.pullFloor_pos`](../ThreeBody/GravityFloor.lean#L21)
+* [`Release.force_floor`](../ThreeBody/GravityFloor.lean#L24)
+* [`Release.Contact.tensor_drop`](../ThreeBody/FallPressure.lean#L18)
+* [`Release.speed_gain`](../ThreeBody/FallPressure.lean#L46)
+* [`Release.Contact.speed_floor`](../ThreeBody/FallPressure.lean#L54)
+* [`Release.Hill.inertia_eq`](../ThreeBody/HillGap.lean#L30)
+* [`Release.Hill.inertia_pos`](../ThreeBody/HillGap.lean#L33)
+* [`Release.Hill.ordinary_near`](../ThreeBody/HillGap.lean#L42)
+* [`Release.Hill.potential_cont`](../ThreeBody/HillGap.lean#L47)
+* [`Release.Hill.cap_pos`](../ThreeBody/HillGap.lean#L52)
+* [`Release.Hill.gain_pos`](../ThreeBody/HillGap.lean#L60)
+* [`Release.Hill.gain_cont`](../ThreeBody/HillGap.lean#L64)
+* [`Release.Contact.final_pressure`](../ThreeBody/HillClosure.lean#L20)
+* [`Release.FirstContact.gap`](../ThreeBody/HillClosure.lean#L41)
+* [`Release.Hill.closure_gap`](../ThreeBody/HillClosure.lean#L59)
+* [`Release.Hill.strictly_inside`](../ThreeBody/HillClosure.lean#L72)
+* [`Release.Hill.scaled_positive`](../ThreeBody/HillScale.lean#L21)
+* [`Release.Hill.scaled_line`](../ThreeBody/HillScale.lean#L24)
+* [`Release.Hill.potential_pos`](../ThreeBody/HillScale.lean#L28)
+* [`Release.Hill.scaled_potential`](../ThreeBody/HillScale.lean#L37)
+* [`Release.Hill.scaled_inertia`](../ThreeBody/HillScale.lean#L42)
+* [`Release.Hill.scaled_gain`](../ThreeBody/HillScale.lean#L47)
+* [`Release.Hill.cubic`](../ThreeBody/HillRay.lean#L23)
+* [`Release.Hill.cutoff_lt`](../ThreeBody/HillRay.lean#L41)
+* [`Release.Hill.radial_limit`](../ThreeBody/HillRay.lean#L44)
+* [`Release.Hill.excluded`](../ThreeBody/HillRay.lean#L54)
+* [`Release.Hill.misses_every_shape`](../ThreeBody/HillRay.lean#L67)
+
+### Enlarging all three sides and testing a curved comparison path
+
+* [`Release.Spread.ray_norm`](../ThreeBody/Widen.lean#L23)
+* [`Release.Spread.ray_pair`](../ThreeBody/Widen.lean#L26)
+* [`Release.Spread.ray_mono`](../ThreeBody/Widen.lean#L30)
+* [`Release.Spread.ray_away`](../ThreeBody/Widen.lean#L39)
+* [`Release.Spread.wide_le`](../ThreeBody/Widen.lean#L52)
+* [`Release.Spread.ray_neg`](../ThreeBody/WidenGaps.lean#L21)
+* [`Release.Spread.wide_gaps`](../ThreeBody/WidenGaps.lean#L24)
+* [`Release.Spread.sumCoeff_pos`](../ThreeBody/WidenEnergy.lean#L25)
+* [`Release.Spread.sumCoeff_eq`](../ThreeBody/WidenEnergy.lean#L33)
+* [`Release.Spread.harmonic_term`](../ThreeBody/WidenEnergy.lean#L38)
+* [`Release.Spread.enlarged`](../ThreeBody/WidenEnergy.lean#L47)
+* [`Release.Spread.widened`](../ThreeBody/WidenEnergy.lean#L55)
+* [`Brake.ray_pressure`](../ThreeBody/TrialCurve.lean#L18)
+* [`Brake.trialPrimitive_deriv`](../ThreeBody/TrialCurve.lean#L38)
+* [`Brake.trialPrimitive_final`](../ThreeBody/TrialCurve.lean#L44)
+* [`Brake.Arc.test_deriv`](../ThreeBody/TrialCurve.lean#L50)
+* [`Brake.Arc.test_curve`](../ThreeBody/TrialIntegral.lean#L18)
+* [`Brake.bow_deriv`](../ThreeBody/TrialIntegral.lean#L47)
+* [`Brake.Arc.test_bow`](../ThreeBody/TrialEstimate.lean#L18)
+* [`Brake.optimize_bow`](../ThreeBody/TrialEstimate.lean#L44)
+
+### A uniform energy gap and a specific unattainable lineup
+
+* [`Release.Spread.project_ray`](../ThreeBody/UniformGain.lean#L22)
+* [`Release.Spread.adjusted`](../ThreeBody/UniformGain.lean#L27)
+* [`Release.Spread.uniform_gain`](../ThreeBody/UniformGain.lean#L38)
+* [`Release.Spread.portion_pos`](../ThreeBody/MassMargin.lean#L31)
+* [`Release.Spread.margin_gt`](../ThreeBody/MassMargin.lean#L38)
+* [`Release.Spread.kappa_square`](../ThreeBody/MassMargin.lean#L41)
+* [`Release.Spread.gap_formula`](../ThreeBody/MassMargin.lean#L50)
+* [`Release.Spread.margin_identity`](../ThreeBody/MassMargin.lean#L55)
+* [`Release.Spread.end_floor`](../ThreeBody/MassMargin.lean#L71)
+* [`Release.Spread.uniform_closure`](../ThreeBody/UniformExclusion.lean#L24)
+* [`Release.Spread.fraction`](../ThreeBody/UniformExclusion.lean#L36)
+* [`Release.Spread.interval`](../ThreeBody/UniformExclusion.lean#L43)
+* [`Release.Spread.equal_factor`](../ThreeBody/UniformExclusion.lean#L54)
+* [`Release.Spread.equal_exclusion`](../ThreeBody/UniformExclusion.lean#L64)
+* [`Release.Missing.radius_pos`](../ThreeBody/MissingLine.lean#L26)
+* [`Release.Missing.speed_pos`](../ThreeBody/MissingLine.lean#L27)
+* [`Release.Missing.speed_sq`](../ThreeBody/MissingLine.lean#L28)
+* [`Release.Missing.allowed_missing`](../ThreeBody/MissingLine.lean#L30)
+* [`Release.Missing.lengths`](../ThreeBody/MissingLine.lean#L47)
+* [`Release.Missing.no_spin`](../ThreeBody/MissingLine.lean#L53)
+* [`Release.Missing.kinetic`](../ThreeBody/MissingLine.lean#L59)
+* [`Release.Missing.energy`](../ThreeBody/MissingLine.lean#L70)
+* [`Release.Missing.inward`](../ThreeBody/MissingLine.lean#L75)
+* [`Release.Missing.transverse`](../ThreeBody/MissingLine.lean#L81)
+* [`Release.Missing.example_missing`](../ThreeBody/MissingLine.lean#L87)
+
+### Varying the release and the observation time together
+
+* [`Release.Slice.rank`](../ThreeBody/ReleaseFamily.lean#L22)
+* [`Release.Slice.render_cont`](../ThreeBody/ReleaseFamily.lean#L29)
+* [`Release.Slice.Family.positive_time`](../ThreeBody/ReleaseFamily.lean#L65)
+* [`Release.Slice.Family.cap`](../ThreeBody/ReleaseFamily.lean#L67)
+* [`Release.Slice.Family.duration_continuous`](../ThreeBody/ReleaseFamily.lean#L71)
+* [`Release.Slice.Family.at_end`](../ThreeBody/ReleaseFamily.lean#L79)
+* [`Release.Slice.Family.position_cost`](../ThreeBody/ReleaseSpacing.lean#L25)
+* [`Release.Slice.Family.distance_cost`](../ThreeBody/ReleaseSpacing.lean#L42)
+* [`Release.Slice.Family.fixed_limit`](../ThreeBody/ReleaseSpacing.lean#L55)
+* [`Release.Slice.Family.clock_mem`](../ThreeBody/ReleaseSample.lean#L27)
+* [`Release.Slice.Family.clock_start`](../ThreeBody/ReleaseSample.lean#L31)
+* [`Release.Slice.Family.clock_end`](../ThreeBody/ReleaseSample.lean#L33)
+* [`Release.Slice.Family.sample_start`](../ThreeBody/ReleaseSample.lean#L37)
+* [`Release.Slice.Family.sample_end`](../ThreeBody/ReleaseSample.lean#L41)
+* [`Release.Slice.Family.clock_cont`](../ThreeBody/ReleaseSample.lean#L47)
+* [`Release.Slice.Family.nearby_reference`](../ThreeBody/ReleaseSample.lean#L50)
+* [`Release.Slice.Family.sample_cont`](../ThreeBody/ReleaseSample.lean#L65)
+* [`Release.Slice.Family.size_eq`](../ThreeBody/ReleaseSlice.lean#L30)
+* [`Release.Slice.Family.size_cont`](../ThreeBody/ReleaseSlice.lean#L33)
+* [`Release.Slice.Family.size_strict`](../ThreeBody/ReleaseSlice.lean#L37)
+* [`Release.Slice.Family.bounds`](../ThreeBody/ReleaseSlice.lean#L46)
+* [`Release.Slice.Family.selected_exists`](../ThreeBody/ReleaseSlice.lean#L53)
+* [`Release.Slice.Family.selected_size`](../ThreeBody/ReleaseSlice.lean#L64)
+* [`Release.Slice.Family.selected_cont`](../ThreeBody/ReleaseSlice.lean#L68)
+* [`Release.Slice.Family.level_cont`](../ThreeBody/ReleaseSlice.lean#L84)
+* [`Release.Slice.Family.level_size`](../ThreeBody/ReleaseSlice.lean#L87)
+
+### Taking a snapshot at a fixed size
+
+* [`Release.Slice.real_iff`](../ThreeBody/SliceGeometry.lean#L28)
+* [`Release.Slice.genuine.area`](../ThreeBody/SliceGeometry.lean#L33)
+* [`Release.Slice.genuine.ordinary`](../ThreeBody/SliceGeometry.lean#L37)
+* [`Release.Slice.lengths_scale`](../ThreeBody/SliceGeometry.lean#L41)
+* [`Release.Slice.area_scale`](../ThreeBody/SliceGeometry.lean#L46)
+* [`Release.Slice.genuine.scale`](../ThreeBody/SliceGeometry.lean#L50)
+* [`Release.Slice.real_data`](../ThreeBody/SliceGeometry.lean#L56)
+* [`Release.Slice.normalized`](../ThreeBody/SliceGeometry.lean#L62)
+* [`Release.Slice.normalize_fixed`](../ThreeBody/SliceGeometry.lean#L70)
+* [`Release.Slice.toLevel_scale`](../ThreeBody/SliceGeometry.lean#L75)
+* [`Release.Slice.restore`](../ThreeBody/SliceGeometry.lean#L80)
+* [`Release.Slice.Family.moment_mem`](../ThreeBody/SliceArrival.lean#L31)
+* [`Release.Slice.Family.level_eq`](../ThreeBody/SliceArrival.lean#L34)
+* [`Release.Slice.Family.start_size`](../ThreeBody/SliceArrival.lean#L38)
+* [`Release.Slice.Family.end_size`](../ThreeBody/SliceArrival.lean#L41)
+* [`Release.Slice.Family.start_case`](../ThreeBody/SliceArrival.lean#L44)
+* [`Release.Slice.Family.inside`](../ThreeBody/SliceArrival.lean#L57)
+* [`Release.Slice.Family.genuine_level`](../ThreeBody/SliceArrival.lean#L61)
+* [`Release.Slice.Family.positive_hit`](../ThreeBody/SliceMotion.lean#L28)
+* [`Release.Slice.Family.data_binding`](../ThreeBody/SliceMotion.lean#L60)
+* [`Release.Slice.Family.segment`](../ThreeBody/SliceMotion.lean#L65)
+* [`Release.Slice.Family.SegmentTo.unique`](../ThreeBody/SliceMotion.lean#L71)
+* [`Release.Slice.Family.shape_cont`](../ThreeBody/SliceShape.lean#L32)
+* [`Release.Slice.Family.shape_val`](../ThreeBody/SliceShape.lean#L41)
+* [`Release.Slice.Family.shape_still`](../ThreeBody/SliceShape.lean#L44)
+* [`Release.Slice.Family.shape_moving`](../ThreeBody/SliceShape.lean#L48)
+* [`Release.Slice.Family.shape_iff`](../ThreeBody/SliceShape.lean#L61)
+* [`Release.Slice.Family.shape_injective`](../ThreeBody/SliceShape.lean#L68)
+
+### The whole set of triangle shapes occurs
+
+* [`Release.Slice.local_plane`](../ThreeBody/SliceOpen.lean#L30)
+* [`Release.Slice.Family.active_open`](../ThreeBody/SliceOpen.lean#L73)
+* [`Release.Slice.Family.shape_open`](../ThreeBody/SliceOpen.lean#L77)
+* [`Release.Slice.pool_compact`](../ThreeBody/SliceCompact.lean#L27)
+* [`Release.Slice.Family.bounded_source`](../ThreeBody/SliceCompact.lean#L65)
+* [`Release.Slice.target_cont`](../ThreeBody/SliceClosed.lean#L26)
+* [`Release.Slice.target_real`](../ThreeBody/SliceClosed.lean#L31)
+* [`Release.Slice.target_normal`](../ThreeBody/SliceClosed.lean#L35)
+* [`Release.Slice.Family.cover_near`](../ThreeBody/SliceClosed.lean#L46)
+* [`Release.Slice.Family.shape_closed`](../ThreeBody/SliceClosed.lean#L75)
+* [`Release.Slice.Family.shape_onto`](../ThreeBody/SliceCover.lean#L28)
+* [`Release.Slice.Family.shape_embedding`](../ThreeBody/SliceCover.lean#L48)
+* [`Release.Slice.Family.select_segment`](../ThreeBody/SliceCover.lean#L57)
+
+### One physical motion to a given noncollinear observation at fixed energy
+
+* [`Release.Slice.interior_record`](../ThreeBody/InteriorArrival.lean#L24)
+* [`Release.Slice.place_drop`](../ThreeBody/InteriorArrival.lean#L40)
+* [`Release.Slice.interior`](../ThreeBody/InteriorArrival.lean#L49)
+* [`Release.Slice.vector_cancel`](../ThreeBody/InteriorVelocity.lean#L24)
+* [`Release.Slice.center_equation`](../ThreeBody/InteriorVelocity.lean#L27)
+* [`Release.Slice.fixed_velocity`](../ThreeBody/InteriorVelocity.lean#L31)
+* [`Release.Slice.fixed_at`](../ThreeBody/InteriorVelocity.lean#L54)
+* [`Release.Slice.reverse_deriv`](../ThreeBody/InteriorUnique.lean#L22)
+* [`Release.Slice.past`](../ThreeBody/InteriorUnique.lean#L28)
+* [`Release.Slice.final_velocity`](../ThreeBody/InteriorUnique.lean#L43)
+* [`Release.Slice.determined`](../ThreeBody/InteriorUnique.lean#L58)
+* [`Release.Slice.snapshot`](../ThreeBody/InteriorUnique.lean#L67)
+
+### Reading a noncollinear snapshot continuously
+
+* [`Release.Slice.Family.rank_of_sample`](../ThreeBody/SampleInjective.lean#L28)
+* [`Release.Slice.Family.gain_of_sample`](../ThreeBody/SampleInjective.lean#L35)
+* [`Release.Slice.Family.initial_of_sample`](../ThreeBody/SampleInjective.lean#L42)
+* [`Release.Slice.Family.forward`](../ThreeBody/SampleInjective.lean#L47)
+* [`Release.Slice.Family.zero_source`](../ThreeBody/SampleInjective.lean#L53)
+* [`Release.Slice.Family.sample_source`](../ThreeBody/SampleInjective.lean#L62)
+* [`Release.Slice.Family.sample_injective`](../ThreeBody/SampleInjective.lean#L73)
+* [`Release.Slice.Family.all_levels`](../ThreeBody/SampleInverse.lean#L28)
+* [`Release.Slice.Family.sample_inverse`](../ThreeBody/SampleInverse.lean#L39)
+* [`Release.Slice.Family.time_limit`](../ThreeBody/SampleInverse.lean#L68)
+* [`Release.Slice.Family.reachable_iff`](../ThreeBody/ReadSnapshot.lean#L28)
+* [`Release.Slice.Family.read_spec`](../ThreeBody/ReadSnapshot.lean#L64)
+* [`Release.Slice.Family.read_unique`](../ThreeBody/ReadSnapshot.lean#L70)
+* [`Release.Slice.Family.read_continuous`](../ThreeBody/ReadSnapshot.lean#L74)
+* [`Release.Slice.Family.duration_zero`](../ThreeBody/ReadSnapshot.lean#L84)
+
+### Changing length, velocity and time units in the equations of motion
+
+* [`Release.Slice.factor_pos`](../ThreeBody/ScaleGravity.lean#L25)
+* [`Release.Slice.factor_cont`](../ThreeBody/ScaleGravity.lean#L27)
+* [`Release.Slice.scale_pull`](../ThreeBody/ScaleGravity.lean#L32)
+* [`Release.Slice.scale_accel`](../ThreeBody/ScaleGravity.lean#L38)
+* [`Release.Slice.scale_rank`](../ThreeBody/ScaleGravity.lean#L46)
+* [`Release.Slice.scale_binding`](../ThreeBody/ScaleGravity.lean#L50)
+* [`Release.Slice.scale_speed`](../ThreeBody/ScaleGravity.lean#L55)
+* [`Release.Slice.scale_force`](../ThreeBody/ScaleGravity.lean#L60)
+* [`Release.Slice.scaled_drop`](../ThreeBody/ChangeScale.lean#L22)
+* [`Release.Slice.scaled_contact`](../ThreeBody/ChangeScale.lean#L30)
+* [`Release.Slice.scaled_first`](../ThreeBody/ChangeScale.lean#L41)
+* [`Release.Slice.scaled_source`](../ThreeBody/ChangeScale.lean#L49)
+* [`Release.Slice.scaled_finish`](../ThreeBody/ChangeScale.lean#L53)
+
+### One fall from rest to a noncollinear target at any prescribed time
+
+* [`Release.Slice.Family.price`](../ThreeBody/SmallTarget.lean#L25)
+* [`Release.Slice.Family.first_scale`](../ThreeBody/SmallTarget.lean#L39)
+* [`Release.Slice.Family.match_clock`](../ThreeBody/ScaleClock.lean#L28)
+* [`Release.Slice.Family.along_spec`](../ThreeBody/ScaleClock.lean#L50)
+* [`Release.Slice.Family.along_cont`](../ThreeBody/ScaleClock.lean#L56)
+* [`Release.Slice.Family.any_duration`](../ThreeBody/ScaleClock.lean#L66)
+* [`Release.Slice.dated_distances`](../ThreeBody/DatedSnapshot.lean#L24)
+* [`Release.Slice.determined_by_time`](../ThreeBody/DatedSnapshot.lean#L40)
+* [`Release.Slice.dated_snapshot`](../ThreeBody/DatedSnapshot.lean#L48)
+
+### A fixed first lineup, with or without a collision, at a prescribed time
+
+* [`Release.Slice.Family.last_eq`](../ThreeBody/LineClock.lean#L32)
+* [`Release.Slice.Family.last_sample`](../ThreeBody/LineClock.lean#L40)
+* [`Release.Slice.Family.last_cont`](../ThreeBody/LineClock.lean#L45)
+* [`Release.Slice.Family.line_duration`](../ThreeBody/LineClock.lean#L55)
+* [`Release.Slice.date_of_lengths`](../ThreeBody/DatedLine.lean#L33)
+* [`Release.Slice.unique_release`](../ThreeBody/DatedLine.lean#L43)
+* [`Release.Slice.ray_small`](../ThreeBody/DatedLine.lean#L52)
+* [`Release.Slice.all_late`](../ThreeBody/DatedLine.lean#L67)
+* [`Release.Slice.ordinary_delay`](../ThreeBody/DatedLine.lean#L76)
+* [`Release.Slice.ray_collision`](../ThreeBody/DatedCollision.lean#L24)
+* [`Release.Slice.dated_collision`](../ThreeBody/DatedCollision.lean#L47)
+* [`Release.Slice.every_time_iff`](../ThreeBody/DatedCollision.lean#L63)
+
+### The continuous relation between flight time and energy
+
+* [`Release.Slice.ticket.negative`](../ThreeBody/FlightSchedule.lean#L30)
+* [`Release.Slice.ticket.before`](../ThreeBody/FlightSchedule.lean#L34)
+* [`Release.Slice.ticket.energy`](../ThreeBody/FlightSchedule.lean#L39)
+* [`Release.Slice.pressure_end`](../ThreeBody/FlightSchedule.lean#L45)
+* [`Release.Slice.ticket.lower`](../ThreeBody/FlightSchedule.lean#L56)
+* [`Release.Slice.schedule`](../ThreeBody/FlightSchedule.lean#L66)
+* [`Release.Slice.triangle_schedule`](../ThreeBody/TimeEnergy.lean#L24)
+* [`Release.Slice.collision_energy`](../ThreeBody/TimeEnergy.lean#L38)
+* [`Release.Slice.collision_schedule`](../ThreeBody/TimeEnergy.lean#L56)
+
+### Three unequal masses and a 3–4–5 observation
+
+* [`Release.Slice.RightTriangle.lengths`](../ThreeBody/SnapshotExample.lean#L31)
+* [`Release.Slice.RightTriangle.rank`](../ThreeBody/SnapshotExample.lean#L38)
+* [`Release.Slice.RightTriangle.binding`](../ThreeBody/SnapshotExample.lean#L42)
+* [`Release.Slice.RightTriangle.limit`](../ThreeBody/SnapshotExample.lean#L47)
+* [`Release.Slice.RightTriangle.cannot_start_far`](../ThreeBody/SnapshotExample.lean#L57)
+* [`Release.Slice.RightTriangle.fixed_energy`](../ThreeBody/SnapshotExample.lean#L66)
+* [`Release.Slice.RightTriangle.fixed_time`](../ThreeBody/SnapshotExample.lean#L79)

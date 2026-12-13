@@ -30,3 +30,6 @@ public import ThreeBody.TimeExample
 public import ThreeBody.FactorLimit
 public import ThreeBody.GrowingMotion
 public import ThreeBody.AllBinary
+public import ThreeBody.MissingLine
+public import ThreeBody.InteriorUnique
+public import ThreeBody.SnapshotExample

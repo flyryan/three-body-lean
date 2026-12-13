@@ -32,6 +32,8 @@ Write $`-h`$ for the energy in the center-of-mass frame, where $`h>0`$. Use the 
 
 **For a release from rest**, [every starting triangle reaches a first lineup](../ThreeBody/LineByEnergy.lean#L44) in a time strictly below $`L/2`$. In particular the limit applies even if the first lineup is a binary or total collision. For one comparison of physical time scales, this bound is $`\sqrt 2`$ times the time an equilateral triangle would take to fall from rest to triple collision at this energy. [Period identity](../ThreeBody/ReleaseTimer.lean#L27)
 
+For releases from rest there is also a [lower bound](../ThreeBody/MinimumTime.lean#L18). If the smallest initial distance is $`2d`$, then the first lineup time satisfies $`T^2\ge d^3/(G(m_1+m_2+m_3))`$. This helps [exclude a whole region of lineup distances](MissingLineups.md).
+
 ## Comparison with the literature
 
 Alexei Tsygvintsev already gave an energy-only estimate in [Theorem 2.1, equations (2.5) and (2.6)](https://arxiv.org/pdf/2211.02512#page=4). In his units $`G=1`$. With $`G`$ restored, the formula is

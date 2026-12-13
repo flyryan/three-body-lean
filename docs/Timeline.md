@@ -31,7 +31,7 @@ Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-re
 * **Calculations.** [Reproducible examples and inequalities](../checks/README.md), including [a nearly symmetric flyby](AlmostSymmetric.md#an-example-with-exact-starting-data), [two specific systems for the lineup problem](../checks/README.md#checking-prescribed-lineups) and the timing bounds for [a sequence of size readings](SizeRecords.md#one-number-every-six-time-units).
 
 **December 13 · Codex**<br>
-[Which body ends up in the middle](FirstMiddle.md), [recovery of a fall from its first lineup](BrakeMap.md) and [a comparison of time limits for moving bodies](LineupTime.md). Lean checks include [existence and uniqueness for every binary first lineup](BinaryLineups.md), continuity in both directions across collisions and [a first lineup while all three distances increase](MovingLineup.md).
+[Which body ends up in the middle](FirstMiddle.md), [recovery of a fall from its first lineup](BrakeMap.md) and [a comparison of time limits for moving bodies](LineupTime.md). Lean checks include [existence and uniqueness for every binary first lineup](BinaryLineups.md), continuity in both directions across collisions and [a first lineup while all three distances increase](MovingLineup.md). Further results cover [lineups that no such fall can reach](MissingLineups.md) and [the unique history of a triangle observed at a given time or energy](Snapshots.md).
 
 ## Lean proofs
 

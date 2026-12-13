@@ -12,7 +12,7 @@ For example, suppose bodies 1 and 2 have just collided and body 3 is five units 
 
 * **Time can replace energy.** Knowing how long the fall took also singles out the entire distance history. Among falls with the same final distances, the one with more negative energy takes less time. [Time and energy](../ThreeBody/BrakeInverse.lean#L54) · [Equal times](../ThreeBody/BrakeInverse.lean#L64)
 * **Keep the scale.** The gaps are actual lengths. A picture with an unknown magnification gives you less information. The labels distinguish a collision of bodies 1 and 2 from one of bodies 1 and 3.
-* **Stop at the first lineup or earlier.** The comparison even works for a snapshot of a triangle taken before anyone lines up. An earlier lineup breaks an assumption of the proof. [Definition of an admissible fall](../ThreeBody/BrakeContact.lean#L22)
+* **Stop at the first lineup or earlier.** Before the lineup, [any triangle observed after a prescribed positive time](Snapshots.md) has exactly one history in its given coordinates. An earlier lineup breaks an assumption of the proof. [Definition of an admissible fall](../ThreeBody/BrakeContact.lean#L22)
 * **A triple collision singles out the equilateral start.** In the plane or in space, all three distances vanish together at the first lineup exactly when the three initial distances are equal. [Exact criterion](../ThreeBody/BrakeTriple.lean#L45)
 
 The term *brake orbit* means an orbit that starts from rest. A *syzygy* is a lineup. [Moeckel, Montgomery and Venturelli](https://arxiv.org/pdf/1109.1089#page=1) study the map from a brake orbit to its first syzygy. They treat the equilateral fall separately. Here its endpoint is the zero distance record. The [other first-lineup theorem](FirstAlignment.md) concerns bodies **leaving** a triple collision and discards scale.
@@ -29,6 +29,8 @@ Fix the masses and the gravitational constant. Write the positive gravitational 
 ### Which records can be prescribed?
 
 For each choice of colliding pair and each positive distance to the third body, there is [exactly one starting triangle](BinaryLineups.md). The set of possible records is open among collinear distance triples. Enough precision in the last frame therefore gives any desired precision in the first. The formal result is [local](../ThreeBody/BrakeDisk.lean#L46) and gives no numerical tolerance.
+
+With a time in place of the energy, [every positive duration](../ThreeBody/DatedCollision.lean#L47) is possible for any specified binary or triple collision. For three distinct points the answer changes. [Short times are excluded](../ThreeBody/DatedLine.lean#L76) and [some spacings are impossible at fixed energy](MissingLineups.md).
 
 ## Small changes in the release
 

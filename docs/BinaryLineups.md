@@ -66,4 +66,10 @@ This contradicts zero angular momentum of the pair at both ends. Lean gives a [p
 
 Every convergent sequence of attainable distances in the band now has a subsequence of starting triangles converging to a genuine triangle. Continuity gives the desired limiting record. Thus the attainable distances are [closed in the band](../ThreeBody/BinaryRay.lean#L21) as well as [open in it](../ThreeBody/BinaryRay.lean#L33). An interval cannot split into two disjoint nonempty open pieces. Choose a band joining a known small distance to any desired positive distance. [Every point of that band is attained](../ThreeBody/BinaryRay.lean#L50). Cycling the body labels handles the other two pairs.
 
+## What if the time is known instead?
+
+[Every positive duration works](../ThreeBody/DatedCollision.lean#L47) for the specified collision. A change of length scale changes the duration and energy together. Along a binary ray, the fixed-energy inverse is continuous and the first-lineup time has positive lower and finite upper bounds. Rescaling back to the requested distances therefore gives all positive times. The [time and energy comparison](../ThreeBody/TimeEnergy.lean#L56) pairs each time with exactly one negative energy.
+
+For [three distinct points on the line](MissingLineups.md) short times and some energies are impossible. The [snapshot guide](Snapshots.md) compares the three cases.
+
 The argument ends at first contact. No rule for continuing a collision or prescribing velocities afterward enters the proof.
