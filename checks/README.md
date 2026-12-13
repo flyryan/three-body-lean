@@ -132,6 +132,20 @@ python checks/series/cartesian.py .local/certified.txt
 
 Expect **274 cases, four exact ties and 79 inconclusive results** in the first test. Of the 195 guaranteed queries, 67 have zero angular momentum. The [independent checker](series/screen.py) chooses rational pair distances so that it can compare the endpoints and any interior minimum with exact fractions. The second test checks 36 positions for twelve short queries, six at zero angular momentum.
 
+## Reconstructing a collision
+
+The [six test inputs](../docs/Impact.md) include all three choices of a colliding pair. Each starts at a time when the three bodies are still apart, either before or after contact. Run the commands from the root after building the project.
+
+```sh
+mkdir -p .local
+lake env lean --run RunImpact.lean all both 192 0 6 > .local/ordinary.txt
+python checks/series/impact.py --all .local/ordinary.txt
+```
+
+Expect **6 ordinary starts, 114 input scalars, 0 impact outputs and 114 negative controls**. The fourth argument `0` requests the data only. Each record contains a pair index (0, 1 or 2), an offset, a precision in bits, a signed time and six rows of three coordinates. Positions come first, then velocities. The [independent calculation](series/impact.py) differentiates the Hamiltonian and takes the ratio of the position and time derivatives. It also checks energy, angular momentum and which pair is close.
+
+The argument choices are `12`, `23`, `31` or `all`, followed by `-`, `+` or `both`, display bits, number of search levels and decimal places of accuracy. A positive level count asks the solver to try to reach contact. Each level can be expensive. The word `limit` means the search ended without a certificate.
+
 ## Many times in one run
 
 [RunWindow.lean](../RunWindow.lean) takes the same first 22 numbers as the [single-time program](#forecasting-from-positions-and-velocities). Next give **the positive tolerance first**, then one or more times. Each input line builds one table. After the filename, supply a step count for each direction, the exponent $`k`$ for a grid with $`2^k`$ subdivisions, and the number of accuracy bits. Smaller values can give `inconclusive`. The interpreter can take several minutes for these examples.

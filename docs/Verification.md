@@ -85,6 +85,8 @@ Read [the input relation](../ThreeBody/SpatialDirectProgram.lean#L38), [the prog
 
 Read [the input test](../ThreeBody/SpatialRationalData.lean), [the exact angular momentum criterion](../ThreeBody/SpatialSpinCriterion.lean#L46) and [the physical theorem](../ThreeBody/SpatialInputProgram.lean#L59). The [general version](../ThreeBody/SpatialFullReturn.lean#L18) permits inputs described by approximations. The [command-line example](../checks/README.md#forecasting-from-positions-and-velocities) runs the rational version in both modes and checks it with independent Newtonian bounds.
 
+The [impact examples](Impact.md) combine exact [starting data](../ThreeBody/SpaceReadOffset.lean#L60), [time translation](../ThreeBody/SpaceReadOrdinary.lean#L76) and a [fresh forecast](../ThreeBody/SpaceReadOffset.lean#L70). To check the printed input values, run the [separate Hamiltonian calculation](../checks/README.md#reconstructing-a-collision).
+
 The [time test](Safety.md) checks a lower bound on the moment of inertia. Inspect the [threshold](../ThreeBody/SpatialQuadraticTest.lean#L72), its [exact implementation](../ThreeBody/SpatialExactWindow.lean#L60) and the [separate test cases](../checks/README.md#checking-a-time-before-running-the-forecast). In the equality cases it must leave the question open. A positive result certifies [the whole interval in the chosen direction](../ThreeBody/SpatialExactWindow.lean#L79).
 
 ## Checking error after a sequence of steps

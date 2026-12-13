@@ -513,9 +513,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What does the certified mode promise? | [When it returns an answer](../ThreeBody/SpatialCertifiedTime.lean#L44) · [Physical error bound](../ThreeBody/SpatialCertifiedTime.lean#L49) |
 | Can I see a case with no angular momentum? | [Three bodies at rest on a line](../ThreeBody/SpatialWindowExample.lean#L15) · [An interval of guaranteed queries](../ThreeBody/SpatialWindowExample.lean#L30) |
 
+## 41. Recovering a known collision
+
+[Explanation](Impact.md) · [All audited steps](AuditImpact.md) · [Check the inputs](../checks/README.md#reconstructing-a-collision)
+
+| Question | Lean proof |
+| --- | --- |
+| Which bodies collide? | [Pair 1–2](../ThreeBody/SpaceReadModels.lean#L64) · [Pair 2–3](../ThreeBody/SpaceReadModels.lean#L79) · [Pair 3–1](../ThreeBody/SpaceReadModels.lean#L94) |
+| Are all three bodies initially apart? | [Isolated contact](../ThreeBody/SpaceReadIsolation.lean#L69) · [Allowed offsets](../ThreeBody/SpaceReadOffset.lean#L46) |
+| Do ordinary positions and velocities recover the same motion? | [Coordinates](../ThreeBody/SpaceReadPhysical.lean#L30) · [Speeds](../ThreeBody/SpaceReadPhysical.lean#L60) · [Impact time](../ThreeBody/SpaceReadOrdinary.lean#L76) |
+| What does the solver guarantee? | [Inputs and output](../ThreeBody/SpaceReadProgram.lean#L36) · [Unlimited solver](../ThreeBody/SpaceReadOffset.lean#L70) · [Bounded search](../ThreeBody/SpaceReadOffset.lean#L76) |
+
 ## Complete axiom audit
 
-These 6955 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7063 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -543,3 +554,4 @@ These 6955 declarations are grouped by their role in the proofs. The [verificati
 * [Reusing one calculation for many time queries](AuditReuse.md)
 * [Computing many positions with common coefficients](AuditWindow.md)
 * [Guaranteeing a time interval at zero angular momentum](AuditSafety.md)
+* [Reconstructing a collision from ordinary Cartesian starting data](AuditImpact.md)
