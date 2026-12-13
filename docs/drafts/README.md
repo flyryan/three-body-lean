@@ -8,6 +8,7 @@ Choose a question for a short explanation of the claims and the evidence.
 
 * [Why does the same triangle have three, two or one ways to collapse?](../CollisionCounts.md)
 * [Which orbits repeat when the total angular momentum is zero?](../PeriodicMotion.md)
+* [Which motions through two-body collisions does Lean cover?](../Spatial.md)
 * [What can the solver predict, and how long might it take?](../Motion.md)
 * [What changes if the measurements are uncertain?](../Uncertainty.md)
 * [Can the bodies line up in a prescribed order?](../LineupSequences.md)
@@ -172,7 +173,7 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 * [Reconstruction with missing data](encounter_inverse.md) — The calculation behind the conditional Lean proof for twelve of fourteen readings.
 * [How a change at launch propagates](variations.md) — Bounds for derivatives of a trajectory with respect to its starting conditions.
 * [Three reported collapse launches](velocity_cover.md) — The numerical argument for a specific scalene triangle. Exact rounding checks have separate Lean proofs.
-* [A common set of equations for all three pairs](global_flow.md) — A change of variables to continue through two-body collisions.
+* [A common set of equations for all three pairs](global_flow.md) — The normalization in this draft differs from the one in the [Lean proof of the longest flight](../Spatial.md).
 * [Following the changed equations](global_enclosures.md) — Enclosing positions and events between numerical steps.
 * [Estimating the cost of the common equations](global_budget.md) — A general upper bound and sources of excessive cost.
 

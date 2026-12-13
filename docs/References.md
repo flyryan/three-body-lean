@@ -74,10 +74,19 @@ The [moving-start argument](MovingLineup.md) uses the Riccati equation for the v
 
 The [starting-data proof](StartingData.md) uses those classical ideas. It derives its estimates in physical time and states exactly what has to extend continuously across an earlier two-body contact. Its inclusion here records the scope of the formal verification. No priority claim is made for these tests.
 
+## Continuing through two-body collisions
+
+The [spatial theorem](Spatial.md) combines a system of equations for all three pairs with a comparison against every physical curve satisfying the stated contact rules. Several parts of this question have a long history.
+
+* [Sundman’s memoir](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf) treats collisions and the series solution for nonzero angular momentum.
+* [The Kustaanheimo–Stiefel transformation](https://doi.org/10.1515/crll.1965.218.204) describes a spatial separation using four coordinates. The [quadratic map in Lean](../ThreeBody/SpaceData.lean#L17) fixes the sign and coordinate conventions used here.
+* Douglas C. Heggie, [*A global regularisation of the gravitational N-body problem*](https://link.springer.com/article/10.1007/BF01227621), 1974. Heggie treated any binary pair in a single system, expressly excluding simultaneous collisions of multiple pairs. The ability to use a common system for the three pairs is classical.
+* Rick Moeckel and Richard Montgomery [discuss Heggie’s approach](https://arxiv.org/pdf/1202.0972#page=31) in their planar treatment. They use all three relative vectors and also study the behavior at triple collision.
+
+For comparison, [`Physical`](../ThreeBody/SpatialFlight.lean#L26) gives the exact conditions at a collision. [`Start.longest`](../ThreeBody/SpatialExtension.lean#L66) quantifies over other physical curves. The principal questions for review are which continuations this definition admits and how it relates to analytic regularization. No priority claim rests on the Lean check.
+
 ## Background for the other investigations
 
-* Karl F. Sundman, [*Mémoire sur le problème des trois corps*](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf). The classical series solution is essential context for the [question of a general solution](ResearchMap.md).
-* Rick Moeckel and Richard Montgomery, [*Symmetric Regularization, Reduction and Blow-Up of the Planar Three-Body Problem*](https://arxiv.org/abs/1202.0972). A treatment of all three binary collisions and of triple collision in the plane.
 * Mikel Antoñana, Philippe Chartier and Ander Murua, [*Majorant series for the N-body problem*](https://arxiv.org/abs/2103.12839). Bounds on convergence and numerical errors for equations with a changed clock.
 * Alain Chenciner and Richard Montgomery, [*A remarkable periodic solution of the three-body problem in the case of equal masses*](https://arxiv.org/abs/math/0011268). The figure-eight orbit used in the [early numerical test](Timeline.md).
 

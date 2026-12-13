@@ -34,6 +34,8 @@ Why does this suffice? The [indexing argument](drafts/cycle_jump.md#counting-min
 
 ## What the general method would change
 
+**Lean checked.** [The longest motion](Spatial.md) under the stated collision rules exists and is unique. This covers all positive masses, including motion with zero angular momentum. Existence alone gives no estimate of the cost of computing a position.
+
 **Research drafts.** The [forecast argument](drafts/fast_forecast.md#statement-and-consequences) asks for a position or an extreme distance to a chosen accuracy on an interval that ends strictly before triple collapse. It allows an encounter between two bodies, even exactly at the requested time. The colliding bodies have positions at contact but their individual Newtonian velocities become singular.
 
 * **A close pair.** The proposed cost bound avoids any dependence on the smallest separation a pair reaches later in the run. For a very tight pair the method can cross many revolutions together. [Counting or indexing events](drafts/compressed_events.md) requires additional margins against a flat minimum, an endpoint or a tie with the chosen cutoff.

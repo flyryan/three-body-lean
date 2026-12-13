@@ -49,6 +49,14 @@ The [collapse diagram](ProofIndex.md#8-the-change-from-three-launches-to-one) ha
 
 For the [observation experiment](Uncertainty.md#a-worked-example), read [the error assumptions](../ThreeBody/ProbeEvents.lean#L80) before [the probability bound](../ThreeBody/ProbeProbability.lean#L23). The count of nine in the arithmetic model and [the rounding threshold](../ThreeBody/ProbeProbability.lean#L89) can be checked independently of the Newtonian estimates.
 
+## Checking the spatial solution
+
+Start with [`Physical`](../ThreeBody/SpatialFlight.lean#L26), [`Flight`](../ThreeBody/SpatialFlight.lean#L40) and [`MaximalFlight`](../ThreeBody/Spatial.lean#L18). They refer only to masses, positions, physical times and ordinary derivatives. In particular, velocities of the colliding bodies have no prescribed value at contact.
+
+Read the proof in both directions. [`Run.flight`](../ThreeBody/SpatialInertial.lean#L72) turns the constructed solution into a physical flight. [`Flight.follows`](../ThreeBody/SpatialExtension.lean#L25) represents every flight obeying those conditions. Together they give [existence and uniqueness on the longest interval](../ThreeBody/Spatial.lean#L35). The [proof guide](Spatial.md) explains the clock estimate and the role of each condition at a collision.
+
+The [three possible starts at contact](../ThreeBody/SpatialBinaryStart.lean#L27) and [gap limits](../ThreeBody/SpatialContactLaw.lean#L16) have their own statements. The [numerical solver](../checks/README.md#predicting-positions) is a separate implementation. These proofs give no running-time guarantee for it.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

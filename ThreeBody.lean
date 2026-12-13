@@ -41,3 +41,4 @@ public import ThreeBody.TiltClock
 public import ThreeBody.OrbitTwelfth
 public import ThreeBody.EscapeExample
 public import ThreeBody.EscapeFamily
+public import ThreeBody.Spatial

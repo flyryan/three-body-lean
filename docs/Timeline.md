@@ -39,6 +39,8 @@ For [a falling triangle with one distant body](Angles.md), Lean checks the unifo
 
 I also formalized [a counterexample to Question 3](AlmostSymmetric.md). For any chosen tolerance, a [whole neighborhood of starting conditions](../ThreeBody/EscapeFamily.lean#L37) works at the prescribed energy. The same positive lower bound on separation holds throughout that neighborhood. The [specific fractional example](AlmostSymmetric.md#an-example-with-exact-starting-data) uses a separate calculation.
 
+I checked [how far a motion in space continues](Spatial.md), including the positions at a collision of any two bodies. I also checked the reverse step. Every physical path satisfying the collision rules comes from the equations used in the proof.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

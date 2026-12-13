@@ -361,9 +361,24 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can the pair come arbitrarily close? | [Change in angular momentum](../ThreeBody/FlyTorque.lean#L65) · [Two nearby motions](../ThreeBody/FlyRetain.lean#L32) · [Positive minimum separation](../ThreeBody/FlyBlock.lean#L61) |
 | Does the third body escape with positive speed? | [Velocity limits](../ThreeBody/FlyLimit.lean#L15) · [Physical units](../ThreeBody/EscapeOpenFast.lean#L22) |
 
+## 29. Following arbitrary motion in space through two-body collisions
+
+[Proof guide and diagram](Spatial.md) · [All declarations](AuditSpace.md) · [Background](References.md#continuing-through-two-body-collisions)
+
+| Question | Lean source |
+| --- | --- |
+| What does a physical flight have to satisfy? | [Contact conditions](../ThreeBody/SpatialFlight.lean#L18) · [Equations and domain](../ThreeBody/SpatialFlight.lean#L26) |
+| How general is the starting data? | [Masses](../ThreeBody/Masses.lean) · [Ordinary start](../ThreeBody/SpaceLift.lean#L25) · [Choice of coordinates](../ThreeBody/SpatialChoice.lean#L75) |
+| Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L37) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
+| Why does a finite endpoint mean total collapse? | [Close pairs](../ThreeBody/SpatialOutside.lean#L25) · [Growth bound](../ThreeBody/SpatialTrap.lean#L18) · [Limit](../ThreeBody/SpatialCollapse.lean#L76) · [Physical endpoints](../ThreeBody/SpatialEnds.lean#L48) |
+| Does every physical path have a lift? | [Physical to centered](../ThreeBody/SpatialRelative.lean#L65) · [One ordinary stretch](../ThreeBody/SpatialOrdinary.lean#L60) · [Joining the two sides](../ThreeBody/SpatialJoin.lean#L33) · [Whole interval](../ThreeBody/SpatialTrace.lean#L61) |
+| Can the motion start at contact? | [Pair 12](../ThreeBody/SpatialBinaryStart.lean#L27) · [Pair 23](../ThreeBody/SpatialBinaryStart.lean#L43) · [Pair 31](../ThreeBody/SpatialBinaryStart.lean#L59) |
+| What happens to the velocities? | [Gap limit](../ThreeBody/SpatialContactLaw.lean#L16) · [No finite derivative](../ThreeBody/SpatialContactLaw.lean#L29) · [Third body](../ThreeBody/SpatialBinary.lean#L25) |
+| Where is the final statement in physical time? | [Maximal flight](../ThreeBody/Spatial.lean#L18) · [Existence](../ThreeBody/Spatial.lean#L35) · [Uniqueness](../ThreeBody/Spatial.lean#L40) · [Zero angular momentum at a finite end](../ThreeBody/Spatial.lean#L46) |
+
 ## Complete axiom audit
 
-These 3836 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 4512 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -378,3 +393,4 @@ These 3836 declarations are grouped by their role in the proofs. The [verificati
 * [The shape, size and time limits near a close pair](AuditPower.md)
 * [A falling triangle with one distant body](AuditAngles.md)
 * [Almost isosceles motion for all time](AuditEscape.md)
+* [Spatial motion through two-body collisions](AuditSpace.md)

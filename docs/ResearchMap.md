@@ -4,7 +4,7 @@
 
 Suppose you know the masses, positions and velocities of three stars. You can ask where they will be in twelve years. You can also ask whether all three will *ever* fall into the same point. A calculation that answers the first question can leave the second wide open.
 
-**The project can follow difficult examples for a specified length of time.** It also gives exact answers for some special kinds of motion. The main gaps are deciding which starting conditions lead to total collapse and knowing how much computation will guarantee an accurate prediction for an unfamiliar system.
+**We have a proof of how far the motion continues.** For any three distinct positions and any velocities in space, [one longest flight](Spatial.md) obeys the stated rules for two-body collisions. It runs until all three meet, or forever. A finite endpoint requires zero angular momentum. Deciding which starts reach that endpoint and forecasting an unfamiliar system within a practical budget remain separate problems.
 
 Throughout, each body is a point and gravity follows Newton’s law. Real stars have size and internal structure. The equations in this model give no rule for what comes out of a total collision.
 
@@ -16,7 +16,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 
 ## What already existed
 
-Away from collisions, Newton's differential equations determine a unique local motion. A collision of just two bodies can be handled by a change of coordinates and a different clock. In 1912, [Karl Sundman](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf) gave a convergent series solution for the case of nonzero total angular momentum. That condition rules out total collapse. [Moeckel and Montgomery](https://arxiv.org/abs/1202.0972) explain how to treat all three binary collision singularities in the plane. [Majorant series for the N-body problem](https://arxiv.org/abs/2103.12839) discusses explicit convergence bounds and time changes.
+Away from collisions, Newton's differential equations determine a unique local motion. A collision of just two bodies can be handled by a change of coordinates and a different clock. In 1912, [Karl Sundman](https://projecteuclid.org/journals/acta-mathematica/volume-36/issue-none/M%C3%A9moire-sur-le-probl%C3%A8me-des-trois-corps/10.1007/BF02422379.pdf) gave a convergent series solution for the case of nonzero total angular momentum. That condition rules out total collapse. [Heggie](https://link.springer.com/article/10.1007/BF01227621) gave a common system of equations regular at collisions of any pair. [Moeckel and Montgomery](https://arxiv.org/abs/1202.0972) explain how to treat all three binary collision singularities in the plane. [Majorant series for the N-body problem](https://arxiv.org/abs/2103.12839) discusses explicit convergence bounds and time changes.
 
 These results leave plenty to do. A convergent series can take an impractical number of terms. An accurate simulation can miss an event between two samples. Predicting positions before a collision is a different task from deciding whether the collision will occur.
 
@@ -82,9 +82,11 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 ## 3. Can we predict through a collision?
 
+**Lean proof.** At a collision of two labeled bodies, the rule here preserves internal energy and the limiting direction from one body to the other. The center of mass and the remaining body must have derivatives through the encounter. [Every admissible flight](Spatial.md) with the same initial data agrees, including at contact. The proof covers either direction of time and any sequence of colliding pairs. You can also [start at contact](../ThreeBody/SpatialBinaryStart.lean#L27) with the appropriate data.
+
 **Computation.** In the spatial example two bodies meet at exactly $`t=1/4096`$. A separate construction supplies the exact collision time as a check. The solver starts with ordinary incoming data. It gives intervals enclosing the positions before the collision, at the collision and on the outgoing branch selected by binary regularization. An ordinary velocity for the colliding pair at the instant of contact is not part of that claim.
 
-**Written argument and computation.** A newer construction uses one polynomial system for all three possible pairs and a clock that slows physical time near a collision. It is intended to represent the orbit up to its first triple collapse, even with zero angular momentum. The duration in the new variable can be infinite while only finite time passes on the physical clock. To turn that representation into a useful prediction we need to bound how much transformed time and how much precision a particular request requires. A proof for the transformed equations alone cannot answer that.
+**Draft and computation.** The [polynomial construction in the draft](drafts/global_flow.md) uses a different clock and normalization from the Lean proof. The duration in the new variable can be infinite while only finite time passes on the physical clock. To turn that representation into a useful prediction we need to bound how much transformed time and how much precision a particular request requires. A proof for the transformed equations alone cannot answer that.
 
 **Computation.** For two equal-mass collapse tests the solver enclosed the exact answers $`1/3`$ and $`\pi/4`$. The second run had a promised upper time. Tests with a changing unequal-mass triangle use separate series calculations to check the remaining time. Passing through an isolated two-body event and choosing what happens after three bodies coincide are physically distinct questions.
 

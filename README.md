@@ -2,6 +2,10 @@
 
 [Lean proofs](#main-results-verified-in-lean) · [Research drafts](#research-drafts) · [All findings](#all-findings) · [Open questions](#how-close-are-we-to-a-general-solution) · [Run the checks](#how-to-check-the-proofs) · [Timeline](#timeline)
 
+**How far can we follow three bodies under gravity?** Give three point masses any distinct starting positions and any velocities in space. [Lean proves there is a unique longest motion](docs/Spatial.md) under explicit rules for two-body collisions. It includes the instant of contact. If the motion ends in finite time, all three bodies meet. With nonzero angular momentum it lasts forever, in both directions.
+
+That leaves a practical question. Can we tell from the start how long a reliable calculation will take? We can do that in [some cases](docs/EncounterBudget.md). We also have results about which starts lead to a particular outcome.
+
 Place three bodies of known positive masses at the corners of a triangle. Fix the velocity of their center of mass and choose a future time for them to meet. **Exactly one set of starting velocities brings all three to the same point at that time without first lining up.** [Lean checks the proof](ThreeBody/PhysicalLaunch.lean#L22).
 
 If you choose an energy instead of a time, **two different launches can work**. Take [a triangle with masses 17, 26 and 41](docs/NegativeEnergy.md#two-launches-with-opposite-starts). At energy −35/8, exactly two launches lead directly to collapse. One starts by shrinking and arrives before 1.11 time units. The other starts by expanding and takes more than 6.145.
@@ -16,7 +20,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 3836 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 4512 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -133,6 +137,16 @@ Pick any tolerance, however small. Three equal masses can stay that close to an 
 
 This answers [Moeckel and Montgomery’s Question 3](docs/References.md#almost-isosceles-motion) as written. One body comes from far away, passes close to the other two, then escapes again. On both ends, the pair takes up less and less of the picture. The proof also covers the close pass. **The case where all three stay in a bounded region remains open here.**
 
+### 9. What happens when two bodies collide?
+
+**Lean checked** · [Explanation and diagram](docs/Spatial.md) · [Physical rules](ThreeBody/SpatialFlight.lean#L26) · [Theorem](ThreeBody/Spatial.lean#L35) · [Uniqueness](ThreeBody/Spatial.lean#L40)
+
+The gap between two bodies falls to zero. At the instant they meet, **neither has a finite velocity**. The other body keeps moving smoothly. Near contact, an eightfold decrease in the time remaining cuts the gap by a factor approaching four. [Lean proves the exact limit](ThreeBody/SpatialContactLaw.lean#L16) for every pair and every choice of masses.
+
+Imagine an arrow pointing from the first body to the second. The rule here keeps its limiting direction the same on both sides of contact. It preserves the internal energy and allows no kick to the third body or the center of mass. Under these conditions every admissible motion with the given start is part of the same longest flight. This covers repeated encounters, including changes of pair.
+
+You can even [start the problem at a collision](ThreeBody/SpatialBinaryStart.lean#L27). Supply the positions, internal energy, the direction of that arrow, and the velocities of the remaining body and the center of mass. There is no need to invent a speed for either colliding body.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -159,7 +173,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 
 ## How close are we to a general solution?
 
-[Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. A practical prediction also needs a bound on the error and an affordable amount of computation. Three questions remain central.
+[Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. It gives the motion a precise meaning even at a two-body collision. Three questions remain central.
 
 1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
 2. **How much work will a reliable forecast take?** The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
@@ -179,7 +193,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **834 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **3836 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **925 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **4512 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -360,12 +374,15 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>Predicting motion at collisions</strong> · Calculations and drafts, no Lean</summary>
+<summary><strong>Predicting motion at collisions</strong> · Longest flight in Lean, separate numerical tests</summary>
+
+* **Lean checked.** [Every ordinary start in space](ThreeBody/Spatial.lean#L35) has a unique longest flight under the [two-body collision rules](ThreeBody/SpatialFlight.lean#L26). The only possible finite endpoint is total collision. Nonzero angular momentum guarantees all time.
+* **Lean checked.** [Starting at contact](ThreeBody/SpatialBinaryStart.lean#L27) requires the energy, approach direction and the velocities of the third body and center of mass. The [gap law](ThreeBody/SpatialContactLaw.lean#L16) explains why neither colliding body has a finite velocity at that instant.
 
 * **Reported calculation.** Interval bounds enclose ordinary motion. Changes of coordinates and clock let the solver follow isolated two-body collisions in the plane and in space.
 * **Reported calculation.** A [three-dimensional test](docs/ResearchMap.md#3-can-we-predict-through-a-collision) encloses positions before, at and after a collision at exactly 1/4096. The velocities of the colliding pair are singular at contact.
 * **Reported calculation.** Collapse-time intervals contain the known answers 1/3 and π/4 in two tests. One test assumes an upper bound on the time. Other checks follow an unequal-mass triangle through a turnaround.
-* **Draft.** A [change of clock](docs/drafts/global_flow.md) could treat collisions of any pair before total collapse. The [proposed error and cost bounds](docs/Prediction.md) need independent review.
+* **Draft.** The [draft polynomial system](docs/drafts/global_flow.md) uses a different normalization from the [formal proof](docs/Spatial.md). Its [claims about prediction costs](docs/Prediction.md) need independent review.
 * **Draft.** The [outgoing motion after a triple collision](docs/LineupSequences.md#what-this-means-for-a-triple-collision) may depend on how the near misses approach that collision.
 
 </details>
@@ -491,11 +508,13 @@ The Euler criterion is the first result from that experiment that I felt was wor
 * **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
 * **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
 * **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
-* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times.
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times.
 
 I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
 ## Questions for independent review
+
+* **Two-body collisions.** Do the [physical conditions](ThreeBody/SpatialFlight.lean#L26) capture the intended continuation for labeled point masses? How does the [proof of maximality](docs/Spatial.md#4-compare-every-physical-motion) compare with classical formulations?
 
 * **Release from rest.** Does the [middle-body classification](docs/FirstMiddle.md) address the unequal-mass question in [Section 5.2](https://arxiv.org/pdf/2611.41774#page=20)? Are earlier proofs known for the open sets of counterexamples?
 * **Time to alignment.** Is the [energy-only bound](docs/LineupTime.md) known in this form? Can the maximum time be reduced further by using the motion of the triangle during the fall?
