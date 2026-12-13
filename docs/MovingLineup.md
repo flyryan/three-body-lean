@@ -82,7 +82,7 @@ After a warning at $`t`$ with tolerance $`\delta`$, set $`S=t+\delta`$. Use the 
 
 ```math
 \begin{aligned}
-c &= |R_{11}|+|R_{12}|+|R_{22}|+1/S, \\
+c &= |R_{11}|+|R_{12}|+|R_{22}|+1/S, \\[3pt]
 B &= 2\big(c(1+cS)I_0+|E|S-J_0\big)+M\lVert U\rVert^2 S .
 \end{aligned}
 ```
