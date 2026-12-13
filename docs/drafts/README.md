@@ -93,7 +93,7 @@ The [calculation guide](../../checks/README.md) lists every included replay and 
 
 ## Negative energy and collapse times
 
-* [NC · An interval with exactly two direct launches](negative_count.md) — A mass and size test for every triangle, with separate bounds on the early and late arrival times.
+* [NC · An interval with exactly two direct launches](negative_count.md) — A [Lean proof](../TwoLaunches.md) checks the count and time bounds. The draft also studies derivatives and computation.
 * [AO · The energy curve of direct collapse](direct_fold.md) — Two geometric tests for when the curve has one minimum. Includes a triangle with unequal masses and sides.
 * [AP · Counting all launches by a deadline](prompt_collapse.md) — Conditions that also exclude extra routes with earlier lineups or two-body collisions.
 * [AQ · Later collapses and accumulation of velocities](negative_atlas.md) — What can be enumerated for typical triangles and how the possible velocities cluster as the deadline grows.

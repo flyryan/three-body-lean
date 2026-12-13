@@ -4,7 +4,7 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
-The [Lean proof](../DirectCollapse.md) gives a lower bound on the number of direct launches near zero energy. The exact count below needs additional arguments.
+The [Lean proof](../TwoLaunches.md) gives an exact count on an explicit interval of negative energies for every triangle. The tests below aim to cover all energies for particular triangles.
 
 <details>
 <summary>Definitions and results used below</summary>

@@ -179,7 +179,11 @@ Run `python checks/run.py collapse`.
 * [Energy curve](research/verify_direct_fold.py) checks two mass triples, the intervals enclosing the minimum energies and four pairs of distinct arrival times. It also checks label permutations, examples outside the two geometric tests and rejections of inconsistent data. Floating-point work helps find trial paths. The [interval checker](src/collapse_action.py) bounds the error using rational arithmetic.
 * [Deadline](research/verify_prompt_collapse.py) checks the inequalities used to exclude earlier lineups, two dyadic grids and a separate decimal-grid comparison with 218,052 cells. It tests that the three example energies lie within the claimed range of the deadline test.
 
-For masses 8, 9 and 10, the lines beginning with `Pair -9.575` should give times near **0.9788860153** and **1.0342265782**. The [negative-energy guide](../docs/NegativeEnergy.md) distinguishes a certified numerical interval, the draft argument for how many launches exist, and the more limited count proved in Lean.
+For masses 8, 9 and 10, the lines beginning with `Pair -9.575` should give times near **0.9788860153** and **1.0342265782**. The [negative-energy guide](../docs/NegativeEnergy.md) explains why the count near this minimum still needs review.
+
+For a second test, run `python checks/research/verify_negative_count.py`. It checks the [size criterion](src/two_direct.py), five pairs of arrival times and rejection of incompatible data. Each time interval has width at most $2\cdot10^{-11}$. The search receives no time estimates. For the triangle with masses 17, 26 and 41 at energy −35/8, look for **1.10596763579** and **6.15243830555**. The line for energy −9.90 uses masses 3, 4 and 5 and a size ratio above 0.82, inside the [larger exact range](../docs/TwoLaunches.md).
+
+Lean checks the [number of direct launches and the two initial signs](../ThreeBody/UnequalLaunch.lean#L62) in the 17–26–41 example at −35/8. The decimal times use [separate error estimates](../docs/drafts/collapse_action.md). The claims about earlier lineups in the [calculation](research/verify_negative_count.py) also rely on the [draft argument](../docs/drafts/negative_count.md).
 
 ## What is included
 

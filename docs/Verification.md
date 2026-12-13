@@ -92,6 +92,8 @@ Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the 
 
 For the full range of energies, follow the [uniform bound on time](../ThreeBody/TimeWindow.lean#L59), [joint continuity](../ThreeBody/DirectEnergy.lean#L63), [existence and continuity of the minimum](../ThreeBody/EnergyFloor.lean) and [physical velocities at a given energy](../ThreeBody/DirectRange.lean). The [second derivative test](../ThreeBody/CurvatureRange.lean) gives the corresponding measurement thresholds.
 
+The [negative-energy proof](TwoLaunches.md) follows two routes. The [radial comparison](../ThreeBody/KeplerTimes.lean#L72) separates the two time windows. The [change of clock](../ThreeBody/TrialValue.lean#L106) controls the longer trip. Check the [physical theorem](../ThreeBody/TwoNegative.lean#L62) and [scalene example](../ThreeBody/UnequalLaunch.lean#L62) for their precise quantifiers.
+
 ## Inspecting tests on starting velocities
 
 Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions and [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84) for a two-way test on the given launch. The [proof guide](StartingData.md) describes where the argument uses continuity across earlier collisions. The test in [`Sundman.EventuallyCollides.test`](../ThreeBody/Equilateral.lean#L27) gives necessary conditions for a wider range of starting triangles.

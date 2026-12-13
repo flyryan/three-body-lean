@@ -23,7 +23,7 @@ Start with [three positive masses and the gravitational constant](../ThreeBody/M
 
 The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) converts this problem to [a two-column path](../ThreeBody/Flight.lean#L21) in reverse time with [a prescribed endpoint velocity](../ThreeBody/FlightExists.lean#L91). The proof checks the equations in both directions. At time zero [the physical velocity](../ThreeBody/LaunchReadings.lean#L22) and [the rate of change of size](../ThreeBody/LaunchReadings.lean#L31) agree with the right derivatives.
 
-The [argument](DirectCollapse.md) uses classical existence. It supplies no general algorithm for computing the velocity or recognizing a candidate from rounded coordinates. The negative-energy theorem supplies neither an exact count nor numerical endpoints of the interval.
+The [argument](DirectCollapse.md) uses classical existence. It supplies no general algorithm for computing the velocity or recognizing a candidate from rounded coordinates. For a range of negative energies the [exact count](#11-exactly-two-direct-launches) follows from a test on the initial data.
 
 ## 2. Starting velocities and time to collision
 
@@ -132,9 +132,22 @@ The [measurement guide](Measurements.md) separates the exact derivatives along a
 * [The formula and forbidden residues](../ThreeBody/ClockResidues.lean) give [exactly nine surviving centers](../ThreeBody/ClockCount.lean). [Phase arithmetic](../ThreeBody/ClockPhase.lean) separates [entire intervals](../ThreeBody/ProbeSeparation.lean) around the centers.
 * [The distance tests](../ThreeBody/ProbeGeometry.lean) and [interval lengths](../ThreeBody/ProbeEvents.lean) give [bounds on the no-visit probability](../ThreeBody/ProbeProbability.lean) under the stated error assumptions. See the [worked example](Uncertainty.md#a-worked-example) for the limits of this result.
 
+## 11. Exactly two direct launches
+
+The [proof](TwoLaunches.md) requires a noncollinear start. Set $x=H\sqrt{I_0}/\kappa$ for energy $-H<0$. The [cutoff](../ThreeBody/ShortAngle.lean#L64) exceeds 0.82.
+
+| Question | Lean |
+| --- | --- |
+| Which durations are impossible even with earlier lineups? | [Reference motion](../ThreeBody/KeplerArc.lean), [comparison at the singular endpoint](../ThreeBody/KeplerEndpoint.lean#L102), [excluded interval](../ThreeBody/KeplerTimes.lean#L95) |
+| Why is there a direct launch on each side of the gap for $0<x<1$? | [Energy at the midpoint](../ThreeBody/NegativeLaunch.lean#L20), [existence](../ThreeBody/NegativeLaunch.lean#L55) |
+| Why is the early launch unique below and at the cutoff? | [Dilation](../ThreeBody/EarlyCollapse.lean#L66), [ordering](../ThreeBody/ShortBranch.lean#L47), [early uniqueness](../ThreeBody/EarlyCollapse.lean#L72) |
+| Why is there at most one late launch? | [Clock change](../ThreeBody/ActionClock.lean#L77), [comparison](../ThreeBody/TrialValue.lean#L106), [minimum test](../ThreeBody/ActionMinimum.lean#L90), [two trips](../ThreeBody/LateLaunch.lean#L68), [late uniqueness](../ThreeBody/TwoNegative.lean#L45) |
+| Is this a count of physical velocities with time free? | [Exactly two time and velocity pairs](../ThreeBody/TwoNegative.lean#L62), [cardinality under the rational test](../ThreeBody/TwoNegative.lean#L93) |
+| Can the launches start in opposite directions? | [Exact example data](../ThreeBody/UnequalData.lean#L19), [gap](../ThreeBody/UnequalLaunch.lean#L19), [two signs and full count](../ThreeBody/UnequalLaunch.lean#L62) |
+
 ## Complete axiom audit
 
-These 362 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 443 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -689,3 +702,93 @@ These 362 declarations are grouped by their role in the proofs. The [verificatio
 * [`Probes.decode56`](../ThreeBody/ProbeProbability.lean#L68)
 * [`Probes.fails55`](../ThreeBody/ProbeProbability.lean#L76)
 * [`Probes.precision`](../ThreeBody/ProbeProbability.lean#L89)
+
+### Comparison with the radial motion and the early launch
+
+* [`Sundman.Pieces.reverse_compare`](../ThreeBody/ReturnParameter.lean#L22)
+* [`Sundman.Arc.elapsed_strict`](../ThreeBody/KeplerArc.lean#L67)
+* [`Sundman.Arc.radius_deriv`](../ThreeBody/KeplerArc.lean#L87)
+* [`Sundman.Arc.velocity_deriv`](../ThreeBody/KeplerArc.lean#L95)
+* [`Sundman.Arc.energy`](../ThreeBody/KeplerArc.lean#L106)
+* [`Sundman.Arc.small_time`](../ThreeBody/KeplerArc.lean#L120)
+* [`Sundman.Arc.radial_tangent`](../ThreeBody/KeplerCompare.lean#L51)
+* [`Sundman.Arc.J_deriv`](../ThreeBody/KeplerCompare.lean#L79)
+* [`Sundman.Arc.J_mono`](../ThreeBody/KeplerCompare.lean#L95)
+* [`Sundman.Approach.near_end`](../ThreeBody/KeplerEndpoint.lean#L20)
+* [`Sundman.Arc.J_lower`](../ThreeBody/KeplerEndpoint.lean#L40)
+* [`Sundman.Arc.J_nonneg`](../ThreeBody/KeplerEndpoint.lean#L55)
+* [`Sundman.Arc.excess_deriv`](../ThreeBody/KeplerEndpoint.lean#L72)
+* [`Sundman.Arc.excess_mono`](../ThreeBody/KeplerEndpoint.lean#L85)
+* [`Sundman.Arc.compare`](../ThreeBody/KeplerEndpoint.lean#L102)
+* [`Sundman.Arc.ref_energy`](../ThreeBody/KeplerTimes.lean#L25)
+* [`Sundman.Arc.ref_k`](../ThreeBody/KeplerTimes.lean#L29)
+* [`Sundman.Arc.ref_peak`](../ThreeBody/KeplerTimes.lean#L33)
+* [`Sundman.Arc.other_time`](../ThreeBody/KeplerTimes.lean#L47)
+* [`Sundman.Total.at_angle`](../ThreeBody/KeplerTimes.lean#L72)
+* [`Sundman.Total.excluded_interval`](../ThreeBody/KeplerTimes.lean#L95)
+* [`Collapse.at_angle`](../ThreeBody/KeplerTimes.lean#L115)
+* [`Collapse.excluded_interval`](../ThreeBody/KeplerTimes.lean#L122)
+* [`Sundman.Arc.cutoff_eq`](../ThreeBody/ShortAngle.lean#L50)
+* [`Sundman.Arc.cutoff_unique`](../ThreeBody/ShortAngle.lean#L56)
+* [`Sundman.Arc.ratio_range`](../ThreeBody/ShortAngle.lean#L64)
+* [`Sundman.Arc.cutoff_time`](../ThreeBody/ShortAngle.lean#L73)
+* [`Sundman.Arc.short_radial`](../ThreeBody/EarlyCollapse.lean#L23)
+* [`Sundman.Arc.cutoff_scale`](../ThreeBody/EarlyCollapse.lean#L34)
+* [`Sundman.Total.early_speed`](../ThreeBody/EarlyCollapse.lean#L47)
+* [`Collapse.early_speed`](../ThreeBody/EarlyCollapse.lean#L66)
+* [`Collapse.only_early`](../ThreeBody/EarlyCollapse.lean#L72)
+* [`Placement.below_at_peak`](../ThreeBody/NegativeLaunch.lean#L20)
+* [`Placement.separated`](../ThreeBody/NegativeLaunch.lean#L32)
+* [`Placement.two_by_size`](../ThreeBody/NegativeLaunch.lean#L55)
+* [`Placement.upper_bound`](../ThreeBody/NegativeLaunch.lean#L69)
+* [`negative_split`](../ThreeBody/NegativeLaunch.lean#L83)
+
+### Changing the clock and the late launch
+
+* [`Dilation.dclock`](../ThreeBody/ActionClock.lean#L44)
+* [`Dilation.dbase`](../ThreeBody/ActionClock.lean#L52)
+* [`Dilation.darea`](../ThreeBody/ActionClock.lean#L58)
+* [`Dilation.clock_end`](../ThreeBody/ActionClock.lean#L77)
+* [`Dilation.Valid.strict`](../ThreeBody/ActionClock.lean#L105)
+* [`Dilation.Valid.lower`](../ThreeBody/ActionClock.lean#L112)
+* [`Dilation.Valid.positive`](../ThreeBody/ActionClock.lean#L125)
+* [`Flight.inertia_cap`](../ThreeBody/TrialBounds.lean#L17)
+* [`Dilation.rescale`](../ThreeBody/TrialBounds.lean#L42)
+* [`Dilation.square`](../ThreeBody/TrialBounds.lean#L58)
+* [`Dilation.pair`](../ThreeBody/TrialBounds.lean#L68)
+* [`Form.Jet.pulled`](../ThreeBody/TrialComparison.lean#L19)
+* [`Dilation.compare_terms`](../ThreeBody/TrialComparison.lean#L43)
+* [`Dilation.step_nonneg`](../ThreeBody/TrialComparison.lean#L60)
+* [`Dilation.through_end`](../ThreeBody/TrialValue.lean#L48)
+* [`Dilation.left_bound`](../ThreeBody/TrialValue.lean#L58)
+* [`Dilation.nonnegative`](../ThreeBody/TrialValue.lean#L74)
+* [`Dilation.estimate`](../ThreeBody/TrialValue.lean#L90)
+* [`Dilation.trial`](../ThreeBody/TrialValue.lean#L106)
+* [`Dilation.Test.interior`](../ThreeBody/ActionMinimum.lean#L53)
+* [`Dilation.Test.quadratic`](../ThreeBody/ActionMinimum.lean#L73)
+* [`Dilation.obstruction`](../ThreeBody/ActionMinimum.lean#L90)
+* [`Schedule.minimum_test`](../ThreeBody/LateLaunch.lean#L36)
+* [`Schedule.duplicate_bound`](../ThreeBody/LateLaunch.lean#L50)
+* [`Collapse.duplicate_bound`](../ThreeBody/LateLaunch.lean#L68)
+* [`Collapse.only_late`](../ThreeBody/LateLaunch.lean#L82)
+
+### The exact count and a scalene example
+
+* [`Sundman.Arc.late_size`](../ThreeBody/TwoNegative.lean#L22)
+* [`Collapse.late_unique`](../ThreeBody/TwoNegative.lean#L45)
+* [`exactly_two_negative`](../ThreeBody/TwoNegative.lean#L62)
+* [`two_velocities`](../ThreeBody/TwoNegative.lean#L93)
+* [`Masses.area_formula`](../ThreeBody/PhysicalDuration.lean#L31)
+* [`Collapse.delay_bound`](../ThreeBody/PhysicalDuration.lean#L43)
+* [`Unequal.geometry`](../ThreeBody/UnequalData.lean#L19)
+* [`Unequal.scale`](../ThreeBody/UnequalData.lean#L44)
+* [`Unequal.normalized`](../ThreeBody/UnequalData.lean#L49)
+* [`Unequal.size_test`](../ThreeBody/UnequalData.lean#L54)
+* [`Unequal.clock_scale`](../ThreeBody/UnequalData.lean#L62)
+* [`Unequal.radius`](../ThreeBody/UnequalData.lean#L74)
+* [`Unequal.times`](../ThreeBody/UnequalData.lean#L89)
+* [`Unequal.exclusion`](../ThreeBody/UnequalLaunch.lean#L19)
+* [`Unequal.expanding`](../ThreeBody/UnequalLaunch.lean#L28)
+* [`Unequal.shrinking`](../ThreeBody/UnequalLaunch.lean#L41)
+* [`Unequal.count`](../ThreeBody/UnequalLaunch.lean#L52)
+* [`Unequal.diagram`](../ThreeBody/UnequalLaunch.lean#L62)

@@ -2,7 +2,7 @@
 
 [Subject index](README.md#negative-energy-and-collapse-times) · [Reader’s guide](../NegativeEnergy.md) · [Lean coverage](../ProofIndex.md)
 
-**Research draft.** The full argument has not been verified in Lean.
+**Research draft.** Lean checks [the count and the time bounds](../TwoLaunches.md) using a finite comparison for the late arrival. The results about derivatives, prediction algorithms and excluding earlier lineups in specific examples need separate review. [Reproduce the calculations](../../checks/README.md#negative-energy).
 
 <details>
 <summary>Definitions and results used below</summary>

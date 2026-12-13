@@ -24,6 +24,8 @@ Use gravity constant $G=1$ and an equilateral triangle of side one. The table gi
 
 This is one way a rounded input can change a yes-or-no answer. A small error in a velocity can matter even when a simulation still shows a very close approach.
 
+A [negative-energy exclusion](../ThreeBody/KeplerTimes.lean#L95) also applies to motions with earlier lineups. For a specific [triangle with masses 17, 26 and 41](NegativeEnergy.md#two-launches-with-opposite-starts), no collision of all three can occur between times 1.11 and 6.145 inclusive at energy −35/8. Other times still require a test.
+
 ## Which motions count?
 
 The bodies are point masses with [positive masses and gravity](../ThreeBody/Masses.lean#L57). Time is physical. All energies and angular momenta below are measured relative to the center of mass. The usual plane and three-dimensional space both fit the proof.

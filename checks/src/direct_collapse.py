@@ -1,10 +1,14 @@
-"""The fixed-duration proposals used in the energy-curve checks."""
+"""Direct launches at fixed time and verification of time brackets."""
 
+from __future__ import annotations
+
+from dataclasses import dataclass
 from fractions import Fraction as F
 
-from .collapse_action import certify, check_gram, dynamics, spatial_gram
+from .collapse_action import Certificate, certify, check_gram, dynamics, spatial_gram
 from .collapse_trial import proposal
-from .validated_three_body import _rational
+from .validated_three_body import Interval as I
+from .validated_three_body import UnverifiedStep, _rational
 
 
 def dilation(cert):
@@ -14,6 +18,14 @@ def dilation(cert):
     return (x * p + 2 * y * q + z * r) * cert.duration.reciprocal()
 
 
+def parameter(cert, quantity):
+    if quantity == "dilation":
+        return dilation(cert)
+    if quantity == "energy":
+        return cert.energy()
+    raise ValueError("Choose energy or dilation")
+
+
 def grid(length=70, finest=5, per_level=3, coarsest=1):
     """A proposal grid with shorter steps at the prescribed endpoint."""
     if not 0 <= coarsest < finest or min(per_level, length) < 1:
@@ -21,6 +33,150 @@ def grid(length=70, finest=5, per_level=3, coarsest=1):
     return tuple(
         F(1, 1 << i) for i in range(finest, coarsest, -1) for _ in range(per_level)
     ) + (F(1, 1 << coarsest),) * (length << coarsest)
+
+
+@dataclass(frozen=True)
+class DirectBracket:
+    quantity: str
+    target: F
+    launch: Certificate
+    left: I
+    right: I
+
+    @property
+    def unique_direct(self):
+        return self.target >= 0
+
+
+def prove_bracket(
+    gram,
+    masses,
+    gravity,
+    quantity,
+    target,
+    left,
+    right,
+    *,
+    order=22,
+    digits=36,
+    bits=256,
+    widths=None,
+):
+    """Certify a strict intermediate-value bracket and all direct velocities therein.
+
+    At negative targets no uniqueness is inferred by this function. There is
+    at least one exact launch. The full returned box need not consist of launches.
+    """
+    left, right, target = map(_rational, (left, right, target))
+    if not 0 < left < right:
+        raise ValueError("Positive increasing time bracket required")
+    if widths is None:
+        widths = grid()
+    props = dict(widths=widths, order=order, digits=digits)
+    ends = []
+    for t in (left, right):
+        trial = proposal(gram, masses, gravity, t, **props)
+        cert = certify(trial, gram, masses, gravity, t, bits=bits)
+        ends.append(parameter(cert, quantity))
+    a, b = ends
+    if not (a.lower > target > b.upper or b.lower > target > a.upper):
+        raise UnverifiedStep("No strict opposite signs on the two ends")
+    launch = certify(trial, gram, masses, gravity, left, until=right, bits=bits)
+    return DirectBracket(quantity, target, launch, a, b)
+
+
+def suggest_time(
+    gram,
+    masses,
+    gravity,
+    quantity,
+    target,
+    t0,
+    t1,
+    *,
+    order=17,
+    length=46,
+    finest=5,
+    steps=10,
+):
+    """Untrusted secant prediction. Failures here have no physical implication."""
+    target = _rational(target)
+    widths = grid(length, finest)
+    guess = None
+
+    def error(t):
+        nonlocal guess
+        test, guess = proposal(
+            gram,
+            masses,
+            gravity,
+            t,
+            widths=widths,
+            order=order,
+            digits=26,
+            guess=guess,
+            return_guess=True,
+        )
+        # Use only the proposal center. The proof routine independently solves
+        # both neighboring problems and checks the entire time bracket.
+        center = tuple(
+            sum(row[::2]) - sum(row[1::2]) for row in test[0].coefficients[3:]
+        )
+        mock = Certificate(
+            check_gram(gram),
+            tuple(map(F, masses)),
+            F(gravity),
+            t,
+            t,
+            center,
+            F(0),
+            F(0),
+            F(0),
+            F(0),
+            0,
+            144,
+        )
+        val = parameter(mock, quantity)
+        return (val.lower + val.upper) / 2 - target
+
+    a, b = map(_rational, (t0, t1))
+    fa, fb = error(a), error(b)
+    for _ in range(steps):
+        if fb == fa:
+            break
+        c = F(round((b - fb * (b - a) / (fb - fa)) * (10**20)), 10**20)
+        if c <= 0:
+            raise ArithmeticError("Unsuccessful time proposal")
+        if abs(c - b) < F(1, 10**16):
+            return c
+        a, fa, b, fb = b, fb, c, error(c)
+    return b
+
+
+def solve(
+    positions,
+    masses,
+    gravity,
+    quantity,
+    target,
+    t0,
+    t1,
+    *,
+    radius=F(1, 10**10),
+    finest=5,
+    **options,
+):
+    """Search near two time guesses and prove a launch for the requested scalar."""
+    H = spatial_gram(positions)
+    t = suggest_time(H, masses, gravity, quantity, target, t0, t1, finest=finest)
+    radius = _rational(radius)
+    if radius <= 0:
+        raise ValueError("Use a positive duration radius")
+    t = radius * round(t / radius)
+    options.setdefault("widths", grid(finest=finest))
+    return prove_bracket(
+        H, masses, gravity, quantity, target, t - radius, t + radius, **options
+    )
 
 
 def continued_trial(

@@ -17,6 +17,7 @@ A triangle has several ways to change shape, even while its overall size shrinks
 | Energy below the minimum for this triangle | [No direct launch](../ThreeBody/DirectRange.lean#L59) |
 | Energy at the minimum | [At least one direct launch](../ThreeBody/EnergyFloor.lean#L38) |
 | Energy strictly between the minimum and zero | [At least two launches with different times](../ThreeBody/DirectRange.lean#L50) |
+| Negative energy in the [range given by the size test](NegativeEnergy.md#exactly-two-launches-from-a-size-test) | [Exactly two launches with separate time windows](../ThreeBody/TwoNegative.lean#L62) |
 
 The **inward dilation** measures how fast the system’s mass-weighted squared size $I$ is decreasing. In the direction of collapse it is $-I'/2$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.
 
@@ -28,11 +29,11 @@ The [measurement argument](Measurements.md#two-derivatives-at-the-start-of-a-dir
 
 ## Why negative energy needs care
 
-**Lean checked.** For each starting triangle there is a [lowest possible energy](../ThreeBody/DirectRange.lean#L59) for direct collapse. This number is negative. It [varies continuously](../ThreeBody/EnergyFloor.lean#L69) with the initial positions for fixed masses and gravity. The theorem leaves open whether more than one launch reaches the minimum and whether more than two can have any given energy between there and zero.
+**Lean checked.** For each starting triangle there is a [lowest possible energy](../ThreeBody/DirectRange.lean#L59) for direct collapse. This number is negative. It [varies continuously](../ThreeBody/EnergyFloor.lean#L69) with the initial positions for fixed masses and gravity. For every triangle a [size test](TwoLaunches.md) gives an explicit range of negative energies with exactly two launches. Counting the launches at all remaining negative energies is an open question in the formal proof.
 
-**Separate calculation.** For masses 17, 26 and 41 with $G=1/378$, two launches from the same triangle have energy $-35/8$. One shrinks at once and the other expands first. The [numerical example](ResearchMap.md#2-can-we-work-backward-from-triple-collapse) gives different collision times. The initial rates of change of size distinguish them. The specific numerical example is separate from the general uniqueness proof.
+**Unequal masses.** For masses 17, 26 and 41 with $G=1/378$, take the triangle with vertices $(0,0)$, $(1,0)$ and $(3/5,7/10)$. At energy $-35/8$, Lean proves that [exactly two direct launches work](../ThreeBody/UnequalLaunch.lean#L62). One shrinks at once and the other expands first. The [separate calculation](../checks/README.md#negative-energy) narrows the two arrival times.
 
-The [negative-energy guide](NegativeEnergy.md) explains a different example in which both launches begin by shrinking. It separates the arithmetic checks from the proposed exact count at each energy.
+The [negative-energy guide](NegativeEnergy.md) explains a different example in which both launches begin by shrinking. The two times are less than a millionth of a time unit apart.
 
 ## What Lean checks in physical coordinates
 
