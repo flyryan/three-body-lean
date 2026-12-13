@@ -66,13 +66,13 @@ J=0,\qquad d_0>0,\qquad
 d_0^2 \ge 2eI_0+2\kappa\sqrt{I_0}.
 ```
 
-The last inequality measures how much of the velocity must point inward. [Equality forces an equilateral triangle shrinking uniformly](../ThreeBody/RadialEquality.lean#L65). For all other triangles the inequality must be strict. See the [3–4–5 triangle right on the boundary](ExactLaunch.md#an-exact-boundary). The time then lies between [a lower bound](../ThreeBody/CollapseClock.lean#L80) and [an upper bound](../ThreeBody/CollapseClock.lean#L67)
+The last inequality measures how much of the velocity must point inward. [Equality forces an equilateral triangle shrinking uniformly](../ThreeBody/RadialEquality.lean#L65). For all other triangles the inequality must be strict. See the [3–4–5 triangle right on the boundary](ExactLaunch.md#an-exact-boundary). The [two time estimates](PositiveTime.md) give these simple bounds on any triple collision.
 
 ```math
-\frac{I_0}{2d_0} \le T \le \frac{2I_0^{3/4}}{3\sqrt{2\kappa}} .
+\frac{2I_0}{3d_0} \le T \le \frac{2I_0^{3/4}}{3\sqrt{2\kappa}} .
 ```
 
-At zero energy with an equilateral start the [upper bound is exact](../ThreeBody/ParabolicClock.lean#L48). A time bound conditional on collision does not say how many solver steps are needed to reach it.
+Both inequalities are [strict at positive energy](../ThreeBody/RadialSeriesImprovement.lean#L38). At zero energy a pure contraction attains the lower bound and an [equilateral collapse attains both](../ThreeBody/RadialSeriesExtremes.lean#L51). A bound on the time of a collision says little about the number of solver steps needed to reach it.
 
 **For an equilateral start at $`e\ge 0`$**, compute $`c=d_0/I_0`$. The [necessary and sufficient test](../ThreeBody/Equilateral.lean#L84) is
 

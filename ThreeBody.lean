@@ -78,3 +78,4 @@ public import ThreeBody.SpatialFamilyExtrema
 public import ThreeBody.SpatialResponseResult
 public import ThreeBody.SpatialTransportPredictions
 public import ThreeBody.SpatialTransportWidths
+public import ThreeBody.RadialSeriesImprovement

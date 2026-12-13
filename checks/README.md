@@ -142,6 +142,16 @@ python checks/series/radial_time.py
 
 Expect **281 radial Kepler arcs** with inward, stationary and outward starting velocities. A deliberate time shift of $`10^{-70}`$ must fail each comparison. The script also checks two starts with the same time estimate and different outcomes, 512 starts with a nonradial component, and four perturbations as small as $`10^{-40}`$. It uses exact fractions for the sample data and 512-bit interval arithmetic for the comparisons.
 
+## Checking the collapse time bounds
+
+At [zero and positive energy](../docs/PositiveTime.md), the time of a total collision lies between two sums. The following test uses `python-flint`. It compares both series to a separate expression for the integral of radial fall time. It also computes the time from the acceleration of one outer body on a symmetric line.
+
+```sh
+python checks/series/positive_time.py
+```
+
+The test varies the initial distance, gravity and speed in 128 cases. It checks the first 96 brackets for each of the two series, including cases where the ratio of successive powers is very close to one. Expect `256 comparisons with the fall integral, 24576 finite brackets`. These checks test the arithmetic in examples. The [Lean proof](../ThreeBody/RadialSeriesDates.lean#L44) applies without a symmetry assumption.
+
 ## Testing the collapse time
 
 For [the two examples on a line](../docs/RadialTime.md#same-time-estimate-different-outcomes), supply just the 22 numbers describing the starting state. They are the three masses, the gravity constant, the three position vectors and then the three velocity vectors. Write fractions as `numerator/denominator`. Omit the time and tolerance.

@@ -10,7 +10,7 @@
 
 **Could we have missed a close pass?** For [three unequal masses](docs/Twelve.md), two pairs took turns coming close. They alternated for twenty visits. Then the same pair came close twice more. By time 49 the Lean program had [checked all 27 visits](docs/LongRun.md). The closest was the ninth, when B and C came within 0.000415 units. The [proof](ThreeBody/SpatialLongConfirm.lean#L67) explains how checking the motion between samples rules out any extra visits. The bodies spend [about 10.686% of the time](docs/Crossings.md) below the threshold of 0.6.
 
-**How early could all three bodies meet?** At negative energy, [a formula using the starting data](docs/RadialTime.md) gives a time before which triple collapse is impossible. [Lean checks exactly when collapse occurs at that time](ThreeBody/SpatialRadialInterval.lean#L74). If the conditions fail, the bodies survive longer. A later collapse is still possible.
+**How early could all three bodies meet?** We have [a lower time bound at negative energy](docs/RadialTime.md) and [both a lower and an upper bound at zero or positive energy](docs/PositiveTime.md). The formulas use the starting data. Lean checks the equality cases. When the energy is nonnegative, changing shape at any point before collapse forces the meeting to happen later than the lower bound.
 
 The series can be slow. [Starting a new series at each step](docs/Steps.md) can cut the work dramatically. Lean bounds how much rounding error builds up each time. With nonzero angular momentum, we can [bound the number of series terms before tracing the motion](docs/Plan.md). The bound can be far too large to guide a real calculation.
 
@@ -28,7 +28,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7943 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8042 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -67,7 +67,7 @@ For **any triangle with unequal sides**, a direct collapse requires the shape to
 
 For example, masses 1, 2 and 5 at the corners of a triangle with all sides of length one [meet at exactly one sixth of a time unit](docs/StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) with the specified velocities. An arbitrarily small change can prevent the collision even when the system is still shrinking and has zero angular momentum. [`UnitTriangle.exact_launch`](ThreeBody/UnitTriangle.lean#L97) · [`UnitTriangle.perturbed`](ThreeBody/UnitTriangle.lean#L72)
 
-For **any starting triangle**, [nonzero angular momentum](ThreeBody/Sundman.lean#L94) rules out triple collision. At zero or positive energy Lean also gives a minimum inward speed and [a deadline](ThreeBody/CollapseClock.lean#L67). [Only a uniformly shrinking equilateral triangle can meet the speed bound exactly](ThreeBody/RadialEquality.lean#L65). Even a triangle that passes these tests might miss the collision.
+For **any starting triangle**, [nonzero angular momentum](ThreeBody/Sundman.lean#L94) rules out triple collision. At zero or positive energy the bodies must [shrink fast enough](ThreeBody/RadialEquality.lean#L65). If they do meet, [the time lies between two numbers](docs/PositiveTime.md) we can compute before following the motion. Only a pure contraction can meet the lower bound. Only an equilateral start can reach the upper bound. These tests leave open whether a general triangle that passes them actually collapses.
 
 [Try these tests in Lean](docs/ExactLaunch.md). The program checks the proposed velocities and counts direct launches at the same energy. In [one example](ThreeBody/ExactExamples.lean#L29) it rules out the supplied velocities and proves that exactly two others work. In [another example](ThreeBody/TurnExamples.lean#L57), at least two launches work at the given energy. Whether the proposed one works is still open.
 
@@ -273,7 +273,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1448 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7943 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1472 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8042 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -589,6 +589,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** The [sign](ThreeBody/ShapeGain.lean#L59) and [speed](ThreeBody/ShapeLaunch.lean#L71) of the initial shape change can rule out direct collapse. In a [worked example](ThreeBody/SlowTriangle.lean#L118) the speed test excludes one proposed launch even though two others work.
 * **Lean checked.** For [radial velocities on any triangle](ThreeBody/RadialDecision.lean#L44), and for [any velocities on an equilateral triangle](ThreeBody/RadialDecision.lean#L73), a direct collapse test works at every energy.
 * **Lean checked.** For equilateral starts at nonnegative energy the [test](docs/StartingData.md#tests-on-the-initial-state) uses only the supplied positions and velocities. It requires exact equality. [`Sundman.equilateral_test`](ThreeBody/Equilateral.lean#L84)
+* **Lean checked.** At nonnegative energy, [two convergent estimates](docs/PositiveTime.md) bound the time of a triple collision, including after earlier lineups or regularized binary contacts. [Lower equality](ThreeBody/RadialSeriesFastest.lean#L28) · [Upper equality](ThreeBody/RadialSeriesExtremes.lean#L39) · [Numerical examples](checks/README.md#checking-the-collapse-time-bounds)
 * **Lean checked.** The [sharper speed inequality](ThreeBody/SharpLaunch.lean#L51) and [turning test](ThreeBody/MiddleDirection.lean#L41) detect different failures. The [middle side](ThreeBody/MiddleDirection.lean#L54) obeys the same rule for every choice of masses. [Proof and examples](docs/Turning.md)
 * **Reported calculation.** A separate test for exact fractional inputs returns collapse, no collapse or undecided.
 * **Draft.** For inputs supplied one digit at a time, deciding exact collision can require knowing whether an infinite stream ever contains a 1. The draft treats the distinction between a binary encounter and a near miss, and a separate nonnegative-energy collapse question.

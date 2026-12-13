@@ -674,9 +674,24 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | How much each event can move between any two paths | [`event_spread`](../ThreeBody/SpatialTransportSpread.lean#L36) |
 | All fourteen error estimates as the multiplier and other inputs vary | [`table_test`](../ThreeBody/SpatialTransportPredictions.lean#L31) |
 
+## 55. Time of triple collapse at zero or positive energy
+
+[Explanation and examples](PositiveTime.md) · [All supporting declarations](AuditPositiveTime.md) · [Numerical checks](../checks/README.md#checking-the-collapse-time-bounds)
+
+| What is checked? | Declaration in `Sundman.RadialSeries` |
+| --- | --- |
+| Both bounds on the time of triple collapse | [`dates`](../ThreeBody/RadialSeriesDates.lean#L44) |
+| The same bounds on the remaining time | [`window`](../ThreeBody/RadialSeriesWindow.lean#L20) |
+| The lower endpoint uses only initial energy, size and inward rate | [`from_data`](../ThreeBody/RadialSeriesImprovement.lean#L23) |
+| Error after any finite number of terms | [`initial_interval`](../ThreeBody/RadialSeriesInput.lean#L30), [`initial_width`](../ThreeBody/RadialSeriesInput.lean#L35) |
+| Pure contraction characterizes the earliest time | [`fastest_iff`](../ThreeBody/RadialSeriesFastest.lean#L28) |
+| An equilateral start characterizes the latest time | [`slowest_iff`](../ThreeBody/RadialSeriesExtremes.lean#L39), [`both_equal`](../ThreeBody/RadialSeriesExtremes.lean#L51) |
+| Both simpler bounds are strict at positive energy | [`positive_bounds`](../ThreeBody/RadialSeriesImprovement.lean#L38) |
+| At zero energy the first term suffices | [`zero_bounds`](../ThreeBody/RadialSeriesImprovement.lean#L48) |
+
 ## Complete axiom audit
 
-These 7943 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 8042 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -718,3 +733,4 @@ These 7943 declarations are grouped by their role in the proofs. The [verificati
 * [Stability under independent changes to all 22 inputs](AuditFamilies.md)
 * [Checking the fourteen prediction formulas at changing launch speeds](AuditPredictions.md)
 * [Signed error bounds for the seven and twenty-seven close passes](AuditTransport.md)
+* [Sharp time bounds for total collision at nonnegative energy](AuditPositiveTime.md)
