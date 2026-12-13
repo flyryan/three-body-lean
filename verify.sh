@@ -103,6 +103,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.mulIndex_shift"] = "propext"
   smaller["Space.Newton.diff_eq"] = "propext"
   smaller["Space.Newton.allPairs_ok"] = "propext"
+  smaller["Space.Newton.Family.table_slopes"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"

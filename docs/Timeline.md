@@ -77,6 +77,8 @@ I checked [when each close pass starts and ends](Crossings.md). That put the tot
 
 I tested [families of starting points](Families.md) by letting each of the 22 inputs change independently. I could still account for all 27 visits if the changes were small enough. For this calculation, even the wider of the two input ranges was much narrower than ordinary measurement precision.
 
+I also tested the [seven predictions of time and seven of distance](Predictions.md) as the starting velocities varied together. Lean checked the error bound over a short continuous interval around the original speeds.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

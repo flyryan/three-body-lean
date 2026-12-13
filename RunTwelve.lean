@@ -1,3 +1,4 @@
+import ThreeBody.SpatialResponseCase
 import ThreeBody.SpatialFamilyCases
 import ThreeBody.SpatialTimingSeven
 import ThreeBody.SpatialTimingInputs
@@ -322,6 +323,7 @@ def checkFamily (plan : Family.Request) (path : String) : IO Unit := do
 
 /-- All event modes require complete coverage and separation between visits. -/
 def main (args : List String) : IO Unit := do
+  if let ["predict-12",path] := args then return ← checkFamily Family.exact12 path
   if let ["box-tests-12",path] := args then return ← testFamily Family.box12 path
   if let ["box-tests-49",path] := args then return ← testFamily Family.box49 path
   if let ["family-12",path] := args then return ← checkFamily Family.box12 path
@@ -338,7 +340,7 @@ def main (args : List String) : IO Unit := do
     | [mode,path] =>
       if ["seven","nominal","24","49","profile-12"].contains mode then pure (mode,path)
       else throw <| IO.userError "unknown mode"
-    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|family-12|family-49|box-tests-12|box-tests-49|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
+    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|family-12|family-49|box-tests-12|box-tests-49|predict-12|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
   let start ← IO.monoMsNow
   let gs ← NewtonFile.readAll path
   IO.eprintln s!"read {gs.length} sections, ms={(←IO.monoMsNow)-start}"

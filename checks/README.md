@@ -414,6 +414,18 @@ ffd601260d8abb66a52762079e11f1a6d8c83e1cb8a10bc07011201e3cc9a358  small49.wtn
 6160ff4550a0ac97a26ef2f1064891e3a14e660e93ca93152487aa8bdf2ca6d8  robust49.txt
 ```
 
+## Checking the speed formulas
+
+Use the same [478-step file](#changing-all-the-inputs) as the short test with independent input changes. The `predict-12` command narrows the time and distance intervals to the ones used in the [comparison with the formulas](../docs/Predictions.md).
+
+```sh
+python checks/series/newton_sizing.py --bits 304 --cube 256 --stop 12 --out .local/small12.wtn
+lake env lean --run RunTwelve.lean predict-12 .local/small12.wtn > .local/pred12.txt
+python checks/series/newton_disks.py .local/small12.wtn .local/pred12.txt
+```
+
+The saved report has SHA-256 `a0382b4533fd5d3b465cdedb96f3d2cefb61eed31af8541370de065444cfb04f`. The independent calculation checked all 21 events on the original trajectory and rejected 30 altered crossing reports and 23 altered event reports. The [Lean implication](../ThreeBody/SpatialResponseResult.lean#L43) is what extends a successful program run to continuously varying inputs.
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.

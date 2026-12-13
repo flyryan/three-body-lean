@@ -150,6 +150,8 @@ A separate calculation for this entire family reports seven passes in the same o
 
 **What Lean checks.** At the original input, the [test of the predictions](../ThreeBody/SpatialNominalResult.lean#L49) places the seven times and seven distances inside the intervals from both runs. Each differs from its predicted value by less than one sixth of the stated error allowance. Across the entire input range, the [table](Seven.md) preserves the time order and identifies the fifth pass as closest. The two families of perturbed starting data still require separate checks on their trajectories.
 
+For [a small interval of velocities](Predictions.md), the two calculations meet. We can compare every formula with the corresponding event on the actual path, even as the multiplier changes by up to $`500\cdot 2^{-256}`$ from one. The error is less than one quarter of the allowance in all fourteen comparisons.
+
 **How far can the inputs change?** With [independent changes to all 22 inputs](Families.md), seven visits persist through time 12 up to a change of $`2^{-256}`$ per input. A longer run at $`2^{-736}`$ preserves all 27 visits and gives a bound on how much the crossing times can move. The [independent arithmetic check](../checks/README.md#changing-all-the-inputs) covers the central motion. The uniform guarantee comes from Lean's proof and the accepted steps.
 
 At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](Seven.md#independent-changes-to-the-inputs). A draft proposes seven visits in this wider range with 864 steps in a different clock. The physical bounds in that estimate still need verification.

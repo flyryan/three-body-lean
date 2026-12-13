@@ -259,6 +259,8 @@ For the [timing test](../checks/README.md#checking-entry-and-exit-times), check 
 
 For [changes to all 22 inputs](Families.md), inspect the [initial box](../ThreeBody/SpatialFamilyLaw.lean#L30), [product bounds](../ThreeBody/SpatialFamilyProducts.lean#L32), [force error](../ThreeBody/SpaceNewtonTightBudget.lean#L57), [comparison argument](../ThreeBody/SpaceNewtonTightCompare.lean#L57) and [theorem for every launch in the box](../ThreeBody/SpatialFamilyTest.lean#L59). The [two different generators](../checks/README.md#changing-all-the-inputs) share one Lean check.
 
+The [test of the speed formulas](../checks/README.md#checking-the-speed-formulas) uses a stricter list of time and distance intervals. Compare the [slope checks](../ThreeBody/SpatialResponseSlope.lean#L47) with the [conclusion for the motion](../ThreeBody/SpatialResponseResult.lean#L55). The two bounds on the multiplier serve different purposes.
+
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
 
 | Subject | Sources |

@@ -23,6 +23,8 @@ For example, if we only change the velocities by multiplying them all by $`\lamb
 |\lambda-1|\ \le\ 500\varepsilon .
 ```
 
+For time 12, we can also check [the accuracy of all fourteen forecasts](Predictions.md) as the multiplier changes. That comparison uses the same trajectory file and narrower intervals for the actual minima.
+
 The [angular momentum test](Seven.md#independent-changes-to-the-inputs) covers the much wider range $`2^{-16}`$ for a different question. It rules out a collision of all three bodies. By itself it leaves the number and timing of close encounters open.
 
 ## How similar are two of the motions?

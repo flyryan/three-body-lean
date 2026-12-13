@@ -648,9 +648,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Entry, minimum and exit times and closest distances for two perturbed flights | [`Family.visits_diameter`](../ThreeBody/SpatialFamilyEvents.lean#L30) |
 | The shortest and longest visits | [`Family.extremes`](../ThreeBody/SpatialFamilyExtrema.lean#L40) |
 
+## 53. Accuracy of the encounter formulas as launch speeds change
+
+[Input limits and error allowances](Predictions.md) · [All supporting declarations](AuditPredictions.md) · [Reproduction](../checks/README.md#checking-the-speed-formulas)
+
+| What is checked? | Declaration |
+| --- | --- |
+| The coefficients bound the slope of every formula | [`Family.table_slopes`](../ThreeBody/SpatialResponseSlope.lean#L47) |
+| How much the value of each polynomial can move | [`Family.center_move`](../ThreeBody/SpatialResponseVariation.lean#L27) |
+| Comparison with the actual encounter times and distances | [`Family.predictions`](../ThreeBody/SpatialResponseQuarter.lean#L45) |
+| How much each velocity component can vary independently | [`Family.Around`](../ThreeBody/SpatialResponseAround.lean#L30) |
+| All fourteen errors, allowing simultaneous changes to other inputs | [`Family.calibrated`](../ThreeBody/SpatialResponseResult.lean#L43) |
+| A common multiplier in a closed interval | [`Family.interval`](../ThreeBody/SpatialResponseResult.lean#L55) |
+
 ## Complete axiom audit
 
-These 7792 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7811 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -690,3 +703,4 @@ These 7792 declarations are grouped by their role in the proofs. The [verificati
 * [Twenty-seven encounters through time 49](AuditLongRun.md)
 * [How long the bodies spend close together](AuditCrossings.md)
 * [Stability under independent changes to all 22 inputs](AuditFamilies.md)
+* [Checking the fourteen prediction formulas at changing launch speeds](AuditPredictions.md)

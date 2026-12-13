@@ -75,3 +75,4 @@ public import ThreeBody.SpatialTimingSeven
 public import ThreeBody.SpatialTimingResult
 public import ThreeBody.SpatialFamilyScale
 public import ThreeBody.SpatialFamilyExtrema
+public import ThreeBody.SpatialResponseResult

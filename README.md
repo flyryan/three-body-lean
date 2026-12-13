@@ -28,7 +28,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7792 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 7811 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -207,6 +207,8 @@ The same starting data give [13 visits by time 24 and 27 by time 49](docs/LongRu
 
 [The visits also survive small changes to all 22 inputs](docs/Families.md). Each position and velocity coordinate, each mass and the gravity constant can change independently. For the time 49 result, the allowed change is only $`2^{-736}`$ per input. This proves stability in a very small neighborhood. How large that neighborhood can be remains open.
 
+We can also [test formulas for the seven times and distances](docs/Predictions.md). Every prediction stays within a quarter of its stated error allowance when we multiply the starting velocities by the same number extremely close to one. The proved range extends only about $`4.32\times10^{-75}`$ on either side of one.
+
 ![Distances between all three pairs. The seven approaches fall below the shaded threshold of 0.6. The fifth is closest.](docs/data/seven-passes.svg)
 
 [Try the full calculation](checks/README.md#following-the-orbit-to-time-12). It uses a proposed series of steps and can stop if the error gets too large. We still need a way to predict a practical budget before tracing the path.
@@ -271,7 +273,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1400 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7792 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1406 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7811 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -495,6 +497,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean proof and program runs.** The [input uncertainty test](docs/Families.md) covers all combinations of changes up to $`2^{-256}`$ per input through time 12 and $`2^{-736}`$ through time 49. For every launch in the longer test, the second visit is shortest, the twentieth is longest and B and C come closest on visit nine. [Uniform theorem](ThreeBody/SpatialFamilyTest.lean#L59) · [Run the tests](checks/README.md#changing-all-the-inputs)
 * **Lean proof and program run.** The [encounter theorem](ThreeBody/SpaceNewtonEventResult.lean#L64) counts seven local minima below 0.6 and seven separate visits. All pair distances stay above or equal to 0.00841. Final errors are below $`6\times10^{-24}`$ in position and $`4\times10^{-23}`$ in velocity. The kernel checked what acceptance guarantees. The [Lean program checked the 478 steps](docs/Encounters.md).
 * **Lean proof and program run.** At higher precision the [same seven times and distances](ThreeBody/SpatialNominalResult.lean#L49) fall within one sixth of their predicted error allowances. Both runs passed an independent numerical check. [Reproduce the runs](checks/README.md#counting-all-seven-encounters)
+* **Lean proof and program run.** The [fourteen prediction formulas](docs/Predictions.md) stay within a quarter of their stated error allowances as the common velocity multiplier changes by up to $`500\cdot2^{-256}`$ from one. The [combined bound](ThreeBody/SpatialResponseResult.lean#L43) also allows errors in the other inputs.
 * **Lean checked.** In the [seven-pass example with masses 3, 4 and 5](docs/Seven.md#the-experiment), multiplying all three starting velocities by the same nonzero number always leaves some angular momentum. That rules out triple collision. The same conclusion holds for a separate family in which each of [22 inputs changes independently](docs/Seven.md#independent-changes-to-the-inputs) by at most $`2^{-16}`$ from its original value. [`Seven.exclude`](ThreeBody/SevenVelocity.lean#L37) · [`Seven.Neighborhood.exclude`](ThreeBody/SevenNeighborhood.lean#L104)
 * **Lean checked.** For all inputs covered by the [fourteen formulas](docs/Seven.md), the time intervals stay in order and the fifth pass is closest within the reported bounds. At the original input the formula intervals fit inside both run intervals. [`Seven.table`](ThreeBody/SevenTable.lean#L39) · [`Seven.nominal`](ThreeBody/SevenTable.lean#L56)
 * **Conditional Lean proof.** A different [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) works in a changed clock. It requires interval bounds that remain to be checked across the family of perturbed inputs. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)

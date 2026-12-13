@@ -4,6 +4,8 @@
 
 **At the original velocities, the Lean program checked exactly seven close passes through time 12.** The [proof](Encounters.md) counts all local minima below 0.6 and shows that each occurred during its own visit. A higher-precision run [checked the fourteen predictions](../ThreeBody/SpatialNominalResult.lean#L49) for this input. Extending the count to every velocity multiplier in the experiment remains open.
 
+Over a short [interval of starting speeds](Predictions.md) around the original input, all seven encounters persist. The errors in their predicted times and distances are each less than a quarter of their allowance. This test covers $`|\lambda-1|\le 500\cdot2^{-256}`$.
+
 ![Curves of distance against time for all three pairs with the seven minima marked.](data/seven-passes.svg)
 
 At the same starting velocities, [a longer forecast](LongRun.md) finds 13 visits by time 24 and 27 by time 49. The velocity experiment here concerns the first twelve units of time.
