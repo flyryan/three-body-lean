@@ -139,6 +139,12 @@ python checks/series/recenter_ref.py --compare
 
 The scripts write `recenter.json`, `reference.json` and 20 traces of integer vectors under `.local/steps/`. The [formal proof](../ThreeBody/SpaceTightChain.lean#L41) covers the propagation of errors meeting the assumptions. The scripts provide separate numerical evidence for the four fixtures.
 
+## Bounding the second clock
+
+Run `python checks/series/horizon.py` to [evaluate the time estimate](../docs/Horizon.md) for the exact [seven-pass initial conditions](../ThreeBody/SevenVelocity.lean#L19). The script checks the starting invariants with fractions, evaluates the radicals with interval arithmetic and repeats at higher precision. The 256-bit enclosures for the perimeter, the clock bound and its positive lower bound must contain their 768-bit counterparts.
+
+The upper bound on the auxiliary time is about $`5.42\times10^{4674}`$ for a physical time of 12. This calculation does not read the recorded encounters or run the orbit.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

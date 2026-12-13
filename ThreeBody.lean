@@ -47,3 +47,4 @@ public import ThreeBody.SpatialPacket
 public import ThreeBody.SpaceWeight
 public import ThreeBody.SpatialAdaptive
 public import ThreeBody.SpaceTightCost
+public import ThreeBody.SpatialHours

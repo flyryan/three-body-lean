@@ -77,6 +77,10 @@ Read the [input error contract](../ThreeBody/SpaceSearch.lean#L29) and the [ineq
 
 The [numerical checks](../checks/README.md#moving-the-center) include two coefficient calculations and deliberately spoiled roundings. The Lean theorem quantifies over every calculation that meets the stated error bounds. Checking that a specific program meets them requires separate work.
 
+## Checking the bound on the second clock
+
+Start with [the definition of the target](../ThreeBody/SpatialHours.lean#L54) and [the theorem](../ThreeBody/SpatialHours.lean#L59). In the [size estimate](../ThreeBody/SpatialHorizonFloor.lean#L43), the angular momentum component must be nonzero. In the [local cubic bound](../ThreeBody/SpaceMeterCubic.lean#L52), only the positive lower bound at that instant is required. The [numerical evaluation](../checks/README.md#bounding-the-second-clock) uses the same units and axes as the seven-pass test.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

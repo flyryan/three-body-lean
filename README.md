@@ -22,7 +22,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 5244 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 5342 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -167,6 +167,14 @@ A series can require more and more terms as the bodies travel. Starting a fresh 
 
 Take twenty equal steps on the auxiliary clock. To guarantee 80 bits of absolute accuracy in the state at the end, [one error test requires 135,687,317,688 terms](ThreeBody/SpaceTightCost.lean#L32) from the original center. Moving the center needs at most **1,820 terms** in total. Both calculations describe the same instant. The amount of ordinary time covered can be tiny. Finding the positions at a time you choose [takes another test](docs/Steps.md#getting-positions-at-a-given-physical-time).
 
+### 12. How long can a close encounter hold up the calculation?
+
+**Lean checked** · [Explanation and numerical test](docs/Horizon.md) · [Size bound](ThreeBody/SpatialHorizonFloor.lean#L43) · [Advance through a collision](ThreeBody/SpaceMeterCubic.lean#L52) · [Time bound](ThreeBody/SpatialHours.lean#L59)
+
+The solver uses a second clock that lets it slow down the motion near a collision. With nonzero angular momentum we can bound how far that clock must run **before computing the trajectory**. The calculation needs the starting data and a time limit. It can handle any number of close passes and exact collisions of two bodies.
+
+For the [seven-pass example](docs/Seven.md), twelve ordinary time units give an upper bound of about $`5.42\times10^{4674}`$ on the second clock. That tells us the calculation is finite. The bound is much too large to predict how much work a real forecast will take.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -196,7 +204,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. Three questions remain central.
 
 1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
-2. **How much work will a reliable forecast take?** We can [bound the error over a given number of steps](docs/Steps.md). We still need to know how many steps it will take to reach a time of our choosing. The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
+2. **How much work will a reliable forecast take?** We can [bound the error over a given number of steps](docs/Steps.md). With nonzero angular momentum, we can also [bound the time the second clock needs](docs/Horizon.md). That estimate can be astronomically large. The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
 The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
@@ -213,7 +221,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1038 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5244 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1061 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5342 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -261,6 +269,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** A [series from ordinary starting data](docs/Series.md) gives the longest spatial flight. The [coefficient rule](ThreeBody/SpaceSeriesTerm.lean#L43) uses previously calculated terms. The [error test](ThreeBody/SpatialForecast.lean#L62) covers all physical times inside the flight, including a collision of any pair.
 * **Lean checked.** With the stated bounds on its inputs, the [rational search](docs/Search.md) finds an answer at a finite level exactly when the requested time lies inside the flight. The [record of a successful test](ThreeBody/SpaceSearchPacket.lean#L53) can be checked independently.
 * **Reproduced calculation.** In the [adaptive search](checks/README.md#checking-a-rational-forecast) all 12 times were found without reference intervals. The programs also checked 1,755 interpolation weights and rejected 72 deliberately spoiled tests.
+* **Lean checked.** A nonzero component of angular momentum gives a [lower bound on the size of the whole system](ThreeBody/SpatialHorizonFloor.lean#L43) over a chosen interval. A [bound on the solver’s clock](docs/Horizon.md) follows, with no information about the number or order of encounters.
+* **Reproduced calculation.** The [twelve-unit time bound](checks/README.md#bounding-the-second-clock) for the seven-pass input uses the initial positions and velocities alone.
 * **Lean checked.** [Moving the center repeatedly](docs/Steps.md) keeps the error below a chosen limit. The proof covers roundoff at the start and after every step, including steps across a collision.
 * **Reproduced calculation.** Two ways to compute the series [agree on 160 steps](checks/README.md#moving-the-center). In three trials from ordinary starts, the position bounds at step 10 include the exact two-body collision.
 * **Lean checked.** [Changing the center of the series](ThreeBody/SpatialRebase.lean#L41) leaves the physical time interval unchanged. In [three examples](ThreeBody/SpatialCaseProof.lean#L42), a series centered before impact recovers the exact state at impact.

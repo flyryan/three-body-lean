@@ -417,9 +417,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Does the comparison use the same instant? | [Clock equality](../ThreeBody/SpatialCost.lean#L25) · [Geometric threshold](../ThreeBody/SpaceTightCost.lean#L32) · [Both budgets](../ThreeBody/SpaceTightCost.lean#L51) |
 | Can this recover physical positions? | [Two endpoint tests](../ThreeBody/SpatialBracket.lean#L23) · [Rounded answer](../ThreeBody/SpatialRoute.lean#L69) · [All allowed roundings](../ThreeBody/SpatialAdaptive.lean#L29) · [Physical result](../ThreeBody/SpatialAdaptive.lean#L73) · [Range of queries](../ThreeBody/SpatialAdaptive.lean#L86) |
 
+## 33. From physical time to the solver’s clock
+
+[The two clocks](Horizon.md) · [All audited steps](AuditHorizon.md) · [Numerical example](../checks/README.md#bounding-the-second-clock)
+
+| Question | Lean declarations |
+| --- | --- |
+| Why does angular momentum still matter at a collision? | [Radial and rotational parts](../ThreeBody/SpatialSpinGap.lean#L49) · [Conservation](../ThreeBody/SpatialReserve.lean#L25) · [Energy inequality](../ThreeBody/SpatialReserve.lean#L44) |
+| Can the whole system become arbitrarily small in a fixed time? | [Monotone ratio](../ThreeBody/SpatialRatio.lean#L28) · [Last entry](../ThreeBody/SpatialRatio.lean#L52) · [Inertia](../ThreeBody/SpatialHorizonFloor.lean#L43) · [Perimeter](../ThreeBody/SpatialHorizonFloor.lean#L61) |
+| How do we handle repeated visits? | [Momentum](../ThreeBody/SpatialMomentum.lean#L80) · [Size](../ThreeBody/SpatialCeiling.lean#L53) · [At a collision](../ThreeBody/SpatialCap.lean#L35) · [Both directions](../ThreeBody/SpatialProtection.lean#L41) |
+| How much physical time passes? | [Local estimate](../ThreeBody/SpaceMeterCubic.lean#L52) · [Both sides](../ThreeBody/SpaceMeterInverse.lean#L55) · [Long interval](../ThreeBody/SpaceMeterLong.lean#L38) |
+| How far can we have to go in the second clock? | [Explicit upper bound](../ThreeBody/SpatialHours.lean#L25) · [Initial data only](../ThreeBody/SpatialHours.lean#L59) |
+
 ## Complete axiom audit
 
-These 5244 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5342 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -438,3 +450,4 @@ These 5244 declarations are grouped by their role in the proofs. The [verificati
 * [One series and a finite position certificate](AuditSeries.md)
 * [An executable search for the requested time](AuditSearch.md)
 * [Following a flight with many short series](AuditSteps.md)
+* [A bound on the auxiliary clock from initial positions and velocities](AuditHorizon.md)

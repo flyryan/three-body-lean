@@ -86,6 +86,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Lean proof and separate tests.** The [series](Series.md) calculates positions at a chosen time by trapping it between two clock readings. In each of [three exact examples](../ThreeBody/SpatialCaseProof.lean#L42) the series centered before contact recovers the state at contact. The [numerical tests](../checks/README.md#finding-positions-from-one-series) also check positions on either side of contact.
 
+**Clock bound in Lean.** With nonzero angular momentum, the starting data [bound the amount of auxiliary time](Horizon.md) needed to reach a chosen physical time. The estimate can be impractically large even for a single position query.
+
 **Short steps in Lean.** A [sequence of short series](Steps.md) controls the error after every restart. In a twenty-step comparison the sufficient term count for 80 bits of state accuracy falls from more than 135 billion to 1,820. The physical time reached depends on the motion.
 
 **Executable Lean search.** When supplied with sufficiently accurate coefficients, [the search](Search.md) chooses a bracket and certifies the resulting positions. For the four examples above it found all twelve requested times. A [finite run](../ThreeBody/SpaceSearchBounded.lean#L25) can also end without an answer.
