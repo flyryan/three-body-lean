@@ -32,6 +32,7 @@ reports="$(awk 'BEGIN {
   smaller["Crossings.Passage.exact_record"] = "propext"
   smaller["Crossings.Passage.across"] = "propext"
   smaller["Crossings.repeat_record"] = "propext"
+  smaller["Space.weightPrefix_power"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"

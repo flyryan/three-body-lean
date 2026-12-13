@@ -65,6 +65,12 @@ The [finite certificate](../ThreeBody/SpaceCertificate.lean#L50) involves ration
 
 The [three exact examples](../ThreeBody/SpatialCaseProof.lean#L42) prove contact and the change of center. The [separate Python checks](../checks/README.md#finding-positions-from-one-series) test arithmetic and the choice of brackets. The [guide](Series.md) explains which conclusions use the numerical runs.
 
+## Checking the rational search
+
+Read the [input error contract](../ThreeBody/SpaceSearch.lean#L29) and the [inequalities checked by the program](../ThreeBody/SpaceSearch.lean#L61). For a single successful answer, inspect the [assumptions on its finite data](../ThreeBody/SpaceSearchPacket.lean#L34) and the [proof for physical positions](../ThreeBody/SpatialPacket.lean#L29). For termination, inspect [the search at increasing precision](../ThreeBody/SpaceSearchStage.lean#L97) and [the equivalence with membership in the time interval](../ThreeBody/SpatialPacket.lean#L68).
+
+[Run the tests](../checks/README.md#checking-a-rational-forecast) to check the program against numerical data. The [test harness](../RunSeries.lean) and [table generator](../checks/series/packets.py) sit outside the proof library. The [guide](Search.md) gives the expected results and the accuracy assumptions.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

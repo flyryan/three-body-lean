@@ -104,6 +104,10 @@ D<1,\qquad 2D<H,\qquad 32D<\varepsilon H^3.
 
 Reconstruct positions from the midpoint, then restore the known motion of the center of mass. [The error bound follows](../ThreeBody/SpaceCertSound.lean#L63). The [converse](../ThreeBody/SpatialForecast.lean#L40) guarantees that for every attainable target, some fixed bracket works for all sufficiently long sums.
 
+## Running the test with fractions
+
+The [executable search](Search.md) also allows for errors in the target time, coefficients and mass fractions. It can start without a bracket and try increasingly precise calculations until it finds one that passes. The [worked examples](../checks/README.md#checking-a-rational-forecast) supply a finite table with enough precision for the four levels the program may try.
+
 ## Why this can be expensive
 
 At $`q=1/2`$ the tail allowance halves with every term. At $`q=0.999`$ each extra term cuts it by only a tenth of one percent. Far from the starting point, the parameter approaches 1 or −1 exponentially in the auxiliary clock. The series can be mathematically valid and still cost far too much to use.

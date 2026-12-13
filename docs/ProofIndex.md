@@ -391,9 +391,23 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can we change the series center? | [Same interval](../ThreeBody/SpatialRebase.lean#L41) · [Position error](../ThreeBody/SpatialRebase.lean#L57) · [Return to the starting state](../ThreeBody/SpatialRebase.lean#L67) |
 | Are there exact collision examples? | [Pair 12](../ThreeBody/SpatialCaseProof.lean#L42) · [Pair 23](../ThreeBody/SpatialCaseProof.lean#L60) · [Pair 31](../ThreeBody/SpatialCaseProof.lean#L78) |
 
+## 31. The search for a time
+
+[How the search works](Search.md) · [All audited steps](AuditSearch.md) · [Reproduce the tests](../checks/README.md#checking-a-rational-forecast)
+
+| Question | Lean declarations |
+| --- | --- |
+| Which approximations are required? | [Time and coefficients](../ThreeBody/SpaceSearch.lean#L29) · [Two mass fractions](../ThreeBody/SpaceSearchProduce.lean#L20) |
+| What can the final record certify? | [Finite data](../ThreeBody/SpaceSearchPacket.lean#L16) · [Input accuracy](../ThreeBody/SpaceSearchPacket.lean#L34) · [Verification](../ThreeBody/SpaceSearchPacket.lean#L53) · [Physical positions](../ThreeBody/SpatialPacket.lean#L29) |
+| How is the interval chosen? | [Clock comparison](../ThreeBody/SpaceSearchHorner.lean#L46) · [Halving](../ThreeBody/SpaceSearchHalve.lean#L23) · [Search](../ThreeBody/SpaceSearchStage.lean#L34) |
+| Why does the method succeed at a collision? | [Convergence](../ThreeBody/SpaceSearchConverge.lean#L68) · [Eventual success](../ThreeBody/SpaceSearchStage.lean#L97) |
+| What does a budget limit change? | [Bounded routine](../ThreeBody/SpaceSearchBounded.lean#L25) · [Equivalence](../ThreeBody/SpaceSearchBounded.lean#L80) · [Unbounded routine](../ThreeBody/SpaceSearchFast.lean#L40) |
+| What is the exact range of successful queries? | [Longest flight](../ThreeBody/SpatialPacket.lean#L68) · [Returned answer](../ThreeBody/SpatialPacket.lean#L74) |
+| Do the executable interpolation weights agree with the definition? | [Single weight](../ThreeBody/SpaceWeight.lean#L33) · [Whole table](../ThreeBody/SpaceWeight.lean#L44) |
+
 ## Complete axiom audit
 
-These 5022 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5149 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -410,3 +424,4 @@ These 5022 declarations are grouped by their role in the proofs. The [verificati
 * [Almost isosceles motion for all time](AuditEscape.md)
 * [Spatial motion through two-body collisions](AuditSpace.md)
 * [One series and a finite position certificate](AuditSeries.md)
+* [An executable search for the requested time](AuditSearch.md)

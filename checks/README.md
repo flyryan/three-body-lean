@@ -95,6 +95,32 @@ Both commands print a summary. Add `--output report.json` to either to save the 
 
 [The proof guide](../docs/Series.md) relates the checks to the [exact examples](../ThreeBody/SpatialCaseProof.lean#L42). The two Python programs have finite budgets and run separately from Lean. The short times are useful for checking an exact impact. They do not measure the cost of predicting a distant event.
 
+## Checking a rational forecast
+
+Build the Lean library with [the verification instructions](../docs/Verification.md#run-from-source) and use the Python environment above. From the root of the repository run
+
+```sh
+python checks/series/packets.py .local/tables
+lake env lean --run RunSeries.lean .local/tables/*.packet
+```
+
+The [table generator](series/packets.py) reruns the position checks. It writes four files with 72 terms of 26 coordinates each. Its interval calculations check a 550-bit absolute accuracy requirement for every entry. The [Lean test harness](../RunSeries.lean) then runs three checks per target time.
+
+* Repeat the reference bracket test using exact fractions and compare all nine position coordinates. Reject six changes, including reversed endpoints, too few terms and the wrong target.
+* Search from the fixed interval −1/2 to 1/2 using 72 terms, without seeing the reference bracket.
+* Let the [adaptive solver](../ThreeBody/SpaceSearchBounded.lean#L25) choose its own interval, number of terms and precision with a limit of four levels. Expect `N=16 k=160` for the scalene triangle and `N=64 k=544` for the impact cases. Each search result is checked again and compared with the reference.
+
+All twelve queries should pass in each of the three checks. The [guide](../docs/Search.md) explains why rounded inputs suffice and where their accuracy enters the proof. The comparison with the reference uses the same coefficient data, so it can detect search errors without ruling out a shared error in the data.
+
+For a separate test of the executable interpolation weights, run
+
+```sh
+lake env lean --run RunSeries.lean --weights > .local/weights.tsv
+python checks/series/weights_check.py < .local/weights.tsv
+```
+
+The [weight comparison](series/weights_check.py) checks orders 0 through 12, 24 and 72 against exact polynomial division. Expect 1,755 weights on the interpolation grid and 30 outside it. The check also tests 1,755 monomial identities.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

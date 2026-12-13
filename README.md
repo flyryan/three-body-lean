@@ -22,7 +22,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 5022 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 5149 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -157,7 +157,7 @@ Imagine two bodies colliding at noon. Their speeds grow without limit, yet we wa
 
 The [test](ThreeBody/SpaceCertificate.lean#L50) checks that the time lies between those readings and that we have enough terms to meet the requested accuracy. **A passing test exists exactly for times inside the flight.** If the search keeps failing, we cannot tell whether it needs more work or whether the flight already ended at a triple collision.
 
-[Three exact examples in Lean](ThreeBody/SpatialCaseProof.lean#L42) cover all three possible colliding pairs. A [separate numerical check](checks/README.md#finding-positions-from-one-series) finds positions just before, at and just after each impact. These are short tests. Far from the starting point, one series can require an enormous number of terms.
+[Three exact examples in Lean](ThreeBody/SpatialCaseProof.lean#L42) cover all three possible colliding pairs. An [executable Lean search](docs/Search.md) takes approximate coefficients and finds positions just before, at and just after each impact. It chose 64 terms for each of the nine queries and checked the answer with fractions. A [separate interval calculation](checks/README.md#checking-a-rational-forecast) supplied the coefficients. These are short tests. Far from the starting point, one series can require an enormous number of terms.
 
 ## What Lean checks in the research drafts
 
@@ -205,7 +205,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **994 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5022 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1018 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5149 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -213,7 +213,7 @@ To [test a launch or count the possible velocities](docs/ExactLaunch.md), run th
 lake env lean --run RunLaunch.lean
 ```
 
-The [calculation guide](checks/README.md) lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
+To [run the rational position search](checks/README.md#checking-a-rational-forecast), generate four tables in Python and pass them to [RunSeries.lean](RunSeries.lean). The [calculation guide](checks/README.md) also lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
 
 ## All findings
 
@@ -251,6 +251,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <summary><strong>Computing a whole path and bounding its cost</strong> · Lean proofs, numerical tests and draft bounds</summary>
 
 * **Lean checked.** A [series from ordinary starting data](docs/Series.md) gives the longest spatial flight. The [coefficient rule](ThreeBody/SpaceSeriesTerm.lean#L43) uses previously calculated terms. The [error test](ThreeBody/SpatialForecast.lean#L62) covers all physical times inside the flight, including a collision of any pair.
+* **Lean checked.** With the stated bounds on its inputs, the [rational search](docs/Search.md) finds an answer at a finite level exactly when the requested time lies inside the flight. The [record of a successful test](ThreeBody/SpaceSearchPacket.lean#L53) can be checked independently.
+* **Reproduced calculation.** In the [adaptive search](checks/README.md#checking-a-rational-forecast) all 12 times were found without reference intervals. The programs also checked 1,755 interpolation weights and rejected 72 deliberately spoiled tests.
 * **Lean checked.** [Changing the center of the series](ThreeBody/SpatialRebase.lean#L41) leaves the physical time interval unchanged. In [three examples](ThreeBody/SpatialCaseProof.lean#L42), a series centered before impact recovers the exact state at impact.
 * **Reproduced calculation.** [Four test cases](checks/README.md#finding-positions-from-one-series) give 936 matching rational coefficients. A separate calculation checks positions at three times in each case.
 * **Reproduced calculation.** The [solver comparison](checks/research/verify_prediction.py) checks four examples, including the exact time of a two-body collision. All seven close passes in the spatial test agree with a separate calculation. [What the solver returns](docs/Motion.md)

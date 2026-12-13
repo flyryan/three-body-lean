@@ -43,6 +43,8 @@ I checked [how far a motion in space continues](Spatial.md), including the posit
 
 I used Lean to check [a series for that whole motion](Series.md), including a finite test for the error in the positions. I ran [four numerical examples](../checks/README.md#finding-positions-from-one-series) to check the arithmetic and the search for the requested time.
 
+I also ran [the Lean search](Search.md) on rounded coefficients from those four examples. It found the twelve requested times without the reference intervals, including all three exact collisions.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

@@ -43,3 +43,5 @@ public import ThreeBody.EscapeExample
 public import ThreeBody.EscapeFamily
 public import ThreeBody.Spatial
 public import ThreeBody.SpatialCaseProof
+public import ThreeBody.SpatialPacket
+public import ThreeBody.SpaceWeight
