@@ -8,7 +8,7 @@
 
 **[Try the Lean program](checks/README.md#forecasting-from-positions-and-velocities)** with masses, positions, velocities, a time and a tolerance. It gives nine coordinates in your original frame. With nonzero angular momentum, the [automatic calculation](docs/Cartesian.md) is guaranteed to finish at every finite time. At zero angular momentum, an [exact test](docs/Safety.md) can still guarantee an answer for a chosen time before computing any of the motion.
 
-**How well does that work in a difficult example?** Three unequal masses passed close to one another seven times in twelve units of time. [A Lean program checked the motion from start to finish](docs/Twelve.md). It checked that the bodies stayed apart and bounded the error in each final position by $`6\times10^{-24}`$. [The proof](ThreeBody/SpaceNewtonTwelve.lean#L84) explains why a successful check gives that guarantee. A second calculation located the seven passes.
+**Could we have missed a close pass?** For [one example with three unequal masses](docs/Encounters.md), the Lean program checked all three pairs throughout twelve units of time. It found exactly seven separate visits below a distance of 0.6. Just one pair came close during each visit. The fifth was the closest, at about 0.00853 units. The [Lean proof](ThreeBody/SpaceNewtonEventResult.lean#L64) shows why a successful check rules out even a brief additional encounter between samples.
 
 **How early could all three bodies meet?** At negative energy, [a formula using the starting data](docs/RadialTime.md) gives a time before which triple collapse is impossible. [Lean checks exactly when collapse occurs at that time](ThreeBody/SpatialRadialInterval.lean#L74). If the conditions fail, the bodies survive longer. A later collapse is still possible.
 
@@ -28,7 +28,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7423 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 7529 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -199,7 +199,7 @@ If angular momentum is zero, a triple collision can end the motion. For every ti
 
 To check a time first, [run the input test](checks/README.md#checking-a-time-before-running-the-forecast). It uses a lower bound on how far the bodies are spread out. As long as that bound stays positive, all three cannot meet. Out of 274 test queries, the calculation guaranteed an answer in **67 cases with zero angular momentum**. It left 79 cases undecided.
 
-For the [seven-pass starting data](docs/Cartesian.md#the-seven-pass-input), the automatic series program is guaranteed to return positions at time 12 to within one millionth of a distance unit. We ran a [faster calculation based on Newton’s equations](docs/Twelve.md) through that whole interval. All 478 steps passed. The calculation checks the error between steps as well as at their endpoints.
+For the [seven-pass starting data](docs/Cartesian.md#the-seven-pass-input), the automatic series program is guaranteed to return positions at time 12 to within one millionth of a distance unit. A [faster calculation using Newton’s equations](docs/Twelve.md) passed all 478 steps. The final position error is below $`6\times10^{-24}`$ for each body. The [encounter check](docs/Encounters.md) also accounts for the motion between steps.
 
 ![Distances between all three pairs. The seven approaches fall below the shaded threshold of 0.6. The fifth is closest.](docs/data/seven-passes.svg)
 
@@ -265,7 +265,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1295 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7423 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1322 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7529 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -479,13 +479,14 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>Seven close passes and the cost of finding them</strong> · Lean checks the motion, table and counting rule</summary>
+<summary><strong>Seven close passes and the cost of finding them</strong> · Lean proofs and two runs on the original starting data</summary>
 
-* **Lean proof and program run.** The [time-12 checker](ThreeBody/SpaceNewtonTwelve.lean#L84) guarantees separation of at least 0.00841 throughout and final errors below $`6\times10^{-24}`$ in position and $`4\times10^{-23}`$ in velocity. The checker [accepted 478 proposed steps](docs/Twelve.md). A second numerical calculation isolated seven minima and matched the fourteen predictions for this input.
+* **Lean proof and program run.** The [encounter theorem](ThreeBody/SpaceNewtonEventResult.lean#L64) counts seven local minima below 0.6 and seven separate visits. All pair distances stay above or equal to 0.00841. Final errors are below $`6\times10^{-24}`$ in position and $`4\times10^{-23}`$ in velocity. The kernel checked what acceptance guarantees. The [Lean program checked the 478 steps](docs/Encounters.md).
+* **Lean proof and program run.** At higher precision the [same seven times and distances](ThreeBody/SpatialNominalResult.lean#L49) fall within one sixth of their predicted error allowances. Both runs passed an independent numerical check. [Reproduce the runs](checks/README.md#counting-all-seven-encounters)
 * **Lean checked.** In the [seven-pass example with masses 3, 4 and 5](docs/Seven.md#the-experiment), multiplying all three starting velocities by the same nonzero number always leaves some angular momentum. That rules out triple collision. The same conclusion holds for a separate family in which each of [22 inputs changes independently](docs/Seven.md#independent-changes-to-the-inputs) by at most $`2^{-16}`$ from its original value. [`Seven.exclude`](ThreeBody/SevenVelocity.lean#L37) · [`Seven.Neighborhood.exclude`](ThreeBody/SevenNeighborhood.lean#L104)
 * **Lean checked.** For all inputs covered by the [fourteen formulas](docs/Seven.md), the time intervals stay in order and the fifth pass is closest within the reported bounds. At the original input the formula intervals fit inside both run intervals. [`Seven.table`](ThreeBody/SevenTable.lean#L39) · [`Seven.nominal`](ThreeBody/SevenTable.lean#L56)
-* **Conditional Lean proof.** The [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) gives exactly seven minima if the solver supplies a complete set of interval bounds. Lean still needs those bounds for the actual motion. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)
-* **Reported calculation.** Two runs found the same [seven close passes](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) in 12 time units. Their closest approach was about 0.00853. The runs bounded the separations between steps.
+* **Conditional Lean proof.** A different [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) works in a changed clock. It requires interval bounds that remain to be checked across the family of perturbed inputs. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)
+* **Reproduced calculation.** A [second program](checks/series/newton_disks.py) recovered the forces from the position curves and found [the same seven visits](docs/Twelve.md#how-we-checked-the-seven-passes), including all fourteen time and distance intervals.
 * **Reported calculation.** A separate calculation varied all starting velocities by a common factor from −2 to 2. Fourteen polynomials approximate the times and distances of the seven passes. Preparing those formulas required solving the family first.
 * **Conditional Lean proof.** The [work estimate](docs/EncounterBudget.md) uses 864 steps in a changed clock. At 40 bits of accuracy, the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations. Lean checks the formulas, the search and both stopping rules. The bounds for the actual trajectories remain to be verified. [`Seven.Plan.Scan.forty_bits`](ThreeBody/SevenOutput.lean#L64)
 * **Lean and exact arithmetic.** A [second table](docs/Seven.md#reproducing-the-coefficient-checks) describes independent changes to all 22 inputs. The reported coefficient sums and error bounds imply a gap of more than 0.75 time units between successive passes, and the fifth pass is still the closest. A separate Python check compares the 14 formulas with the Lean inputs. [`Seven.Cube.table`](ThreeBody/SevenCube.lean#L139)

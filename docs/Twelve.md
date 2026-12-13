@@ -47,7 +47,7 @@ For speed, the program packs many signed coefficients into large integers and mu
 
 ## How we checked the seven passes
 
-Define a pass as a local minimum of a pair’s distance below 0.6 at a time strictly between 0 and 12. The position and velocity guarantee alone does not give the count.
+Define a pass as a local minimum of a pair’s distance below 0.6 at a time strictly between 0 and 12. A [separate Lean proof and test](Encounters.md) rule out any other such minimum. They also show that just one pair came close during each visit. The following check uses a different way of bounding the force errors.
 
 A [second program](../checks/series/newton_disks.py) uses **only the position polynomials, their scales and the step lengths** to reconstruct the path. It ignores the proposed force polynomials, error margins and minimum distances. It starts at the exact positions and velocities, recomputes the accelerations, then checks all three pairs over every step. The following details describe numerical interval checks.
 

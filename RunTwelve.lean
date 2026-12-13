@@ -1,4 +1,4 @@
-import ThreeBody.SpaceNewtonTwelve
+import ThreeBody.SpatialNominalResult
 open ThreeBody.Space ThreeBody.Space.Newton
 
 namespace NewtonFile
@@ -98,13 +98,103 @@ def challenge (path : String) : IO Unit := do
 
 end NewtonFile
 
-/-- Run the exact acceptance function of Newton.twelve_ok. -/
+/- Independent negative controls. Every test calls the exported checks.
+They exercise the interpreter on deliberately altered inputs. -/
+open ThreeBody.Space.Local
+open Enclosures.TestFlight (problem)
+
+def reject (label : String) (b : Bool) : IO Unit := do
+  if b then throw <| IO.userError s!"accepted changed data for {label}"
+
+def testFirst (g k : Panel) : IO Nat := do
+  let b := origin (problem 1)
+  let L := laws (problem 1)
+  unless check L b g do throw <| IO.userError "reference failed first step"
+  let large := (g.scale:ℤ)
+  let q := g.pos
+  let w := g.poles
+  let bad : List (String × Panel) := [
+    ("zero span", {g with span := 0}),
+    ("reversed time", {g with span := -g.span}),
+    ("wrong units", {g with scale := g.scale * 2}),
+    ("false floor", {g with gap := 4}),
+    ("no position error", {g with dq := 0}),
+    ("no velocity error", {g with dv := 0}),
+    ("initial location", {g with pos := ((plus q.1.1 [large],q.1.2),q.2)}),
+    ("initial velocity", {g with pos := ((plus q.1.1 [0,large],q.1.2),q.2)}),
+    ("eighth power", {g with pos := ((plus q.1.1 [0,0,0,0,0,0,0,0,large/1024],q.1.2),q.2)}),
+    ("pole", {g with poles := (plus w.1 [large/4096], w.2)}),
+    ("second panel first", k)]
+  for (label,p) in bad do reject label (check L b p)
+  reject "changed gravitational parameter" (check {L with c := L.c+1/1000000} b g)
+  reject "rounded away impulse" (check L (origin (problem 0)) g)
+  reject "duplicate first panel" (check L (g.after b) g)
+  reject "truncated trajectory" (sevenCheck [g]).isSome
+  return bad.length+4
+
+def testPass (b : Box) (g : Panel) (m : Report) : IO Nat := do
+  unless single b g m do throw <| IO.userError s!"reference bracket {m.left}"
+  let r := m.right-m.left
+  let d := m.upper-m.lower
+  let changed := if m.label = .bc then Pair.ac else Pair.bc
+  let bad : List (String × Report) := [
+    ("other pair",{m with label := changed}),
+    ("swapped bounds",{m with left := m.right, right := m.left}),
+    ("disjoint earlier",{m with left := m.left-2*r, right := m.left-r}),
+    ("disjoint later",{m with left := m.right+r, right := m.right+2*r}),
+    ("too small",{m with lower := m.lower-2*d, upper := m.lower-d}),
+    ("too large",{m with lower := m.upper+d, upper := m.upper+2*d}),
+    ("equality at threshold",{m with upper := 3/5})]
+  for (label,x) in bad do reject label (single b g x)
+  reject "forgotten visit" (count b [g] [])
+  reject "invented extra visit" (count b [g] [m,m])
+  reject "false separator" (gate ((m.left+m.right)/2) b.time [g])
+  return bad.length+3
+
+def controls (path : String) (reports : List Report) : IO Unit := do
+  let gs ← NewtonFile.readAll path
+  let g::k::_ := gs | throw <| IO.userError "two panels required"
+  let n ← testFirst g k
+  let mut b := origin (problem 1)
+  let mut rest := reports
+  let mut nc := 0
+  for sector in gs do
+    unless noVisit sector do
+      let m::ms := rest | throw <| IO.userError "missing record"
+      nc := nc + (← testPass b sector m)
+      rest := ms
+    b := sector.after b
+  unless rest.isEmpty do throw <| IO.userError "leftover record"
+  IO.println s!"rejected {n+nc} including {n} trajectory controls and {nc} event controls"
+def emitCounts (ms : List Report) : IO Unit := do
+  IO.println s!"counts {ms.length} {ms.length} threshold 3/5"
+  for m in ms do
+    let i := match m.label with
+      | .ab => "12"
+      | .bc => "23"
+      | .ac => "13"
+    IO.println s!"pass {i} {m.left} {m.right} {m.lower} {m.upper}"
+
+/-- Both event modes require complete coverage and separation between visits. -/
 def main (args : List String) : IO Unit := do
   if let ["challenge",path] := args then return ← NewtonFile.challenge path
-  let [path] := args | throw <| IO.userError "usage: RunTwelve.lean [challenge] witness.wtn"
+  if let ["controls",path] := args then return ← controls path records
+  if let ["nominal-controls",path] := args then return ← controls path Nominal.list
+  let (mode,path) ← match args with
+    | [path] => pure ("positions",path)
+    | [mode,path] =>
+      if mode == "seven" || mode == "nominal" then pure (mode,path)
+      else throw <| IO.userError "unknown mode"
+    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|challenge|controls|nominal-controls] witness.wtn"
   let start ← IO.monoMsNow
   let gs ← NewtonFile.readAll path
   IO.eprintln s!"read {gs.length} sections, ms={(←IO.monoMsNow)-start}"
-  let some b := twelve gs | throw <| IO.userError "failed physical-time certificate"
+  let result := match mode with
+    | "seven" => sevenCheck gs
+    | "nominal" => Nominal.complete gs
+    | _ => twelve gs
+  let some b := result | throw <| IO.userError s!"{mode} certificate rejected"
   IO.eprintln s!"accepted {gs.length} sections, ms={(←IO.monoMsNow)-start}"
   NewtonFile.report gs b
+  if mode == "seven" then emitCounts records
+  if mode == "nominal" then emitCounts Nominal.list

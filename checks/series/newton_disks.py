@@ -309,7 +309,7 @@ def confirm_summary(file, last, n, entries):
         and Q(maxv) >= Q(ev),
         "summary limits",
     )
-    require(len(rows) == 8, "output length")
+    require(len(rows) in {8, 16}, "output length")
     for k, (u, bound0) in enumerate([(last.p, dq), (last.v, dv)]):
         values = [R(Q(t)) for line in rows[2 + 3 * k : 5 + 3 * k] for t in line.split()]
         require(len(values) == 9, "output row length")
@@ -410,10 +410,28 @@ def match_all(found):
     )
 
 
+def compare_encounters(found, reference):
+    extra = Path(reference).read_text().splitlines()[8:]
+    if not extra:
+        return
+    require(extra[0] == "counts 7 7 threshold 3/5", "event and component counts")
+    hits = [z for z in found if z[2] == "min"]
+    require(len(hits) == 7, "number of minima")
+    for text, (t, (i, j), _, d) in zip(extra[1:], hits, strict=True):
+        word, pair, a, b, c, e = text.split()
+        require(word == "pass" and pair == f"{i + 1}{j + 1}", "label mismatch")
+        require(
+            t > Q(a) and t < Q(b) and d > Q(c) and d < Q(e), "reported event bounds"
+        )
+    print("PASS 7 reported times and 7 distances in their exact output intervals")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("witness")
     parser.add_argument("report")
     parser.add_argument("--bits", type=int, default=576)
     args = parser.parse_args()
-    match_all(observe(args.witness, args.report, args.bits))
+    found = observe(args.witness, args.report, args.bits)
+    match_all(found)
+    compare_encounters(found, args.report)

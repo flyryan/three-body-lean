@@ -10,7 +10,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 
 ## What the latest calculations tell us
 
-* In the [seven-pass test](Twelve.md), the Lean program accepted 478 steps through time 12. The [proof](../ThreeBody/SpaceNewtonTwelve.lean#L84) bounds each final position error by $`6\times10^{-24}`$. A second calculation recovered all fourteen times and distances predicted for these starting velocities.
+* In the [seven-pass test](Encounters.md), the Lean program found seven separate visits below 0.6. It checked all three pairs at all times through time 12, including the gaps between samples. The [final position error](Twelve.md) is below $`6\times10^{-24}`$ per body.
 * The [Lean program](Cartesian.md) can start with positions and velocities in the original frame. A separate Newtonian check confirms all 36 position vectors in twelve short tests.
 
 * The [collapse count](CollisionCounts.md) would classify all nonnegative energies for one triangle, including paths with earlier lineups. Extending the count to arbitrary triangles involves exact tests for equality.
@@ -123,7 +123,7 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 * **B** has mass 4, position $`(-2,-1,0)`$ and velocity $`(-7.5\times10^{-7},0,-2\times10^{-3})`$.
 * **C** has mass 5, position $`(1,-1,0)`$ and velocity $`(0,0,10^{-3})`$.
 
-Find every local minimum of a pair's separation strictly below $`0.6`$ at times strictly between 0 and 12. Two recorded interval runs, using different step sizes and polynomial degrees, give these seven events. The values below are rounded for reading.
+Find every local minimum of a pair’s separation strictly below 0.6 at times strictly between 0 and 12. The [Lean program](Encounters.md) and two recorded interval calculations agree on the following seven events. The numbers below are rounded to six places.
 
 | Time | Pair | Closest separation |
 | ---: | :---: | ---: |
@@ -135,7 +135,7 @@ Find every local minimum of a pair's separation strictly below $`0.6`$ at times 
 | 9.962827 | A–C | 0.461677 |
 | 11.611852 | B–C | 0.165602 |
 
-[See the graph and all three final positions](Twelve.md). The Lean program checked the trajectory on the whole time interval. A [second calculation](Twelve.md#how-we-checked-the-seven-passes) isolated seven separate visits below 0.6. Each contained just one minimum. It used the same position polynomials and recomputed the forces and error bounds.
+[See the graph and all three final positions](Twelve.md). The [counting theorem](../ThreeBody/SpaceNewtonEventResult.lean#L64) also shows that there were exactly seven distinct visits below 0.6, each with one pair and one minimum. A [second calculation](Twelve.md#how-we-checked-the-seven-passes) used the same position polynomials and recomputed the forces and error bounds.
 
 **Why passing between samples matters.** A close pass can last less time than one step of the calculation. The solver puts bounds on the separation throughout each step. This lets it check whether the bodies came close and moved apart again between the two ends of that step. Two runs used 72 and 144 steps. Both found the seven events above.
 
@@ -143,7 +143,7 @@ Find every local minimum of a pair's separation strictly below $`0.6`$ at times 
 
 A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds.
 
-**What Lean checks.** The [seven-pass note](Seven.md) gives the exact numbers in the proof. At the original input each formula interval lies inside the corresponding intervals from both runs. Over the entire input range, the table preserves the time order and identifies the fifth pass as closest. The [counting theorem](Seven.md#what-would-prove-that-no-encounter-was-missed) also lists the conditions that would certify that no event was missed. The two families of perturbed starting data still require separate checks on their trajectories.
+**What Lean checks.** At the original input, the [test of the predictions](../ThreeBody/SpatialNominalResult.lean#L49) places the seven times and seven distances inside the intervals from both runs. Each differs from its predicted value by less than one sixth of the stated error allowance. Across the entire input range, the [table](Seven.md) preserves the time order and identifies the fifth pass as closest. The two families of perturbed starting data still require separate checks on their trajectories.
 
 **How far can the inputs change?** A separate draft varies [all 22 numbers independently](Seven.md#independent-changes-to-the-inputs), each by at most $`2^{-16}`$ from the original. Lean rules out triple collision throughout the range. The draft proposes that a solver can find exactly seven qualifying passes with 864 steps in a different time coordinate, choosing the work per step from the requested precision.
 

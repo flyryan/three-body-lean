@@ -67,7 +67,7 @@ I checked [six starts near a collision](Impact.md), one on either side for each 
 
 I worked out an [earliest possible time of collapse at negative energy](RadialTime.md) and checked exactly when the bodies reach it together. Two starting states on a line share the same time estimate. One collapses at that instant and the other continues. I checked [both conclusions in Lean](../ThreeBody/SpatialEndpointTwins.lean#L39) and added an [exact test for rational inputs](../checks/README.md#testing-the-collapse-time).
 
-I [ran a Newtonian calculation through time 12](Twelve.md) for the seven-pass example. The Lean program accepted 478 steps. I recomputed the forces and errors from the position polynomials and checked all seven times and distances against the predictions.
+I [ran a Newtonian calculation through time 12](Twelve.md) for the seven-pass example. The Lean program accepted 478 steps and [checked the exact count](Encounters.md). I repeated the calculation at higher precision to check all seven times and distances against the predictions. An independent calculation recovered the same seven visits from the position curves.
 
 ## Lean proofs
 

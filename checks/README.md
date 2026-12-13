@@ -257,6 +257,26 @@ lake env lean --run RunTwelve.lean .local/precise.wtn > .local/precise.txt
 python checks/series/newton_disks.py .local/precise.wtn .local/precise.txt --bits 768
 ```
 
+## Counting all seven encounters
+
+Use the two files generated [above](#following-the-orbit-to-time-12). The first test below checks all seven minima and their separation into distinct visits. The second uses narrower bounds for the [comparison with fourteen predictions](../docs/Encounters.md). Allow several minutes for each Lean run.
+
+```sh
+lake env lean --run RunTwelve.lean seven .local/seven.wtn > .local/seven.txt
+lake env lean --run RunTwelve.lean controls .local/seven.wtn
+python checks/series/newton_disks.py .local/seven.wtn .local/seven.txt
+lake env lean --run RunTwelve.lean nominal .local/precise.wtn > .local/nominal.txt
+lake env lean --run RunTwelve.lean nominal-controls .local/precise.wtn
+python checks/series/newton_disks.py .local/precise.wtn .local/nominal.txt --bits 768
+```
+
+After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L413) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
+
+| File | SHA-256 from our run |
+| --- | --- |
+| `seven.txt` | `7e6e20378f98bd5e6f7e349ecdba9396e7b5c8f963b904a4ad80aeb7810f7b5e` |
+| `nominal.txt` | `67514533fb228fb9a0ea7c0cbbd19bba4a0668898e1247cd66bc945aff7fc9b5` |
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.

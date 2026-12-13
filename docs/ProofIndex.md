@@ -85,7 +85,7 @@ The [proof](Euler.md) defines the two coefficients in the inequality. The [liter
 | Do the bracket tests imply a single minimum? | [`Seven.Bracket.one_minimum`](../ThreeBody/SevenMinimum.lean#L87), [`Seven.Bracket.residual`](../ThreeBody/SevenMinimum.lean#L93) |
 | What inequalities would certify a count for the physical system? | [`Seven.Cover`](../ThreeBody/SevenCount.lean#L45), [`Seven.Cover.exhaustive`](../ThreeBody/SevenCount.lean#L73), [`Seven.Cover.seven`](../ThreeBody/SevenCount.lean#L100) |
 
-A [complete cover](Seven.md#what-would-prove-that-no-encounter-was-missed) remains to be proved from the physical input. The count is conditional on that premise.
+The [clock-based proof](Seven.md#what-would-prove-that-no-encounter-was-missed) assumes a complete cover. The [physical-time test](Encounters.md) checks the original starting data directly.
 
 ## 6. Work and precision for the seven-pass search
 
@@ -591,9 +591,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Are the errors controlled at every time? | [Within a step](../ThreeBody/SpaceNewtonTube.lean#L78) · [Step check](../ThreeBody/SpaceNewtonVerify.lean#L61) · [All steps](../ThreeBody/SpaceNewtonProblem.lean#L53) |
 | What fixes the starting data, final time and tolerances? | [General theorem](../ThreeBody/SpaceNewtonTwelve.lean#L71) · [Original spatial example](../ThreeBody/SpaceNewtonTwelve.lean#L84) |
 
+## 48. Seven distinct encounters and the accuracy of the predictions
+
+[Counting the encounters](Encounters.md) · [All supporting declarations](AuditEncounters.md)
+
+| Question | Lean proof |
+| --- | --- |
+| Can a pair make an extra approach during a step? | [Excluding a minimum](../ThreeBody/SpaceNewtonEventExclude.lean#L52), [isolating a unique minimum](../ThreeBody/SpaceNewtonEventReport.lean#L72) |
+| How do we count every visit and rule out overlap? | [All minima](../ThreeBody/SpaceNewtonEventCensus.lean#L64), [separate visits](../ThreeBody/SpaceNewtonEventEpisodes.lean#L45), [count](../ThreeBody/SpaceNewtonEventEpisodes.lean#L64) |
+| Which pair came closest over the full closed time interval? | [Fifth visit](../ThreeBody/SpaceNewtonEventClosest.lean#L73) |
+| What does each successful test imply from the original initial data? | [Motion and seven visits](../ThreeBody/SpaceNewtonEventResult.lean#L64), [comparison with all fourteen predictions](../ThreeBody/SpatialNominalResult.lean#L49) |
+
 ## Complete axiom audit
 
-These 7423 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7529 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -628,3 +639,4 @@ These 7423 declarations are grouped by their role in the proofs. The [verificati
 * [Taking longer steps through contact from ordinary inputs](AuditPassage.md)
 * [An exact decision at the negative-energy deadline](AuditEndpoints.md)
 * [A Newtonian position and velocity check through physical time 12](AuditTwelve.md)
+* [Seven minima, seven separate visits and fourteen predictions](AuditEncounters.md)
