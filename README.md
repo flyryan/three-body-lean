@@ -12,9 +12,9 @@ What if you just let go? Pick the body opposite the longest side of a triangle w
 
 You can also work backward. If you know the energy, the body labels and the actual distances at that first lineup, [the entire fall from rest is determined](docs/BrakeMap.md) up to translation, rotation and reflection. This includes collisions.
 
-For bodies already moving, there’s a [time limit to the next lineup](docs/LineupTime.md) when the energy is negative and the total angular momentum is zero. It uses just the masses and energy. **For every unequal mass triple, the limit is shorter** than the one in [Tsygvintsev’s Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4).
+What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 1322 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 1440 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -79,13 +79,15 @@ The [first-lineup time and positions vary continuously](docs/BrakeMap.md#small-c
 
 ### 5. How long can moving bodies avoid a lineup?
 
-**Lean checked** · [Time estimate](docs/LineupTime.md) · [Physical theorem](ThreeBody/LineByEnergy.lean#L20) · [Comparison](ThreeBody/TimeComparison.lean#L27)
+**Lean checked** · [Starting data](ThreeBody/InitialLineup.lean#L28) · [Time estimate](docs/LineupTime.md) · [Expanding example](docs/MovingLineup.md) · [Comparison](ThreeBody/TimeComparison.lean#L27)
 
-Take three bodies with **negative energy and zero total angular momentum** about their center of mass. They can each move sideways as long as their angular momenta cancel. The masses and energy alone put a limit on the time before the next lineup. A collision counts.
+Start with three bodies forming a triangle. Allow any velocities with **zero total angular momentum** about their center of mass. If the energy is negative, [the motion is unique up to a first lineup](ThreeBody/InitialLineup.lean#L28). The masses and energy alone give a deadline. The positions have well-defined limits even if two bodies collide or all three meet.
 
-For masses 1, 1 and 0.001, with gravitational constant 1 and energy −1, the limit drops from about 3.142 to **2.228 time units**. Lean verifies that the [upper bound falls by more than 29.1%](ThreeBody/TimeExample.lean#L64). The actual event may happen much earlier. [Starting from rest](ThreeBody/ReleaseTimer.lean#L41) cuts the new limit in half.
+For unequal masses, the deadline is earlier than the one in [Tsygvintsev’s Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). For masses 1, 1 and 0.001, with gravitational constant 1 and energy −1, the limit drops from about 3.142 to **2.228 time units**. Lean verifies that the [upper bound falls by more than 29.1%](ThreeBody/TimeExample.lean#L64). The actual event may happen much earlier. [Starting from rest](ThreeBody/ReleaseTimer.lean#L41) cuts the new limit in half.
 
 The two energy-only formulas [agree exactly for equal masses](ThreeBody/TimeComparison.lean#L22). A [further estimate](ThreeBody/FreeTimer.lean#L51) uses the initial velocity directions and speeds.
+
+At **any energy**, two rates calculated from a triangle’s positions and velocities can [warn of a lineup](docs/MovingLineup.md#a-warning-that-can-be-checked-before-a-collision). Every finite first lineup triggers the warning before it happens. The [time](ThreeBody/ImpactTime.lean#L38) and [positions](ThreeBody/ImpactContinuity.lean#L26) at that lineup change continuously as the starting data vary within the zero-angular-momentum condition.
 
 ### 6. What if the bodies start together and fly apart?
 
@@ -137,7 +139,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. A practical prediction also needs a bound on the error and an affordable amount of computation. Three questions remain central.
 
-1. **Will all three bodies meet?** The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
+1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
 2. **How much work will a reliable forecast take?** The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
@@ -153,7 +155,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **358 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1322 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **384 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1440 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -273,7 +275,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>First alignments, motion from rest, symmetry and escape</strong> · Lean proofs from rest and from triple collision, further cases in draft</summary>
+<summary><strong>First alignments, motion from rest, symmetry and escape</strong> · Lean proofs for moving triangles, releases from rest and motion from triple collision</summary>
 
 * **Lean checked.** Equal masses are necessary and sufficient for [all scalene releases from rest to reach a regular lineup with side order preserved throughout](ThreeBody/LongestSide.lean#L83). Even [predicting only the middle body from the longest side](ThreeBody/LongestSide.lean#L61) requires equality for a universal guarantee. With unequal masses, [nearby scalene examples](ThreeBody/ShiftApex.lean#L60) reverse an order arbitrarily quickly. A [separate numerical calculation](checks/verify_side_order.py) checks the [example with a proved time interval](docs/SideOrdering.md#a-specific-release).
 * **Lean checked.** A changing triangle in the equal-mass ejection problem reaches a line in finite time. Histories cannot cross in the interior or arrive independently at the same binary endpoint. [`Motion.first_hit`](ThreeBody/First.lean#L104) · [`FirstHit.meet_inside`](ThreeBody/Arc.lean#L96) · [`FirstHit.meet_end`](ThreeBody/Arc.lean#L110)
@@ -284,6 +286,9 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** With all bodies released from rest at fixed energy, the [first lineup at known scale](docs/BrakeMap.md) determines the initial triangle, duration and entire motion up to one rigid placement. This includes two-body collisions. [Only an equilateral start](ThreeBody/BrakeTriple.lean#L45) ends the first fall in triple collision. The [rate of change of the moment of inertia](ThreeBody/BrakeSize.lean#L25) stays strictly negative at any other first lineup.
 * **Lean checked.** Small changes to a release from rest produce small changes in the [first-lineup time](ThreeBody/ReleaseTime.lean#L46), [final positions](ThreeBody/Landing.lean#L53) and [three labeled distances](ThreeBody/FirstContinuity.lean#L58). All masses may differ, and the result includes binary and triple collisions.
 * **Lean checked.** With negative energy and zero angular momentum, the [time before alignment](ThreeBody/FreeTimer.lean#L62) has a [strictly smaller upper bound for every unequal triple](ThreeBody/TimeComparison.lean#L27) compared with [Tsygvintsev’s energy estimate](docs/LineupTime.md#comparison-with-the-literature). The [largest possible reduction](ThreeBody/FactorLimit.lean#L44) can be approached as one mass tends to zero.
+* **Lean checked.** For zero angular momentum and any energy, [every finite first lineup has an advance warning](ThreeBody/LineSignal.lean#L59). The warning bounds [the time left](ThreeBody/SignalWindow.lean#L46) and [how far each body can still move](ThreeBody/ImpactPositions.lean#L51), including singular arrivals.
+* **Lean checked.** For moving starts with zero angular momentum, [the time and terminal positions vary continuously](docs/MovingLineup.md#what-works-for-other-starting-data). The [clock](ThreeBody/InfiniteTime.lean#L43) also handles an infinite wait.
+* **Lean checked.** A [triangle with unequal masses](ThreeBody/GrowingMotion.lean#L66) reaches an ordinary lineup while all three distances increase. The proof gives the middle body and a time interval from the starting data. [Two calculations with different step sizes](checks/verify_expanding.py) give a numerical estimate inside that interval.
 * **Draft.** The [proposed description of all reachable lineups](docs/drafts/brake_map.md) uses a linear equation along releases that start on a line.
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.

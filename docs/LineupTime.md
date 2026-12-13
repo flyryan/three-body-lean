@@ -28,6 +28,8 @@ Write $`-h`$ for the energy in the center-of-mass frame, where $`h>0`$. Use the 
 
 **Any stretch of noncollinear motion** beginning with this energy and zero angular momentum has duration $`T<L`$. The [definition of a stretch](../ThreeBody/FreeMotion.lean#L21) permits any initial velocities. The equations hold on the half-open interval $`[0,T)`$. There is no condition at its far end. A classical solution followed up to $`L`$ must [line up strictly before then](../ThreeBody/LineByEnergy.lean#L20).
 
+**Starting with positions and velocities alone**, [Lean constructs the unique motion to the first lineup](../ThreeBody/InitialLineup.lean#L28) and proves that its time satisfies this same strict bound. There is no need to assume that the solution stays regular for a prescribed length of time. The [position estimate](MovingLineup.md#how-much-farther-can-they-move) covers binary and triple collisions.
+
 **For a release from rest**, [every starting triangle reaches a first lineup](../ThreeBody/LineByEnergy.lean#L44) in a time strictly below $`L/2`$. In particular the limit applies even if the first lineup is a binary or total collision. For one comparison of physical time scales, this bound is $`\sqrt 2`$ times the time an equilateral triangle would take to fall from rest to triple collision at this energy. [Period identity](../ThreeBody/ReleaseTimer.lean#L27)
 
 ## Comparison with the literature

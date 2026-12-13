@@ -28,3 +28,4 @@ public import ThreeBody.BrakeSize
 public import ThreeBody.FirstContinuity
 public import ThreeBody.TimeExample
 public import ThreeBody.FactorLimit
+public import ThreeBody.GrowingMotion

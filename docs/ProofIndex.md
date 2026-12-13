@@ -230,9 +230,21 @@ The forward map is [continuous for every choice of masses](../ThreeBody/FirstCon
 | The ratio of the bounds is below the square root of two and can come arbitrarily close | [Upper bound](../ThreeBody/FactorRange.lean#L45) · [Limit](../ThreeBody/FactorLimit.lean#L44) |
 | The reduction exceeds 29.1% for masses 1, 1 and 0.001 at energy −1 | [Exact comparison](../ThreeBody/TimeExample.lean#L64) |
 
+## 19. First lineups from moving starts
+
+[Guide](MovingLineup.md) · [Definition of a first lineup](../ThreeBody/TravelLimit.lean#L22) · [The two alternatives](../ThreeBody/GlobalEscape.lean#L64)
+
+| Claim | Lean proof |
+|---|---|
+| Negative energy and zero angular momentum guarantee a unique motion up to first alignment from noncollinear data | [Starting-data theorem](../ThreeBody/InitialLineup.lean#L28) · [Uniqueness](../ThreeBody/TravelContact.lean#L36) |
+| A finite end has limiting positions even when the velocities diverge | [Motion bound](../ThreeBody/FlightAllowance.lean#L59) · [Position limit](../ThreeBody/TravelLimit.lean#L40) · [Extension argument](../ThreeBody/TravelContact.lean#L67) |
+| At any energy, each finite first lineup gives a warning while the triangle is still noncollinear | [Equivalence](../ThreeBody/LineSignal.lean#L59) · [Time](../ThreeBody/SignalWindow.lean#L46) · [Positions](../ThreeBody/ImpactPositions.lean#L51) |
+| Time and terminal positions vary continuously among zero-angular-momentum starts | [Finite time](../ThreeBody/ImpactTime.lean#L38) · [Position](../ThreeBody/ImpactContinuity.lean#L26) · [Infinite time](../ThreeBody/InfiniteTime.lean#L43) |
+| All three sides can grow through a first lineup with positive energy | [Energy](../ThreeBody/GrowingExample.lean#L62) · [Initial area growth](../ThreeBody/GrowingLineup.lean#L59) · [Time bracket, middle body and strict growth](../ThreeBody/GrowingMotion.lean#L66) |
+
 ## Complete axiom audit
 
-These 1322 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 1440 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -1694,9 +1706,9 @@ These 1322 declarations are grouped by their role in the proofs. The [verificati
 * [`Release.OpenDrop.close`](../ThreeBody/BrakeLimit.lean#L36)
 * [`Release.maximal`](../ThreeBody/BrakeLimit.lean#L57)
 * [`Release.Contact.velocity_limit`](../ThreeBody/BrakeContinue.lean#L16)
-* [`Release.Contact.truncate`](../ThreeBody/BrakeContinue.lean#L41)
-* [`Release.Drop.attach`](../ThreeBody/BrakeContinue.lean#L46)
-* [`Release.Contact.more`](../ThreeBody/BrakeContinue.lean#L64)
+* [`Release.Contact.truncate`](../ThreeBody/BrakeContinue.lean#L20)
+* [`Release.Drop.attach`](../ThreeBody/BrakeContinue.lean#L25)
+* [`Release.Contact.more`](../ThreeBody/BrakeContinue.lean#L43)
 * [`Release.FirstLine.first`](../ThreeBody/FirstContact.lean#L23)
 * [`Release.first_contact`](../ThreeBody/FirstContact.lean#L26)
 * [`Release.Contact.agree`](../ThreeBody/FirstContact.lean#L35)
@@ -1870,3 +1882,136 @@ These 1322 declarations are grouped by their role in the proofs. The [verificati
 * [`Release.TimeFactors.k_small`](../ThreeBody/FactorLimit.lean#L22)
 * [`Release.TimeFactors.limit_ratio`](../ThreeBody/FactorLimit.lean#L32)
 * [`Release.TimeFactors.near_limit`](../ThreeBody/FactorLimit.lean#L44)
+
+### Expansion, accumulated kinetic energy and displacement from the starting state
+
+* [`Brake.ceiling_nonneg`](../ThreeBody/RateCeiling.lean#L18)
+* [`Brake.rate_ceiling`](../ThreeBody/RateCeiling.lean#L20)
+* [`Brake.barrier_initial`](../ThreeBody/RateCeiling.lean#L37)
+* [`Brake.shifted`](../ThreeBody/RateCeiling.lean#L45)
+* [`Brake.RegularPart.start`](../ThreeBody/SizeCeiling.lean#L26)
+* [`Brake.RegularPart.fan`](../ThreeBody/SizeCeiling.lean#L28)
+* [`Brake.RegularPart.radial_form`](../ThreeBody/SizeCeiling.lean#L32)
+* [`Brake.RegularPart.rate`](../ThreeBody/SizeCeiling.lean#L39)
+* [`Brake.RegularPart.size`](../ThreeBody/SizeCeiling.lean#L43)
+* [`Brake.RegularPart.radial_bound`](../ThreeBody/SizeCeiling.lean#L68)
+* [`Brake.RegularPart.energy`](../ThreeBody/KineticCeiling.lean#L22)
+* [`Brake.RegularPart.spent_deriv`](../ThreeBody/KineticCeiling.lean#L32)
+* [`Brake.RegularPart.chord`](../ThreeBody/KineticCeiling.lean#L38)
+* [`Brake.RegularPart.spent_lower`](../ThreeBody/KineticCeiling.lean#L49)
+* [`Brake.RegularPart.spent_bound`](../ThreeBody/KineticCeiling.lean#L59)
+* [`Release.center_sub`](../ThreeBody/DriftingCenter.lean#L16)
+* [`Release.speed_with_center`](../ThreeBody/DriftingCenter.lean#L20)
+* [`Release.Stretch.center_rate`](../ThreeBody/DriftingCenter.lean#L43)
+* [`Release.Stretch.center_line`](../ThreeBody/DriftingCenter.lean#L52)
+* [`Release.Stretch.center_between`](../ThreeBody/DriftingCenter.lean#L65)
+* [`Release.cap_pos`](../ThreeBody/FlightAllowance.lean#L27)
+* [`Release.cap_gt`](../ThreeBody/FlightAllowance.lean#L30)
+* [`Release.Stretch.regularPart`](../ThreeBody/FlightAllowance.lean#L37)
+* [`Release.Stretch.expansion`](../ThreeBody/FlightAllowance.lean#L44)
+* [`Release.Stretch.kinetic`](../ThreeBody/FlightAllowance.lean#L49)
+* [`Release.Stretch.displacement`](../ThreeBody/FlightAllowance.lean#L59)
+
+### Construction and uniqueness up to the first lineup
+
+* [`Release.piece_same`](../ThreeBody/TravelPiece.lean#L28)
+* [`Release.to_piece`](../ThreeBody/TravelPiece.lean#L33)
+* [`Release.to_stretch`](../ThreeBody/TravelPiece.lean#L37)
+* [`Release.longer_piece`](../ThreeBody/TravelPiece.lean#L43)
+* [`Release.Stretch.duration`](../ThreeBody/TravelPiece.lean#L49)
+* [`Release.Stretch.less`](../ThreeBody/TravelPiece.lean#L52)
+* [`Release.Stretch.same`](../ThreeBody/TravelPiece.lean#L60)
+* [`Release.durations_ne`](../ThreeBody/TravelPiece.lean#L65)
+* [`Release.durations_longer`](../ThreeBody/TravelPiece.lean#L70)
+* [`Release.join_all`](../ThreeBody/TravelUnion.lean#L21)
+* [`Release.Maximal.stretch`](../ThreeBody/TravelUnion.lean#L56)
+* [`Release.Maximal.global`](../ThreeBody/TravelUnion.lean#L66)
+* [`Release.Arrival.straight_displacement`](../ThreeBody/TravelLimit.lean#L26)
+* [`Release.Stretch.position_limit`](../ThreeBody/TravelLimit.lean#L40)
+* [`Release.Stretch.close`](../ThreeBody/TravelLimit.lean#L52)
+* [`Release.bounded_velocity_limit`](../ThreeBody/FiniteVelocity.lean#L16)
+* [`Release.Arrival.agree`](../ThreeBody/TravelContact.lean#L19)
+* [`Release.Alignment.latest`](../ThreeBody/TravelContact.lean#L26)
+* [`Release.Alignment.unique`](../ThreeBody/TravelContact.lean#L36)
+* [`Release.Alignment.bounded`](../ThreeBody/TravelContact.lean#L43)
+* [`Release.Alignment.end_time`](../ThreeBody/TravelContact.lean#L48)
+* [`Release.Arrival.longer`](../ThreeBody/TravelContact.lean#L56)
+* [`Release.first_alignment`](../ThreeBody/TravelContact.lean#L67)
+* [`Release.negative_bounded`](../ThreeBody/InitialLineup.lean#L19)
+* [`Release.lineup_from_data`](../ThreeBody/InitialLineup.lean#L28)
+* [`Release.lineup_before_limit`](../ThreeBody/InitialLineup.lean#L41)
+
+### All energies, infinite motion and finite signs of an approaching lineup
+
+* [`Release.HitsLine.bounded`](../ThreeBody/GlobalEscape.lean#L25)
+* [`Release.Forever.unbounded`](../ThreeBody/GlobalEscape.lean#L29)
+* [`Release.Forever.nonnegative`](../ThreeBody/GlobalEscape.lean#L37)
+* [`Release.Forever.unique`](../ThreeBody/GlobalEscape.lean#L42)
+* [`Release.hits_iff`](../ThreeBody/GlobalEscape.lean#L52)
+* [`Release.forever_iff`](../ThreeBody/GlobalEscape.lean#L58)
+* [`Release.dichotomy`](../ThreeBody/GlobalEscape.lean#L64)
+* [`Release.infinite_positive`](../ThreeBody/LineSignal.lean#L20)
+* [`Release.Forever.positive`](../ThreeBody/LineSignal.lean#L36)
+* [`Release.HitsLine.signal`](../ThreeBody/LineSignal.lean#L44)
+* [`Release.alignment_if_nonpositive`](../ThreeBody/LineSignal.lean#L52)
+* [`Release.alignment_iff_signal`](../ThreeBody/LineSignal.lean#L59)
+* [`Release.Alignment.prefix_lt`](../ThreeBody/SignalWindow.lean#L18)
+* [`Release.HitsLine.endpoints`](../ThreeBody/SignalWindow.lean#L29)
+* [`Release.HitsLine.later`](../ThreeBody/SignalWindow.lean#L34)
+* [`Release.Alignment.short`](../ThreeBody/SignalWindow.lean#L39)
+* [`Release.signal_window`](../ThreeBody/SignalWindow.lean#L46)
+
+### Stability of the first alignment time and the terminal positions
+
+* [`Release.HitsLine.window_near`](../ThreeBody/ImpactTime.lean#L20)
+* [`Release.HitsLine.near`](../ThreeBody/ImpactTime.lean#L33)
+* [`Release.HitsLine.time_continuous`](../ThreeBody/ImpactTime.lean#L38)
+* [`Release.Forever.near`](../ThreeBody/ImpactTime.lean#L47)
+* [`Release.ceiling_at`](../ThreeBody/ContinuousAllowance.lean#L19)
+* [`Release.allowance_at`](../ThreeBody/ContinuousAllowance.lean#L33)
+* [`Release.Arrival.end_close`](../ThreeBody/ContinuousAllowance.lean#L44)
+* [`Release.HitsLine.impact_spec`](../ThreeBody/ImpactPositions.lean#L22)
+* [`Release.Alignment.impact_eq`](../ThreeBody/ImpactPositions.lean#L27)
+* [`Release.HitsLine.impact_line`](../ThreeBody/ImpactPositions.lean#L33)
+* [`Release.HitsLine.distance`](../ThreeBody/ImpactPositions.lean#L38)
+* [`Release.signal_positions`](../ThreeBody/ImpactPositions.lean#L51)
+* [`Release.close_tail`](../ThreeBody/ImpactContinuity.lean#L18)
+* [`Release.HitsLine.impact_continuous`](../ThreeBody/ImpactContinuity.lean#L26)
+* [`Release.HitsLine.time_pos`](../ThreeBody/InfiniteTime.lean#L23)
+* [`Release.HitsLine.clock_pos`](../ThreeBody/InfiniteTime.lean#L27)
+* [`Release.Forever.clock_zero`](../ThreeBody/InfiniteTime.lean#L31)
+* [`Release.clock_zero_iff`](../ThreeBody/InfiniteTime.lean#L36)
+* [`Release.clock_continuous`](../ThreeBody/InfiniteTime.lean#L43)
+
+### An expanding unequal-mass triangle with a known middle body and time interval
+
+* [`Release.Growing.geometry`](../ThreeBody/GrowingExample.lean#L27)
+* [`Release.Growing.still`](../ThreeBody/GrowingExample.lean#L35)
+* [`Release.Growing.rates`](../ThreeBody/GrowingExample.lean#L42)
+* [`Release.Growing.energy`](../ThreeBody/GrowingExample.lean#L48)
+* [`Release.Growing.positive_energy`](../ThreeBody/GrowingExample.lean#L62)
+* [`Release.Growing.balance_pos`](../ThreeBody/GrowingExample.lean#L66)
+* [`Release.Growing.zero_energy`](../ThreeBody/GrowingExample.lean#L68)
+* [`Release.negative_rate`](../ThreeBody/GrowingLineup.lean#L19)
+* [`Release.Growing.before_one`](../ThreeBody/GrowingLineup.lean#L37)
+* [`Release.Growing.sides`](../ThreeBody/GrowingLineup.lean#L44)
+* [`Release.Growing.area`](../ThreeBody/GrowingLineup.lean#L59)
+* [`Release.coast_deriv`](../ThreeBody/CoastTube.lean#L19)
+* [`Release.Arrival.coast_bound`](../ThreeBody/CoastTube.lean#L24)
+* [`Release.Arrival.coast_tube`](../ThreeBody/CoastTube.lean#L46)
+* [`Release.Growing.moving_apart`](../ThreeBody/GrowingTube.lean#L23)
+* [`Release.Growing.lower`](../ThreeBody/GrowingTube.lean#L29)
+* [`Release.Growing.clear`](../ThreeBody/GrowingTube.lean#L46)
+* [`Release.Growing.force_bound`](../ThreeBody/GrowingTube.lean#L58)
+* [`Release.Growing.little_pull`](../ThreeBody/GrowingTube.lean#L65)
+* [`Release.Growing.close`](../ThreeBody/GrowingTube.lean#L75)
+* [`Release.Growing.order_on_line`](../ThreeBody/GrowingOrder.lean#L23)
+* [`Release.Growing.heights`](../ThreeBody/GrowingOrder.lean#L43)
+* [`Release.Growing.coordinates`](../ThreeBody/GrowingOrder.lean#L52)
+* [`Release.Growing.order_time`](../ThreeBody/GrowingOrder.lean#L58)
+* [`Release.Growing.dot_stays_positive`](../ThreeBody/GrowingVelocity.lean#L19)
+* [`Release.Growing.increasing`](../ThreeBody/GrowingVelocity.lean#L36)
+* [`Release.Growing.velocity`](../ThreeBody/GrowingVelocity.lean#L49)
+* [`Release.Growing.side_increases`](../ThreeBody/GrowingMotion.lean#L20)
+* [`Release.Growing.expands`](../ThreeBody/GrowingMotion.lean#L42)
+* [`Release.Growing.example_from_data`](../ThreeBody/GrowingMotion.lean#L66)

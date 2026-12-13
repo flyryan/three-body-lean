@@ -1,6 +1,6 @@
 module
 
-public import ThreeBody.BrakeLimit
+public import ThreeBody.FiniteVelocity
 
 /-! # At an ordinary endpoint velocities have limits and a positive area allows extension -/
 @[expose] public section
@@ -15,28 +15,7 @@ variable {T S t r : ℝ} {q v p w : ℝ → Bodies E} {M : Masses} {F : Gaps} {Q
 
 theorem Contact.velocity_limit [CompleteSpace E] (H : Contact M T q v)
     (ho : Sundman.ordinary (q T)) : ∃ W, Tendsto v (𝓝[<] T) (𝓝 W) := by
-  let K := ‖M.accel (q T)‖+1
-  have hk : 0 < K := add_pos_of_nonneg_of_pos (norm_nonneg _) one_pos
-  have hh : ∀ᶠ u in 𝓝[<] T, ‖M.accel (q u)‖ < K :=
-    ((accel_regular M ho).continuousAt.tendsto.comp (end_tendsto H.time H.continuous)).norm.eventually
-      (gt_mem_nhds (lt_add_one _))
-  obtain ⟨r,hr,h⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp hh
-  obtain ⟨s,hs,hs'⟩ := exists_between (max_lt H.time (show r < T from hr))
-  have h₀ := (le_max_left _ _).trans_lt hs
-  have h₁ := (le_max_right _ _).trans_lt hs
-  apply register_end hs' (mul_pos H.time (sq_pos_of_pos hk))
-  intro a b ha hb hab
-  have hc : Icc a b ⊆ Ico 0 T := fun _ hu => ⟨h₀.le.trans (ha.trans hu.1),hu.2.trans_lt hb⟩
-  have hv : ‖v b-v a‖ ≤ K * (b-a) := by
-    exact norm_image_sub_le_of_norm_deriv_right_le_segment
-      (fun _ hu => (H.newton _ (hc hu)).continuousAt.continuousWithinAt)
-      (fun _ hu => (H.newton _ (hc (Ico_subset_Icc_self hu))).hasDerivWithinAt)
-      (fun u hu => (show ‖M.accel (q u)‖ < K from
-        h ⟨h₁.trans_le (ha.trans hu.1),hu.2.trans hb⟩).le) b (right_mem_Icc.mpr hab.le)
-  apply (pow_le_pow_left₀ (norm_nonneg _) hv 2).trans
-  have hu : b-a ≤ T := by linarith only [h₀,ha,hb]
-  have hp := mul_le_mul_of_nonneg_left hu (mul_nonneg (sub_nonneg.mpr hab.le) (sq_nonneg K))
-  linarith only [hp]
+  exact bounded_velocity_limit H.time H.continuous H.newton ho
 
 lemma Contact.truncate (H : Contact M T q v) (ht : t ∈ Ioo 0 T) : Drop M t q v :=
   ⟨ht.1,H.rest,fun u hu => H.rank u ⟨hu.1,hu.2.trans_lt ht.2⟩,

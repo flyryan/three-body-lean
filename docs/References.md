@@ -56,6 +56,8 @@ Alexei Tsygvintsev, [*On some collinear configurations in the planar three-body 
 
 Tsygvintsev’s [*Velocity Syzygies and Bounding Syzygy Moments in the Planar Three-Body Problem*](https://arxiv.org/abs/2407.09800), [Theorem 2.2](https://arxiv.org/pdf/2407.09800#page=3), gives further estimates using bounds on the pair distances throughout the motion. The [initial angle estimate](../ThreeBody/FreeTimer.lean#L51) here uses only starting data.
 
+The [moving-start argument](MovingLineup.md) uses the Riccati equation for the velocity matrix. Compare [Tsygvintsev’s planar matrix treatment](https://arxiv.org/pdf/2211.02512#page=4) and [Link, Osburg, Scholz and Quaschner, Section 3](https://arxiv.org/pdf/2611.41774#page=8). The [earlier syzygy theorem](https://people.ucsc.edu/~rmont/papers/noSyzygies.pdf) and [first-lineup results for starts at rest](https://arxiv.org/pdf/1109.1089#page=1) use their own conventions for collisions. Here the first collinear configuration includes a binary collision or a total collapse.
+
 ## Total collision and equilateral motion
 
 [Richard Moeckel, *Topics in Celestial Mechanics*, Chapter 7, Proposition 7.5 and its proof](https://www-users.cse.umn.edu/~rmoeckel/notes/Math8520Notes.Latest.pdf#page=80) gives the classical angular momentum obstruction to total collision. The same chapter discusses motions that preserve shape. His [*Qualitative Features of the Three-Body Problem*](https://www.cimat.mx/~connor.jackman/cm/MoeckelQual3bdy.pdf#page=6) describes how the equilateral triangle minimizes the gravitational potential at fixed size, with the convention that the potential is positive.

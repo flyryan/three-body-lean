@@ -85,7 +85,13 @@ Check [continuity at collisions](../ThreeBody/FirstContinuity.lean#L58) separate
 
 ## Inspecting the time estimate
 
-Start with the [motion assumptions](../ThreeBody/FreeMotion.lean#L21) and the [existence of a lineup within the bound](../ThreeBody/LineByEnergy.lean#L20). Check the [matrix estimate](../ThreeBody/FreeTrial.lean), the [mass factor](../ThreeBody/TimeFactors.lean#L66), the [strict comparison](../ThreeBody/TimeComparison.lean#L27) and the [example with rational endpoints](../ThreeBody/TimeExample.lean#L34). The check is against a formula that has been transcribed from [Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). Matching that transcription to the paper is a human review step.
+Start with the [motion assumptions](../ThreeBody/FreeMotion.lean#L21) and the [first lineup from initial data](../ThreeBody/InitialLineup.lean#L28). Check the [matrix estimate](../ThreeBody/FreeTrial.lean), the [mass factor](../ThreeBody/TimeFactors.lean#L66), the [strict comparison](../ThreeBody/TimeComparison.lean#L27) and the [example with rational endpoints](../ThreeBody/TimeExample.lean#L34). The check is against a formula that has been transcribed from [Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). Matching that transcription to the paper is a human review step.
+
+## Checking the expanding triangle
+
+Compare the [starting values](../ThreeBody/GrowingExample.lean#L21) with [the theorem](../ThreeBody/GrowingMotion.lean#L66). Check that [strict growth](../ThreeBody/GrowingMotion.lean#L37) covers each entire interval, including the final instant. Inspect the [acceleration estimate](../ThreeBody/GrowingTube.lean#L65) and [the proof of the lower time bound](../ThreeBody/GrowingOrder.lean#L58). For a separate numerical check, run `python3 checks/verify_expanding.py`. The [step sizes and results](MovingLineup.md#numerical-check) are independent of the proof.
+
+The general [warning theorem](../ThreeBody/LineSignal.lean#L59) quantifies over exact noncollinear pieces of motion. To check the stability claim, start at the [set of zero-angular-momentum states](../ThreeBody/ImpactTime.lean#L18) and inspect the [time](../ThreeBody/ImpactTime.lean#L38) and [position](../ThreeBody/ImpactContinuity.lean#L26) statements.
 
 ## Inspecting direct collapse
 
