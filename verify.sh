@@ -26,6 +26,15 @@ reports="$(awk 'BEGIN {
   smaller["Space.Steps.twenty_tight"] = ""
   smaller["Space.Arithmetic.Circuit.map_row_comp"] = ""
   smaller["Space.Arithmetic.Circuit.symbolic_bin"] = ""
+  smaller["Crossings.Erases.right"] = ""
+  smaller["Crossings.Erases.left"] = ""
+  smaller["Crossings.Erases.append"] = ""
+  smaller["Crossings.Erases.sandwich"] = ""
+  smaller["Crossings.Erases.even"] = ""
+  smaller["Crossings.Erases.odd"] = ""
+  smaller["Crossings.Reduced.tail"] = ""
+  smaller["Crossings.reduced_push"] = ""
+  smaller["Crossings.normal"] = ""
   smaller["Matching.glue"] = "Quot.sound"
   smaller["Seven.Cube.separation"] = "propext"
   smaller["Crossings.normal_unique"] = "propext"
@@ -58,6 +67,17 @@ reports="$(awk 'BEGIN {
   smaller["Space.Arithmetic.Circuit.input_output"] = "propext"
   smaller["Space.Arithmetic.Circuit.eval_morphism"] = "propext"
   smaller["Space.Arithmetic.Circuit.tape_induct"] = "propext"
+  smaller["Crossings.Erases.round_trip"] = "propext"
+  smaller["Crossings.Erases.return_trip"] = "propext"
+  smaller["Crossings.push_twice"] = "propext"
+  smaller["Crossings.Erases.invariant"] = "propext"
+  smaller["Crossings.Reduced.fixed"] = "propext"
+  smaller["Probes.congruence"] = "propext"
+  smaller["Crossings.Passage.erase"] = "propext"
+  smaller["Crossings.Passage.list"] = "propext"
+  smaller["Seven.bin_ranges"] = "propext"
+  smaller["Seven.bin_order"] = "propext"
+  smaller["Seven.closest_bin"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -81,6 +101,9 @@ reports="$(awk 'BEGIN {
   smaller["Space.Arithmetic.Circuit.map_constant"] = "propext, Quot.sound"
   smaller["Space.Arithmetic.Circuit.eval_read"] = "propext, Quot.sound"
   smaller["Space.Arithmetic.Circuit.enumerated"] = "propext, Quot.sound"
+  smaller["Crossings.Erases.length"] = "propext, Quot.sound"
+  smaller["Probes.bit"] = "propext, Quot.sound"
+  smaller["Probes.split"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"
@@ -96,6 +119,29 @@ fi
 
 # The public proof index lists each audited declaration once.
 names="$(awk '/^#print axioms / { print $3 }' Audit.lean | LC_ALL=C sort)"
+# Check every public lemma and theorem declared in the proof modules.
+# Source convention: one declaration per header and named namespace ends.
+public_names="$(LC_ALL=C awk '
+FNR == 1 {depth = 0; prefix[0] = ""}
+$1 == "namespace" {
+  if ($2 == "ThreeBody") {part[depth+1] = $2; prefix[depth+1] = ""}
+  else {
+    part[depth+1] = $2
+    sub(/^ThreeBody\./, "", $2)
+    prefix[depth+1] = prefix[depth] $2 "."
+  }
+  depth++
+  next
+}
+$1 == "end" && depth > 0 && $2 == part[depth] {depth--; next}
+{
+  sub(/^@\[simp\][[:space:]]+/, "")
+  if ($1 == "lemma" || $1 == "theorem") print prefix[depth] $2
+}' ThreeBody/*.lean | LC_ALL=C sort)"
+if [ "$names" != "$public_names" ]; then
+  echo 'The audit must list every public lemma and theorem declared in ThreeBody/.' >&2
+  exit 1
+fi
 for page in docs/Audit*.md; do
   if ! grep -Fq "($(basename "$page"))" docs/ProofIndex.md; then
     echo "Missing proof index link to $page." >&2

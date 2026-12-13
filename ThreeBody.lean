@@ -54,3 +54,4 @@ public import ThreeBody.SpaceArithTable
 public import ThreeBody.SpaceArithRat
 public import ThreeBody.SpatialDirectCertificate
 public import ThreeBody.SpatialCauchy
+public import ThreeBody.SpatialSevenProgram

@@ -476,10 +476,11 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Which other inputs are supported? | [Rational approximations](../ThreeBody/SpatialCauchy.lean#L38) · [Entire physical time interval](../ThreeBody/SpatialFullReturn.lean#L18) · [Unlimited search](../ThreeBody/SpatialFullReturn.lean#L44) |
 | How are the coordinates and starting state selected? | [Three valid charts](../ThreeBody/SpatialSamples.lean#L31) · [Starting row](../ThreeBody/SpatialStageInput.lean#L59) · [All request fields](../ThreeBody/SpatialStageInput.lean#L72) |
 | Can the answer include the center of mass? | [Translation error](../ThreeBody/SpatialAbsolute.lean#L56) · [Combined error](../ThreeBody/SpatialCartesian.lean#L43) |
+| Does the automatic program cover the seven-pass data? | [Time 12 to one millionth](../ThreeBody/SpatialSevenProgram.lean#L64) · [A whole family of starting velocities](../ThreeBody/SpatialSevenProgram.lean#L52) |
 
 ## Complete axiom audit
 
-These 5797 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 6704 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -503,3 +504,4 @@ These 5797 declarations are grouped by their role in the proofs. The [verificati
 * [Computing the polynomial field and series coefficients in Lean](AuditArithmetic.md)
 * [Certified coefficients and position search from transformed inputs](AuditDyadic.md)
 * [A position program from masses, positions, velocities and a time](AuditCartesian.md)
+* [The position program on the seven-pass input and supporting lemmas](AuditCoverage.md)

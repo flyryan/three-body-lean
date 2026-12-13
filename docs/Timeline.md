@@ -55,7 +55,7 @@ I ran the [Lean coefficient generator](Arithmetic.md) on four starting states. I
 
 I then [ran the whole search from four transformed starting states](Dyadic.md). Lean calculated its own coefficient tables. A separate interval calculation confirmed all twelve forecasts, including the three instants of contact.
 
-I connected the [physical starting data to the final positions](Cartesian.md). The Lean program returned the same fractions in both search modes. An independent check based on Newton’s equations passed for each of the 36 position vectors.
+I connected the [physical starting data to the final positions](Cartesian.md). The Lean program returned the same fractions in both search modes. An independent check based on Newton’s equations passed for each of the 36 position vectors. I also checked in Lean that the program [will finish at time 12 for the seven-pass input](Cartesian.md#the-seven-pass-input).
 
 ## Lean proofs
 

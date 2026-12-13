@@ -14,6 +14,14 @@ Give the program the masses, the strength of gravity, three starting positions a
 
 Both guarantees concern eventual success. One series can need an enormous number of coefficients, even if the bodies remain well apart. Start with the level limit when trying unfamiliar data. That option is available at any angular momentum.
 
+## The seven-pass input
+
+Take [these three masses, positions and velocities](../ThreeBody/SpatialSevenProgram.lean#L17). At time 12 the [automatic program is guaranteed to return positions](../ThreeBody/SpatialSevenProgram.lean#L64) within one millionth of a distance unit for each body. The `0` at the end of the Lean expression is the fallback limit for zero angular momentum. These data have [nonzero angular momentum](../ThreeBody/SpatialSevenProgram.lean#L46), so the program ignores that limit.
+
+The [more general proof](../ThreeBody/SpatialSevenProgram.lean#L52) allows any nonzero rational multiplier on all three starting velocities, any rational time and any positive rational tolerance. Changing the velocities can change the number of close passes. Neither conclusion depends on that count.
+
+This tells us a calculation will finish. We have not run the automatic program all the way to time 12. The [budget for a different search](Plan.md#what-happens-on-the-seven-pass-input) illustrates the scale of the difficulty.
+
 ## What changed between input and output?
 
 1. **Choose coordinates.** A pair of points defines an arrow between them. The program needs a four-number representation of the arrow that stays useful when its length goes to zero. There are two formulas. At least one works for every nonzero arrow. [Lean checks the selection](../ThreeBody/SpatialSamples.lean#L31) even when a component is exactly zero. The test looks for a strictly positive denominator.

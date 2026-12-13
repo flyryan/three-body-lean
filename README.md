@@ -24,7 +24,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 5797 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 6704 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -189,6 +189,8 @@ The [program](RunPositions.lean) takes the three masses, the strength of gravity
 
 If angular momentum is zero, a triple collision can end the motion. For every time before that endpoint, [a sufficiently high search limit works](ThreeBody/SpatialLimited.lean#L38). If the calculation stops at a lower limit without an answer, we still do not know whether the requested time is reachable.
 
+On the [seven-pass starting data](docs/Cartesian.md#the-seven-pass-input), Lean proves that the automatic program will return positions at time 12 within one millionth of a distance unit. We have yet to run that forecast to completion.
+
 In [twelve short tests](docs/Cartesian.md#what-we-ran), all 36 position vectors passed a separate check using Newton’s equations in the original coordinates. Two of the four systems had zero angular momentum.
 
 ## What Lean checks in the research drafts
@@ -237,7 +239,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1148 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5797 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1149 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **6704 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 

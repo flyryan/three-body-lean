@@ -4,7 +4,7 @@
 
 **The reported calculations found seven passes. Lean checks the numbers and proves a rule for counting every pass if the required bounds hold. The solver still has to establish those bounds for the actual trajectories.**
 
-For the original input, Lean also proves a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
+For the original input, [Lean proves the automatic program will return all three positions](Cartesian.md#the-seven-pass-input) at time 12 to within one millionth of a distance unit. We have only run that program for very short times. A separate search has a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
 
 ## The experiment
 
