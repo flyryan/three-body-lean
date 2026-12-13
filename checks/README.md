@@ -2,6 +2,8 @@
 
 [Project](../README.md) · [Technical drafts](../docs/drafts/README.md) · [Run Lean separately](../docs/Verification.md)
 
+Run `python3 checks/verify_markdown.py` from the repository root to check the guides and drafts for misplaced math delimiters, including formulas inside tables. This uses the Python standard library. Inspect the rendered page on GitHub to check the typesetting.
+
 Start with the [nine Python checks](#run-from-the-repository-root). For a specific result, go to the [prediction solver](#predicting-positions), [collapse threshold](#the-collapse-threshold), [repeating orbits](#orbits-and-lineups), [prescribed lineups](#checking-prescribed-lineups), [flyby](#checking-the-almost-symmetric-flyby) or the [seven-pass coefficient check](../docs/Verification.md#checking-the-seven-pass-calculation).
 
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.

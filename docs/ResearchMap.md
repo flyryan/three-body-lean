@@ -50,6 +50,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **What if both launches start by shrinking?** For masses 8, 9 and 10, the [calculation at energy −9.579469011004](NegativeEnergy.md#one-triangle-two-arrival-times) gives two distinct arrival times even with that extra condition. A [proposed count](NegativeEnergy.md#when-two-answers-merge-into-one) explains when the two times would merge and when all direct launches would disappear.
 
+**Lean, for direct motion.** The [equilateral case](RadialLaunches.md) has an exact test on the velocities and a complete count at every energy. A radial launch from any other triangle cannot lead to direct collapse.
+
 **Lean, with earlier lineups allowed.** Nonzero angular momentum rules out triple collision. At nonnegative energy the system must also [shrink fast enough](StartingData.md#tests-on-the-initial-state). For an equilateral start there is a complete test. In a [worked example](StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) the bodies meet at exactly one sixth of a time unit. Arbitrarily small changes can preserve zero angular momentum and initial shrinkage while preventing triple collision.
 
 **Calculation and partial Lean proof.** A [scalene example](StartingData.md#why-the-printed-digits-matter) at positive energy has three reported launches. One reaches collision directly and the others pass through a lineup first. Lean proves the direct count and rules out the printed six-decimal approximations as exact inputs. The two additional launches and the full count of three still need independent verification.

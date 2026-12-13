@@ -2,7 +2,7 @@
 
 [Subject index](README.md#negative-energy-and-collapse-times) · [Reader’s guide](../NegativeEnergy.md) · [Lean coverage](../ProofIndex.md) · [Example check](../../checks/research/verify_direct_fold.py)
 
-**Research draft.** The full argument has not been verified in Lean.
+**Research draft.** Lean checks the [strict bounds on the minimum](../../ThreeBody/StrictSize.lean#L88) for every nonequilateral triangle and the [equilateral count](../RadialLaunches.md). The general curvature tests in this draft still need review.
 
 The [Lean proof](../TwoLaunches.md) gives an exact count on an explicit interval of negative energies for every triangle. The tests below aim to cover all energies for particular triangles.
 

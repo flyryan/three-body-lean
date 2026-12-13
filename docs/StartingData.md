@@ -6,7 +6,9 @@ Give the three bodies positions and velocities. Can we tell whether they will ev
 
 **For an equilateral triangle at zero or positive energy, yes.** Subtract one body's velocity from another's. The difference must point straight along the side, toward the other body. Every side must be shrinking by the same fraction per unit time. The masses can all be different. This [test](../ThreeBody/Equilateral.lean#L84) uses exact data.
 
-For other triangles the checks below can rule out many launches. Passing them leaves the answer open. A separate [existence and uniqueness theorem](DirectCollapse.md) counts launches when there is no earlier lineup.
+**If there is no earlier lineup**, the [equilateral test covers negative energy too](RadialLaunches.md). The bodies can start at relative rest or even move apart, provided that all relative velocities are proportional to the corresponding sides with the same multiplier. On a triangle with unequal sides, any such launch rules out direct collapse.
+
+For more general starting data the checks below can rule out many launches. Passing them can leave the answer open. A separate [existence and uniqueness theorem](DirectCollapse.md) counts launches when there is no earlier lineup.
 
 ## A collision at exactly one sixth of a time unit
 
@@ -24,7 +26,7 @@ Use gravity constant $`G=1`$ and an equilateral triangle of side one. The table 
 
 This is one way a rounded input can change a yes-or-no answer. A small error in a velocity can matter even when a simulation still shows a very close approach.
 
-A [negative-energy exclusion](../ThreeBody/KeplerTimes.lean#L95) also applies to motions with earlier lineups. For a specific [triangle with masses 17, 26 and 41](NegativeEnergy.md#two-launches-with-opposite-starts), no collision of all three can occur between times 1.11 and 6.145 inclusive at energy −35/8. Other times still require a test.
+A [lower bound on time](RadialLaunches.md#a-lower-bound-on-the-time-including-earlier-lineups) uses both the size and the rate of expansion or contraction. A [negative-energy exclusion](../ThreeBody/KeplerTimes.lean#L95) also applies to motions with earlier lineups. For a specific [triangle with masses 17, 26 and 41](NegativeEnergy.md#two-launches-with-opposite-starts), no collision of all three can occur between times 1.11 and 6.145 inclusive at energy −35/8. Other times still require a test.
 
 ## Which motions count?
 

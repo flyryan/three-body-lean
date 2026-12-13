@@ -36,6 +36,8 @@ At any prescribed positive time [exactly one direct launch](../ThreeBody/Physica
 
 The [minimum changes continuously](../ThreeBody/EnergyFloor.lean#L69) as the starting triangle changes. A small change in the minimum could still change the number of possible launches at a fixed energy. Counting all the launches near the minimum remains harder. There is a range where the starting data alone give the exact answer.
 
+For an [equilateral triangle](RadialLaunches.md#the-entire-count-for-an-equilateral-start), the minimum occurs at relative rest. Exactly one launch works at the minimum, and exactly two work strictly between the minimum and zero. For every other triangle the minimum lies [strictly between](../ThreeBody/StrictSize.lean#L88) the energy at rest and $`-\kappa/R`$, using the notation below.
+
 ## Exactly two launches from a size test
 
 The test uses the initial size, masses, gravity and chosen energy. You can apply it without computing either path.
@@ -48,7 +50,7 @@ Let $`I`$ be the initial mass-weighted squared distance from the center, summed 
 
 **For a positive ratio at most 0.82, there are exactly two direct launches.** In the 17–26–41 example [the squared ratio](../ThreeBody/UnequalData.lean#L49) is $`34547/78400`$, so the ratio is about 0.664. This is why the test works there.
 
-The [full Lean result](../ThreeBody/TwoNegative.lean#L62) goes slightly farther. It covers $`0<x\le x_*`$, where $`x_*=(1-\cos\theta_*)/2`$ and $`3\sin\theta_*=\theta_*`$ for $`0<\theta_*<\pi`$. For $`0<x<1`$ there are [at least two](../ThreeBody/NegativeLaunch.lean#L55). These counts allow the triangle to change shape and stop counting a route if it passes through a lineup first.
+The [full Lean result](../ThreeBody/TwoNegative.lean#L62) goes slightly farther. It covers $`0<x\le x_*`$, where $`x_*=(1-\cos\theta_*)/2`$ and $`3\sin\theta_*=\theta_*`$ for $`0<\theta_*<\pi`$. For $`0<x<1`$ there are [at least two](../ThreeBody/NegativeLaunch.lean#L55). At $`x=1`$ there is one launch from rest for an equilateral triangle and [at least two launches for every other triangle](../ThreeBody/StrictSize.lean#L94). These counts allow the triangle to change shape and stop counting a route if it passes through a lineup first.
 
 The [proof](TwoLaunches.md) separates possible arrivals into two time windows. One argument rules out a second early launch. Another shows that if two different trips have the same negative energy, the shorter one must satisfy $`2HT^2\le3I`$. That rules out a second late launch.
 

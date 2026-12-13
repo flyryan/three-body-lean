@@ -17,6 +17,8 @@ A triangle has several ways to change shape, even while its overall size shrinks
 | Energy below the minimum for this triangle | [No direct launch](../ThreeBody/DirectRange.lean#L59) |
 | Energy at the minimum | [At least one direct launch](../ThreeBody/EnergyFloor.lean#L38) |
 | Energy strictly between the minimum and zero | [At least two launches with different times](../ThreeBody/DirectRange.lean#L50) |
+| Equilateral start, any energy | [Complete count, including the launch from rest](RadialLaunches.md#the-entire-count-for-an-equilateral-start) |
+| Relative velocities proportional to the sides, any triangle | [Test for direct collapse](../ThreeBody/RadialDecision.lean#L44) |
 | Negative energy in the [range given by the size test](NegativeEnergy.md#exactly-two-launches-from-a-size-test) | [Exactly two launches with separate time windows](../ThreeBody/TwoNegative.lean#L62) |
 
 The **inward dilation** measures how fast the system’s mass-weighted squared size $`I`$ is decreasing. In the direction of collapse it is $`-I'/2`$. It is negative if the bodies start by spreading apart. The energy is measured relative to the moving center of mass.

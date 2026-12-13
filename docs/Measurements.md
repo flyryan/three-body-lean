@@ -25,6 +25,8 @@ The [moment of inertia](../ThreeBody/MomentTrace.lean#L19) $`I`$ measures the ma
 
 Here $`U_0`$ is the magnitude of the initial gravitational potential energy and $`E_*`$ is the [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Both depend on the masses, gravity and starting triangle. The lower threshold [changes continuously](../ThreeBody/CurvatureRange.lean#L17) as the triangle changes.
 
+The counts are sharper in two cases. Convert the second derivative to energy using $`e=(I''(0)-2U_0)/4`$. In the [range of the size test](NegativeEnergy.md#exactly-two-launches-from-a-size-test), [exactly two](../ThreeBody/LaunchCounts.lean#L71) launches fit. For an equilateral start [every reading has a known count](../ThreeBody/LaunchCounts.lean#L80). Below $`-2U_0`$ none fit. At $`-2U_0`$ the bodies start at relative rest. Strictly between $`-2U_0`$ and $`2U_0`$ one launch contracts and the other expands. From $`2U_0`$ upward only the inward launch works.
+
 ### Why two readings can suffice
 
 Write $`d_0`$ for the initial inward dilation and $`e`$ for the energy relative to the center of mass. For the [physical motion](../ThreeBody/Incoming.lean#L22), Lean proves the identities

@@ -145,9 +145,21 @@ The [proof](TwoLaunches.md) requires a noncollinear start. Set $`x=H\sqrt{I_0}/\
 | Is this a count of physical velocities with time free? | [Exactly two time and velocity pairs](../ThreeBody/TwoNegative.lean#L62), [cardinality under the rational test](../ThreeBody/TwoNegative.lean#L93) |
 | Can the launches start in opposite directions? | [Exact example data](../ThreeBody/UnequalData.lean#L19), [gap](../ThreeBody/UnequalLaunch.lean#L19), [two signs and full count](../ThreeBody/UnequalLaunch.lean#L62) |
 
+## 12. Direct collapse from an equilateral triangle
+
+The [guide](RadialLaunches.md) gives the test and a worked example. All masses can differ.
+
+| Question | Lean |
+| --- | --- |
+| Which direct launches are radial? | [Shape comparison](../ThreeBody/ShapeDrift.lean#L49), [equality](../ThreeBody/ShapeLock.lean#L39), [equivalence](../ThreeBody/EquilateralOnly.lean#L49) |
+| Can the starting data decide the question? | [Radial velocities](../ThreeBody/RadialDecision.lean#L44), [relative rest](../ThreeBody/RadialDecision.lean#L59), [equilateral triangle](../ThreeBody/RadialDecision.lean#L73) |
+| How soon can all three meet, allowing lineups? | [Lower bound](../ThreeBody/PhysicalClock.lean#L44), [equality](../ThreeBody/PhysicalClock.lean#L53), [strict exclusion](../ThreeBody/StrictSize.lean#L37) |
+| How many direct launches fit? | [Every energy](../ThreeBody/LaunchCounts.lean#L43), [every second derivative](../ThreeBody/LaunchCounts.lean#L80), [other triangles at the reference energy](../ThreeBody/StrictSize.lean#L94) |
+| What are the velocities and times? | [Signed rates](../ThreeBody/RadialFormula.lean#L67), [relative rest](../ThreeBody/UnitNegative.lean#L82), [inward](../ThreeBody/UnitNegative.lean#L95), [outward](../ThreeBody/UnitNegative.lean#L103) |
+
 ## Complete axiom audit
 
-These 443 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 548 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -792,3 +804,117 @@ These 443 declarations are grouped by their role in the proofs. The [verificatio
 * [`Unequal.shrinking`](../ThreeBody/UnequalLaunch.lean#L41)
 * [`Unequal.count`](../ThreeBody/UnequalLaunch.lean#L52)
 * [`Unequal.diagram`](../ThreeBody/UnequalLaunch.lean#L62)
+
+### The geometry of a direct fall
+
+* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L13)
+* [`Sundman.weighted_eq`](../ThreeBody/ShapeEquality.lean#L21)
+* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L52)
+* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L63)
+* [`BestShape.force`](../ThreeBody/ShapeComparison.lean#L32)
+* [`Euler.Path.kinetic_gap`](../ThreeBody/ShapeComparison.lean#L72)
+* [`Form.tensor_square`](../ThreeBody/ShapeComparison.lean#L85)
+* [`Flight.positive_size`](../ThreeBody/ShapeDrift.lean#L29)
+* [`Flight.drift_deriv`](../ThreeBody/ShapeDrift.lean#L38)
+* [`Flight.drift_estimate`](../ThreeBody/ShapeDrift.lean#L49)
+* [`Flight.drift_mono`](../ThreeBody/ShapeDrift.lean#L74)
+* [`Flight.drift_nonneg`](../ThreeBody/ShapeDrift.lean#L77)
+* [`Flight.drift_le_end`](../ThreeBody/ShapeDrift.lean#L93)
+* [`Euler.Path.scalar_tensor`](../ThreeBody/ShapeLock.lean#L17)
+* [`Euler.Path.drift_zero`](../ThreeBody/ShapeLock.lean#L24)
+* [`Flight.drift_locked`](../ThreeBody/ShapeLock.lean#L39)
+* [`Flight.drift_terminal`](../ThreeBody/ShapeLock.lean#L48)
+* [`Flight.terminal_radial`](../ThreeBody/ShapeLock.lean#L70)
+* [`Flight.radial_minimizes`](../ThreeBody/ShapeLock.lean#L73)
+* [`Variational.independent.perp`](../ThreeBody/ShapeReference.lean#L14)
+* [`triangle.equilateral_exists`](../ThreeBody/ShapeReference.lean#L28)
+* [`Sundman.best`](../ThreeBody/ShapeReference.lean#L57)
+* [`Sundman.Radial.kinetic`](../ThreeBody/RadialStart.lean#L21)
+* [`Sundman.Radial.inward`](../ThreeBody/RadialStart.lean#L24)
+* [`Sundman.Radial.rate_eq`](../ThreeBody/RadialStart.lean#L34)
+* [`Sundman.Radial.projected`](../ThreeBody/RadialStart.lean#L37)
+* [`Sundman.Radial.unique`](../ThreeBody/RadialStart.lean#L43)
+* [`Sundman.Radial.signs`](../ThreeBody/RadialStart.lean#L48)
+* [`Sundman.Radial.two`](../ThreeBody/RadialStart.lean#L54)
+* [`Sundman.Radial.of_equality`](../ThreeBody/RadialStart.lean#L65)
+* [`Sundman.Radial.of_rest`](../ThreeBody/RadialStart.lean#L80)
+* [`Collapse.radial_of_equilateral`](../ThreeBody/EquilateralOnly.lean#L20)
+* [`Collapse.equilateral_of_radial`](../ThreeBody/EquilateralOnly.lean#L33)
+* [`Collapse.radial_iff`](../ThreeBody/EquilateralOnly.lean#L49)
+* [`Collapse.strict_kinetic`](../ThreeBody/EquilateralOnly.lean#L54)
+* [`Placement.equilateral_floor`](../ThreeBody/EquilateralOnly.lean#L65)
+* [`Placement.floor_iff`](../ThreeBody/EquilateralOnly.lean#L72)
+* [`Placement.strict_lower`](../ThreeBody/EquilateralOnly.lean#L79)
+* [`Collapse.product_order`](../ThreeBody/EquilateralCount.lean#L18)
+* [`Sundman.equilateral_rest`](../ThreeBody/EquilateralCount.lean#L39)
+* [`Sundman.equilateral_pair`](../ThreeBody/EquilateralCount.lean#L59)
+* [`Sundman.radial_negative`](../ThreeBody/RadialDecision.lean#L15)
+* [`Sundman.radial_decision`](../ThreeBody/RadialDecision.lean#L44)
+* [`Sundman.rest_decision`](../ThreeBody/RadialDecision.lean#L59)
+* [`Sundman.direct_equilateral_test`](../ThreeBody/RadialDecision.lean#L73)
+
+### Timing a collapse from position and velocity
+
+* [`Sundman.Arc.rest`](../ThreeBody/VelocityClock.lean#L30)
+* [`Sundman.Arc.expanding`](../ThreeBody/VelocityClock.lean#L34)
+* [`Sundman.Arc.change_mul`](../ThreeBody/VelocityClock.lean#L45)
+* [`Sundman.Arc.change_nonneg`](../ThreeBody/VelocityClock.lean#L53)
+* [`Sundman.Arc.change_zero`](../ThreeBody/VelocityClock.lean#L84)
+* [`Sundman.Arc.reading_deriv`](../ThreeBody/VelocityMonotone.lean#L14)
+* [`Sundman.Arc.reading_cont`](../ThreeBody/VelocityMonotone.lean#L32)
+* [`Sundman.Arc.estimate_cont`](../ThreeBody/VelocityMonotone.lean#L42)
+* [`Sundman.Arc.estimate_deriv`](../ThreeBody/VelocityMonotone.lean#L46)
+* [`Sundman.Arc.estimate_mono`](../ThreeBody/VelocityMonotone.lean#L59)
+* [`Sundman.Arc.anomaly`](../ThreeBody/VelocityDeadline.lean#L13)
+* [`Sundman.Arc.reading_exact`](../ThreeBody/VelocityDeadline.lean#L31)
+* [`Sundman.Arc.reading_le`](../ThreeBody/VelocityDeadline.lean#L40)
+* [`Sundman.Arc.estimate_le`](../ThreeBody/VelocityDeadline.lean#L66)
+* [`Sundman.Arc.exact_inside`](../ThreeBody/ClockEquality.lean#L19)
+* [`Sundman.Arc.exact_start`](../ThreeBody/ClockEquality.lean#L42)
+* [`Sundman.Total.potential_input`](../ThreeBody/PhysicalClock.lean#L21)
+* [`Sundman.Total.radial_input`](../ThreeBody/PhysicalClock.lean#L28)
+* [`Sundman.Total.velocity_deadline`](../ThreeBody/PhysicalClock.lean#L44)
+* [`Sundman.Total.deadline_rigid`](../ThreeBody/PhysicalClock.lean#L53)
+* [`Collapse.velocity_deadline`](../ThreeBody/PhysicalClock.lean#L71)
+* [`Flight.radial_clock_deriv`](../ThreeBody/EquilateralTime.lean#L21)
+* [`Flight.radial_clock_upper`](../ThreeBody/EquilateralTime.lean#L41)
+* [`Collapse.equilateral_time`](../ThreeBody/EquilateralTime.lean#L77)
+* [`Sundman.Arc.excess_zero`](../ThreeBody/KeplerEquality.lean#L19)
+* [`Sundman.Arc.zero_ordinary`](../ThreeBody/KeplerEquality.lean#L34)
+* [`Sundman.Arc.equality`](../ThreeBody/KeplerEquality.lean#L47)
+* [`Sundman.Total.contact`](../ThreeBody/StrictSize.lean#L20)
+* [`Sundman.Total.strict_size`](../ThreeBody/StrictSize.lean#L32)
+* [`Sundman.Total.strict_interval`](../ThreeBody/StrictSize.lean#L37)
+* [`Placement.lower_at_contact`](../ThreeBody/StrictSize.lean#L61)
+* [`Placement.strict_upper`](../ThreeBody/StrictSize.lean#L73)
+* [`Placement.strict_range`](../ThreeBody/StrictSize.lean#L88)
+* [`Placement.two_at_peak`](../ThreeBody/StrictSize.lean#L94)
+
+### Exact launch counts, velocities and times
+
+* [`one_arrival`](../ThreeBody/LaunchCounts.lean#L20)
+* [`two_arrivals`](../ThreeBody/LaunchCounts.lean#L30)
+* [`equilateral_diagram`](../ThreeBody/LaunchCounts.lean#L43)
+* [`Trace.curvature_set`](../ThreeBody/LaunchCounts.lean#L67)
+* [`Trace.exact_two`](../ThreeBody/LaunchCounts.lean#L71)
+* [`Trace.equilateral_curvature`](../ThreeBody/LaunchCounts.lean#L80)
+* [`Masses.center_attach`](../ThreeBody/RadialFormula.lean#L16)
+* [`Masses.launch_center`](../ThreeBody/RadialFormula.lean#L26)
+* [`Masses.launch_radial`](../ThreeBody/RadialFormula.lean#L29)
+* [`Masses.launch_energy`](../ThreeBody/RadialFormula.lean#L32)
+* [`Masses.rate_iff`](../ThreeBody/RadialFormula.lean#L39)
+* [`Sundman.radial_launch`](../ThreeBody/RadialFormula.lean#L55)
+* [`Sundman.negative_formula`](../ThreeBody/RadialFormula.lean#L67)
+* [`UnitTriangle.binding`](../ThreeBody/UnitNegative.lean#L14)
+* [`UnitTriangle.square`](../ThreeBody/UnitNegative.lean#L22)
+* [`UnitTriangle.gravity`](../ThreeBody/UnitNegative.lean#L24)
+* [`UnitTriangle.l_sq`](../ThreeBody/UnitNegative.lean#L31)
+* [`UnitTriangle.key`](../ThreeBody/UnitNegative.lean#L35)
+* [`UnitTriangle.key_rest`](../ThreeBody/UnitNegative.lean#L40)
+* [`UnitTriangle.centered`](../ThreeBody/UnitNegative.lean#L48)
+* [`UnitTriangle.at_rate`](../ThreeBody/UnitNegative.lean#L52)
+* [`UnitTriangle.inward_reading`](../ThreeBody/UnitNegative.lean#L57)
+* [`UnitTriangle.outward_reading`](../ThreeBody/UnitNegative.lean#L69)
+* [`UnitTriangle.from_rest`](../ThreeBody/UnitNegative.lean#L82)
+* [`UnitTriangle.inwards`](../ThreeBody/UnitNegative.lean#L95)
+* [`UnitTriangle.outwards`](../ThreeBody/UnitNegative.lean#L103)

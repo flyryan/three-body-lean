@@ -14,6 +14,8 @@ Let $`\theta_*`$ be the unique solution of $`3\sin\theta_*=\theta_*`$ in $`(0,\p
 
 **Theorem.** For $`0<x\le x_*`$ there are [exactly two direct launches](../ThreeBody/TwoNegative.lean#L62). One reaches collision before $`P/4`$ and the other after $`3P/4`$. The velocities differ. For $`0<x<1`$ there are [at least two](../ThreeBody/NegativeLaunch.lean#L55). Throughout $`0<x\le1`$, [at most one direct launch](../ThreeBody/TwoNegative.lean#L45) can take $`5P/9`$ or longer.
 
+At $`x=1`$, [every nonequilateral triangle has at least two direct launches](../ThreeBody/StrictSize.lean#L94). The [equilateral case](RadialLaunches.md) has one launch from rest there and an exact count at every other energy.
+
 The proof treats triangles of arbitrary shape and allows their shapes to change. The two time intervals come from comparison with an equilateral motion. Proving uniqueness on the long interval takes a separate argument. We change the positions and the clock together, so that even a path starting at the singularity gives a useful estimate.
 
 ## Comparing the size with an equilateral motion
