@@ -124,8 +124,8 @@ def bound(m, G, p, w, H, D):
     return d, E, L
 
 
-def step(m, G, q, v, eq, ev, H, n, D):
-    p, w = jets(m, G, q, v, H, n, D)
+def step(m, G, q, v, eq, ev, H, n, D, *, propose=jets):
+    p, w = propose(m, G, q, v, H, n, D)
     t = bound(m, G, p, w, H, D)
     if t is None:
         return

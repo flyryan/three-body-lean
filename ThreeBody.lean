@@ -70,3 +70,4 @@ public import ThreeBody.SpatialNominalResult
 public import ThreeBody.SpatialInitialResult
 public import ThreeBody.SpatialFlybyTurns
 public import ThreeBody.SpatialFlybyControls
+public import ThreeBody.SpatialLongConfirm

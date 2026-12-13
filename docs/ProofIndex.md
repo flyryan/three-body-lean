@@ -612,9 +612,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can it handle multiple encounters? | [Seventeen steps](../ThreeBody/SpatialFlybyCheck.lean#L16), [two separate visits](../ThreeBody/SpatialFlybyResult.lean#L32), [physical conclusion from the launch data](../ThreeBody/SpatialFlybyTurns.lean#L48) |
 | Does it reject altered reports and physical data? | [Fourteen negative tests](../ThreeBody/SpatialFlybyControls.lean#L25) |
 
+## 50. Following the motion through times 24 and 49
+
+[Starting state and results](LongRun.md) · [All supporting declarations](AuditLongRun.md) · [Reproduction](../checks/README.md#checking-the-longer-trajectories)
+
+| What is checked? | Declaration |
+| --- | --- |
+| The full calculation through time 24 | [`Extended.run24`](../ThreeBody/SpatialLongConfirm.lean#L41) |
+| All 27 visits through time 49, the closest one and counts by pair | [`Extended.run49`](../ThreeBody/SpatialLongConfirm.lean#L51) |
+| The same result when reading the steps one at a time | [`Extended.stream49`](../ThreeBody/SpatialLongConfirm.lean#L67) |
+| Recovery of the two shorter lists and the early predictions | [`Extended.history49`](../ThreeBody/SpatialLongHistory.lean#L45) |
+
 ## Complete axiom audit
 
-These 7542 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7608 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -651,3 +662,4 @@ These 7542 declarations are grouped by their role in the proofs. The [verificati
 * [A Newtonian position and velocity check through physical time 12](AuditTwelve.md)
 * [Seven minima, seven separate visits and fourteen predictions](AuditEncounters.md)
 * [Two examples checked entirely by the Lean kernel](AuditKernelRuns.md)
+* [Twenty-seven encounters through time 49](AuditLongRun.md)

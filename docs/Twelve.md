@@ -4,6 +4,8 @@
 
 Three unequal masses start almost at rest. B and C pass close together, then A and C do. By time 12 the pairs have taken turns seven times. The closest pass brings B and C to within 0.00853 units of each other. At that point the acceleration changes so quickly that a small error can throw off every later prediction.
 
+[Follow this trajectory through time 49](LongRun.md) to see how long the alternation lasts and how close the ninth pass gets.
+
 **The Lean program checked 478 steps from the starting data to time 12.** It confirmed that the bodies stay apart throughout the calculation. At the final time each position is accurate to within $`6\times10^{-24}`$ and each velocity to within $`4\times10^{-23}`$ in the units of the example. Those limits apply to the full fractions returned by the program.
 
 ![All three pair distances. B and C pass below 0.6 four times, and A and C three times. The fifth pass is closest.](data/seven-passes.svg)
@@ -55,7 +57,7 @@ A [second program](../checks/series/newton_disks.py) uses **only the position po
 * [Error accumulation.](../checks/series/newton_disks.py#L143) The second calculation integrates an acceleration error twice. For a step of length $`h`$, let $`e_q,e_v`$ be the incoming errors including any mismatch at the start. In the scaled variable let $`U`$ bound the discrepancy in the equation and $`L`$ bound the sensitivity to position errors. The program chooses a radius $`\rho`$ with $`e_q+h e_v+(U+L\rho)/2<\rho`$. It reserves enough distance between bodies for this choice of radius to be valid.
 * [Counting.](../checks/series/newton_disks.py#L255) For each pair, track the squared separation and half its time derivative, $`g=u\cdot v`$, where $`v`$ is relative velocity. To exclude a minimum one can prove that the pair is too far apart or that $`g`$ keeps one sign. To isolate a minimum, check a change from negative to positive and prove that $`g`$ is strictly increasing on the whole bracket. The calculation subdivides ambiguous intervals and stops with an error if it cannot resolve one.
 
-There were seven entries below 0.6, seven exits and exactly one minimum between each entry and exit. No two visits overlapped. [All fourteen measurements](../checks/series/newton_disks.py#L393) fell inside the corresponding [polynomial predictions](Seven.md) for the original velocities and inside both sets of recorded bounds. The largest difference from a predicted center used less than 12.7% of its error allowance.
+There were seven entries below 0.6, seven exits and exactly one minimum between each entry and exit. No two visits overlapped. [All fourteen measurements](../checks/series/newton_disks.py#L411) fell inside the corresponding [polynomial predictions](Seven.md) for the original velocities and inside both sets of recorded bounds. The largest difference from a predicted center used less than 12.7% of its error allowance.
 
 ## What this leaves open
 

@@ -47,4 +47,6 @@ The [fourteen formulas](Seven.md#reading-the-exact-data) predict the time and di
 * **We ran the Lean program** to establish acceptance of the two large files. Reproducing this part requires running the checker. The kernel did not evaluate either entire file. Both test modes rejected 85 deliberate changes, including an omitted pass, a duplicate pass and a wrong pair.
 * **A separate numerical check** used the same position polynomials and reconstructed the forces and error bounds [by another method](Twelve.md#how-we-checked-the-seven-passes). It found seven entries, seven minima and seven exits, and checked all fourteen intervals from each run.
 
+The [longer calculation](LongRun.md) also recovers these seven visits and all fourteen predictions. It finds twenty more visits by time 49.
+
 The checks apply to one set of starting data. [Changing the starting velocities](Seven.md) calls for additional checks. The 478 steps describe successful runs. We still lack a practical way to predict how many steps will suffice from the input alone.

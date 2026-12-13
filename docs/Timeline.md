@@ -71,6 +71,8 @@ I [ran a Newtonian calculation through time 12](Twelve.md) for the seven-pass ex
 
 I made [two examples small enough for Lean’s kernel to evaluate in full](KernelRuns.md). One starts from the seven-pass data and stops at time 0.1. The other sends one body past two others and counts both encounters.
 
+I followed [the same three bodies through time 49](LongRun.md). They made 27 close passes. The ninth took B and C about twenty times closer than any pass in the first twelve time units. I checked all 1,888 steps in two ways and compared the results with an independent calculation of the forces and error bounds.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

@@ -1,3 +1,5 @@
+import ThreeBody.SpatialLongScan
+import ThreeBody.SpatialTwentySeven
 import ThreeBody.SpatialNominalResult
 open ThreeBody.Space ThreeBody.Space.Newton
 
@@ -175,21 +177,64 @@ def emitCounts (ms : List Report) : IO Unit := do
       | .ac => "13"
     IO.println s!"pass {i} {m.left} {m.right} {m.lower} {m.upper}"
 
-/-- Both event modes require complete coverage and separation between visits. -/
+/-- Read one panel, apply Scan.step and discard its polynomials.
+The state used by the acceptance test is the one in Scan.accept.
+The other accumulators provide statistics only. -/
+def stream49 (path : String) : IO Unit := do
+  let began ← IO.monoMsNow
+  let plan := Extended.time49
+  let p := problem 1
+  let L := laws p
+  let file ← IO.FS.Handle.mk path .read
+  let mut s := Scan.start p plan.marks plan.cuts
+  let mut n := 0
+  let mut rows := 0
+  let mut maxQ : ℚ := 0
+  let mut maxV : ℚ := 0
+  let mut gap : ℚ := 0
+  repeat
+    let line ← file.getLine
+    if line.isEmpty then break
+    let g ← NewtonFile.readPanel file line
+    let some next := Scan.step L (1/2500) s g
+      | throw <| IO.userError s!"rejected step {n+1} at {s.box.time}"
+    s := next
+    maxQ := max maxQ g.dq
+    maxV := max maxV g.dv
+    gap := if n = 0 then g.gap else min gap g.gap
+    rows := rows + g.pos.1.1.length
+    n := n + 1
+    if n = 1 || n % 50 == 0 then
+      IO.eprintln s!"checked {n} at {s.box.time}, remaining {s.pending.length}, ms={(←IO.monoMsNow)-began}"
+  let some b := Scan.finish p plan.finish (1/2500) (1/10^50) (1/10^50) plan.marks plan.cuts s
+    | throw <| IO.userError "missing visits, separation tests or final requirements"
+  IO.eprintln s!"accepted {n} sections, ms={(←IO.monoMsNow)-began}"
+  IO.println s!"end {n} {b.time} {b.eq} {b.ev} {rows}"
+  IO.println s!"global {gap} {maxQ} {maxV}"
+  NewtonFile.emit b.q
+  NewtonFile.emit b.v
+  emitCounts plan.marks
+
+/-- All event modes require complete coverage and separation between visits. -/
 def main (args : List String) : IO Unit := do
+  if let ["stream-49",path] := args then return ← stream49 path
+  if let ["24-controls",path] := args then return ← controls path Extended.time24.marks
+  if let ["49-controls",path] := args then return ← controls path Extended.time49.marks
   if let ["challenge",path] := args then return ← NewtonFile.challenge path
   if let ["controls",path] := args then return ← controls path records
   if let ["nominal-controls",path] := args then return ← controls path Nominal.list
   let (mode,path) ← match args with
     | [path] => pure ("positions",path)
     | [mode,path] =>
-      if mode == "seven" || mode == "nominal" then pure (mode,path)
+      if ["seven","nominal","24","49"].contains mode then pure (mode,path)
       else throw <| IO.userError "unknown mode"
-    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|challenge|controls|nominal-controls] witness.wtn"
+    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
   let start ← IO.monoMsNow
   let gs ← NewtonFile.readAll path
   IO.eprintln s!"read {gs.length} sections, ms={(←IO.monoMsNow)-start}"
   let result := match mode with
+    | "24" => Extended.accept Extended.time24 gs
+    | "49" => Extended.precise Extended.time49 gs
     | "seven" => sevenCheck gs
     | "nominal" => Nominal.complete gs
     | _ => twelve gs
@@ -198,3 +243,5 @@ def main (args : List String) : IO Unit := do
   NewtonFile.report gs b
   if mode == "seven" then emitCounts records
   if mode == "nominal" then emitCounts Nominal.list
+  if mode == "24" then emitCounts Extended.time24.marks
+  if mode == "49" then emitCounts Extended.time49.marks

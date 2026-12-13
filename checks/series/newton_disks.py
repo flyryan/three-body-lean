@@ -140,7 +140,7 @@ class Step:
     distance: R
 
 
-def bound(file):
+def bound(file, stop=12):
     oldq = list(map(R, X0))
     oldv = list(map(R, V0))
     eq = ev = R(0)
@@ -165,7 +165,7 @@ def bound(file):
         oldq = [z(1) for z in p]
         oldv = [z(1) for z in v]
         t += length
-    require(t == 12, "terminal time")
+    require(t == stop, "terminal time")
 
 
 CUTOFF = Q(3, 5)
@@ -292,24 +292,33 @@ def invariants(x, v):
     yield e
 
 
-def confirm_summary(file, last, n, entries):
+# Endpoint precision and guaranteed minimum distance in the Lean program.
+# The interval reconstruction itself never uses the proposed error radii.
+LIMITS = {
+    12: (7, Q(841, 100000), Q(6, 10**24), Q(4, 10**23)),
+    24: (13, Q(1, 2500), Q(1, 10**24), Q(1, 10**23)),
+    49: (27, Q(1, 2500), Q(1, 10**50), Q(1, 10**50)),
+}
+
+
+def confirm_summary(file, last, n, entries, stop):
+    expected, gap, e_q, e_v = LIMITS[stop]
     rows = Path(file).read_text().splitlines()
     tag, count, t, eq, ev, total = rows[0].split()
     require(
-        tag == "end" and int(count) == n and Q(t) == 12 and int(total) == entries,
+        tag == "end" and int(count) == n and Q(t) == stop and int(total) == entries,
         "bad summary",
     )
     dq, dv = R(Q(eq)), R(Q(ev))
-    require(dq > 0 and dv > 0 and dq < Q(6, 10**24) and dv < Q(4, 10**23), "end error")
+    require(dq > 0 and dv > 0 and dq < e_q and dv < e_v, "end error")
     tag2, sep, maxq, maxv = rows[1].split()
     require(
-        tag2 == "global"
-        and Q(sep) >= Q(841, 100000)
-        and Q(maxq) >= Q(eq)
-        and Q(maxv) >= Q(ev),
+        tag2 == "global" and Q(sep) >= gap and Q(maxq) >= Q(eq) and Q(maxv) >= Q(ev),
         "summary limits",
     )
-    require(len(rows) in {8, 16}, "output length")
+    require(
+        len(rows) == 9 + expected or (stop == 12 and len(rows) == 8), "output length"
+    )
     for k, (u, bound0) in enumerate([(last.p, dq), (last.v, dv)]):
         values = [R(Q(t)) for line in rows[2 + 3 * k : 5 + 3 * k] for t in line.split()]
         require(len(values) == 9, "output row length")
@@ -325,7 +334,8 @@ def confirm_summary(file, last, n, entries):
             require(mismatch([p(1) for p in u], changed) > bound0, "terminal mutation")
 
 
-def observe(file, reference, bits):
+def observe(file, reference, bits, stop=12):
+    expected, gap_limit, e_q, e_v = LIMITS[stop]
     require(bits >= 576, "need at least 576 bits")
     ctx.prec = bits
     ctx.cap = 2 * bits
@@ -334,7 +344,7 @@ def observe(file, reference, bits):
     u = v = R(0)
     entries = n = 0
     constants = list(invariants(list(map(R, X0)), list(map(R, V0))))
-    for n, step in enumerate(bound(file), 1):
+    for n, step in enumerate(bound(file, stop), 1):
         d = d.min(step.distance)
         u = u.max(step.dq)
         v = v.max(step.dv)
@@ -349,23 +359,31 @@ def observe(file, reference, bits):
                 "conservation",
             )
         for pair in PAIRS:
-            if step.start == 0 or step.start + step.length == 12:
+            if step.start == 0 or step.start + step.length == stop:
                 end = R(0 if step.start == 0 else 1)
                 require(pair_data(step, pair, end)[0] > 0, "endpoint already close")
             found.extend(events(step, pair, 0))
             found.extend(events(step, pair, 1))
     require(n > 0, "no steps")
     require(
-        d > Q(841, 100000) and u < Q(6, 10**24) and v < Q(4, 10**23),
+        d > gap_limit and u < e_q and v < e_v,
         "trajectory bounds",
     )
     print("ranges", d.str(10), u.str(10), v.str(10))
-    confirm_summary(reference, step, n, entries)
+    confirm_summary(reference, step, n, entries, stop)
     found.sort(key=lambda row: row[0].lower())
     prev = R(0)
+    require(len(found) == 3 * expected, "wrong event count")
+    for j in range(expected):
+        group = found[3 * j : 3 * j + 3]
+        require(
+            [z[2] for z in group] == ["enter", "min", "exit"],
+            "overlap or missing visit",
+        )
+        require(group[0][1] == group[1][1] == group[2][1], "changed pair during visit")
     for t, (i, j), label, gap in found:
-        require(prev < t < 12, "unresolved ordering")
-        print(label, f"{i + 1}{j + 1}", t.str(24), gap.str(24))
+        require(prev < t < stop, "unresolved ordering")
+        print(label, f"{i + 1}{j + 1}", t.str(39), gap.str(39))
         prev = t
     print(
         "PASS",
@@ -410,28 +428,85 @@ def match_all(found):
     )
 
 
-def compare_encounters(found, reference):
-    extra = Path(reference).read_text().splitlines()[8:]
-    if not extra:
-        return
-    require(extra[0] == "counts 7 7 threshold 3/5", "event and component counts")
-    hits = [z for z in found if z[2] == "min"]
-    require(len(hits) == 7, "number of minima")
-    for text, (t, (i, j), _, d) in zip(extra[1:], hits, strict=True):
+def check_reports(hits, lines):
+    require(len(lines) == len(hits), "record count")
+    for text, (t, (i, j), _, d) in zip(lines, hits, strict=True):
         word, pair, a, b, c, e = text.split()
         require(word == "pass" and pair == f"{i + 1}{j + 1}", "label mismatch")
         require(
             t > Q(a) and t < Q(b) and d > Q(c) and d < Q(e), "reported event bounds"
         )
-    print("PASS 7 reported times and 7 distances in their exact output intervals")
+
+
+def compare_encounters(found, reference, visits, stop):
+    extra = Path(reference).read_text().splitlines()[8:]
+    if not extra:
+        require(visits is None and stop == 12, "missing event report")
+        return
+    hits = [z for z in found if z[2] == "min"]
+    n = len(hits)
+    require(extra[0] == f"counts {n} {n} threshold 3/5", "event and component counts")
+    lines = extra[1:]
+    check_reports(hits, lines)
+    print(f"PASS {n} reported times and {n} distances in their exact output intervals")
+    winner = 4 if stop == 12 else 8
+    require(
+        all(j == winner or hits[winner][3] < z[3] for j, z in enumerate(hits)),
+        "closest visit",
+    )
+    if visits is not None:
+        first, cuts, *claims = Path(visits).read_text().splitlines()
+        require(first == f"{n} {stop}", "proposed visits header")
+        cuts = list(map(Q, cuts.split()))
+        require(
+            len(cuts) == n + 1 and cuts[0] == 0 and cuts[-1] == stop, "cut endpoints"
+        )
+        require(
+            ["pass " + s for s in claims] == lines, "Lean and proposed intervals differ"
+        )
+        for j in range(n):
+            require(
+                cuts[j] < found[3 * j][0] and found[3 * j + 2][0] < cuts[j + 1],
+                "cut within visit",
+            )
+        print(f"PASS {n + 1} separator times, all intervals matched the proposal")
+    rejected = 0
+
+    def reject(changed):
+        nonlocal rejected
+        try:
+            check_reports(hits, changed)
+        except ArithmeticError:
+            rejected += 1
+            return
+        raise ArithmeticError("accepted changed report")
+
+    reject(lines[1:])
+    reject([*lines, lines[-1]])
+    for j, line in enumerate(lines):
+        _, p, a, b, c, e = line.split()
+        for changed in [
+            f"pass 12 {a} {b} {c} {e}",
+            f"pass {p} {b} {a} {c} {e}",
+            f"pass {p} {a} {b} {e} {c}",
+        ]:
+            reject([*lines[:j], changed, *lines[j + 1 :]])
+    print(f"PASS {rejected} altered event reports rejected")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("witness")
     parser.add_argument("report")
-    parser.add_argument("--bits", type=int, default=576)
+    parser.add_argument("--stop", type=int, default=12, choices=tuple(LIMITS))
+    parser.add_argument(
+        "--visits", help="exact list and separator times from newton_propose.py"
+    )
+    parser.add_argument("--bits", type=int)
     args = parser.parse_args()
-    found = observe(args.witness, args.report, args.bits)
-    match_all(found)
-    compare_encounters(found, args.report)
+    precision = (
+        args.bits if args.bits is not None else {12: 576, 24: 1152, 49: 1536}[args.stop]
+    )
+    found = observe(args.witness, args.report, precision, args.stop)
+    match_all(found[:21])
+    compare_encounters(found, args.report, args.visits, args.stop)

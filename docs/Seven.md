@@ -6,6 +6,8 @@
 
 ![Curves of distance against time for all three pairs with the seven minima marked.](data/seven-passes.svg)
 
+At the same starting velocities, [a longer forecast](LongRun.md) finds 13 visits by time 24 and 27 by time 49. The velocity experiment here concerns the first twelve units of time.
+
 For the original input, [Lean proves the automatic program will return all three positions](Cartesian.md#the-seven-pass-input) at time 12 to within one millionth of a distance unit. The automatic series program has been tested at short times. The [full calculation](Twelve.md) uses Newton’s equations in physical time and checks a proposed sequence of polynomials. A separate search has a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
 
 ## The experiment

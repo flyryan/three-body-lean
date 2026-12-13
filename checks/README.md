@@ -270,12 +270,68 @@ lake env lean --run RunTwelve.lean nominal-controls .local/precise.wtn
 python checks/series/newton_disks.py .local/precise.wtn .local/nominal.txt --bits 768
 ```
 
-After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L413) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
+After the eight position and velocity lines, look for `counts 7 7 threshold 3/5` and seven `pass` lines. Each gives a pair (23 for B–C, 13 for A–C), then the lower and upper times and the lower and upper distances. The [interval script](series/newton_disks.py#L441) tests all fourteen bounds against its own results. Each controls run tests parts of the checker separately and rejects 15 trajectory changes and 70 encounter changes. The latter include wrong pairs, misplaced intervals, missing and duplicate visits and a proposed separation time inside a visit.
 
 | File | SHA-256 from our run |
 | --- | --- |
 | `seven.txt` | `7e6e20378f98bd5e6f7e349ecdba9396e7b5c8f963b904a4ad80aeb7810f7b5e` |
 | `nominal.txt` | `67514533fb228fb9a0ea7c0cbbd19bba4a0668898e1247cd66bc945aff7fc9b5` |
+
+## Checking the longer trajectories
+
+The [longer runs](../docs/LongRun.md) start at time zero. Each stops at a different time. Use the setup above, including `python-flint==0.9.0` and the completed Lean build. The generated files total about 2.2 GB. Keep an additional few GB free for the build and working space. A check can take tens of minutes. The program writes progress to standard error. Keep the text report on standard output.
+
+**Through time 24.** A fixed upper degree with adaptive truncation is enough for this check.
+
+```sh
+mkdir -p .local
+python checks/series/newton_witness.py --adaptive --bits 920 --degree 334 --stop 24 --out .local/long24.wtn
+lake env lean --run RunTwelve.lean 24 .local/long24.wtn > .local/long24.txt
+lake env lean --run RunTwelve.lean 24-controls .local/long24.wtn
+python checks/series/newton_propose.py .local/long24.wtn --out .local/long24.visits
+python checks/series/newton_disks.py .local/long24.wtn .local/long24.txt --stop 24 --visits .local/long24.visits
+```
+
+Expect 942 steps, 13 passes, 14 separator times and 145 rejected changes to the Lean tests. The interval calculation checks 18,840 conservation bounds and finds 39 events. The tests of its comparison code reject 18 changes to final coordinates and 41 changes to encounter reports.
+
+**Through time 49.** Use a C++17 compiler, GMP with its C++ headers and `pkg-config`. The [integer arithmetic](series/newton_jets.cpp) speeds up the proposal step. The program that checks the steps uses Lean’s own rational arithmetic.
+
+```sh
+mkdir -p .local
+c++ -std=c++17 -O3 -Wall -Wextra -Werror -isystem "$(pkg-config --variable=includedir gmpxx)" checks/series/newton_jets.cpp -o .local/newton_jets $(pkg-config --libs gmpxx)
+python checks/series/newton_fast.py --bits 1200 --stop 49 --out .local/long49.wtn
+python checks/series/newton_reprice.py .local/long49.wtn --stop 49 --out .local/swift49.wtn
+python checks/series/newton_propose.py .local/swift49.wtn --out .local/long49.visits
+lake env lean --run RunTwelve.lean stream-49 .local/swift49.wtn > .local/stream49.txt
+python checks/series/newton_disks.py .local/swift49.wtn .local/stream49.txt --stop 49 --visits .local/long49.visits
+python checks/series/newton_history.py .local/long49.visits > .local/long-visits.svg
+```
+
+The [streaming test](../ThreeBody/SpatialLongScan.lean#L42) reads one step at a time. The [second generator](series/newton_reprice.py) keeps the polynomial coefficients and changes the proposed error margins to suit this test. `newton_propose.py` regenerates the [time and distance bounds](../ThreeBody/SpatialTwentySeven.lean) and the separators. The Lean program uses fixed rational tables. `newton_disks.py` checks the output of both programs against its own intervals.
+
+To run the full test as well, use the original file. This mode holds the entire sequence in memory.
+
+```sh
+lake env lean --run RunTwelve.lean 49 .local/long49.wtn > .local/long49.txt
+lake env lean --run RunTwelve.lean 49-controls .local/long49.wtn
+python checks/series/newton_disks.py .local/long49.wtn .local/long49.txt --stop 49 --visits .local/long49.visits
+```
+
+Expect 1,888 steps, 27 passes, 28 separators and 285 rejected changes to the Lean tests. The interval calculation checks 37,760 conservation bounds and finds 81 events. Its comparison tests reject 18 changes to final coordinates and 83 to the encounter reports. Each controls run changes both trajectory and event tests, using the steps needed by each test. It does not run the entire trajectory once for every change.
+
+**SHA-256 of the generated files** on the reference runs
+
+```text
+f84030da9450325a5340d3282e070839c0ff975ce1917a75836bee83b2992324  long24.wtn
+23308be38f50f83e02b0fc82a7eae8b0e2c6e074df6203e6230eb2d84920060e  long24.txt
+283916ab6be7fa2cc45384f22721fd3fe6d2afe9643b3d57e849bf24a218e431  long24.visits
+f5a2bf4947d42e4fb45409b9ee13d93573c721ed38964b3f7837cf43405982ff  long49.wtn
+b6c70a960de4ff685ed074f8056dc7b182b20663a309af1a488b7c1d5f95c286  swift49.wtn
+6859d6f408ca1b75642d3d27ece230cecba44f100bb735e3216188a1fb9740e3  long49.visits
+9c7c2a445f1da14ee68c9a94119704d9cbbb7f329639940a7610c02a2d533433  stream49.txt
+```
+
+The [mathematical conclusions](../ThreeBody/SpatialLongConfirm.lean) depend on acceptance of the parsed steps. The parser, generators, compiled execution and checksums are outside Lean’s kernel. A different valid proposal can have a different digest.
 
 ## Following the bodies after contact
 

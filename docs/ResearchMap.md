@@ -138,6 +138,8 @@ Find every local minimum of a pair’s separation strictly below 0.6 at times st
 
 [See the graph and all three final positions](Twelve.md). The [counting theorem](../ThreeBody/SpaceNewtonEventResult.lean#L64) also shows that there were exactly seven distinct visits below 0.6, each with one pair and one minimum. A [second calculation](Twelve.md#how-we-checked-the-seven-passes) used the same position polynomials and recomputed the forces and error bounds.
 
+**Beyond time 12.** The pairs continue taking turns until visit 20. Visits 20, 21 and 22 are all A–C. The [longer calculation](LongRun.md) covers 27 visits with 1,888 steps. B and C come closest at time 15.82994, separated by about 0.000415. [Inspect the proof](../ThreeBody/SpatialLongConfirm.lean#L51) · [Reproduce the checks](../checks/README.md#checking-the-longer-trajectories)
+
 **Why passing between samples matters.** A close pass can last less time than one step of the calculation. The solver puts bounds on the separation throughout each step. This lets it check whether the bodies came close and moved apart again between the two ends of that step. Two runs used 72 and 144 steps. Both found the seven events above.
 
 **Can we reuse that work?** Keep the same masses and starting positions. Multiply all three starting velocities by the same number from $`-2`$ to $`2`$. At zero the bodies start from rest. At $`-1`$ they start in the opposite directions. At $`1`$ we recover the example above.

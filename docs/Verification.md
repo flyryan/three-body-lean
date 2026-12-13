@@ -253,6 +253,8 @@ For the original input, [start with the actual run](../checks/README.md#followin
 
 For the [encounter tests](../checks/README.md#counting-all-seven-encounters), check the definition of [a visit](../ThreeBody/SpaceNewtonEventEpisodes.lean#L33), [the seven-visit conclusion](../ThreeBody/SpaceNewtonEventResult.lean#L64) and [comparison with the predictions](../ThreeBody/SpatialNominalResult.lean#L49). The [audit](AuditEncounters.md) lists all supporting declarations. Both files of 478 steps passed the program and 85 deliberate changes to each were rejected.
 
+The [longer calculation](LongRun.md) uses the same starting conditions. Compare the [full and streaming statements](../ThreeBody/SpatialLongConfirm.lean#L41). Check how [the shorter lists follow](../ThreeBody/SpatialLongHistory.lean#L45) and how [the global minimum](../ThreeBody/SpatialGlobalClosest.lean) accounts for the endpoints. The [instructions](../checks/README.md#checking-the-longer-trajectories) give the file hashes and negative tests.
+
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
 
 | Subject | Sources |
