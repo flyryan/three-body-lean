@@ -55,6 +55,8 @@ I ran the [Lean coefficient generator](Arithmetic.md) on four starting states. I
 
 I then [ran the whole search from four transformed starting states](Dyadic.md). Lean calculated its own coefficient tables. A separate interval calculation confirmed all twelve forecasts, including the three instants of contact.
 
+I connected the [physical starting data to the final positions](Cartesian.md). The Lean program returned the same fractions in both search modes. An independent check based on Newton’s equations passed for each of the 36 position vectors.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

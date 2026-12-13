@@ -79,6 +79,41 @@ It checks 18 matched pairs and repeats six individual cases at smaller steps. Fu
 
 The [collision-angle check](../docs/Angles.md#how-precisely-can-we-aim) compares 18 pairs of starts using the first term and both terms of the formula. At 4,096 units, each pair runs again with smaller steps and higher precision. Moving the cubic correction one percent up or down puts opposite members of the pair in the middle in all three mass examples. The distances in this test are examples. The proof gives no numerical cutoff for the whole family.
 
+## Forecasting from positions and velocities
+
+The [Lean program](../RunPositions.lean) reads one query per line. Enter 24 integers or fractions separated by spaces. Use a positive denominator, as in `-3/7`. Blank lines and lines beginning with `#` are ignored.
+
+| Entries | Meaning |
+| --- | --- |
+| 1–4 | The three positive masses, then the positive gravitational constant |
+| 5–13 | Three starting positions, each in x, y, z order |
+| 14–22 | Three starting velocities in the same order |
+| 23–24 | Requested time relative to the start, then the positive position tolerance |
+
+After building the library, try one query from the repository root.
+
+```sh
+mkdir -p .local
+echo '3 4 5 1  1 3 0 -2 -1 0 1 -1 0  1/1000000 0 1/1000 -3/4000000 0 -1/500 0 0 1/1000  1/100000000000 1/100000000000000000000000000' > .local/one.txt
+lake env lean --run RunPositions.lean .local/one.txt
+```
+
+Expect `spin true terms 16 bits 160` followed by one row of exact fractions per body. The 160 bits refer to the accuracy requested for each coefficient. The three positions include the motion of the center of mass. See [the proof and limitations](../docs/Cartesian.md).
+
+By default the program tries 8, 16, 32 and 64 terms. A final argument of `0` tries only 8 terms. In general level `d` allows up to $`8\cdot 2^d`$ terms. A line beginning with `limit` means this search was inconclusive. Each level may require more than one attempt at the arithmetic. The option `auto` removes the level limit when angular momentum is nonzero. It keeps the default limit for zero angular momentum. **Use the bounded mode first.** The automatic run may take an impractically long time.
+
+To reproduce all twelve queries, use the Python environment above.
+
+```sh
+python checks/series/cartesian.py > .local/positions.txt
+lake env lean --run RunPositions.lean .local/positions.txt > .local/bounded.txt
+lake env lean --run RunPositions.lean .local/positions.txt auto > .local/automatic.txt
+cmp .local/bounded.txt .local/automatic.txt
+python checks/series/cartesian.py .local/automatic.txt
+```
+
+Expect identical output and **12 queries and 36 absolute position vectors** to pass. The [independent check](series/cartesian.py) uses the initial acceleration and a bound on its rate of change. It verifies that all eight nonzero-time queries resolve the effect of gravity.
+
 ## Finding positions from one series
 
 After setting up Python above, run these two additional checks from the repository root.

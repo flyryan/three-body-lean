@@ -10,6 +10,8 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 
 ## What the latest calculations tell us
 
+* The [Lean program](Cartesian.md) can start with positions and velocities in the original frame. A separate Newtonian check confirms all 36 position vectors in twelve short tests.
+
 * The [collapse count](CollisionCounts.md) would classify all nonnegative energies for one triangle, including paths with earlier lineups. Extending the count to arbitrary triangles involves exact tests for equality.
 * The [zero-angular-momentum argument](PeriodicMotion.md) asks which orbits exist. It does not select a future for a measured starting state.
 * The [solver](Motion.md) can return positions and distances with error bounds. The [uncertainty results](Uncertainty.md) ask how those answers change if many possible starting states fit the measurements.

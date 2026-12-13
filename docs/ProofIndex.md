@@ -465,9 +465,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can we use a new table at each level? | [Supplying the rows](../ThreeBody/SpatialBatch.lean#L64) · [One table per level](../ThreeBody/SpaceSearchTry.lean#L63) |
 | When does the program succeed? | [Increasing the level limit](../ThreeBody/SpatialDirectCertificate.lean#L39) · [Unbounded search](../ThreeBody/SpatialDirectCertificate.lean#L46) · [Physical positions](../ThreeBody/SpatialDirectCertificate.lean#L57) |
 
+## 37. From masses, positions and velocities
+
+[The guarantee](Cartesian.md) · [All audited steps](AuditCartesian.md) · [Run the calculation](../checks/README.md#forecasting-from-positions-and-velocities)
+
+| Question | Lean proof |
+| --- | --- |
+| What happens on ordinary rational input? | [Automatic calculation](../ThreeBody/SpatialSpinTest.lean#L38) · [Main guarantee](../ThreeBody/SpatialInputProgram.lean#L59) · [Finite limits](../ThreeBody/SpatialLimited.lean#L25) |
+| Does the test detect every nonzero angular momentum? | [Three-axis criterion](../ThreeBody/SpatialSpinCriterion.lean#L46) |
+| Which other inputs are supported? | [Rational approximations](../ThreeBody/SpatialCauchy.lean#L38) · [Entire physical time interval](../ThreeBody/SpatialFullReturn.lean#L18) · [Unlimited search](../ThreeBody/SpatialFullReturn.lean#L44) |
+| How are the coordinates and starting state selected? | [Three valid charts](../ThreeBody/SpatialSamples.lean#L31) · [Starting row](../ThreeBody/SpatialStageInput.lean#L59) · [All request fields](../ThreeBody/SpatialStageInput.lean#L72) |
+| Can the answer include the center of mass? | [Translation error](../ThreeBody/SpatialAbsolute.lean#L56) · [Combined error](../ThreeBody/SpatialCartesian.lean#L43) |
+
 ## Complete axiom audit
 
-These 5673 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5797 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -490,3 +502,4 @@ These 5673 declarations are grouped by their role in the proofs. The [verificati
 * [A position search with a budget fixed by the starting data](AuditPlan.md)
 * [Computing the polynomial field and series coefficients in Lean](AuditArithmetic.md)
 * [Certified coefficients and position search from transformed inputs](AuditDyadic.md)
+* [A position program from masses, positions, velocities and a time](AuditCartesian.md)

@@ -6,6 +6,8 @@
 
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
+**[Try the Lean program](checks/README.md#forecasting-from-positions-and-velocities)** with masses, positions, velocities, a time and a tolerance. It gives nine coordinates in your original frame. With nonzero angular momentum, the [automatic calculation](docs/Cartesian.md) is guaranteed to finish at every finite time.
+
 The series can be slow. [Starting a new series at each step](docs/Steps.md) can cut the work dramatically. Lean bounds how much rounding error builds up each time. With nonzero angular momentum, we can [bound the number of series terms before tracing the motion](docs/Plan.md). The bound can be far too large to guide a real calculation.
 
 Place three bodies of known positive masses at the corners of a triangle. Fix the velocity of their center of mass and choose a future time for them to meet. **Exactly one set of starting velocities brings all three to the same point at that time without first lining up.** [Lean checks the proof](ThreeBody/PhysicalLaunch.lean#L22).
@@ -22,7 +24,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 5673 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 5797 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -179,6 +181,16 @@ For the [seven-pass example](docs/Seven.md), twelve ordinary time units give an 
 
 For example, ask where the bodies are at time 12 within one millionth of a distance unit. The [bound on the number of steps](docs/Plan.md#what-happens-on-the-seven-pass-input) has **4,682 digits**. The guarantee applies even at a collision. It leaves a large gap between knowing a search will succeed and predicting how long it will actually take.
 
+### 13. Can we run the proof on ordinary starting data?
+
+**Lean checked** · [What the program guarantees](docs/Cartesian.md) · [Rational inputs](ThreeBody/SpatialInputProgram.lean#L59) · [Computable inputs](ThreeBody/SpatialFullReturn.lean#L18) · [Run it](checks/README.md#forecasting-from-positions-and-velocities)
+
+The [program](RunPositions.lean) takes the three masses, the strength of gravity, the starting positions and velocities, a time and a position tolerance. It selects its own coordinates, generates the coefficients and restores the motion of the center of mass. The tolerance applies to the distance between each predicted position and its true position.
+
+If angular momentum is zero, a triple collision can end the motion. For every time before that endpoint, [a sufficiently high search limit works](ThreeBody/SpatialLimited.lean#L38). If the calculation stops at a lower limit without an answer, we still do not know whether the requested time is reachable.
+
+In [twelve short tests](docs/Cartesian.md#what-we-ran), all 36 position vectors passed a separate check using Newton’s equations in the original coordinates. Two of the four systems had zero angular momentum.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -205,7 +217,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 
 ## How close are we to a general solution?
 
-[Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. Three questions remain central.
+[Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. The [executable calculation](docs/Cartesian.md) now starts from the physical inputs. Three questions remain central.
 
 1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
 2. **How much work will a reliable forecast take?** We can [bound the error over a given number of steps](docs/Steps.md). With nonzero angular momentum, we can [bound the work in series terms for a single position query](docs/Plan.md). That estimate can be astronomically large. The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
@@ -225,7 +237,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1127 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5673 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1148 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5797 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -270,6 +282,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <details>
 <summary><strong>Computing a whole path and bounding its cost</strong> · Lean proofs, numerical tests and draft bounds</summary>
 
+* **Lean checked.** [Positions from the physical inputs](docs/Cartesian.md) include the motion of the center of mass. [Exact fractions](ThreeBody/SpatialInputProgram.lean#L59) and [routines returning approximations](ThreeBody/SpatialCauchy.lean#L38) are supported.
+* **Reproduced calculation.** In [twelve short tests](checks/README.md#forecasting-from-positions-and-velocities), the two program modes returned identical fractions. All 36 position vectors agreed with a separate bound from the initial acceleration.
 * **Lean checked.** A [series from ordinary starting data](docs/Series.md) gives the longest spatial flight. The [coefficient rule](ThreeBody/SpaceSeriesTerm.lean#L43) uses previously calculated terms. The [error test](ThreeBody/SpatialForecast.lean#L62) covers all physical times inside the flight, including a collision of any pair.
 * **Lean checked.** The [executable coefficient generator](ThreeBody/SpaceArithTable.lean#L58) implements the recurrence for any arithmetic that satisfies four conditions. [Exact fractions](ThreeBody/SpaceArithRat.lean#L34) are one example.
 * **Reproduced calculation.** The [exact comparison](checks/README.md#computing-coefficients-in-lean) covers 104 entries of the equations of motion and 936 series entries.

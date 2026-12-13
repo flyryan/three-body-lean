@@ -4,6 +4,8 @@
 
 The [search for a physical time](Search.md) needs more coefficients whenever the current approximation fails its accuracy test. Where do those coefficients come from? **The [Lean program](../ThreeBody/SpatialDirectProgram.lean#L28) can now produce them as it searches.** You give it the starting state in the coordinates of the series, the eight system parameters, the requested time, two mass fractions and the position tolerance. You do not have to supply any later state, interval around the target or series table.
 
+For ordinary starting positions and velocities, the [program for physical data](Cartesian.md) also computes the initial row and restores the motion of the center of mass.
+
 ## The guarantee
 
 At an ordinary start, [the input conditions](../ThreeBody/SpatialDirectProgram.lean#L38) tie those numbers to the physical system. For instance, they require that the starting row represents the transformed positions and momenta for the chosen coordinates. A sequence of increasingly accurate integer intervals can describe a number even when it has no exact representation as a fraction.

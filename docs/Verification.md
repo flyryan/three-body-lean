@@ -79,6 +79,10 @@ Read the [input error contract](../ThreeBody/SpaceSearch.lean#L29) and the [ineq
 
 Read [the input relation](../ThreeBody/SpatialDirectProgram.lean#L38), [the program](../ThreeBody/SpatialDirectProgram.lean#L28) and [the guarantee on returned positions](../ThreeBody/SpatialDirectCertificate.lean#L33). The [coefficient proof](../ThreeBody/SpatialCompute.lean#L42) quantifies over any finite order. The [numerical tests](../checks/README.md#searching-from-transformed-inputs) exercise the program on four inputs, including three transformed rows centered on a collision.
 
+## Checking forecasts from physical data
+
+Read [the input test](../ThreeBody/SpatialRationalData.lean), [the exact angular momentum criterion](../ThreeBody/SpatialSpinCriterion.lean#L46) and [the physical theorem](../ThreeBody/SpatialInputProgram.lean#L59). The [general version](../ThreeBody/SpatialFullReturn.lean#L18) permits inputs described by approximations. The [command-line example](../checks/README.md#forecasting-from-positions-and-velocities) runs the rational version in both modes and checks it with independent Newtonian bounds.
+
 ## Checking error after a sequence of steps
 
 [Start with the rounding conditions](../ThreeBody/SpatialChain.lean#L32). Each step approximates a finite sum evaluated from the stored state. Check the [center correction](../ThreeBody/SpaceTightNorm.lean#L58), the [one-step bound](../ThreeBody/SpaceTightLocal.lean#L16) and the [induction](../ThreeBody/SpaceTightChain.lean#L16). The [comparison](../ThreeBody/SpaceTightCost.lean#L51) fixes an instant in the auxiliary clock. The [physical test](../ThreeBody/SpatialAdaptive.lean#L73) separately handles the requested time.
