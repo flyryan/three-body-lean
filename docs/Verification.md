@@ -83,6 +83,10 @@ Check which information the [map](../ThreeBody/BrakeMap.lean#L43) keeps. The [ex
 
 Check [continuity at collisions](../ThreeBody/FirstContinuity.lean#L58) separately from injectivity. The underlying [physical continuity statement](../ThreeBody/Landing.lean#L53) is about actual positions. The [domain topology](../ThreeBody/FirstContinuity.lean#L34) uses ordinary convergence of the three measured lengths.
 
+## Checking the inverse at collisions
+
+Read [the three targets](../ThreeBody/AllBinary.lean#L62) with the convention $`(r_{12},r_{23},r_{13})`$. The quantifier $`\exists!`$ ranges over labeled starting lengths with fixed potential, so it counts triangles up to a rigid motion including reflection. Verify the [plane coordinates](../ThreeBody/LineCoordinates.lean#L22), the [open embedding](../ThreeBody/BrakeOpen.lean#L54) and the [positive lower bound on starting area](../ThreeBody/BinaryThickness.lean#L43). The [closure argument](../ThreeBody/BinaryRay.lean#L21) restricts distances to a compact interval away from zero. The [equilateral case](../ThreeBody/BrakeOrigin.lean#L43) supplies a separate starting point for the argument.
+
 ## Inspecting the time estimate
 
 Start with the [motion assumptions](../ThreeBody/FreeMotion.lean#L21) and the [first lineup from initial data](../ThreeBody/InitialLineup.lean#L28). Check the [matrix estimate](../ThreeBody/FreeTrial.lean), the [mass factor](../ThreeBody/TimeFactors.lean#L66), the [strict comparison](../ThreeBody/TimeComparison.lean#L27) and the [example with rational endpoints](../ThreeBody/TimeExample.lean#L34). The check is against a formula that has been transcribed from [Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). Matching that transcription to the paper is a human review step.

@@ -242,9 +242,21 @@ The forward map is [continuous for every choice of masses](../ThreeBody/FirstCon
 | Time and terminal positions vary continuously among zero-angular-momentum starts | [Finite time](../ThreeBody/ImpactTime.lean#L38) · [Position](../ThreeBody/ImpactContinuity.lean#L26) · [Infinite time](../ThreeBody/InfiniteTime.lean#L43) |
 | All three sides can grow through a first lineup with positive energy | [Energy](../ThreeBody/GrowingExample.lean#L62) · [Initial area growth](../ThreeBody/GrowingLineup.lean#L59) · [Time bracket, middle body and strict growth](../ThreeBody/GrowingMotion.lean#L66) |
 
+## 20. Which first lineups can a release reach?
+
+See [the inverse problem at a collision](BinaryLineups.md). The target keeps all three labels and the actual distances.
+
+| Statement | Lean |
+|---|---|
+| Continuous one-to-one maps of the plane into itself are open | [Circle test](../ThreeBody/CircleTest.lean#L34) · [Planar theorem](../ThreeBody/PlaneOpen.lean#L49) |
+| The reachable set is an open topological disk with a continuous inverse | [Embedding](../ThreeBody/BrakeOpen.lean#L54) · [Disk](../ThreeBody/BrakeDisk.lean#L41) · [Nearby records](../ThreeBody/BrakeDisk.lean#L46) |
+| Every pair stays separated a specified time before alignment | [Speed](../ThreeBody/RemainingSpeed.lean#L40) · [Minimum distance](../ThreeBody/RemainingGap.lean#L74) |
+| An interval of positive binary distances requires a positive minimum starting area | [Torque](../ThreeBody/SignedTorque.lean#L51) · [Last instant](../ThreeBody/BinaryImpulse.lean#L27) · [Area](../ThreeBody/BinaryThickness.lean#L43) |
+| Exactly one triangle per binary record at a given energy | [Small distances](../ThreeBody/BrakeOrigin.lean#L60) · [All distances](../ThreeBody/BinaryRay.lean#L50) · [Every pair](../ThreeBody/AllBinary.lean#L62) |
+
 ## Complete axiom audit
 
-These 1440 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 1563 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -2015,3 +2027,144 @@ These 1440 declarations are grouped by their role in the proofs. The [verificati
 * [`Release.Growing.side_increases`](../ThreeBody/GrowingMotion.lean#L20)
 * [`Release.Growing.expands`](../ThreeBody/GrowingMotion.lean#L42)
 * [`Release.Growing.example_from_data`](../ThreeBody/GrowingMotion.lean#L66)
+
+### A planar proof of invariance of domain
+
+* [`PlaneMap.negative_circle`](../ThreeBody/CircleTest.lean#L17)
+* [`PlaneMap.equal_phase`](../ThreeBody/CircleTest.lean#L21)
+* [`PlaneMap.odd_zero`](../ThreeBody/CircleTest.lean#L34)
+* [`PlaneMap.weight_range`](../ThreeBody/PlaneGap.lean#L15)
+* [`PlaneMap.weight_small`](../ThreeBody/PlaneGap.lean#L18)
+* [`PlaneMap.weight_circle`](../ThreeBody/PlaneGap.lean#L21)
+* [`PlaneMap.gap_cont`](../ThreeBody/PlaneGap.lean#L28)
+* [`PlaneMap.gap_ne`](../ThreeBody/PlaneGap.lean#L32)
+* [`PlaneMap.separation`](../ThreeBody/PlaneGap.lean#L42)
+* [`PlaneMap.test_zero`](../ThreeBody/PlaneOpen.lean#L18)
+* [`PlaneMap.local_surjection`](../ThreeBody/PlaneOpen.lean#L31)
+* [`PlaneMap.plane_open`](../ThreeBody/PlaneOpen.lean#L49)
+* [`PlaneMap.plane_embedding`](../ThreeBody/PlaneOpen.lean#L57)
+
+### Coordinates on the fixed energy surface and on the collinear target
+
+* [`Release.across_strict`](../ThreeBody/BrakeCoordinates.lean#L17)
+* [`Release.Axes.model_gaps`](../ThreeBody/BrakeCoordinates.lean#L30)
+* [`Release.Axes.arm_size`](../ThreeBody/BrakeCoordinates.lean#L34)
+* [`Release.Axes.arm_dot`](../ThreeBody/BrakeCoordinates.lean#L40)
+* [`Release.Axes.model_triangle`](../ThreeBody/BrakeCoordinates.lean#L43)
+* [`Release.Axes.model_base`](../ThreeBody/BrakeCoordinates.lean#L49)
+* [`Release.Axes.model_along`](../ThreeBody/BrakeCoordinates.lean#L52)
+* [`Release.Axes.model_across`](../ThreeBody/BrakeCoordinates.lean#L57)
+* [`Release.Axes.model_surj`](../ThreeBody/BrakeCoordinates.lean#L63)
+* [`Release.Axes.model_binding`](../ThreeBody/BrakeChart.lean#L19)
+* [`Release.Axes.size_pos`](../ThreeBody/BrakeChart.lean#L27)
+* [`Release.Axes.at_energy`](../ThreeBody/BrakeChart.lean#L30)
+* [`Release.Axes.chart_onto`](../ThreeBody/BrakeChart.lean#L40)
+* [`Release.Axes.chart_injective`](../ThreeBody/BrakeChart.lean#L52)
+* [`Release.Axes.chart_continuous`](../ThreeBody/BrakeChart.lean#L66)
+* [`Release.line_mem`](../ThreeBody/LineCoordinates.lean#L19)
+* [`Release.code_cont`](../ThreeBody/LineCoordinates.lean#L24)
+* [`Release.decode_cont`](../ThreeBody/LineCoordinates.lean#L31)
+* [`Release.offset_eq`](../ThreeBody/LineCoordinates.lean#L35)
+* [`Release.decode_mem`](../ThreeBody/LineCoordinates.lean#L42)
+* [`Release.decode_code`](../ThreeBody/LineCoordinates.lean#L54)
+* [`Release.code_decode`](../ThreeBody/LineCoordinates.lean#L64)
+
+### The open disk, continuous inverse and a neighborhood of triple collision
+
+* [`Release.lineMap_continuous`](../ThreeBody/BrakeOpen.lean#L27)
+* [`Release.lineMap_injective`](../ThreeBody/BrakeOpen.lean#L31)
+* [`Release.encoded_open`](../ThreeBody/BrakeOpen.lean#L35)
+* [`Release.lineMap_open`](../ThreeBody/BrakeOpen.lean#L41)
+* [`Release.open_embedding`](../ThreeBody/BrakeOpen.lean#L54)
+* [`Release.first_embedding`](../ThreeBody/BrakeOpen.lean#L59)
+* [`Release.inverse_continuous`](../ThreeBody/BrakeOpen.lean#L63)
+* [`Release.chart_arrival`](../ThreeBody/BrakeDisk.lean#L26)
+* [`Release.image_disk`](../ThreeBody/BrakeDisk.lean#L41)
+* [`Release.nearby_unique`](../ThreeBody/BrakeDisk.lean#L46)
+* [`Release.Axes.model_equi`](../ThreeBody/BrakeOrigin.lean#L23)
+* [`Release.origin_hit`](../ThreeBody/BrakeOrigin.lean#L43)
+* [`Release.nearby_origin`](../ThreeBody/BrakeOrigin.lean#L51)
+* [`Release.small_binary`](../ThreeBody/BrakeOrigin.lean#L60)
+
+### Clearance on any interval strictly before a first lineup from rest
+
+* [`Release.difference_form`](../ThreeBody/RemainingSpeed.lean#L16)
+* [`Release.speed_by_form`](../ThreeBody/RemainingSpeed.lean#L24)
+* [`Release.Contact.remaining_speed`](../ThreeBody/RemainingSpeed.lean#L40)
+* [`Release.SeparatedBy.mono`](../ThreeBody/RemainingGap.lean#L21)
+* [`Release.gapBound_pos`](../ThreeBody/RemainingGap.lean#L27)
+* [`Release.gaps_by_binding`](../ThreeBody/RemainingGap.lean#L35)
+* [`Release.diameter_size`](../ThreeBody/RemainingGap.lean#L53)
+* [`Release.earlyGap_pos`](../ThreeBody/RemainingGap.lean#L69)
+* [`Release.Contact.separated`](../ThreeBody/RemainingGap.lean#L74)
+* [`Release.distance_bounds`](../ThreeBody/RemainingDistance.lean#L18)
+* [`Release.lengths_lipschitz`](../ThreeBody/RemainingDistance.lean#L23)
+* [`Release.lengthCost_pos`](../ThreeBody/RemainingDistance.lean#L40)
+* [`Release.Contact.final_lengths`](../ThreeBody/RemainingDistance.lean#L43)
+* [`Release.diameterCap_pos`](../ThreeBody/RemainingDistance.lean#L58)
+* [`Release.Contact.all_lengths`](../ThreeBody/RemainingDistance.lean#L61)
+
+### A positive lower bound on the starting area for bounded binary targets
+
+* [`Release.Binary.Band.width_pos`](../ThreeBody/BinaryBand.lean#L35)
+* [`Release.Binary.Band.cost_pos`](../ThreeBody/BinaryBand.lean#L36)
+* [`Release.Binary.Band.start_pos`](../ThreeBody/BinaryBand.lean#L37)
+* [`Release.Binary.Band.delay_pos`](../ThreeBody/BinaryBand.lean#L38)
+* [`Release.Binary.Band.buffer_pos`](../ThreeBody/BinaryBand.lean#L40)
+* [`Release.Binary.Band.margin_pos`](../ThreeBody/BinaryBand.lean#L41)
+* [`Release.Binary.Band.delay_start`](../ThreeBody/BinaryBand.lean#L42)
+* [`Release.Binary.Band.delay_far`](../ThreeBody/BinaryBand.lean#L45)
+* [`Release.Binary.EndPair.end_norm`](../ThreeBody/BinaryBand.lean#L59)
+* [`Release.Binary.EndPair.diameter`](../ThreeBody/BinaryBand.lean#L65)
+* [`Release.Binary.EndPair.length_bound`](../ThreeBody/BinaryBand.lean#L68)
+* [`Release.Binary.EndPair.duration`](../ThreeBody/BinaryBand.lean#L72)
+* [`Release.Binary.EndPair.safe`](../ThreeBody/BinaryBand.lean#L82)
+* [`Release.Binary.EndPair.outer`](../ThreeBody/BinaryBand.lean#L86)
+* [`Release.Binary.EndPair.initial_part`](../ThreeBody/BinaryBand.lean#L102)
+* [`Release.Binary.area_eq_lengths`](../ThreeBody/FlatBand.lean#L19)
+* [`Release.Binary.area_cont`](../ThreeBody/FlatBand.lean#L24)
+* [`Release.Binary.mass_area`](../ThreeBody/FlatBand.lean#L26)
+* [`Release.Binary.area_decreases`](../ThreeBody/FlatBand.lean#L31)
+* [`Release.Binary.flat_at`](../ThreeBody/FlatBand.lean#L43)
+* [`Release.Binary.tie_area`](../ThreeBody/FlatBand.lean#L51)
+* [`Release.Binary.no_tie`](../ThreeBody/FlatBand.lean#L64)
+* [`Release.Binary.squared_gap`](../ThreeBody/FlatForce.lean#L15)
+* [`Release.Binary.inverse_gap`](../ThreeBody/FlatForce.lean#L32)
+* [`Release.Binary.factor_pos`](../ThreeBody/FlatForce.lean#L53)
+* [`Release.Binary.floorForce_pos`](../ThreeBody/FlatForce.lean#L56)
+* [`Release.Binary.large_force`](../ThreeBody/FlatForce.lean#L60)
+* [`Release.Binary.small_force`](../ThreeBody/FlatForce.lean#L76)
+* [`Release.Binary.constant_sign`](../ThreeBody/SignedTorque.lean#L15)
+* [`Release.Binary.increase_on`](../ThreeBody/SignedTorque.lean#L37)
+* [`Release.Binary.imbalance`](../ThreeBody/SignedTorque.lean#L51)
+* [`Release.Binary.EndPair.inner_limit`](../ThreeBody/BinaryImpulse.lean#L20)
+* [`Release.Binary.EndPair.impulse_limit`](../ThreeBody/BinaryImpulse.lean#L27)
+* [`Release.Binary.EndPair.force_continuous`](../ThreeBody/BinaryImpulse.lean#L48)
+* [`Release.Binary.EndPair.imbalance_impossible`](../ThreeBody/BinaryImpulse.lean#L58)
+* [`Release.Binary.Band.high_pos`](../ThreeBody/BinaryThickness.lean#L24)
+* [`Release.Binary.Band.low_pos`](../ThreeBody/BinaryThickness.lean#L25)
+* [`Release.Binary.Band.last_pos`](../ThreeBody/BinaryThickness.lean#L26)
+* [`Release.Binary.Band.small_pos`](../ThreeBody/BinaryThickness.lean#L28)
+* [`Release.Binary.Band.threshold_pos`](../ThreeBody/BinaryThickness.lean#L29)
+* [`Release.Binary.Band.too_short`](../ThreeBody/BinaryThickness.lean#L31)
+* [`Release.Binary.Band.small_le`](../ThreeBody/BinaryThickness.lean#L36)
+* [`Release.Binary.EndPair.thickness`](../ThreeBody/BinaryThickness.lean#L43)
+
+### Every binary first lineup and every choice of the colliding pair
+
+* [`Release.Binary.pool_compact`](../ThreeBody/BinaryCompact.lean#L22)
+* [`Release.Binary.pool_triangle`](../ThreeBody/BinaryCompact.lean#L26)
+* [`Release.Binary.norm_at_zero`](../ThreeBody/BinaryCompact.lean#L32)
+* [`Release.Binary.records_compact`](../ThreeBody/BinaryCompact.lean#L42)
+* [`Release.Binary.records_reachable`](../ThreeBody/BinaryCompact.lean#L53)
+* [`Release.Binary.reachable_record`](../ThreeBody/BinaryCompact.lean#L62)
+* [`Release.Binary.achieved_closed`](../ThreeBody/BinaryRay.lean#L21)
+* [`Release.Binary.achieved_open`](../ThreeBody/BinaryRay.lean#L33)
+* [`Release.Binary.propagate`](../ThreeBody/BinaryRay.lean#L42)
+* [`Release.Binary.pair23`](../ThreeBody/BinaryRay.lean#L50)
+* [`Release.Binary.cycle_distances`](../ThreeBody/AllBinary.lean#L18)
+* [`Release.Binary.cycle_binding`](../ThreeBody/AllBinary.lean#L23)
+* [`Release.Binary.cycle_contact`](../ThreeBody/AllBinary.lean#L28)
+* [`Release.Binary.Reachable.cycle`](../ThreeBody/AllBinary.lean#L43)
+* [`Release.Binary.Reachable.unique`](../ThreeBody/AllBinary.lean#L55)
+* [`Release.Binary.all_binary`](../ThreeBody/AllBinary.lean#L62)

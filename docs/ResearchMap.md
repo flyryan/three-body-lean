@@ -36,7 +36,7 @@ These results leave plenty to do. A convergent series can take an impractical nu
 
 **Lean, for bodies released from rest.** [Equal masses are necessary and sufficient](SideOrdering.md) for every scalene release to reach a regular first lineup without changing its side order. They are also necessary and sufficient for [the longest side to always predict the middle body](FirstMiddle.md) on releases that reach such a lineup. The [crossing example](../ThreeBody/BoxCrossing.lean#L44) has a rational time bracket.
 
-**Lean, reconstructing a fall.** At a known energy, the first lineup of a triangle released from rest [determines the entire fall](BrakeMap.md). The three distances retain their actual size and labels. The same result holds at a two-body collision. The [range of the map](drafts/brake_map.md) has a separate proposed description.
+**Lean, reconstructing a fall.** At a known energy, the first lineup of a triangle released from rest [determines the entire fall](BrakeMap.md). The three distances retain their actual size and labels. The same result holds at a two-body collision. [Every colliding pair and every positive distance to the third body](BinaryLineups.md) determine exactly one starting triangle. All sufficiently close lineups are also possible and have nearby starting triangles. The [draft on the boundary](drafts/brake_map.md) proposes an exact description of the whole set.
 
 **Lean, approaching a lineup from a moving start.** At zero angular momentum, [every finite first lineup has a warning](MovingLineup.md) at a time when all three bodies are still distinct. A highly stretched triangle can line up while all three distances increase. Waiting for the warning can take forever when the energy is nonnegative.
 

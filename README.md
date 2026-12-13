@@ -10,11 +10,11 @@ Now start with the velocities. Will the three bodies ever meet? For an equilater
 
 What if you just let go? Pick the body opposite the longest side of a triangle with three different side lengths. **For equal masses, that body always ends up in the middle when the three first line up.** For every unequal choice of masses, Lean proves there are [starting triangles where this prediction fails](docs/FirstMiddle.md).
 
-You can also work backward. If you know the energy, the body labels and the actual distances at that first lineup, [the entire fall from rest is determined](docs/BrakeMap.md) up to translation, rotation and reflection. This includes collisions.
+You can also work backward. If you know the energy, the body labels and the actual distances at that first lineup, [the entire fall from rest is determined](docs/BrakeMap.md) up to translation, rotation and reflection. Pick any pair to collide and any positive distance for the third body. [Exactly one starting triangle](docs/BinaryLineups.md) gives that first lineup.
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 1440 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 1563 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -73,9 +73,11 @@ For masses 1, 2 and 3, the [worked example](ThreeBody/BoxCrossing.lean#L44) star
 
 Release any three positive masses from rest at the corners of a triangle. They [reach a first lineup in finite time](ThreeBody/FirstContact.lean#L26). Suppose bodies 1 and 2 collide then, with body 3 five units away. Could two different starting triangles at the same energy produce that picture? **No.** Even without a speed measurement at impact, the three final distances determine the entire history up to placement, including the time of the fall.
 
-Knowing the elapsed time also works. Between two falls with the same final distances, [the shorter one has more negative energy](ThreeBody/BrakeInverse.lean#L54). The [set of lineups that can occur](docs/drafts/brake_map.md) is a separate question.
+Knowing the elapsed time also works. Between two falls with the same final distances, [the shorter one has more negative energy](ThreeBody/BrakeInverse.lean#L54).
 
-The [first-lineup time and positions vary continuously](docs/BrakeMap.md#small-changes-in-the-release) with the initial triangle for all positive masses, even when the original fall ends in collision.
+Do those falls exist for every choice of the colliding pair and every positive distance to the third body? **Yes.** Moeckel, Montgomery and Venturelli [proved existence](https://arxiv.org/pdf/1109.1089#page=1). The [Lean proof](docs/BinaryLineups.md) gives a direct argument using torque and establishes [uniqueness](ThreeBody/AllBinary.lean#L62).
+
+The [first-lineup time and positions vary continuously](docs/BrakeMap.md#small-changes-in-the-release) with the initial triangle for all positive masses. At fixed energy the [inverse is continuous too](ThreeBody/BrakeOpen.lean#L63). If a possible lineup changes slightly, keeping the bodies on a line, the recovered starting triangle changes only slightly. This holds even at collisions.
 
 ### 5. How long can moving bodies avoid a lineup?
 
@@ -155,7 +157,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **384 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1440 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **405 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1563 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -289,6 +291,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** For zero angular momentum and any energy, [every finite first lineup has an advance warning](ThreeBody/LineSignal.lean#L59). The warning bounds [the time left](ThreeBody/SignalWindow.lean#L46) and [how far each body can still move](ThreeBody/ImpactPositions.lean#L51), including singular arrivals.
 * **Lean checked.** For moving starts with zero angular momentum, [the time and terminal positions vary continuously](docs/MovingLineup.md#what-works-for-other-starting-data). The [clock](ThreeBody/InfiniteTime.lean#L43) also handles an infinite wait.
 * **Lean checked.** A [triangle with unequal masses](ThreeBody/GrowingMotion.lean#L66) reaches an ordinary lineup while all three distances increase. The proof gives the middle body and a time interval from the starting data. [Two calculations with different step sizes](checks/verify_expanding.py) give a numerical estimate inside that interval.
+* **Lean checked.** The [possible first lineups](docs/BinaryLineups.md) at fixed energy form an [open disk in the topological sense](ThreeBody/BrakeDisk.lean#L41). Every binary collision with a prescribed positive distance to the third body occurs. [Nearby lineups](ThreeBody/BrakeDisk.lean#L46) have nearby starting triangles.
 * **Draft.** The [proposed description of all reachable lineups](docs/drafts/brake_map.md) uses a linear equation along releases that start on a line.
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.

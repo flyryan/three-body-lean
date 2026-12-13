@@ -26,6 +26,10 @@ Fix the masses and the gravitational constant. Write the positive gravitational 
 3. At fixed energy, the map from the initial lengths to the first lineup is [one-to-one](../ThreeBody/BrakeMap.lean#L88). Its [specification](../ThreeBody/BrakeMap.lean#L77) requires a Newtonian trajectory with those measurements. The definition uses mathematical choice. It provides no numerical reconstruction algorithm.
 4. The moment of inertia about the center of mass [decreases strictly](../ThreeBody/BrakeContact.lean#L69). Its [left derivative at the end](../ThreeBody/BrakeSize.lean#L25) is finite and strictly negative even at a two-body collision. At a triple collision that derivative is zero. This is a statement about the size of the whole system. Individual velocities may diverge.
 
+### Which records can be prescribed?
+
+For each choice of colliding pair and each positive distance to the third body, there is [exactly one starting triangle](BinaryLineups.md). The set of possible records is open among collinear distance triples. Enough precision in the last frame therefore gives any desired precision in the first. The formal result is [local](../ThreeBody/BrakeDisk.lean#L46) and gives no numerical tolerance.
+
 ## Small changes in the release
 
 For **every positive mass triple**, the [time of first contact](../ThreeBody/ReleaseTime.lean#L46) and the [three positions at that time](../ThreeBody/Landing.lean#L53) vary continuously as the starting bodies move. They can even approach a fall ending at a collision. The proof allows the starting energy to change. At fixed energy this gives continuity of the [map on labeled lengths](../ThreeBody/FirstContinuity.lean#L58), including the zero record.
@@ -81,4 +85,4 @@ where the comparison uses zero velocity for $`Y_0`$. If $`E_X\le E_Y`$, the righ
 
 ## Scope for review
 
-[Link, Osburg, Scholz and Quaschner, Theorem 1.1](https://arxiv.org/pdf/2611.41774#page=3) prove strict decrease of inertia under more general forces, including the derivative sign at a regular first syzygy. The Newtonian proof here also treats the one-sided derivative at collision. The [range question](https://arxiv.org/pdf/1109.1089#page=2) asks which lineups are attained. The [draft](drafts/brake_map.md) proposes a description of the boundary and a smooth inverse at ordinary lineups. Those claims require more than the uniqueness argument on this page.
+[Link, Osburg, Scholz and Quaschner, Theorem 1.1](https://arxiv.org/pdf/2611.41774#page=3) prove strict decrease of inertia under more general forces, including the derivative sign at a regular first syzygy. The Newtonian proof here also treats the one-sided derivative at collision. The [range question](https://arxiv.org/pdf/1109.1089#page=2) asks which lineups are attained. The [draft](drafts/brake_map.md) proposes a description of the boundary and a smooth inverse at ordinary lineups. The [proof of a continuous inverse](../ThreeBody/BrakeOpen.lean#L63) leaves those stronger claims open for review.
