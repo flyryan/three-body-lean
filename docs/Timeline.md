@@ -75,6 +75,8 @@ I followed [the same three bodies through time 49](LongRun.md). They made 27 clo
 
 I checked [when each close pass starts and ends](Crossings.md). That put the total time the pairs spend close together between 10.68555% and 10.68556% of the 49 time units.
 
+I tested [families of starting points](Families.md) by letting each of the 22 inputs change independently. I could still account for all 27 visits if the changes were small enough. For this calculation, even the wider of the two input ranges was much narrower than ordinary measurement precision.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

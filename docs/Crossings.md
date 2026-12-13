@@ -20,6 +20,8 @@ During the ninth visit, B and C cross the threshold going in at time 15.754869. 
 
 The closest visit and the longest visit occur at different times. Visit 20 lasts about 0.265139 time units, even though the pair stays more than 0.31 units apart. The table rounds to six decimal places. The [crossing intervals](../ThreeBody/SpatialTimingInputs.lean#L20) and [time and distance intervals](../ThreeBody/SpatialTwentySeven.lean) use exact fractions.
 
+[Lean also compares all the durations](../ThreeBody/SpatialFamilyExtrema.lean#L40). Visit 2 is strictly shorter than every other visit, and visit 20 is strictly longer. These rankings hold for [a whole family of nearby starting points](Families.md).
+
 | Visit | Pair | Enter | Closest | Exit | Duration |
 | ---: | :---: | ---: | ---: | ---: | ---: |
 | 1 | B–C | 1.799738 | 1.879348 | 1.958980 | 0.159242 |

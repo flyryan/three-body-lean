@@ -364,6 +364,56 @@ e0b49cbb5510f1a59c1743c536b3d375493733f6ad7d2dadeac93e6c6df01c92  long49.ports
 d4dd31dbdc7baade9fa994e9f20745ab2c5aa3abfdb3d6050032deafb2f2fa49  profile49.txt
 ```
 
+## Changing all the inputs
+
+These runs use [two boxes of real inputs](../docs/Families.md). The input limits, crossing intervals, time limits and required final accuracy are fixed in [the two Lean test cases](../ThreeBody/SpatialFamilyCases.lean#L20). A file supplies only a proposed sequence of steps and margins. The [mathematical guarantee](../ThreeBody/SpatialFamilyTest.lean#L59) applies simultaneously to all inputs in the indicated box.
+
+**Generate the smaller files directly.** Use the Python environment above and build [the integer polynomial generator](#checking-the-longer-trajectories) first. These commands need no existing trajectory. The 12 and 49 runs are independent.
+
+```sh
+python checks/series/newton_sizing.py --bits 304 --cube 256 --stop 12 --out .local/small12.wtn
+lake env lean --run RunTwelve.lean family-12 .local/small12.wtn > .local/small12.txt
+lake env lean --run RunTwelve.lean box-tests-12 .local/small12.wtn
+python checks/series/newton_disks.py .local/small12.wtn .local/small12.txt
+```
+
+```sh
+python checks/series/newton_sizing.py --bits 800 --cube 736 --stop 49 --out .local/small49.wtn
+lake env lean --run RunTwelve.lean family-49 .local/small49.wtn > .local/small49.txt
+lake env lean --run RunTwelve.lean box-tests-49 .local/small49.wtn
+python checks/series/newton_disks.py .local/small49.wtn .local/small49.txt --stop 49
+```
+
+`--cube b` asks the generator to allow an error of $`2^{-b}`$ on every input. The receiving Lean program uses its own fixed value for each duration. `--bits` sets the initial precision for polynomial coefficients. The direct generator used 46,537 coefficient rows in 478 steps and 372,573 in 1,888 steps. Neither run needed to shorten a proposed step and try again.
+
+**Reuse the original polynomials.** Start with [`seven.wtn`](#following-the-orbit-to-time-12) and [`long49.wtn`](#checking-the-longer-trajectories). The following procedure changes only the position and velocity error margins, keeping the coefficients and step times.
+
+```sh
+python checks/series/newton_tight.py .local/seven.wtn --stop 12 --out .local/robust12.wtn
+lake env lean --run RunTwelve.lean family-12 .local/robust12.wtn > .local/robust12.txt
+lake env lean --run RunTwelve.lean box-tests-12 .local/robust12.wtn
+python checks/series/newton_disks.py .local/robust12.wtn .local/robust12.txt
+python checks/series/newton_tight.py .local/long49.wtn --stop 49 --out .local/robust49.wtn
+lake env lean --run RunTwelve.lean family-49 .local/robust49.wtn > .local/robust49.txt
+lake env lean --run RunTwelve.lean box-tests-49 .local/robust49.wtn
+python checks/series/newton_disks.py .local/robust49.wtn .local/robust49.txt --stop 49
+```
+
+Both ways of generating the steps give identical event reports for each end time. The position estimates and their error bounds may differ. The independent interval code checks the nominal motion on the proposed path. It does not bound the effect of perturbing the starting values. The box tests check the first two steps and reject 20 changes per file, including altered masses times the gravitational constant, larger uncertainty, a missing step and a repeated step.
+
+**SHA-256 of the generated files**
+
+```text
+7755bfb3d0635d344eea3149f80c358275192ed5b600a893c6f64f1123c5eb1a  small12.wtn
+febef94fca18e20523ce4f057a457491c2ea5d3fcfed489180e63010a02cb73c  small12.txt
+e1e7e3c299f3928fb68c9f589f43eca824a4381a7dedce976ec319e69d07ed24  robust12.wtn
+6ae2fc6f929a728bcba883878f0b612c63582cee97f8d578274d00732241b103  robust12.txt
+ffd601260d8abb66a52762079e11f1a6d8c83e1cb8a10bc07011201e3cc9a358  small49.wtn
+819a44b9303b31b358e39f952292be82389328b109c7335af941379e324df978  small49.txt
+8292afc7ed653b5735331552ea286cb73c19136cc0fcd89b9b3c985f9ea7d7f1  robust49.wtn
+6160ff4550a0ac97a26ef2f1064891e3a14e660e93ca93152487aa8bdf2ca6d8  robust49.txt
+```
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.

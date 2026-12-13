@@ -635,9 +635,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Fourteen crossings and seven minima through time 12 | [`Extended.schedule12`](../ThreeBody/SpatialTimingSeven.lean#L31) |
 | All 81 events through time 49 | [`Extended.schedule49`](../ThreeBody/SpatialTimingResult.lean#L49) |
 
+## 52. Perturbing positions, velocities, masses and gravity together
+
+[Input ranges and conclusions](Families.md) · [All supporting declarations](AuditFamilies.md) · [Reproduction](../checks/README.md#changing-all-the-inputs)
+
+| What is checked? | Declaration |
+| --- | --- |
+| One calculation handles every launch in the real input box | [`Family.uniform`](../ThreeBody/SpatialFamilyTest.lean#L59) |
+| Reading one step at a time gives the same test | [`Family.replay`](../ThreeBody/SpatialFamilyCases.lean#L42) |
+| Seven visits, including the closest, for the whole shorter family | [`Family.through12`](../ThreeBody/SpatialFamilySeven.lean#L57) |
+| The complete history through time 49 for all allowed inputs | [`Family.through49`](../ThreeBody/SpatialFamilyHistory.lean#L64) |
+| Entry, minimum and exit times and closest distances for two perturbed flights | [`Family.visits_diameter`](../ThreeBody/SpatialFamilyEvents.lean#L30) |
+| The shortest and longest visits | [`Family.extremes`](../ThreeBody/SpatialFamilyExtrema.lean#L40) |
+
 ## Complete axiom audit
 
-These 7702 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7792 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -676,3 +689,4 @@ These 7702 declarations are grouped by their role in the proofs. The [verificati
 * [Two examples checked entirely by the Lean kernel](AuditKernelRuns.md)
 * [Twenty-seven encounters through time 49](AuditLongRun.md)
 * [How long the bodies spend close together](AuditCrossings.md)
+* [Stability under independent changes to all 22 inputs](AuditFamilies.md)

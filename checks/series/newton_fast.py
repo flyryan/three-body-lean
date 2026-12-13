@@ -135,7 +135,9 @@ def generate(stop, k0, tau, quiet, guard, minimum, out, degree=None, adaptive=Fa
                 least = min(least, F(d, D))
                 peak = max(peak, F(rho, D))
                 f.write(f"{k} {H} {d} {rho} {sigma}\n")
-                f.writelines(" ".join(str(int(y)) for y in z.coeffs()) + "\n" for z in p + w)
+                f.writelines(
+                    " ".join(str(int(y)) for y in z.coeffs()) + "\n" for z in p + w
+                )
                 t += H
                 count += 1
                 rows += jets.last

@@ -27,6 +27,8 @@ A second family varies the three masses, the gravitational constant, nine positi
 
 **Lean checked.** Across these 22 intervals the same [component of angular momentum](../ThreeBody/SevenNeighborhood.lean#L71) stays above $`1/100`$. Hence [no input in this range can lead to triple collision](../ThreeBody/SevenNeighborhood.lean#L104) in the [specified class of motions](StartingData.md#which-motions-count). This check uses only the starting data. It gives no lower bound on the distance between a particular pair.
 
+**Lean proof and program runs.** For a much smaller [box of 22 independent changes](Families.md), the same pair comes close each time, all seven visits survive through time 12 and the fifth remains closest. The absolute change allowed per input is $`2^{-256}`$. A second calculation checks 27 visits through time 49 with smaller input uncertainty.
+
 **Work estimate with a conditional Lean proof.** A separate calculation proposes that every input in this range still has exactly seven qualifying passes. For rational inputs and a target of $`b`$ bits, it budgets 864 steps in a transformed time variable. The number of terms per step grows with the requested precision. The calculation uses a common set of bounds prepared for the entire range. The [work and precision proof](EncounterBudget.md) checks the search rule and work formulas. Establishing that every step stays within those bounds for the physical motion remains outside Lean. The earlier fourteen polynomials only apply to a common velocity multiplier.
 
 ## Reproducing the coefficient checks

@@ -1,3 +1,4 @@
+import ThreeBody.SpatialFamilyCases
 import ThreeBody.SpatialTimingSeven
 import ThreeBody.SpatialTimingInputs
 import ThreeBody.SpatialLongScan
@@ -110,14 +111,11 @@ open Enclosures.TestFlight (problem)
 def reject (label : String) (b : Bool) : IO Unit := do
   if b then throw <| IO.userError s!"accepted changed data for {label}"
 
-def testFirst (g k : Panel) : IO Nat := do
-  let b := origin (problem 1)
-  let L := laws (problem 1)
-  unless check L b g do throw <| IO.userError "reference failed first step"
+def panelChanges (g k : Panel) : List (String × Panel) :=
   let large := (g.scale:ℤ)
   let q := g.pos
   let w := g.poles
-  let bad : List (String × Panel) := [
+  [
     ("zero span", {g with span := 0}),
     ("reversed time", {g with span := -g.span}),
     ("wrong units", {g with scale := g.scale * 2}),
@@ -129,6 +127,36 @@ def testFirst (g k : Panel) : IO Nat := do
     ("eighth power", {g with pos := ((plus q.1.1 [0,0,0,0,0,0,0,0,large/1024],q.1.2),q.2)}),
     ("pole", {g with poles := (plus w.1 [large/4096], w.2)}),
     ("second panel first", k)]
+
+/-- Exercise the force and error estimates on two steps. The radius
+is fixed by the mode and does not come from the polynomial file. -/
+def testFamily (j : Family.Request) (path : String) : IO Unit := do
+  let f ← IO.FS.Handle.mk path .read
+  let g ← NewtonFile.readPanel f (← f.getLine)
+  let k ← NewtonFile.readPanel f (← f.getLine)
+  let L := Family.gravityLaw
+  let δ := 7*j.radius
+  let b := Family.seed j.radius
+  let test := Tight.check L δ
+  unless test b g && test (g.after b) k do
+    throw <| IO.userError "first two steps must pass"
+  let bad := panelChanges g k
+  for (label,p) in bad do reject label (test b p)
+  for P in [{L with a := L.a+1/1000}, {L with b := L.b-1/1000}, {L with c := L.c+1/1000}] do
+    reject "changed gravitational product" (Tight.check P δ b g)
+  reject "negative parameter margin" (Tight.check L (-δ) b g)
+  reject "larger parameter margin" (Tight.check L (100*δ) b g)
+  reject "larger initial position margin" (test {b with eq := 4*b.eq} g)
+  reject "larger initial velocity margin" (test {b with ev := 4*b.ev} g)
+  reject "larger input box" (Tight.check L (2*δ) (Family.seed (2*j.radius)) g)
+  reject "duplicate first step" (test (g.after b) g)
+  IO.println s!"accepted two steps and rejected {bad.length+9} changes"
+
+def testFirst (g k : Panel) : IO Nat := do
+  let b := origin (problem 1)
+  let L := laws (problem 1)
+  unless check L b g do throw <| IO.userError "reference failed first step"
+  let bad := panelChanges g k
   for (label,p) in bad do reject label (check L b p)
   reject "changed gravitational parameter" (check {L with c := L.c+1/1000000} b g)
   reject "rounded away impulse" (check L (origin (problem 0)) g)
@@ -257,8 +285,47 @@ def profile49 (path : String) : IO Unit := do
   for w in List.ofFn Extended.clock49 do
     IO.println s!"cross {w.a} {w.b} {w.c} {w.d}"
 
+/-- One check applies to the whole input box. See Newton.Family.replay and uniform. -/
+def checkFamily (plan : Family.Request) (path : String) : IO Unit := do
+  let began ← IO.monoMsNow
+  let file ← IO.FS.Handle.mk path .read
+  let mut s := plan.initial
+  let mut n := 0
+  let mut rows := 0
+  let mut maxQ : ℚ := 0
+  let mut maxV : ℚ := 0
+  let mut gap : ℚ := 0
+  repeat
+    let line ← file.getLine
+    if line.isEmpty then break
+    let g ← NewtonFile.readPanel file line
+    let some next := plan.next s g
+      | throw <| IO.userError s!"rejected step {n+1} at {s.box.time}"
+    s := next
+    maxQ := max maxQ g.dq
+    maxV := max maxV g.dv
+    gap := if n = 0 then g.gap else min gap g.gap
+    rows := rows + g.pos.1.1.length
+    n := n + 1
+    if n = 1 || n % 50 == 0 then
+      IO.eprintln s!"checked {n} at {s.box.time}, turns left {s.pending.length}, boundaries left {s.sweep.pending.length}, ms={(←IO.monoMsNow)-began}"
+  let some b := plan.finish s
+    | throw <| IO.userError "missing visits, separation tests or final requirements"
+  IO.eprintln s!"accepted {n} sections, ms={(←IO.monoMsNow)-began}"
+  IO.println s!"end {n} {b.time} {b.eq} {b.ev} {rows}"
+  IO.println s!"global {gap} {maxQ} {maxV}"
+  NewtonFile.emit b.q
+  NewtonFile.emit b.v
+  emitCounts plan.marks
+  for w in List.ofFn plan.brackets do
+    IO.println s!"cross {w.a} {w.b} {w.c} {w.d}"
+
 /-- All event modes require complete coverage and separation between visits. -/
 def main (args : List String) : IO Unit := do
+  if let ["box-tests-12",path] := args then return ← testFamily Family.box12 path
+  if let ["box-tests-49",path] := args then return ← testFamily Family.box49 path
+  if let ["family-12",path] := args then return ← checkFamily Family.box12 path
+  if let ["family-49",path] := args then return ← checkFamily Family.box49 path
   if let ["profile-49",path] := args then return ← profile49 path
   if let ["stream-49",path] := args then return ← stream49 path
   if let ["24-controls",path] := args then return ← controls path Extended.time24.marks
@@ -271,7 +338,7 @@ def main (args : List String) : IO Unit := do
     | [mode,path] =>
       if ["seven","nominal","24","49","profile-12"].contains mode then pure (mode,path)
       else throw <| IO.userError "unknown mode"
-    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
+    | _ => throw <| IO.userError "usage: RunTwelve.lean [seven|nominal|24|49|stream-49|profile-12|profile-49|family-12|family-49|box-tests-12|box-tests-49|challenge|controls|nominal-controls|24-controls|49-controls] witness.wtn"
   let start ← IO.monoMsNow
   let gs ← NewtonFile.readAll path
   IO.eprintln s!"read {gs.length} sections, ms={(←IO.monoMsNow)-start}"

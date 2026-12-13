@@ -82,4 +82,6 @@ Each of the 27 times and distances has a [narrower rational interval](../ThreeBo
 * **The Lean program** checked the actual files. The time 49 calculation passed both the full test and the streaming test with separately computed error margins on the same position curves. These files are hundreds of megabytes each. [Two smaller examples](KernelRuns.md) include even the numerical evaluation in the kernel proof.
 * **A separate interval calculation** [reconstructs the forces](Twelve.md#how-we-checked-the-seven-passes) from the position polynomials. At time 49 it found 27 entries, 27 minima and 27 exits. It checked all proposed time and distance intervals and all 28 separating times. It uses its own error estimates and shares the proposed position curves.
 
+The [input uncertainty calculation](Families.md) shows how little the visit times and distances can change if we perturb every input within a specified tolerance.
+
 The number of steps is an observed cost. The [general advance budget](Plan.md) remains far too large for this calculation. The results concern this particular starting state and a finite time. They give no basis for assuming the pattern repeats forever.
