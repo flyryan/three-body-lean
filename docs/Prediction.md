@@ -4,7 +4,7 @@
 
 There are three different jobs here. A forecast might ask where the bodies will be at noon, how often two bodies came close before noon, or for a list of every such encounter. A tight pair can orbit many times while the third body barely affects it. In that case, computing one answer may cost far less than printing the whole list.
 
-**A finite position calculation exists at every time inside the flight.** The [series theorem](Series.md) gives a test for the requested accuracy. A [second proof](Steps.md) bounds the error over any chosen number of short steps. Covering a chosen interval of ordinary time can take many such steps. For nonzero angular momentum an [upper bound on the second clock](Horizon.md) follows directly from the physical inputs. It can be far too large for use in practice. A count of every close pass in between requires a different argument.
+**A finite position calculation exists at every time inside the flight.** The [series theorem](Series.md) gives a test for the requested accuracy. A [second proof](Steps.md) bounds the error over any chosen number of short steps. Covering a chosen interval of ordinary time can take many such steps. For nonzero angular momentum an [upper bound on the second clock](Horizon.md) follows directly from the physical inputs. So does a [limit on the total number of series terms](Plan.md). It can be far too large for use in practice. A count of every close pass in between requires a different argument.
 
 For the [four examples you can run](Motion.md), the program encloses quantities over the requested time interval. [Uncertain starting data](Uncertainty.md) require separate estimates.
 

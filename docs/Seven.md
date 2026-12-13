@@ -4,6 +4,8 @@
 
 **The reported calculations found seven passes. Lean checks the numbers and proves a rule for counting every pass if the required bounds hold. The solver still has to establish those bounds for the actual trajectories.**
 
+For the original input, Lean also proves a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
+
 ## The experiment
 
 Three masses of 3, 4 and 5 start at the [listed positions and velocities](ResearchMap.md#4-what-happens-after-repeated-close-encounters), with $`G=1`$. Count local minima of a pair’s separation strictly below $`0.6`$ during the open interval $`0<t<12`$. Multiply all three initial velocities by the same number $`\lambda`$ between $`-2`$ and $`2`$. With $`\lambda=1`$ the original velocities are unchanged.

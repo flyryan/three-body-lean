@@ -48,3 +48,5 @@ public import ThreeBody.SpaceWeight
 public import ThreeBody.SpatialAdaptive
 public import ThreeBody.SpaceTightCost
 public import ThreeBody.SpatialHours
+public import ThreeBody.SpatialTotalTerms
+public import ThreeBody.SpatialSevenForecast

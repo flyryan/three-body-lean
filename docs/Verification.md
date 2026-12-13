@@ -81,6 +81,10 @@ The [numerical checks](../checks/README.md#moving-the-center) include two coeffi
 
 Start with [the definition of the target](../ThreeBody/SpatialHours.lean#L54) and [the theorem](../ThreeBody/SpatialHours.lean#L59). In the [size estimate](../ThreeBody/SpatialHorizonFloor.lean#L43), the angular momentum component must be nonzero. In the [local cubic bound](../ThreeBody/SpaceMeterCubic.lean#L52), only the positive lower bound at that instant is required. The [numerical evaluation](../checks/README.md#bounding-the-second-clock) uses the same units and axes as the seven-pass test.
 
+## Checking the position budget
+
+Read [the guarantee](../ThreeBody/SpatialFiniteAnswer.lean#L61) together with [the meaning of a successful answer](../ThreeBody/SpatialFiniteAnswer.lean#L43). [The work bound](../ThreeBody/SpatialTotalTerms.lean#L49) counts the coefficients for both ends of every candidate interval. The [test on one example](../checks/README.md#evaluating-the-position-budget) evaluates the formulas separately from Lean.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

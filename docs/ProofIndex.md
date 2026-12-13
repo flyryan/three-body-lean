@@ -429,9 +429,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | How much physical time passes? | [Local estimate](../ThreeBody/SpaceMeterCubic.lean#L52) · [Both sides](../ThreeBody/SpaceMeterInverse.lean#L55) · [Long interval](../ThreeBody/SpaceMeterLong.lean#L38) |
 | How far can we have to go in the second clock? | [Explicit upper bound](../ThreeBody/SpatialHours.lean#L25) · [Initial data only](../ThreeBody/SpatialHours.lean#L59) |
 
+## 34. A position budget from the starting data
+
+[The guarantee](Plan.md) · [All audited steps](AuditPlan.md) · [Numerical check](../checks/README.md#evaluating-the-position-budget)
+
+| Question | Lean proof |
+| --- | --- |
+| What determines the number of steps and the precision? | [Budget](../ThreeBody/SpatialInitialBudget.lean#L26) · [Sufficient precision](../ThreeBody/SpatialAllowance.lean#L48) · [Initial conditions](../ThreeBody/SpatialInitialBudget.lean#L64) |
+| Could a rounded reading give an ambiguous result at every trial? | [Overlapping intervals](../ThreeBody/SpatialMesh.lean#L30) · [Strict margins](../ThreeBody/SpatialDecisive.lean#L21) |
+| Which position does the answer approximate? | [Any successful reading](../ThreeBody/SpatialFiniteAnswer.lean#L28) · [Guaranteed success](../ThreeBody/SpatialFiniteAnswer.lean#L61) |
+| How many complete series terms suffice? | [Counting both endpoints](../ThreeBody/SpatialTotalTerms.lean#L49) |
+| Does the proof apply to the seven-pass input? | [Nonzero velocity multipliers](../ThreeBody/SpatialSevenForecast.lean#L44) · [Original velocities at time 12](../ThreeBody/SpatialSevenForecast.lean#L53) |
+
 ## Complete axiom audit
 
-These 5342 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5390 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -451,3 +463,4 @@ These 5342 declarations are grouped by their role in the proofs. The [verificati
 * [An executable search for the requested time](AuditSearch.md)
 * [Following a flight with many short series](AuditSteps.md)
 * [A bound on the auxiliary clock from initial positions and velocities](AuditHorizon.md)
+* [A position search with a budget fixed by the starting data](AuditPlan.md)

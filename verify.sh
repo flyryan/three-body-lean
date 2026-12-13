@@ -38,6 +38,7 @@ reports="$(awk 'BEGIN {
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
   smaller["Probes.read_eq"] = "propext, Quot.sound"
+  smaller["Space.Horizon.cost_le"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

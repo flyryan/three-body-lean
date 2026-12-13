@@ -80,7 +80,7 @@ D<1,\qquad 2D<h_A,\qquad 32D<\varepsilon h_A^3.
 
 [Passing the test](../ThreeBody/SpatialRoute.lean#L69) certifies the positions reconstructed from the left endpoint to within $`\varepsilon`$. [Restore the center of mass](../ThreeBody/SpatialAdaptive.lean#L73) at the requested time. There is no division by the rate of the clock, which vanishes when two bodies collide.
 
-For every time inside the flight, [a fixed choice of these two final steps works](../ThreeBody/SpatialAdaptive.lean#L29) for all sufficiently accurate endpoint calculations. If a test passes, [the time is inside the flight](../ThreeBody/SpatialAdaptive.lean#L86). With nonzero angular momentum we can also [bound how far to travel in the auxiliary clock](Horizon.md) before running the calculation.
+For every time inside the flight, [a fixed choice of these two final steps works](../ThreeBody/SpatialAdaptive.lean#L29) for all sufficiently accurate endpoint calculations. If a test passes, [the time is inside the flight](../ThreeBody/SpatialAdaptive.lean#L86). With nonzero angular momentum we can also [bound how far to travel in the auxiliary clock](Horizon.md) and [how many terms to allow for a position forecast](Plan.md) before running the calculation.
 
 ## Tests on actual motions
 

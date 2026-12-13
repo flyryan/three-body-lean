@@ -8,6 +8,8 @@ A close pair can make a calculation take much longer. Near a collision the solve
 
 Angular momentum here measures the net rotation of the three masses about their common center of mass. Two bodies can collide even when it is nonzero. All three cannot meet.
 
+Once we have this time bound, we can [count how many series terms suffice](Plan.md) for a position forecast at a given accuracy.
+
 ## A severe test
 
 Consider the [three-dimensional example with seven close passes](Seven.md). The masses are 3, 4 and 5. The requested time is 12. The system has very little angular momentum. A [calculation from the starting values](../checks/series/horizon.py) gives these rounded numbers.

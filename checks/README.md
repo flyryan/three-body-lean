@@ -145,6 +145,10 @@ Run `python checks/series/horizon.py` to [evaluate the time estimate](../docs/Ho
 
 The upper bound on the auxiliary time is about $`5.42\times10^{4674}`$ for a physical time of 12. This calculation does not read the recorded encounters or run the orbit.
 
+## Evaluating the position budget
+
+Run `python checks/series/plan.py` to evaluate the [position budget](../docs/Plan.md) for time 12 and a tolerance of one millionth of a distance unit. The script uses 20,000 and 32,000 bits of working precision. Both runs must produce the same integer limits, including a 4,682-digit step count and 19,617 bits of state accuracy. It checks the margins and compares a formula for the sum of the term counts with 268 small sums calculated directly. The script stops after evaluating the bounds.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

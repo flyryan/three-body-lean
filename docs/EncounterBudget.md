@@ -6,6 +6,8 @@ Suppose a calculation has to find every close pass during twelve units of time. 
 
 **For one proposed method, Lean checks the arithmetic and the search rule.** Applying that guarantee to the actual motions still requires a separate proof of the numerical bounds over the [22 input intervals](Seven.md#independent-changes-to-the-inputs). The proposal uses one calculation for the whole range to justify the budget for subsequent runs at individual inputs.
 
+There is a [separate guarantee for a single position forecast](Plan.md) when angular momentum is nonzero. It needs no information from the trajectory. Finding all close passes requires checking the whole interval between the start and the forecast time.
+
 ## What the numbers mean
 
 A target of 40 bits asks for time and distance intervals narrower than a trillionth of a unit. In the proposed method, the solver changes the clock so it can take short steps in physical time near a close encounter. It divides the new time interval into 864 equal parts. Each part is called a *cell*.

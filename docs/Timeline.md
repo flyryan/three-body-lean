@@ -49,6 +49,8 @@ I used Lean to check how [rounding errors accumulate](Steps.md) as the center mo
 
 I used the starting positions and velocities to [bound how much time passes on the solver’s clock](Horizon.md) when angular momentum is nonzero. The estimate covers collisions of any pair. I evaluated it on the seven-pass example to see whether it gives a useful forecast of the work.
 
+I then [bounded the number of series terms](Plan.md) for a single position forecast from the same starting data. For the seven-pass input the step limit has 4,682 digits.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
