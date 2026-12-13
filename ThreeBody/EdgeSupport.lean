@@ -42,17 +42,19 @@ namespace Approach
 variable [L.NeBot] (D : Approach M h Q T s L) [ProperSpace E]
 include D
 
-theorem supported (hf : M.Represents F) (hs : Hill.positive s) :
-    ∃ (u : ℝ → State E) (R : ℝ → Form),
+theorem supported_joint (hf : M.Represents F) (hs : Hill.positive s) :
+    ∃ (u : ℝ → State E) (z : ℝ → Bundle E),
+      z 0 = origin Q ∧ OpenFlow (joint M F) safe T z ∧
+      EqOn u (fun t => (z t).1) (Ico 0 T) ∧
       u 0 = (Q,0) ∧ distances (u T).1 = s ∧ FlowPiece (field M) regular T u ∧
-      Brake.Support F.frame T (columns F u) R ∧ Brake.Rest (columns F u) ∧
+      Brake.Support F.frame T (columns F u) (fun t => decodeR (z t).2) ∧ Brake.Rest (columns F u) ∧
       (columns F u).h F.frame 0 = -h := by
   obtain ⟨z,hz,H,hl⟩ := D.joint_limit hf
   obtain ⟨u,hu,hw,he⟩ := D.extend_ordinary hf hz H hs
   have h0 : u 0 = (Q,0) := (hu (left_mem_Ico.mpr D.positive)).trans (congrArg Prod.fst hz)
   have hr : Brake.Rest (columns F u) := by
     simp [Brake.Rest,columns,massColumns,h0,Gaps.project,Gaps.x,Gaps.y,leftGap,rightGap]
-  refine ⟨u,fun t => decodeR (z t).2,h0,he,hw,?_,hr,?_⟩
+  refine ⟨u,z,hz,H,hu,h0,he,hw,?_,hr,?_⟩
   · refine ⟨D.positive,fun _ ht => columns_flow hf hw ht,
       fun t ht => regular_columns F (hw t ht).1,?_,?_,?_,?_⟩
     · intro t ht
@@ -66,6 +68,14 @@ theorem supported (hf : M.Represents F) (hs : Hill.positive s) :
     exact fun t ht x y => (D.comparison_bounds hf ht.1 (hl t ht) ht.2 x y).1
   rw [hr.binding,← D.ordinary_start.2,M.binding_eq hf Q]
   simp only [columns,massColumns,h0]
+
+theorem supported (hf : M.Represents F) (hs : Hill.positive s) :
+    ∃ (u : ℝ → State E) (R : ℝ → Form),
+      u 0 = (Q,0) ∧ distances (u T).1 = s ∧ FlowPiece (field M) regular T u ∧
+      Brake.Support F.frame T (columns F u) R ∧ Brake.Rest (columns F u) ∧
+      (columns F u).h F.frame 0 = -h := by
+  obtain ⟨u,z,_,_,_,h₀,he,hw,hg,hr,hE⟩ := D.supported_joint hf hs
+  exact ⟨u,_,h₀,he,hw,hg,hr,hE⟩
 
 end Approach
 

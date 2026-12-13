@@ -59,9 +59,9 @@ To recover the starting configuration, compare two limiting falls ending at the 
 
 ## Can we tell by size alone?
 
-Choose any lineup with three positive distances. Keep their proportions fixed and vary the overall size. [Every such direction reaches its boundary curve](../ThreeBody/LineWindow.lean#L54). Normalize the distances so $`U=h`$ at size 1.
+Yes, once the order and gap ratio are fixed. Measure the middle body’s position as a fraction of the span between the outer two. [The comparison theorem](../ThreeBody/LineSpacing.lean#L66) shows that increasing this fraction at the flat start strictly increases it at the limiting arrival. Each direction meets its curve [exactly once](../ThreeBody/OneCutoff.lean#L26).
 
-Lean gives [a first and a last boundary size](../ThreeBody/LineWindow.lean#L26), $`0<a\le b<1`$. Every size below $`a`$ has exactly one release. Sizes above $`b`$ cannot even be approximated. Both endpoints are limits. The [single-cutoff statement](../ThreeBody/LineWindow.lean#L69) currently assumes that this direction meets the curve only once. A simple curve can bend back across a ray, so the topological result alone leaves that assumption open.
+That intersection gives the [size cutoff](OneCutoff.md). All smaller positive sizes are attainable, the cutoff itself is a limit and every larger size lies outside the closure. The theorem allows three different masses.
 
 ## Relation to the literature
 

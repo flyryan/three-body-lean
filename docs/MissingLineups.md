@@ -6,7 +6,7 @@ Three equal masses are in a row. The gaps are both 0.9999. The total energy is c
 
 **No triangle released from rest at this energy can give this spacing at its first lineup.** Changing the velocities at the lineup cannot help. Even a sequence of such falls with final distances tending to these values is impossible.
 
-Moeckel, Montgomery and Venturelli described numerical evidence of a missing region in their [Remark on the Range](https://arxiv.org/pdf/1109.1089#page=2). Lean checks an explicit region that every release misses. It applies to all positive masses. The bound can be conservative. A [separate proof identifies the boundary](LineupBoundary.md) using the limiting motions from flat starts.
+Moeckel, Montgomery and Venturelli described numerical evidence of a missing region in their [Remark on the Range](https://arxiv.org/pdf/1109.1089#page=2). Lean checks an explicit region that every release misses. It applies to all positive masses. The bound can be conservative. The [exact cutoff](OneCutoff.md) is where the ray for the chosen proportions meets one of the [three boundary curves](LineupBoundary.md).
 
 ## The test
 
@@ -28,7 +28,7 @@ The same inequality holds at every limit of attainable first lineups where the t
 
 ### Reading the rule as a size limit
 
-Choose any order of the bodies and any ratio of the two gaps. Scale the lineup until $`U=h`$. Call that size 100%. At this size the kinetic energy would have to be zero. Now multiply **every** length by $`r`$, leaving the ratios alone. Since $`U`$ becomes $`h/r`$, the [largest allowed fraction](../ThreeBody/UniformExclusion.lean#L36) satisfies
+Choose any order of the bodies and any ratio of the two gaps. Scale the lineup until $`U=h`$. Call that size 100%. At this size the kinetic energy would have to be zero. Now multiply **every** length by $`r`$, leaving the ratios alone. Since $`U`$ becomes $`h/r`$, every attainable fraction and its limits [satisfy this bound](../ThreeBody/UniformExclusion.lean#L36)
 
 ```math
 r\le \frac{1}{\sqrt{1+p^3/96}}.

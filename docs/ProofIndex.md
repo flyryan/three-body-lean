@@ -290,9 +290,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Which records are on the boundary? | [Relative frontier](../ThreeBody/ClosedLineups.lean#L53) · [Three arcs](../ThreeBody/BoundaryArcs.lean#L56) · [Disjointness](../ThreeBody/BoundaryArcs.lean#L72) · [Middle label](../ThreeBody/BoundaryArcs.lean#L79) |
 | Can a particular ratio of lengths occur? | [First missing size](../ThreeBody/LineRadius.lean#L47) · [Bounds](../ThreeBody/LineWindow.lean#L26) · [Every direction](../ThreeBody/LineWindow.lean#L54) |
 
+## 24. One size cutoff for each lineup
+
+[Statement and calculation](OneCutoff.md) · [The three curves](LineupBoundary.md) · [Full declaration list](AuditBoundary.md)
+
+| Question | Lean proof |
+|---|---|
+| What happens at the limiting time? | [Maximal joint solution](../ThreeBody/EdgeSupport.lean#L45) · [Divergence of the trace](../ThreeBody/TracePole.lean#L40) |
+| Does the reduction follow from gravity for arbitrary positive masses? | [Fixed axis](../ThreeBody/FallAxis.lean#L82) · [Forces](../ThreeBody/FallForce.lean#L37) · [Energy](../ThreeBody/FallMetric.lean#L82) · [Full reduction](../ThreeBody/FallFocus.lean#L51) |
+| Which fall moves through a matched ratio faster? | [Nonintersection](../ThreeBody/MarkedFall.lean#L61) · [Speed order](../ThreeBody/RaySpeed.lean#L51) |
+| How is a tie ruled out at the endpoint? | [Factorization](../ThreeBody/RayIdentity.lean#L20) · [First comparison](../ThreeBody/RayLead.lean#L61) · [Second comparison](../ThreeBody/RayCompare.lean#L39) · [Final order](../ThreeBody/FocusOrder.lean#L26) |
+| What if a different body is in the middle? | [All permutations](../ThreeBody/LineSpacing.lean#L66) · [One intersection](../ThreeBody/OneCutoff.lean#L26) |
+| Which sizes work? | [Exact cutoff](../ThreeBody/OneCutoff.lean#L56) · [Unique release below it](../ThreeBody/OneCutoff.lean#L74) |
+
 ## Complete axiom audit
 
-These 1965 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 2130 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)

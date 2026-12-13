@@ -107,6 +107,12 @@ The [frontier](../ThreeBody/ClosedLineups.lean#L53) uses the plane of collinear 
 
 Check [how the comparison form is obtained](../ThreeBody/EdgeSupport.lean#L45) before reading the [two-fall comparison](../ThreeBody/SupportClock.lean#L42). [The disk theorem](../ThreeBody/DiskBoundary.lean#L62) identifies the image and its entire frontier. The [three-arc theorem](../ThreeBody/BoundaryArcs.lean#L56) fixes the labels. The [numerical example](LineupBoundary.md#why-the-time-matters) uses an interval implementation of a transverse equation in a different set of coordinates.
 
+## Checking the single cutoff
+
+Read [the statement](../ThreeBody/OneCutoff.lean#L56) and [the physical hypotheses](../ThreeBody/MarkedFall.lean). The proof needs the [maximal joint motion](../ThreeBody/EdgeSupport.lean#L45). [The trace diverges](../ThreeBody/TracePole.lean#L40) at its last instant. A shorter interval could satisfy the support inequalities without reaching that instant.
+
+[The Newtonian reduction](../ThreeBody/FallFocus.lean#L51) supplies each assumption in [the scalar comparison](../ThreeBody/RayTrack.lean). Check the sign of [the factored expression](../ThreeBody/RayIdentity.lean#L20) and the [strict inequality at the last instant](../ThreeBody/RayCompare.lean#L39). The [spacing comparison](../ThreeBody/LineSpacing.lean#L66) applies to all three choices of middle label. The [worked example](OneCutoff.md#an-example-with-equal-masses) separates the exact theorem from the estimated cutoff.
+
 ## Checking the expanding triangle
 
 Compare the [starting values](../ThreeBody/GrowingExample.lean#L21) with [the theorem](../ThreeBody/GrowingMotion.lean#L66). Check that [strict growth](../ThreeBody/GrowingMotion.lean#L37) covers each entire interval, including the final instant. Inspect the [acceleration estimate](../ThreeBody/GrowingTube.lean#L65) and [the proof of the lower time bound](../ThreeBody/GrowingOrder.lean#L58). For a separate numerical check, run `python3 checks/verify_expanding.py`. The [step sizes and results](MovingLineup.md#numerical-check) are independent of the proof.
