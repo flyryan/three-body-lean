@@ -2,15 +2,17 @@
 
 [Starting data and results](ResearchMap.md#4-what-happens-after-repeated-close-encounters) · [Proof index](ProofIndex.md) · [Run the checks](Verification.md)
 
-**The reported calculations found seven passes. Lean checks the numbers and proves a rule for counting every pass if the required bounds hold. The solver still has to establish those bounds for the actual trajectories.**
+**The Lean program checked the motion through time 12 on the original starting data.** A [separate calculation](Twelve.md#how-we-checked-the-seven-passes) found seven disjoint visits below a distance of 0.6, each containing one minimum. The [proof of the position and velocity test](../ThreeBody/SpaceNewtonTwelve.lean#L84) covers the entire interval. It takes a separate argument to count the visits.
 
-For the original input, [Lean proves the automatic program will return all three positions](Cartesian.md#the-seven-pass-input) at time 12 to within one millionth of a distance unit. We have only run that program for very short times. A separate search has a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
+![Curves of distance against time for all three pairs with the seven minima marked.](data/seven-passes.svg)
+
+For the original input, [Lean proves the automatic program will return all three positions](Cartesian.md#the-seven-pass-input) at time 12 to within one millionth of a distance unit. The automatic series program has been tested at short times. The [full calculation](Twelve.md) uses Newton’s equations in physical time and checks a proposed sequence of polynomials. A separate search has a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
 
 ## The experiment
 
 Three masses of 3, 4 and 5 start at the [listed positions and velocities](ResearchMap.md#4-what-happens-after-repeated-close-encounters), with $`G=1`$. Count local minima of a pair’s separation strictly below $`0.6`$ during the open interval $`0<t<12`$. Multiply all three initial velocities by the same number $`\lambda`$ between $`-2`$ and $`2`$. With $`\lambda=1`$ the original velocities are unchanged.
 
-The calculations use two different ways to express their results.
+For comparison with the new calculation, the repository includes two kinds of numerical data.
 
 * Two runs for $`\lambda=1`$ used 72 and 144 time steps. Each reports a lower and an upper bound for the time and distance of each pass.
 * A separate calculation over the whole range of multipliers produced fourteen polynomials, one for each time and distance. Each comes with a stated error radius. Preparing the formulas required integrating a family of trajectories.

@@ -580,9 +580,20 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can this succeed when the quadratic test stops? | [Exact comparison](../ThreeBody/SpatialEndpointLine.lean#L63) |
 | Does a tiny displacement matter? | [Equilateral](../ThreeBody/SpatialEndpointTilt.lean#L24) · [Displaced](../ThreeBody/SpatialEndpointTilt.lean#L29) |
 
+## 47. Position and velocity through time 12
+
+[Explanation and graph](Twelve.md) · [All audited steps](AuditTwelve.md) · [Run the checker](../checks/README.md#following-the-orbit-to-time-12)
+
+| Question | Proof |
+| --- | --- |
+| What bounds the error in the forces? | [Sensitivity](../ThreeBody/SpaceNewtonForces.lean#L45) · [Polynomial test](../ThreeBody/SpaceNewtonPairs.lean#L72) |
+| Are the large integer products exact? | [Coefficient recovery](../ThreeBody/SpaceNewtonMultiply.lean#L63) |
+| Are the errors controlled at every time? | [Within a step](../ThreeBody/SpaceNewtonTube.lean#L78) · [Step check](../ThreeBody/SpaceNewtonVerify.lean#L61) · [All steps](../ThreeBody/SpaceNewtonProblem.lean#L53) |
+| What fixes the starting data, final time and tolerances? | [General theorem](../ThreeBody/SpaceNewtonTwelve.lean#L71) · [Original spatial example](../ThreeBody/SpaceNewtonTwelve.lean#L84) |
+
 ## Complete axiom audit
 
-These 7307 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7423 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -616,3 +627,4 @@ These 7307 declarations are grouped by their role in the proofs. The [verificati
 * [The earliest possible triple collision at negative energy](AuditRadialTime.md)
 * [Taking longer steps through contact from ordinary inputs](AuditPassage.md)
 * [An exact decision at the negative-energy deadline](AuditEndpoints.md)
+* [A Newtonian position and velocity check through physical time 12](AuditTwelve.md)

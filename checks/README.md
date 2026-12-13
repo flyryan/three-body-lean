@@ -219,6 +219,44 @@ python checks/series/crossing.py .local/crossing.txt
 
 Expect seven queries, 63 position coordinates and 75 negative checks. The arguments select the pair, direction of travel, two half steps of preparation, a mesh with $`2^{96}`$ subdivisions, 388 bits and a tolerance of $`2\times10^{-24}`$.
 
+## Following the orbit to time 12
+
+The [time-12 run](../docs/Twelve.md) checks the motion between samples. Use the Python environment above with `python-flint==0.9.0` and a completed Lean build. Allow a few minutes and about 50 MB for the generated file. Timing varies by computer.
+
+```sh
+mkdir -p .local
+python checks/series/newton_witness.py --adaptive --out .local/seven.wtn
+lake env lean --run RunTwelve.lean .local/seven.wtn > .local/twelve.txt
+lake env lean --run RunTwelve.lean challenge .local/seven.wtn
+python checks/series/newton_disks.py .local/seven.wtn .local/twelve.txt > .local/minima.txt
+cat .local/minima.txt
+```
+
+The generator uses 432 bits and maximum degree 144 by default. The [checker](../RunTwelve.lean) fixes the physical problem independently. Expect 478 accepted steps and final time exactly 12. The first line reports the step count, time, final position and velocity error limits and the number of stored coefficients for the first coordinate of body A. The second line gives the smallest guaranteed separation and largest position and velocity error limits. Then come three position vectors and three velocity vectors. Read the numbers as fractions.
+
+For comparison, our run gave these SHA-256 digests with Unix line endings.
+
+| File | SHA-256 |
+| --- | --- |
+| `seven.wtn` | `378dec3ffa6e9e3a46cfac7f8b3c31eb93b42265c1444aa2aaf0bd4d11fb1ce3` |
+| `twelve.txt` | `b04e5880d7bfca4f383f4e83c90090849f19bb8b754aa8553dafc4c85b1714a9` |
+
+The generator uses floating point to choose candidate step lengths. Another machine may choose different steps. The acceptance test checks the actual numbers submitted. Matching a digest is not a condition for acceptance.
+
+`challenge` accepts the first two steps and rejects ten changes to the input, including a wrong starting velocity, a wrong force, a wrong step length and an omitted step. The [independent interval calculation](series/newton_disks.py) starts from the positions alone on each step and reconstructs the forces. Expect 9,560 conservation checks, 18 tests of altered answers and 21 events. The events consist of seven entries below 0.6, seven minima and seven exits. The script compares all fourteen measurements with the predicted intervals and the 28 stored bounds. To draw the [figure](../docs/data/seven-passes.svg), run the following command.
+
+```sh
+python checks/series/newton_plot.py .local/seven.wtn .local/minima.txt > .local/seven-passes.svg
+```
+
+For a tighter test, use 544 bits and maximum degree 192. The independent calculation below also increases its working precision.
+
+```sh
+python checks/series/newton_witness.py --adaptive --bits 544 --degree 192 --out .local/precise.wtn
+lake env lean --run RunTwelve.lean .local/precise.wtn > .local/precise.txt
+python checks/series/newton_disks.py .local/precise.wtn .local/precise.txt --bits 768
+```
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.

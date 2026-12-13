@@ -248,6 +248,8 @@ For a changing triangle, [start with the shape test](ShapeRate.md). Check the [c
 
 ## Checking the seven-pass calculation
 
+For the original input, [start with the actual run](../checks/README.md#following-the-orbit-to-time-12). Inspect the [step test](../ThreeBody/SpaceNewtonPanel.lean#L52), [continuous enclosure](../ThreeBody/SpaceNewtonVerify.lean#L61), [whole interval](../ThreeBody/SpaceNewtonProblem.lean#L53) and [fixed starting data and error limits](../ThreeBody/SpaceNewtonTwelve.lean#L84). The kernel checks the theorem about every accepted file. The large file itself is tested by running the Lean program. The [second numerical check](Twelve.md#how-we-checked-the-seven-passes) only uses the position polynomials to recover the motion.
+
 Read [the calculation and its limits](Seven.md). The following modules check the data and a conditional counting argument.
 
 | Subject | Sources |

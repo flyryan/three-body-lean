@@ -24,7 +24,7 @@ Take [these three masses, positions and velocities](../ThreeBody/SpatialSevenPro
 
 The [more general proof](../ThreeBody/SpatialSevenProgram.lean#L52) allows any nonzero rational multiplier on all three starting velocities, any rational time and any positive rational tolerance. Changing the velocities can change the number of close passes. Neither conclusion depends on that count.
 
-This tells us a calculation will finish. We have not run the automatic program all the way to time 12. The [budget for a different search](Plan.md#what-happens-on-the-seven-pass-input) illustrates the scale of the difficulty.
+We ran [a separate Newtonian check](Twelve.md) all the way to time 12. It confirms the final positions and velocities. The automatic series calculation has so far been tested on shorter times. The [budget for a different search](Plan.md#what-happens-on-the-seven-pass-input) illustrates the scale of the difficulty.
 
 ## What changed between input and output?
 
