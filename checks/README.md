@@ -142,6 +142,38 @@ python checks/series/radial_time.py
 
 Expect **281 radial Kepler arcs** with inward, stationary and outward starting velocities. A deliberate time shift of $`10^{-70}`$ must fail each comparison. The script also checks two starts with the same time estimate and different outcomes, 512 starts with a nonradial component, and four perturbations as small as $`10^{-40}`$. It uses exact fractions for the sample data and 512-bit interval arithmetic for the comparisons.
 
+## Testing the collapse time
+
+For [the two examples on a line](../docs/RadialTime.md#same-time-estimate-different-outcomes), supply just the 22 numbers describing the starting state. They are the three masses, the gravity constant, the three position vectors and then the three velocity vectors. Write fractions as `numerator/denominator`. Omit the time and tolerance.
+
+```sh
+mkdir -p .local
+cat > .local/endpoints.txt <<'EOF'
+1 1 1 429/311 -1 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+1 1 1 429/311 3/7 0 0 -8/7 0 0 5/7 0 0 -13/7 0 0 2/7 0 0 11/7 0 0
+EOF
+lake env lean --run RunPositions.lean .local/endpoints.txt radial
+```
+
+Expect the following output.
+
+```text
+query 1 velocity true central true endpoint collapse
+query 2 velocity false central false endpoint continues
+```
+
+`velocity` tests uniform scaling relative to the center of mass. `central` checks the gravitational accelerations. The endpoint refers to [the calculated time](../docs/RadialTime.md#computing-the-time) for this start. `continues` leaves open any collapse after that time. `nonnegative` means this negative-energy theorem does not apply.
+
+For a larger comparison, the [reference program](series/endpoint.py) groups square roots whose ratios are rational and compares differences of the accelerations. It uses outward rational bounds for the energy. The cases include all six labelings of a collinear configuration with masses 1, 8 and 32, translated and moving triangles, and small perturbations around exact equality.
+
+```sh
+python checks/series/endpoint.py > .local/endpoints-all.txt
+lake env lean --run RunPositions.lean .local/endpoints-all.txt radial > .local/endpoints.out
+python checks/series/endpoint.py .local/endpoints.out
+```
+
+Expect 488 records. Of those, 58 give `collapse`, 246 give `continues` and 184 have nonnegative energy. The [two line examples](../ThreeBody/SpatialEndpointTwins.lean#L39) and the [displaced triangle](../ThreeBody/SpatialEndpointTilt.lean#L29) also have direct Lean proofs.
+
 ## Reconstructing a collision
 
 The [six test inputs](../docs/Impact.md) include all three choices of a colliding pair. Each starts at a time when the three bodies are still apart, either before or after contact. Run the commands from the root after building the project.

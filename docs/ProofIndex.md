@@ -568,9 +568,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What ties the answer to the physical time? | [Clock bracket](../ThreeBody/SpaceLocalClock.lean#L83) · [Search](../ThreeBody/SpaceLocalTrace.lean#L88) · [Physical error](../ThreeBody/SpaceLocalCartesian.lean#L66) |
 | Are the bodies apart on opposite sides of a real collision? | [Separation](../ThreeBody/SpaceLocalClear.lean#L53) · [Crossing](../ThreeBody/SpaceLocalCrossing.lean#L62) |
 
+## 46. Deciding collapse at the estimated time
+
+[Explanation](RadialTime.md#testing-rational-inputs) · [All audited steps](AuditEndpoints.md) · [Run the test](../checks/README.md#testing-the-collapse-time)
+
+| Question | Proof |
+| --- | --- |
+| Can the acceleration test handle irrational distances? | [Components](../ThreeBody/SpatialForceRadicals.lean#L31) · [Force test](../ThreeBody/SpatialCentralCheck.lean#L28) |
+| Do the two tests give exactly the physical criterion? | [Equivalence](../ThreeBody/SpatialRadialCheck.lean#L41) · [Verdicts](../ThreeBody/SpatialRadialVerdict.lean#L42) · [Whole interval](../ThreeBody/SpatialRadialVerdict.lean#L55) |
+| Can equal initial measurements give different outcomes? | [Common values](../ThreeBody/SpatialEndpointTwins.lean#L17) · [Different flights](../ThreeBody/SpatialEndpointTwins.lean#L39) |
+| Can this succeed when the quadratic test stops? | [Exact comparison](../ThreeBody/SpatialEndpointLine.lean#L63) |
+| Does a tiny displacement matter? | [Equilateral](../ThreeBody/SpatialEndpointTilt.lean#L24) · [Displaced](../ThreeBody/SpatialEndpointTilt.lean#L29) |
+
 ## Complete axiom audit
 
-These 7269 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7307 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -603,3 +615,4 @@ These 7269 declarations are grouped by their role in the proofs. The [verificati
 * [One series table on both sides of a collision](AuditCrossing.md)
 * [The earliest possible triple collision at negative energy](AuditRadialTime.md)
 * [Taking longer steps through contact from ordinary inputs](AuditPassage.md)
+* [An exact decision at the negative-energy deadline](AuditEndpoints.md)

@@ -65,7 +65,7 @@ I added an [exact check on the requested time](Safety.md). It guaranteed 67 fore
 
 I checked [six starts near a collision](Impact.md), one on either side for each choice of pair. Lean proves that the starting positions and velocities determine the correct impact positions at the supplied time. [All six forecasts](Impact.md#returning-to-contact) returned positions within the requested distance of the known answers. I then [followed all six paths across contact](Passage.md) and checked where each body was as the pair separated. I also tested a [second method](Crossing.md#testing-the-round-trip) that reuses one set of tables.
 
-I worked out an [earliest possible time of collapse at negative energy](RadialTime.md) and checked exactly when the bodies reach it together. Two starting states on a line share the same time estimate. One collapses at that instant and the other continues.
+I worked out an [earliest possible time of collapse at negative energy](RadialTime.md) and checked exactly when the bodies reach it together. Two starting states on a line share the same time estimate. One collapses at that instant and the other continues. I checked [both conclusions in Lean](../ThreeBody/SpatialEndpointTwins.lean#L39) and added an [exact test for rational inputs](../checks/README.md#testing-the-collapse-time).
 
 ## Lean proofs
 

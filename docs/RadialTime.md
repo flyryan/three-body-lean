@@ -25,7 +25,7 @@ Take [three unit masses at rest on a line](Safety.md#an-example-at-the-boundary)
 D=\frac{\pi}{2\sqrt{2}}=1.1107207345\ldots
 ```
 
-Both scaling tests pass. Time 1 lies safely inside the motion. At time $`D`$ the three bodies meet.
+Both scaling tests pass. [Lean proves](../ThreeBody/SpatialEndpointLine.lean#L63) that the motion runs from $`-D`$ to $`D`$ and contains every time from −1.11 to 1.11. The three bodies meet at both endpoints. The [numerical bounds on the time](../ThreeBody/SpatialEndpointLine.lean#L52) are also proved in Lean.
 
 ## Same time estimate, different outcomes
 
@@ -39,7 +39,25 @@ Here are two sets of data for three unit masses on a line. For both, set the gra
 
 The center of mass is at rest at zero. Both have zero angular momentum, moment of inertia 2, zero initial rate of change of that moment and energy −2145/622. They therefore give the same time estimate, about 0.8458657127.
 
-In the second start the distances are changing at different rates even though the overall size is momentarily stationary. The first test fails. **Knowing the energy, angular momentum, size and rate of growth does not settle the boundary case.** The [calculation](../checks/series/radial_time.py) checks these inputs using fractions. The general theorem supplies the conclusion once the conditions are checked.
+In the second start the distances are changing at different rates even though the overall size is momentarily stationary. The first test fails. **Knowing the energy, angular momentum, size and rate of growth does not settle the boundary case.** Lean checks the [input values](../ThreeBody/SpatialEndpointInputs.lean), [common measurements](../ThreeBody/SpatialEndpointTwins.lean#L17), [zero angular momentum](../ThreeBody/SpatialEndpointTwins.lean#L36) and [different outcomes](../ThreeBody/SpatialEndpointTwins.lean#L39). The [independent calculation](../checks/series/radial_time.py) uses fractions.
+
+## Testing rational inputs
+
+For rational numbers, the [program](../checks/README.md#testing-the-collapse-time) decides whether a triple collision occurs at the time given by the formula. You can run this test without computing any part of the trajectory or rounding the time.
+
+* **`collapse`** means the three bodies meet at the estimated time. The [whole interval of motion](../ThreeBody/SpatialRadialVerdict.lean#L55) follows.
+* **`continues`** means the bodies have a well-defined motion beyond that time. The answer leaves later collapse open.
+* **`nonnegative`** means the energy is zero or positive. This formula requires negative energy.
+
+[Lean checks the meaning of all three answers](../ThreeBody/SpatialRadialVerdict.lean#L42). The velocity test reduces to [one rational equality](../ThreeBody/SpatialRadialCheck.lean#L13). To test the accelerations, the program compares [sums of square roots](../ThreeBody/SpatialForceRadicals.lean#L31) using exact signs. That lets it recognize equality even when the distances themselves are irrational.
+
+### A change in the fortieth decimal place
+
+Give the bodies masses 2, 3 and 5. Put them at $`(1,1,0)`$, $`(1,0,1)`$ and $`(0,1,1)`$. Give all three the velocity $`(3,-4,7)`$ and set the gravity constant to 1. The triangle is equilateral, with side length $`\sqrt2`$. [The test gives `collapse`](../ThreeBody/SpatialEndpointTilt.lean#L24).
+
+Move the first point to $`(1,1,10^{-40})`$ and leave every other number alone. The bodies still have zero angular momentum. Their velocities still pass the scaling test. The accelerations [now fail the test](../ThreeBody/SpatialEndpointTilt.lean#L29), and [the flight continues past its own estimated time](../ThreeBody/SpatialEndpointTilt.lean#L35). Each input has its own deadline. The two examples above on the line share one.
+
+This distinction depends on knowing the inputs exactly. A measurement too coarse to distinguish these triangles cannot determine which answer applies.
 
 ## Computing the time
 

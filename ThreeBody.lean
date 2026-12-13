@@ -64,3 +64,4 @@ public import ThreeBody.SpaceReadPrime
 public import ThreeBody.SpaceReadShort
 public import ThreeBody.SpatialRadialInterval
 public import ThreeBody.SpaceLocalCrossing
+public import ThreeBody.SpatialEndpointTilt

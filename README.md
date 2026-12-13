@@ -26,7 +26,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7269 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 7307 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -52,7 +52,7 @@ Lean checks the [change of coordinates in both directions](ThreeBody/RestoreFall
 
 **Lean checked** · [Starting data and examples](docs/StartingData.md) · [Assumptions at collisions](ThreeBody/TotalApproach.lean#L30)
 
-At **negative energy**, the [earliest-time test](docs/RadialTime.md#what-decides-the-answer) works for any three distinct positions, including a line. In the frame of the center of mass, every velocity must be the same multiple of its position, and every acceleration must be another common multiple. Both tests together decide collapse at the time given by the formula. [Two examples](docs/RadialTime.md#same-time-estimate-different-outcomes) have identical energy, angular momentum, size and growth rate but give different answers.
+At **negative energy**, the [earliest-time test](docs/RadialTime.md#what-decides-the-answer) works for any three distinct positions, including a line. In the frame of the center of mass, every velocity must be the same multiple of its position, and every acceleration must be another common multiple. Both tests together decide collapse at the time given by the formula. [Two examples](docs/RadialTime.md#same-time-estimate-different-outcomes) have identical energy, angular momentum, size and growth rate but give different answers. [Lean proves both outcomes](ThreeBody/SpatialEndpointTwins.lean#L39). With rational inputs you can [run the exact test](checks/README.md#testing-the-collapse-time). It detects [a change in the fortieth decimal place](docs/RadialTime.md#a-change-in-the-fortieth-decimal-place) in one triangle.
 
 For the question of **direct collapse** with no earlier lineup, start with an **equilateral triangle**. For direct collapse, every pair must move along the line between them, with all three sides changing by the same fraction per unit time. The rule works for any positive masses.
 
@@ -259,7 +259,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1264 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7269 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1274 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7307 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 

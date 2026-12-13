@@ -91,6 +91,8 @@ The [longer steps through contact](Passage.md) use a [polynomial test](../ThreeB
 
 The [negative-energy theorem](RadialTime.md) gives a lower time bound for all ordinary starts and classifies equality. Inspect the [physical statement](../ThreeBody/SpatialRadialInterval.lean#L74), [necessary conditions](../ThreeBody/SpatialRadialCentral.lean#L61) and [explicit motion](../ThreeBody/SpatialRadialEnd.lean#L50). The [independent script](../checks/series/radial_time.py) computes accelerations from the individual pair forces and checks a family of radial fall times.
 
+The [rational endpoint decision](../ThreeBody/SpatialRadialVerdict.lean#L42) compares signs of sums of radicals. [Two collinear starts](../ThreeBody/SpatialEndpointTwins.lean#L39) and [a displaced triangle](../ThreeBody/SpatialEndpointTilt.lean#L29) are direct kernel checks. The [separate program](../checks/series/endpoint.py) tests the printed results using relative accelerations.
+
 The [time test](Safety.md) checks a lower bound on the moment of inertia. Inspect the [threshold](../ThreeBody/SpatialQuadraticTest.lean#L72), its [exact implementation](../ThreeBody/SpatialExactWindow.lean#L60) and the [separate test cases](../checks/README.md#checking-a-time-before-running-the-forecast). In the equality cases it must leave the question open. A positive result certifies [the whole interval in the chosen direction](../ThreeBody/SpatialExactWindow.lean#L79).
 
 ## Checking error after a sequence of steps
