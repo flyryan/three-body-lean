@@ -23,6 +23,7 @@ expected="$(grep -c '^#print axioms ' Audit.lean)"
 test "$expected" -gt 0
 reports="$(awk 'BEGIN {
   smaller["Crossings.normal_reached"] = ""
+  smaller["Space.Steps.twenty_tight"] = ""
   smaller["Matching.glue"] = "Quot.sound"
   smaller["Seven.Cube.separation"] = "propext"
   smaller["Crossings.normal_unique"] = "propext"

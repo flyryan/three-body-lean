@@ -6,7 +6,7 @@
 
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
-That leaves a practical question. Can we tell from the start how long a reliable calculation will take? We can do that in [some cases](docs/EncounterBudget.md). We also have results about which starts lead to a particular outcome.
+The series can be slow. [Starting a new series at each step](docs/Steps.md) can cut the work dramatically. Lean bounds how much rounding error builds up each time. A practical estimate of how long a forecast will take from arbitrary starting data remains open.
 
 Place three bodies of known positive masses at the corners of a triangle. Fix the velocity of their center of mass and choose a future time for them to meet. **Exactly one set of starting velocities brings all three to the same point at that time without first lining up.** [Lean checks the proof](ThreeBody/PhysicalLaunch.lean#L22).
 
@@ -22,7 +22,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 5149 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 5244 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -159,6 +159,14 @@ The [test](ThreeBody/SpaceCertificate.lean#L50) checks that the time lies betwee
 
 [Three exact examples in Lean](ThreeBody/SpatialCaseProof.lean#L42) cover all three possible colliding pairs. An [executable Lean search](docs/Search.md) takes approximate coefficients and finds positions just before, at and just after each impact. It chose 64 terms for each of the nine queries and checked the answer with fractions. A [separate interval calculation](checks/README.md#checking-a-rational-forecast) supplied the coefficients. These are short tests. Far from the starting point, one series can require an enormous number of terms.
 
+### 11. Can we keep the errors under control if we restart the calculation?
+
+**Lean checked** · [Explanation and graph](docs/Steps.md) · [Error after each step](ThreeBody/SpaceTightChain.lean#L41) · [Positions at a chosen time](ThreeBody/SpatialAdaptive.lean#L73) · [Reproduce the calculation](checks/README.md#moving-the-center)
+
+A series can require more and more terms as the bodies travel. Starting a fresh series nearby helps, but each restart carries forward the rounding errors from the previous calculation. **We can set a limit on those errors in advance for any number of steps**, even if two bodies collide along the way.
+
+Take twenty equal steps on the auxiliary clock. To guarantee 80 bits of absolute accuracy in the state at the end, [one error test requires 135,687,317,688 terms](ThreeBody/SpaceTightCost.lean#L32) from the original center. Moving the center needs at most **1,820 terms** in total. Both calculations describe the same instant. The amount of ordinary time covered can be tiny. Finding the positions at a time you choose [takes another test](docs/Steps.md#getting-positions-at-a-given-physical-time).
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -188,7 +196,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 [Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. Three questions remain central.
 
 1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) proposes a finite description for each triangle across all nonnegative energies. It depends on exact equality tests that rounded data may never settle. Negative energies can also allow much longer histories before a collapse.
-2. **How much work will a reliable forecast take?** The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
+2. **How much work will a reliable forecast take?** We can [bound the error over a given number of steps](docs/Steps.md). We still need to know how many steps it will take to reach a time of our choosing. The [solver](docs/Motion.md) finds all seven close passes in a difficult example. The [Lean cost bound](docs/EncounterBudget.md) requires numerical bounds prepared separately. For an unfamiliar system we still need a practical estimate before the calculation starts.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
 The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
@@ -205,7 +213,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1018 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5149 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1038 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **5244 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -253,6 +261,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** A [series from ordinary starting data](docs/Series.md) gives the longest spatial flight. The [coefficient rule](ThreeBody/SpaceSeriesTerm.lean#L43) uses previously calculated terms. The [error test](ThreeBody/SpatialForecast.lean#L62) covers all physical times inside the flight, including a collision of any pair.
 * **Lean checked.** With the stated bounds on its inputs, the [rational search](docs/Search.md) finds an answer at a finite level exactly when the requested time lies inside the flight. The [record of a successful test](ThreeBody/SpaceSearchPacket.lean#L53) can be checked independently.
 * **Reproduced calculation.** In the [adaptive search](checks/README.md#checking-a-rational-forecast) all 12 times were found without reference intervals. The programs also checked 1,755 interpolation weights and rejected 72 deliberately spoiled tests.
+* **Lean checked.** [Moving the center repeatedly](docs/Steps.md) keeps the error below a chosen limit. The proof covers roundoff at the start and after every step, including steps across a collision.
+* **Reproduced calculation.** Two ways to compute the series [agree on 160 steps](checks/README.md#moving-the-center). In three trials from ordinary starts, the position bounds at step 10 include the exact two-body collision.
 * **Lean checked.** [Changing the center of the series](ThreeBody/SpatialRebase.lean#L41) leaves the physical time interval unchanged. In [three examples](ThreeBody/SpatialCaseProof.lean#L42), a series centered before impact recovers the exact state at impact.
 * **Reproduced calculation.** [Four test cases](checks/README.md#finding-positions-from-one-series) give 936 matching rational coefficients. A separate calculation checks positions at three times in each case.
 * **Reproduced calculation.** The [solver comparison](checks/research/verify_prediction.py) checks four examples, including the exact time of a two-body collision. All seven close passes in the spatial test agree with a separate calculation. [What the solver returns](docs/Motion.md)
@@ -531,7 +541,7 @@ I chose the questions and asked for checks. The models developed the arguments a
 
 ## Questions for independent review
 
-* **Series solution.** How does the [uniform width in the new clock](ThreeBody/SpaceExplicit.lean#L16) compare with existing bounds after allowing for the change of time? Can the [position test](docs/Series.md#4-check-the-error-at-a-physical-time) be made practical for long flights?
+* **Series solution.** How does the [uniform width in the new clock](ThreeBody/SpaceExplicit.lean#L16) compare with existing bounds after allowing for the change of time? Can the [repeated short steps](docs/Steps.md) reach useful physical times at an affordable cost?
 * **Two-body collisions.** Do the [physical conditions](ThreeBody/SpatialFlight.lean#L26) capture the intended continuation for labeled point masses? How does the [proof of maximality](docs/Spatial.md#4-compare-every-physical-motion) compare with classical formulations?
 
 * **Release from rest.** Does the [middle-body classification](docs/FirstMiddle.md) address the unequal-mass question in [Section 5.2](https://arxiv.org/pdf/2611.41774#page=20)? Are earlier proofs known for the open sets of counterexamples?

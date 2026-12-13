@@ -45,6 +45,8 @@ I used Lean to check [a series for that whole motion](Series.md), including a fi
 
 I also ran [the Lean search](Search.md) on rounded coefficients from those four examples. It found the twelve requested times without the reference intervals, including all three exact collisions.
 
+I used Lean to check how [rounding errors accumulate](Steps.md) as the center moves. Two numerical methods agreed on 160 steps. I checked the positions at three known collision times from ordinary starts.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

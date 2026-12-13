@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="554" viewBox="0 0 1030 554" role="img" aria-labelledby="title desc">
+<title id="title">Terms sufficient to bound the state error by two to the minus eightieth power</title>
+<desc id="desc">Over twenty equal half steps, the single series threshold rises from 83 to 135,687,317,688. The count from restarting each time rises from 90 to 1,820.</desc>
+<rect width="1030" height="554" rx="12" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="42" font-size="27" fill="#132941" text-anchor="start" font-weight="700">How many terms guarantee 80 bits of accuracy?</text>
+<text x="32" y="71" font-size="17" fill="#354660" text-anchor="start" font-weight="400">Each horizontal gridline marks a hundredfold increase in the term count.</text>
+<path d="M114 392 L741 392" stroke="#d7e0e6" />
+<text x="100" y="397" font-size="15" fill="#42536a" text-anchor="end" font-weight="400">100</text>
+<path d="M114 332 L741 332" stroke="#d7e0e6" />
+<text x="100" y="337" font-size="15" fill="#42536a" text-anchor="end" font-weight="400">10,000</text>
+<path d="M114 272 L741 272" stroke="#d7e0e6" />
+<text x="100" y="277" font-size="15" fill="#42536a" text-anchor="end" font-weight="400">1 million</text>
+<path d="M114 212 L741 212" stroke="#d7e0e6" />
+<text x="100" y="217" font-size="15" fill="#42536a" text-anchor="end" font-weight="400">100 million</text>
+<path d="M114 152 L741 152" stroke="#d7e0e6" />
+<text x="100" y="157" font-size="15" fill="#42536a" text-anchor="end" font-weight="400">10 billion</text>
+<path d="M114 92 L741 92" stroke="#d7e0e6" />
+<text x="100" y="97" font-size="15" fill="#42536a" text-anchor="end" font-weight="400">1 trillion</text>
+<path d="M114 122 L114 433" stroke="#d7e0e6" stroke-dasharray="3 5"/>
+<text x="114" y="457" font-size="15" fill="#405975" text-anchor="middle" font-weight="600">1</text>
+<path d="M246 122 L246 433" stroke="#d7e0e6" stroke-dasharray="3 5"/>
+<text x="246" y="457" font-size="15" fill="#405975" text-anchor="middle" font-weight="600">5</text>
+<path d="M411 122 L411 433" stroke="#d7e0e6" stroke-dasharray="3 5"/>
+<text x="411" y="457" font-size="15" fill="#405975" text-anchor="middle" font-weight="600">10</text>
+<path d="M576 122 L576 433" stroke="#d7e0e6" stroke-dasharray="3 5"/>
+<text x="576" y="457" font-size="15" fill="#405975" text-anchor="middle" font-weight="600">15</text>
+<path d="M741 122 L741 433" stroke="#d7e0e6" stroke-dasharray="3 5"/>
+<text x="741" y="457" font-size="15" fill="#405975" text-anchor="middle" font-weight="600">20</text>
+<path d="M114 433 L741 433" stroke="#d7e0e6" />
+<text x="429" y="487" font-size="17" fill="#374d66" text-anchor="middle" font-weight="600">Distance in half steps of the auxiliary clock</text>
+<polyline fill="none" points="114,394 147,380 180,365 213,350 246,336 279,321 312,307 345,292 378,278 411,263 444,249 477,234 510,220 543,205 576,191 609,176 642,162 675,147 708,133 741,118" stroke="#a33a17" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="394" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="147" cy="380" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="180" cy="365" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="213" cy="350" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="246" cy="336" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="279" cy="321" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="312" cy="307" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="345" cy="292" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="378" cy="278" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="411" cy="263" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="444" cy="249" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="477" cy="234" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="510" cy="220" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="543" cy="205" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="576" cy="191" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="609" cy="176" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="642" cy="162" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="675" cy="147" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="708" cy="133" r="3.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<circle cx="741" cy="118" r="5.6" fill="#a33a17" stroke="#fff" stroke-width="1.1"/>
+<text x="765" y="111" font-size="16" fill="#a33a17" text-anchor="start" font-weight="600">Keep the same center</text>
+<text x="765" y="139" font-size="24" fill="#a33a17" text-anchor="start" font-weight="700">135,687,317,688</text>
+<polyline fill="none" points="114,393 147,384 180,379 213,375 246,372 279,370 312,368 345,366 378,365 411,363 444,362 477,361 510,360 543,359 576,358 609,357 642,356 675,356 708,355 741,354" stroke="#007368" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="393" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="147" cy="384" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="180" cy="379" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="213" cy="375" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="246" cy="372" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="279" cy="370" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="312" cy="368" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="345" cy="366" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="378" cy="365" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="411" cy="363" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="444" cy="362" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="477" cy="361" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="510" cy="360" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="543" cy="359" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="576" cy="358" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="609" cy="357" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="642" cy="356" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="675" cy="356" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="708" cy="355" r="3.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<circle cx="741" cy="354" r="5.6" fill="#007368" stroke="#fff" stroke-width="1.1"/>
+<text x="765" y="347" font-size="16" fill="#007368" text-anchor="start" font-weight="600">Move the center</text>
+<text x="765" y="375" font-size="24" fill="#007368" text-anchor="start" font-weight="700">1,820</text>
+<text x="32" y="530" font-size="16" fill="#354660" text-anchor="start" font-weight="400">Both bounds apply to the same 26 numbers at the same instant. The cost of calculating a term can vary.</text>
+</g>
+</svg>

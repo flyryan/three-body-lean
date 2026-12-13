@@ -405,9 +405,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What is the exact range of successful queries? | [Longest flight](../ThreeBody/SpatialPacket.lean#L68) · [Returned answer](../ThreeBody/SpatialPacket.lean#L74) |
 | Do the executable interpolation weights agree with the definition? | [Single weight](../ThreeBody/SpaceWeight.lean#L33) · [Whole table](../ThreeBody/SpaceWeight.lean#L44) |
 
+## 32. Moving the center
+
+[Error and cost](Steps.md) · [All audited steps](AuditSteps.md) · [Reproduce the calculations](../checks/README.md#moving-the-center)
+
+| Question | Lean declarations |
+| --- | --- |
+| What counts as a rounded calculation? | [Finite step](../ThreeBody/SpatialSmall.lean#L46) · [Initial and local errors](../ThreeBody/SpatialChain.lean#L32) |
+| Can the next step start from a rounded state? | [Correction](../ThreeBody/SpatialShrink.lean#L52) · [Bounded solution](../ThreeBody/SpatialBallFlow.lean#L26) · [Effect on the error](../ThreeBody/SpaceTightNorm.lean#L58) |
+| How does the error grow? | [Polynomial variation](../ThreeBody/SpaceFieldLip.lean#L42) · [One step](../ThreeBody/SpaceTightLocal.lean#L16) · [All steps](../ThreeBody/SpaceTightChain.lean#L41) |
+| Does the comparison use the same instant? | [Clock equality](../ThreeBody/SpatialCost.lean#L25) · [Geometric threshold](../ThreeBody/SpaceTightCost.lean#L32) · [Both budgets](../ThreeBody/SpaceTightCost.lean#L51) |
+| Can this recover physical positions? | [Two endpoint tests](../ThreeBody/SpatialBracket.lean#L23) · [Rounded answer](../ThreeBody/SpatialRoute.lean#L69) · [All allowed roundings](../ThreeBody/SpatialAdaptive.lean#L29) · [Physical result](../ThreeBody/SpatialAdaptive.lean#L73) · [Range of queries](../ThreeBody/SpatialAdaptive.lean#L86) |
+
 ## Complete axiom audit
 
-These 5149 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5244 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -425,3 +437,4 @@ These 5149 declarations are grouped by their role in the proofs. The [verificati
 * [Spatial motion through two-body collisions](AuditSpace.md)
 * [One series and a finite position certificate](AuditSeries.md)
 * [An executable search for the requested time](AuditSearch.md)
+* [Following a flight with many short series](AuditSteps.md)

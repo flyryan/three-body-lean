@@ -112,4 +112,4 @@ The [executable search](Search.md) also allows for errors in the target time, co
 
 At $`q=1/2`$ the tail allowance halves with every term. At $`q=0.999`$ each extra term cuts it by only a tenth of one percent. Far from the starting point, the parameter approaches 1 or −1 exponentially in the auxiliary clock. The series can be mathematically valid and still cost far too much to use.
 
-[Moving the center](../ThreeBody/SpatialRebase.lean#L29) keeps a nearby target away from the ends of the interval. Doing that repeatedly requires controlling the error passed from one center to the next. The [seven-encounter computation](Seven.md) uses a separate method and has different assumptions.
+[Moving the center](../ThreeBody/SpatialRebase.lean#L29) keeps a nearby target away from the ends of the interval. The [error bound for repeated steps](Steps.md) allows for rounding the starting state and the result of every step. The [seven-encounter computation](Seven.md) uses a separate method and has different assumptions.

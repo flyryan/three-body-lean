@@ -71,6 +71,12 @@ Read the [input error contract](../ThreeBody/SpaceSearch.lean#L29) and the [ineq
 
 [Run the tests](../checks/README.md#checking-a-rational-forecast) to check the program against numerical data. The [test harness](../RunSeries.lean) and [table generator](../checks/series/packets.py) sit outside the proof library. The [guide](Search.md) gives the expected results and the accuracy assumptions.
 
+## Checking error after a sequence of steps
+
+[Start with the rounding conditions](../ThreeBody/SpatialChain.lean#L32). Each step approximates a finite sum evaluated from the stored state. Check the [center correction](../ThreeBody/SpaceTightNorm.lean#L58), the [one-step bound](../ThreeBody/SpaceTightLocal.lean#L16) and the [induction](../ThreeBody/SpaceTightChain.lean#L16). The [comparison](../ThreeBody/SpaceTightCost.lean#L51) fixes an instant in the auxiliary clock. The [physical test](../ThreeBody/SpatialAdaptive.lean#L73) separately handles the requested time.
+
+The [numerical checks](../checks/README.md#moving-the-center) include two coefficient calculations and deliberately spoiled roundings. The Lean theorem quantifies over every calculation that meets the stated error bounds. Checking that a specific program meets them requires separate work.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.

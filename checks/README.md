@@ -121,6 +121,24 @@ python checks/series/weights_check.py < .local/weights.tsv
 
 The [weight comparison](series/weights_check.py) checks orders 0 through 12, 24 and 72 against exact polynomial division. Expect 1,755 weights on the interpolation grid and 30 outside it. The check also tests 1,755 monomial identities.
 
+## Moving the center
+
+Use the Python environment above. Run the four commands in this order from the repository root.
+
+```sh
+python checks/series/costs.py
+python checks/series/recenter.py --jobs 2
+python checks/series/recenter_ref.py
+python checks/series/recenter_ref.py --compare
+```
+
+* [Term counts](series/costs.py) prints the data for [the chart](../docs/Steps.md). For each row it checks the first passing count for the single series and its predecessor using interval arithmetic.
+* [Direct calculation](series/recenter.py) takes twenty half steps on each of four examples, once with 91 terms per step and again with 142. It checks all eight blocks after each step and at the start. The 168 roundings all use less than a quarter of their allowance. A deliberately shifted first coordinate fails every time. Omit `--jobs 2` to run on one core.
+* [Taylor series and composition](series/recenter_ref.py) checks a twenty-step trip out and back, then starts ten half steps before each known state and advances twenty steps. It checks that the middle time interval contains zero and the position intervals contain the known positions. Steps immediately before and after give strictly negative and positive times. [How the second calculation bounds its error](../docs/Steps.md#an-independent-check-of-the-arithmetic)
+* The final command recalculates the finite sums from all **160** stored step inputs by the second method and checks the rounding bounds. The two methods share the polynomial field and Python FLINT.
+
+The scripts write `recenter.json`, `reference.json` and 20 traces of integer vectors under `.local/steps/`. The [formal proof](../ThreeBody/SpaceTightChain.lean#L41) covers the propagation of errors meeting the assumptions. The scripts provide separate numerical evidence for the four fixtures.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.
