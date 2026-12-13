@@ -53,6 +53,18 @@ Run `python3 -B checks/research/verify_brake_map.py` in the environment above. L
 
 The [interval routine](src/brake_map.py) checks the sign before the root, a negative derivative on the crossing interval and positive final distances. The test also compares a symmetric case with an alternating series, checks the signs in four separate spatial integrations, exchanges two labels and tries inputs that should fail. Its ordinary chart can return `UnverifiedStep` near a singularity or with too little work. A failed enclosure gives no classification.
 
+## A close pair at the first lineup
+
+With the C++17 and GMP dependencies installed, run
+
+```sh
+python3 checks/verify_close_pair.py
+```
+
+The [script](verify_close_pair.py) follows a flat limiting release with the left gap initially one. It uses the square root of the gap and a change of clock to avoid dividing by a nearly zero distance. The check requires a unique first zero of the transverse variation before any collision. It prints outward-rounded intervals for the final spacing, the quadratic correction and the ratio of the measured time change to its predicted leading term.
+
+The three mass triples are (1, 1, 1), (3, 5, 4) and (1, 2, 7). Each has five starting fractions. Six cases run again with smaller steps and higher precision. In three additional examples the [ordinary matrix equation](src/brake_map.py) must give overlapping intervals for the time, gap and spacing. Both calculations use [the same interval integrator](src/global_taylor.py). The [proof of the limits](../docs/ClosePair.md) uses neither calculation.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.

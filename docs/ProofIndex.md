@@ -315,9 +315,22 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What happens when two bodies come together? | [Continuity](../ThreeBody/LineDelay.lean#L68) · [Zero delay](../ThreeBody/LineDelay.lean#L53) |
 | Can I choose both the time and energy independently? | [Graph of the correspondence](../ThreeBody/LineSchedule.lean#L85) |
 
+## 26. How a close pair changes the first lineup
+
+[Result, proof and numerical check](ClosePair.md) · [Full declaration list](AuditPower.md)
+
+| Question | Lean proof |
+|---|---|
+| Which physical motions enter the limit? | [Normalize a record](../ThreeBody/PairRecord.lean#L71) · [All initial ratios](../ThreeBody/PairParam.lean) · [All final ratios](../ThreeBody/PairInverse.lean) |
+| Where do the tilt and the torque come from? | [Linear equation](../ThreeBody/FocusLinear.lean) · [The cancellation](../ThreeBody/PairTorque.lean#L41) · [Equations up to the focus](../ThreeBody/PairMotion.lean#L62) |
+| What determines the power and its constant? | [Tilt at the endpoint](../ThreeBody/PowerTilt.lean#L122) · [Impulse integral](../ThreeBody/PowerPrimitive.lean) · [Gap and spacing](../ThreeBody/PairPower.lean) |
+| How does the third body change the duration? | [Time correction](../ThreeBody/PowerTimeCorrection.lean#L77) · [Physical statement](../ThreeBody/PairSeries.lean#L73) |
+| Do the higher terms depend on the masses? | [Uniform torque expansion](../ThreeBody/PairQuadratic.lean#L72) · [Cancellation](../ThreeBody/PairUniversal.lean#L55) · [Ninth order](../ThreeBody/PairSeries.lean#L46) |
+| What can we infer from the final spacing? | [Limiting span](../ThreeBody/PairThresholds.lean#L32) · [Time infimum](../ThreeBody/PairThresholds.lean#L69) · [Exact exponents](../ThreeBody/PairExponents.lean#L62) |
+
 ## Complete axiom audit
 
-These 2185 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 2467 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -329,3 +342,4 @@ These 2185 declarations are grouped by their role in the proofs. The [verificati
 * [Possible lineups, binary collisions and excluded records](AuditLineups.md)
 * [Reconstructing a fall from one observation](AuditSnapshot.md)
 * [Flat starts and the three boundary curves](AuditBoundary.md)
+* [The shape, size and time limits near a close pair](AuditPower.md)

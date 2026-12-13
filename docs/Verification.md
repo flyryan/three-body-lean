@@ -115,6 +115,10 @@ Read [the statement](../ThreeBody/OneCutoff.lean#L56) and [the physical hypothes
 
 [The Newtonian reduction](../ThreeBody/FallFocus.lean#L51) supplies each assumption in [the scalar comparison](../ThreeBody/RayTrack.lean). Check the sign of [the factored expression](../ThreeBody/RayIdentity.lean#L20) and the [strict inequality at the last instant](../ThreeBody/RayCompare.lean#L39). The [spacing comparison](../ThreeBody/LineSpacing.lean#L66) applies to all three choices of middle label. The [worked example](OneCutoff.md#an-example-with-equal-masses) separates the exact theorem from the estimated cutoff.
 
+## Checking the close pair
+
+Start with [the initial-spacing statement](../ThreeBody/PairSeries.lean#L46) and [the prescribed final spacing](../ThreeBody/PairInverse.lean#L82). Both refer to limits of releases from rest. Trace the [actual limiting record](../ThreeBody/PairRecord.lean#L71) into the [four equations](../ThreeBody/PairMotion.lean#L62) and the [uniform coefficient bounds](../ThreeBody/PairCoefficients.lean#L60). The cancellation in the [ratio](../ThreeBody/PairUniversal.lean#L55) is needed for the two mass-independent coefficients. The separate [interval program](../checks/verify_close_pair.py) checks finite examples and has its own numerical assumptions.
+
 ## Checking the expanding triangle
 
 Compare the [starting values](../ThreeBody/GrowingExample.lean#L21) with [the theorem](../ThreeBody/GrowingMotion.lean#L66). Check that [strict growth](../ThreeBody/GrowingMotion.lean#L37) covers each entire interval, including the final instant. Inspect the [acceleration estimate](../ThreeBody/GrowingTube.lean#L65) and [the proof of the lower time bound](../ThreeBody/GrowingOrder.lean#L58). For a separate numerical check, run `python3 checks/verify_expanding.py`. The [step sizes and results](MovingLineup.md#numerical-check) are independent of the proof.

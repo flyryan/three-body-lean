@@ -51,6 +51,8 @@ T_*=\frac{\tau(h_*s)}{h_*^{3/2}} .
 
 These identities also give [the exact scaling law](../ThreeBody/LineDelay.lean#L83) for $`T_*`$. Multiplying every distance in the photograph by 4 multiplies the lower time limit by 8. Bringing two bodies together makes $`T_*`$ [tend continuously to zero](../ThreeBody/LineDelay.lean#L68) while $`h_*`$ [tends to infinity](../ThreeBody/GaugeContinuity.lean#L72).
 
+How quickly does the wait shrink? Hold the span fixed and write $`x`$ for the fraction occupied by the close pair. The [close-pair theorem](ClosePair.md#what-a-photograph-can-tell-you) gives the leading constant and the exponent $`3/14`$.
+
 ## Why every later time works
 
 The [comparison at the same final positions](../ThreeBody/ArrivalClock.lean#L75) includes the limiting flat release. It proves $`T(h)>T_*`$ for every genuine fall to three distinct points. This strict inequality excludes the endpoint.

@@ -112,6 +112,10 @@ In the second clock [the same calculation](../ThreeBody/RayCompare.lean#L20) lea
 
 [Relabeling](../ThreeBody/LineSpacing.lean#L66) proves the result for every middle body. Each ordinary ray [meets the boundary](../ThreeBody/LineRadius.lean#L47). Strict order [excludes a second meeting](../ThreeBody/OneCutoff.lean#L26).
 
+## When two bodies get close
+
+As the fraction of the span occupied by one gap tends to zero, the span cutoff grows without bound. The [close-pair theorem](ClosePair.md) gives its leading constant and the exact exponent. At a fixed negative energy, halving a sufficiently small gap fraction increases the cutoff by a factor approaching $`2^{1/7}`$.
+
 ## Context and limits
 
 Moeckel, Montgomery and Venturelli proved [continuity and coverage near triple collision](https://arxiv.org/pdf/1109.1089#page=1) and discussed numerical evidence about the [range and flat starts](https://arxiv.org/pdf/1109.1089#page=2). The single-cutoff result describes that range along every labeled ray for Newtonian releases from rest. Independent review of the mathematical interpretation and its relation to the literature is welcome.

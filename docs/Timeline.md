@@ -33,6 +33,8 @@ Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-re
 **December 13 · Codex**<br>
 [Which body ends up in the middle](FirstMiddle.md), [recovery of a fall from its first lineup](BrakeMap.md) and [a comparison of time limits for moving bodies](LineupTime.md). Lean checks include [existence and uniqueness for every binary first lineup](BinaryLineups.md), continuity in both directions across collisions and [a first lineup while all three distances increase](MovingLineup.md). Further results cover [lineups that no such fall can reach](MissingLineups.md) and [the unique history of a triangle observed at a given time or energy](Snapshots.md). The [three boundary curves](LineupBoundary.md) describe precisely the lineups we can approach arbitrarily closely without ever attaining them at the given energy. For each choice of middle body and ratio of the two gaps, [one limiting span](OneCutoff.md) separates the possible lineups from the impossible ones. The [time and energy theorem](ArrivalTimes.md) gives the full range of both quantities for every observation after release through first alignment.
 
+[The close-pair calculation](ClosePair.md) gives the first three powers of the spacing near the binary end of a boundary curve, and the rates at which the size and time limits change there. Lean checks the equations and the limits. A separate interval calculation checks the predictions for three choices of masses.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
