@@ -328,9 +328,23 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Do the higher terms depend on the masses? | [Uniform torque expansion](../ThreeBody/PairQuadratic.lean#L72) · [Cancellation](../ThreeBody/PairUniversal.lean#L55) · [Ninth order](../ThreeBody/PairSeries.lean#L46) |
 | What can we infer from the final spacing? | [Limiting span](../ThreeBody/PairThresholds.lean#L32) · [Time infimum](../ThreeBody/PairThresholds.lean#L69) · [Exact exponents](../ThreeBody/PairExponents.lean#L62) |
 
+## 27. A falling triangle with one distant body
+
+[Derivation and examples](Angles.md) · [Interval calculations](../checks/verify_angles.py) · [Full declaration list](AuditAngles.md)
+
+| Question | Lean proof |
+|---|---|
+| Which positions and forces enter the calculation? | [Start](../ThreeBody/TiltExample.lean#L23) · [Normalization](../ThreeBody/TiltScale.lean#L57) · [Newtonian equations](../ThreeBody/TiltLaw.lean#L30) · [Uniform force bounds](../ThreeBody/TiltSeries.lean#L80) |
+| Does one estimate cover all starting angles? | [Signed root](../ThreeBody/ObliqueAll.lean#L76) · [Physical statement](../ThreeBody/TiltAll.lean#L41) · [Uniform error](../ThreeBody/TiltAll.lean#L67) |
+| Which body is in the middle? | [Limiting angle](../ThreeBody/TiltOrder.lean#L83) · [Changing angles](../ThreeBody/TiltUniform.lean#L43) |
+| How small is the remaining gap? | [Sixth power](../ThreeBody/TiltClock.lean#L22) · [Eighth power](../ThreeBody/TiltCritical.lean#L57) · [Perpendicular start](../ThreeBody/TiltCritical.lean#L69) |
+| When does the pair collide? | [Necessary angle](../ThreeBody/TiltCritical.lean#L44) · [Existence at each small ratio](../ThreeBody/TiltExistence.lean#L53) · [Uniqueness for equal pair masses](../ThreeBody/TiltSymmetry.lean#L80) |
+| Why do two similar triangles give very different outcomes? | [Opposite middle bodies](../ThreeBody/TiltComparison.lean#L37) · [The factor of 49](../ThreeBody/TiltComparison.lean#L76) |
+| Does the third body advance or delay the first alignment? | [Time correction](../ThreeBody/ObliqueAllTime.lean#L80) · [Sign and exceptional angles](../ThreeBody/TiltClock.lean#L37) |
+
 ## Complete axiom audit
 
-These 2467 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 2974 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -343,3 +357,4 @@ These 2467 declarations are grouped by their role in the proofs. The [verificati
 * [Reconstructing a fall from one observation](AuditSnapshot.md)
 * [Flat starts and the three boundary curves](AuditBoundary.md)
 * [The shape, size and time limits near a close pair](AuditPower.md)
+* [A falling triangle with one distant body](AuditAngles.md)

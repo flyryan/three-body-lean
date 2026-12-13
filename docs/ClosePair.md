@@ -8,6 +8,8 @@ Put three bodies almost in a straight line. Start them at rest, with two close t
 
 The order of the limits matters. Fix the starting fraction and make the starting triangle flatter and flatter. Record the limit of the first lineups. Then let the starting fraction tend to zero. A perfectly straight starting arrangement is already in line at time zero. The limiting time in this result comes from nearby triangles.
 
+For a triangle released at [any starting angle](Angles.md), measure the final gap relative to its own starting length. That gives a sixth power at most fixed angles and an eighth power at a right angle with unequal pair masses.
+
 ## What a photograph can tell you
 
 Suppose the final gap takes up a fraction $`x`$ of the span in a photograph. At a fixed negative energy there is a [cutoff on how wide this lineup can be](OneCutoff.md). At a fixed span there is a [lower limit on how long the fall took](ArrivalTimes.md). Both are sharp. A real triangle can get arbitrarily close to either threshold.

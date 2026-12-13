@@ -65,6 +65,18 @@ The [script](verify_close_pair.py) follows a flat limiting release with the left
 
 The three mass triples are (1, 1, 1), (3, 5, 4) and (1, 2, 7). Each has five starting fractions. Six cases run again with smaller steps and higher precision. In three additional examples the [ordinary matrix equation](src/brake_map.py) must give overlapping intervals for the time, gap and spacing. Both calculations use [the same interval integrator](src/global_taylor.py). The [proof of the limits](../docs/ClosePair.md) uses neither calculation.
 
+## Changing the starting angle
+
+Run from the repository root with the same Python, C++17 and GMP dependencies.
+
+```sh
+python3 checks/verify_angles.py
+```
+
+The [moving triangle check](verify_angles.py) uses the [planar Levi-Civita equations](src/planar_regularized.py). The masses are listed as the two members of the pair followed by the distant body. The first experiment places that body across from the pair’s center of mass. The second puts it at equal distances from the two members. The code prints enclosing intervals for the [gap ratio approaching 49](../docs/Angles.md).
+
+It checks 18 matched pairs and repeats six individual cases at smaller steps. Further tests cover very flat triangles, changes of mass order and gravity, and agreement with [a second set of equations](src/brake_map.py) for five cases. Both formulations use the same interval integrator. A separate symmetric test must leave the two zeros unresolved. Assigning either member to the middle there would be an error.
+
 ## Predicting positions
 
 Use the Python environment above. The high-precision calculations also need a C++17 compiler, GMP and its C++ bindings. The [build instructions](#checking-prescribed-lineups) explain how the compiler finds them. Run the commands below from the repository root. The parentheses keep your shell in the repository root.
