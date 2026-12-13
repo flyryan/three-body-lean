@@ -83,6 +83,8 @@ The [spatial theorem](Spatial.md) combines a system of equations for all three p
 * Douglas C. Heggie, [*A global regularisation of the gravitational N-body problem*](https://link.springer.com/article/10.1007/BF01227621), 1974. Heggie treated any binary pair in a single system, expressly excluding simultaneous collisions of multiple pairs. The ability to use a common system for the three pairs is classical.
 * Rick Moeckel and Richard Montgomery [discuss Heggie’s approach](https://arxiv.org/pdf/1202.0972#page=31) in their planar treatment. They use all three relative vectors and also study the behavior at triple collision.
 
+The [series proof](Series.md) uses a bounded polynomial system and an explicit width in a new time variable. The [finite error test](../ThreeBody/SpaceCertificate.lean#L50) brackets the requested physical time even at impact. To compare convergence bounds, account for both the width of the analytic domain and how much physical time corresponds to one unit of the new clock. See also [Majorant series for the N-body problem](https://arxiv.org/abs/2103.12839).
+
 For comparison, [`Physical`](../ThreeBody/SpatialFlight.lean#L26) gives the exact conditions at a collision. [`Start.longest`](../ThreeBody/SpatialExtension.lean#L66) quantifies over other physical curves. The principal questions for review are which continuations this definition admits and how it relates to analytic regularization. No priority claim rests on the Lean check.
 
 ## Background for the other investigations

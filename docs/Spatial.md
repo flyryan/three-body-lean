@@ -78,6 +78,10 @@ Take any such curve. The proof first [derives uniform motion of its center](../T
 
 This proves [maximality in physical time](../ThreeBody/SpatialExtension.lean#L66). Every admissible competitor with the same start has a time interval contained in the one constructed here and agrees with it everywhere on that interval.
 
+## Getting positions at a chosen time
+
+[One series gives positions for the entire flight](Series.md), including at every two-body collision. A finite test puts a bound on the error. With nonzero angular momentum that test can succeed for any requested time. For zero angular momentum a passing test guarantees that the requested time lies inside the flight.
+
 ## What remains open here
 
 The result establishes which path to follow under the stated binary rule and what a finite endpoint means. It leaves three separate problems.

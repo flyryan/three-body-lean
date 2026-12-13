@@ -9,6 +9,7 @@ Choose a question for a short explanation of the claims and the evidence.
 * [Why does the same triangle have three, two or one ways to collapse?](../CollisionCounts.md)
 * [Which orbits repeat when the total angular momentum is zero?](../PeriodicMotion.md)
 * [Which motions through two-body collisions does Lean cover?](../Spatial.md)
+* [Can one series give positions throughout that motion?](../Series.md)
 * [What can the solver predict, and how long might it take?](../Motion.md)
 * [What changes if the measurements are uncertain?](../Uncertainty.md)
 * [Can the bodies line up in a prescribed order?](../LineupSequences.md)

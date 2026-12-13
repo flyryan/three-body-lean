@@ -4,7 +4,7 @@
 
 Suppose you know the masses, positions and velocities of three stars. You can ask where they will be in twelve years. You can also ask whether all three will *ever* fall into the same point. A calculation that answers the first question can leave the second wide open.
 
-**We have a proof of how far the motion continues.** For any three distinct positions and any velocities in space, [one longest flight](Spatial.md) obeys the stated rules for two-body collisions. It runs until all three meet, or forever. A finite endpoint requires zero angular momentum. Deciding which starts reach that endpoint and forecasting an unfamiliar system within a practical budget remain separate problems.
+**We have a proof of how far the motion continues.** For any three distinct positions and any velocities in space, [one longest flight](Spatial.md) obeys the stated rules for two-body collisions. It runs until all three meet, or forever. A [convergent series](Series.md) gives the positions to any positive tolerance throughout this interval. A finite endpoint requires zero angular momentum. Deciding which starts reach that endpoint and forecasting an unfamiliar system within a practical budget remain separate problems.
 
 Throughout, each body is a point and gravity follows Newton’s law. Real stars have size and internal structure. The equations in this model give no rule for what comes out of a total collision.
 
@@ -83,6 +83,8 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 ## 3. Can we predict through a collision?
 
 **Lean proof.** At a collision of two labeled bodies, the rule here preserves internal energy and the limiting direction from one body to the other. The center of mass and the remaining body must have derivatives through the encounter. [Every admissible flight](Spatial.md) with the same initial data agrees, including at contact. The proof covers either direction of time and any sequence of colliding pairs. You can also [start at contact](../ThreeBody/SpatialBinaryStart.lean#L27) with the appropriate data.
+
+**Lean proof and separate tests.** The [series](Series.md) calculates positions at a chosen time by trapping it between two clock readings. In each of [three exact examples](../ThreeBody/SpatialCaseProof.lean#L42) the series centered before contact recovers the state at contact. The [numerical tests](../checks/README.md#finding-positions-from-one-series) also check positions on either side of contact.
 
 **Computation.** In the spatial example two bodies meet at exactly $`t=1/4096`$. A separate construction supplies the exact collision time as a check. The solver starts with ordinary incoming data. It gives intervals enclosing the positions before the collision, at the collision and on the outgoing branch selected by binary regularization. An ordinary velocity for the colliding pair at the instant of contact is not part of that claim.
 

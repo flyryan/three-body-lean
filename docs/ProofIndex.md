@@ -376,9 +376,24 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What happens to the velocities? | [Gap limit](../ThreeBody/SpatialContactLaw.lean#L16) · [No finite derivative](../ThreeBody/SpatialContactLaw.lean#L29) · [Third body](../ThreeBody/SpatialBinary.lean#L25) |
 | Where is the final statement in physical time? | [Maximal flight](../ThreeBody/Spatial.lean#L18) · [Existence](../ThreeBody/Spatial.lean#L35) · [Uniqueness](../ThreeBody/Spatial.lean#L40) · [Zero angular momentum at a finite end](../ThreeBody/Spatial.lean#L46) |
 
+## 30. One series for the whole flight
+
+[Read the derivation](Series.md) · [All audited steps](AuditSeries.md) · [Reproduce the tests](../checks/README.md#finding-positions-from-one-series)
+
+| Question | Lean declarations |
+| --- | --- |
+| How are the starting data chosen? | [Choice of coordinates](../ThreeBody/SpatialSeeds.lean#L58) · [Initial state](../ThreeBody/SpatialPrepare.lean#L47) · [Coefficients](../ThreeBody/SpatialRead.lean#L20) |
+| What guarantees convergence? | [Range of the clock](../ThreeBody/SpatialAll.lean#L50) · [Complex extension](../ThreeBody/SpaceExplicit.lean#L16) · [Disk](../ThreeBody/SpatialTaylor.lean#L52) · [Remainder](../ThreeBody/SpatialFormula.lean#L66) |
+| How do we get the next term? | [Finite interpolation](../ThreeBody/SpaceFieldSamples.lean#L64) · [Recurrence](../ThreeBody/SpaceSeriesTerm.lean#L43) |
+| Does it give the right physical path? | [Definition](../ThreeBody/SpatialFormula.lean#L20) · [Series theorem](../ThreeBody/SpatialFormula.lean#L50) · [Same flight](../ThreeBody/SpatialFormula.lean#L58) |
+| What does a finite check establish? | [Test](../ThreeBody/SpaceCertificate.lean#L50) · [Target time](../ThreeBody/SpaceCertRange.lean#L42) · [Position error](../ThreeBody/SpatialForecast.lean#L24) · [Converse](../ThreeBody/SpatialForecast.lean#L62) |
+| When can we choose any real time? | [Nonzero angular momentum](../ThreeBody/SpatialForecast.lean#L78) |
+| Can we change the series center? | [Same interval](../ThreeBody/SpatialRebase.lean#L41) · [Position error](../ThreeBody/SpatialRebase.lean#L57) · [Return to the starting state](../ThreeBody/SpatialRebase.lean#L67) |
+| Are there exact collision examples? | [Pair 12](../ThreeBody/SpatialCaseProof.lean#L42) · [Pair 23](../ThreeBody/SpatialCaseProof.lean#L60) · [Pair 31](../ThreeBody/SpatialCaseProof.lean#L78) |
+
 ## Complete axiom audit
 
-These 4512 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 5022 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -394,3 +409,4 @@ These 4512 declarations are grouped by their role in the proofs. The [verificati
 * [A falling triangle with one distant body](AuditAngles.md)
 * [Almost isosceles motion for all time](AuditEscape.md)
 * [Spatial motion through two-body collisions](AuditSpace.md)
+* [One series and a finite position certificate](AuditSeries.md)

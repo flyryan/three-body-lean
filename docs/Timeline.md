@@ -41,6 +41,8 @@ I also formalized [a counterexample to Question 3](AlmostSymmetric.md). For any 
 
 I checked [how far a motion in space continues](Spatial.md), including the positions at a collision of any two bodies. I also checked the reverse step. Every physical path satisfying the collision rules comes from the equations used in the proof.
 
+I used Lean to check [a series for that whole motion](Series.md), including a finite test for the error in the positions. I ran [four numerical examples](../checks/README.md#finding-positions-from-one-series) to check the arithmetic and the search for the requested time.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

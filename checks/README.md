@@ -4,7 +4,7 @@
 
 Run `python3 checks/verify_markdown.py` from the repository root to check the guides and drafts for misplaced math delimiters, including formulas inside tables. This uses the Python standard library. Inspect the rendered page on GitHub to check the typesetting.
 
-Start with the [nine Python checks](#run-from-the-repository-root). For a specific result, go to the [prediction solver](#predicting-positions), [collapse threshold](#the-collapse-threshold), [repeating orbits](#orbits-and-lineups), [prescribed lineups](#checking-prescribed-lineups), [flyby](#checking-the-almost-symmetric-flyby) or the [seven-pass coefficient check](../docs/Verification.md#checking-the-seven-pass-calculation).
+Start with the [nine Python checks](#run-from-the-repository-root). For a specific result, go to the [series tests](#finding-positions-from-one-series), [prediction solver](#predicting-positions), [collapse threshold](#the-collapse-threshold), [repeating orbits](#orbits-and-lineups), [prescribed lineups](#checking-prescribed-lineups), [flyby](#checking-the-almost-symmetric-flyby) or the [seven-pass coefficient check](../docs/Verification.md#checking-the-seven-pass-calculation).
 
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.
 
@@ -78,6 +78,22 @@ The [moving triangle check](verify_angles.py) uses the [planar Levi-Civita equat
 It checks 18 matched pairs and repeats six individual cases at smaller steps. Further tests cover very flat triangles, changes of mass order and gravity, and agreement with [a second set of equations](src/brake_map.py) for five cases. Both formulations use the same interval integrator. A separate symmetric test must leave the two zeros unresolved. Assigning either member to the middle there would be an error.
 
 The [collision-angle check](../docs/Angles.md#how-precisely-can-we-aim) compares 18 pairs of starts using the first term and both terms of the formula. At 4,096 units, each pair runs again with smaller steps and higher precision. Moving the cubic correction one percent up or down puts opposite members of the pair in the middle in all three mass examples. The distances in this test are examples. The proof gives no numerical cutoff for the whole family.
+
+## Finding positions from one series
+
+After setting up Python above, run these two additional checks from the repository root.
+
+```sh
+python checks/series/check.py
+python checks/series/certify.py
+```
+
+Both commands print a summary. Add `--output report.json` to either to save the detailed results. Use a different file name for each report.
+
+1. [Exact arithmetic](series/check.py) compares [interpolation and power series arithmetic](series/recurrence.py) using two descriptions of the field. Look for 234 exact agreements in each of four examples. That covers all 26 coordinates at orders 0 through 8. From coefficients through order 25 the [physical checks](series/physical.py) test the constraints and the Newton equations with denominators removed, the latter through order 23. Each example must catch three changes. One drops a term of the recurrence, one reverses the clock coordinate, and one alters a coefficient of a four-vector.
+2. [Position checks](series/certify.py) use 72 terms with 640-bit interval arithmetic. For the scalene triangle the target times are −10⁻¹¹, 0 and 10⁻¹¹, and the requested position error is 10⁻¹⁷. Each of the three collision examples starts the search from an earlier state with distinct positions. The targets are −10⁻³⁵, 0 and 10⁻³⁵ with error 10⁻²⁷. The search keeps the original clock. Only the subsequent comparison uses the known parameter of the collision. The results include the bracket endpoints, the clock margins and the position intervals.
+
+[The proof guide](../docs/Series.md) relates the checks to the [exact examples](../ThreeBody/SpatialCaseProof.lean#L42). The two Python programs have finite budgets and run separately from Lean. The short times are useful for checking an exact impact. They do not measure the cost of predicting a distant event.
 
 ## Predicting positions
 

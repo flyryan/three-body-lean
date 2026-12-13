@@ -57,6 +57,14 @@ Read the proof in both directions. [`Run.flight`](../ThreeBody/SpatialInertial.l
 
 The [three possible starts at contact](../ThreeBody/SpatialBinaryStart.lean#L27) and [gap limits](../ThreeBody/SpatialContactLaw.lean#L16) have their own statements. The [numerical solver](../checks/README.md#predicting-positions) is a separate implementation. These proofs give no running-time guarantee for it.
 
+## Checking the series and its position error
+
+Start with the [formal statement](../ThreeBody/SpatialFormula.lean#L20). Its first field requires the same physical flight as the [spatial theorem](Spatial.md). Inspect the [initial state](../ThreeBody/SpatialPrepare.lean#L47), [coefficient rule](../ThreeBody/SpaceSeriesTerm.lean#L43) and [uniform complex extension](../ThreeBody/SpaceExplicit.lean#L16).
+
+The [finite certificate](../ThreeBody/SpaceCertificate.lean#L50) involves rational endpoints and a finite sum of real coefficients. Check [why a pass guarantees accuracy](../ThreeBody/SpatialForecast.lean#L24), [why one exists for every attainable target](../ThreeBody/SpatialForecast.lean#L62) and [when that includes all real times](../ThreeBody/SpatialForecast.lean#L78).
+
+The [three exact examples](../ThreeBody/SpatialCaseProof.lean#L42) prove contact and the change of center. The [separate Python checks](../checks/README.md#finding-positions-from-one-series) test arithmetic and the choice of brackets. The [guide](Series.md) explains which conclusions use the numerical runs.
+
 ## Inspecting the shape result
 
 Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and [the transformation of histories](../ThreeBody/RestoreEjection.lean#L73). Then read [`Shapes.Conjecture50`](../ThreeBody/Conjecture50.lean) and the actual definitions of [`History`](../ThreeBody/History.lean) and [`Motion`](../ThreeBody/Ejection.lean). The proof guides explain [uniqueness and finite alignment](FirstAlignment.md) and [existence](Existence.md). Then inspect these groups of modules.
