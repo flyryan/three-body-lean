@@ -67,8 +67,7 @@ After $`n`$ terms, the [remaining error](../ThreeBody/RadialSeriesInput.lean#L30
 At zero energy the first term gives [both endpoints exactly](../ThreeBody/RadialSeriesImprovement.lean#L48). At positive energy [both simple bounds are strict](../ThreeBody/RadialSeriesImprovement.lean#L38).
 
 ```math
-\frac{2I}{3d}\ \le\ T\ \le\
-\frac{2I^{3/4}}{3\sqrt{2\kappa}}.
+\frac{2I}{3d} \le T \le \frac{2I^{3/4}}{3\sqrt{2\kappa}}.
 ```
 
 ## Why this works

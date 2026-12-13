@@ -32,6 +32,8 @@ def inspect(markdown):
                 content = True
                 if line.strip() in ("$$", r"\[", r"\]"):
                     errors.append((n, "extra delimiter in a math block"))
+                if line.rstrip().endswith("\\"):
+                    errors.append((n, "GitHub can change a trailing backslash in a math block"))
             continue
         if match:
             is_math = match[2].strip() == "math"
