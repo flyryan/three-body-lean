@@ -26,6 +26,14 @@ Fix the masses and the gravitational constant. Write the positive gravitational 
 3. At fixed energy, the map from the initial lengths to the first lineup is [one-to-one](../ThreeBody/BrakeMap.lean#L88). Its [specification](../ThreeBody/BrakeMap.lean#L77) requires a Newtonian trajectory with those measurements. The definition uses mathematical choice. It provides no numerical reconstruction algorithm.
 4. The moment of inertia about the center of mass [decreases strictly](../ThreeBody/BrakeContact.lean#L69). Its [left derivative at the end](../ThreeBody/BrakeSize.lean#L25) is finite and strictly negative even at a two-body collision. At a triple collision that derivative is zero. This is a statement about the size of the whole system. Individual velocities may diverge.
 
+## Small changes in the release
+
+For **every positive mass triple**, the [time of first contact](../ThreeBody/ReleaseTime.lean#L46) and the [three positions at that time](../ThreeBody/Landing.lean#L53) vary continuously as the starting bodies move. They can even approach a fall ending at a collision. The proof allows the starting energy to change. At fixed energy this gives continuity of the [map on labeled lengths](../ThreeBody/FirstContinuity.lean#L58), including the zero record.
+
+Here is why an endpoint with infinite speed can still behave well. Pick a time just before alignment. Nearby triangles [stay close up to that time](../ThreeBody/ReleaseTracking.lean#L25), so they cannot line up much earlier. Could they take much longer? The area of the original triangle tends to zero. If both contraction rates stayed bounded below, an exponential lower bound on its area would rule this out. Hence at least one rate reaches values [as negative as needed](../ThreeBody/LineWarning.lean#L33) to force a lineup soon. This inequality persists when the release changes a little.
+
+Finally, the [straight-line displacement](../ThreeBody/ReleaseEnd.lean#L17) of any one body from time $`t`$ to contact is at most $`\sqrt{2hT(T-t)/m_{\min}}`$, where $`m_{\min}`$ is the lightest mass. A short remaining time therefore gives a small position error. See also the [upper limit on the full duration](LineupTime.md) from the masses and energy.
+
 ## How the proof works
 
 Imagine running two proposed films of the fall side by side. In each frame one can measure how the triangle is shrinking in different directions. The proof applies the rates measured in one film to the triangle in the other. A particular sum of the two discrepancies can only increase. It starts at zero for two releases from rest. A common last frame forces its limit back to zero. Every discrepancy that contributes to its increase must therefore vanish. The harder cases are films of unequal length and a last frame in which the measured rates blow up.

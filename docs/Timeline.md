@@ -30,6 +30,9 @@ Error bounds through [seven close passes](ResearchMap.md#4-what-happens-after-re
 * **Research drafts.** [Prescribed sequences of lineups](LineupSequences.md), [almost symmetric flybys](AlmostSymmetric.md), [the number of launches at negative energy](NegativeEnergy.md), [longer forecasts](Prediction.md) and [recovery from a record of the system’s size](SizeRecords.md).
 * **Calculations.** [Reproducible examples and inequalities](../checks/README.md), including [a nearly symmetric flyby](AlmostSymmetric.md#an-example-with-exact-starting-data), [two specific systems for the lineup problem](../checks/README.md#checking-prescribed-lineups) and the timing bounds for [a sequence of size readings](SizeRecords.md#one-number-every-six-time-units).
 
+**December 13 · Codex**<br>
+[Which body ends up in the middle](FirstMiddle.md), [recovery of a fall from its first lineup](BrakeMap.md) and [a comparison of time limits for moving bodies](LineupTime.md). Lean checks include continuity at binary and triple collisions.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

@@ -216,9 +216,23 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 | Which releases end in a triple collision at first contact? | [Equilateral criterion](../ThreeBody/BrakeTriple.lean#L45) · [Zero record](../ThreeBody/BrakeTriple.lean#L57) |
 | Does inertia keep decreasing through impact? | [Strict decrease](../ThreeBody/BrakeContact.lean#L69) · [Final derivative](../ThreeBody/BrakeSize.lean#L25) |
 
+The forward map is [continuous for every choice of masses](../ThreeBody/FirstContinuity.lean#L58), including when the limiting release ends in a collision. The proof controls [the time](../ThreeBody/ReleaseTime.lean#L46) and [the actual positions](../ThreeBody/Landing.lean#L53) separately.
+
+## 18. The time to the next lineup
+
+[Guide](LineupTime.md) · [Newtonian motion and zero angular momentum](../ThreeBody/FreeMotion.lean#L21) · [Energy convention](../ThreeBody/PhysicalData.lean#L55)
+
+| Claim | Lean |
+| --- | --- |
+| A negative-energy motion with zero angular momentum must line up within an explicit time | [Duration](../ThreeBody/FreeTimer.lean#L62) · [Lineup](../ThreeBody/LineByEnergy.lean#L20) · [Velocity-dependent bound](../ThreeBody/FreeTimer.lean#L51) |
+| Starting from rest halves the bound, including singular endpoints | [Contact time](../ThreeBody/ReleaseTimer.lean#L41) · [Existence](../ThreeBody/LineByEnergy.lean#L44) |
+| The new mass factor gives a smaller limit exactly for unequal masses | [Inequality](../ThreeBody/TimeComparison.lean#L18) · [Strictness](../ThreeBody/TimeComparison.lean#L27) |
+| The ratio of the bounds is below the square root of two and can come arbitrarily close | [Upper bound](../ThreeBody/FactorRange.lean#L45) · [Limit](../ThreeBody/FactorLimit.lean#L44) |
+| The reduction exceeds 29.1% for masses 1, 1 and 0.001 at energy −1 | [Exact comparison](../ThreeBody/TimeExample.lean#L64) |
+
 ## Complete axiom audit
 
-These 1222 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 1322 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -1738,3 +1752,121 @@ These 1222 declarations are grouped by their role in the proofs. The [verificati
 * [`Release.Contact.last_size`](../ThreeBody/BrakeSize.lean#L25)
 * [`Release.Contact.last_negative`](../ThreeBody/BrakeSize.lean#L47)
 * [`Release.FirstLine.inward_end`](../ThreeBody/BrakeSize.lean#L52)
+
+### Stability over a finite noncollinear segment
+
+* [`Release.flow_tube`](../ThreeBody/FlowTube.lean#L17)
+* [`Release.FlowPiece.prefix`](../ThreeBody/FlowSegment.lean#L23)
+* [`Release.FlowPiece.link`](../ThreeBody/FlowSegment.lean#L26)
+* [`Release.FlowPiece.same`](../ThreeBody/FlowSegment.lean#L37)
+* [`Release.Tracked.advance`](../ThreeBody/FlowSegment.lean#L42)
+* [`Release.FlowPiece.tracked`](../ThreeBody/Tracked.lean#L16)
+* [`Release.phase_near`](../ThreeBody/ReleaseTracking.lean#L17)
+* [`Release.tracking`](../ThreeBody/ReleaseTracking.lean#L20)
+* [`Release.Drop.track`](../ThreeBody/ReleaseTracking.lean#L25)
+
+### Time and position at first contact, including collisions
+
+* [`Release.sheet_cont`](../ThreeBody/LineWarning.lean#L18)
+* [`Release.line_sheet`](../ThreeBody/LineWarning.lean#L23)
+* [`Release.sheet_deriv`](../ThreeBody/LineWarning.lean#L27)
+* [`Release.warning`](../ThreeBody/LineWarning.lean#L33)
+* [`Release.Contact.segment`](../ThreeBody/ReleaseWarning.lean#L19)
+* [`Release.urgency_near`](../ThreeBody/ReleaseWarning.lean#L29)
+* [`Release.Expires.short`](../ThreeBody/ReleaseWarning.lean#L48)
+* [`Release.short_end`](../ThreeBody/ReleaseWarning.lean#L56)
+* [`Release.Drop.short`](../ThreeBody/ReleaseTime.lean#L18)
+* [`Release.FirstContact.clock_continuous`](../ThreeBody/ReleaseTime.lean#L27)
+* [`Release.horizon_continuous`](../ThreeBody/ReleaseTime.lean#L46)
+* [`Release.Contact.to_end`](../ThreeBody/ReleaseEnd.lean#L17)
+* [`Release.Contact.end_lt`](../ThreeBody/ReleaseEnd.lean#L26)
+* [`Release.binding_at`](../ThreeBody/ReleaseEnd.lean#L31)
+* [`Release.end_exists`](../ThreeBody/ReleaseEnd.lean#L44)
+* [`Release.landing_spec`](../ThreeBody/ReleaseEnd.lean#L52)
+* [`Release.FirstContact.end_eq`](../ThreeBody/ReleaseEnd.lean#L56)
+* [`Release.short_tail`](../ThreeBody/Landing.lean#L16)
+* [`Release.FirstContact.landing_limit`](../ThreeBody/Landing.lean#L26)
+* [`Release.landing_continuous`](../ThreeBody/Landing.lean#L53)
+
+### Continuity in the three labeled distances
+
+* [`Release.axes_of_triangle`](../ThreeBody/DistanceFrame.lean#L24)
+* [`Release.along_actual`](../ThreeBody/DistanceFrame.lean#L34)
+* [`Release.across_sq`](../ThreeBody/DistanceFrame.lean#L39)
+* [`Release.Axes.continuous`](../ThreeBody/DistanceFrame.lean#L55)
+* [`Release.Axes.actual`](../ThreeBody/DistanceFrame.lean#L63)
+* [`Release.distances_cont`](../ThreeBody/FirstContinuity.lean#L18)
+* [`Release.SameDistances.binding`](../ThreeBody/FirstContinuity.lean#L23)
+* [`Release.SameDistances.rank`](../ThreeBody/FirstContinuity.lean#L29)
+* [`Release.val_cont`](../ThreeBody/FirstContinuity.lean#L38)
+* [`Release.firstMap_of`](../ThreeBody/FirstContinuity.lean#L43)
+* [`Release.firstMap_frame`](../ThreeBody/FirstContinuity.lean#L51)
+* [`Release.firstMap_continuous`](../ThreeBody/FirstContinuity.lean#L58)
+
+### An energy clock for a release from rest
+
+* [`Brake.angle_rate`](../ThreeBody/BrakeAngle.lean#L18)
+* [`Brake.angle_time`](../ThreeBody/BrakeAngle.lean#L30)
+* [`Brake.norm_control`](../ThreeBody/BrakeTimer.lean#L16)
+* [`Brake.Arc.trial_strict`](../ThreeBody/BrakeTimer.lean#L28)
+* [`Brake.Arc.trial_time`](../ThreeBody/BrakeTimer.lean#L35)
+* [`Brake.resize`](../ThreeBody/BrakeTrial.lean#L17)
+* [`Brake.trial_normalize`](../ThreeBody/BrakeTrial.lean#L30)
+* [`Release.timeBound_pos`](../ThreeBody/ReleaseTimer.lean#L22)
+* [`Release.timeBound_ref`](../ThreeBody/ReleaseTimer.lean#L27)
+* [`Release.timer_finish`](../ThreeBody/ReleaseTimer.lean#L36)
+* [`Release.Contact.time_lt`](../ThreeBody/ReleaseTimer.lean#L41)
+* [`Release.first_time_lt`](../ThreeBody/ReleaseTimer.lean#L55)
+
+### The energy bound with arbitrary starting velocities at zero angular momentum
+
+* [`Brake.weak_rate`](../ThreeBody/FreeAngle.lean#L16)
+* [`Brake.free_angle`](../ThreeBody/FreeAngle.lean#L28)
+* [`Brake.free_trial`](../ThreeBody/FreeTrial.lean#L17)
+* [`Release.Contact.stretch`](../ThreeBody/FreeMotion.lean#L29)
+* [`Release.Stretch.start`](../ThreeBody/FreeMotion.lean#L36)
+* [`Release.Stretch.earlier`](../ThreeBody/FreeMotion.lean#L39)
+* [`Release.Stretch.columns`](../ThreeBody/FreeMotion.lean#L42)
+* [`Release.Stretch.angular`](../ThreeBody/FreeMotion.lean#L54)
+* [`Release.Stretch.energy`](../ThreeBody/FreeMotion.lean#L63)
+* [`Release.Stretch.segment`](../ThreeBody/FreeMotion.lean#L82)
+* [`Release.Stretch.fan`](../ThreeBody/FreeMotion.lean#L88)
+* [`Release.span_double`](../ThreeBody/FreeTimer.lean#L20)
+* [`Release.span_finish`](../ThreeBody/FreeTimer.lean#L24)
+* [`Release.trial_pair`](../ThreeBody/FreeTimer.lean#L29)
+* [`Release.Stretch.potential_lower`](../ThreeBody/FreeTimer.lean#L41)
+* [`Release.Stretch.initial_angle`](../ThreeBody/FreeTimer.lean#L51)
+* [`Release.Stretch.span_lt`](../ThreeBody/FreeTimer.lean#L62)
+* [`Release.line_by_energy`](../ThreeBody/LineByEnergy.lean#L20)
+* [`Release.line_by_previous_bound`](../ThreeBody/LineByEnergy.lean#L33)
+* [`Release.first_contact_by_energy`](../ThreeBody/LineByEnergy.lean#L44)
+
+### Exact and limiting comparison with the time estimate in arXiv:2211.02512
+
+* [`Release.TimeFactors.scale_pos`](../ThreeBody/TimeFactors.lean#L21)
+* [`Release.TimeFactors.scale_eq`](../ThreeBody/TimeFactors.lean#L25)
+* [`Release.TimeFactors.across`](../ThreeBody/TimeFactors.lean#L31)
+* [`Release.TimeFactors.helper`](../ThreeBody/TimeFactors.lean#L36)
+* [`Release.TimeFactors.term_eq`](../ThreeBody/TimeFactors.lean#L41)
+* [`Release.TimeFactors.norm_eq`](../ThreeBody/TimeFactors.lean#L46)
+* [`Release.TimeFactors.factor_eq`](../ThreeBody/TimeFactors.lean#L55)
+* [`Release.TimeFactors.ratio`](../ThreeBody/TimeFactors.lean#L62)
+* [`Release.TimeFactors.nonstrict`](../ThreeBody/TimeFactors.lean#L66)
+* [`Release.TimeFactors.only_equal`](../ThreeBody/TimeFactors.lean#L74)
+* [`Release.TimeFactors.same_weight`](../ThreeBody/TimeFactors.lean#L86)
+* [`Release.TimeFactors.sharp`](../ThreeBody/TimeFactors.lean#L91)
+* [`Release.span_le`](../ThreeBody/TimeComparison.lean#L18)
+* [`Release.span_eq_iff`](../ThreeBody/TimeComparison.lean#L22)
+* [`Release.span_strict_iff`](../ThreeBody/TimeComparison.lean#L27)
+* [`Release.drop_half`](../ThreeBody/TimeComparison.lean#L31)
+* [`Release.LightThird.coefficient`](../ThreeBody/TimeExample.lean#L20)
+* [`Release.LightThird.former`](../ThreeBody/TimeExample.lean#L23)
+* [`Release.LightThird.time`](../ThreeBody/TimeExample.lean#L34)
+* [`Release.LightThird.previous`](../ThreeBody/TimeExample.lean#L50)
+* [`Release.LightThird.reduction`](../ThreeBody/TimeExample.lean#L64)
+* [`Release.TimeFactors.term_strict`](../ThreeBody/FactorRange.lean#L16)
+* [`Release.TimeFactors.range`](../ThreeBody/FactorRange.lean#L24)
+* [`Release.span_range`](../ThreeBody/FactorRange.lean#L45)
+* [`Release.TimeFactors.k_small`](../ThreeBody/FactorLimit.lean#L22)
+* [`Release.TimeFactors.limit_ratio`](../ThreeBody/FactorLimit.lean#L32)
+* [`Release.TimeFactors.near_limit`](../ThreeBody/FactorLimit.lean#L44)

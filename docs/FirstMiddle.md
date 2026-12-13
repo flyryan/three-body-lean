@@ -1,6 +1,6 @@
 # Which body ends up in the middle?
 
-[Project](../README.md) · [Proof index](ProofIndex.md#16-side-ordering-from-rest) · [Theorem in Lean](../ThreeBody/LongestSide.lean#L61) · [Early changes in side order](SideOrdering.md) · [Recovering the fall](BrakeMap.md)
+[Project](../README.md) · [Proof index](ProofIndex.md#16-side-ordering-from-rest) · [Theorem in Lean](../ThreeBody/LongestSide.lean#L61) · [Early changes in side order](SideOrdering.md) · [Recovering the fall](BrakeMap.md) · [Time to lineup](LineupTime.md)
 
 Place three bodies at the corners of a triangle and let go. Suppose all three distances are different. Circle the body opposite the longest side. When the three bodies first line up, will the circled body be in the middle?
 

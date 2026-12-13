@@ -48,6 +48,14 @@ For the [inverse question](BrakeMap.md), compare [Theorem 1](https://arxiv.org/p
 
 [Conjecture 1](https://arxiv.org/pdf/1109.1089#page=3) concerns the sign of the derivative of the moment of inertia. [Link et al., Theorem 1.1](https://arxiv.org/pdf/2611.41774#page=3) give a proof for general attractive forces through a regular first syzygy. See [the Newtonian endpoint theorem](../ThreeBody/BrakeSize.lean#L25) for the one-sided derivative when the endpoint may be a collision.
 
+[Theorem 1 of *From Brake to Syzygy*](https://arxiv.org/pdf/1109.1089#page=1) states continuity at the equilateral point for an open set of mass parameters. The authors [discuss removing the restriction](https://arxiv.org/pdf/1109.1089#page=3) via the sign of the inertia derivative. The [Lean proof of continuity](BrakeMap.md#small-changes-in-the-release) uses the decay of the area and a bound on the remaining displacement. It covers every positive triple.
+
+## Upper bounds on the time to a lineup
+
+Alexei Tsygvintsev, [*On some collinear configurations in the planar three-body problem*](https://arxiv.org/abs/2211.02512), [Theorem 2.1 and equations (2.5) and (2.6)](https://arxiv.org/pdf/2211.02512#page=4), gives a time bound from masses and energy when total angular momentum is zero and the energy is negative. The [formula comparison](LineupTime.md#comparison-with-the-literature) uses this version with the same normalization. The check concerns that estimate. It leaves priority open.
+
+Tsygvintsev’s [*Velocity Syzygies and Bounding Syzygy Moments in the Planar Three-Body Problem*](https://arxiv.org/abs/2407.09800), [Theorem 2.2](https://arxiv.org/pdf/2407.09800#page=3), gives further estimates using bounds on the pair distances throughout the motion. The [initial angle estimate](../ThreeBody/FreeTimer.lean#L51) here uses only starting data.
+
 ## Total collision and equilateral motion
 
 [Richard Moeckel, *Topics in Celestial Mechanics*, Chapter 7, Proposition 7.5 and its proof](https://www-users.cse.umn.edu/~rmoeckel/notes/Math8520Notes.Latest.pdf#page=80) gives the classical angular momentum obstruction to total collision. The same chapter discusses motions that preserve shape. His [*Qualitative Features of the Three-Body Problem*](https://www.cimat.mx/~connor.jackman/cm/MoeckelQual3bdy.pdf#page=6) describes how the equilateral triangle minimizes the gravitational potential at fixed size, with the convention that the potential is positive.

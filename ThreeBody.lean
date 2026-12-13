@@ -25,3 +25,6 @@ public import ThreeBody.DropUnique
 public import ThreeBody.BoxCrossing
 public import ThreeBody.LongestSide
 public import ThreeBody.BrakeSize
+public import ThreeBody.FirstContinuity
+public import ThreeBody.TimeExample
+public import ThreeBody.FactorLimit

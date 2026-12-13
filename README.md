@@ -10,9 +10,11 @@ Now start with the velocities. Will the three bodies ever meet? For an equilater
 
 What if you just let go? Pick the body opposite the longest side of a triangle with three different side lengths. **For equal masses, that body always ends up in the middle when the three first line up.** For every unequal choice of masses, Lean proves there are [starting triangles where this prediction fails](docs/FirstMiddle.md).
 
-Now imagine you have only a picture of that first lineup. If you know the energy, the body labels and the actual distances, **the lineup determines the starting triangle and the entire fall** up to translation, rotation and reflection. This [inverse result](docs/BrakeMap.md) also covers collisions.
+You can also work backward. If you know the energy, the body labels and the actual distances at that first lineup, [the entire fall from rest is determined](docs/BrakeMap.md) up to translation, rotation and reflection. This includes collisions.
 
-The [proof index](docs/ProofIndex.md) links all 1222 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+For bodies already moving, there’s a [time limit to the next lineup](docs/LineupTime.md) when the energy is negative and the total angular momentum is zero. It uses just the masses and energy. **For every unequal mass triple, the limit is shorter** than the one in [Tsygvintsev’s Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4).
+
+The [proof index](docs/ProofIndex.md) links all 1322 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -73,7 +75,19 @@ Release any three positive masses from rest at the corners of a triangle. They [
 
 Knowing the elapsed time also works. Between two falls with the same final distances, [the shorter one has more negative energy](ThreeBody/BrakeInverse.lean#L54). The [set of lineups that can occur](docs/drafts/brake_map.md) is a separate question.
 
-### 5. What if the bodies start together and fly apart?
+The [first-lineup time and positions vary continuously](docs/BrakeMap.md#small-changes-in-the-release) with the initial triangle for all positive masses, even when the original fall ends in collision.
+
+### 5. How long can moving bodies avoid a lineup?
+
+**Lean checked** · [Time estimate](docs/LineupTime.md) · [Physical theorem](ThreeBody/LineByEnergy.lean#L20) · [Comparison](ThreeBody/TimeComparison.lean#L27)
+
+Take three bodies with **negative energy and zero total angular momentum** about their center of mass. They can each move sideways as long as their angular momenta cancel. The masses and energy alone put a limit on the time before the next lineup. A collision counts.
+
+For masses 1, 1 and 0.001, with gravitational constant 1 and energy −1, the limit drops from about 3.142 to **2.228 time units**. Lean verifies that the [upper bound falls by more than 29.1%](ThreeBody/TimeExample.lean#L64). The actual event may happen much earlier. [Starting from rest](ThreeBody/ReleaseTimer.lean#L41) cuts the new limit in half.
+
+The two energy-only formulas [agree exactly for equal masses](ThreeBody/TimeComparison.lean#L22). A [further estimate](ThreeBody/FreeTimer.lean#L51) uses the initial velocity directions and speeds.
+
+### 6. What if the bodies start together and fly apart?
 
 **Lean checked** · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Physical statement](ThreeBody/PhysicalAlignment.lean#L23)
 
@@ -85,7 +99,7 @@ You can specify a lineup using just the three labeled distances. A zero distance
 
 This is the project’s formulation of [Hsiang and Straume’s Conjecture 50](https://arxiv.org/pdf/math-ph/0608060#page=71). The [first-alignment note](docs/FirstAlignment.md#review-boundary) explains how the disk corresponds to one hemisphere of the authors’ shape sphere.
 
-### 6. When does a straight path minimize action?
+### 7. When does a straight path minimize action?
 
 **Lean checked** · [Euler proof](docs/Euler.md) · [What counts as a competing path](ThreeBody/Physical.lean#L36)
 
@@ -139,7 +153,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **333 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1222 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **358 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **1322 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -268,6 +282,8 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** All three choices of colliding pair occur as first lineups. The proof allows a zero distance at the endpoint. [`Uniform.planar_binary`](ThreeBody/BinaryLineup.lean#L55) · [`Uniform.spatial_binary`](ThreeBody/BinaryLineup.lean#L58)
 * **Draft.** For unequal masses, the proposed alternatives are that every first lineup is reachable or one closed interval is missing. In the second case one exceptional motion approaches a line forever.
 * **Lean checked.** With all bodies released from rest at fixed energy, the [first lineup at known scale](docs/BrakeMap.md) determines the initial triangle, duration and entire motion up to one rigid placement. This includes two-body collisions. [Only an equilateral start](ThreeBody/BrakeTriple.lean#L45) ends the first fall in triple collision. The [rate of change of the moment of inertia](ThreeBody/BrakeSize.lean#L25) stays strictly negative at any other first lineup.
+* **Lean checked.** Small changes to a release from rest produce small changes in the [first-lineup time](ThreeBody/ReleaseTime.lean#L46), [final positions](ThreeBody/Landing.lean#L53) and [three labeled distances](ThreeBody/FirstContinuity.lean#L58). All masses may differ, and the result includes binary and triple collisions.
+* **Lean checked.** With negative energy and zero angular momentum, the [time before alignment](ThreeBody/FreeTimer.lean#L62) has a [strictly smaller upper bound for every unequal triple](ThreeBody/TimeComparison.lean#L27) compared with [Tsygvintsev’s energy estimate](docs/LineupTime.md#comparison-with-the-literature). The [largest possible reduction](ThreeBody/FactorLimit.lean#L44) can be approached as one mass tends to zero.
 * **Draft.** The [proposed description of all reachable lineups](docs/drafts/brake_map.md) uses a linear equation along releases that start on a line.
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.
@@ -431,13 +447,14 @@ The Euler criterion is the first result from that experiment that I felt was wor
 * **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
 * **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
 * **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
-* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times.
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. Further checks covered [what a lineup reveals about a fall](docs/BrakeMap.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times.
 
 I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
 ## Questions for independent review
 
 * **Release from rest.** Does the [middle-body classification](docs/FirstMiddle.md) address the unequal-mass question in [Section 5.2](https://arxiv.org/pdf/2611.41774#page=20)? Are earlier proofs known for the open sets of counterexamples?
+* **Time to alignment.** Is the [energy-only bound](docs/LineupTime.md) known in this form? Can the maximum time be reduced further by using the motion of the triangle during the fall?
 * **Recovering a fall.** Does the [comparison at a singular endpoint](docs/BrakeMap.md#the-last-frame) cover the intended physical setting? Is a proof of injectivity for the [brake-to-syzygy map](https://arxiv.org/pdf/1109.1089#page=1) already known?
 * **Counting collapse velocities.** Does the [argument for three, two and one](docs/drafts/first_lobe.md) exhaust the possible earlier lineups and handle the merger at the critical energy?
 * **Zero angular momentum.** In the [construction for reduced patterns](docs/drafts/zero_momentum_words.md), can every local passage be built on common balls with the [uniform derivative bounds](ThreeBody/PassageBalls.lean)?

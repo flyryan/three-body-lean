@@ -81,6 +81,12 @@ For the [middle-body result](FirstMiddle.md), check the [closed interval and end
 
 Check which information the [map](../ThreeBody/BrakeMap.lean#L43) keeps. The [existence proof](../ThreeBody/FirstContact.lean#L26) starts from an arbitrary noncollinear triangle. The [comparison of two falls](BrakeMap.md#how-the-proof-works) uses only continuous positions at the last instant. The [physical conclusion](../ThreeBody/ReleaseCongruence.lean#L70) applies a single isometry and translation to the whole history. The [lineup map is injective](../ThreeBody/BrakeMap.lean#L88) on the domain of actual labeled distance triples at a specified energy.
 
+Check [continuity at collisions](../ThreeBody/FirstContinuity.lean#L58) separately from injectivity. The underlying [physical continuity statement](../ThreeBody/Landing.lean#L53) is about actual positions. The [domain topology](../ThreeBody/FirstContinuity.lean#L34) uses ordinary convergence of the three measured lengths.
+
+## Inspecting the time estimate
+
+Start with the [motion assumptions](../ThreeBody/FreeMotion.lean#L21) and the [existence of a lineup within the bound](../ThreeBody/LineByEnergy.lean#L20). Check the [matrix estimate](../ThreeBody/FreeTrial.lean), the [mass factor](../ThreeBody/TimeFactors.lean#L66), the [strict comparison](../ThreeBody/TimeComparison.lean#L27) and the [example with rational endpoints](../ThreeBody/TimeExample.lean#L34). The check is against a formula that has been transcribed from [Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). Matching that transcription to the paper is a human review step.
+
 ## Inspecting direct collapse
 
 Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the launch theorems](../ThreeBody/PhysicalLaunch.lean#L22). Physical time runs toward the collision. In the [reduced proof](../ThreeBody/Flight.lean#L21) time runs out from the collision. The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) checks both directions of this translation.
