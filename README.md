@@ -6,9 +6,9 @@ Place three bodies of known positive masses at the corners of a triangle. Fix th
 
 If you choose an energy instead of a time, **two different launches can work**. Take [a triangle with masses 17, 26 and 41](docs/NegativeEnergy.md#two-launches-with-opposite-starts). At energy −35/8, exactly two launches lead directly to collapse. One starts by shrinking and arrives before 1.11 time units. The other starts by expanding and takes more than 6.145.
 
-Now start with the velocities. Will the three bodies ever meet? For an equilateral triangle there’s an [exact test for direct collapse at every energy](docs/RadialLaunches.md). At zero or positive energy the [test also covers earlier lineups](docs/StartingData.md). A test for arbitrary starting positions and velocities remains open here.
+Now start with the velocities. Will the three bodies ever meet? For an equilateral triangle there’s an [exact test for direct collapse at every energy](docs/RadialLaunches.md). At zero or positive energy the [test also covers earlier lineups](docs/StartingData.md). The [Lean program](docs/ExactLaunch.md) can test your own triangle using exact fractions. Some inputs still return `undecided`.
 
-The [proof index](docs/ProofIndex.md) links all 645 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 730 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -43,7 +43,9 @@ For **any triangle with unequal sides**, a direct collapse requires the shape to
 
 For example, masses 1, 2 and 5 at the corners of a triangle with all sides of length one [meet at exactly one sixth of a time unit](docs/StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) with the specified velocities. An arbitrarily small change can prevent the collision even when the system is still shrinking and has zero angular momentum. [`UnitTriangle.exact_launch`](ThreeBody/UnitTriangle.lean#L97) · [`UnitTriangle.perturbed`](ThreeBody/UnitTriangle.lean#L72)
 
-For **any starting triangle**, nonzero angular momentum rules out triple collision. At zero or positive energy Lean also gives a minimum inward speed and bounds on when a collision could happen. Those tests alone cannot confirm a collision for a general triangle. [`Sundman.exclude_spin`](ThreeBody/Sundman.lean#L94) · [`Sundman.Total.radial_bound`](ThreeBody/RadialBound.lean#L81) · [`Sundman.Total.latest`](ThreeBody/CollapseClock.lean#L67)
+For **any starting triangle**, [nonzero angular momentum](ThreeBody/Sundman.lean#L94) rules out triple collision. At zero or positive energy Lean also gives a minimum inward speed and [a deadline](ThreeBody/CollapseClock.lean#L67). [Only a uniformly shrinking equilateral triangle can meet the speed bound exactly](ThreeBody/RadialEquality.lean#L65). Even a triangle that passes these tests might miss the collision.
+
+[Try these tests in Lean](docs/ExactLaunch.md). The program checks the proposed velocities and counts direct launches at the same energy. In [one example](ThreeBody/ExactExamples.lean#L29) it rules out the supplied velocities and proves that exactly two others work. [Double the velocities](ThreeBody/ExactExamples.lean#L119) and it proves that exactly one launch works, while leaving the proposed one undecided.
 
 ### 3. What does the first lineup tell us about the past?
 
@@ -111,7 +113,13 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **226 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **645 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **240 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **730 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+
+To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
+
+```sh
+lake env lean --run RunLaunch.lean
+```
 
 The [calculation guide](checks/README.md) lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
 
@@ -126,6 +134,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <details>
 <summary><strong>Collapse across a range of energies</strong> · Direct launch in Lean, conditional proof for earlier lineups</summary>
 
+* **Lean checked.** For exact rational inputs, the [velocity test](ThreeBody/ExactLaunch.lean#L66) and [energy count](ThreeBody/ExactCount.lean#L79) distinguish proved answers from unresolved cases. The count concerns real velocities. [Run an example](docs/ExactLaunch.md)
 * **Lean checked.** Every noncollinear triangle has exactly one direct launch at each nonnegative energy when the masses and center velocity are fixed. [Physical statement](ThreeBody/PhysicalLaunch.lean#L51)
 * **Conditional Lean proof.** [The exact count](./ThreeBody/LowTriangle.lean#L89) includes the merger itself. The [tighter interval](./ThreeBody/CriticalInterval.lean#L27) uses the separate spacings of three samples and both curvature bounds.
 * **Reproduced calculation.** With three unit masses at the corners of a triangle of base 1 and height 0.133, [two meshes bracket the same critical energy](checks/README.md#the-collapse-threshold). The proposed count changes from three to two to one. The [exclusion of all other histories](docs/drafts/first_lobe.md) still requires review.

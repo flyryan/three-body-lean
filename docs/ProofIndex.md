@@ -169,9 +169,17 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 | Can we bound the shape later on? | [Sufficient exponent](../ThreeBody/ShapeExponent.lean#L16), [power bound](../ThreeBody/ShapeDecay.lean#L84), [side ratios](../ThreeBody/ShapeLimit.lean#L89), [disk coordinates](../ThreeBody/ShapeLimit.lean#L97) |
 | Does speed add anything to the sign test? | [Exact excess](../ThreeBody/SlowTriangle.lean#L69), [rejected launch](../ThreeBody/SlowTriangle.lean#L94), [all sides shorten](../ThreeBody/SlowTriangle.lean#L107), [two valid alternatives](../ThreeBody/SlowTriangle.lean#L118) |
 
+## 14. Exact launch tests and counts
+
+[Run the program](ExactLaunch.md) · [Interpret the conditions](StartingData.md) · [Command-line interface](../RunLaunch.lean)
+
+* [Rational inputs](../ThreeBody/ExactGeometry.lean), [physical observables](../ThreeBody/ExactReadings.lean), [exact comparisons](../ThreeBody/ExactSign.lean#L30) and [energy](../ThreeBody/ExactEnergy.lean#L26).
+* [Inward speed at equality](../ThreeBody/RadialEquality.lean#L65), [shape speed](../ThreeBody/ExactThresholds.lean#L81), [correctness of every verdict](../ThreeBody/ExactLaunch.lean#L66), [complete classes](../ThreeBody/ExactLaunch.lean#L135) and [remaining cases](../ThreeBody/ExactLaunch.lean#L98).
+* [Count rule](../ThreeBody/CountDecision.lean#L69), [level given by velocities](../ThreeBody/ExactCount.lean#L21), [level given as a number](../ThreeBody/ExactCount.lean#L79) and [examples](../ThreeBody/ExactExamples.lean).
+
 ## Complete axiom audit
 
-These 645 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 730 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -1039,3 +1047,100 @@ These 645 declarations are grouped by their role in the proofs. The [verificatio
 * [`Unequal.exclusion_by_shape`](../ThreeBody/SlowTriangle.lean#L94)
 * [`Unequal.all_shortening`](../ThreeBody/SlowTriangle.lean#L107)
 * [`Unequal.alternatives`](../ThreeBody/SlowTriangle.lean#L118)
+
+### A sharp boundary for the inward speed
+
+* [`Sundman.defect_eq`](../ThreeBody/BindingGap.lean#L14)
+* [`Sundman.defect_nonneg`](../ThreeBody/BindingGap.lean#L20)
+* [`Sundman.defect_zero`](../ThreeBody/BindingGap.lean#L23)
+* [`Sundman.weighted_gap`](../ThreeBody/BindingGap.lean#L30)
+* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L37)
+* [`Sundman.binding_rigid`](../ThreeBody/BindingGap.lean#L69)
+* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L80)
+* [`Sundman.Approach.radial_rigidity`](../ThreeBody/RadialEquality.lean#L21)
+* [`Sundman.Approach.radial_initial`](../ThreeBody/RadialEquality.lean#L48)
+* [`Sundman.EventuallyCollides.rigid`](../ThreeBody/RadialEquality.lean#L65)
+* [`Sundman.exclude_boundary`](../ThreeBody/RadialEquality.lean#L83)
+
+### Exact rational and radical arithmetic for launch data
+
+* [`Exact.rational_correct`](../ThreeBody/ExactRadicals.lean#L35)
+* [`Exact.signs`](../ThreeBody/ExactRadicals.lean#L64)
+* [`Exact.Correct.extend`](../ThreeBody/ExactRadicals.lean#L86)
+* [`Exact.negative_iff`](../ThreeBody/ExactSign.lean#L15)
+* [`Exact.ordering_iff`](../ThreeBody/ExactSign.lean#L30)
+* [`Exact.sub_cast`](../ThreeBody/ExactGeometry.lean#L37)
+* [`Exact.dot_cast`](../ThreeBody/ExactGeometry.lean#L41)
+* [`Exact.sq_cast`](../ThreeBody/ExactGeometry.lean#L46)
+* [`Exact.x_cast`](../ThreeBody/ExactGeometry.lean#L56)
+* [`Exact.y_cast`](../ThreeBody/ExactGeometry.lean#L58)
+* [`Exact.z_cast`](../ThreeBody/ExactGeometry.lean#L60)
+* [`Exact.det_cast`](../ThreeBody/ExactGeometry.lean#L63)
+* [`Exact.regular_iff`](../ThreeBody/ExactGeometry.lean#L69)
+* [`Exact.equilateral_iff`](../ThreeBody/ExactGeometry.lean#L75)
+* [`Exact.Parameters.total_cast`](../ThreeBody/ExactGeometry.lean#L96)
+* [`Exact.Parameters.ab_cast`](../ThreeBody/ExactGeometry.lean#L97)
+* [`Exact.Parameters.bc_cast`](../ThreeBody/ExactGeometry.lean#L99)
+* [`Exact.Parameters.ac_cast`](../ThreeBody/ExactGeometry.lean#L101)
+* [`Exact.Parameters.weight_cast`](../ThreeBody/ExactGeometry.lean#L103)
+* [`Exact.Parameters.light_cast`](../ThreeBody/ExactGeometry.lean#L105)
+* [`Exact.Parameters.factor_cast`](../ThreeBody/ExactGeometry.lean#L107)
+* [`Exact.Parameters.gravity_cast`](../ThreeBody/ExactGeometry.lean#L109)
+* [`Exact.gain_cast`](../ThreeBody/ExactReadings.lean#L19)
+* [`Exact.score_cast`](../ThreeBody/ExactReadings.lean#L28)
+* [`Exact.Parameters.relative_cast`](../ThreeBody/ExactReadings.lean#L45)
+* [`Exact.Parameters.size_cast`](../ThreeBody/ExactReadings.lean#L52)
+* [`Exact.Parameters.inward_cast`](../ThreeBody/ExactReadings.lean#L55)
+* [`Exact.Parameters.shapeRate_cast`](../ThreeBody/ExactReadings.lean#L60)
+* [`Exact.Parameters.size_pos`](../ThreeBody/ExactReadings.lean#L67)
+* [`Exact.Parameters.spin_cast`](../ThreeBody/ExactReadings.lean#L77)
+* [`Exact.Parameters.spin_exclusion`](../ThreeBody/ExactReadings.lean#L86)
+* [`Exact.Parameters.compare_correct`](../ThreeBody/ExactEnergy.lean#L26)
+* [`Exact.Parameters.energy_correct`](../ThreeBody/ExactEnergy.lean#L61)
+
+### Which velocities can lead to collapse?
+
+* [`Exact.Parameters.direct_implies_total`](../ThreeBody/ExactRadial.lean#L17)
+* [`Exact.Parameters.radial_iff`](../ThreeBody/ExactRadial.lean#L23)
+* [`Exact.Parameters.radial_or_equal`](../ThreeBody/ExactRadial.lean#L43)
+* [`Exact.Parameters.accepts_sound`](../ThreeBody/ExactRadial.lean#L61)
+* [`Exact.Parameters.equilateral_total`](../ThreeBody/ExactRadial.lean#L67)
+* [`Exact.Parameters.slow_iff`](../ThreeBody/ExactThresholds.lean#L18)
+* [`Exact.Parameters.too_slow`](../ThreeBody/ExactThresholds.lean#L34)
+* [`Exact.Parameters.not_inward`](../ThreeBody/ExactThresholds.lean#L40)
+* [`Exact.Parameters.positive_gain`](../ThreeBody/ExactThresholds.lean#L47)
+* [`Exact.Parameters.required_bound`](../ThreeBody/ExactThresholds.lean#L62)
+* [`Exact.Parameters.shape_too_slow`](../ThreeBody/ExactThresholds.lean#L81)
+* [`Exact.Parameters.correct`](../ThreeBody/ExactLaunch.lean#L66)
+* [`Exact.Parameters.undecided_iff`](../ThreeBody/ExactLaunch.lean#L98)
+* [`Exact.Parameters.outside_iff`](../ThreeBody/ExactLaunch.lean#L112)
+* [`Exact.Parameters.direct_iff`](../ThreeBody/ExactLaunch.lean#L122)
+* [`Exact.Parameters.complete`](../ThreeBody/ExactLaunch.lean#L135)
+
+### How many direct launches are there at this energy?
+
+* [`Exact.Parameters.level_offset`](../ThreeBody/ExactLevels.lean#L19)
+* [`Exact.Parameters.level_negative`](../ThreeBody/ExactLevels.lean#L26)
+* [`Exact.Parameters.level_size`](../ThreeBody/ExactLevels.lean#L34)
+* [`Exact.Parameters.level_above`](../ThreeBody/ExactLevels.lean#L45)
+* [`Exact.Parameters.level_two`](../ThreeBody/ExactLevels.lean#L51)
+* [`Exact.Parameters.one_of_unique`](../ThreeBody/ExactLevels.lean#L62)
+* [`Exact.Parameters.two_of_equilateral`](../ThreeBody/ExactLevels.lean#L72)
+* [`Exact.Parameters.empty_below`](../ThreeBody/CountDecision.lean#L38)
+* [`Exact.Parameters.pair_by_size`](../ThreeBody/CountDecision.lean#L51)
+* [`Exact.Parameters.count_rule`](../ThreeBody/CountDecision.lean#L69)
+* [`Exact.Parameters.count_correct`](../ThreeBody/ExactCount.lean#L21)
+* [`Exact.Parameters.fits_iff`](../ThreeBody/ExactCount.lean#L41)
+* [`Exact.Parameters.bindingComparison_correct`](../ThreeBody/ExactCount.lean#L59)
+* [`Exact.Parameters.countAt_correct`](../ThreeBody/ExactCount.lean#L79)
+* [`Exact.Examples.slow_answer`](../ThreeBody/ExactExamples.lean#L22)
+* [`Exact.Examples.two_others`](../ThreeBody/ExactExamples.lean#L29)
+* [`Exact.Examples.count_table`](../ThreeBody/ExactExamples.lean#L40)
+* [`Exact.Examples.open_input`](../ThreeBody/ExactExamples.lean#L47)
+* [`Exact.Examples.spatial`](../ThreeBody/ExactExamples.lean#L57)
+* [`Exact.Examples.escape_boundary`](../ThreeBody/ExactExamples.lean#L70)
+* [`Exact.Examples.boundary_answer`](../ThreeBody/ExactExamples.lean#L88)
+* [`Exact.Examples.boundary_impossible`](../ThreeBody/ExactExamples.lean#L93)
+* [`Exact.Examples.near_boundary`](../ThreeBody/ExactExamples.lean#L102)
+* [`Exact.Examples.other_branches`](../ThreeBody/ExactExamples.lean#L109)
+* [`Exact.Examples.one_remains`](../ThreeBody/ExactExamples.lean#L119)

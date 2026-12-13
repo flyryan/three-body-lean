@@ -17,3 +17,4 @@ public import ThreeBody.UnequalLaunch
 public import ThreeBody.UnitNegative
 public import ThreeBody.ShapeLimit
 public import ThreeBody.SlowTriangle
+public import ThreeBody.ExactExamples

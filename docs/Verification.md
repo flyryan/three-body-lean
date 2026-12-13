@@ -98,6 +98,8 @@ The [equilateral guide](RadialLaunches.md) connects the [shape comparison](../Th
 
 ## Inspecting tests on starting velocities
 
+After the build, `lake env lean --run RunLaunch.lean` runs the [exact examples](ExactLaunch.md). Compare the [input types](../ThreeBody/ExactGeometry.lean) and [meaning of each answer](../ThreeBody/ExactLaunch.lean#L58) with the [Newtonian definitions](StartingData.md#which-motions-count). The [examples checked by kernel reduction](../ThreeBody/ExactExamples.lean) do not depend on the command-line interface.
+
 Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions and [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84) for a two-way test on the given launch. The [proof guide](StartingData.md) describes where the argument uses continuity across earlier collisions. The test in [`Sundman.EventuallyCollides.test`](../ThreeBody/Equilateral.lean#L27) gives necessary conditions for a wider range of starting triangles.
 
 | Question | Modules |

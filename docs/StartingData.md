@@ -12,6 +12,8 @@ For **any triangle with unequal sides**, you can [measure the rate of shape chan
 
 For more general starting data the checks below can rule out many launches. Passing them can leave the answer open. A separate [existence and uniqueness theorem](DirectCollapse.md) counts launches when there is no earlier lineup.
 
+[Run the tests in Lean](ExactLaunch.md) with exact rational inputs, including the two unequal-mass examples and a triangle exactly at the inward-speed threshold.
+
 ## A collision at exactly one sixth of a time unit
 
 Use gravity constant $`G=1`$ and an equilateral triangle of side one. The table gives positions and velocities in the same coordinates. The number $`p`$ changes the velocities of A and B along their common side.
@@ -64,7 +66,7 @@ J=0,\qquad d_0>0,\qquad
 d_0^2 \ge 2eI_0+2\kappa\sqrt{I_0}.
 ```
 
-The last inequality measures how much of the velocity must point inward. The time then lies between [a lower bound](../ThreeBody/CollapseClock.lean#L80) and [an upper bound](../ThreeBody/CollapseClock.lean#L67)
+The last inequality measures how much of the velocity must point inward. [Equality forces an equilateral triangle shrinking uniformly](../ThreeBody/RadialEquality.lean#L65). For all other triangles the inequality must be strict. See the [3–4–5 triangle right on the boundary](ExactLaunch.md#an-exact-boundary). The time then lies between [a lower bound](../ThreeBody/CollapseClock.lean#L80) and [an upper bound](../ThreeBody/CollapseClock.lean#L67)
 
 ```math
 \frac{I_0}{2d_0} \le T \le \frac{2I_0^{3/4}}{3\sqrt{2\kappa}} .
@@ -95,7 +97,9 @@ Each component of angular momentum satisfies the [inequality](../ThreeBody/Momen
 
 The quantity in parentheses on the left is [nondecreasing](../ThreeBody/RadialBound.lean#L27) and bounded above by $`2eI+2\kappa\sqrt I`$, which tends to zero. This proves the [inward-speed bound](../ThreeBody/RadialBound.lean#L81). It also implies that $`I^{3/4}`$ decreases at least as fast as $`(3/2)\sqrt{2\kappa}`$, giving the [upper time bound](../ThreeBody/CollapseClock.lean#L43).
 
-**Equality.** An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L87) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
+**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/BindingGap.lean#L30) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/BindingGap.lean#L69).
+
+An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L87) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
 
 ## Why the printed digits matter
 
