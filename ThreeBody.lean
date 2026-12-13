@@ -60,3 +60,4 @@ public import ThreeBody.SpaceSearchMaterial
 public import ThreeBody.SpatialWindowShort
 public import ThreeBody.SpatialWindowExample
 public import ThreeBody.SpaceReadOffset
+public import ThreeBody.SpaceReadPrime

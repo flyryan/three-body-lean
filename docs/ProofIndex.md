@@ -524,9 +524,19 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Do ordinary positions and velocities recover the same motion? | [Coordinates](../ThreeBody/SpaceReadPhysical.lean#L30) · [Speeds](../ThreeBody/SpaceReadPhysical.lean#L60) · [Impact time](../ThreeBody/SpaceReadOrdinary.lean#L76) |
 | What does the solver guarantee? | [Inputs and output](../ThreeBody/SpaceReadProgram.lean#L36) · [Unlimited solver](../ThreeBody/SpaceReadOffset.lean#L70) · [Bounded search](../ThreeBody/SpaceReadOffset.lean#L76) |
 
+## 42. Bounded searches for the impact positions
+
+[Six tests](Impact.md#returning-to-contact) · [All audited steps](AuditRecovery.md) · [Reproduce them](../checks/README.md#reconstructing-a-collision)
+
+| Question | Lean proof |
+| --- | --- |
+| Does the solver check the precision and time bracket? | [Coefficients](../ThreeBody/SpaceReadTrial.lean#L33) · [Time and position test](../ThreeBody/SpaceReadTrial.lean#L54) |
+| Can a stored value change a starting coordinate? | [Same real value](../ThreeBody/SpaceReadPrime.lean#L25) · [Same motion](../ThreeBody/SpaceReadPrime.lean#L69) |
+| How do we know the returned positions are correct? | [General search](../ThreeBody/SpaceReadPrime.lean#L80) · [Contact](../ThreeBody/SpaceReadPrime.lean#L88) |
+
 ## Complete axiom audit
 
-These 7063 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7074 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -555,3 +565,4 @@ These 7063 declarations are grouped by their role in the proofs. The [verificati
 * [Computing many positions with common coefficients](AuditWindow.md)
 * [Guaranteeing a time interval at zero angular momentum](AuditSafety.md)
 * [Reconstructing a collision from ordinary Cartesian starting data](AuditImpact.md)
+* [Finding the impact positions with a bounded search](AuditRecovery.md)

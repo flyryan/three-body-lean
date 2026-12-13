@@ -1,4 +1,4 @@
-import ThreeBody.SpaceReadOffset
+import ThreeBody.SpaceReadPrime
 import ThreeBody.SpaceArithCircuitProposal
 
 /-! Build ordinary Cartesian starts for six known impacts. See docs/Impact.md. -/
@@ -13,7 +13,7 @@ def emit (v : Trio) (k : ℕ) : IO Unit := do
     IO.println (String.intercalate " " a)
 
 def run (c : Arithmetic.Circuit.Plan) (a : Example) (h : Genuine a) (q : ℚ) (hq : Offset q)
-    (digits levels : ℕ) (ε : ℚ) : IO Unit := do
+    (single : Bool) (digits levels : ℕ) (ε : ℚ) : IO Unit := do
   let row := initial a h c q hq
   let k := 32 * ((digits+31)/32)
   let t := approx row.time.data row.time.readable k
@@ -23,7 +23,9 @@ def run (c : Arithmetic.Circuit.Plan) (a : Example) (h : Genuine a) (q : ℚ) (h
   if levels == 0 then
     IO.println "data-only"
     return
-  let p := limit a.sys row (initial_global c h hq) ε (levels-1)
+  let p := if single then
+    aim c a.sys row (initial_global c h hq).ordinary ε ⟨-1/4,1/4,64,480⟩ 150 levels
+    else limit a.sys row (initial_global c h hq) ε (levels-1)
   let some y := p | IO.println "limit"; return
   let r := y.certificate
   unless (r.verify (ε/2)).isSome do throw <| IO.userError "invalid packet"
@@ -34,16 +36,18 @@ def run (c : Arithmetic.Circuit.Plan) (a : Example) (h : Genuine a) (q : ℚ) (h
 end ImpactCLI
 
 def main (args : List String) : IO Unit := do
-  let [which,whereAt,prec,maxLevels,places] := args | throw <| IO.userError "usage: RunImpact.lean (12|23|31|all) (-|+|both) bits levels places"
+  let single := args.head? == some "single"
+  let args := if single then args.drop 1 else args
+  let [which,whereAt,prec,maxLevels,places] := args | throw <| IO.userError "usage: RunImpact.lean [single] (12|23|31|all) (-|+|both) bits levels-or-workBits places"
   let some k := prec.toNat? | throw <| IO.userError "bits"
   let some m := maxLevels.toNat? | throw <| IO.userError "levels"
   let some d := places.toNat? | throw <| IO.userError "places"
   let some c := Arithmetic.Circuit.prepared? | throw <| IO.userError "circuit"
   let run := fun (a : Example) (h : Genuine a) => do
     if whereAt == "-" || whereAt == "both" then
-      ImpactCLI.run c a h (-(1/257)) (by constructor <;> norm_num) k m (1/10^d)
+      ImpactCLI.run c a h (-(1/257)) (by constructor <;> norm_num) single k m (1/10^d)
     if whereAt == "+" || whereAt == "both" then
-      ImpactCLI.run c a h (1/257) (by constructor <;> norm_num) k m (1/10^d)
+      ImpactCLI.run c a h (1/257) (by constructor <;> norm_num) single k m (1/10^d)
   unless ["12","23","31","all"].contains which && ["-","+","both"].contains whereAt do
     throw <| IO.userError "case or side"
   if which == "12" || which == "all" then run pair₁ genuine₁

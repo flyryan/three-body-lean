@@ -146,6 +146,16 @@ Expect **6 ordinary starts, 114 input scalars, 0 impact outputs and 114 negative
 
 The argument choices are `12`, `23`, `31` or `all`, followed by `-`, `+` or `both`, display bits, number of search levels and decimal places of accuracy. A positive level count asks the solver to try to reach contact. Each level can be expensive. The word `limit` means the search ended without a certificate.
 
+To find the impact positions, use `single` to set the working precision directly. This avoids repeated low-precision attempts. Allow several minutes for the six searches and the separate arithmetic check. The exact fractions can occupy many lines on a terminal.
+
+```sh
+lake env lean --run RunImpact.lean single all both 192 960 26 > .local/impacts.txt
+python checks/series/impact.py --all --hits --resolve .local/impacts.txt
+lake env lean --run RunImpact.lean single 12 - 96 16 26 | tail -1
+```
+
+The first check should report **6 ordinary starts, 114 input scalars, 6 impact outputs and 132 negative controls**. The `--hits` flag requires a certificate in every case. The `--resolve` flag checks that the starting gap is larger than four times the tolerance and that the answer moved by more than one tolerance. The last command deliberately sets the precision too low. Expect `limit`.
+
 ## Many times in one run
 
 [RunWindow.lean](../RunWindow.lean) takes the same first 22 numbers as the [single-time program](#forecasting-from-positions-and-velocities). Next give **the positive tolerance first**, then one or more times. Each input line builds one table. After the filename, supply a step count for each direction, the exponent $`k`$ for a grid with $`2^k`$ subdivisions, and the number of accuracy bits. Smaller values can give `inconclusive`. The interpreter can take several minutes for these examples.

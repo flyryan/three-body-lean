@@ -7067,3 +7067,14 @@ open ThreeBody
 #print axioms Space.Reading.initial_global
 #print axioms Space.Reading.initial_reaches
 #print axioms Space.Reading.initial_partial
+#print axioms Space.Reading.tryPrefix_ok
+#print axioms Space.Reading.tryBox_ok
+#print axioms Space.Reading.trial_ok
+#print axioms Space.Reading.trial_reaches
+#print axioms Space.Reading.cached_rep
+#print axioms Space.Reading.prime_val
+#print axioms Space.Reading.prime_points
+#print axioms Space.Reading.prime_ordinary
+#print axioms Space.Reading.Matches.prime
+#print axioms Space.Reading.aim_ok
+#print axioms Space.Reading.aim_reaches

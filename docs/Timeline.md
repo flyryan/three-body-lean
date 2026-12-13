@@ -63,7 +63,7 @@ I ran the [shared table program](Reuse.md#running-a-smaller-table) on 19 short f
 
 I added an [exact check on the requested time](Safety.md). It guaranteed 67 forecasts with zero angular momentum among 274 test queries. A separate calculation using fractions agreed with the program on all 274, including four exact ties.
 
-I checked [six starts near a collision](Impact.md), one on either side for each choice of pair. Lean proves that the starting positions and velocities determine the correct impact positions at the supplied time.
+I checked [six starts near a collision](Impact.md), one on either side for each choice of pair. Lean proves that the starting positions and velocities determine the correct impact positions at the supplied time. [All six forecasts](Impact.md#returning-to-contact) returned positions within the requested distance of the known answers.
 
 ## Lean proofs
 

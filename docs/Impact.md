@@ -29,6 +29,16 @@ The masses are 1, 2 and 5, in that order. We used the [series parameter](Series.
 
 The [independent calculation](../checks/series/impact.py) gets velocities by dividing changes in position by changes in the clock. The Lean program uses momenta. All 114 printed numbers passed the comparison. Shifting any one by three units of its allowed error failed the same comparison. These numerical checks cover the inputs.
 
+## Returning to contact
+
+We ran [the search](../RunImpact.lean) on all six starting points. We supplied the time of impact and asked for the position of each body to within $`10^{-26}`$. The solver had to locate that time on its own internal clock. In every run it started with the same interval from −1/4 to 1/4 on the new series, with no estimate of where contact would be in that interval.
+
+**All six searches succeeded.** The largest distance from a returned position to its known value was below $`1.31\times10^{-36}`$. Even the smallest starting gap was more than 36,000 times the requested tolerance. Returning the starting positions would fail the test.
+
+The program used 64 terms, 960 bits of working precision and 480 bits for the coefficients it passed to the search. We allowed 150 subdivisions along a search path. Repeating one case with just 16 working bits returned no certificate. The [proof for this bounded search](../ThreeBody/SpaceReadPrime.lean#L88) covers every successful return.
+
+The numerical checks use exact fractions for the known impact positions and for each returned coordinate. The [reproduction instructions](../checks/README.md#reconstructing-a-collision) include a test that fails if the tolerance would hide the starting gap. See [all the bounded search proofs](AuditRecovery.md).
+
 ## What the proof covers
 
 For each of these three [examples](../ThreeBody/SpaceReadModels.lean#L19), any rational $`u`$ with $`0<|u|\le 1/2`$ gives an ordinary start. The [unlimited solver](../ThreeBody/SpaceReadOffset.lean#L70) returns positions within the requested distance at the exact time of impact. A [limited search](../ThreeBody/SpaceReadOffset.lean#L76) has the same guarantee whenever it returns an answer.
