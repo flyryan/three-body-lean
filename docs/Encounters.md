@@ -43,7 +43,7 @@ The [fourteen formulas](Seven.md#reading-the-exact-data) predict the time and di
 
 ## What was checked, and where
 
-* **Lean’s kernel** checked the implication from a successful test to the conclusions about Newtonian motion. It also checked the arithmetic comparing the exact interval endpoints with the prediction table.
+* **Lean’s kernel** checked the implication from a successful test to the conclusions about Newtonian motion. It also checked the arithmetic comparing the exact interval endpoints with the prediction table. For comparison, [two smaller examples](KernelRuns.md) include the numerical tests themselves in the kernel proof.
 * **We ran the Lean program** to establish acceptance of the two large files. Reproducing this part requires running the checker. The kernel did not evaluate either entire file. Both test modes rejected 85 deliberate changes, including an omitted pass, a duplicate pass and a wrong pair.
 * **A separate numerical check** used the same position polynomials and reconstructed the forces and error bounds [by another method](Twelve.md#how-we-checked-the-seven-passes). It found seven entries, seven minima and seven exits, and checked all fourteen intervals from each run.
 

@@ -602,9 +602,19 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Which pair came closest over the full closed time interval? | [Fifth visit](../ThreeBody/SpaceNewtonEventClosest.lean#L73) |
 | What does each successful test imply from the original initial data? | [Motion and seven visits](../ThreeBody/SpaceNewtonEventResult.lean#L64), [comparison with all fourteen predictions](../ThreeBody/SpatialNominalResult.lean#L49) |
 
+## 49. Two complete calculations inside the kernel
+
+[Inputs, numerical bounds and reproduction](KernelRuns.md) · [All supporting declarations](AuditKernelRuns.md)
+
+| Question | Lean proof |
+| --- | --- |
+| Can the kernel evaluate the trajectory test on the original starting data? | [Step at time 0.1](../ThreeBody/SpatialInitialCheck.lean#L25), [rational answer](../ThreeBody/SpatialInitialResult.lean#L26), [full conclusion](../ThreeBody/SpatialInitialResult.lean#L39) |
+| Can it handle multiple encounters? | [Seventeen steps](../ThreeBody/SpatialFlybyCheck.lean#L16), [two separate visits](../ThreeBody/SpatialFlybyResult.lean#L32), [physical conclusion from the launch data](../ThreeBody/SpatialFlybyTurns.lean#L48) |
+| Does it reject altered reports and physical data? | [Fourteen negative tests](../ThreeBody/SpatialFlybyControls.lean#L25) |
+
 ## Complete axiom audit
 
-These 7529 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 7542 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -640,3 +650,4 @@ These 7529 declarations are grouped by their role in the proofs. The [verificati
 * [An exact decision at the negative-energy deadline](AuditEndpoints.md)
 * [A Newtonian position and velocity check through physical time 12](AuditTwelve.md)
 * [Seven minima, seven separate visits and fourteen predictions](AuditEncounters.md)
+* [Two examples checked entirely by the Lean kernel](AuditKernelRuns.md)

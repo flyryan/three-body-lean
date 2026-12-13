@@ -28,7 +28,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 7529 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 7542 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -265,7 +265,9 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1322 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7529 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1329 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **7542 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+
+For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -481,6 +483,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 <details>
 <summary><strong>Seven close passes and the cost of finding them</strong> · Lean proofs and two runs on the original starting data</summary>
 
+* **Lean checked, including the numerical inputs.** On the [original starting data](ThreeBody/SpatialInitialResult.lean#L39) the bodies stay at least 2.9 apart through time 0.1. A [different launch](ThreeBody/SpatialFlybyTurns.lean#L48) produces exactly two visits below 0.6, first A–B and then A–C. [All input and output numbers](docs/KernelRuns.md)
 * **Lean proof and program run.** The [encounter theorem](ThreeBody/SpaceNewtonEventResult.lean#L64) counts seven local minima below 0.6 and seven separate visits. All pair distances stay above or equal to 0.00841. Final errors are below $`6\times10^{-24}`$ in position and $`4\times10^{-23}`$ in velocity. The kernel checked what acceptance guarantees. The [Lean program checked the 478 steps](docs/Encounters.md).
 * **Lean proof and program run.** At higher precision the [same seven times and distances](ThreeBody/SpatialNominalResult.lean#L49) fall within one sixth of their predicted error allowances. Both runs passed an independent numerical check. [Reproduce the runs](checks/README.md#counting-all-seven-encounters)
 * **Lean checked.** In the [seven-pass example with masses 3, 4 and 5](docs/Seven.md#the-experiment), multiplying all three starting velocities by the same nonzero number always leaves some angular momentum. That rules out triple collision. The same conclusion holds for a separate family in which each of [22 inputs changes independently](docs/Seven.md#independent-changes-to-the-inputs) by at most $`2^{-16}`$ from its original value. [`Seven.exclude`](ThreeBody/SevenVelocity.lean#L37) · [`Seven.Neighborhood.exclude`](ThreeBody/SevenNeighborhood.lean#L104)

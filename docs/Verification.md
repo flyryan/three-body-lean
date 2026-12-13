@@ -5,6 +5,7 @@
 ## Choose a check
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* To see the proof checker do [the numeric work as well](KernelRuns.md), start with the two short examples. Their inputs are fractions in the Lean source. Each theorem can be checked without a generated file.
 * For [the numerical and symbolic checks](../checks/README.md), use Python in a separate environment. The [lineup](../checks/README.md#checking-prescribed-lineups) and [flyby](../checks/README.md#checking-the-almost-symmetric-flyby) calculations also need C++17 and GMP. Each check lists the part of a draft it tests. These scripts run independently of Lean.
 * For the [seven-pass coefficient check](#checking-the-seven-pass-calculation), the Python standard library is enough. This checks the supplied numbers. Certifying the trajectories that produced them is a separate problem.
 

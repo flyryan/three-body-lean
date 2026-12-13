@@ -7533,3 +7533,16 @@ open ThreeBody
 #print axioms Space.Newton.Nominal.coarse
 #print axioms Space.Newton.Nominal.result
 #print axioms Space.Newton.Nominal.from_start
+#print axioms Space.Newton.FirstStep.checked
+#print axioms Space.Newton.FirstStep.report
+#print axioms Space.Newton.FirstStep.ready
+#print axioms Space.Newton.FirstStep.from_start
+#print axioms Space.Newton.Flythrough.valid
+#print axioms Space.Newton.Flythrough.accepted
+#print axioms Space.Newton.Flythrough.passes
+#print axioms Space.Newton.Flythrough.correct
+#print axioms Space.Newton.Flythrough.two_visits
+#print axioms Space.Newton.Flythrough.turns
+#print axioms Space.Newton.Flythrough.from_input
+#print axioms Space.Newton.Flythrough.reject_reports
+#print axioms Space.Newton.Flythrough.reject_changes

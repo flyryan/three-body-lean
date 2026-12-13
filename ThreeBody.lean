@@ -67,3 +67,6 @@ public import ThreeBody.SpaceLocalCrossing
 public import ThreeBody.SpatialEndpointTilt
 public import ThreeBody.SpaceNewtonTwelve
 public import ThreeBody.SpatialNominalResult
+public import ThreeBody.SpatialInitialResult
+public import ThreeBody.SpatialFlybyTurns
+public import ThreeBody.SpatialFlybyControls

@@ -69,6 +69,8 @@ I worked out an [earliest possible time of collapse at negative energy](RadialTi
 
 I [ran a Newtonian calculation through time 12](Twelve.md) for the seven-pass example. The Lean program accepted 478 steps and [checked the exact count](Encounters.md). I repeated the calculation at higher precision to check all seven times and distances against the predictions. An independent calculation recovered the same seven visits from the position curves.
 
+I made [two examples small enough for Lean’s kernel to evaluate in full](KernelRuns.md). One starts from the seven-pass data and stops at time 0.1. The other sends one body past two others and counts both encounters.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
