@@ -39,9 +39,9 @@ Now take the picture at the **first** alignment. Keep the body labels and distan
 | --- | --- | --- |
 | Triangle | [Every time](../ThreeBody/DatedSnapshot.lean#L48) | All positions and velocities through the observation in the given coordinates |
 | Two or three bodies coincide | [Every time](../ThreeBody/DatedCollision.lean#L47) | The starting triangle and the whole motion up to one rigid transformation |
-| Three distinct points on a line | [All sufficiently large times](../ThreeBody/DatedLine.lean#L67). [Sufficiently short times are impossible](../ThreeBody/DatedLine.lean#L76). | The same uniqueness whenever the time is attainable |
+| Three distinct points on a line | [Every time strictly above one positive limit](../ThreeBody/DelaySufficient.lean#L63) | The same uniqueness whenever the time is attainable |
 
-At a collision the [statement](../ThreeBody/DatedLine.lean#L27) includes positions at impact and velocities strictly before it. There is no prescription for what happens afterward. Among lineups, [collisions are exactly the targets attainable at every positive time](../ThreeBody/DatedCollision.lean#L63). The complete set of times for three distinct points is a separate question.
+At a collision the [statement](../ThreeBody/DatedLine.lean#L27) includes positions at impact and velocities strictly before it. There is no prescription for what happens afterward. Among lineups, [collisions are exactly the targets attainable at every positive time](../ThreeBody/DatedCollision.lean#L63). For three distinct points, the lower time limit is [continuous in all three distances](../ThreeBody/LineDelay.lean#L68).
 
 ### How energy changes with the clock
 
@@ -51,7 +51,7 @@ For fixed noncollinear positions $`Q`$, let $`U(Q)=G\sum_{i<j} m_i m_j/r_{ij}`$.
 -U(Q)<E<0.
 ```
 
-[Lean checks both directions](../ThreeBody/TimeEnergy.lean#L24). Every energy in that interval occurs exactly once as the elapsed time runs from zero to infinity. The correspondence is strictly increasing and continuous in both directions. A longer fall to the same triangle has more kinetic energy there. For a fixed collision the [corresponding interval](../ThreeBody/TimeEnergy.lean#L56) is every negative energy. Energy in that statement is evaluated before impact.
+[Lean checks both directions](../ThreeBody/TimeEnergy.lean#L24). Every energy in that interval occurs exactly once as the elapsed time runs from zero to infinity. The correspondence is strictly increasing and continuous in both directions. A longer fall to the same triangle has more kinetic energy there. For a fixed collision the [corresponding interval](../ThreeBody/TimeEnergy.lean#L56) is every negative energy. Energy in that statement is evaluated before impact. For three separate bodies in a line, the [lower energy limit](ArrivalTimes.md#where-the-limits-come-from) lies strictly between $`-U(Q)`$ and 0. A [single Lean theorem](../ThreeBody/LineSchedule.lean#L85) gives the complete time and energy correspondence for all three cases.
 
 At fixed energy a noncollinear observation also has a [continuous inverse in distances](../ThreeBody/SampleInverse.lean#L39). Nearby measurements give nearby release lengths and elapsed times. This qualitative result does not specify how many digits a particular calculation needs.
 

@@ -101,6 +101,8 @@ For an observation **before** alignment, inspect [the physical motion](../ThreeB
 
 Start with the [motion assumptions](../ThreeBody/FreeMotion.lean#L21) and the [first lineup from initial data](../ThreeBody/InitialLineup.lean#L28). Check the [matrix estimate](../ThreeBody/FreeTrial.lean), the [mass factor](../ThreeBody/TimeFactors.lean#L66), the [strict comparison](../ThreeBody/TimeComparison.lean#L27) and the [example with rational endpoints](../ThreeBody/TimeExample.lean#L34). The check is against a formula that has been transcribed from [Theorem 2.1](https://arxiv.org/pdf/2211.02512#page=4). Matching that transcription to the paper is a human review step.
 
+The [three-case schedule](../ThreeBody/LineSchedule.lean#L85) uses the graph of actual time and energy pairs. For a line of distinct bodies, check the [strict exclusion of the limiting time](../ThreeBody/DelayNecessary.lean#L42) and [existence at every later time](../ThreeBody/DelaySufficient.lean#L52). The [continuity argument](../ThreeBody/LineDelay.lean#L68) treats collision targets by a bound that tends to zero.
+
 ## Checking the boundary of the lineup map
 
 The [frontier](../ThreeBody/ClosedLineups.lean#L53) uses the plane of collinear triples. The original starts are triangles. [Adding their limiting positions](../ThreeBody/FlatSources.lean#L84) admits a collinear release with three distinct bodies. [The clock](../ThreeBody/ClosedRelease.lean#L73) is the lifetime of a joint system. [The Newtonian motion stays regular](../ThreeBody/FlatFall.lean#L41) through that time.

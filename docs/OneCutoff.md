@@ -22,6 +22,8 @@ The [numerical calculation](../checks/research/verify_brake_map.py) puts the fir
 
 Lean proves the existence and uniqueness of the cutoff. The decimal comes from two calculations of a transverse zero, one using a matrix and the other an alternating series. These calculations use separate software. The [mass-only inequality](MissingLineups.md#reading-the-rule-as-a-size-limit) gives a rigorous upper bound of about 0.99981 in this example.
 
+The [time and energy theorem](ArrivalTimes.md) answers the corresponding question when the photograph fixes all three distances and the elapsed time is allowed to vary.
+
 ## Exact statement
 
 Fix $`G>0`$, three positive masses and total energy $`-h<0`$. Work in a finite-dimensional real inner product space of dimension at least two. Label the bodies and keep all three distances $`s=(r_{12},r_{23},r_{13})`$. Assume each distance is positive and one is the sum of the other two. Write $`P`$ for the set of first-lineup records from noncollinear releases at rest. Include a first binary collision and the equilateral triple collision. Define

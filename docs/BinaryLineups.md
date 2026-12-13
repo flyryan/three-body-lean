@@ -70,6 +70,6 @@ Every convergent sequence of attainable distances in the band now has a subseque
 
 [Every positive duration works](../ThreeBody/DatedCollision.lean#L47) for the specified collision. A change of length scale changes the duration and energy together. Along a binary ray, the fixed-energy inverse is continuous and the first-lineup time has positive lower and finite upper bounds. Rescaling back to the requested distances therefore gives all positive times. The [time and energy comparison](../ThreeBody/TimeEnergy.lean#L56) pairs each time with exactly one negative energy.
 
-For [three distinct points on the line](MissingLineups.md) short times and some energies are impossible. Every collision target lies inside the attainable set at fixed negative energy. The [boundary curves](LineupBoundary.md) contain only lineups with three positive distances. The [snapshot guide](Snapshots.md) compares the three cases.
+For three distinct points on the line, [each time above a positive limit works](ArrivalTimes.md). As two bodies come together this limit tends to zero. Every collision target lies inside the attainable set at fixed negative energy. The [boundary curves](LineupBoundary.md) contain only lineups with three positive distances. The [snapshot guide](Snapshots.md) compares the three cases.
 
 The argument ends at first contact. No rule for continuing a collision or prescribing velocities afterward enters the proof.

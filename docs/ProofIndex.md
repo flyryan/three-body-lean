@@ -274,8 +274,8 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | How does a picture give the velocities? | [Fixed coordinates](../ThreeBody/InteriorVelocity.lean#L54) · [Last velocity](../ThreeBody/InteriorUnique.lean#L43) · [All positions and velocities](../ThreeBody/InteriorUnique.lean#L67) |
 | Do nearby measurements give nearby release lengths and times? | [Forward](../ThreeBody/ReleaseSample.lean#L65) · [Inverse](../ThreeBody/SampleInverse.lean#L39) · [Domain](../ThreeBody/ReadSnapshot.lean#L28) |
 | Can the time be supplied instead? | [Scaling](../ThreeBody/ChangeScale.lean#L22) · [Intermediate value](../ThreeBody/ScaleClock.lean#L28) · [Every positive time](../ThreeBody/DatedSnapshot.lean#L48) |
-| Which times work at alignment? | [All sufficiently late times](../ThreeBody/DatedLine.lean#L67) · [Early exclusion](../ThreeBody/DatedLine.lean#L76) · [Every time exactly at collision targets](../ThreeBody/DatedCollision.lean#L63) |
-| Can time and energy be interchanged continuously? | [Triangle](../ThreeBody/TimeEnergy.lean#L24) · [Collision](../ThreeBody/TimeEnergy.lean#L56) |
+| Which times work at alignment? | [Exact interval](../ThreeBody/DelaySufficient.lean#L72) · [Explicit early exclusion](../ThreeBody/DatedLine.lean#L76) · [Every time exactly at collision targets](../ThreeBody/DatedCollision.lean#L63) |
+| Can time and energy be interchanged continuously? | [Triangle](../ThreeBody/TimeEnergy.lean#L24) · [Line](../ThreeBody/LineSchedule.lean#L43) · [Collision](../ThreeBody/TimeEnergy.lean#L56) |
 | What is proved in the 3–4–5 example? | [Known energy](../ThreeBody/SnapshotExample.lean#L66) · [Known time](../ThreeBody/SnapshotExample.lean#L79) |
 
 ## 23. The boundary of the first-lineup map
@@ -303,9 +303,21 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | What if a different body is in the middle? | [All permutations](../ThreeBody/LineSpacing.lean#L66) · [One intersection](../ThreeBody/OneCutoff.lean#L26) |
 | Which sizes work? | [Exact cutoff](../ThreeBody/OneCutoff.lean#L56) · [Unique release below it](../ThreeBody/OneCutoff.lean#L74) |
 
+## 25. Time and energy for every photograph
+
+[What the limits mean](ArrivalTimes.md) · [Numerical example](OneCutoff.md#an-example-with-equal-masses)
+
+| Question | Lean proof |
+|---|---|
+| How does the limiting size change? | [Continuous reciprocal](../ThreeBody/GaugeContinuity.lean#L46) · [Behavior at collision](../ThreeBody/GaugeContinuity.lean#L72) · [Scaling](../ThreeBody/LineGauge.lean#L69) |
+| Which targets are possible at each energy? | [Change of units](../ThreeBody/LineRescale.lean#L80) · [The three tests](../ThreeBody/GaugeRange.lean#L26) · [Shrinking any limiting record](../ThreeBody/GaugeRange.lean#L49) |
+| Which times work? | [Last admissible energy in the closure](../ThreeBody/LineDelay.lean#L48) · [Necessity](../ThreeBody/DelayNecessary.lean#L42) · [Sufficiency](../ThreeBody/DelaySufficient.lean#L63) |
+| What happens when two bodies come together? | [Continuity](../ThreeBody/LineDelay.lean#L68) · [Zero delay](../ThreeBody/LineDelay.lean#L53) |
+| Can I choose both the time and energy independently? | [Graph of the correspondence](../ThreeBody/LineSchedule.lean#L85) |
+
 ## Complete axiom audit
 
-These 2130 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 2185 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)

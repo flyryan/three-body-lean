@@ -397,3 +397,73 @@
 * [`Release.Edge.normalized_cutoff`](../ThreeBody/OneCutoff.lean#L34)
 * [`Release.Edge.one_cutoff`](../ThreeBody/OneCutoff.lean#L56)
 * [`Release.Edge.Cutoff.unique_launch`](../ThreeBody/OneCutoff.lean#L74)
+
+## A continuous reciprocal cutoff at every lineup
+
+* [`Release.Edge.line_scaled`](../ThreeBody/LineGauge.lean#L25)
+* [`Release.Edge.singular_scaled`](../ThreeBody/LineGauge.lean#L28)
+* [`Release.Edge.gauge_defined`](../ThreeBody/LineGauge.lean#L39)
+* [`Release.Edge.gauge_positive`](../ThreeBody/LineGauge.lean#L44)
+* [`Release.Edge.gauge_zero`](../ThreeBody/LineGauge.lean#L47)
+* [`Release.Edge.gauge_nonneg`](../ThreeBody/LineGauge.lean#L50)
+* [`Release.Edge.gauge_test`](../ThreeBody/LineGauge.lean#L57)
+* [`Release.Edge.gauge_scale`](../ThreeBody/LineGauge.lean#L69)
+* [`Release.Edge.inside_near`](../ThreeBody/GaugeContinuity.lean#L26)
+* [`Release.Edge.below_test`](../ThreeBody/GaugeContinuity.lean#L40)
+* [`Release.Edge.gauge_cont`](../ThreeBody/GaugeContinuity.lean#L46)
+* [`Release.Edge.cutoff_cont`](../ThreeBody/GaugeContinuity.lean#L66)
+* [`Release.Edge.cutoff_diverges`](../ThreeBody/GaugeContinuity.lean#L72)
+
+## Rescaling and the exact energy range
+
+* [`Release.Edge.actual_motion`](../ThreeBody/LineRescale.lean#L28)
+* [`Release.Edge.motion_entry`](../ThreeBody/LineRescale.lean#L38)
+* [`Release.Edge.resize_entry`](../ThreeBody/LineRescale.lean#L46)
+* [`Release.Edge.resize_graph`](../ThreeBody/LineRescale.lean#L59)
+* [`Release.Edge.scaled_record`](../ThreeBody/LineRescale.lean#L67)
+* [`Release.Edge.scaled_closure`](../ThreeBody/LineRescale.lean#L73)
+* [`Release.Edge.normalize_record`](../ThreeBody/LineRescale.lean#L80)
+* [`Release.Edge.gauge_range`](../ThreeBody/GaugeRange.lean#L26)
+* [`Release.Edge.gauge_release`](../ThreeBody/GaugeRange.lean#L35)
+* [`Release.Edge.realized_line`](../ThreeBody/GaugeRange.lean#L43)
+* [`Release.Edge.shrink_limit`](../ThreeBody/GaugeRange.lean#L49)
+* [`Release.Edge.star`](../ThreeBody/GaugeRange.lean#L56)
+* [`Release.Edge.attainable_energy`](../ThreeBody/GaugeRange.lean#L64)
+
+## Computing the infimum of arrival times from the boundary
+
+* [`Release.Edge.backward_finish`](../ThreeBody/ArrivalClock.lean#L32)
+* [`Release.Edge.elapsed_spec`](../ThreeBody/ArrivalClock.lean#L41)
+* [`Release.Edge.elapsed_cont`](../ThreeBody/ArrivalClock.lean#L45)
+* [`Release.Edge.elapsed_eq`](../ThreeBody/ArrivalClock.lean#L51)
+* [`Release.Edge.elapsed_bounds`](../ThreeBody/ArrivalClock.lean#L58)
+* [`Release.Edge.elapsed_scale`](../ThreeBody/ArrivalClock.lean#L67)
+* [`Release.Edge.elapsed_order`](../ThreeBody/ArrivalClock.lean#L75)
+* [`Release.Edge.factor_inv`](../ThreeBody/LineDelay.lean#L26)
+* [`Release.Edge.factor_mul`](../ThreeBody/LineDelay.lean#L29)
+* [`Release.Edge.energy_clock`](../ThreeBody/LineDelay.lean#L32)
+* [`Release.Edge.last_record`](../ThreeBody/LineDelay.lean#L41)
+* [`Release.Edge.delay_clock`](../ThreeBody/LineDelay.lean#L48)
+* [`Release.Edge.delay_zero`](../ThreeBody/LineDelay.lean#L53)
+* [`Release.Edge.delay_positive`](../ThreeBody/LineDelay.lean#L56)
+* [`Release.Edge.delay_bounds`](../ThreeBody/LineDelay.lean#L62)
+* [`Release.Edge.delay_cont`](../ThreeBody/LineDelay.lean#L68)
+* [`Release.Edge.delay_scale`](../ThreeBody/LineDelay.lean#L83)
+
+## Strict exclusion and existence at each later time
+
+* [`Release.Edge.clock_ticket`](../ThreeBody/DelayNecessary.lean#L27)
+* [`Release.Edge.ticket_clock`](../ThreeBody/DelayNecessary.lean#L36)
+* [`Release.Edge.above_delay`](../ThreeBody/DelayNecessary.lean#L42)
+* [`Release.Edge.necessary_time`](../ThreeBody/DelayNecessary.lean#L59)
+* [`Release.Edge.ticket_date`](../ThreeBody/DelayNecessary.lean#L65)
+* [`Release.Edge.match_time`](../ThreeBody/DelaySufficient.lean#L26)
+* [`Release.Edge.later_ticket`](../ThreeBody/DelaySufficient.lean#L52)
+* [`Release.Edge.first_time_iff`](../ThreeBody/DelaySufficient.lean#L63)
+* [`Release.Edge.timing`](../ThreeBody/DelaySufficient.lean#L72)
+
+## Time and energy for all positions at or before the first lineup
+
+* [`Release.Edge.complete_graph`](../ThreeBody/LineSchedule.lean#L33)
+* [`Release.Edge.ordinary_schedule`](../ThreeBody/LineSchedule.lean#L43)
+* [`Release.Edge.all_schedules`](../ThreeBody/LineSchedule.lean#L85)

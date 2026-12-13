@@ -30,7 +30,7 @@ Fix the masses and the gravitational constant. Write the positive gravitational 
 
 For each choice of colliding pair and each positive distance to the third body, there is [exactly one starting triangle](BinaryLineups.md). The set of possible records is open among collinear distance triples. Enough precision in the last frame therefore gives any desired precision in the first. The formal result is [local](../ThreeBody/BrakeDisk.lean#L46) and gives no numerical tolerance.
 
-With a time in place of the energy, [every positive duration](../ThreeBody/DatedCollision.lean#L47) is possible for any specified binary or triple collision. For three distinct points the answer changes. [Short times are excluded](../ThreeBody/DatedLine.lean#L76) and [some spacings are impossible at fixed energy](MissingLineups.md).
+With a time in place of the energy, [every positive duration](../ThreeBody/DatedCollision.lean#L47) is possible for any specified binary or triple collision. For three distinct points, [one positive time separates possible and impossible arrivals](ArrivalTimes.md). Every later time works. The limiting time and all earlier times are excluded.
 
 ## Small changes in the release
 
