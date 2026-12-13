@@ -190,7 +190,7 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 
 ## 16. Side ordering from rest
 
-[Explanation and references](SideOrdering.md) · [Numerical check](../checks/verify_side_order.py)
+[First lineup](FirstMiddle.md) · [Early crossing](SideOrdering.md) · [Numerical check](../checks/verify_side_order.py)
 
 | Question | Proofs |
 | --- | --- |
@@ -198,10 +198,14 @@ The [shape guide](ShapeRate.md) defines the measurement in ordinary coordinates 
 | Which masses guarantee preservation? | [One pair](../ThreeBody/OrderingIff.lean#L67), [all pairs](../ThreeBody/OrderingIff.lean#L79), [an unequal-mass sufficient condition](../ThreeBody/DropOrder.lean#L46) |
 | How close can a crossing be to the start? | [Equal arms](../ThreeBody/SideDifference.lean#L59), [uniform time](../ThreeBody/LocalFlow.lean#L17), [sign change](../ThreeBody/Reversal.lean#L46), [actual scalene examples](../ThreeBody/ShiftApex.lean#L60) |
 | Can we see it with fixed rational inputs? | [Existence](../ThreeBody/BoxCrossing.lean#L19), [curvature](../ThreeBody/BoxCurvature.lean#L58), [unique crossing](../ThreeBody/BoxCrossing.lean#L44) |
+| Which body is in the middle at first alignment? | [Motion through the endpoint](../ThreeBody/FirstLine.lean#L19), [middle body](../ThreeBody/LineGeometry.lean#L15), [classification](../ThreeBody/LongestSide.lean#L61) |
+| Can the longest side change permanently before the lineup? | [No second exchange](../ThreeBody/NoReturn.lean#L57), [explicit family](../ThreeBody/Nudge.lean#L51), [open sets](../ThreeBody/Nudge.lean#L62) |
+| Why does the motion reach a regular lineup? | [Deadline](../ThreeBody/TriangleDeadline.lean#L75), [distance bound](../ThreeBody/SpinClearance.lean#L55), [continuation](../ThreeBody/Arrival.lean#L17) |
+| Does the order hold through the exact endpoint? | [Equal masses](../ThreeBody/EqualFirst.lean#L76), [classification including existence](../ThreeBody/LongestSide.lean#L83) |
 
 ## Complete axiom audit
 
-These 958 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 1087 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 ### Direct collapse
 
@@ -1421,3 +1425,150 @@ These 958 declarations are grouped by their role in the proofs. The [verificatio
 * [`Release.Box.motion`](../ThreeBody/BoxCrossing.lean#L19)
 * [`Release.Box.enclosure`](../ThreeBody/BoxCrossing.lean#L32)
 * [`Release.Box.example_crossing`](../ThreeBody/BoxCrossing.lean#L44)
+
+### Two time bounds from the changing triangle
+
+* [`Release.swap_area`](../ThreeBody/JacobiRates.lean#L23)
+* [`Release.recover`](../ThreeBody/JacobiRates.lean#L26)
+* [`Release.recover_other`](../ThreeBody/JacobiRates.lean#L32)
+* [`Release.components_eq`](../ThreeBody/JacobiRates.lean#L41)
+* [`Release.Drop.resolve`](../ThreeBody/JacobiRates.lean#L49)
+* [`Release.resolves`](../ThreeBody/JacobiRates.lean#L54)
+* [`Release.impulse_eq`](../ThreeBody/JacobiRates.lean#L59)
+* [`Release.coeff_diff`](../ThreeBody/JacobiRates.lean#L67)
+* [`Release.rates_at`](../ThreeBody/JacobiRates.lean#L75)
+* [`Release.Drop.coefficients`](../ThreeBody/JacobiRates.lean#L87)
+* [`Release.apex_accel`](../ThreeBody/JacobiForce.lean#L19)
+* [`Release.force_signs`](../ThreeBody/JacobiForce.lean#L26)
+* [`Release.force_gap`](../ThreeBody/JacobiForce.lean#L46)
+* [`Release.diagonal_rate`](../ThreeBody/JacobiRiccati.lean#L15)
+* [`Release.base_riccati`](../ThreeBody/JacobiRiccati.lean#L38)
+* [`Release.apex_riccati`](../ThreeBody/JacobiRiccati.lean#L52)
+* [`Release.Expires.decreases`](../ThreeBody/ScalarDeadline.lean#L20)
+* [`Release.Expires.clock_decreases`](../ThreeBody/ScalarDeadline.lean#L28)
+* [`Release.Expires.weak_deadline`](../ThreeBody/ScalarDeadline.lean#L45)
+* [`Release.Expires.deadline`](../ThreeBody/ScalarDeadline.lean#L54)
+* [`Release.coeff_cont`](../ThreeBody/TriangleDeadline.lean#L15)
+* [`Release.axes_cont`](../ThreeBody/TriangleDeadline.lean#L23)
+* [`Release.two_clocks`](../ThreeBody/TriangleDeadline.lean#L28)
+* [`Release.direct_deadlines`](../ThreeBody/TriangleDeadline.lean#L43)
+* [`Release.Drop.rates_negative`](../ThreeBody/TriangleDeadline.lean#L50)
+* [`Release.Drop.deadline`](../ThreeBody/TriangleDeadline.lean#L75)
+
+### A side comparison that cannot reverse again
+
+* [`Release.imbalance_zero`](../ThreeBody/DropStrain.lean#L18)
+* [`Release.torque_negative`](../ThreeBody/DropStrain.lean#L21)
+* [`Release.Drop.imbalance_deriv`](../ThreeBody/DropStrain.lean#L35)
+* [`Release.Drop.pair_cont`](../ThreeBody/DropStrain.lean#L46)
+* [`Release.Drop.moves`](../ThreeBody/DropStrain.lean#L61)
+* [`Release.projection_rate`](../ThreeBody/TieRate.lean#L15)
+* [`Release.tie_projection`](../ThreeBody/TieRate.lean#L24)
+* [`Release.tie_positive`](../ThreeBody/TieRate.lean#L29)
+* [`Release.rate_at_tie`](../ThreeBody/TieRate.lean#L49)
+* [`Release.Drop.inward_tie`](../ThreeBody/TieRate.lean#L62)
+* [`Release.first_upcrossing`](../ThreeBody/NoReturn.lean#L15)
+* [`Release.Drop.guarded`](../ThreeBody/NoReturn.lean#L47)
+* [`Release.Drop.no_return`](../ThreeBody/NoReturn.lean#L57)
+
+### Keeping the three distances positive
+
+* [`Release.Drop.energy`](../ThreeBody/ReleaseEnergy.lean#L16)
+* [`Release.Drop.stationary`](../ThreeBody/ReleaseEnergy.lean#L34)
+* [`Release.all_pos`](../ThreeBody/ReleaseEnergy.lean#L47)
+* [`Release.least_pos`](../ThreeBody/ReleaseEnergy.lean#L55)
+* [`Release.binding_upper`](../ThreeBody/ReleaseEnergy.lean#L58)
+* [`Release.Drop.speed_limit`](../ThreeBody/ReleaseEnergy.lean#L71)
+* [`Release.weight_pos`](../ThreeBody/SpinClearance.lean#L18)
+* [`Release.clearance_pos`](../ThreeBody/SpinClearance.lean#L21)
+* [`Release.pair_lower`](../ThreeBody/SpinClearance.lean#L24)
+* [`Release.impulse_sq`](../ThreeBody/SpinClearance.lean#L32)
+* [`Release.Drop.pair_clearance`](../ThreeBody/SpinClearance.lean#L40)
+* [`Release.Drop.separation`](../ThreeBody/SpinClearance.lean#L55)
+* [`Release.speed_lower`](../ThreeBody/ReleaseCompact.lean#L15)
+* [`Release.Drop.velocity_bound`](../ThreeBody/ReleaseCompact.lean#L38)
+* [`Release.Drop.travel`](../ThreeBody/ReleaseCompact.lean#L52)
+* [`Release.safe_compact`](../ThreeBody/ReleaseCompact.lean#L65)
+* [`Release.safe_regular`](../ThreeBody/ReleaseCompact.lean#L70)
+
+### Reaching a regular first alignment
+
+* [`Release.bounded_extension`](../ThreeBody/ContinueTime.lean#L12)
+* [`Release.before`](../ThreeBody/ContinueTime.lean#L41)
+* [`Release.after`](../ThreeBody/ContinueTime.lean#L45)
+* [`Release.splice_derivative`](../ThreeBody/ContinueTime.lean#L50)
+* [`Release.past_end`](../ThreeBody/RegularExit.lean#L36)
+* [`Release.regular_exit`](../ThreeBody/RegularExit.lean#L76)
+* [`Release.area_cont`](../ThreeBody/ReleaseWindow.lean#L20)
+* [`Release.regular_near`](../ThreeBody/ReleaseWindow.lean#L23)
+* [`Release.Drop.own`](../ThreeBody/ReleaseWindow.lean#L32)
+* [`Release.Drop.extend`](../ThreeBody/ReleaseWindow.lean#L35)
+* [`Release.Strong.committed`](../ThreeBody/ReleaseWindow.lean#L44)
+* [`Release.Drop.bound_end`](../ThreeBody/ReleaseWindow.lean#L51)
+* [`Release.Drop.window`](../ThreeBody/ReleaseWindow.lean#L73)
+* [`Release.Drop.arrives`](../ThreeBody/Arrival.lean#L17)
+* [`Release.Drop.restrict_to`](../ThreeBody/Arrival.lean#L25)
+* [`Release.Drop.before_line`](../ThreeBody/Arrival.lean#L31)
+* [`Release.Drop.at_line`](../ThreeBody/Arrival.lean#L40)
+* [`Release.line_inner`](../ThreeBody/LineGeometry.lean#L17)
+* [`Release.same_ray`](../ThreeBody/LineGeometry.lean#L28)
+* [`Release.middle_of_largest`](../ThreeBody/LineGeometry.lean#L38)
+* [`Release.FirstLine.earlier`](../ThreeBody/FirstLine.lean#L28)
+* [`Release.FirstLine.not_triangle`](../ThreeBody/FirstLine.lean#L33)
+* [`Release.FirstLine.unique`](../ThreeBody/FirstLine.lean#L36)
+* [`Release.Drop.terminal`](../ThreeBody/FirstLine.lean#L62)
+
+### Open sets with a different middle body
+
+* [`Release.flow_family`](../ThreeBody/UniformFlow.lean#L17)
+* [`Release.continuous_release`](../ThreeBody/ContinuousRelease.lean#L16)
+* [`Release.Strict.strong`](../ThreeBody/OpenSigns.lean#L18)
+* [`Release.signs_cont`](../ThreeBody/OpenSigns.lean#L20)
+* [`Release.Strict.near`](../ThreeBody/OpenSigns.lean#L41)
+* [`Release.Guard.near`](../ThreeBody/OpenSigns.lean#L48)
+* [`Release.Drop.strict`](../ThreeBody/TallRelease.lean#L16)
+* [`Release.guarded_release`](../ThreeBody/TallRelease.lean#L24)
+* [`Release.Guard.short_base`](../ThreeBody/TallRelease.lean#L36)
+* [`Release.tall_curvature`](../ThreeBody/TallRelease.lean#L40)
+* [`Release.Drop.depart`](../ThreeBody/TallRelease.lean#L46)
+* [`Release.tall_neighborhood`](../ThreeBody/TallRelease.lean#L56)
+* [`Release.short_near`](../ThreeBody/Nudge.lean#L21)
+* [`Release.upset_near`](../ThreeBody/Nudge.lean#L28)
+* [`Release.tent_lengths`](../ThreeBody/Nudge.lean#L44)
+* [`Release.tall_tent`](../ThreeBody/Nudge.lean#L51)
+* [`Release.open_upsets`](../ThreeBody/Nudge.lean#L62)
+
+### Side order through the exact alignment time
+
+* [`Release.area_cycle`](../ThreeBody/LineLabels.lean#L15)
+* [`Release.area_flip`](../ThreeBody/LineLabels.lean#L27)
+* [`Release.ordinary_cycle`](../ThreeBody/LineLabels.lean#L37)
+* [`Release.ordinary_flip`](../ThreeBody/LineLabels.lean#L47)
+* [`Release.FirstLine.cycle`](../ThreeBody/LineLabels.lean#L56)
+* [`Release.FirstLine.reverse`](../ThreeBody/LineLabels.lean#L69)
+* [`Release.flip_sides`](../ThreeBody/LineLabels.lean#L83)
+* [`Release.Drop.impulse_increases`](../ThreeBody/LineSpin.lean#L15)
+* [`Release.Drop.turned`](../ThreeBody/LineSpin.lean#L29)
+* [`Release.FirstLine.still`](../ThreeBody/LineSpin.lean#L34)
+* [`Release.FirstLine.rotating`](../ThreeBody/LineSpin.lean#L48)
+* [`Release.FirstLine.off_center`](../ThreeBody/LineSpin.lean#L70)
+* [`Release.FirstLine.projection_end`](../ThreeBody/LastComparison.lean#L15)
+* [`Release.FirstLine.positive_end`](../ThreeBody/LastComparison.lean#L41)
+* [`Release.FirstLine.equal_end`](../ThreeBody/LastComparison.lean#L50)
+* [`Release.FirstLine.product_end`](../ThreeBody/LastComparison.lean#L54)
+* [`Release.FirstLine.order_end`](../ThreeBody/LastComparison.lean#L65)
+* [`Release.FirstLine.order_through`](../ThreeBody/LastComparison.lean#L75)
+* [`Release.Lands.arrives`](../ThreeBody/EqualFirst.lean#L18)
+* [`Release.of_cycle`](../ThreeBody/EqualFirst.lean#L22)
+* [`Release.of_flip`](../ThreeBody/EqualFirst.lean#L26)
+* [`Release.equal_sorted`](../ThreeBody/EqualFirst.lean#L30)
+* [`Release.equal_shortest`](../ThreeBody/EqualFirst.lean#L38)
+* [`Release.equal_arrives`](../ThreeBody/EqualFirst.lean#L50)
+* [`Release.equal_through`](../ThreeBody/EqualFirst.lean#L76)
+* [`Release.SameLongest.cycle`](../ThreeBody/LongestSide.lean#L23)
+* [`Release.SameOrder.longest`](../ThreeBody/LongestSide.lean#L31)
+* [`Release.KeepsLongest.cycle`](../ThreeBody/LongestSide.lean#L45)
+* [`Release.Upset.disproves`](../ThreeBody/LongestSide.lean#L49)
+* [`Release.KeepsLongest.constraint`](../ThreeBody/LongestSide.lean#L56)
+* [`Release.keeps_longest_iff`](../ThreeBody/LongestSide.lean#L61)
+* [`Release.full_order_iff`](../ThreeBody/LongestSide.lean#L83)

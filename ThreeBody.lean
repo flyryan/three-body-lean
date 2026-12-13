@@ -23,3 +23,4 @@ public import ThreeBody.TurnExamples
 public import ThreeBody.OrderingIff
 public import ThreeBody.DropUnique
 public import ThreeBody.BoxCrossing
+public import ThreeBody.LongestSide

@@ -75,6 +75,8 @@ Start with [the physical statement](../ThreeBody/PhysicalAlignment.lean#L23) and
 
 Start with the [release conditions](../ThreeBody/NewtonDrop.lean#L49) and [quantifiers](../ThreeBody/OrderingIff.lean#L23). The [positive direction](../ThreeBody/OrderingIff.lean#L56) works on any noncollinear segment from rest. The converse uses [a single interval for nearby triangles](../ThreeBody/LocalFlow.lean#L17) and an [explicit perturbation](../ThreeBody/ShiftApex.lean#L41) of an isosceles triangle. For fixed masses 1, 2 and 3, [the full time bracket](../ThreeBody/BoxCrossing.lean#L44) is checked in Lean. A [separate numerical run](SideOrdering.md#a-specific-release) helps reproduce the example.
 
+For the [middle-body result](FirstMiddle.md), check the [closed interval and endpoint definition](../ThreeBody/FirstLine.lean#L19), [the open families of releases](../ThreeBody/Nudge.lean#L51) and [the continuation proof](../ThreeBody/Arrival.lean#L17). The proof treats [order on earlier segments](../ThreeBody/OrderingIff.lean#L79), [preservation through a first lineup](../ThreeBody/LongestSide.lean#L83) and [the weaker prediction of the middle body alone](../ThreeBody/LongestSide.lean#L61) separately.
+
 ## Inspecting direct collapse
 
 Start with [the three physical bodies](../ThreeBody/Incoming.lean#L22) and [the launch theorems](../ThreeBody/PhysicalLaunch.lean#L22). Physical time runs toward the collision. In the [reduced proof](../ThreeBody/Flight.lean#L21) time runs out from the collision. The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) checks both directions of this translation.

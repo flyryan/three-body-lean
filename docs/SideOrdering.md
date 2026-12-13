@@ -14,7 +14,7 @@ Fix three positive masses and a positive gravitational constant. Take ordinary N
 * [One chosen pair of sides](../ThreeBody/OrderingIff.lean#L67) keeps its order for every such release if and only if the masses at their **unshared** endpoints are equal. The mass where the sides meet is unrestricted.
 * For two unequal endpoint masses, an order change can occur [arbitrarily soon](../ThreeBody/ShiftApex.lean#L60) and arbitrarily close to any isosceles starting triangle with those two sides equal and a different third length. Both the [shorter pair](../ThreeBody/DropFamilies.lean#L51) and the [longer pair](../ThreeBody/DropFamilies.lean#L60) can exchange order.
 
-These are statements about the **whole interval** before the first lineup. An early swap alone does not settle which body will be in the middle at the first lineup. A later swap could undo it.
+A later swap could undo an early one. The [middle-body theorem](FirstMiddle.md) follows a different family of releases all the way to a collision-free first lineup. For every unequal mass triple the body opposite the initially longest side can end up on the outside.
 
 ## A specific release
 
@@ -73,4 +73,4 @@ There is a useful [unequal-mass guarantee](../ThreeBody/DropOrder.lean#L46) too.
 
 Link, Osburg, Scholz and Quaschner prove the equal-mass result in [Theorem 1.2 of *Dropping Three Bodies*](https://arxiv.org/pdf/2611.41774#page=3) for a family of force laws. Their statement includes the first regular alignment and proves it is reached without a collision. They mention the unequal-mass question in [Section 5.2](https://arxiv.org/pdf/2611.41774#page=20).
 
-The classification here concerns the Newtonian force and strict ordering **before** alignment. It rules out extending that full ordering guarantee to unequal masses. It is consistent with both the paper’s equal-mass result and its separate theorem on the moment of inertia for arbitrary masses. The calculation at equal arms is short, and an earlier version may exist elsewhere. References and independent mathematical review are welcome.
+The proof on this page treats strict order before alignment. [The full classification](../ThreeBody/LongestSide.lean#L83) includes arrival at the first lineup and the instant of contact with the line. Both use Newtonian gravity. References to earlier work on the unequal-mass case and independent mathematical review are welcome.
