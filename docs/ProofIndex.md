@@ -357,10 +357,13 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 | Can a collision occur arbitrarily far along the orbit? | [Dimension](../ThreeBody/EscapeSeven.lean#L25) · [Zero volume](../ThreeBody/FlyCollision.lean#L77) · [Every finite time](../ThreeBody/FlyAvoid.lean#L45) |
 | Does the solution extend in physical time? | [Escape](../ThreeBody/FlyBox.lean#L76) · [Lower bound on time](../ThreeBody/FlyGrowth.lean#L44) · [Inverse clock](../ThreeBody/FlyPhysicalTime.lean#L43) |
 | Where do the physical bodies reappear? | [Both relative equations](../ThreeBody/FlyJacobi.lean#L18) · [All three bodies](../ThreeBody/EscapePhysical.lean#L19) · [Both limits](../ThreeBody/EscapeShapeTail.lean#L79) |
+| Does any freedom remain at fixed energy? | [Family theorem](../ThreeBody/EscapeFamily.lean#L37) · [Open neighborhood](../ThreeBody/EscapeFamily.lean#L16) · [Starting shapes](../ThreeBody/EscapeFamily.lean#L22) |
+| Can the pair come arbitrarily close? | [Change in angular momentum](../ThreeBody/FlyTorque.lean#L65) · [Two nearby motions](../ThreeBody/FlyRetain.lean#L32) · [Positive minimum separation](../ThreeBody/FlyBlock.lean#L61) |
+| Does the third body escape with positive speed? | [Velocity limits](../ThreeBody/FlyLimit.lean#L15) · [Physical units](../ThreeBody/EscapeOpenFast.lean#L22) |
 
 ## Complete axiom audit
 
-These 3513 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 3836 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)

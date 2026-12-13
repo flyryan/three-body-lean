@@ -16,7 +16,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 3513 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 3836 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -125,9 +125,11 @@ The number 13.75 [already appears in the symmetric problem](docs/References.md#t
 
 ### 8. Can a triangle stay almost symmetric forever?
 
-**Lean checked** · [Explanation and diagram](docs/AlmostSymmetric.md) · [Physical assumptions](ThreeBody/EscapeBodies.lean#L26) · [Statement in Lean](ThreeBody/EscapeExample.lean#L45) · [Original question](https://arxiv.org/pdf/1412.2263#page=17)
+**Lean checked** · [Explanation and diagram](docs/AlmostSymmetric.md) · [Physical assumptions](ThreeBody/EscapeBodies.lean#L26) · [Counterexample](ThreeBody/EscapeExample.lean#L45) · [Family theorem](ThreeBody/EscapeFamily.lean#L37) · [Original question](https://arxiv.org/pdf/1412.2263#page=17)
 
 Pick any tolerance, however small. Three equal masses can stay that close to an isosceles shape for their entire history, even though at one instant **all three sides have different lengths**. The motion obeys Newton’s equations for all time. There are no collisions. Angular momentum is zero and you can prescribe any negative energy.
+
+**The starting conditions have room to vary.** Keep the energy and zero angular momentum fixed. A [whole neighborhood of starts](ThreeBody/EscapeFamily.lean#L37) works in the center-of-mass frame. The starting triangles cover [an open patch on the shape sphere](ThreeBody/EscapeFamily.lean#L22). One positive lower bound on the distance between any two bodies holds throughout the neighborhood for all time.
 
 This answers [Moeckel and Montgomery’s Question 3](docs/References.md#almost-isosceles-motion) as written. One body comes from far away, passes close to the other two, then escapes again. On both ends, the pair takes up less and less of the picture. The proof also covers the close pass. **The case where all three stay in a bounded region remains open here.**
 
@@ -177,7 +179,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **779 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **3513 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **834 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links the **3836 named declarations** in the axiom audit to their source. These include intermediate steps in larger proofs.
 
 To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
 
@@ -330,7 +332,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Draft.** Other comparisons minimize action with the final orientation free. They include endpoints on a line and study how the minimum changes with the endpoint.
 * **Draft.** At zero angular momentum, the proposed description of motions that never line up uses the limiting shape at zero energy. At positive energy it uses the final velocities and, when two tie, an additional angle.
 * **Computer-assisted draft.** An [example with exact fractional starting data](docs/AlmostSymmetric.md#an-example-with-exact-starting-data) starts on a line and then has three unequal sides. The draft bounds the shape’s distance from the isosceles circle by 0.00046°. [Two grids](checks/README.md#checking-the-almost-symmetric-flyby) check the flyby. A separate argument covers the rest of time.
-* **Lean checked.** For equal masses, negative energy and zero angular momentum, [an orbit with a scalene starting triangle](docs/AlmostSymmetric.md) stays within any prescribed tolerance of a fixed isosceles circle for all time. [Both ends approach the same limiting shape](ThreeBody/EscapeExample.lean#L32). The pair never collides.
+* **Lean checked.** For equal masses, negative energy and zero angular momentum, [a family of orbits with scalene starting triangles](docs/AlmostSymmetric.md) stays within any prescribed tolerance of a fixed isosceles circle for all time. The orbits share [a positive lower bound on separation](docs/AlmostSymmetric.md#why-a-whole-neighborhood-works). At both ends the escaping body has a nonzero limiting velocity and the triangle [approaches the same limiting shape](ThreeBody/EscapeExample.lean#L32).
 
 [First lineups and releases from rest](docs/drafts/README.md#starting-velocities-and-first-lineups)
 
