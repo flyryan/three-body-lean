@@ -360,7 +360,7 @@ After the eight position and velocity lines, look for `counts 7 7 threshold 3/5`
 
 ## Checking permanent escape
 
-From the repository root run `python3.12 -I -S -B -O checks/burrau/run.py`. The [integer calculation](burrau/README.md) follows the exact at-rest triangle through time 72 in 3,895 steps. It requires no third-party packages. The [longer Lean check](../docs/Burrau.md#lean-route) uses 3,896 steps and different coordinates. That page explains the positive distance bound, the future escape proof and what each calculation assumes.
+From the repository root run `python3.12 -I -S -B -O checks/burrau/run.py`. The [integer calculation](burrau/README.md) follows the exact release from rest through time 72 in 3,895 steps. It requires no third-party packages. For the full [proof inside Lean’s kernel](../docs/Kernel.md#reproduction), use the separate 3,896-step build. The [spatial test](burrau/spatial/README.md) covers a wider range of launches with a calculation outside the kernel.
 
 ## Checking the longer trajectories
 

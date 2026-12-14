@@ -8,7 +8,7 @@ The calculation covers a whole range of launches. Let each of the nine position 
 
 **For every launch in this range, mass 3 escapes, masses 4 and 5 stay together and no two bodies collide.** The interval is small. These bounds give no reason to expect that changing the last digit outside this range will change the outcome.
 
-**Verification status.** The finite calculation for this range uses [a Python program](../checks/burrau/spatial/run.py) and [a written error analysis](../checks/burrau/spatial/README.md). Lean verifies what follows if that calculation encloses the entire family as claimed. Its starting assumption for this argument is visible in [`Enclosure`](../ThreeBody/SpatialBurrauEarlyEnclosure.lean).
+**Verification status.** The finite calculation for this range uses [a Python program](../checks/burrau/spatial/run.py) and [a written error analysis](../checks/burrau/spatial/README.md). Lean verifies what follows if that calculation encloses the entire family as claimed. Its starting assumption for this argument is visible in [`Enclosure`](../ThreeBody/SpatialBurrauEarlyEnclosure.lean). The [full kernel proof](Kernel.md) covers the same physical outcome within the smaller radius $`2^{-1200}`$.
 
 ## Why a small change in timing helps
 

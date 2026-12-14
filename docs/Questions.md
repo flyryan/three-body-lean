@@ -44,7 +44,7 @@ For two unit outer masses the middle-mass threshold $`55/4`$ was already known i
 
 [Burrau’s Pythagorean triangle](Burrau.md) poses a different kind of question. [Szebehely and Peters](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) computed the outcome in 1967. The [verification challenge](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) asks for a proof from the exact initial data that the lightest body escapes, the heavier pair stays bound and no collision ever occurs.
 
-The [Lean theorem](../ThreeBody/SpatialBurrauClassical.lean) proves all three conclusions if a finite rational test succeeds. The [3,896-step run](Burrau.md#lean-route) succeeded outside the kernel. A [second route](../checks/burrau/README.md) has a short integer program and a written proof of its error bounds.
+The [planar theorem](../BurrauKernel.lean#L163) gives all three conclusions. [Lean’s kernel verifies the finite calculation](Kernel.md) and the proof for the infinite future. There is also a [short integer program](../checks/burrau/README.md) with a written proof of its error bounds. Several [other submissions](References.md#burraus-pythagorean-triangle) claim the same physical outcome. We make no priority claim.
 
 ## Related results
 

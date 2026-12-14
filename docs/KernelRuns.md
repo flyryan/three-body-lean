@@ -4,6 +4,8 @@
 
 A proof that a checker gives reliable answers leaves one practical question. Did the proposed numbers actually pass? In these two examples **Lean’s kernel evaluates the test itself**. The input, the calculation and the conclusion about Newtonian motion all appear in the proof. You can check them without generating any trajectory files.
 
+For a longer example, [the kernel proof for Burrau’s triangle](Kernel.md) checks 3,896 steps and then proves permanent escape. That example has its own build.
+
 ## Where are the three bodies at time 0.1?
 
 Use the [starting state of the seven-pass example](Twelve.md). A, B and C have masses 3, 4 and 5. They begin at the vertices of a right triangle, moving very slowly. The shortest side starts at length 3.

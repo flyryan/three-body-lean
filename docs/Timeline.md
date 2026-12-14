@@ -101,6 +101,8 @@ I then checked that the heavy pair [approaches a fixed ellipse](Ellipse.md), inc
 
 I allowed each nearby trajectory to pass the same point in the calculation at a slightly different time and bounded the total timing error. The [spatial calculation](Early.md) then covered independent changes of up to $`2^{-55}`$ in all eighteen starting coordinates.
 
+I packed the numerical coefficients into large integers so Lean could [check all 3,896 steps in its kernel](Kernel.md). The [final theorem](../BurrauKernel.lean#L163) is written in the plane of the original triangle. It includes the exact launch, the equations of motion, escape and the absence of collisions at any time.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

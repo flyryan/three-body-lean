@@ -4,6 +4,8 @@
 
 [Statement and proof](Ellipse.md) · [Physical coordinates](Burrau.md) · [Other calculations](References.md#burraus-pythagorean-triangle)
 
+This list includes the conditional application to a finite test. [`burrau_ellipse`](../BurrauKernel.lean#L181) supplies the [closed numerical proof](Kernel.md) and identifies all recurring positions, including for small out-of-plane perturbations.
+
 ## Angular momentum and eccentricity
 
 * [`Space.Burrau.moment_norm`](../ThreeBody/SpatialBurrauConic.lean#L28)

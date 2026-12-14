@@ -1,6 +1,6 @@
 # An independent calculation for Burrau’s triangle
 
-[The result and Lean proof](../../docs/Burrau.md) · [Integer program](run.py) · [Check the arithmetic](#additional-checks)
+[The physical result](../../docs/Burrau.md) · [Full kernel proof](../../docs/Kernel.md) · [Integer program](run.py) · [Check the arithmetic](#additional-checks) · [Spatial launch errors](spatial/README.md)
 
 Starting at rest, the body of mass 3 escapes permanently. The bodies of masses 4 and 5 stay together. All three mutual distances stay at least $`1/2500`$ for all time.
 

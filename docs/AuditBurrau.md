@@ -4,7 +4,7 @@
 
 [Orbit and proof](Burrau.md) · [Independent short computation](../checks/burrau/README.md)
 
-The main theorem is `ThreeBody.Space.Burrau.classical_orbit`. Its one input is successful evaluation of the rational test on a finite list. The kernel verifies the implication. A separate executable checks the large list.
+This list covers the **conditional proof**. [`classical_orbit`](../ThreeBody/SpatialBurrauClassical.lean) assumes successful evaluation of a rational test on a finite list. The [Lean reader](../RunBurrau.lean) evaluates that test at runtime. The [full kernel proof](Kernel.md) uses a different representation of the steps and gives an [all-time theorem with no numerical hypothesis](../BurrauKernel.lean#L163).
 
 ## Reading the orbit certificate
 

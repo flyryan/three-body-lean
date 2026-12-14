@@ -5,6 +5,7 @@
 ## Choose a check
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* For the [full numerical proof of Burrau’s triangle](Kernel.md#reproduction), use the separate build and replay commands. The basic library build checks the reusable lemmas. The large run generates the 82 additional proof blocks and applies them to the exact initial data.
 * To see the proof checker do [the numeric work as well](KernelRuns.md), start with the two short examples. Their inputs are fractions in the Lean source. Each theorem can be checked without a generated file.
 * For [the numerical and symbolic checks](../checks/README.md), use Python in a separate environment. The [lineup](../checks/README.md#checking-prescribed-lineups) and [flyby](../checks/README.md#checking-the-almost-symmetric-flyby) calculations also need C++17 and GMP. Each check lists the part of a draft it tests. These scripts run independently of Lean.
 * The [seven-pass coefficient check](#checking-the-seven-pass-calculation) uses only the Python standard library. The [full speed calculation](../checks/README.md#checking-the-full-speed-range) tests the trajectories against Newton’s equations using a Lean program and a generated integer file.
@@ -39,6 +40,8 @@ lake env leanchecker --verbose ThreeBody.Necessity
 Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's `leanchecker` crashed while replaying multiple modules in a single invocation. Running each module in a fresh process avoids that failure. The root [ThreeBody.lean](../ThreeBody.lean) is an import list.
 
 ## What these checks mean
+
+The library audit covers `ThreeBody/`. The [Burrau build](Kernel.md#reproduction) separately checks its generated proof blocks and the eleven [final declarations](../BurrauKernel.lean#L97). Those eleven are additional to the library count.
 
 Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration. It also compares three lists, the public lemmas and theorems in `ThreeBody/`, the entries in `Audit.lean` and the [complete index](ProofIndex.md#complete-axiom-audit). A missing or duplicate entry fails the run.
 
@@ -255,11 +258,11 @@ For a changing triangle, [start with the shape test](ShapeRate.md). Check the [c
 
 ## Checking permanent escape
 
-[Burrau’s triangle](Burrau.md#reproduce-the-calculation) has two separate reproduction paths. The [short integer check](../checks/burrau/README.md) computes from rest. The [Lean path](Burrau.md#lean-route) generates a large polynomial list and evaluates a rational test on it. Neither numerical evaluation is part of the proof kernel.
+For [Burrau’s triangle](Burrau.md#reproduce-the-calculation), the [full kernel route](Kernel.md#reproduction) proves all 3,896 numerical steps. Two additional calculations use a [short Python program](../checks/burrau/README.md) and a [Lean reader](Burrau.md#lean-route). These two checks run outside the kernel.
 
-Inspect [`classical_orbit`](../ThreeBody/SpatialBurrauClassical.lean) for the full mathematical statement, [the rational test](../ThreeBody/SpaceNewtonBurrauTest.lean) for the constants and [the audit](AuditBurrau.md) for the 78 declarations. To review the infinite part separately, start with [`of_rectangles`](../ThreeBody/SpatialBurrauRectangles.lean). Its hypotheses describe what a different validated integration needs to prove.
+Inspect [`burrau_plane`](../BurrauKernel.lean#L163) for the final statement, [`Radix.checked`](../BurrauKernel.lean#L97) for the complete numerical proof and [the library audit](AuditRadix.md) for the reusable results. The [large verification run](Kernel.md#reproduction) replays each block and the final theorems separately. To review the infinite part alone, start with [`of_rectangles`](../ThreeBody/SpatialBurrauRectangles.lean). Its hypotheses describe what a different validated integration needs to prove.
 
-The [robustness theorem](../ThreeBody/SpatialBurrauRobust.lean) uses the same acceptance hypothesis. [`Permanent`](../ThreeBody/SpatialBurrauPermanent.lean) specifies the physical conclusions for motion in three dimensions. Check the [18-coordinate box](../ThreeBody/SpatialBurrauPerturb.lean), [time reversal](../ThreeBody/SpatialBurrauBoth.lean) and [long-term estimates](AuditRobustEscape.md) separately.
+The [spatial proof](../BurrauKernel.lean#L124) allows errors of $`2^{-1200}`$ per component. [`Permanent`](../ThreeBody/SpatialBurrauPermanent.lean) specifies the physical conclusions for motion in three dimensions. Check the [18-coordinate box](../ThreeBody/SpatialBurrauPerturb.lean), [time reversal](../ThreeBody/SpatialBurrauBoth.lean) and [long-term estimates](AuditRobustEscape.md) separately.
 
 For the [limiting ellipse](Ellipse.md), inspect [the two distance statements](../ThreeBody/SpatialBurrauWindows.lean), [the recurring positions](../ThreeBody/SpatialBurrauRevisited.lean) and [the application to both launches from rest and nearby spatial data](../ThreeBody/SpatialBurrauFinalEllipse.lean). The [proof list](AuditEllipse.md) covers the full argument.
 

@@ -4,7 +4,7 @@
 
 **How far can we follow three bodies under gravity?** Give three point masses any distinct starting positions and any velocities in space. [Lean proves there is a unique longest motion](docs/Spatial.md) under explicit rules for two-body collisions. It includes the instant of contact. If the motion ends in finite time, all three bodies meet. With nonzero angular momentum it lasts forever, in both directions.
 
-**Does one body ever escape for good?** [Burrau’s triangle](docs/Burrau.md) starts with masses 3, 4 and 5 at rest. After repeated close passes, mass 3 escapes. The two heavier bodies [approach a fixed ellipse](docs/Ellipse.md) in their relative motion. **No two bodies ever collide.** Lean proves these conclusions from a finite test. The Lean program accepted all 3,896 steps. A [second calculation](checks/burrau/README.md) uses only Python’s standard library.
+**Does one body ever escape for good?** [Burrau’s triangle](docs/Burrau.md) starts with masses 3, 4 and 5 at rest. After repeated close passes, mass 3 escapes. The two heavier bodies [approach a fixed ellipse](docs/Ellipse.md) in their relative motion. **No two bodies ever collide.** [Lean’s kernel checks all 3,896 steps](docs/Kernel.md) and the proof that these conclusions hold forever.
 
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
@@ -32,7 +32,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 9007 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 9160 audited Lean declarations in the library to their source. [Burrau’s full numerical proof](docs/Kernel.md) has its own build and audit. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -251,9 +251,9 @@ An [adaptive calculation](docs/Refine.md) distinguished launches whose multiplie
 
 ![Burrau’s triangle from release to escape](docs/data/burrau.svg)
 
-**Conditional Lean proof and reproduced calculation.** The [theorem in Newton’s equations](ThreeBody/SpatialBurrauClassical.lean) gives a minimum separation of 1/2,500 for every pair at every time. From time 72 onward the two heavier bodies stay less than 2 units apart. The lightest body is already at least 32 units from their center of mass. That lower bound grows by 1.5 units per unit of time.
+**Lean proof, including the calculation.** The [theorem in the original plane](BurrauKernel.lean#L163) gives a lower bound of 1/2,500 on every pair’s distance at every time. From time 72 onward the two heavier bodies stay less than 2 units apart. The lightest body is at least 32 units from their center of mass at time 72. That lower bound grows by 1.5 units per unit of time.
 
-The [Lean reader](RunBurrau.lean) checked the large list at runtime. The kernel proves what follows from acceptance. The [short calculation](checks/burrau/README.md) reaches the same escape region using different coordinates and steps. [How to check both](docs/Burrau.md#reproduce-the-calculation) · [All proof declarations](docs/AuditBurrau.md)
+[The full kernel run](docs/Kernel.md#reproduction) checks 3,896 steps through time 72, then joins their proofs to the argument for all future times. The final theorem has no numerical assumption. Rebuilding this large example takes a separate command after the library build. A [short Python calculation](checks/burrau/README.md) gives a second way to check the outcome. See also [other proposed proofs](docs/References.md#burraus-pythagorean-triangle).
 
 When every position and velocity component varies independently, [a separate calculation](docs/Early.md) covers changes as large as $`2^{-55}`$ in each of 18 coordinates. It includes out-of-plane motion. Lean checks the inference from the output bounds to escape. The finite calculation for this wider range runs outside the kernel.
 
@@ -303,7 +303,9 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1709 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **9007 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1733 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **9160 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+
+**Burrau’s triangle requires a [separate numerical proof build](docs/Kernel.md#reproduction).** It generates 82 additional modules and checks the eleven [final declarations](BurrauKernel.lean#L97) against their expected axiom reports. For a quick start, follow the instructions for the two-step test.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -324,12 +326,12 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Draft** marks a proposed argument for review. The [technical index](docs/drafts/README.md) groups the full notes by subject.
 
 <details>
-<summary><strong>Permanent escape from Burrau’s triangle</strong> · Conditional Lean proof and two computations</summary>
+<summary><strong>Permanent escape from Burrau’s triangle</strong> · Full kernel proof and wider numerical tests</summary>
 
 * **Lean checked.** [The escape criterion](ThreeBody/SpatialBurrauForever.lean) controls both the distance to the escaping body and the internal motion of the pair. The [time reversal proof](ThreeBody/SpatialBurrauRest.lean) applies to release from rest.
-* **Conditional Lean proof.** The [classical theorem](ThreeBody/SpatialBurrauClassical.lean) gives a unique all-time Newtonian solution with a uniform separation bound whenever the rational test succeeds.
-* **Conditional Lean proof.** [Independent changes in all 18 coordinates](ThreeBody/SpatialBurrauRobust.lean) still give permanent escape. The [limiting velocity, energy and angular momentum](ThreeBody/SpatialBurrauPermanent.lean) have explicit bounds.
-* **Conditional Lean proof.** The [two heavier bodies trace a fixed ellipse ever more closely](docs/Ellipse.md). Every 151 units of time they visit every direction. The distance bound shrinks as the inverse square of time. See [other proposed proofs](docs/References.md#burraus-pythagorean-triangle) of escape.
+* **Lean checked.** The [closed proof](BurrauKernel.lean#L143) gives the unique all-time Newtonian solution and quantitative separation bounds. [The numerical proof requires its own build](docs/Kernel.md#reproduction).
+* **Lean checked.** [Independent changes in all 18 coordinates](BurrauKernel.lean#L124) up to 2 to the power −1,200 still give permanent escape. The [limiting velocity, energy and angular momentum](ThreeBody/SpatialBurrauPermanent.lean) have explicit bounds.
+* **Lean checked.** The [two heavier bodies trace a fixed ellipse ever more closely](docs/Ellipse.md). Every 151 units of time they visit every direction. The distance bound shrinks as the inverse square of time.
 * **Conditional Lean proof and reproduced calculation.** The [larger spatial test](docs/Early.md) bounds every pair’s separation below by 1/2,485. The [additional audit](checks/burrau/spatial/README.md) checks all 2,462 steps and the handoff to Lean.
 * **Reproduced calculation.** [The Lean run](docs/Burrau.md#lean-route) accepted 3,896 steps to time 72. The [standalone integer program](checks/burrau/README.md) took 3,895 steps. Both reach the conditions that imply permanent escape.
 
@@ -625,7 +627,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 <details>
 <summary><strong>Escape, permanent pairs and long-term prediction</strong> · One verified escape criterion and broader drafts</summary>
 
-* **Conditional Lean proof and reproduced calculation.** [Burrau’s triangle](docs/Burrau.md) gives a concrete example of a permanent binary and an escaping body. The [proof](ThreeBody/SpatialBurrauPermanent.lean) includes the limiting relative velocity, angular momentum component and energy of the pair.
+* **Lean checked.** [Burrau’s triangle](docs/Burrau.md) gives a [verified example](BurrauKernel.lean#L120) of an escaping body and a bound pair. The [conclusions](ThreeBody/SpatialBurrauPermanent.lean) include the limiting relative velocity, angular momentum component and energy of the pair.
 
 * **Draft.** An [expanding system](docs/drafts/escape_observables.md) can have well-defined average velocities even when individual speeds oscillate. A [separate test](docs/drafts/bound_pair.md) would confirm a permanent pair while the third body escapes.
 * **Draft.** For destinations that move farther away, the [limiting launch rule](docs/drafts/distant_targets.md) depends on how the target recedes. At zero energy the [proposed second mass threshold](docs/drafts/zero_boundary.md) is 221/12 for unit outer masses. It governs a different question from the 55/4 action threshold.
@@ -675,7 +677,7 @@ I chose the questions and asked for checks. The models developed the arguments a
 
 ## Questions for independent review
 
-* **Permanent escape.** Can an independent implementation verify the [finite leg of Burrau’s orbit](docs/Burrau.md#questions-for-independent-review) and identify any earlier rigorous proof of the same result?
+* **Permanent escape.** Does the [planar theorem](BurrauKernel.lean#L163) capture the full physical question? Can independent reviewers [rebuild the numerical proof](docs/Kernel.md#reproduction) and compare the bounds with [earlier proposals](docs/References.md#burraus-pythagorean-triangle)?
 * **Checking close passes.** Can we predict a reasonable number of steps for the [27-visit example](docs/LongRun.md) using only the initial data? Which parts of the error estimates cost the most precision?
 * **Series solution.** How does the [uniform width in the new clock](ThreeBody/SpaceExplicit.lean#L16) compare with existing bounds after allowing for the change of time? Can the [repeated short steps](docs/Steps.md) reach useful physical times at an affordable cost?
 * **Two-body collisions.** Do the [physical conditions](ThreeBody/SpatialFlight.lean#L26) capture the intended continuation for labeled point masses? How does the [proof of maximality](docs/Spatial.md#4-compare-every-physical-motion) compare with classical formulations?

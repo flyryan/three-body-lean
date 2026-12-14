@@ -15,7 +15,7 @@ d(s)=\frac{194400}{(28+s-72)^2}.
 
 For example, 10,000 time units after time 72, the distance in both statements is below 0.002. The starting triangle has sides 3, 4 and 5. The estimate is loose early on. **151 is an upper bound on the waiting time to see every direction.** It gives no precise orbital period.
 
-[Lean proves both statements](../ThreeBody/SpatialBurrauWindows.lean) from the same escape conditions as the [all-time separation theorem](Burrau.md#what-the-theorem-says). The [application to the initial data](../ThreeBody/SpatialBurrauFinalEllipse.lean) uses the same finite test, including the [small three-dimensional changes of the launch](Burrau.md#what-changes-if-the-launch-is-imperfect). Each launch can have its own ellipse.
+[Lean proves both statements](../ThreeBody/SpatialBurrauWindows.lean) from the escape conditions used in the [all-time separation theorem](Burrau.md#what-the-theorem-says). The [full kernel proof](../BurrauKernel.lean#L181) applies them to the exact release and a [small spatial neighborhood](Burrau.md#what-changes-if-the-launch-is-imperfect). Each launch can have its own ellipse.
 
 ## How a fixed ellipse emerges
 

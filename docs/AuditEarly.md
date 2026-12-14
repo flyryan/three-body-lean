@@ -4,6 +4,8 @@
 
 [What the wider calculation proves](Early.md) · [Numerical argument and reproduction](../checks/burrau/spatial/README.md) · [The final ellipse](Ellipse.md)
 
+These results assume that the [finite enclosure](../ThreeBody/SpatialBurrauEarlyEnclosure.lean) for the wider family holds. The [full kernel calculation](Kernel.md) covers the exact release and a smaller neighborhood independently.
+
 ## The earlier escape region
 
 * [`Space.Burrau.Early.weights`](../ThreeBody/SpaceEarlyEnvelope.lean#L29)

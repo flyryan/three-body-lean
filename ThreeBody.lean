@@ -89,3 +89,5 @@ public import ThreeBody.SpatialBurrauRobust
 public import ThreeBody.SpatialRibbonCorrections
 public import ThreeBody.SpatialBurrauFinalEllipse
 public import ThreeBody.SpatialBurrauEarlyFamily
+public import ThreeBody.SpatialBurrauLedger
+public import ThreeBody.SpacePlanarOrbit

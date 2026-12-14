@@ -4,7 +4,7 @@
 
 [Physical statement](Burrau.md#what-changes-if-the-launch-is-imperfect) · [Numerical hypothesis](AuditBurrau.md)
 
-`Burrau.robust` covers an explicit box of positions and velocities. `Burrau.Permanent` gives all of the physical conclusions. The evaluation of the polynomial list is the same runtime calculation as for the central launch.
+[`Burrau.robust`](../ThreeBody/SpatialBurrauRobust.lean) uses the conditional runtime check to cover radius $`2^{-1300}`$ per component. [`Burrau.Permanent`](../ThreeBody/SpatialBurrauPermanent.lean) gives the physical conclusions. The [closed kernel proof](../BurrauKernel.lean#L124) covers $`2^{-1200}`$ per component. The [wider test](Early.md) uses an external calculation for $`2^{-55}`$.
 
 ## A quantitative velocity limit
 

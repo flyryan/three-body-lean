@@ -6,6 +6,8 @@ A **definition** spells out which motions or paths count. A **theorem** proves a
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
+[Burrau’s full proof](Kernel.md) has an additional numerical build. It generates 82 proof modules and replays them before checking the [eleven final declarations](../BurrauKernel.lean#L97). Those declarations have their own [axiom audit](../checks/series/burrau_kernel.py). The [planar theorem](../BurrauKernel.lean#L163) states the three physical conclusions directly.
+
 ## 1. Direct collapse
 
 Start with [three positive masses and the gravitational constant](../ThreeBody/Masses.lean#L57), [the accelerations of the three labeled bodies](../ThreeBody/PhysicalForces.lean#L53), [noncollinearity](../ThreeBody/PhysicalForces.lean#L19), [a direct fall in physical time](../ThreeBody/Incoming.lean#L22) and [the starting velocities](../ThreeBody/Incoming.lean#L33). The time starts at the ordinary triangle. The three position limits coincide at the final time. Velocities have limits at the starting end. The space has compact closed balls and a real inner product, as in two and three dimensions.
@@ -705,7 +707,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 9007 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 9160 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -757,3 +759,4 @@ These 9007 declarations are grouped by their role in the proofs. The [verificati
 * [Improving a launch estimate after missing and corrupted measurements](AuditRefine.md)
 * [The limiting ellipse and every direction around it](AuditEllipse.md)
 * [An earlier escape test for Burrau’s triangle](AuditEarly.md)
+* [A closed kernel proof for the Pythagorean triangle](AuditRadix.md)

@@ -1,10 +1,10 @@
 # Permanent escape from Burrau’s triangle
 
-[Lean theorem](../ThreeBody/SpatialBurrauClassical.lean) · [Proof index](AuditBurrau.md) · [Short calculation](../checks/burrau/README.md) · [Reproduction](#reproduce-the-calculation)
+[The theorem in the plane](../BurrauKernel.lean#L163) · [Kernel proof and reproduction](Kernel.md) · [Short calculation](../checks/burrau/README.md) · [Other approaches](#reproduce-the-calculation)
 
 Place three masses at the corners of a right triangle with sides 3, 4 and 5. Put mass 3 opposite side 3, mass 4 opposite side 4 and mass 5 opposite side 5. Let go of all three at once.
 
-**The lightest body escapes forever. The two heavier bodies stay together. No two bodies ever collide.** This computer-assisted proof covers the exact starting triangle. It combines a Lean theorem with a large computation performed outside the proof kernel. Both are available for independent review.
+**The lightest body escapes forever. The two heavier bodies stay together. No two bodies ever collide.** Lean’s kernel checks the argument from the exact starting triangle, including every numerical step. [Rebuilding the large calculation](Kernel.md#reproduction) takes an extra command after the library build.
 
 ![The triangle at release, the paths through time 60 and the outgoing paths through time 72](data/burrau.svg)
 
@@ -34,19 +34,19 @@ Write $`r=|C-B|`$ for the distance within the pair and $`R=|A-(4B+5C)/9|`$ for t
 
 The lower bound on $`R`$ grows without limit. The two distances from the lightest body to each heavier body do too, since each is at least $`R-r`$. The inner pair can keep orbiting. Its separation need not approach a constant.
 
-[`classical_orbit`](../ThreeBody/SpatialBurrauClassical.lean) states existence and uniqueness for the ordinary Newton equations, starting from those exact positions and velocities. Uniqueness means agreement on any open interval containing time zero on which another solution satisfies the same equations and initial data. No collision rule enters that statement. Starting at rest makes the motion symmetric under reversal of time.
+[`burrau_plane`](../BurrauKernel.lean#L163) states existence and uniqueness for the ordinary [Newton equations](../ThreeBody/SpacePlanarLaw.lean), starting from those exact positions and velocities. Uniqueness means agreement on any open interval containing time zero where another solution satisfies the same equations and initial data. No collision rule enters that statement. Starting at rest makes the motion symmetric under reversal of time.
 
 ### What Lean checks
 
 | Part | Evidence |
 |---|---|
-| Why one step encloses the true motion and the steps join | [Step](../ThreeBody/SpaceNewtonBurrauScan.lean) and [iteration](../ThreeBody/SpaceNewtonBurrauWalk.lean), proved in Lean |
-| Why the last box implies escape conditions at exactly time 72 | [Terminal bounds](../ThreeBody/SpaceNewtonBurrauBounds.lean) and [certification](../ThreeBody/SpaceNewtonBurrauFinish.lean), proved in Lean |
+| Why the bounds hold throughout every step | [Response to the gravitational force](../ThreeBody/SpaceNewtonRadixResponse.lean) and [propagation to the endpoint](../ThreeBody/SpaceNewtonRadixTravel.lean) |
+| Why the terminal bounds hold at time 72 | [Joined step proofs](../BurrauKernel.lean#L97) and [the finite trajectory](../ThreeBody/SpaceNewtonRadixOrbit.lean) |
 | Why those conditions control infinitely many future times | [Continuation](../ThreeBody/SpatialBurrauContinue.lean), [escape](../ThreeBody/SpatialBurrauForever.lean) and [time reversal](../ThreeBody/SpatialBurrauRest.lean), proved in Lean |
-| Why those facts apply to the exact initial triangle | [Logical implication](../ThreeBody/SpatialBurrauClassical.lean) from one Boolean test, proved in Lean |
-| Whether the test succeeds on a particular list | **Evaluated at runtime.** Both the compiled and interpreted [Lean reader](../RunBurrau.lean) accepted 3,896 steps through time 72. Their standard outputs matched byte for byte. |
+| Why the proof covers the exact starting triangle | [The all-time motion](../BurrauKernel.lean#L143) and [the planar result](../BurrauKernel.lean#L163) |
+| How the numerical inequalities were checked | [Kernel reduction](Kernel.md) of 3,896 steps in 82 blocks, followed by proof replay |
 
-The theorem takes one hypothesis, `Newton.Burrau.test gs = true`. Here `gs` is a list of proposed polynomial steps. The [test](../ThreeBody/SpaceNewtonBurrauTest.lean) fixes both the starting data and the target. The Lean kernel checks what follows from acceptance. **The kernel has not reduced the 1.46 GB list to `true`.** The large run relies on correct execution of the reader and the Lean runtime. Its results can be challenged independently. The [two small kernel examples](KernelRuns.md) concern other inputs.
+The [closed proof](Kernel.md) has no hypothesis about a program’s output. There is also a [conditional theorem](../ThreeBody/SpatialBurrauClassical.lean) that uses `Newton.Burrau.test gs = true`. For that route the compiled and interpreted [Lean reader](../RunBurrau.lean) both accepted all 3,896 proposed steps and printed identical results. You can compare the two verification methods below.
 
 ## Why time 72 is enough
 
@@ -71,11 +71,11 @@ The strict bounds rule out a first failure of the assumptions. They also prevent
 
 ## What changes if the launch is imperfect?
 
-[The same computation](../ThreeBody/SpatialBurrauRobust.lean) covers a small **three-dimensional neighborhood**. Keep the masses and gravity fixed. Each of the nine position coordinates and each of the nine velocity coordinates can change independently by up to $`2^{-1300}`$ in the units used here. The position and velocity of the center of mass can change. The triangle can leave its original plane.
+The [kernel proof](../BurrauKernel.lean#L124) covers a small **three-dimensional neighborhood**. Keep the masses and gravity fixed. Each of the nine position coordinates and nine velocity components can change independently by up to $`2^{-1200}`$ in the units used here. The position and velocity of the center of mass can change. The triangle can leave its original plane.
 
-That tolerance is about $`4.58\times10^{-392}`$. It establishes that the outcome persists under some perturbations. It is far too small to claim stability under ordinary measurement errors.
+That tolerance is about $`5.81\times10^{-362}`$. This establishes persistence for some changes of the initial conditions. Its size leaves little room for practical measurement errors.
 
-The [reader’s starting box](../ThreeBody/SpaceNewtonBurrauTest.lean) includes twice that radius for each vector, enough for three independent coordinate errors. Lean checks the [initial energy bound](../ThreeBody/SpatialBurrauBinding.lean). For motion into the past, reversing all the starting velocities gives another point of the same box. [Uniqueness under time reversal](../ThreeBody/SpatialBurrauBoth.lean) then controls both directions, even when the position history is no longer symmetric.
+The [kernel proof’s starting box](../ThreeBody/SpaceNewtonRadixLedger.lean#L30) uses twice the coordinate radius as a vector bound, enough for three independent coordinate errors. Lean checks the [initial energy bound](../ThreeBody/SpatialBurrauBinding.lean). For motion into the past, reversing all the starting velocities gives another point of the same box. [Uniqueness under time reversal](../ThreeBody/SpatialBurrauBoth.lean) then controls both directions, even when the individual trajectory loses its time symmetry.
 
 A [separate calculation through about time 60.59](Early.md) allows much larger changes, up to $`2^{-55}`$ in each position and velocity component. The [wider result](../ThreeBody/SpatialBurrauEarlyFamily.lean) has a different assumption. The numerical work that encloses the trajectories up to that time runs outside Lean.
 
@@ -107,6 +107,10 @@ The [pair’s angular momentum component](../ThreeBody/SpatialBurrauTurnLimit.le
 From mass 4, the path of mass 5 [approaches a fixed ellipse](Ellipse.md). Each point of that ellipse gets visited to arbitrary accuracy, over and over. The proof works even when small changes of the starting conditions tilt the orbital plane.
 
 ## Reproduce the calculation
+
+### Full kernel check
+
+Use the [separate build and replay commands](Kernel.md#reproduction) to verify the [planar theorem](../BurrauKernel.lean#L163) and the [spatial neighborhood](../BurrauKernel.lean#L124). For the faster checks below, the computation through time 72 happens outside the kernel.
 
 ### Short independent route
 
@@ -150,7 +154,7 @@ The reference generator took about eight minutes. Lean took about 32 minutes in 
 
 ## Questions for independent review
 
-1. Do the masses, signs, initial positions, units and zero velocities in [the test](../ThreeBody/SpaceNewtonBurrauTest.lean) and [the classical theorem](../ThreeBody/SpatialBurrauClassical.lean) match the physical question?
-2. Does the [reader](../RunBurrau.lean) implement the same iteration and final comparison as [`accept`](../ThreeBody/SpaceNewtonBurrauScan.lean)? Can the large evaluation be checked inside a proof kernel or by another implementation?
+1. Do the masses, signs, units, [starting positions](../ThreeBody/SpacePlanarFrame.lean#L83) and [zero velocities](../ThreeBody/SpacePlanarLaw.lean#L33) match the physical question? Are all three conclusions present in [the final theorem](../BurrauKernel.lean#L163)?
+2. Can another implementation [regenerate the proof blocks](Kernel.md#reproduction) and recover the same all-time theorem? Do the steps cover every intervening time through the closest passes?
 3. In the [short method](../checks/burrau/README.md), do the residuals and changes of coordinates preserve outward bounds through the closest passes? Can a different validated solver reach the same exit region?
 4. Does the [torque estimate](../ThreeBody/SpatialBurrauSpin.lean) exclude binary collision throughout the infinite future? How do the assumptions and bounds compare with the [other proposed proofs](References.md#burraus-pythagorean-triangle)?
