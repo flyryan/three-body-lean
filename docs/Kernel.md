@@ -8,7 +8,7 @@ Start the masses 3, 4 and 5 at $`(1,3),(-2,-1),(1,-1)`$ respectively, all at res
 
 The key verification question is how we know the calculation follows the exact trajectory through every close pass. In this proof **Lean’s kernel checks all 3,896 steps**, including the error inequalities. The final theorem has no assumption that a numerical program produced the right answer.
 
-For a shorter example, [check the 36–77–85 triangle](RightTriangle.md#reproduction). It uses the same method for 410 steps. Both examples have separate proofs for the infinite future.
+For a shorter example, [check the 36–77–85 triangle](RightTriangle.md#reproduction). It uses the same method for 410 steps. Both examples have separate proofs for the infinite future. The [combined verification](Detection.md#check-the-observation-times) reuses those builds to check when [six fixed comparisons](../Observations.lean) recognize escape on each orbit.
 
 ## What to inspect
 

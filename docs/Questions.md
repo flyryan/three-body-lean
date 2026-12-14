@@ -48,6 +48,8 @@ The [planar theorem](../BurrauKernel.lean#L163) gives all three conclusions. [Le
 
 The [36–77–85 triangle](RightTriangle.md) provides a second check of the method. Both [sufficient tests for arbitrary masses](Escape.md) apply there. The [comparison with Lemma 6](Escape.md#comparison-with-lemma-6) spells out the additional hypothesis behind collision avoidance.
 
+There is also a [general recognition theorem](Detection.md). For an escaping body whose distance grows at least linearly and a pair whose separation stays between positive bounds, [six comparisons](../ThreeBody/SpaceFlyoutSix.lean#L23) will eventually succeed at every observation. The proof gives no deadline from arbitrary starting data.
+
 ## Related results
 
 The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.

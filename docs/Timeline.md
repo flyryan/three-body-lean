@@ -105,6 +105,8 @@ I packed the numerical coefficients into large integers so Lean could [check all
 
 I then checked [two tests for permanent escape](Escape.md) that apply to any three positive masses. The [36–77–85 triangle](RightTriangle.md) passes both tests after a 410-step calculation. On the 3–4–5 orbit I also reduced the [upper bound on the time to visit every direction](Ellipse.md#why-two-units-suffice) from 151 to 2.
 
+Next I used six fixed comparisons to [recognize escape](Detection.md) without choosing the parameters of the earlier tests. I checked [when they succeed on both triangles](Detection.md#two-right-triangles). On the 36–77–85 orbit they fail at time 67 and succeed at every time from 162 onward.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

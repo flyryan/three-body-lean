@@ -94,3 +94,6 @@ public import ThreeBody.SpacePlanarOrbit
 public import ThreeBody.SpaceFlyoutCompare
 public import ThreeBody.SpatialTidalComparison
 public import ThreeBody.SpatialBurrauJoint
+public import ThreeBody.SpaceFlyoutRecognition
+public import ThreeBody.SpaceFlyoutDelay
+public import ThreeBody.SpaceFlyoutInstant

@@ -36,6 +36,8 @@ These bounds prove that A eventually leaves every bounded neighborhood of the ot
 * **After time 67**, the [total-energy test](../ThreeBody/SpaceFlyoutPythagorean.lean) gives the bounds above. The [second proof](../RightTriangle.lean#L27) checks the pair’s own energy and the full angular momentum with $`L=14`$, $`v=23/6`$ and $`j=1`$. Lean also verifies the [original work allowance](../ThreeBody/SpaceFlyoutCompare.lean#L50) from [Lemma 6](Escape.md#comparison-with-lemma-6). The two arguments share the same finite calculation.
 * **Before time zero**, reversing every velocity keeps the allowed starting data inside the same box. [Time reversal](../ThreeBody/SpaceFlyoutBridge.lean#L66) gives the result in the other direction. Perturbed solutions need not be symmetric.
 
+A [test with six fixed comparisons](Detection.md#two-right-triangles) needs more time. Lean proves that [it fails at time 67 and succeeds at every time from 162 onward](../Observations.lean#L38). The two proofs at time 67 use more information about the system to choose their bounds.
+
 The [September certificate table](https://github.com/oklo/pythagorean-burrau/blob/master/docs/SMALL_TRIPLE_CERTIFICATES.md#L24) already records this triple at $`u=2/9`$. Its purpose was to decide nonperiodicity. This build generates a new enclosure from the starting coordinates. It uses no numbers from the earlier trajectory logs. See [the difference in the conclusions](Escape.md#comparison-with-lemma-6).
 
 ## Reproduction

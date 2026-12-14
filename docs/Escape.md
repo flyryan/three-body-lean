@@ -6,6 +6,8 @@ Suppose a third body is already moving away from a close pair. Three things coul
 
 **Two tests in Lean give sufficient conditions to rule out all three outcomes.** Each uses the positions and velocities at one instant. Both work for arbitrary positive masses and gravitational constant, including motions in three dimensions. If neither test passes at the chosen instant, the future is undecided by these tests.
 
+[Can we keep checking until a test succeeds?](Detection.md) If the pair stays between fixed positive distances and the third body’s distance grows at least linearly, six fixed comparisons eventually pass. They use the second test below with parameters determined by the observation.
+
 Call the escaping body A and the pair B and C. Use masses $`a,b,c`$ in that order. Measure $`x=q_C-q_B`$, $`r=\lVert x\rVert`$ and the distance $`\rho`$ from A to the center of mass of B and C. Write $`\kappa=G(b+c)`$ and $`\Gamma=G(a+b+c)`$. The two quantities below are measured per unit reduced mass of the pair.
 
 ```math

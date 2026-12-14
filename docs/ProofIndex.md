@@ -6,15 +6,16 @@ A **definition** spells out which motions or paths count. A **theorem** proves a
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
-In addition to the library, three separate builds have their own axiom reports.
+In addition to the library, four separate builds have their own axiom reports.
 
 | Calculation | What to inspect | Reproduction |
 |---|---|---|
-| 36–77–85 right triangle | [410 steps, two termination tests and four final declarations](../RightTriangle.lean) | [Nine proof blocks](RightTriangle.md#reproduction) |
+| 36–77–85 right triangle | [410 steps, two escape tests and four final declarations](../RightTriangle.lean) | [Nine proof blocks](RightTriangle.md#reproduction) |
 | Burrau’s triangle | [3,896 steps and eleven final declarations](../BurrauKernel.lean#L97), including [the planar result](../BurrauKernel.lean#L163) | [82 proof blocks](Kernel.md#reproduction) |
 | Burrau’s escape and ellipse estimates | [Two additional statements](../BurrauTiming.lean) using the same 82 blocks | [Check the stronger bounds](Kernel.md#the-escape-speed-and-two-unit-windows) |
+| When do six fixed comparisons detect escape? | [Four statements for the two triangles and nearby launches](../Observations.lean) | [Reuse both builds](Detection.md#check-the-observation-times) |
 
-See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md).
+See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
 ## 1. Direct collapse
 
@@ -715,7 +716,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 9398 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 9493 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -769,3 +770,5 @@ These 9398 declarations are grouped by their role in the proofs. The [verificati
 * [An earlier escape test for Burrau’s triangle](AuditEarly.md)
 * [A closed kernel proof for the Pythagorean triangle](AuditRadix.md)
 * [Permanent escape and collision avoidance](AuditDeparture.md)
+* [Recognizing permanent escape at a single observation](AuditRecognition.md)
+* [When the two right triangles pass the six comparisons](AuditObservation.md)

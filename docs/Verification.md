@@ -5,6 +5,7 @@
 ## Choose a check
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* For [the general escape criterion](Detection.md), [replay one module](Detection.md#reproduction). To check [the observation times](Detection.md#check-the-observation-times) on both triangles, keep the outputs of the next two builds.
 * For a complete calculation from rest to permanent escape, [start with 36–77–85](RightTriangle.md#reproduction). Lean checks all 410 steps, applies two different tests at time 67 and proves that all three distances stay positive for all time.
 * For the [full numerical proof of Burrau’s triangle](Kernel.md#reproduction), use the separate build and replay commands. The basic library build checks the reusable lemmas. The large run generates the 82 additional proof blocks and applies them to the exact initial data.
 * To see the proof checker do [the numeric work as well](KernelRuns.md), start with the two short examples. Their inputs are fractions in the Lean source. Each theorem can be checked without a generated file.
@@ -42,7 +43,7 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-The library audit covers `ThreeBody/`. Additional builds verify the numerical proposals and final statements. [Burrau’s triangle](Kernel.md#reproduction) has 82 generated blocks and eleven [named results](../BurrauKernel.lean#L97). [Two further estimates](../BurrauTiming.lean) use those same blocks. The [36–77–85 triangle](RightTriangle.md#reproduction) has nine blocks and four [named results](../RightTriangle.lean). The library count excludes these 17 results and the generated steps.
+The library audit covers `ThreeBody/`. Additional builds verify the numerical proposals and final statements. [Burrau’s triangle](Kernel.md#reproduction) has 82 generated blocks and eleven [named results](../BurrauKernel.lean#L97). [Two further estimates](../BurrauTiming.lean) use those same blocks. The [36–77–85 triangle](RightTriangle.md#reproduction) has nine blocks and four [named results](../RightTriangle.lean). The [combined proof](../Observations.lean) has four named results for the six comparisons. The library count excludes these 21 results and the generated steps.
 
 Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration. It also compares three lists, the public lemmas and theorems in `ThreeBody/`, the entries in `Audit.lean` and the [complete index](ProofIndex.md#complete-axiom-audit). A missing or duplicate entry fails the run.
 
@@ -258,6 +259,8 @@ Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions 
 For a changing triangle, [start with the shape test](ShapeRate.md). Check the [change of coordinates](../ThreeBody/ShapeGain.lean#L48), [sign](../ThreeBody/RoundFall.lean#L66), [velocity bound](../ThreeBody/ShapeLaunch.lean#L71), [comparison at two times](../ThreeBody/ShapeDecay.lean#L84) and [limiting shape](../ThreeBody/ShapeLimit.lean#L97). The [unequal-mass example](../ThreeBody/SlowTriangle.lean#L94) gives exact inputs where the sign is right and the speed is too low.
 
 ## Checking permanent escape
+
+For the [six comparisons](Detection.md), first read the definition of [the outcome](../ThreeBody/SpaceFlyoutHyperbolic.lean#L22). Compare [sufficiency at one observation](../ThreeBody/SpaceFlyoutEquivalence.lean#L69) with [necessity at all sufficiently late observations](../ThreeBody/SpaceFlyoutRecognition.lean#L26). The [proof for the two exact launches](../Observations.lean) uses both numerical builds. [Run the combined check](Detection.md#check-the-observation-times) to see the four additional axiom reports.
 
 For [Burrau’s triangle](Burrau.md#reproduce-the-calculation), the [full kernel route](Kernel.md#reproduction) proves all 3,896 numerical steps. Two additional calculations use a [short Python program](../checks/burrau/README.md) and a [Lean reader](Burrau.md#lean-route). These two checks run outside the kernel.
 
