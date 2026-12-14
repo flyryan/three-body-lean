@@ -32,7 +32,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8816 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8855 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -243,6 +243,8 @@ The first pass takes place at time 1.8793464531 to ten decimal places for two la
 
 If the other inputs stay fixed, [any two exact readings](docs/Secants.md) uniquely identify the multiplier. With rounded readings the [program](RunMeasurements.lean) gives an interval. Up to six of fourteen entries can be wrong, even if we do not know which six. If we lose four readings and know which four, we can still tolerate three mistakes among the remaining ten. The [full rule](docs/Secants.md#missing-readings-and-mistakes) is sharp.
 
+An [adaptive calculation](docs/Refine.md) distinguished launches whose multipliers differ by about $`8\times10^{-28}`$. The first estimates overlapped. After two more calculations, the possible ranges were disjoint even with six measurements replaced by arbitrary numbers. The other eight measurements were unusually precise, each within $`2^{-168}`$.
+
 ### 16. Can a finite calculation establish permanent escape?
 
 **Yes, for [Burrau’s triangle](docs/Burrau.md).** The [1967 numerical solution](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
@@ -301,7 +303,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1663 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8816 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1675 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8855 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -546,6 +548,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Reproduced calculation.** A [second program](checks/series/newton_disks.py) recovered the forces from the position curves and found [the same seven visits](docs/Twelve.md#how-we-checked-the-seven-passes), including all fourteen time and distance intervals.
 * **Lean proof and program run.** A [480-step check](docs/Ribbon.md) covers every real multiplier from −2 through 2 and independent perturbations up to $`2^{-256}`$ per input. There are seven distinct visits, seven minima and no collisions through time 12. The fourteen formulas enclose the actual times and distances. [`SevenRun.physical_family`](ThreeBody/SpatialRibbonResult.lean)
 * **Lean proof and program run.** [Any two exact times or distances identify the launch](docs/Secants.md) when all other inputs stay fixed. Even one missing reading and six arbitrary mistakes can make identification impossible. With $`m`$ retained readings and up to $`k`$ unknown mistakes, the sharp requirement is $`m\ge 2k+2`$. [`Measurements.pair`](ThreeBody/SpatialRibbonExact.lean) · [`Fixed.identifies_iff`](ThreeBody/SpatialRibbonSeparation.lean) · [`Observed.mixed`](ThreeBody/SpatialRibbonMixed.lean)
+* **Conditional Lean proof and reproduced calculation.** Each [successful correction](docs/Refine.md) improves the numerical part of the launch estimate by 21 bits. [The theorem](ThreeBody/SpatialRibbonCorrections.lean) allows missing and corrupted readings. The benchmark separated both launches in all 26 tests with two through fourteen readings retained.
 * **Lean proof and program run.** Given two trusted readings or eight good ones among fourteen, the [calculator](docs/Recovery.md) bounds the error in the reconstructed multiplier. Any single measurement can agree exactly at two launches more than one unit apart. [`Record.recover`](ThreeBody/SpatialRibbonRecovery.lean) · [`one_ambiguous`](ThreeBody/SpatialRibbonResult.lean)
 * **Lean checked.** When each velocity component has an unknown error of at most $`\varepsilon`$, two nominal multipliers can describe the same physical start exactly when they differ by at most $`1000\varepsilon`$. [`overlap`](ThreeBody/SpatialRibbonOverlap.lean)
 * **Conditional Lean proof.** The [work estimate](docs/EncounterBudget.md) uses 864 steps in a changed clock. At 40 bits of accuracy, the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations. Lean checks the formulas, the search and both stopping rules. The bounds for the actual trajectories remain to be verified. [`Seven.Plan.Scan.forty_bits`](ThreeBody/SevenOutput.lean#L64)
@@ -618,7 +621,9 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 </details>
 
 <details>
-<summary><strong>Escape, permanent pairs and long-term prediction</strong> · Drafts</summary>
+<summary><strong>Escape, permanent pairs and long-term prediction</strong> · One verified escape criterion and broader drafts</summary>
+
+* **Conditional Lean proof and reproduced calculation.** [Burrau’s triangle](docs/Burrau.md) gives a concrete example of a permanent binary and an escaping body. The [proof](ThreeBody/SpatialBurrauPermanent.lean) includes the limiting relative velocity, angular momentum component and energy of the pair.
 
 * **Draft.** An [expanding system](docs/drafts/escape_observables.md) can have well-defined average velocities even when individual speeds oscillate. A [separate test](docs/drafts/bound_pair.md) would confirm a permanent pair while the third body escapes.
 * **Draft.** For destinations that move farther away, the [limiting launch rule](docs/drafts/distant_targets.md) depends on how the target recedes. At zero energy the [proposed second mass threshold](docs/drafts/zero_boundary.md) is 221/12 for unit outer masses. It governs a different question from the 55/4 action threshold.

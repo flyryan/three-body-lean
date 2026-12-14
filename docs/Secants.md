@@ -57,6 +57,10 @@ With one fewer, choose one of the retained entries and two different launches th
 
 The same reasoning tolerates rounding. If two launches fit the same report with per-reading errors at most $`\rho`$ and $`\sigma`$ outside their respective bad entries, their multipliers differ by at most $`75{,}012{,}032(\rho+\sigma)`$. The [executable estimator](../ThreeBody/SpatialRibbonMixed.lean) also works with missing readings. Its [error allowance](Recovery.md#any-two-trusted-readings-give-an-estimate) includes a small term for the finite calculation.
 
+## Improving the estimate
+
+[Each successful recalculation](Refine.md) cuts the numerical part of the error by a factor of $`2^{21}`$. The rule for missing and incorrect entries stays the same. This also works when the set of reliable readings is unknown.
+
 ## What is verified?
 
 The [first check](Ribbon.md#what-lean-checked) and [the sensitivity check](../RunRibbon.lean) both accepted the same file of 480 steps. The second rejected a zero error allowance at each of the seven visits. The [Lean statement](../ThreeBody/SpatialRibbonExact.lean) explicitly requires both tests on one list of steps. The proof checker verifies the implication. Running the two tests relies on the executable, the runtime and correct reading of the same integers.

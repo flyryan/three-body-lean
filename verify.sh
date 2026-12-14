@@ -161,6 +161,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.Ribbon.Recover.all_pairs"] = "propext, Quot.sound"
   smaller["Space.Newton.Ribbon.Recover.ceilings"] = "propext, Quot.sound"
   smaller["Space.Newton.Ribbon.Sec.ceiling"] = "propext, Quot.sound"
+  smaller["Space.Newton.Ribbon.Sec.Refine.bits_succ"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

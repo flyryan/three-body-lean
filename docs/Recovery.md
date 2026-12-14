@@ -51,6 +51,10 @@ With **seven** untrusted readings the guarantee fails. Half of a report can desc
 
 When some entries are missing, their labels tell us which ones to ignore. The [`mixed` command](../checks/README.md#checking-changes-in-the-errors) keeps the same error bound whenever there are at least $`2k+2`$ readings left and at most $`k`$ of them are wrong. [Why this is the limit](Secants.md#missing-readings-and-mistakes).
 
+## Can the estimate be improved?
+
+[Two more calculations](Refine.md) separated two multipliers about $`8\times10^{-28}`$ apart. At the current estimate, compute how far the polynomial predictions are from the physical trajectories. Correct the observations by that difference and run the inverse calculation again. Each successful round improves the numerical error bound by 21 bits, leaving the contribution from measurement uncertainty unchanged.
+
 ## What else has to be known?
 
 The calculation uses a particular triangle and a particular one-parameter change of velocity. The [full check](Ribbon.md#what-lean-checked) permits independent errors up to $`\varepsilon=2^{-256}`$ in each starting coordinate, velocity component, mass and the gravity constant. It supplies the physical bounds needed by the estimator.

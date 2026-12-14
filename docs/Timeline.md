@@ -95,6 +95,8 @@ I also followed the [exact release from rest](Burrau.md) through time 72. The Le
 
 The same Lean run covered a [tiny range of independent position and velocity errors](Burrau.md#what-changes-if-the-launch-is-imperfect). I used it to check that escape persists in three dimensions and to bound how quickly the escaping body approaches its final velocity.
 
+I used two more integrations to check [how accurately the seven passes identify the launch](Refine.md). Even after replacing six of fourteen values, the test distinguished two multipliers $`2^{-90}`$ apart. I repeated it with every retained count from two to fourteen.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

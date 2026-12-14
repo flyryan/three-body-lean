@@ -299,6 +299,10 @@ python3 -B docs/data/check_readings.py
 
 This [check](data/check_readings.py) compares the raw data to the Lean inputs and reproduces the [91 matrix estimates](Measurements.md#checking-the-numerical-bounds). It uses exact fractions for the comparisons. It does not validate the differential equations or numerical integration.
 
+## Checking adaptive recovery
+
+Use the [reproduction commands](../checks/README.md#improving-the-launch-estimate) and inspect [the example](Refine.md). [`Sample.close`](../ThreeBody/SpatialRibbonReference.lean) relates an accepted reference to the exact measurements. [`whole_test`](../ThreeBody/SpatialRibbonReconstruct.lean) treats the observations themselves as the output of a separate physical calculation. [`arbitrary_precision`](../ThreeBody/SpatialRibbonCorrections.lean) allows missing labels as well as arbitrary values in some retained slots. See the [audit](AuditRefine.md) for the complete list.
+
 ## Inspecting the measurement results
 
 | Subject | Sources |

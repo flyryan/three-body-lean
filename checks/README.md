@@ -657,6 +657,37 @@ lake env lean --run RunMeasurements.lean mixed 0.00000000005 1.8793464531 '?' '?
 
 The estimate should match the first `two` example above. The [independent calculator tests](series/ribbon_reader_check.py) exercise every retained count from two to fourteen, each with the maximum allowed number of hidden errors. They also check that the program rejects a single reading and an empty list of readings.
 
+## Improving the launch estimate
+
+[Two additional integrations](../docs/Refine.md) separate two launches whose multipliers differ by $`2^{-90}`$. Start with the [verified family and table](#checking-the-full-speed-range). You need the compiled `.local/newton_jets` helper, Python 3.12 with python-flint 0.9.0, and `.local/ribbon.targets` from `RunRibbon.lean table`. Run from the repository root. The numerical guarantees depend on the [two successful family checks](#checking-changes-in-the-errors) on the same `.local/family.ribbon` file.
+
+```sh
+lake build ThreeBody.SpatialRibbonCorrections
+python3.12 -B checks/series/ribbon_refine_check.py .local/refine .local/ribbon.targets --pair --mixed --faults --direct
+```
+
+Use a fresh work directory for a fresh calculation. The [test](series/ribbon_refine_check.py) checks any existing trajectory in that directory again before using it. It generates four integrations of 478 steps each, using about 225 MB for the polynomial files. The two simulated observations use the true multipliers. The two reference integrations use multipliers calculated by the inverse program. The latter receive no access to the true values.
+
+Expect two intersecting intervals after zero and one corrections, then two disjoint intervals at 102 bits plus the propagated measurement error. The two launches used the same reference points. The test compares each estimate with separate rational arithmetic, checks all thirteen possible retained counts for both launches, rejects bad inputs and compares cached results with a direct physical replay.
+
+**To inspect the individual steps**, use the files from that run.
+
+```sh
+lake env lean --run RunRefine.lean .local/refine/first.measure
+lake env lean --run RunRefine.lean .local/refine/first.measure .local/refine/anchor0
+lake env lean --run RunRefine.lean .local/refine/first.measure .local/refine/anchor0 .local/refine/anchor1
+```
+
+The three lines of a measurement file are
+
+1. `six` for at least eight good readings out of fourteen, `pair 0 1` to use just two known good slots, or `mixed` to allow missing entries and mistakes.
+2. The nonnegative absolute error bound on each good slot, expressed as an integer, fraction or decimal.
+3. Fourteen entries, with time followed by distance for each encounter. Use `?` in missing slots in `mixed` mode. If $`m`$ entries remain, at most $`\lfloor(m-2)/2\rfloor`$ may be arbitrarily wrong.
+
+The last output line requests a multiplier and a number of bits. To continue, run `python3.12 checks/series/ribbon_reference.py BASENAME MULTIPLIER BITS` using a new basename and exactly the two values printed on that line. Append the basename to the previous Lean command. A proposed trajectory may fail verification. The current generator accepts requests from 90 to 512 bits.
+
+The default command checks every supplied trajectory from its `.key`, `.wtn` and `.visits` files. For repeated tests, `RunRefine.lean reference BASENAME` prints a compact summary. `RunRefine.lean --cached MEASUREMENTS SUMMARY...` checks the query, precision and slot labels, then trusts the summary values. Use that shortcut only with unchanged output from the reference command. The `--direct` test checks the two corrections again without trusting summaries.
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.
