@@ -93,6 +93,8 @@ I took the [seven-pass experiment](Ribbon.md) in two directions. For the whole r
 
 I also followed the [exact release from rest](Burrau.md) through time 72. The Lean program accepted all 3,896 steps. From there a proof using energy, acceleration and torque rules out a return of the lightest body or a collision within the pair. I checked the finite part again with a [separate integer program](../checks/burrau/README.md).
 
+The same Lean run covered a [tiny range of independent position and velocity errors](Burrau.md#what-changes-if-the-launch-is-imperfect). I used it to check that escape persists in three dimensions and to bound how quickly the escaping body approaches its final velocity.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

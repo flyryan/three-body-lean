@@ -85,3 +85,4 @@ public import ThreeBody.SpatialRibbonResult
 public import ThreeBody.SpatialEndpointTests
 public import ThreeBody.SpatialRibbonMixed
 public import ThreeBody.SpatialBurrauClassical
+public import ThreeBody.SpatialBurrauRobust

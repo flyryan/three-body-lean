@@ -259,6 +259,8 @@ For a changing triangle, [start with the shape test](ShapeRate.md). Check the [c
 
 Inspect [`classical_orbit`](../ThreeBody/SpatialBurrauClassical.lean) for the full mathematical statement, [the rational test](../ThreeBody/SpaceNewtonBurrauTest.lean) for the constants and [the audit](AuditBurrau.md) for the 78 declarations. To review the infinite part separately, start with [`of_rectangles`](../ThreeBody/SpatialBurrauRectangles.lean). Its hypotheses describe what a different validated integration needs to prove.
 
+The [robustness theorem](../ThreeBody/SpatialBurrauRobust.lean) uses the same acceptance hypothesis. [`Permanent`](../ThreeBody/SpatialBurrauPermanent.lean) specifies the physical conclusions for motion in three dimensions. Check the [18-coordinate box](../ThreeBody/SpatialBurrauPerturb.lean), [time reversal](../ThreeBody/SpatialBurrauBoth.lean) and [long-term estimates](AuditRobustEscape.md) separately.
+
 ## Checking the seven-pass calculation
 
 For every velocity multiplier between −2 and 2, start with the [physical theorem](../ThreeBody/SpatialRibbonResult.lean), the [definition of a measurement](../ThreeBody/SpatialRibbonRecord.lean) and the [proof that the program can read one step at a time](../ThreeBody/SpatialRibbonStream.lean). The [480-step calculation](../checks/README.md#checking-the-full-speed-range) is an executable check. The kernel verifies the implications of acceptance. Compare [the ambiguity of a single reading](../ThreeBody/SpatialRibbonAmbiguous.lean) with the [bounds from two or more readings](../ThreeBody/SpatialRibbonRecovery.lean).

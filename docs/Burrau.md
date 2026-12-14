@@ -69,6 +69,37 @@ Here is the [argument in Lean](../ThreeBody/SpatialBurrauProgress.lean). At elap
 
 The strict bounds rule out a first failure of the assumptions. They also prevent any finite end of the motion. On each finite time interval the positive distance bounds keep the forces bounded. Before time 72 the step checks supply the needed positive bounds. The [time reversal argument](../ThreeBody/SpatialBurrauPythagorean.lean) extends them to negative times.
 
+## What changes if the launch is imperfect?
+
+[The same computation](../ThreeBody/SpatialBurrauRobust.lean) covers a small **three-dimensional neighborhood**. Keep the masses and gravity fixed. Each of the nine position coordinates and each of the nine velocity coordinates can change independently by up to $`2^{-1300}`$ in the units used here. The position and velocity of the center of mass can change. The triangle can leave its original plane.
+
+That tolerance is about $`4.58\times10^{-392}`$. It establishes that the outcome persists under some perturbations. It is far too small to claim stability under ordinary measurement errors.
+
+The [reader’s starting box](../ThreeBody/SpaceNewtonBurrauTest.lean) includes twice that radius for each vector, enough for three independent coordinate errors. Lean checks the [initial energy bound](../ThreeBody/SpatialBurrauBinding.lean). For motion into the past, reversing all the starting velocities gives another point of the same box. [Uniqueness under time reversal](../ThreeBody/SpatialBurrauBoth.lean) then controls both directions, even when the position history is no longer symmetric.
+
+### How fast does mass 3 leave?
+
+For every such launch there is a fixed vector $`U`$ toward which the velocity of mass 3 relative to the pair converges. Its length is at least $`11/7`$. For $`s=t-72\ge0`$, [the limiting velocity](../ThreeBody/SpatialBurrauVelocity.lean) and the [position estimate](../ThreeBody/SpatialBurrauTrack.lean) satisfy
+
+```math
+\begin{aligned}
+|U-v(t)|&\le \frac{12}{28+s},\\[3pt]
+|y(t)-y(72)-sU|&\le 12\log(1+s/28).
+\end{aligned}
+```
+
+The second bound gives a simple way to visualize the long-term motion. A straight line drawn at the limiting velocity travels a distance proportional to time. The possible error in using it to predict the position grows at most as the logarithm of time.
+
+The [pair’s angular momentum component](../ThreeBody/SpatialBurrauTurnLimit.lean) has a nonzero limit $`J_\infty`$. Its energy in its own center-of-mass frame approaches a [strictly negative value](../ThreeBody/SpatialBurrauEnergyLimit.lean). With $`E`$ the total energy in the three-body center-of-mass frame,
+
+```math
+|J_\infty|\ge1/5,\qquad |J(t)-J_\infty|\le\frac{24}{(28+s)^2},\qquad
+\frac{10}{9}|u(t)|^2-\frac{20}{r(t)}
+\longrightarrow E-\frac98|U|^2<-14.
+```
+
+[The full statement](../ThreeBody/SpatialBurrauPermanent.lean) and [proof index](AuditRobustEscape.md) use the same finite check as the exact release. The shorter Python check concerns the single launch from rest.
+
 ## Reproduce the calculation
 
 ### Short independent route
