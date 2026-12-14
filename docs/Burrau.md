@@ -1,0 +1,119 @@
+# Permanent escape from Burrau’s triangle
+
+[Lean theorem](../ThreeBody/SpatialBurrauClassical.lean) · [Proof index](AuditBurrau.md) · [Short calculation](../checks/burrau/README.md) · [Reproduction](#reproduce-the-calculation)
+
+Place three masses at the corners of a right triangle with sides 3, 4 and 5. Put mass 3 opposite side 3, mass 4 opposite side 4 and mass 5 opposite side 5. Let go of all three at once.
+
+**The lightest body escapes forever. The two heavier bodies stay together. No two bodies ever collide.** This computer-assisted proof covers the exact starting triangle. It combines a Lean theorem with a large computation performed outside the proof kernel. Both are available for independent review.
+
+![The triangle at release, the paths through time 60 and the outgoing paths through time 72](data/burrau.svg)
+
+The panels show [sampled positions](../checks/series/burrau_plot.py) at different scales. Two paths crossing on the page need not pass through that point at the same time. The proof checks the distances throughout each time interval, including between the plotted points.
+
+## What was already known?
+
+[Szebehely and Peters](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) computed this outcome in 1967. The question for independent review is whether this calculation closes the gap between a computed trajectory and the exact solution, including every close pass. [The verification question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) asks for all three conclusions above. Priority remains open.
+
+## What the theorem says
+
+Take Newton’s gravitational constant $`G=1`$, masses $`3,4,5`$ and zero initial velocities. The positions at time zero are
+
+```math
+A=(1,3,0),\qquad B=(-2,-1,0),\qquad C=(1,-1,0).
+```
+
+Write $`r=|C-B|`$ for the distance within the pair and $`R=|A-(4B+5C)/9|`$ for the distance from the lightest body to the pair’s center of mass.
+
+* Every pair stays at least $`1/2500`$ apart for **all real times**.
+* The distance $`r`$ stays bounded for all time. Outside the central interval the bounds are explicit.
+
+```math
+|t|\ge72\quad\Longrightarrow\quad
+\frac{1}{648}<r(t)<2,\qquad R(t)\ge32+\frac32(|t|-72).
+```
+
+The lower bound on $`R`$ grows without limit. The two distances from the lightest body to each heavier body do too, since each is at least $`R-r`$. The inner pair can keep orbiting. Its separation need not approach a constant.
+
+[`classical_orbit`](../ThreeBody/SpatialBurrauClassical.lean) states existence and uniqueness for the ordinary Newton equations, starting from those exact positions and velocities. Uniqueness means agreement on any open interval containing time zero on which another solution satisfies the same equations and initial data. No collision rule enters that statement. Starting at rest makes the motion symmetric under reversal of time.
+
+### What Lean checks
+
+| Part | Evidence |
+|---|---|
+| Why one step encloses the true motion and the steps join | [Step](../ThreeBody/SpaceNewtonBurrauScan.lean) and [iteration](../ThreeBody/SpaceNewtonBurrauWalk.lean), proved in Lean |
+| Why the last box implies escape conditions at exactly time 72 | [Terminal bounds](../ThreeBody/SpaceNewtonBurrauBounds.lean) and [certification](../ThreeBody/SpaceNewtonBurrauFinish.lean), proved in Lean |
+| Why those conditions control infinitely many future times | [Continuation](../ThreeBody/SpatialBurrauContinue.lean), [escape](../ThreeBody/SpatialBurrauForever.lean) and [time reversal](../ThreeBody/SpatialBurrauRest.lean), proved in Lean |
+| Why those facts apply to the exact initial triangle | [Logical implication](../ThreeBody/SpatialBurrauClassical.lean) from one Boolean test, proved in Lean |
+| Whether the test succeeds on a particular list | **Evaluated at runtime.** Both the compiled and interpreted [Lean reader](../RunBurrau.lean) accepted 3,896 steps through time 72. Their standard outputs matched byte for byte. |
+
+The theorem takes one hypothesis, `Newton.Burrau.test gs = true`. Here `gs` is a list of proposed polynomial steps. The [test](../ThreeBody/SpaceNewtonBurrauTest.lean) fixes both the starting data and the target. The Lean kernel checks what follows from acceptance. **The kernel has not reduced the 1.46 GB list to `true`.** The large run relies on correct execution of the reader and the Lean runtime. Its results can be challenged independently. The [two small kernel examples](KernelRuns.md) concern other inputs.
+
+## Why time 72 is enough
+
+At that time the lightest body is already far away. Even if the pair keeps pulling it back forever, the total pull left is too small to reverse its motion. There is a second danger. A bound pair can still hit head-on. We bound how much the escaping body can change the pair’s angular momentum, which measures its sideways motion.
+
+Write $`x=C-B`$, $`y=A-(4B+5C)/9`$, $`u=\dot x`$, $`v=\dot y`$, and $`J=x_0u_1-x_1u_0`$. The four exit tests and rounded values from the separate interval calculation are
+
+| Quantity at time 72 | Sufficient condition | Approximate value |
+|---|---|---:|
+| Distance within the pair | $`0<r<2`$ | 0.86886 |
+| Distance to the pair | $`R\ge32`$ | 33.23303 |
+| Speed away from the pair | $`y\cdot v/R\ge2`$ | 2.32767 |
+| Magnitude of the pair’s angular momentum per unit reduced mass | $`\lvert J\rvert\ge1/4`$ | 0.33425 |
+
+Here is the [argument in Lean](../ThreeBody/SpatialBurrauProgress.lean). At elapsed time $`s=t-72\ge0`$, suppose for the moment that $`1/648\le r\le2`$ and $`R\ge30+s`$ have held so far. Both outer distances are at least $`28+s`$. We show that the motion stays **strictly inside** these bounds.
+
+1. **The light body keeps moving away.** The [relative acceleration](../ThreeBody/SpatialBurrauForce.lean) has magnitude at most $`12/(28+s)^2`$. Its integral over the whole future is at most $`12/28`$. The velocity component in the direction of $`y(72)`$ started at 2 or more. It stays above $`3/2`$. Hence $`R\ge32+(3/2)s`$.
+2. **The pair cannot lose all its sideways motion.** The internal pull is along $`x`$ and contributes no torque. Only the difference between the light body’s pulls on the two heavier bodies can change $`J`$. This gives $`|\dot J|\le 2/(28+s)^2`$. Its total effect is at most $`2/28`$. Thus $`|J|\ge1/4-2/28>1/6`$.
+3. **Energy keeps the pair together.** The total energy in the center-of-mass frame is $`-769/60<-12`$. The two outer potential terms sum in magnitude to at most $`27/28<1`$. The energy identity gives $`(10/9)|u|^2+11\le20/r`$. Hence $`r<2`$. Since $`J^2\le r^2 |u|^2<18r`$, the previous step gives $`r>1/648`$.
+
+The strict bounds rule out a first failure of the assumptions. They also prevent any finite end of the motion. On each finite time interval the positive distance bounds keep the forces bounded. Before time 72 the step checks supply the needed positive bounds. The [time reversal argument](../ThreeBody/SpatialBurrauPythagorean.lean) extends them to negative times.
+
+## Reproduce the calculation
+
+### Short independent route
+
+From the repository root run
+
+```sh
+python3.12 -I -S -B -O checks/burrau/run.py
+```
+
+This takes about 40 seconds on one test machine. It uses only standard-library integer arithmetic. Expect 3,895 steps and a final line `{"interval": ["1", "1"]}` meaning all three conclusions hold. The [short proof](../checks/burrau/README.md) explains the rounding, the exact time check and the error bounds. Its [optional diagnostics](../checks/burrau/README.md#additional-checks) include a 4,500-step rerun at higher precision.
+
+The short route generates its own trajectory in relative coordinates. It uses no file from the large calculation. The [alternative Lean theorem](../ThreeBody/SpatialBurrauRectangles.lean) takes the continuous distance bound and eight final coordinate intervals from that argument. The Python arithmetic and its error analysis up to time 72 still require separate review.
+
+### Lean route
+
+Use the [pinned Lean build](Verification.md), Python 3.12, a C++17 compiler, GMP including the C++ headers and `pkg-config`. The generator and separate interval check also need `python-flint==0.9.0`. Allow at least 1.5 GB for the generated list, in addition to the Lean build. From the repository root, use a fresh output name for the list.
+
+```sh
+lake build ThreeBody.SpatialBurrauClassical
+mkdir -p .local
+c++ -std=c++17 -O3 -Wall -Wextra -Werror -isystem "$(pkg-config --variable=includedir gmpxx)" checks/series/newton_jets.cpp -o .local/newton_jets $(pkg-config --libs gmpxx)
+python3.12 checks/series/burrau.py .local/burrau72.wtn
+lake env lean --run RunBurrau.lean .local/burrau72.wtn > burrau.out
+head -n 1 burrau.out
+python3.12 checks/series/burrau_fault.py .local/burrau72.wtn
+python3.12 checks/series/burrau_check.py .local/burrau72.wtn
+```
+
+The [generator](../checks/series/burrau.py) proposes the list. A proposal has no authority to certify itself. The reader starts with the prescribed triangle, checks each step, passes its enclosure to the next step and tests the final time and box. Expect `accepted 3896 steps to 72, 1145069 rows`. The row count is the sum of stored lengths for the first position component. The generator counts Taylor coefficients before trimming and reports 1,167,091 rows instead.
+
+| File on the reference run | SHA-256 |
+|---|---|
+| `.local/burrau72.wtn`, 1,464,614,173 bytes | `d5a1cdcbaba425f743f6b9e3b941541a6f15c6ed4ac42d2dcb90f86e20b74b2e` |
+| `burrau.out`, standard output only | `19f6cbf3a39b102e041597e2045a9a25d311112fd0290026750c74ddf8a74b9a` |
+
+The reference generator took about eight minutes. Lean took about 32 minutes in the interpreter and 23 minutes compiled. Progress and timing go to standard error. The hash identifies a particular successful run. Every new list must pass the reader, even if it has the same number of steps.
+
+* The [fault tests](../checks/series/burrau_fault.py) require rejection of 13 damaged or incomplete files, including a changed velocity, a repeated step and an inflated distance bound.
+* The [interval check](../checks/series/burrau_check.py) reuses the times and position polynomials. It ignores the claimed distance bounds, force polynomials, error budgets and Lean result. It estimates the force residual on complex disks and propagates a new error bound. It checked 77,920 conservation constraints and all four exit conditions.
+* To regenerate the diagram, run `python3.12 checks/series/burrau_plot.py .local/burrau72.wtn .local/burrau.svg`. Its lines join the starting points of the steps. Only the proof controls the entire path.
+
+## Questions for independent review
+
+1. Do the masses, signs, initial positions, units and zero velocities in [the test](../ThreeBody/SpaceNewtonBurrauTest.lean) and [the classical theorem](../ThreeBody/SpatialBurrauClassical.lean) match the physical question?
+2. Does the [reader](../RunBurrau.lean) implement the same iteration and final comparison as [`accept`](../ThreeBody/SpaceNewtonBurrauScan.lean)? Can the large evaluation be checked inside a proof kernel or by another implementation?
+3. In the [short method](../checks/burrau/README.md), do the residuals and changes of coordinates preserve outward bounds through the closest passes? Can a different validated solver reach the same exit region?
+4. Does the [torque estimate](../ThreeBody/SpatialBurrauSpin.lean) exclude binary collision throughout the infinite future? Is there an earlier published enclosure proving the same conclusions from this precise starting state?

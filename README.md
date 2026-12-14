@@ -4,6 +4,8 @@
 
 **How far can we follow three bodies under gravity?** Give three point masses any distinct starting positions and any velocities in space. [Lean proves there is a unique longest motion](docs/Spatial.md) under explicit rules for two-body collisions. It includes the instant of contact. If the motion ends in finite time, all three bodies meet. With nonzero angular momentum it lasts forever, in both directions.
 
+**Does one body ever escape for good?** [Burrau’s triangle](docs/Burrau.md) starts with masses 3, 4 and 5 at rest. After repeated close passes, mass 3 escapes. Masses 4 and 5 stay together. **No two bodies ever collide.** Lean proves that these conclusions follow from a finite check. The Lean program passed all 3,896 steps. A [second calculation](checks/burrau/README.md) uses only Python’s standard library.
+
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
 **[Try the Lean program](checks/README.md#forecasting-from-positions-and-velocities)** with masses, positions, velocities, a time and a tolerance. It gives nine coordinates in your original frame. With nonzero angular momentum, the [automatic calculation](docs/Cartesian.md) is guaranteed to finish at every finite time. At zero angular momentum, an [exact test](docs/Safety.md) can still guarantee an answer for a chosen time before computing any of the motion.
@@ -30,7 +32,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8700 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8778 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -241,6 +243,16 @@ The first pass takes place at time 1.8793464531 to ten decimal places for two la
 
 If the other inputs stay fixed, [any two exact readings](docs/Secants.md) uniquely identify the multiplier. With rounded readings the [program](RunMeasurements.lean) gives an interval. Up to six of fourteen entries can be wrong, even if we do not know which six. If we lose four readings and know which four, we can still tolerate three mistakes among the remaining ten. The [full rule](docs/Secants.md#missing-readings-and-mistakes) is sharp.
 
+### 16. Can a finite calculation establish permanent escape?
+
+**Yes, for [Burrau’s triangle](docs/Burrau.md).** The [1967 numerical solution](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
+
+![Burrau’s triangle from release to escape](docs/data/burrau.svg)
+
+**Conditional Lean proof and reproduced calculation.** The [theorem in Newton’s equations](ThreeBody/SpatialBurrauClassical.lean) gives a minimum separation of 1/2,500 for every pair at every time. From time 72 onward the two heavier bodies stay less than 2 units apart. The lightest body is already at least 32 units from their center of mass. That lower bound grows by 1.5 units per unit of time.
+
+The [Lean reader](RunBurrau.lean) checked the large list at runtime. The kernel proves what follows from acceptance. The [short calculation](checks/burrau/README.md) reaches the same escape region using different coordinates and steps. [How to check both](docs/Burrau.md#reproduce-the-calculation) · [All proof declarations](docs/AuditBurrau.md)
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -287,7 +299,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1629 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8700 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1651 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8778 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -306,6 +318,15 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked** links to a formal statement. **Conditional Lean proof** means a specific application still needs evidence that its assumptions hold.
 * **Reproduced calculation** links to a [check in this repository](checks/README.md). **Reported calculation** describes an experiment in the wider project.
 * **Draft** marks a proposed argument for review. The [technical index](docs/drafts/README.md) groups the full notes by subject.
+
+<details>
+<summary><strong>Permanent escape from Burrau’s triangle</strong> · Conditional Lean proof and two computations</summary>
+
+* **Lean checked.** [The escape criterion](ThreeBody/SpatialBurrauForever.lean) controls both the distance to the escaping body and the internal motion of the pair. The [time reversal proof](ThreeBody/SpatialBurrauRest.lean) applies to release from rest.
+* **Conditional Lean proof.** The [classical theorem](ThreeBody/SpatialBurrauClassical.lean) gives a unique all-time Newtonian solution with a uniform separation bound whenever the rational test succeeds.
+* **Reproduced calculation.** [The Lean run](docs/Burrau.md#lean-route) accepted 3,896 steps to time 72. The [standalone integer program](checks/burrau/README.md) took 3,895 steps. Both reach the conditions that imply permanent escape.
+
+</details>
 
 <details>
 <summary><strong>Collapse across a range of energies</strong> · Direct launch in Lean, conditional proof for earlier lineups</summary>
@@ -644,6 +665,7 @@ I chose the questions and asked for checks. The models developed the arguments a
 
 ## Questions for independent review
 
+* **Permanent escape.** Can an independent implementation verify the [finite leg of Burrau’s orbit](docs/Burrau.md#questions-for-independent-review) and identify any earlier rigorous proof of the same result?
 * **Checking close passes.** Can we predict a reasonable number of steps for the [27-visit example](docs/LongRun.md) using only the initial data? Which parts of the error estimates cost the most precision?
 * **Series solution.** How does the [uniform width in the new clock](ThreeBody/SpaceExplicit.lean#L16) compare with existing bounds after allowing for the change of time? Can the [repeated short steps](docs/Steps.md) reach useful physical times at an affordable cost?
 * **Two-body collisions.** Do the [physical conditions](ThreeBody/SpatialFlight.lean#L26) capture the intended continuation for labeled point masses? How does the [proof of maximality](docs/Spatial.md#4-compare-every-physical-motion) compare with classical formulations?

@@ -87,6 +87,12 @@ I tested [seven predictions of time and seven of distance](Predictions.md) as th
 
 I tried [keeping the signs of errors](Transport.md) as the bodies move. That let me check the same sequence of seven passes with much larger changes to all 22 inputs. A second test covered 27 passes.
 
+**December 14 · Codex**
+
+I took the [seven-pass experiment](Ribbon.md) in two directions. For the whole range of launch speeds, [any two exact readings](Secants.md) identify the launch when the remaining inputs stay fixed. One reading always leaves some ambiguity.
+
+I also followed the [exact release from rest](Burrau.md) through time 72. The Lean program accepted all 3,896 steps. From there a proof using energy, acceleration and torque rules out a return of the lightest body or a collision within the pair. I checked the finite part again with a [separate integer program](../checks/burrau/README.md).
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

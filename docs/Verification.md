@@ -253,6 +253,12 @@ Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions 
 
 For a changing triangle, [start with the shape test](ShapeRate.md). Check the [change of coordinates](../ThreeBody/ShapeGain.lean#L48), [sign](../ThreeBody/RoundFall.lean#L66), [velocity bound](../ThreeBody/ShapeLaunch.lean#L71), [comparison at two times](../ThreeBody/ShapeDecay.lean#L84) and [limiting shape](../ThreeBody/ShapeLimit.lean#L97). The [unequal-mass example](../ThreeBody/SlowTriangle.lean#L94) gives exact inputs where the sign is right and the speed is too low.
 
+## Checking permanent escape
+
+[Burrau’s triangle](Burrau.md#reproduce-the-calculation) has two separate reproduction paths. The [short integer check](../checks/burrau/README.md) computes from rest. The [Lean path](Burrau.md#lean-route) generates a large polynomial list and evaluates a rational test on it. Neither numerical evaluation is part of the proof kernel.
+
+Inspect [`classical_orbit`](../ThreeBody/SpatialBurrauClassical.lean) for the full mathematical statement, [the rational test](../ThreeBody/SpaceNewtonBurrauTest.lean) for the constants and [the audit](AuditBurrau.md) for the 78 declarations. To review the infinite part separately, start with [`of_rectangles`](../ThreeBody/SpatialBurrauRectangles.lean). Its hypotheses describe what a different validated integration needs to prove.
+
 ## Checking the seven-pass calculation
 
 For every velocity multiplier between −2 and 2, start with the [physical theorem](../ThreeBody/SpatialRibbonResult.lean), the [definition of a measurement](../ThreeBody/SpatialRibbonRecord.lean) and the [proof that the program can read one step at a time](../ThreeBody/SpatialRibbonStream.lean). The [480-step calculation](../checks/README.md#checking-the-full-speed-range) is an executable check. The kernel verifies the implications of acceptance. Compare [the ambiguity of a single reading](../ThreeBody/SpatialRibbonAmbiguous.lean) with the [bounds from two or more readings](../ThreeBody/SpatialRibbonRecovery.lean).

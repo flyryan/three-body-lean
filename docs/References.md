@@ -2,6 +2,12 @@
 
 [Project](../README.md) · [Euler argument](Euler.md) · [Verification](Verification.md)
 
+## Burrau’s Pythagorean triangle
+
+Victor Szebehely and C. Frederick Peters, [*Complete Solution of a General Problem of Three Bodies*](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1), *The Astronomical Journal* 72 (1967), 876. They computed the escape of mass 3 and the permanent binary formed by masses 4 and 5 for the release from rest.
+
+The [verification question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) specifies the same initial data. The proposed contribution here is a [checkable enclosure from the exact release to a sufficient condition for permanent escape](Burrau.md), including a positive lower bound on all three distances for all time. Earlier numerical evidence already gives the qualitative outcome. The proof and its priority are open to review.
+
 ## Euler’s straight-line action problem
 
 Rick Moeckel, Richard Montgomery and Héctor Sánchez Morgado, [*Free time minimizers for the planar three-body problem*](https://arxiv.org/abs/1705.00723). See [page 2](https://arxiv.org/pdf/1705.00723#page=2) for the question about Euler parabolic homotheties and [page 3](https://arxiv.org/pdf/1705.00723#page=3) for the spiraling condition. The authors' results on the spiraling side and the relation to second variation are important context. The aim here is to check the global comparison for finite segments against arbitrary admissible competitors, as well as the converse.

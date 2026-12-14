@@ -358,6 +358,10 @@ After the eight position and velocity lines, look for `counts 7 7 threshold 3/5`
 | `seven.txt` | `7e6e20378f98bd5e6f7e349ecdba9396e7b5c8f963b904a4ad80aeb7810f7b5e` |
 | `nominal.txt` | `67514533fb228fb9a0ea7c0cbbd19bba4a0668898e1247cd66bc945aff7fc9b5` |
 
+## Checking permanent escape
+
+From the repository root run `python3.12 -I -S -B -O checks/burrau/run.py`. The [integer calculation](burrau/README.md) follows the exact at-rest triangle through time 72 in 3,895 steps. It requires no third-party packages. The [longer Lean check](../docs/Burrau.md#lean-route) uses 3,896 steps and different coordinates. That page explains the positive distance bound, the future escape proof and what each calculation assumes.
+
 ## Checking the longer trajectories
 
 The [longer runs](../docs/LongRun.md) start at time zero. Each stops at a different time. Use the setup above, including `python-flint==0.9.0` and the completed Lean build. The generated files total about 2.2 GB. Keep an additional few GB free for the build and working space. A check can take tens of minutes. The program writes progress to standard error. Keep the text report on standard output.

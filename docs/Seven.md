@@ -12,6 +12,8 @@ At the same starting velocities, [a longer forecast](LongRun.md) finds 13 visits
 
 For the original input, [Lean proves the automatic program will return all three positions](Cartesian.md#the-seven-pass-input) at time 12 to within one millionth of a distance unit. The automatic series program has been tested at short times. The [full calculation](Twelve.md) uses Newton’s equations in physical time and checks a proposed sequence of polynomials. A separate search has a [budget for getting the positions at time 12](Plan.md#what-happens-on-the-seven-pass-input) from the starting data alone. One forecast cannot tell us how many close passes occurred along the way.
 
+One member of the family starts at rest. For that exact triangle the [calculation through time 72](Burrau.md) reaches a region from which the lightest body can never return. The proof also rules out any later collision within the remaining pair. The seven-pass check alone stops at time 12.
+
 ## The experiment
 
 Three masses of 3, 4 and 5 start at the [listed positions and velocities](ResearchMap.md#4-what-happens-after-repeated-close-encounters), with $`G=1`$. Count local minima of a pair’s separation strictly below $`0.6`$ during the open interval $`0<t<12`$. Multiply all three initial velocities by the same number $`\lambda`$ between $`-2`$ and $`2`$. With $`\lambda=1`$ the original velocities are unchanged.
