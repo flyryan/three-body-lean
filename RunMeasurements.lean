@@ -1,4 +1,6 @@
-import ThreeBody.SpaceNewtonDecodeBits
+import ThreeBody.SpatialRibbonMixed
+
+open ThreeBody.Space.Newton.Ribbon.SevenRun
 
 open ThreeBody.Space.Newton.Ribbon.Recover
 
@@ -64,7 +66,8 @@ def main (args : List String) : IO Unit := do
     let x ← number u
     let y ← number v
     result (two (fun k => if k == i then x else y) i j) ε
-  | "robust" :: noise :: values =>
+  | mode :: noise :: values =>
+    unless mode == "robust" || mode == "mixed" do return ← bad "unknown estimation mode"
     let ε ← tolerance noise
     unless values.length == 14 do return ← bad "expected 14 readings in chronological time, distance order"
     let mut a : Array ℚ := #[]
@@ -75,11 +78,17 @@ def main (args : List String) : IO Unit := do
         a := a.push 0
       else
         a := a.push (← number s)
-    if erasures > 6 then return ← bad "more than six erasures"
+    if mode == "robust" && erasures > 6 then return ← bad "more than six erasures"
+    if erasures > 12 then return ← bad "at least two retained readings required"
     if ha : a.size = 14 then
       let f : Index → ℚ := fun i => a[i.val]'(ha.symm ▸ i.isLt)
-      result (decode f) ε
+      if mode == "mixed" then
+        let labels := Finset.univ.filter fun i : Index => values[i.val]? != some "?"
+        unless labels.card + erasures == 14 do return ← bad "internal label count"
+        result (mixed labels f) ε
+      else
+        result (decode f) ε
     else
       return ← bad "internal input length"
   | _ =>
-    return ← bad "forward lambda maxError | two maxError slotI measurementI slotJ measurementJ | robust maxError 14-readings"
+    return ← bad "forward lambda maxError | two maxError slotI measurementI slotJ measurementJ | robust or mixed maxError 14-readings"

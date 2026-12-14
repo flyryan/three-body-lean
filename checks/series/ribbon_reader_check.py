@@ -197,6 +197,22 @@ def main():
         eps,
         *[x or "?" for x in v],
     )
+    for n in range(2, 15):
+        kept = [(5 * i + n) % 14 for i in range(n)]
+        bad = (n - 2) // 2
+        v = ["?"] * 14
+        for i, j in enumerate(kept):
+            v[j] = values[j] if i >= bad else Q(10**24 if i % 2 else -(10**24))
+        est = {}
+        for i, j in combinations(kept, 2):
+            est[i, j] = est[j, i] = root(rr[i][0], rr[j][0], v[i], v[j])
+        rank = n // 2 - 1
+        items = [sorted(est[i, j] for j in kept if i != j)[rank] for i in kept]
+        expected = sorted(items)[rank]
+        probe(f"{n} kept {bad} false", expected, "mixed", eps, *v)
+    run("mixed", 0, *(["?"] * 13 + [1]), ok=False)
+    run("mixed", 0, *(["?"] * 14), ok=False)
+    print("13 partial lists and two insufficient reports checked")
     for bad in [
         ("forward", 3, 0),
         ("two", 0, 2, 1, 2, 1),

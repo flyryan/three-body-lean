@@ -1,4 +1,4 @@
-import ThreeBody.SpatialRibbonStream
+import ThreeBody.SpatialRibbonVariation
 
 /-! Verify all seven close passes for an interval of initial speeds. -/
 
@@ -188,10 +188,47 @@ def checkFile (path : String) (p a : ℕ) : IO Unit := do
   IO.println s!"integer widths {peak} {sum} masks {18*n}"
   IO.println "rejected 3 altered separator checks"
 
+/-- Run this on exactly the same polynomial file as the first pass. -/
+def sensitivity (path : String) (p a z : ℕ) : IO Unit := do
+  unless 16 ≤ p && p ≤ 2048 && a ≤ 64 && 14 ≤ z && z ≤ 64 do
+    throw <| IO.userError "invalid input, padding or sensitivity exponents"
+  let h ← IO.FS.Handle.mk path .read
+  let (k,n) ← RibbonFile.header h
+  let m := multiplier k
+  let r := radiusAt p
+  let C := settings m r
+  let η : ℚ := 1 / 10^z
+  unless 0 < m && 0 < r && r ≤ 1/65536 && C.size = 2^k do
+    throw <| IO.userError "invalid scale or input tolerance"
+  let mut state := firstVariation m r
+  let start ← IO.monoMsNow
+  for i in [:n] do
+    let (j,g) ← RibbonFile.sheet h k a
+    unless j = 0 || (j ≤ 7 && j = 8 - state.remaining.length) do
+      throw <| IO.userError s!"wrong event index at step {i+1}"
+    let w : Piece := ⟨g,j != 0⟩
+    let some bill ← pure (charge m r η state w)
+      | throw <| IO.userError s!"failed sensitivity test at step {i+1}, mark {j}"
+    if j != 0 then
+      let t::_ := state.remaining | throw <| IO.userError "unexpected event"
+      let upper (s : ℚ) : ℤ := ⌈s*10^22⌉
+      let dt := upper (Sec.timeFee C i g bill t)
+      let dd := upper (Sec.distFee C i g bill t)
+      IO.println s!"visit {j} time {dt} distance {dd} in units of 10^-22"
+      if Sec.Zoom C i g bill t 0 then throw <| IO.userError "zero slack accepted"
+    state := advance state w bill
+    if i == 0 || j != 0 || (i+1)%25 == 0 || i+1 == n then
+      IO.eprintln s!"checked {i+1} of {n}, events left {state.remaining.length}, ms={(←IO.monoMsNow)-start}"
+  unless (← h.getLine).isEmpty do throw <| IO.userError "trailing polynomial data"
+  unless accepted (some state) do throw <| IO.userError "not enough events"
+  IO.println s!"sensitivity accepted {n} steps scale 2^{k} input 2^-{p} padding {a} tolerance {η}"
+  IO.println "rejected seven zero allowances, requires ordinary acceptance of the same file"
+
 end SevenSpeedCLI
 
 def main (args : List String) : IO Unit := do
   match args with
+  | ["sensitivity",path] => SevenSpeedCLI.sensitivity path 256 24 14
   | ["table"] => SevenSpeedCLI.exportRows
   | ["challenge",path] => SevenSpeedCLI.challenge path
   | [path] => SevenSpeedCLI.checkFile path 256 24
@@ -199,4 +236,4 @@ def main (args : List String) : IO Unit := do
     let some u := p.toNat? | throw <| IO.userError "expected input error exponent"
     let some v := a.toNat? | throw <| IO.userError "expected padding bits"
     SevenSpeedCLI.checkFile path u v
-  | _ => throw <| IO.userError "usage: RunRibbon.lean table | challenge file | file [inputBits padding]"
+  | _ => throw <| IO.userError "usage: RunRibbon.lean table | challenge file | sensitivity file | file [inputBits padding]"

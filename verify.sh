@@ -16,7 +16,13 @@ case "${1:-}" in
 esac
 
 lake build ThreeBody
-audit="$(lake env lean Audit.lean)"
+# Lean wraps long lists of axioms at spaces. Join continuation lines
+# before the exact comparison, preserving every dependency and name.
+audit="$(lake env lean Audit.lean | awk '
+  NR > 1 && substr($0,1,1) != " " { print "" }
+  { printf "%s", $0 }
+  END { print "" }
+')"
 printf '%s\n' "$audit"
 # Pin the name and exact axiom set for every declaration.
 expected="$(grep -c '^#print axioms ' Audit.lean)"
@@ -108,6 +114,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.Ribbon.Sheet.lens_test"] = "propext"
   smaller["Space.Newton.Ribbon.Sheet.vector_test"] = "propext"
   smaller["Space.Newton.Ribbon.Sheet.area_test"] = "propext"
+  smaller["Space.Newton.Ribbon.Sec.rowBudget_eq"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -153,6 +160,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.Ribbon.Layout.accepts_iff"] = "propext, Quot.sound"
   smaller["Space.Newton.Ribbon.Recover.all_pairs"] = "propext, Quot.sound"
   smaller["Space.Newton.Ribbon.Recover.ceilings"] = "propext, Quot.sound"
+  smaller["Space.Newton.Ribbon.Sec.ceiling"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

@@ -83,7 +83,7 @@ I checked [when each close pass starts and ends](Crossings.md). That put the tot
 
 I tested [families of starting points](Families.md) by letting each of the 22 inputs change independently. I could still account for all 27 visits if the changes were small enough. For this calculation, even the wider of the two input ranges was much narrower than ordinary measurement precision.
 
-I tested [seven predictions of time and seven of distance](Predictions.md) as the starting velocities varied together. The [full test](Ribbon.md) covered every multiplier from −2 to 2, including rest. I could then [estimate the multiplier](Recovery.md) using any two readings or a report with six errors among fourteen.
+I tested [seven predictions of time and seven of distance](Predictions.md) as the starting velocities varied together. The [full test](Ribbon.md) covered every multiplier from −2 to 2, including rest. I could then [estimate the multiplier](Recovery.md) using any two readings or a report with six errors among fourteen. I then checked how the errors change between two launches. That gave [exact identification and the limit on missing and incorrect measurements](Secants.md) for a fixed experiment.
 
 I tried [keeping the signs of errors](Transport.md) as the bodies move. That let me check the same sequence of seven passes with much larger changes to all 22 inputs. A second test covered 27 passes.
 

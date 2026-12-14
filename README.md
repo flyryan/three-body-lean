@@ -10,7 +10,7 @@
 
 **Could we have missed a close pass?** For [three unequal masses](docs/Twelve.md), two pairs took turns coming close. They alternated for twenty visits. Then the same pair came close twice more. By time 49 the Lean program had [checked all 27 visits](docs/LongRun.md). The closest was the ninth, when B and C came within 0.000415 units. The [proof](ThreeBody/SpatialLongConfirm.lean#L67) explains how checking the motion between samples rules out any extra visits. The bodies spend [about 10.686% of the time](docs/Crossings.md) below the threshold of 0.6.
 
-**How much can we tell from two measurements?** In the [seven-pass experiment](docs/Ribbon.md), multiply all three starting velocities by any number from −2 to 2. Every choice produces the same sequence of seven close passes through time 12. A single time or distance can fit two very different launches. [Any two of the fourteen readings](docs/Recovery.md) give an estimate of the multiplier with a proven error bound.
+**How much can we tell from two measurements?** In the [seven-pass experiment](docs/Ribbon.md), multiply all three starting velocities by any number from −2 to 2. Every choice produces the same sequence of seven close passes through time 12. At a fixed calibration [any two exact readings](docs/Secants.md) determine that number. Every single time or distance can fit two very different launches.
 
 **Will all three meet at the earliest possible time?** The [starting data decide](docs/Endpoint.md). Two examples have the same zero energy, zero angular momentum and lower time bound. At time 2/3 the straight line collapses. The triangle keeps moving. Lean checks the test for [negative energy](docs/RadialTime.md) and [zero or positive energy](docs/PositiveTime.md). A collapse after the bound can still be hard to recognize.
 
@@ -30,7 +30,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8521 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8700 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -239,7 +239,7 @@ The first pass takes place at time 1.8793464531 to ten decimal places for two la
 
 ![Two different launch speeds fit the rounded first time. The fourth time distinguishes the launches.](docs/data/two-times.svg)
 
-The [program](RunMeasurements.lean) can use any two trusted readings. If we have all fourteen and up to six are wrong, we can still estimate the starting multiplier without knowing which six to discard. The result assumes we know which visit and quantity each reading describes.
+If the other inputs stay fixed, [any two exact readings](docs/Secants.md) uniquely identify the multiplier. With rounded readings the [program](RunMeasurements.lean) gives an interval. Up to six of fourteen entries can be wrong, even if we do not know which six. If we lose four readings and know which four, we can still tolerate three mistakes among the remaining ten. The [full rule](docs/Secants.md#missing-readings-and-mistakes) is sharp.
 
 ## What Lean checks in the research drafts
 
@@ -287,7 +287,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1580 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8521 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1629 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8700 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -521,6 +521,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Conditional Lean proof.** A different [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) works in a changed clock. It requires interval bounds that remain to be checked across the family of perturbed inputs. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)
 * **Reproduced calculation.** A [second program](checks/series/newton_disks.py) recovered the forces from the position curves and found [the same seven visits](docs/Twelve.md#how-we-checked-the-seven-passes), including all fourteen time and distance intervals.
 * **Lean proof and program run.** A [480-step check](docs/Ribbon.md) covers every real multiplier from −2 through 2 and independent perturbations up to $`2^{-256}`$ per input. There are seven distinct visits, seven minima and no collisions through time 12. The fourteen formulas enclose the actual times and distances. [`SevenRun.physical_family`](ThreeBody/SpatialRibbonResult.lean)
+* **Lean proof and program run.** [Any two exact times or distances identify the launch](docs/Secants.md) when all other inputs stay fixed. Even one missing reading and six arbitrary mistakes can make identification impossible. With $`m`$ retained readings and up to $`k`$ unknown mistakes, the sharp requirement is $`m\ge 2k+2`$. [`Measurements.pair`](ThreeBody/SpatialRibbonExact.lean) · [`Fixed.identifies_iff`](ThreeBody/SpatialRibbonSeparation.lean) · [`Observed.mixed`](ThreeBody/SpatialRibbonMixed.lean)
 * **Lean proof and program run.** Given two trusted readings or eight good ones among fourteen, the [calculator](docs/Recovery.md) bounds the error in the reconstructed multiplier. Any single measurement can agree exactly at two launches more than one unit apart. [`Record.recover`](ThreeBody/SpatialRibbonRecovery.lean) · [`one_ambiguous`](ThreeBody/SpatialRibbonResult.lean)
 * **Lean checked.** When each velocity component has an unknown error of at most $`\varepsilon`$, two nominal multipliers can describe the same physical start exactly when they differ by at most $`1000\varepsilon`$. [`overlap`](ThreeBody/SpatialRibbonOverlap.lean)
 * **Conditional Lean proof.** The [work estimate](docs/EncounterBudget.md) uses 864 steps in a changed clock. At 40 bits of accuracy, the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations. Lean checks the formulas, the search and both stopping rules. The bounds for the actual trajectories remain to be verified. [`Seven.Plan.Scan.forty_bits`](ThreeBody/SevenOutput.lean#L64)

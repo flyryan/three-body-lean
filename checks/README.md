@@ -632,6 +632,27 @@ cmp .local/two-times.svg docs/data/two-times.svg
 
 The [independent interval calculation](series/ribbon_sample.py) tests eight trajectories. All 112 time and distance predictions passed. The [calculator tests](series/ribbon_reader_check.py) check all 91 pairs, all fourteen individual ambiguities in the formulas, the forward errors, missing and corrupted data, and six invalid requests. These samples complement the proof for every real multiplier.
 
+## Checking changes in the errors
+
+[What two measurements establish](../docs/Secants.md) · [Lean statements](../ThreeBody/SpatialRibbonExact.lean) · [Missing data](../ThreeBody/SpatialRibbonSeparation.lean)
+
+Run both checks below on **the same file** from [the full speed test](#checking-the-full-speed-range). The second uses the same input parameters and adds a bound on how the prediction errors change with the multiplier.
+
+```sh
+lake env lean --run RunRibbon.lean .local/family.ribbon
+lake env lean --run RunRibbon.lean sensitivity .local/family.ribbon
+```
+
+The second pass should end with `sensitivity accepted 480 steps`, a tolerance of $`10^{-14}`$ in the normalized variable and seven rejections with the tolerance set to zero. Each visit line gives upper bounds for the time and distance error changes per unit of that variable in multiples of $`10^{-22}`$. A successful second pass alone does not verify the first.
+
+**Missing data.** `mixed` takes a noise bound followed by fourteen entries. Use `'?'` for each missing entry, keeping the other entries in their original slots. At least two readings must be present. For $`m`$ present readings the bound holds with up to $`\lfloor(m-2)/2\rfloor`$ arbitrary errors among them. The command below deliberately discards twelve.
+
+```sh
+lake env lean --run RunMeasurements.lean mixed 0.00000000005 1.8793464531 '?' '?' '?' '?' '?' 6.8976789824 '?' '?' '?' '?' '?' '?' '?'
+```
+
+The estimate should match the first `two` example above. The [independent calculator tests](series/ribbon_reader_check.py) exercise every retained count from two to fourteen, each with the maximum allowed number of hidden errors. They also check that the program rejects a single reading and an empty list of readings.
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.

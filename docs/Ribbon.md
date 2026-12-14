@@ -24,7 +24,7 @@ These are deliberately wide bounds across the entire range. A [short formula for
 
 * [All three distances](../ThreeBody/SpatialRibbonUniform.lean) stay at least $`1/128`$ throughout the closed interval. The proof needs no nonzero angular momentum assumption.
 * [The complete list of minima](../ThreeBody/SpatialRibbonRecord.lean) identifies the pair and time of every pass. [The intervals between visits](../ThreeBody/SpatialRibbonComponents.lean) show why the count also holds for distinct visits.
-* [The same fourteen polynomials](../ThreeBody/SpatialRibbonTable.lean) enclose the physical times and distances for the entire family. [Two of the measurements](Recovery.md) suffice to estimate the multiplier.
+* [The same fourteen polynomials](../ThreeBody/SpatialRibbonTable.lean) enclose the physical times and distances for the entire family. [Two of the measurements](Recovery.md) suffice to estimate the multiplier. [A second check](Secants.md) proves exact identification when the calibration stays fixed.
 
 The [27-visit result](Transport.md) uses a smaller range of velocities over a longer time. The [22 independent changes](Seven.md#independent-changes-to-the-inputs) of size $`2^{-16}`$ pose a separate question.
 

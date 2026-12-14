@@ -6,6 +6,8 @@ Three bodies start at known positions. We know their masses and the pattern of t
 
 Suppose we missed the start. We can still measure the time and distance at each of [seven close passes](Ribbon.md#what-the-calculation-establishes). **How much of that information do we need to recover the multiplier?**
 
+With the [other inputs fixed](Secants.md#what-stays-fixed), two exact readings uniquely determine the answer. Here we estimate it with rounding and small unknown changes in the initial data.
+
 ## A clock that gives the same answer twice
 
 Here are two predictions from the [fourteen formulas](Seven.md#reading-the-exact-data), rounded to ten decimal places.
@@ -46,6 +48,8 @@ If at least eight of the fourteen readings are accurate to within $`\eta`$, the 
 The code includes a spare value of 2 in each row. This cannot change the seventh smallest value because the estimates all lie in the allowed interval. A good reading has at least seven good partners. Its row gives a good estimate. At least eight rows therefore give good estimates, enough to put the final choice inside the error bound.
 
 With **seven** untrusted readings the guarantee fails. Half of a report can describe a launch with multiplier −2 and half a launch with multiplier 2. For any positive rounding tolerance [one rational report can fit both](../ThreeBody/SpatialRibbonLimits.lean). Any single estimate then misses at least one of them by 2 or more.
+
+When some entries are missing, their labels tell us which ones to ignore. The [`mixed` command](../checks/README.md#checking-changes-in-the-errors) keeps the same error bound whenever there are at least $`2k+2`$ readings left and at most $`k`$ of them are wrong. [Why this is the limit](Secants.md#missing-readings-and-mistakes).
 
 ## What else has to be known?
 
