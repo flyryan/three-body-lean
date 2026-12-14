@@ -705,7 +705,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 8138 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 8423 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -749,3 +749,4 @@ These 8138 declarations are grouped by their role in the proofs. The [verificati
 * [Signed error bounds for the seven and twenty-seven close passes](AuditTransport.md)
 * [Sharp time bounds for total collision at nonnegative energy](AuditPositiveTime.md)
 * [One observation for the entire future and a stronger forecast test](AuditFuture.md)
+* [Seven encounters across a continuous range of launch velocities](AuditRibbon.md)

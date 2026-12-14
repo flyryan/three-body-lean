@@ -150,11 +150,11 @@ Find every local minimum of a pair’s separation strictly below 0.6 at times st
 
 **Can we reuse that work?** Keep the same masses and starting positions. Multiply all three starting velocities by the same number from $`-2`$ to $`2`$. At zero the bodies start from rest. At $`-1`$ they start in the opposite directions. At $`1`$ we recover the example above.
 
-A separate calculation for this entire family reports seven passes in the same order, with the same pairs of bodies. It gives one formula for the time and one for the distance of each pass. Evaluating all fourteen polynomials takes 168 multiplications and 168 additions, plus scaling and the calculation of error bounds.
+A [single 480-step calculation](Ribbon.md) checks every multiplier in this range. The bodies make seven passes in the same order with the same pairs. The fifth is always closest. Evaluating all fourteen time and distance formulas takes 168 multiplications and 168 additions, plus scaling and calculation of error bounds.
 
-**What Lean checks.** At the original input, the [test of the predictions](../ThreeBody/SpatialNominalResult.lean#L49) places the seven times and seven distances inside the intervals from both runs. Each differs from its predicted value by less than one sixth of the stated error allowance. Across the entire input range, the [table](Seven.md) preserves the time order and identifies the fifth pass as closest. The two families of perturbed starting data still require separate checks on their trajectories.
+**What Lean checks.** The [full-range proof](../ThreeBody/SpatialRibbonResult.lean) links the accepted data to every real trajectory in the experiment. The [table](Seven.md) gives the order and the closest pass. At the original input the [separate comparison](../ThreeBody/SpatialNominalResult.lean#L49) places each error below one sixth of the stated allowance.
 
-We can also compare each formula with the corresponding event on the actual path over [a small interval of speeds](Predictions.md). The multiplier can change by up to $`500\cdot 2^{-144}`$ from one. The error is less than one quarter of the allowance in all fourteen comparisons.
+A [narrower test](Predictions.md) gives a tighter error bound. When the multiplier differs from one by at most $`500\cdot 2^{-144}`$, the error is less than one quarter of the allowance in all fourteen comparisons.
 
 **How far can the inputs change?** With [independent changes to all 22 inputs](Transport.md), seven visits persist through time 12 up to a change of $`2^{-41}`$ per input. A longer run at $`2^{-62}`$ preserves all 27 visits. The [independent checks](../checks/README.md#tracking-signed-errors) cover specific trajectories. The guarantee for the full range comes from Lean’s proof and the accepted steps. For [higher accuracy at the final time](Families.md), we also checked two smaller ranges.
 
@@ -164,7 +164,7 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 
 **Longer calculations.** Following the signs of changes in the trajectory helps limit the growth of error estimates. The numerical study reports 13 qualifying passes in 24 units of time and 27 in 49 units. At the ninth pass the distance drops below 0.000415. These longer integrations have no Lean proof here.
 
-**What remains open?** The numerical guarantee for that range still needs verification. An unfamiliar system can have a different number of close passes, including two in the same step. Knowing only the closest separation does not tell us how much work will find them all.
+**What remains open?** The 864-step estimate for independent changes of $`2^{-16}`$ still needs verification. An unfamiliar system could have a different number of encounters. We do not know how to predict a practical budget from arbitrary starting data alone.
 
 **When can we skip ahead?** A different experiment puts the third body so far away that the inner pair completes billions of revolutions before it feels much of a disturbance. The [repeatable calculation](Prediction.md#a-pair-with-a-very-distant-third-body) counts 699,970,842,190 close approaches in each of two examples. The seven-pass system changes partners, so it needs another method.
 
@@ -172,7 +172,9 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 
 **Lean.** Fix the initial triangle, masses and center motion. When we know the bodies will collapse without lining up earlier, [two exact derivatives of squared size](Measurements.md) identify at most one initial velocity triple and time. A single derivative can suffice under additional conditions.
 
-**Conditional Lean result.** A second approach uses fourteen measurements, one time and one distance per pass. Given derivative bounds for all 91 ways to select twelve, [two measurements can be missing or one can be wrong](Measurements.md#recovering-a-state-from-close-passes). The exact arithmetic check covers the stored numbers. The proof that those numbers describe the actual nearby motions is separate.
+**Lean proof and program run.** In the one-parameter experiment, [two time or distance readings](Recovery.md) give an estimate of the speed multiplier. Even a perfect single reading can be ambiguous. Given all fourteen readings, the estimator tolerates six arbitrary errors.
+
+**Conditional Lean result.** Recovering more unknowns from [the same fourteen kinds of measurements](Measurements.md#recovering-a-state-from-close-passes) requires stronger assumptions. Given derivative bounds for all 91 ways to select twelve, two measurements can be missing or one can be wrong. The exact arithmetic check covers the stored numbers. Verifying those derivative bounds on the actual motions is a separate task.
 
 **Written arguments and exact arithmetic.** The scalar observable is the moment of inertia about the center of mass, a mass-weighted measure of the system's spread. Its rate of change tells us whether the triangle is getting larger or smaller. Higher derivatives can carry information about shape and velocity.
 

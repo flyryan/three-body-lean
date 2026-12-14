@@ -2,9 +2,9 @@
 
 [Starting data and results](ResearchMap.md#4-what-happens-after-repeated-close-encounters) · [Proof index](ProofIndex.md) · [Run the checks](Verification.md)
 
-**At the original velocities, the Lean program checked exactly seven close passes through time 12.** The [proof](Encounters.md) counts all local minima below 0.6 and shows that each occurred during its own visit. A higher-precision run [checked the fourteen predictions](../ThreeBody/SpatialNominalResult.lean#L49) for this input. Extending the count to every velocity multiplier in the experiment remains open.
+**All starting speeds in this experiment give seven close passes through time 12.** The [480-step check](Ribbon.md) covers the full range from reversing and doubling the starting velocities to doubling them forward. It includes release from rest. The [two-measurement calculation](Recovery.md) works backwards from the times and distances to the multiplier.
 
-Over a short [interval of starting speeds](Predictions.md) around the original input, all seven encounters persist. The errors in their predicted times and distances are each less than a quarter of their allowance. This test covers $`|\lambda-1|\le 500\cdot2^{-144}`$.
+The [original run](Encounters.md) counts local minima below 0.6 and shows each occurred during its own visit. A [more precise test](../ThreeBody/SpatialNominalResult.lean#L49) gives smaller errors at the original input. In a [short interval around it](Predictions.md), $`|\lambda-1|\le 500\cdot2^{-144}`$, all fourteen errors are less than a quarter of their allowance.
 
 ![Curves of distance against time for all three pairs with the seven minima marked.](data/seven-passes.svg)
 
@@ -98,4 +98,4 @@ A close pass can fit entirely between two samples. The solver needs to show wher
 3. Check an estimated zero $`z`$ with $`|g(z)|\le R`$. The true zero is within $`R/m`$ of $`z`$ by [`Seven.Bracket.residual`](../ThreeBody/SevenMinimum.lean#L93). For an output whose derivative has magnitude at most $`C`$, add $`CR/m`$ to the approximation error at $`z`$. [`Seven.Approx.contains`](../ThreeBody/SevenClock.lean#L98) checks this bound.
 4. For every pair and every other point within the time and distance limits, rule out a minimum using a nonzero derivative or strictly falling separation immediately to the right. This includes boundaries between steps.
 
-The precise input to this argument is [a complete cover](../ThreeBody/SevenCount.lean#L45). Given one, [`Seven.Cover.exhaustive`](../ThreeBody/SevenCount.lean#L73) identifies the entire set of minima and [`Seven.Cover.seven`](../ThreeBody/SevenCount.lean#L100) proves its size is seven. To use this method across the family we still need to check the trajectory, the error estimates, every derivative and clock bound, and coverage of all three pairs. The [completed test at the original velocities](Encounters.md) works directly in physical time.
+This argument assumes [a complete cover](../ThreeBody/SevenCount.lean#L45). Given one, [`Seven.Cover.exhaustive`](../ThreeBody/SevenCount.lean#L73) identifies all the minima and [`Seven.Cover.seven`](../ThreeBody/SevenCount.lean#L100) proves there are seven. This approach in a changed clock still needs validated estimates. The [full speed-range proof](Ribbon.md) works directly with physical time.

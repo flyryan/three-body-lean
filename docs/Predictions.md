@@ -27,7 +27,7 @@ Each prediction is a polynomial $`P(x)`$ of degree at most 12, evaluated at $`x=
 \sum_{j=1}^{12}j|c_j|\le \frac{2^{85}R}{12}.
 ```
 
-Adding these two bounds gives [one quarter](../ThreeBody/SpatialResponseQuarter.lean#L27). The second step alone works on a wider interval. The first step limits how far we can currently change the starting data in this calculation.
+Adding these two bounds gives [one quarter](../ThreeBody/SpatialResponseQuarter.lean#L27). The first step limits the starting range for this tighter guarantee. For the full allowance, [a separate check](Ribbon.md) covers every multiplier from −2 to 2.
 
 ## What else can change at the same time?
 

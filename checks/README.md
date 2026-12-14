@@ -544,6 +544,62 @@ python checks/series/newton_corners.py .local/swift49.wtn .local/result62.txt --
 
 For $`p=41`$, the two corner trajectories differ by about $`1.49\times10^{-11}`$ in the time of their closest pass and $`2.81\times10^{-13}`$ in the distance. The [uniform bounds](../docs/Transport.md#how-far-can-a-pass-move) allow for every pair of inputs in the box. These two corner trajectories need not give the largest difference.
 
+## Checking the full speed range
+
+[Seven visits for all multipliers](../docs/Ribbon.md) · [Estimating the launch](../docs/Recovery.md) · [Lean proof](../docs/AuditRibbon.md)
+
+**Try the formulas first.** After the Lean build, these commands take no trajectory files. The first predicts fourteen times and distances in alternating order, with error intervals. The second and third infer the multiplier from two rounded times, with absolute error at most 0.00000000005 in each input.
+
+```sh
+lake env lean --run RunMeasurements.lean forward 1 0
+lake env lean --run RunMeasurements.lean two 0.00000000005 0 1.8793464531 6 6.8976789824
+lake env lean --run RunMeasurements.lean two 0.00000000005 0 1.8793464531 6 6.8976990967
+```
+
+`forward` takes a multiplier in the range from −2 to 2 and its absolute error. Output fields are slot number, visit number, pair, quantity, estimate, radius, lower bound and upper bound. `two` takes a noise bound and two distinct slot numbers with readings. Slot 0 is the first time. Slot 1 is the first distance. Slot 13 is the final distance. The last two calls should give estimates near −0.999998 and 0.821641, each with error at most 0.003751. The last two fields give the interval clipped to the allowed range.
+
+`robust` takes a noise bound and fourteen readings in slot order. Use a quoted `'?'` for a missing value. At most six entries altogether can be missing or wrong. The guarantee always depends on the supplied error limits. The program cannot tell if the measurements came from this experiment.
+
+**Rebuild the evidence.** Use Python with `python-flint==0.9.0`, a C++17 compiler, GMP with its C++ bindings and `pkg-config`. Run from the root of the repository. Allow several gigabytes of free space and time for a long calculation. The procedure streams a 1.28 GB file, which contains 37,288,645 integer coefficients including zeros. The table is exported from Lean. The generator uses it to propose a path. The checker takes its expected predictions directly from the Lean definitions.
+
+```sh
+mkdir -p .local
+lake env lean --run RunRibbon.lean table > .local/ribbon.targets
+python checks/series/ribbon_grid.py .local/ribbon.targets .local/family.grid
+c++ -std=c++17 -O3 -pthread checks/series/ribbon_quick.cpp -o .local/ribbon_quick $(pkg-config --cflags --libs gmpxx)
+.local/ribbon_quick 2 < .local/family.grid > .local/family.ribbon
+lake env lean --run RunRibbon.lean challenge .local/family.ribbon
+lake env lean --run RunRibbon.lean .local/family.ribbon
+```
+
+The 2 selects two worker threads. The challenge checks 26 conditions including altered inputs and an incorrect pair. The full pass should report 480 steps, seven visits, fourteen predictions, scale $`2^{352}`$, input radius $`2^{-256}`$, 24 padding bits, separation 1/128 and 8,640 masks. It also rejects three altered tests of the gaps between visits.
+
+| File | SHA-256 with Unix line endings |
+| --- | --- |
+| `ribbon.targets` | `f3981aad0b1719f8f2209d5015b01555227b8e4f7123e98c3c37366d563121c3` |
+| `family.grid` | `2861bdb2abc5626c69f7cbc6c236b4cf3235f3b95fda75590d5eabbad0721eed` |
+| `family.ribbon` | `a5fc28dc2029cb7711837669ff8907fef2ce2e4b34d907761fb1b8f84946adca` |
+
+**Cross-checks.** The slower generator should reproduce all 1,283,390,479 bytes. The cost script checks the sizes and parts of the arithmetic independently. It omits the large integer masks. Use the Lean command above for the complete test.
+
+```sh
+c++ -std=c++17 -O3 checks/series/ribbon_jets.cpp -o .local/ribbon_jets $(pkg-config --cflags --libs gmpxx)
+.local/ribbon_jets < .local/family.grid > .local/second.ribbon
+cmp .local/family.ribbon .local/second.ribbon
+python checks/series/ribbon_cost.py .local/family.grid .local/family.ribbon .local/ribbon.targets --test 244 245 256
+```
+
+The remaining checks use `seven.wtn` from [the time-12 calculation](#following-the-orbit-to-time-12) and `transport144.visits` from [the signed error calculation](#tracking-signed-errors). The drawing uses only the table.
+
+```sh
+python checks/series/ribbon_sample.py .local/seven.wtn .local/ribbon.targets
+python checks/series/ribbon_reader_check.py .local/ribbon.targets .local/transport144.visits lake env lean --run RunMeasurements.lean
+python checks/series/ribbon_plot.py .local/ribbon.targets > .local/two-times.svg
+cmp .local/two-times.svg docs/data/two-times.svg
+```
+
+The [independent interval calculation](series/ribbon_sample.py) tests eight trajectories. All 112 time and distance predictions passed. The [calculator tests](series/ribbon_reader_check.py) check all 91 pairs, all fourteen individual ambiguities in the formulas, the forward errors, missing and corrupted data, and six invalid requests. These samples complement the proof for every real multiplier.
+
 ## Following the bodies after contact
 
 For [six complete crossings](../docs/Passage.md) from ordinary positions and velocities, use the following. Allow several minutes. You can replace `all both` with `12 -` to run just one starting point. Omit `--full` in that case.

@@ -1,0 +1,47 @@
+# Four questions in the three-body literature
+
+[All results](../README.md#all-findings) · [What remains open](ResearchMap.md) · [References](References.md) · [Reproduce the proofs](Verification.md)
+
+These four questions have a specific place in a published paper or preprint. Each link below pairs the original wording with a theorem checked in Lean. The most useful independent review would check whether the definitions agree and identify any earlier solution.
+
+## 1. Does the first lineup determine the shape history?
+
+[Hsiang and Straume, Conjecture 50, p. 71](https://arxiv.org/pdf/math-ph/0608060#page=71) · [Explanation](FirstAlignment.md) · [Lean statement](../ThreeBody/Conjecture50.lean)
+
+Start three equal masses moving apart from a single point at zero energy. Keep their labels and watch the shape of the triangle, ignoring its size and orientation in space. Consider paths on which the shape changes. What if the only picture we have is the instant when the bodies first line up?
+
+**Every lineup has one earlier shape history** once we choose a side of the shape sphere. Different histories cannot meet before that first lineup. The result includes the limit in which two bodies meet just as the third lines up with them.
+
+The original paper measures distance along the shape curve. [The formal history](../ThreeBody/History.lean) uses the fraction of physical time elapsed before first alignment. The [review boundary](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the initial equilateral limit, and what is assumed at a collision. The [existence proof](Existence.md) constructs an actual motion for every target.
+
+## 2. If a triangle stays nearly symmetric forever, does it have to be exactly symmetric?
+
+[Moeckel and Montgomery, Question 3, p. 17](https://arxiv.org/pdf/1412.2263#page=17) · [Explanation](AlmostSymmetric.md) · [Lean statement](../ThreeBody/EscapeExample.lean#L45)
+
+**No, if escape is allowed.** Choose any positive tolerance. Three equal masses can stay that close to a fixed isosceles circle in shape space for all past and future time, yet have three different side lengths at the starting instant. Angular momentum is zero and the energy can be any prescribed negative number.
+
+The example has a close pair and a third body that passes by. The proof controls the flyby as well as the distant tails of the motion. [A whole family](../ThreeBody/EscapeFamily.lean) has this property. Requiring the three bodies to remain in a bounded region would change the question. That case stays open here.
+
+## 3. Which body ends up in the middle after a release from rest?
+
+[Link, Osburg, Scholz and Quaschner, Theorem 1.2 and Section 5.2](https://arxiv.org/pdf/2611.41774#page=20) · [Explanation](FirstMiddle.md) · [Lean statement](../ThreeBody/LongestSide.lean#L61)
+
+Let go of a triangle with three different side lengths. For equal masses the [authors proved](https://arxiv.org/pdf/2611.41774#page=3) that the order of the sides persists through the first lineup. The body opposite the longest initial side lands in the middle.
+
+**Every unequal mass triple admits counterexamples** in Newtonian gravity. The first lineup occurs with all three bodies distinct, and the prediction fails for [an open set of starting triangles](../ThreeBody/Nudge.lean#L62). This rules out the universal extension to unequal masses. The paper also studies other force laws.
+
+## 4. When does a straight-line expansion have the least action?
+
+[Moeckel, Montgomery and Sánchez Morgado, p. 2](https://arxiv.org/pdf/1705.00723#page=2) · [Explanation](Euler.md) · [Lean statement](../ThreeBody/Clock.lean)
+
+An Euler expansion keeps three bodies on a line with a fixed ratio of gaps. Other paths can bend away from the line or take a different amount of time. The comparison weighs both movement and gravitational potential.
+
+**The criterion is $`8L\le 9U`$**, including equality, with the two coefficients [defined by the masses and gaps](Euler.md#precise-statement). It applies to any ordered triple of positive masses in dimension two or higher and any nonnegative energy parameter. If the inequality fails, the [competing path](../ThreeBody/Necessity.lean) has lower action even at the original duration.
+
+For two unit outer masses the middle-mass threshold $`55/4`$ was already known in the isosceles problem at zero energy. [Moeckel’s Theorem 3](https://par.nsf.gov/servlets/purl/10142537#page=21) includes the equality case. The questions for review concern arbitrary outer masses, unrestricted competitors and the full energy range. The [literature notes](References.md#the-earlier-threshold-in-the-isosceles-problem) also describe a symmetry argument for equal outer masses.
+
+## Related results
+
+The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.
+
+The [spatial solution](Spatial.md) and [convergent series](Series.md) build on classical work on regularization and prediction. The [seven-visit calculation](Ribbon.md) tests the error estimates on a family of trajectories. These results address different parts of the [general problem](ResearchMap.md).

@@ -1,6 +1,6 @@
 # The three-body problem
 
-[Lean proofs](#main-results-verified-in-lean) · [Research drafts](#research-drafts) · [All findings](#all-findings) · [Open questions](#how-close-are-we-to-a-general-solution) · [Run the checks](#how-to-check-the-proofs) · [Timeline](#timeline)
+[Four questions from the literature](docs/Questions.md) · [Lean proofs](#main-results-verified-in-lean) · [All findings](#all-findings) · [Research drafts](#research-drafts) · [What remains open](#how-close-are-we-to-a-general-solution) · [Run the checks](#how-to-check-the-proofs) · [Timeline](#timeline)
 
 **How far can we follow three bodies under gravity?** Give three point masses any distinct starting positions and any velocities in space. [Lean proves there is a unique longest motion](docs/Spatial.md) under explicit rules for two-body collisions. It includes the instant of contact. If the motion ends in finite time, all three bodies meet. With nonzero angular momentum it lasts forever, in both directions.
 
@@ -9,6 +9,8 @@
 **[Try the Lean program](checks/README.md#forecasting-from-positions-and-velocities)** with masses, positions, velocities, a time and a tolerance. It gives nine coordinates in your original frame. With nonzero angular momentum, the [automatic calculation](docs/Cartesian.md) is guaranteed to finish at every finite time. At zero angular momentum, an [exact test](docs/Safety.md) can still guarantee an answer for a chosen time before computing any of the motion.
 
 **Could we have missed a close pass?** For [three unequal masses](docs/Twelve.md), two pairs took turns coming close. They alternated for twenty visits. Then the same pair came close twice more. By time 49 the Lean program had [checked all 27 visits](docs/LongRun.md). The closest was the ninth, when B and C came within 0.000415 units. The [proof](ThreeBody/SpatialLongConfirm.lean#L67) explains how checking the motion between samples rules out any extra visits. The bodies spend [about 10.686% of the time](docs/Crossings.md) below the threshold of 0.6.
+
+**How much can we tell from two measurements?** In the [seven-pass experiment](docs/Ribbon.md), multiply all three starting velocities by any number from −2 to 2. Every choice produces the same sequence of seven close passes through time 12. A single time or distance can fit two very different launches. [Any two of the fourteen readings](docs/Recovery.md) give an estimate of the multiplier with a proven error bound.
 
 **How early could all three bodies meet?** We have [a lower time bound at negative energy](docs/RadialTime.md) and [both a lower and an upper bound at zero or positive energy](docs/PositiveTime.md). The formulas use the starting data. Lean checks the equality cases. When the energy is nonnegative, changing shape at any point before collapse forces the meeting to happen later than the lower bound.
 
@@ -28,7 +30,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8138 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8423 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -229,6 +231,16 @@ Take a collision with a known answer. Move a short distance away from it and rec
 
 The solver was given the impact time. Finding the time of an unknown collision is still a separate question.
 
+### 15. Can we reconstruct the start from the close passes?
+
+**Lean proof and program run** · [All starting speeds in the experiment](docs/Ribbon.md) · [Working backwards](docs/Recovery.md) · [Try it](checks/README.md#checking-the-full-speed-range)
+
+The first pass takes place at time 1.8793464531 to ten decimal places for two launches in opposite directions. The fourth pass takes place about 0.000020 time units earlier in one than in the other.
+
+![Two different launch speeds fit the rounded first time. The fourth time distinguishes the launches.](docs/data/two-times.svg)
+
+The [program](RunMeasurements.lean) can use any two trusted readings. If we have all fourteen and up to six are wrong, we can still estimate the starting multiplier without knowing which six to discard. The result assumes we know which visit and quantity each reading describes.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -275,7 +287,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1499 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8138 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1558 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8423 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -507,7 +519,9 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** For all inputs covered by the [fourteen formulas](docs/Seven.md), the time intervals stay in order and the fifth pass is closest within the reported bounds. At the original input the formula intervals fit inside both run intervals. [`Seven.table`](ThreeBody/SevenTable.lean#L39) · [`Seven.nominal`](ThreeBody/SevenTable.lean#L56)
 * **Conditional Lean proof.** A different [counting rule](docs/Seven.md#what-would-prove-that-no-encounter-was-missed) works in a changed clock. It requires interval bounds that remain to be checked across the family of perturbed inputs. [`Seven.Cover.seven`](ThreeBody/SevenCount.lean#L100)
 * **Reproduced calculation.** A [second program](checks/series/newton_disks.py) recovered the forces from the position curves and found [the same seven visits](docs/Twelve.md#how-we-checked-the-seven-passes), including all fourteen time and distance intervals.
-* **Reported calculation.** A separate calculation varied all starting velocities by a common factor from −2 to 2. Fourteen polynomials approximate the times and distances of the seven passes. Preparing those formulas required solving the family first.
+* **Lean proof and program run.** A [480-step check](docs/Ribbon.md) covers every real multiplier from −2 through 2 and independent perturbations up to $`2^{-256}`$ per input. There are seven distinct visits, seven minima and no collisions through time 12. The fourteen formulas enclose the actual times and distances. [`SevenRun.physical_family`](ThreeBody/SpatialRibbonResult.lean)
+* **Lean proof and program run.** Given two trusted readings or eight good ones among fourteen, the [calculator](docs/Recovery.md) bounds the error in the reconstructed multiplier. Any single measurement can agree exactly at two launches more than one unit apart. [`Record.recover`](ThreeBody/SpatialRibbonRecovery.lean) · [`one_ambiguous`](ThreeBody/SpatialRibbonResult.lean)
+* **Lean checked.** When each velocity component has an unknown error of at most $`\varepsilon`$, two nominal multipliers can describe the same physical start exactly when they differ by at most $`1000\varepsilon`$. [`overlap`](ThreeBody/SpatialRibbonOverlap.lean)
 * **Conditional Lean proof.** The [work estimate](docs/EncounterBudget.md) uses 864 steps in a changed clock. At 40 bits of accuracy, the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations. Lean checks the formulas, the search and both stopping rules. The bounds for the actual trajectories remain to be verified. [`Seven.Plan.Scan.forty_bits`](ThreeBody/SevenOutput.lean#L64)
 * **Lean and exact arithmetic.** A [second table](docs/Seven.md#reproducing-the-coefficient-checks) describes independent changes to all 22 inputs. The reported coefficient sums and error bounds imply a gap of more than 0.75 time units between successive passes, and the fifth pass is still the closest. A separate Python check compares the 14 formulas with the Lean inputs. [`Seven.Cube.table`](ThreeBody/SevenCube.lean#L139)
 * **Reported calculation.** The [longer runs](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) report 13 qualifying passes in 24 time units and 27 in 49. The closest distance in the ninth pass is below 0.000415.

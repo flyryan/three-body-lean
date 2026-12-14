@@ -7,7 +7,7 @@
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
 * To see the proof checker do [the numeric work as well](KernelRuns.md), start with the two short examples. Their inputs are fractions in the Lean source. Each theorem can be checked without a generated file.
 * For [the numerical and symbolic checks](../checks/README.md), use Python in a separate environment. The [lineup](../checks/README.md#checking-prescribed-lineups) and [flyby](../checks/README.md#checking-the-almost-symmetric-flyby) calculations also need C++17 and GMP. Each check lists the part of a draft it tests. These scripts run independently of Lean.
-* For the [seven-pass coefficient check](#checking-the-seven-pass-calculation), the Python standard library is enough. This checks the supplied numbers. Certifying the trajectories that produced them is a separate problem.
+* The [seven-pass coefficient check](#checking-the-seven-pass-calculation) uses only the Python standard library. The [full speed calculation](../checks/README.md#checking-the-full-speed-range) tests the trajectories against Newton’s equations using a Lean program and a generated integer file.
 
 ## Run from source
 
@@ -252,6 +252,8 @@ Read [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) for the assumptions 
 For a changing triangle, [start with the shape test](ShapeRate.md). Check the [change of coordinates](../ThreeBody/ShapeGain.lean#L48), [sign](../ThreeBody/RoundFall.lean#L66), [velocity bound](../ThreeBody/ShapeLaunch.lean#L71), [comparison at two times](../ThreeBody/ShapeDecay.lean#L84) and [limiting shape](../ThreeBody/ShapeLimit.lean#L97). The [unequal-mass example](../ThreeBody/SlowTriangle.lean#L94) gives exact inputs where the sign is right and the speed is too low.
 
 ## Checking the seven-pass calculation
+
+For every velocity multiplier between −2 and 2, start with the [physical theorem](../ThreeBody/SpatialRibbonResult.lean), the [definition of a measurement](../ThreeBody/SpatialRibbonRecord.lean) and the [proof that the program can read one step at a time](../ThreeBody/SpatialRibbonStream.lean). The [480-step calculation](../checks/README.md#checking-the-full-speed-range) is an executable check. The kernel verifies the implications of acceptance. Compare [the ambiguity of a single reading](../ThreeBody/SpatialRibbonAmbiguous.lean) with the [bounds from two or more readings](../ThreeBody/SpatialRibbonRecovery.lean).
 
 For the original input, [start with the actual run](../checks/README.md#following-the-orbit-to-time-12). Inspect the [step test](../ThreeBody/SpaceNewtonPanel.lean#L52), [continuous enclosure](../ThreeBody/SpaceNewtonVerify.lean#L61), [whole interval](../ThreeBody/SpaceNewtonProblem.lean#L53) and [fixed starting data and error limits](../ThreeBody/SpaceNewtonTwelve.lean#L84). The kernel checks the theorem about every accepted file. The large file itself is tested by running the Lean program. The [second numerical check](Twelve.md#how-we-checked-the-seven-passes) only uses the position polynomials to recover the motion.
 

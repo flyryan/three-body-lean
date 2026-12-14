@@ -104,6 +104,10 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.diff_eq"] = "propext"
   smaller["Space.Newton.allPairs_ok"] = "propext"
   smaller["Space.Newton.Family.table_slopes"] = "propext"
+  smaller["Space.Newton.Ribbon.denom_eq"] = "propext"
+  smaller["Space.Newton.Ribbon.Sheet.lens_test"] = "propext"
+  smaller["Space.Newton.Ribbon.Sheet.vector_test"] = "propext"
+  smaller["Space.Newton.Ribbon.Sheet.area_test"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -145,6 +149,10 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.cost_plus"] = "propext, Quot.sound"
   smaller["Space.Newton.cost_mul"] = "propext, Quot.sound"
   smaller["Space.Newton.Surface.arranged_ok"] = "propext, Quot.sound"
+  smaller["Space.Newton.Ribbon.mask_div"] = "propext, Quot.sound"
+  smaller["Space.Newton.Ribbon.Layout.accepts_iff"] = "propext, Quot.sound"
+  smaller["Space.Newton.Ribbon.Recover.all_pairs"] = "propext, Quot.sound"
+  smaller["Space.Newton.Ribbon.Recover.ceilings"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

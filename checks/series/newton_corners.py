@@ -58,11 +58,11 @@ def mesh(path):
             yield int(k), F(h.decode("ascii")), size - 1
 
 
-def rebuild(path, g, m, x, u):
+def rebuild(path, g, m, x, u, min_bits=0):
     jets = Jets(0, products=True)
     try:
         for k, h, n in mesh(path):
-            D = 1 << (k + 24)
+            D = 1 << max(k + 24, min_bits)
             p, _ = jets(
                 m, g, [int(r * D) for r in x], [int(r * D) for r in u], h, n + 10, D
             )
@@ -73,13 +73,10 @@ def rebuild(path, g, m, x, u):
         jets.close()
 
 
-def verify(path, report, radius, side):
+def trace(path, inputs, stop, count, floor, *, refinements, min_bits=0):
+    """Recompute one trajectory from the inputs and locate all strict crossings and minima."""
+    g, m, x, u = inputs
     t0 = monotonic()
-    budgets = PARAMETERS[radius]
-    stop, count, floor, _, _ = budgets
-    ctx.prec = 576 if stop == 12 else 1536
-    ctx.cap = 2 * ctx.prec
-    g, m, x, u = corner(radius, side)
     # Multiplying each mass by the common G gives exactly the acceleration
     # law for G=1. It multiplies each conserved quantity here by G.
     mu = tuple(Q(str(g * a)) for a in m)
@@ -88,10 +85,14 @@ def verify(path, report, radius, side):
     const = list(invariants(q0, v0, mu))
     found = []
     steps = bound(
-        None, stop, path=rebuild(path, g, m, x, u), masses=mu, position=q0, velocity=v0
+        None,
+        stop,
+        path=rebuild(path, g, m, x, u, min_bits),
+        masses=mu,
+        position=q0,
+        velocity=v0,
     )
     n = 0
-    print(f"radius 2^-{radius} side {side}", flush=True)
     for n, step in enumerate(steps, 1):
         require(step.distance > floor, "clearance")
         for end in [0, 1]:
@@ -118,7 +119,7 @@ def verify(path, report, radius, side):
                         pair,
                         kind,
                         masses=mu,
-                        refinements=160 if radius == 144 else 118,
+                        refinements=refinements,
                     )
                 )
         if n % 200 == 0:
@@ -144,17 +145,35 @@ def verify(path, report, radius, side):
         if name == "min":
             print(j // 3 + 1, t.str(50), gap.str(50))
         prev = t
+    return found, step, 2 * n * len(const)
+
+
+def verify(path, report, radius, side):
+    budgets = PARAMETERS[radius]
+    stop, count, floor, _, _ = budgets
+    ctx.prec = 576 if stop == 12 else 1536
+    ctx.cap = 2 * ctx.prec
+    print(f"radius 2^-{radius} side {side}", flush=True)
+    found, step, checks = trace(
+        path,
+        corner(radius, side),
+        stop,
+        count,
+        floor,
+        refinements=160 if radius == 144 else 118,
+    )
+    expected = 7 if stop == 12 else 27
     lines = Path(report).read_text().splitlines()
     require(len(lines) == 9 + 2 * expected, "wrong report length")
     check_terminal(step, lines, budgets)
     compare_encounters(found, report, None, stop)
     print(
         "PASS",
-        n,
+        count,
         "steps",
         len(found),
         "events",
-        2 * n * len(const),
+        checks,
         "conservation tests",
         flush=True,
     )
