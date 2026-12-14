@@ -12,7 +12,7 @@ The panels show [sampled positions](../checks/series/burrau_plot.py) at differen
 
 ## What was already known?
 
-[Szebehely and Peters](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) computed this outcome in 1967. The question for independent review is whether this calculation closes the gap between a computed trajectory and the exact solution, including every close pass. [The verification question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) asks for all three conclusions above. Priority remains open.
+[Szebehely and Peters](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) calculated this outcome in 1967. Several [earlier proof proposals](References.md#burraus-pythagorean-triangle) also address collision-free escape for the exact starting triangle. Here you can check in Lean how enclosures for a finite time lead to all three conclusions in [the question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof). The [verification instructions](#reproduce-the-calculation) separate the proof from the numerical work.
 
 ## What the theorem says
 
@@ -100,6 +100,10 @@ The [pair’s angular momentum component](../ThreeBody/SpatialBurrauTurnLimit.le
 
 [The full statement](../ThreeBody/SpatialBurrauPermanent.lean) and [proof index](AuditRobustEscape.md) use the same finite check as the exact release. The shorter Python check concerns the single launch from rest.
 
+### What happens to the pair?
+
+From mass 4, the path of mass 5 [approaches a fixed ellipse](Ellipse.md). Each point of that ellipse gets visited to arbitrary accuracy, over and over. The proof works even when small changes of the starting conditions tilt the orbital plane.
+
 ## Reproduce the calculation
 
 ### Short independent route
@@ -147,4 +151,4 @@ The reference generator took about eight minutes. Lean took about 32 minutes in 
 1. Do the masses, signs, initial positions, units and zero velocities in [the test](../ThreeBody/SpaceNewtonBurrauTest.lean) and [the classical theorem](../ThreeBody/SpatialBurrauClassical.lean) match the physical question?
 2. Does the [reader](../RunBurrau.lean) implement the same iteration and final comparison as [`accept`](../ThreeBody/SpaceNewtonBurrauScan.lean)? Can the large evaluation be checked inside a proof kernel or by another implementation?
 3. In the [short method](../checks/burrau/README.md), do the residuals and changes of coordinates preserve outward bounds through the closest passes? Can a different validated solver reach the same exit region?
-4. Does the [torque estimate](../ThreeBody/SpatialBurrauSpin.lean) exclude binary collision throughout the infinite future? Is there an earlier published enclosure proving the same conclusions from this precise starting state?
+4. Does the [torque estimate](../ThreeBody/SpatialBurrauSpin.lean) exclude binary collision throughout the infinite future? How do the assumptions and bounds compare with the [other proposed proofs](References.md#burraus-pythagorean-triangle)?

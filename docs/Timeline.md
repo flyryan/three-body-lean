@@ -97,6 +97,8 @@ The same Lean run covered a [tiny range of independent position and velocity err
 
 I used two more integrations to check [how accurately the seven passes identify the launch](Refine.md). Even after replacing six of fourteen values, the test distinguished two multipliers $`2^{-90}`$ apart. I repeated it with every retained count from two to fourteen.
 
+I then checked that the heavy pair [approaches a fixed ellipse](Ellipse.md), including how long it can take to get close to each part of the curve.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

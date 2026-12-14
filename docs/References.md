@@ -6,7 +6,12 @@
 
 Victor Szebehely and C. Frederick Peters, [*Complete Solution of a General Problem of Three Bodies*](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1), *The Astronomical Journal* 72 (1967), 876. They computed the escape of mass 3 and the permanent binary formed by masses 4 and 5 for the release from rest.
 
-The [verification question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) specifies the same initial data. The proposed contribution here is a [checkable enclosure from the exact release to a sufficient condition for permanent escape](Burrau.md), including a positive lower bound on all three distances for all time. Earlier numerical evidence already gives the qualitative outcome. The proof and its priority are open to review.
+The [verification question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) specifies the same initial data. Two earlier sources matter when assessing what has already been proved or proposed.
+
+* The [Oklo certificate table](https://github.com/oklo/pythagorean-burrau/blob/master/docs/SMALL_TRIPLE_CERTIFICATES.md#L28) includes the 3, 4, 5 triangle in rescaled units. Its [terminal lemma](https://github.com/oklo/pythagorean-burrau/blob/master/paper/sections/reductions.tex#L269-L284) explicitly allows a later collision within the binary. Ruling out a return to rest suffices for their nonperiodicity argument.
+* Several [submissions to Left to Solve](https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+in%3Atitle+pythagorean-three-body-problem-escape-proof) claim permanent escape with **no collision**. [PR 218149](https://github.com/lefttosolve2/open-math-agents/pull/218149) uses a bound on angular momentum at time 64. [PR 262021](https://github.com/lefttosolve2/open-math-agents/pull/262021) stops the integration around time 60.587. [PR 274744](https://github.com/lefttosolve2/open-math-agents/pull/274744) also treats changes of up to $`2^{-265}`$ in eight relative planar components, the closest pass and limiting speed. [PR 285602](https://github.com/lefttosolve2/open-math-agents/pull/285602) discusses the limiting ellipse and its phase for the exact release. These are claims in the submissions. I have not independently certified those calculations.
+
+This repository gives a [Lean proof of the passage from a finite test to an all-time Newtonian solution](Burrau.md), including a spatial neighborhood of the launch and [two-sided bounds for tracing the final ellipse](Ellipse.md). The neighborhoods differ in both dimension and size. The comparison above makes no claim of priority.
 
 ## Euler’s straight-line action problem
 

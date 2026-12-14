@@ -87,3 +87,4 @@ public import ThreeBody.SpatialRibbonMixed
 public import ThreeBody.SpatialBurrauClassical
 public import ThreeBody.SpatialBurrauRobust
 public import ThreeBody.SpatialRibbonCorrections
+public import ThreeBody.SpatialBurrauFinalEllipse

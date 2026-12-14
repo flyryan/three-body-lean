@@ -11,6 +11,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 ## What the latest calculations tell us
 
 * In [Burrau’s triangle](Burrau.md), a finite check through time 72 suffices to prove which body escapes forever. It also excludes every future collision. The Lean kernel verifies the implication. The Lean program accepted the large list at runtime. A second calculation uses only [integer arithmetic](../checks/burrau/README.md).
+* The two heavier bodies [approach a fixed ellipse](Ellipse.md). A bound on the time needed to visit every direction lets us prove that every point on the ellipse is approached arbitrarily closely.
 
 * The kernel checked [two numerical examples](KernelRuns.md) from start to finish. One gives rational positions and velocities at time 0.1. In the other, it counts exactly two close approaches and identifies the pairs.
 * In the [seven-pass test](Encounters.md), the Lean program found seven separate visits below 0.6. It checked all three pairs at all times through time 12, including the gaps between samples. The [final position error](Twelve.md) is below $`6\times10^{-24}`$ per body.

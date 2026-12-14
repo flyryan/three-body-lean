@@ -705,7 +705,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 8855 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 8920 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -755,3 +755,4 @@ These 8855 declarations are grouped by their role in the proofs. The [verificati
 * [Permanent escape for Burrau’s Pythagorean triangle](AuditBurrau.md)
 * [Escape from a neighborhood of Burrau’s triangle](AuditRobustEscape.md)
 * [Improving a launch estimate after missing and corrupted measurements](AuditRefine.md)
+* [The limiting ellipse and every direction around it](AuditEllipse.md)
