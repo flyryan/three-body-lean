@@ -4,7 +4,7 @@
 
 **If the energy is zero or positive, the starting positions and velocities give both an earliest and a latest possible time for a triple collision.** A change of shape delays the meeting past the lower bound. Only an equilateral start can attain the upper bound. In that case the two times agree.
 
-This answers a timing question conditional on collapse. Even if the interval is nonempty, the bodies might never meet. In three dimensions [one successful forecast can prove that the motion lasts forever](Future.md). For negative energy there is a [different time calculation](RadialTime.md).
+These bounds apply whenever a triple collision happens. The [endpoint test](Endpoint.md) decides whether one occurs at the lower bound. If the motion continues past it, the bodies might still meet later. In three dimensions [one successful forecast](Future.md) can establish a complete future. For negative energy there is a [different time calculation](RadialTime.md).
 
 ## What the two times mean
 

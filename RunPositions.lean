@@ -1,5 +1,4 @@
-import ThreeBody.SpatialPositiveAnswer
-import ThreeBody.SpatialRadialVerdict
+import ThreeBody.SpatialEndpointAnswer
 
 /-! Position queries with rational physical input. See docs/Cartesian.md. -/
 
@@ -29,6 +28,7 @@ inductive Mode where
   | auto
   | screen
   | radial
+  | endpoint (search : Option (ℕ × ℕ))
   | certified
   | forecast (terms : ℕ)
   | inspect (terms : ℕ)
@@ -37,13 +37,36 @@ inductive Mode where
 def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
   let fields := (line.replace "\t" " " |>.splitOn " ").filter (!·.isEmpty)
   let needed := match mode with
-    | .radial | .future .. => 22
+    | .radial | .endpoint .. | .future .. => 22
     | _ => 24
   unless fields.length == needed do
     throw <| IO.userError s!"query {index} needs {needed} numbers, got {fields.length}"
   let q := (← fields.mapM parse).toArray
   let d : Problem := ⟨q[0]!,q[1]!,q[2]!,q[3]!,bodies q 4,bodies q 13⟩
   if h : d.Valid then
+    if let .endpoint search := mode then
+      let p := d.parameters h
+      let e := p.energy d.X d.V
+      let energy := match e with
+        | .lt => "negative"
+        | .eq => "zero"
+        | .gt => "positive"
+      let mark := match search with
+        | none => d.outcome h
+        | some (bits,limit) => d.assess h bits limit
+      let verdict := match mark with
+        | .impact => "impact"
+        | .complete => "complete"
+        | .beyond => "beyond"
+      let date := if mark = .complete then "n/a"
+        else if e == .eq then toString (d.parabolicDate h) else "formula"
+      let threshold := if e == .lt then "n/a"
+        else match p.speedLevel d.X d.V ((min 0 (p.relative d.X d.V))^2) with
+          | .gt => "below"
+          | .eq => "equal"
+          | .lt => "above"
+      IO.println s!"query {index} energy {energy} spin {d.spin h} inward {threshold} radial {p.radial d.X d.V} central {p.central d.X} date {date} result {verdict}"
+      return
     if let .future bits limit := mode then
       let p := d.parameters h
       let nonneg := p.energy d.X d.V != .lt
@@ -69,7 +92,7 @@ def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
       let estimate := if applies then toString (p.lowerTime d.X d.V n) else "n/a"
       let early := p.early d.X d.V t n
       let floor := if early then toString (p.earlyFloor d.X d.V t n) else "n/a"
-      let verdict := if d.advanced h t n then "guaranteed" else "undecided"
+      let verdict := if d.supported h t n then "guaranteed" else "undecided"
       IO.println s!"query {index} time {t} spin {d.spin h} quadratic {d.protectedTime h t} speedDeficit {p.lacksSpeed d.X d.V t} lower {estimate} early {early} floor {floor} verdict {verdict}"
       return
     if let .screen := mode then
@@ -79,8 +102,8 @@ def report (line : String) (index : ℕ) (mode : Mode) : IO Unit := do
       | .auto => d.run t ε 3
       | .bounded n => d.limited t ε n
       | .certified => d.certified h t ε
-      | .forecast n => d.secure h t ε n
-      | .screen | .radial | .inspect _ | .future .. => none
+      | .forecast n => d.forecast h t ε n
+      | .screen | .radial | .endpoint _ | .inspect _ | .future .. => none
     let some r := response |
       match mode with
       | .certified | .forecast _ => IO.println s!"inconclusive {index}"
@@ -102,6 +125,11 @@ def main (args : List String) : IO Unit := do
   | [file,"auto"] => pure (file,.auto)
   | [file,"screen"] => pure (file,.screen)
   | [file,"radial"] => pure (file,.radial)
+  | [file,"endpoint"] => pure (file,.endpoint none)
+  | [file,"endpoint",b,l] => do
+    let some bits := b.toNat? | throw <| IO.userError "expected nonnegative precision"
+    let some limit := l.toNat? | throw <| IO.userError "expected a nonnegative search limit"
+    pure (file,.endpoint (some (bits,limit)))
   | [file,"certified"] => pure (file,.certified)
   | [file,"future",b,l] => do
     let some bits := b.toNat? | throw <| IO.userError "expected horizon precision"
@@ -114,9 +142,9 @@ def main (args : List String) : IO Unit := do
     let some terms := n.toNat? | throw <| IO.userError "expected a nonnegative term count"
     pure (file,.forecast terms)
   | [file,n] => do
-    let some limit := n.toNat? | throw <| IO.userError "expected auto, screen, radial, certified or a level limit"
+    let some limit := n.toNat? | throw <| IO.userError "expected auto, screen, radial, endpoint, certified or a level limit"
     pure (file,.bounded limit)
-  | _ => throw <| IO.userError "usage: RunPositions.lean input.txt [auto | screen | radial | certified | maximum-level | future bits limit | inspect terms | forecast terms]" : IO (String × CartesianCLI.Mode))
+  | _ => throw <| IO.userError "usage: RunPositions.lean input.txt [auto | screen | radial | endpoint [bits limit] | certified | maximum-level | future bits limit | inspect terms | forecast terms]" : IO (String × CartesianCLI.Mode))
   let contents ← IO.FS.readFile file
   let mut index := 0
   for raw in contents.splitOn "\n" do

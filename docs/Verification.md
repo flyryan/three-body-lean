@@ -98,6 +98,8 @@ The [rational endpoint decision](../ThreeBody/SpatialRadialVerdict.lean#L42) com
 
 The [time test](Safety.md) checks a lower bound on the moment of inertia. Inspect the [threshold](../ThreeBody/SpatialQuadraticTest.lean#L72), its [exact implementation](../ThreeBody/SpatialExactWindow.lean#L60) and the [separate test cases](../checks/README.md#checking-a-time-before-running-the-forecast). In the equality cases it must leave the question open. A positive result certifies [the whole interval in the chosen direction](../ThreeBody/SpatialExactWindow.lean#L79).
 
+The [earliest-date test](Endpoint.md) distinguishes a triple collision at the bound from survival through it. Check [what the decision means](../ThreeBody/SpatialEndpointDecision.lean), [when it guarantees an answer to a position query](../ThreeBody/SpatialEndpointQuery.lean) and [examples with the same date](../ThreeBody/SpatialEndpointExamples.lean). The [773 comparisons](../checks/README.md#testing-the-earliest-date) test the executable.
+
 For [the complete future test](Future.md), compare the [single deadline](../ThreeBody/SpatialPositiveTest.lean#L63) with [the program’s success condition](../ThreeBody/SpatialPositiveDecision.lean#L31). The latter quantifies over all finite search limits. A negative answer at one limit has no such meaning. [Two line examples](../ThreeBody/SpatialPositiveExamples.lean#L37) exercise the tests directly in Lean’s kernel. [Independent arithmetic](../checks/README.md#testing-the-whole-future) checks four choices of precision on 495 inputs.
 
 ## Checking error after a sequence of steps

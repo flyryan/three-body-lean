@@ -78,7 +78,7 @@ Imagine running a film of three bodies flying apart backward. They start as a tr
 
 **Lean, with earlier lineups allowed.** Nonzero angular momentum rules out triple collision. At nonnegative energy the system must also [shrink fast enough](StartingData.md#tests-on-the-initial-state). For an equilateral start there is a complete test. In a [worked example](StartingData.md#a-collision-at-exactly-one-sixth-of-a-time-unit) the bodies meet at exactly one sixth of a time unit. Arbitrarily small changes can preserve zero angular momentum and initial shrinkage while preventing triple collision.
 
-**When could all three meet?** At nonnegative energy, [two time estimates](PositiveTime.md) bracket any triple collision. Lean checks both equality cases. The bounds still apply when two bodies have met earlier and the motion obeys the [continuation assumptions](../ThreeBody/TotalApproach.lean#L30).
+**When could all three meet?** At nonnegative energy, [two time estimates](PositiveTime.md) bracket any triple collision. Lean checks both equality cases. The bounds still apply when two bodies have met earlier and the motion obeys the [continuation assumptions](../ThreeBody/TotalApproach.lean#L30). The [same two tests on the initial state](Endpoint.md) decide whether all three bodies meet at the lower time bound for every sign of the energy.
 
 **Can we rule out a future collapse?** In three dimensions reaching [one calculated deadline](Future.md) implies a complete future at zero or positive energy. A search with increasing limits will find a proof whenever that is true for rational inputs. A motion that ends at triple collision will leave that search inconclusive at every limit.
 

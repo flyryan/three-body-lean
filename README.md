@@ -12,7 +12,7 @@
 
 **How much can we tell from two measurements?** In the [seven-pass experiment](docs/Ribbon.md), multiply all three starting velocities by any number from −2 to 2. Every choice produces the same sequence of seven close passes through time 12. A single time or distance can fit two very different launches. [Any two of the fourteen readings](docs/Recovery.md) give an estimate of the multiplier with a proven error bound.
 
-**How early could all three bodies meet?** We have [a lower time bound at negative energy](docs/RadialTime.md) and [both a lower and an upper bound at zero or positive energy](docs/PositiveTime.md). The formulas use the starting data. Lean checks the equality cases. When the energy is nonnegative, changing shape at any point before collapse forces the meeting to happen later than the lower bound.
+**Will all three meet at the earliest possible time?** The [starting data decide](docs/Endpoint.md). Two examples have the same zero energy, zero angular momentum and lower time bound. At time 2/3 the straight line collapses. The triangle keeps moving. Lean checks the test for [negative energy](docs/RadialTime.md) and [zero or positive energy](docs/PositiveTime.md). A collapse after the bound can still be hard to recognize.
 
 The series can be slow. [Starting a new series at each step](docs/Steps.md) can cut the work dramatically. Lean bounds how much rounding error builds up each time. With nonzero angular momentum, we can [bound the number of series terms before tracing the motion](docs/Plan.md). The bound can be far too large to guide a real calculation.
 
@@ -30,7 +30,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8423 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 8521 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -287,7 +287,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1558 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8423 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1580 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8521 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -346,6 +346,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** A nonzero component of angular momentum gives a [lower bound on the size of the whole system](ThreeBody/SpatialHorizonFloor.lean#L43) over a chosen interval. A [bound on the solver’s clock](docs/Horizon.md) follows, with no information about the number or order of encounters.
 * **Lean checked.** From the same data, [one finite search](ThreeBody/SpatialFiniteAnswer.lean#L61) gets all three positions to any requested accuracy. At least one interval works for [all permitted roundings](docs/Plan.md). This includes [the exact seven-pass input](ThreeBody/SpatialSevenForecast.lean#L53).
 * **Lean checked and tested.** An [exact test on the starting data](ThreeBody/SpatialExactWindow.lean#L60) can guarantee a whole interval at zero angular momentum. The test and [independent minimization](checks/series/screen.py) agreed on all 274 cases.
+* **Lean checked and tested.** The [test for the earliest possible time](docs/Endpoint.md) handles all three energy signs. In [773 checks](checks/README.md#testing-the-earliest-date) the program ruled out collapse in 419 cases, identified 61 collisions at the bound and guaranteed that the other 293 motions would last longer than the bound. [`Problem.impact_iff`](ThreeBody/SpatialEndpointDecision.lean) · [`Problem.identifies_complete`](ThreeBody/SpatialEndpointSearch.lean)
 * **Lean checked and tested.** At zero or positive energy, [survival to one calculated time](docs/Future.md) is equivalent to survival for all future times. [Lean theorem](ThreeBody/SpatialPositiveTest.lean#L63) · [Finite search](ThreeBody/SpatialPositiveDecision.lean#L31) · [Run the checks](checks/README.md#testing-the-whole-future)
 * **Lean checked and tested.** The [rational forecast test](ThreeBody/SpatialPositiveComplete.lean#L42) detects every requested duration strictly below the initial time bound when the speed test leaves collapse possible. The [new program](ThreeBody/SpatialPositiveAnswer.lean#L53) preserves every answer guaranteed by the quadratic and angular momentum tests.
 * **Lean checked.** A [single table for many queries](ThreeBody/SpaceSharedAll.lean#L50) works on any prescribed finite time window at nonzero angular momentum. A search with uncertain clock readings [keeps just four candidates](ThreeBody/SpaceSharedFour.lean#L69).

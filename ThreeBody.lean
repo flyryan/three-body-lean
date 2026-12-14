@@ -82,3 +82,4 @@ public import ThreeBody.RadialSeriesImprovement
 public import ThreeBody.SpatialPositiveComplete
 public import ThreeBody.SpatialPositiveExamples
 public import ThreeBody.SpatialRibbonResult
+public import ThreeBody.SpatialEndpointTests

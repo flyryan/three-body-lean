@@ -4,6 +4,8 @@
 
 **Yes, if the energy is zero or positive and the forecast reaches the right time.** Three bodies may take a long time to fly apart or may keep interacting. We can still calculate a deadline by which a triple collision would have to occur. A verified motion through that deadline rules out triple collision forever.
 
+The [earliest-date test](Endpoint.md) can sometimes settle the question directly from the starting data. Its `beyond` answer leaves open what happens later. The search below can still recognize every complete future at nonnegative energy given a high enough limit.
+
 Here a forecast means a solution from the specified starting data, followed continuously through ordinary motion and any [regularized two-body collisions](Passage.md). A measurement of three separated bodies at a later date would be a different kind of evidence. The mathematical solution ends at a triple collision.
 
 ## Choosing a single time

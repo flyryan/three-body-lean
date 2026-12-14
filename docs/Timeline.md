@@ -69,6 +69,8 @@ I worked out an [earliest possible time of collapse at negative energy](RadialTi
 
 I also found [two bounds for the time of a triple collision at zero or positive energy](PositiveTime.md). Lean checked exactly which motions can attain each bound. I compared the series with a separate calculation of the fall time in 128 examples.
 
+I combined the [tests for the earliest possible collision](Endpoint.md) into one program. I checked it on 773 starting states, including examples exactly on the speed and time boundaries.
+
 I used the upper bound to [test the whole future with a single forecast](Future.md). At zero or positive energy a successful forecast through the deadline rules out any future triple collision. I checked the two new commands on 495 sets of starting data.
 
 I [ran a Newtonian calculation through time 12](Twelve.md) for the seven-pass example. The Lean program accepted 478 steps and [checked the exact count](Encounters.md). I repeated the calculation at higher precision to check all seven times and distances against the predictions. An independent calculation recovered the same seven visits from the position curves.

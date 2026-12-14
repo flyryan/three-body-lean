@@ -191,6 +191,38 @@ python checks/series/positive_time.py
 
 The test varies the initial distance, gravity and speed in 128 cases. It checks the first 96 brackets for each of the two series, including cases where the ratio of successive powers is very close to one. Expect `256 comparisons with the fall integral, 24576 finite brackets`. These checks test the arithmetic in examples. The [Lean proof](../ThreeBody/RadialSeriesDates.lean#L44) applies without a symmetry assumption.
 
+## Testing the earliest date
+
+[The three answers](../docs/Endpoint.md) · [Lean proof](../docs/AuditEndpoint.md) · [Rational checks](series/first_date.py)
+
+`endpoint` takes the same 22 numbers per row as `radial`. Give the three masses, gravity, the three position triples and the three velocity triples. Omit a target time and tolerance. The program first runs tests on the starting data alone. Optional arguments `bits limit` also allow a [bounded search](#testing-the-whole-future) when the answer would otherwise be `beyond`.
+
+```sh
+mkdir -p .local
+cat > .local/starts.txt <<'EOF'
+1 2 7/9 4725/208 0 0 0 3 0 0 0 4 0 2 0 0 -7 0 0 0 -8 0
+1 2 7/9 28080/3587 0 0 0 3 0 0 0 4 0 0 0 0 -3 0 0 0 -4 0
+1 1 1 2/5 -1 0 0 0 0 0 1 0 0 1 0 0 0 0 0 -1 0 0
+1 1 1 1 -1 0 0 0 0 0 1 0 0 2 0 0 0 0 0 -2 0 0
+1 1 1 1 -1 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+EOF
+lake env lean --run RunPositions.lean .local/starts.txt endpoint
+```
+
+Expect `complete` for the first row, `beyond` at 2/3 for the second, and `impact` for the last three. Row three ends at exactly 2/3. The positive and negative energy examples print `formula`. The [time formulas](../docs/Endpoint.md) specify the date in those cases.
+
+To run all 773 comparisons with the independent calculations, use the Python environment above. The test uses nearby rational inputs, permutations, translations and changes of inertial frame. The `inspect` command tests whether a position request is guaranteed to finish. It does not run the position calculation itself.
+
+```sh
+python checks/series/first_date.py .local/grid
+lake env lean --run RunPositions.lean .local/grid.states endpoint > .local/grid.out
+lake env lean --run RunPositions.lean .local/grid.queries inspect 3 > .local/grid.screen
+lake env lean --run RunPositions.lean .local/grid.states endpoint 8 0 > .local/grid.zero
+python checks/series/first_date.py .local/grid --check
+```
+
+All 773 matched, with 419 complete futures, 61 impacts at the bound and 293 motions lasting past it. The test includes 40 exact speed equalities and 14 queries at the exact date. The endpoint rules guaranteed 52 more position requests than the comparison using three terms alone. [Lean’s kernel](../ThreeBody/SpatialEndpointTests.lean) checks the two special cases directly.
+
 ## Testing the collapse time
 
 For [the two examples on a line](../docs/RadialTime.md#same-time-estimate-different-outcomes), supply just the 22 numbers describing the starting state. They are the three masses, the gravity constant, the three position vectors and then the three velocity vectors. Write fractions as `numerator/denominator`. Omit the time and tolerance.
