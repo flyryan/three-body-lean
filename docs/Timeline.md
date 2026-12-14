@@ -99,6 +99,8 @@ I used two more integrations to check [how accurately the seven passes identify 
 
 I then checked that the heavy pair [approaches a fixed ellipse](Ellipse.md), including how long it can take to get close to each part of the curve.
 
+I allowed each nearby trajectory to pass the same point in the calculation at a slightly different time and bounded the total timing error. The [spatial calculation](Early.md) then covered independent changes of up to $`2^{-55}`$ in all eighteen starting coordinates.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

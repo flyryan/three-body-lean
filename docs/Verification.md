@@ -263,6 +263,8 @@ The [robustness theorem](../ThreeBody/SpatialBurrauRobust.lean) uses the same ac
 
 For the [limiting ellipse](Ellipse.md), inspect [the two distance statements](../ThreeBody/SpatialBurrauWindows.lean), [the recurring positions](../ThreeBody/SpatialBurrauRevisited.lean) and [the application to both launches from rest and nearby spatial data](../ThreeBody/SpatialBurrauFinalEllipse.lean). The [proof list](AuditEllipse.md) covers the full argument.
 
+The [wider family of launches](Early.md) has a separate [reproduction guide](../checks/burrau/spatial/README.md) and [axiom list](AuditEarly.md). Inspect [`Enclosure`](../ThreeBody/SpatialBurrauEarlyEnclosure.lean) for the mathematical input from the Python calculation. The [handoff check](../checks/burrau/spatial/controls.py) compares the printed numbers to the Lean source and tests damaged endpoints.
+
 ## Checking the seven-pass calculation
 
 For every velocity multiplier between −2 and 2, start with the [physical theorem](../ThreeBody/SpatialRibbonResult.lean), the [definition of a measurement](../ThreeBody/SpatialRibbonRecord.lean) and the [proof that the program can read one step at a time](../ThreeBody/SpatialRibbonStream.lean). The [480-step calculation](../checks/README.md#checking-the-full-speed-range) is an executable check. The kernel verifies the implications of acceptance. Compare [the ambiguity of a single reading](../ThreeBody/SpatialRibbonAmbiguous.lean) with the [bounds from two or more readings](../ThreeBody/SpatialRibbonRecovery.lean).

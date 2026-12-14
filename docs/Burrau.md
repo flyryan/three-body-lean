@@ -77,6 +77,8 @@ That tolerance is about $`4.58\times10^{-392}`$. It establishes that the outcome
 
 The [reader’s starting box](../ThreeBody/SpaceNewtonBurrauTest.lean) includes twice that radius for each vector, enough for three independent coordinate errors. Lean checks the [initial energy bound](../ThreeBody/SpatialBurrauBinding.lean). For motion into the past, reversing all the starting velocities gives another point of the same box. [Uniqueness under time reversal](../ThreeBody/SpatialBurrauBoth.lean) then controls both directions, even when the position history is no longer symmetric.
 
+A [separate calculation through about time 60.59](Early.md) allows much larger changes, up to $`2^{-55}`$ in each position and velocity component. The [wider result](../ThreeBody/SpatialBurrauEarlyFamily.lean) has a different assumption. The numerical work that encloses the trajectories up to that time runs outside Lean.
+
 ### How fast does mass 3 leave?
 
 For every such launch there is a fixed vector $`U`$ toward which the velocity of mass 3 relative to the pair converges. Its length is at least $`11/7`$. For $`s=t-72\ge0`$, [the limiting velocity](../ThreeBody/SpatialBurrauVelocity.lean) and the [position estimate](../ThreeBody/SpatialBurrauTrack.lean) satisfy

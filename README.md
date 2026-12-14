@@ -32,7 +32,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 8920 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 9007 audited Lean declarations to their source. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -255,7 +255,7 @@ An [adaptive calculation](docs/Refine.md) distinguished launches whose multiplie
 
 The [Lean reader](RunBurrau.lean) checked the large list at runtime. The kernel proves what follows from acceptance. The [short calculation](checks/burrau/README.md) reaches the same escape region using different coordinates and steps. [How to check both](docs/Burrau.md#reproduce-the-calculation) · [All proof declarations](docs/AuditBurrau.md)
 
-[The same proof works in three dimensions](docs/Burrau.md#what-changes-if-the-launch-is-imperfect) when each starting coordinate and velocity component changes by at most $`2^{-1300}`$. The tolerance is tiny. Its significance is that the outcome survives some loss of symmetry. Lean also proves that the escaping body's velocity relative to the pair [approaches a fixed vector](docs/Burrau.md#how-fast-does-mass-3-leave).
+When every position and velocity component varies independently, [a separate calculation](docs/Early.md) covers changes as large as $`2^{-55}`$ in each of 18 coordinates. It includes out-of-plane motion. Lean checks the inference from the output bounds to escape. The finite calculation for this wider range runs outside the kernel.
 
 ## What Lean checks in the research drafts
 
@@ -303,7 +303,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1691 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **8920 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1709 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **9007 named declarations** in the axiom audit to their source. This includes every public lemma and theorem, down to the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
 
@@ -330,6 +330,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Conditional Lean proof.** The [classical theorem](ThreeBody/SpatialBurrauClassical.lean) gives a unique all-time Newtonian solution with a uniform separation bound whenever the rational test succeeds.
 * **Conditional Lean proof.** [Independent changes in all 18 coordinates](ThreeBody/SpatialBurrauRobust.lean) still give permanent escape. The [limiting velocity, energy and angular momentum](ThreeBody/SpatialBurrauPermanent.lean) have explicit bounds.
 * **Conditional Lean proof.** The [two heavier bodies trace a fixed ellipse ever more closely](docs/Ellipse.md). Every 151 units of time they visit every direction. The distance bound shrinks as the inverse square of time. See [other proposed proofs](docs/References.md#burraus-pythagorean-triangle) of escape.
+* **Conditional Lean proof and reproduced calculation.** The [larger spatial test](docs/Early.md) bounds every pair’s separation below by 1/2,485. The [additional audit](checks/burrau/spatial/README.md) checks all 2,462 steps and the handoff to Lean.
 * **Reproduced calculation.** [The Lean run](docs/Burrau.md#lean-route) accepted 3,896 steps to time 72. The [standalone integer program](checks/burrau/README.md) took 3,895 steps. Both reach the conditions that imply permanent escape.
 
 </details>
