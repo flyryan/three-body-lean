@@ -1,6 +1,6 @@
 """Recheck the first block after changing individual assumptions.
 
-Supply an output directory from burrau_kernel.py --smoke. Work with a
+Use burrau_kernel.py --smoke, or a right_triangle.py run with --right. Work with a
 temporary copy, leaving the proof and the two step files untouched.
 """
 
@@ -34,24 +34,35 @@ CASES = {
 }
 
 
-def render(source):
-    pre, first = source.split("private theorem proof0000 : Ledger release ", 1)
+def render(source, right=False):
+    label, relation, start_name, predicate, scope = (
+        ("link", "Route", "firstBox", "edge", "Pythagoras")
+        if right
+        else ("proof", "Ledger", "release", "linked", "Radix")
+    )
+    pre, first = source.split(
+        f"private theorem {label}0000 : {relation} {start_name} ", 1
+    )
     goal = first.split(" :=\n", 1)[0]
     step1 = first.split("private noncomputable def g0001", 1)[1].split(
-        "private theorem proof0001", 1
+        f"private theorem {label}0001", 1
     )[0]
     lean = pre + "private noncomputable def g0001" + step1
     lean += f"private noncomputable def goalBox : Box := {goal}\n\n"
-    lean += "private theorem accepted : linked release goalBox g0000 = true := by decide +kernel\n\n"
+    lean += f"private theorem accepted : {predicate} {start_name} goalBox g0000 = true := by decide +kernel\n\n"
     for name, (start, end, g) in CASES.items():
-        lean += f"private theorem reject_{name} : linked {start} {end} {g} = false := by decide +kernel\n\n"
-    return lean + "end ThreeBody.Space.Newton.Radix\n"
+        start = start.replace("release", start_name)
+        lean += f"private theorem reject_{name} : {predicate} {start} {end} {g} = false := by decide +kernel\n\n"
+    return lean + f"end ThreeBody.Space.Newton.{scope}\n"
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("smoke", type=Path, help="output directory from the two-step check")
-    src = p.parse_args().smoke.resolve(strict=True) / "BurrauProof"
+    p.add_argument("run", type=Path, help="directory containing the generated proof")
+    p.add_argument("--right", action="store_true", help="use the 36,77,85 criterion")
+    args = p.parse_args()
+    folder_name = "RightProof" if args.right else "BurrauProof"
+    src = args.run.resolve(strict=True) / folder_name
     if not os.environ.get("LEAN_PATH"):
         p.error("run under lake env")
     saved = Path.cwd()
@@ -63,11 +74,13 @@ def main():
         try:
             os.environ["LEAN_PATH"] = os.pathsep.join([str(Path.cwd()), *paths])
             Path("logs").mkdir()
-            Path("BurrauProof").mkdir()
+            Path(folder_name).mkdir()
             for f in ("tile0000.bin", "tile0001.bin"):
-                shutil.copyfile(src / f, Path("BurrauProof") / f)
+                shutil.copyfile(src / f, Path(folder_name) / f)
             block = (src / "Block0000.lean").read_text(encoding="utf-8")
-            Path("KernelControls.lean").write_text(render(block), encoding="utf-8")
+            Path("KernelControls.lean").write_text(
+                render(block, args.right), encoding="utf-8"
+            )
             check_module("KernelControls")
         finally:
             os.chdir(saved)

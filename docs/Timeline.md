@@ -103,6 +103,8 @@ I allowed each nearby trajectory to pass the same point in the calculation at a 
 
 I packed the numerical coefficients into large integers so Lean could [check all 3,896 steps in its kernel](Kernel.md). The [final theorem](../BurrauKernel.lean#L163) is written in the plane of the original triangle. It includes the exact launch, the equations of motion, escape and the absence of collisions at any time.
 
+I then checked [two tests for permanent escape](Escape.md) that apply to any three positive masses. The [36–77–85 triangle](RightTriangle.md) passes both tests after a 410-step calculation. On the 3–4–5 orbit I also reduced the [upper bound on the time to visit every direction](Ellipse.md#why-two-units-suffice) from 151 to 2.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -117,3 +119,4 @@ I packed the numerical coefficients into large integers so Lean could [check all
 * [Interval checks and a conditional count for seven close passes](https://github.com/flyryan/three-body-lean/tree/2cd926fa2d2659f0408601234b6eb8dea1896e0e)
 * [Tests on starting velocities, collision times and the effect of rounding](https://github.com/flyryan/three-body-lean/tree/7729b29cb4f1058aa5268e9645d05cec0d1dc276)
 * [Uniqueness from two measurements of direct collapse, conditional recovery and search costs](https://github.com/flyryan/three-body-lean/tree/a13ac8a3e4607c41ef988d5383b04cd0ac18a960)
+* [Kernel proof of collision-free escape from Burrau’s exact launch](https://github.com/flyryan/three-body-lean/tree/0d55435931618f1c0224cbcba84994695302b3e6)

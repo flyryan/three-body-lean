@@ -8,6 +8,8 @@ Start the masses 3, 4 and 5 at $`(1,3),(-2,-1),(1,-1)`$ respectively, all at res
 
 The key verification question is how we know the calculation follows the exact trajectory through every close pass. In this proof **Lean’s kernel checks all 3,896 steps**, including the error inequalities. The final theorem has no assumption that a numerical program produced the right answer.
 
+For a shorter example, [check the 36–77–85 triangle](RightTriangle.md#reproduction). It uses the same method for 410 steps. Both examples have separate proofs for the infinite future.
+
 ## What to inspect
 
 | Question | Declaration or source |
@@ -66,6 +68,23 @@ lake env .local/proof-env/bin/python -B checks/series/burrau_kernel.py .local/bu
 Omit `--jobs 2` to use one Lean process at a time. The [driver](../checks/series/burrau_kernel.py) generates the 82 blocks, compiles each with warnings treated as errors, replays each with `leanchecker`, compiles and replays the [final theorem file](../BurrauKernel.lean), then checks all eleven axiom reports. Both the large and small runs leave their generated sources and logs in the requested directories.
 
 A successful full run ends with `Verified and replayed 3896 steps, 82 blocks and the all-time theorem` followed by elapsed time. Inspect `.local/burrau-proof/logs/audit.log`. The only reported axioms for the eleven declarations are `propext`, `Classical.choice` and `Quot.sound`. The [public proof index](AuditRadix.md) separately lists the reusable results.
+
+### The escape speed and two-unit windows
+
+The planar theorem gives a lower bound on the outer distance that grows at 1.5 units per unit of time. The [second escape argument](Escape.md#a-second-test-with-no-parameters-to-choose) increases that rate to 1.75. [Uniqueness](../ThreeBody/SpatialBurrauJoint.lean) ensures that this stronger bound and the inner distance bound of $`1/648`$ apply to the same motion. The pair comes [within a shrinking distance of every point of its limiting ellipse](Ellipse.md) in each interval of length two starting at or after time 72.
+
+After completing the full kernel run, check the [two additional theorems](../BurrauTiming.lean#L16) for the exact release and the same spatial box. The script uses the existing 82 blocks.
+
+```sh
+lake build ThreeBody.SpatialBurrauJoint
+lake env .local/proof-env/bin/python -B checks/series/burrau_timing.py .local/burrau-proof .local/burrau-timing
+```
+
+Both [axiom reports](../checks/series/burrau_timing.py) are in `.local/burrau-timing/logs/audit.log`. To replay the original proof with its dependencies from an empty kernel, run
+
+```sh
+lake env sh -c 'LEAN_PATH="$PWD/.local/burrau-proof:$LEAN_PATH" leanchecker --verbose --fresh BurrauKernel'
+```
 
 ## What remains for independent review
 

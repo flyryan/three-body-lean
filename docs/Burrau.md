@@ -34,6 +34,8 @@ Write $`r=|C-B|`$ for the distance within the pair and $`R=|A-(4B+5C)/9|`$ for t
 
 The lower bound on $`R`$ grows without limit. The two distances from the lightest body to each heavier body do too, since each is at least $`R-r`$. The inner pair can keep orbiting. Its separation need not approach a constant.
 
+A [second argument](../BurrauTiming.lean#L16) improves the coefficient 3/2 in the display to **7/4** while keeping the same lower bound on the separation of the pair. This [test for arbitrary masses](Escape.md#a-second-test-with-no-parameters-to-choose) also applies to a [36–77–85 triangle](RightTriangle.md).
+
 [`burrau_plane`](../BurrauKernel.lean#L163) states existence and uniqueness for the ordinary [Newton equations](../ThreeBody/SpacePlanarLaw.lean), starting from those exact positions and velocities. Uniqueness means agreement on any open interval containing time zero where another solution satisfies the same equations and initial data. No collision rule enters that statement. Starting at rest makes the motion symmetric under reversal of time.
 
 ### What Lean checks
@@ -104,7 +106,7 @@ The [pair’s angular momentum component](../ThreeBody/SpatialBurrauTurnLimit.le
 
 ### What happens to the pair?
 
-From mass 4, the path of mass 5 [approaches a fixed ellipse](Ellipse.md). Each point of that ellipse gets visited to arbitrary accuracy, over and over. The proof works even when small changes of the starting conditions tilt the orbital plane.
+From mass 4, the path of mass 5 [approaches a fixed ellipse](Ellipse.md). Starting at any time after 72, a two-unit interval suffices for the pair to come close to every point of the ellipse, with an explicit error that tends to zero. [The additional verification](Kernel.md#the-escape-speed-and-two-unit-windows) covers the exact release and nearby starts that tilt the orbital plane.
 
 ## Reproduce the calculation
 

@@ -91,3 +91,6 @@ public import ThreeBody.SpatialBurrauFinalEllipse
 public import ThreeBody.SpatialBurrauEarlyFamily
 public import ThreeBody.SpatialBurrauLedger
 public import ThreeBody.SpacePlanarOrbit
+public import ThreeBody.SpaceFlyoutCompare
+public import ThreeBody.SpatialTidalComparison
+public import ThreeBody.SpatialBurrauJoint

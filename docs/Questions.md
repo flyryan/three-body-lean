@@ -46,6 +46,8 @@ For two unit outer masses the middle-mass threshold $`55/4`$ was already known i
 
 The [planar theorem](../BurrauKernel.lean#L163) gives all three conclusions. [Lean’s kernel verifies the finite calculation](Kernel.md) and the proof for the infinite future. There is also a [short integer program](../checks/burrau/README.md) with a written proof of its error bounds. Several [other submissions](References.md#burraus-pythagorean-triangle) claim the same physical outcome. We make no priority claim.
 
+The [36–77–85 triangle](RightTriangle.md) provides a second check of the method. Both [sufficient tests for arbitrary masses](Escape.md) apply there. The [comparison with Lemma 6](Escape.md#comparison-with-lemma-6) spells out the additional hypothesis behind collision avoidance.
+
 ## Related results
 
 The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.

@@ -5,6 +5,7 @@
 ## Choose a check
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* For a complete calculation from rest to permanent escape, [start with 36–77–85](RightTriangle.md#reproduction). Lean checks all 410 steps, applies two different tests at time 67 and proves that all three distances stay positive for all time.
 * For the [full numerical proof of Burrau’s triangle](Kernel.md#reproduction), use the separate build and replay commands. The basic library build checks the reusable lemmas. The large run generates the 82 additional proof blocks and applies them to the exact initial data.
 * To see the proof checker do [the numeric work as well](KernelRuns.md), start with the two short examples. Their inputs are fractions in the Lean source. Each theorem can be checked without a generated file.
 * For [the numerical and symbolic checks](../checks/README.md), use Python in a separate environment. The [lineup](../checks/README.md#checking-prescribed-lineups) and [flyby](../checks/README.md#checking-the-almost-symmetric-flyby) calculations also need C++17 and GMP. Each check lists the part of a draft it tests. These scripts run independently of Lean.
@@ -41,7 +42,7 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-The library audit covers `ThreeBody/`. The [Burrau build](Kernel.md#reproduction) separately checks its generated proof blocks and the eleven [final declarations](../BurrauKernel.lean#L97). Those eleven are additional to the library count.
+The library audit covers `ThreeBody/`. Additional builds verify the numerical proposals and final statements. [Burrau’s triangle](Kernel.md#reproduction) has 82 generated blocks and eleven [named results](../BurrauKernel.lean#L97). [Two further estimates](../BurrauTiming.lean) use those same blocks. The [36–77–85 triangle](RightTriangle.md#reproduction) has nine blocks and four [named results](../RightTriangle.lean). The library count excludes these 17 results and the generated steps.
 
 Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration. It also compares three lists, the public lemmas and theorems in `ThreeBody/`, the entries in `Audit.lean` and the [complete index](ProofIndex.md#complete-axiom-audit). A missing or duplicate entry fails the run.
 
@@ -264,7 +265,9 @@ Inspect [`burrau_plane`](../BurrauKernel.lean#L163) for the final statement, [`R
 
 The [spatial proof](../BurrauKernel.lean#L124) allows errors of $`2^{-1200}`$ per component. [`Permanent`](../ThreeBody/SpatialBurrauPermanent.lean) specifies the physical conclusions for motion in three dimensions. Check the [18-coordinate box](../ThreeBody/SpatialBurrauPerturb.lean), [time reversal](../ThreeBody/SpatialBurrauBoth.lean) and [long-term estimates](AuditRobustEscape.md) separately.
 
-For the [limiting ellipse](Ellipse.md), inspect [the two distance statements](../ThreeBody/SpatialBurrauWindows.lean), [the recurring positions](../ThreeBody/SpatialBurrauRevisited.lean) and [the application to both launches from rest and nearby spatial data](../ThreeBody/SpatialBurrauFinalEllipse.lean). The [proof list](AuditEllipse.md) covers the full argument.
+For the [limiting ellipse](Ellipse.md), compare the [two-unit window](../ThreeBody/SpatialBurrauTwoUnits.lean) with the [first angular estimate](../ThreeBody/SpatialBurrauWindows.lean). [The joint proof](../ThreeBody/SpatialBurrauJoint.lean) sharpens the escape rate for the same motion. [Replay the extra statements](Kernel.md#the-escape-speed-and-two-unit-windows) against the full Burrau proof.
+
+For the [36–77–85 triangle](RightTriangle.md), check [the starting data](../ThreeBody/SpaceFlyoutInput.lean), the [two escape tests](Escape.md), the [calculation at time 67](../ThreeBody/SpaceFlyoutCompare.lean) and [the final theorem](../RightTriangle.lean#L15). Compare the [additional angular condition](../ThreeBody/SpatialTidalTerminal.lean#L94) with [Lemma 6 of the September report](Escape.md#comparison-with-lemma-6). The [proof list](AuditDeparture.md) covers the reusable results.
 
 The [wider family of launches](Early.md) has a separate [reproduction guide](../checks/burrau/spatial/README.md) and [axiom list](AuditEarly.md). Inspect [`Enclosure`](../ThreeBody/SpatialBurrauEarlyEnclosure.lean) for the mathematical input from the Python calculation. The [handoff check](../checks/burrau/spatial/controls.py) compares the printed numbers to the Lean source and tests damaged endpoints.
 

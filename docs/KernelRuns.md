@@ -4,6 +4,8 @@
 
 A proof that a checker gives reliable answers leaves one practical question. Did the proposed numbers actually pass? In these two examples **Lean’s kernel evaluates the test itself**. The input, the calculation and the conclusion about Newtonian motion all appear in the proof. You can check them without generating any trajectory files.
 
+For a complete example with a short checking time, [the 36–77–85 triangle](RightTriangle.md#reproduction) uses 410 steps in nine generated proof blocks. [Both escape tests](Escape.md) succeed on the same verified state.
+
 For a longer example, [the kernel proof for Burrau’s triangle](Kernel.md) checks 3,896 steps and then proves permanent escape. That example has its own build.
 
 ## Where are the three bodies at time 0.1?
