@@ -67,6 +67,8 @@ For valid inputs, `some true` means infinitely many collisions and `some false` 
 
 ## Can the energy and momenta settle it?
 
+In [an explicit example](VelocitySphere.md), even fixing the initial expansion rate leaves a sphere of possible velocities. Exactly two points give infinitely many collisions. Every other point rules out even a single collision. A more general perturbation argument below answers the question about repeated collisions for a wider range of launches.
+
 Consider a launch that passes the [five strict tests](../ThreeBody/SpatialKickOpen.lean#L24) and gives infinitely many collisions. Keep the masses, the starting positions, the energy, the total linear momentum and all components of angular momentum unchanged.
 
 [Lean constructs a continuous curve of different velocities](../ThreeBody/SpatialKickArc.lean#L33) through the original one. Every sufficiently close point on either side still gives the same escaping body and bounded pair. Within this short arc, only the original point gives infinitely many collisions. Each other nearby point has a whole neighborhood in velocity space where the number of collisions is finite, even if energy and momentum vary. [The proof gives both directions](../ThreeBody/SpatialKickRelease.lean#L42) and [a density statement at fixed energy and momenta](../ThreeBody/SpatialKickRelease.lean#L63).

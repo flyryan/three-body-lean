@@ -58,6 +58,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Final motion from one scalar measurement](FinalMotion.md) compares [two independent definitions](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L41) and proves [their equivalence and uniqueness](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). [Nonnegative energy and repeated collisions](LateReturns.md) covers [a program that recognizes arbitrarily late collisions](../ThreeBody/SpaceFlyoutCoulombScreen.lean#L99). [Review the audit](AuditFinalMotion.md).
 
+[The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
+
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
 
 [Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
@@ -765,7 +767,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 14344 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 14492 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -846,3 +848,4 @@ These 14344 declarations are grouped by their role in the proofs. The [verificat
 * [Exactly 22 collision velocities and the closest pass](AuditPrecision.md)
 * [Which escaping systems keep colliding?](AuditRecurrence.md)
 * [What can the size of the system tell us?](AuditFinalMotion.md)
+* [Which velocities collide at fixed energy and momenta?](AuditVelocitySphere.md)

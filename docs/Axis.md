@@ -48,6 +48,10 @@ Consequently $`u^2\le4r-3r^2`$. First use $`r\ge u^2/4`$, then substitute it in 
 
 For the other direction, if $`r\ge u^2`$ and there is no collision, the [second derivative of the distance](../ThreeBody/SpatialAxisVisits.lean#L33) is at most $`-3/4`$. That much downward curvature for four units of time contradicts the upper bound on $`r`$. For nonzero $`u`$, the pair must also [separate beyond a quarter unit](../ThreeBody/SpatialAxisExpansion.lean#L71) in every unit interval. Together these facts put a small minimum strictly between two larger values. At that minimum $`x\cdot x'=0`$, so $`4r-(13/3)r^2\le u^2`$. [Solving the two inequalities](../ThreeBody/SpatialAxisPericenter.lean#L32) gives the upper estimate.
 
+## What if the energy and momenta have to stay fixed?
+
+[Another launch family](VelocitySphere.md) preserves both, along with the initial expansion rate. The proof identifies every velocity that gives even one collision and bounds every close approach for the remaining velocities.
+
 ## Which search succeeds?
 
 For an [explicit fraction](../ThreeBody/SpatialAxisRational.lean) in the stated range, the [three search results](../ThreeBody/SpatialAxisSearch.lean#L33) are exact. The negative-energy escape search and the bounded-pair search both succeed at finite stages. The search requiring a positive lower separation succeeds exactly when the numerator is nonzero.

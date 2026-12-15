@@ -129,3 +129,4 @@ public import ThreeBody.SpatialProfileResults
 public import ThreeBody.SpatialNoiseResults
 public import ThreeBody.SpatialKickRelease
 public import ThreeBody.SpaceFlyoutCoulombReadout
+public import ThreeBody.SpatialShearExplicit
