@@ -50,7 +50,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 12935 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 13021 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -409,6 +409,12 @@ In [an interval one trillionth wide](docs/Boxes.md#what-the-two-launch-intervals
 
 [The finite probability bound](ThreeBody/WaveFiveResults.lean#L24) holds even when both velocities have specified errors. [The order-five proof](checks/wavekernel/README.md) includes the numerical calculation in Lean’s kernel. The separate [higher-precision results](docs/Spin.md) still rely on running the evaluator.
 
+### 38. What if some velocities are more likely than others?
+
+With a continuous probability density positive at the limiting velocity, the [chance of success changes in proportion to the density there](docs/Sampling.md). Among successful launches the waiting-time curve keeps the same limit. Lean proves [exactly when that conclusion persists](docs/Sampling.md#an-exact-test-for-less-regular-sampling) for a much wider class of distributions.
+
+[A counterexample](docs/Sampling.md#a-counterexample-where-collisions-have-probability-zero) assigns zero probability to every individual velocity. It still changes the distance dependence from a cube root to a fourth root. Almost every success then happens on the first pass as the target shrinks. Among the remaining late successes, [doubling a late deadline leaves one quarter still to come](docs/Sampling.md#what-survives-even-when-the-test-fails).
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -457,7 +463,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **2535 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **12935 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **2560 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **13021 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -501,6 +507,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** [Which pass comes closest](docs/Closest.md), including [every tie and the cases with no closest instant](ThreeBody/SpaceFlyoutStepsReport.lean#L29). The proof also identifies the safest velocity between successive collisions.
 * **Lean checked.** Among launches that ever reach a tiny target, the [first visit](docs/Waiting.md) follows the same [limiting law for elapsed time and pass count](ThreeBody/SpatialWaitRecord.lean#L28).
 * **Lean checked, including the numbers.** [The closest pass, its date and the number of launch velocities that collide](docs/Boxes.md) in a narrow speed interval. The [finite probability bound](ThreeBody/WaveFiveResults.lean#L24) includes errors in both velocities. [Reproduce the calculation](checks/wavekernel/README.md).
+* **Lean checked.** [Biased velocity selection](docs/Sampling.md) gives a [necessary and sufficient condition](ThreeBody/SpatialWeightCriterion.lean#L40) for the cube-root coefficient, a test at any one scaled deadline, and [an atomless fourth-root example](ThreeBody/SpatialWeightFourth.lean#L46).
 * **Lean proof and program runs.** [Predict or choose the final rotation](docs/Spin.md) and [allow for rounding](ThreeBody/SpaceFlyoutShiftAllow.lean#L48). The [independent calculation](checks/wave/README.md#independent-calculation) agreed with all 794 intervals, including a case where the two answers are distinct yet too uncertain for the rounding guarantee.
 * **Lean proof and program runs.** The [safe interval calculation](docs/Aiming.md#a-calculator-for-safe-intervals) gives a whole range of launch velocities. [The 29 output rows](checks/shooting/README.md#safe-intervals) rely on the runtime.
 * **Lean checked.** [Which launches produce a collision?](docs/Collisions.md) For one fixed geometry, the [classification](ThreeBody/SpatialTuneResults.lean#L28) covers every pass at fixed speed or fixed energy in the stated ranges. The collision velocities [approach the tuned velocity at an inverse-square rate](ThreeBody/SpatialTuneWindow.lean#L51). There is a [deadline for a possible collision](ThreeBody/SpatialTuneHorizon.lean#L30) and a [distance bound for the entire future](ThreeBody/SpatialTuneClosest.lean#L56).

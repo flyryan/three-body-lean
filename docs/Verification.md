@@ -299,6 +299,8 @@ For [the wait for a close approach](Waiting.md#check-the-proof), compare the [pa
 
 For [the finite forecast](Boxes.md), [build and replay the order-five proof](../checks/wavekernel/README.md). The [12 rejection tests](../ThreeBody/WaveFiveControls.lean) are kernel reductions too. Inspect the [physical deadline and pass numbers](../ThreeBody/SpaceFlyoutMomentsForecast.lean#L40), the [two robust sets of starting values](../ThreeBody/WaveFiveRobust.lean#L31) and [the permitted rounding rules](../ThreeBody/WaveFiveFinite.lean#L24).
 
+For [biased sampling](Sampling.md#check-the-proof), inspect [what local density means](../ThreeBody/SpatialWeightSampling.lean#L21), [the full equivalence](../ThreeBody/SpatialWeightUniform.lean#L50) and [the two ways of drawing the velocity in the counterexample](../ThreeBody/SpatialWeightExample.lean#L21).
+
 For [final rotation](Spin.md), compare [the physical specification](../ThreeBody/SpaceFlyoutShiftSpecification.lean#L41) with [the two directions of the calculation](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47). The error estimate [extends through collision launches](../ThreeBody/SpaceFlyoutShiftDensity.lean#L33). [Replay the proof or cross-check the output](../checks/wave/README.md) separately.
 
 To check [the collision classification](Collisions.md#reproduction), compare the [statements for every launch](../ThreeBody/SpatialTuneCatalog.lean#L29) with the [proof that all minima are counted](../ThreeBody/SpatialTunePasses.lean#L48) and the [bound across two clocks](../ThreeBody/SpatialTuneSecant.lean#L44). The [rational example](../ThreeBody/SpatialTuneExample.lean#L57) uses a separate estimate for the limiting velocity.

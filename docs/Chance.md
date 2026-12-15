@@ -48,6 +48,10 @@ Imagine drawing a short interval on the velocity axis around every collision set
 
 The separate intervals contribute about $`2c^{1/3}\rho^{2/3}`$. The overlapping part contributes about $`c^{1/3}\rho^{2/3}`$. Substituting the radius gives a total velocity length of about $`3(c/Q)^{1/3}R^{1/3}`$. Dividing by the length of the full launch interval, $`1/50`$, gives the factor 150.
 
+## Does the sampling rule matter?
+
+[Choosing some velocities more often](Sampling.md) can change the probability and the wait. Lean gives a necessary and sufficient condition under a local density assumption, and an example where a fourth root replaces the cube root even though exact collisions have probability zero.
+
 ## Is there a numerical guarantee at a fixed distance?
 
 Yes, for [a much narrower sampling interval](Boxes.md#the-chance-of-a-pass-within-a-fixed-distance). The kernel checks the bound at $`10^{-34}`$, including specified errors in both initial velocities. The change of interval matters when comparing the two probabilities.

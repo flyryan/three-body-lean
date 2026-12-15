@@ -47,6 +47,10 @@ F(z)=
 
 These limits give no error bars at a chosen finite distance. They do not give a deadline that works for every launch. The selection of successful launches also changes with $`R`$. The factor of two compares two populations. It does not predict a doubling of the wait for an individual orbit.
 
+## What if the draw is biased?
+
+With a positive local density near the limiting velocity, [one quarter of late successes are still waiting after doubling the deadline](Sampling.md#what-survives-even-when-the-test-fails), even when the full curve changes. The proof also gives [an exact test](Sampling.md#an-exact-test-for-less-regular-sampling) for when this entire waiting-time law survives.
+
 ## Why the curve bends
 
 A success on a particular pass selects a short interval of starting velocities around the [collision velocity](Spacing.md) for that pass. Early intervals are separate. [Each extra pass adds roughly the same length](../ThreeBody/SpatialWaitEarly.lean#L18). By the time neighboring intervals begin to overlap, about two thirds of the successes have already appeared.

@@ -124,3 +124,4 @@ public import ThreeBody.SpatialTubeResults
 public import ThreeBody.SpaceFlyoutStepsResult
 public import ThreeBody.SpatialWaitResults
 public import ThreeBody.WaveFiveResults
+public import ThreeBody.SpatialWeightResults

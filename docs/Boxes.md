@@ -42,16 +42,18 @@ Pick $`k`$ uniformly in the **right** interval. This interval is one trillionth 
 
 **[At least 0.07106% and less than 0.1%](../ThreeBody/WaveFiveResults.lean#L24) of the launches succeed.** This is a bound at the stated distance. The [cube root law](Chance.md) concerns a different, much wider sampling interval and a limit as the distance shrinks.
 
-The bound allows both inputs to be changed after the draw. The sideways velocity may shift by up to $`10^{-18}`$. The escape speed may shift by up to $`3\times10^{-17}`$ while staying in its stated interval. The [two rounding rules](../ThreeBody/WaveFiveFinite.lean#L24) can depend on the same draw. [Lean proves measurability](../ThreeBody/WaveFiveMeasurable.lean#L53) whenever both rules are measurable.
+The bound allows both inputs to be changed after the draw. The sideways velocity may shift by up to $`10^{-18}`$. A’s initial outward speed may shift by up to $`3\times10^{-17}`$ while staying in its stated interval. The [two rounding rules](../ThreeBody/WaveFiveFinite.lean#L24) can depend on the same draw. [Lean proves measurability](../ThreeBody/WaveFiveMeasurable.lean#L53) whenever both rules are measurable.
 
 With **unrounded** inputs, [removing every collision setting](../ThreeBody/WaveFiveResults.lean#L35) leaves the answer unchanged. A rounding rule could send a whole interval to a single collision velocity. The proof keeps that possibility in the rounded result.
 
 ### How the finite bound works
 
-1. The [21 or 22 collision velocities](../ThreeBody/SpaceFlyoutMomentsConsecutive.lean#L92) are at least $`4.571\times10^{-14}`$ apart. [Changing the escape speed](../ThreeBody/WaveFiveMotion.lean#L21) by $`\Delta p`$ moves any one of those velocities by at most $`|\Delta p|/384`$.
+1. The [21 or 22 collision velocities](../ThreeBody/SpaceFlyoutMomentsConsecutive.lean#L92) are at least $`4.571\times10^{-14}`$ apart. [Changing A’s initial outward speed](../ThreeBody/WaveFiveMotion.lean#L21) by $`\Delta p`$ moves any one of those velocities by at most $`|\Delta p|/384`$.
 2. Center [19 disjoint intervals](../ThreeBody/WaveFiveLengths.lean#L44) of radius $`1.87\times10^{-17}`$ on interior collision settings. All launches in them succeed, even with the full input errors. Their length is exactly 0.07106% of the original interval.
 3. Trim $`2.13\times10^{-17}`$ off each end and exclude that radius around at most 22 collision settings. [More than 99.9% remains](../ThreeBody/WaveFiveLengths.lean#L30). Each of those launches stays farther than $`10^{-34}`$ from contact throughout the future, even with both errors.
 4. The two margins follow from [the squared velocity error on each pass](../ThreeBody/SpatialTuneClosest.lean#L27). After rounding, the inner intervals leave at most $`1.98\times10^{-17}`$ of error from a collision velocity. Outside the exclusions, every error is at least $`2.02\times10^{-17}`$. [The formal proof](../ThreeBody/WaveFiveMargins.lean) applies these bounds to the actual minimum.
+
+For the wider launch interval and a shrinking target, [biased sampling](Sampling.md) can change even the exponent of the probability law. The finite calculation above uses a uniform nominal draw on the right interval.
 
 ## How the date is predicted
 
