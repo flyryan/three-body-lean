@@ -50,6 +50,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Biased sampling](Sampling.md) covers [the exact criterion](../ThreeBody/SpatialWeightCriterion.lean#L40), [agreement for all conditional events](../ThreeBody/SpatialWeightUniform.lean#L50), [the fourth-root example](../ThreeBody/SpatialWeightFourth.lean#L46) and [all 86 proofs](AuditSampling.md).
 
+[The timing forecast](Windows.md) connects [the short-window estimate](../ThreeBody/SpatialProfileUniform.lean#L26) to [actual closest times](../ThreeBody/SpatialProfileClosest.lean#L38) and [the √3 ratio](../ThreeBody/SpatialProfileQuarter.lean#L28). [All 72 proofs](AuditWindows.md) lead to [the two launch families](../ThreeBody/SpatialProfileResults.lean#L23).
+
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
 
 [Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
@@ -757,7 +759,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 13021 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 13093 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -834,3 +836,4 @@ These 13021 declarations are grouped by their role in the proofs. The [verificat
 * [The time and pass count for a rare close approach](AuditWaiting.md)
 * [The order-five calculation, the closest pass and a finite probability bound](AuditBoxes.md)
 * [Bias in the launch distribution](AuditSampling.md)
+* [First and last visits below a fraction of the late gap](AuditWindows.md)

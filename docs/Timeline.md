@@ -149,6 +149,8 @@ I can now point to [a numerical prediction nearly 20,000 passes ahead](Boxes.md)
 
 The [sampling theorem](Sampling.md) explains which changes to the way velocities are picked preserve the waiting-time law. A second sampling rule makes almost every successful launch succeed on the first pass as the target shrinks. Exact collisions still have probability zero.
 
+I can also ask [when unusually close visits begin and end](Windows.md) for one launch at a time. At a quarter of the eventual closest-pass distance, the last visit time divided by the first tends to √3.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -182,3 +184,4 @@ The [sampling theorem](Sampling.md) explains which changes to the way velocities
 * [All closest passes and the best clearance between collisions](https://github.com/flyryan/three-body-lean/tree/28cdc8fd3513bb79c6ac94b29e7e6691f28afddc)
 * [The wait until a rare close approach](https://github.com/flyryan/three-body-lean/tree/4d65a19838220ebca8148f3dbeb2e666dd2a5f22)
 * [Checking the launch, the collision count and a finite probability bound in the kernel](https://github.com/flyryan/three-body-lean/tree/6dfb09e97da43050c5602a24393f19eee00e86fa)
+* [The effect of bias in choosing a velocity](https://github.com/flyryan/three-body-lean/tree/ad0e449c0d7f7fc512eb90b75f60eb07caddf4cd)

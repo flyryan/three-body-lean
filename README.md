@@ -1,6 +1,22 @@
 # The three-body problem
 
-[Four questions from the literature](docs/Questions.md) · [Lean proofs](#main-results-verified-in-lean) · [All findings](#all-findings) · [Research drafts](#research-drafts) · [What remains open](#how-close-are-we-to-a-general-solution) · [Run the checks](#how-to-check-the-proofs) · [Timeline](#timeline)
+**Give three point masses their starting positions and velocities. Can we predict what happens next?** For Newtonian gravity with distinct starting positions and a specified rule for two-body collisions, we can calculate the positions to any requested accuracy at any time before a possible triple collision. We still lack a general test for whether all three will collide, and some guaranteed calculations would take far too long to run.
+
+I work in AI and use this problem to [test successive models](#why-im-sharing-this). I’m looking for mathematicians to check the physics behind the formal statements and tell me which results are already known.
+
+[What remains open](#how-close-are-we-to-a-general-solution) · [All findings](#all-findings) · [Check the proofs](#how-to-check-the-proofs) · [Research drafts](#research-drafts) · [Timeline](#timeline)
+
+## Key findings
+
+* **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
+* **Four questions from the literature.** [Compare each question with its Lean statement](docs/Questions.md). They concern first alignments, nearly symmetric triangles, the middle body in a lineup and the least action of a straight expansion. The [Euler criterion](docs/Euler.md) has a short proof that works for unequal masses.
+* **Near misses and exact collisions.** In [one family](docs/Collisions.md), two bodies pass closer and closer forever without touching. Change one velocity slightly and they can collide on a pass of your choice. We can [predict the timing](docs/Windows.md) and [bound the closest approach nearly 20,000 passes in advance](docs/Boxes.md).
+* **A general rule for following the motion.** [The proof in three dimensions](docs/Spatial.md) specifies how to continue through a two-body collision. A [convergent series](docs/Series.md) gives positions up to a possible triple collision. [Try the solver](checks/README.md#forecasting-from-positions-and-velocities).
+
+[Main results verified in Lean](#main-results-verified-in-lean) · [Questions for independent review](#questions-for-independent-review)
+
+<details>
+<summary><strong>Examples in plain language</strong></summary>
 
 **How far can we follow three bodies under gravity?** Give three point masses any distinct starting positions and any velocities in space. [Lean proves there is a unique longest motion](docs/Spatial.md) under explicit rules for two-body collisions. It includes the instant of contact. If the motion ends in finite time, all three bodies meet. With nonzero angular momentum it lasts forever, in both directions.
 
@@ -50,11 +66,32 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 13021 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 13093 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+
+</details>
+
+## How close are we to a general solution?
+
+[Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. The [executable calculation](docs/Cartesian.md) now starts from the physical inputs. Three questions remain central.
+
+1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. At zero or positive energy [a search can confirm every case with a complete future](docs/Future.md). It may run forever when a triple collision actually occurs. We still need a general way to recognize those collisions. Negative energy also allows much longer histories. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) explores how the answer varies with energy.
+2. **How much work will a reliable forecast take?** With nonzero angular momentum, we can bound the number of terms for [one time](docs/Plan.md) or [an entire time window](docs/Reuse.md). Those bounds can be astronomically large. We know the [27-visit calculation](docs/LongRun.md) took 1,888 steps because we ran it. The [cost estimate for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. We still need a practical way to predict the work from the starting data alone.
+3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
+
+We can [recognize escape with a bounded pair](docs/Bounded.md) and [classify the periodic motion the pair approaches](docs/Radial.md), even through repeated collisions. A finite unsuccessful search leaves open whether the departing body will return. For pairs that get arbitrarily close, [the limiting directions](docs/Torque.md) can rule out late collisions in many cases. Deciding exact contact from arbitrary starting data remains open for explicit fractions. For [one way of specifying a speed by a program](docs/Names.md), a general decision method is impossible.
+
+The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
+
+The [research map](docs/ResearchMap.md) explains the difference between predicting positions, counting encounters and deciding whether a collision occurs.
 
 ## Main results verified in Lean
 
 Lean is a program that checks each step of a mathematical proof against its definitions and assumptions. Whether those definitions capture the intended physics and whether the results are new are questions for [independent review](#questions-for-independent-review).
+
+Expand a topic to see the claims, assumptions and links to the proofs.
+
+<details>
+<summary><strong>Triple collapse and the first lineup · Questions 1–5</strong></summary>
 
 ### 1. How many launches lead directly to collapse?
 
@@ -137,6 +174,11 @@ The two energy-only formulas [agree exactly for equal masses](ThreeBody/TimeComp
 
 At **any energy**, two rates calculated from a triangle’s positions and velocities can [warn of a lineup](docs/MovingLineup.md#a-warning-that-can-be-checked-before-a-collision). Every finite first lineup triggers the warning before it happens. The [time](ThreeBody/ImpactTime.lean#L38) and [positions](ThreeBody/ImpactContinuity.lean#L26) at that lineup change continuously as the starting data vary within the zero-angular-momentum condition.
 
+</details>
+
+<details>
+<summary><strong>Expansion, least action and symmetry · Questions 6–8</strong></summary>
+
 ### 6. What if the bodies start together and fly apart?
 
 **Lean checked** · [First alignment](docs/FirstAlignment.md) · [Existence proof](docs/Existence.md) · [Physical statement](ThreeBody/PhysicalAlignment.lean#L23)
@@ -168,6 +210,11 @@ Pick any tolerance, however small. Three equal masses can stay that close to an 
 **The starting conditions have room to vary.** Keep the energy and zero angular momentum fixed. A [whole neighborhood of starts](ThreeBody/EscapeFamily.lean#L37) works in the center-of-mass frame. The starting triangles cover [an open patch on the shape sphere](ThreeBody/EscapeFamily.lean#L22). One positive lower bound on the distance between any two bodies holds throughout the neighborhood for all time.
 
 This answers [Moeckel and Montgomery’s Question 3](docs/References.md#almost-isosceles-motion) as written. One body comes from far away, passes close to the other two, then escapes again. On both ends, the pair takes up less and less of the picture. The proof also covers the close pass. **The case where all three stay in a bounded region remains open here.**
+
+</details>
+
+<details>
+<summary><strong>Calculating positions and checking close passes · Questions 9–15</strong></summary>
 
 ### 9. What happens when two bodies collide?
 
@@ -263,6 +310,11 @@ If the other inputs stay fixed, [any two exact readings](docs/Secants.md) unique
 
 An [adaptive calculation](docs/Refine.md) distinguished launches whose multipliers differ by about $`8\times10^{-28}`$. The first estimates overlapped. After two more calculations, the possible ranges were disjoint even with six measurements replaced by arbitrary numbers. The other eight measurements were unusually precise, each within $`2^{-168}`$.
 
+</details>
+
+<details>
+<summary><strong>Escape and the motion of the remaining pair · Questions 16–23</strong></summary>
+
 ### 16. Can a finite calculation establish permanent escape?
 
 **Lean checked two exact right triangles and small changes to all 18 starting coordinates.** In [Burrau’s triangle](docs/Burrau.md), the [1967 numerical solution](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
@@ -321,6 +373,11 @@ The [proof](ThreeBody/SpatialEscapeMinimum.lean#L89) finds the best distance cut
 
 **At negative energy, a big enough change in the longest distance proves that somebody escapes.** The longest side can belong to different pairs at the two times. In [one checked example](docs/Bounded.md#two-measurements-without-naming-the-escaping-body), an initial diameter of at most 25 and a later diameter of at least 47 within 33 time units suffice, given bounds on the masses, energy and gravity. A reading of 46 leaves the test inconclusive.
 
+</details>
+
+<details>
+<summary><strong>Collisions, near misses and changes in speed · Questions 24–28</strong></summary>
+
 ### 24. Can we predict each close pass if the distances shrink toward zero?
 
 **Yes, for an escaping body with a bounded pair whose relative angular momentum tends to zero.** [Every sufficiently late cycle](docs/Radial.md#when-the-limiting-motion-is-a-line) has exactly one closest approach and one farthest point. A fixed schedule predicts when both happen. Doubling the time divides the bound on the timing error by four and the upper bound on the closest distance by sixteen. The closest distance may be zero.
@@ -350,6 +407,11 @@ We can also [choose the starting separation](docs/GapScale.md) of the pair if it
 For [both right triangles](Orbits.lean#L47) the speeds keep changing within finite bounds. For the [shrinking near misses](ThreeBody/SpatialPassageExample.lean#L56), all three speeds exceed any chosen bound together, infinitely often. In both situations the two long distances divided by time approach the same positive number. This distinction [matters when reading a summary of the classical classification](docs/Speeds.md#comparison-with-the-literature).
 
 There is a second effect if we track **only the distances**. In every sufficiently late interval of one limiting period, [A gets closer to one companion while moving away from the other](Orbits.lean#L66). At another time both distances grow. The same companion sees A approach in every such interval, at more than 8 distance units per unit time for Burrau and more than 22 in the second triangle. [Lean checks the local highs and lows of that distance](docs/Reversals.md#what-the-observer-measures).
+
+</details>
+
+<details>
+<summary><strong>Choosing launch velocities and measuring their effect · Questions 29–33</strong></summary>
 
 ### 29. Can we calculate the launch that produces those near misses?
 
@@ -385,6 +447,11 @@ Let the pair start at rest and send the distant body outward. It pulls a little 
 
 For a gap of $`10^{-24}`$ times the initial distance, [a program run](docs/Spin.md#an-example-with-room-to-round) found two small intervals of launch velocities. The width test gives an error of at most 1.1% throughout either interval. The lower one also keeps the pair apart forever. Lean proves the accuracy test. The printed intervals rely on the runtime.
 
+</details>
+
+<details>
+<summary><strong>Probability, closest passes and waiting times · Questions 34–39</strong></summary>
+
 ### 34. How often does the pair get very close?
 
 Choose the sideways velocity uniformly between −0.01 and 0.01. [The chance of a visit within a small distance](docs/Chance.md#the-cube-root-law) is approximately proportional to the cube root of that distance. Lean proves the exact limiting ratio. The calculation counts each starting velocity once, regardless of the number of visits.
@@ -415,6 +482,57 @@ With a continuous probability density positive at the limiting velocity, the [ch
 
 [A counterexample](docs/Sampling.md#a-counterexample-where-collisions-have-probability-zero) assigns zero probability to every individual velocity. It still changes the distance dependence from a cube root to a fourth root. Almost every success then happens on the first pass as the target shrinks. Among the remaining late successes, [doubling a late deadline leaves one quarter still to come](docs/Sampling.md#what-survives-even-when-the-test-fails).
 
+### 39. When will the pair make its closest passes?
+
+[Every closest time](docs/Windows.md#predicting-the-times) grows like the inverse square root of the launch error as the velocity approaches the limiting value from above. Reduce the error by a factor of four and the wait roughly doubles. A [ten-unit observation window](docs/Windows.md#why-a-short-observation-works) gives a prediction even without knowing exactly where the pair is in its orbit.
+
+Measure the [first and last times](ThreeBody/SpatialProfileQuarter.lean#L28) the separation is at most a quarter of the distance that the closest passes approach in the long run. Their ratio, last divided by first, tends to **√3**. The proof includes velocities that lead to an actual collision. [See the curve and its limits](docs/Windows.md).
+
+</details>
+
+## How to check the proofs
+
+With Git and [elan](https://github.com/leanprover/elan) installed, run
+
+```sh
+git clone https://github.com/flyryan/three-body-lean.git
+cd three-body-lean
+./verify.sh
+```
+
+The [verification script](verify.sh) builds the library and replays all **2592 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **13093 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+
+**The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
+
+For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
+
+To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
+
+```sh
+lake env lean --run RunLaunch.lean
+```
+
+To [run the rational position search](checks/README.md#checking-a-rational-forecast), generate four tables in Python and pass them to [RunSeries.lean](RunSeries.lean). The [calculation guide](checks/README.md) also lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
+
+## Why I'm sharing this
+
+I'm Ryan ([`@flyryan`](https://github.com/flyryan)). My expertise is in AI. I'm not a mathematician, and the celestial mechanics in this project is well outside my depth.
+
+I've been using the three-body problem as an informal benchmark. When a new model comes out, I give it the work so far, ask it to find mistakes, and see whether it can get any further. I keep coming back to the same problem because the next model has to deal with the claims the last one left behind.
+
+My experience with AI has given me a pretty good sense of when a model is bluffing. It hasn't given me the expertise to referee a proof in celestial mechanics. That's why I asked for a version that other people could run through a proof checker.
+
+The Euler criterion is the first result from that experiment that I felt was worth putting in front of the wider mathematical community. There was a specific question in the literature, a short argument I could point people to, and a way for someone else to inspect exactly what the computer checked. If there's a mistake in how we've translated the physics into mathematics, or a paper that already settles this, I'd like to know.
+
+## Timeline
+
+* **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
+* **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
+* **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), [a series for that motion](docs/Series.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times. I used [two right triangles](docs/RightTriangle.md) to study escape and compared the results with the [September report](docs/Escape.md#comparison-with-lemma-6). I then checked [when a single observation can confirm escape](docs/Detection.md). I turned that test into [a search from the starting data](docs/Detector.md). I checked [which periodic orbit the pair approaches](docs/Kepler.md) and [how to confirm escape when the pair keeps colliding](docs/Ejection.md). I tested [escape at all three energy signs](docs/Bounded.md) and checked an example where [the closest pair splits up](docs/Work.md). I compared [three ways to measure escape](docs/Speeds.md#three-measurements) and checked how much the speeds can vary for both triangles.
+
+I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -438,44 +556,6 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 * **[How many launches lead to collapse?](docs/NegativeEnergy.md)** For some triangles, two possible arrival times appear to merge into one as energy decreases. Lean rules out direct collapse below the minimum. The draft studies whether the two branches meet only once. The [calculation for masses 8, 9 and 10](checks/README.md#negative-energy) finds two distinct times even when the triangle starts by shrinking in both cases.
 * **[How far ahead can we predict?](docs/Prediction.md)** One proposed method crosses many revolutions of a tight pair in one calculation. In two [reproducible examples](checks/README.md#counting-distant-encounters), it counts 699,970,842,190 approaches of that pair without listing each one. Both require a very distant third body.
 * **[Can one measurement reveal the whole motion?](docs/SizeRecords.md)** The drafts ask how much we can recover from a record of how spread out the bodies are. In a [two-body collision example](checks/README.md#recovering-motion-from-size), two histories agree through degree 19 of the expansion and first differ at degree 20.
-
-## How close are we to a general solution?
-
-[Sundman gave a convergent series in 1912](docs/ResearchMap.md#what-already-existed) for nonzero angular momentum. [Heggie treated collisions of any pair](docs/References.md#continuing-through-two-body-collisions) in one system of equations. The [formal proof here](docs/Spatial.md) covers arbitrary angular momentum up to a possible triple collision. The [series theorem](docs/Series.md) gives positions to any requested accuracy throughout that flight, including at a two-body collision. The [executable calculation](docs/Cartesian.md) now starts from the physical inputs. Three questions remain central.
-
-1. **Will all three bodies meet?** A [first lineup](docs/MovingLineup.md) can be a harmless crossing, a collision of two bodies or a meeting of all three. At zero or positive energy [a search can confirm every case with a complete future](docs/Future.md). It may run forever when a triple collision actually occurs. We still need a general way to recognize those collisions. Negative energy also allows much longer histories. The [energy diagram](docs/CollisionCounts.md#what-about-a-different-triangle) explores how the answer varies with energy.
-2. **How much work will a reliable forecast take?** With nonzero angular momentum, we can bound the number of terms for [one time](docs/Plan.md) or [an entire time window](docs/Reuse.md). Those bounds can be astronomically large. We know the [27-visit calculation](docs/LongRun.md) took 1,888 steps because we ran it. The [cost estimate for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. We still need a practical way to predict the work from the starting data alone.
-3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
-
-We can [recognize escape with a bounded pair](docs/Bounded.md) and [classify the periodic motion the pair approaches](docs/Radial.md), even through repeated collisions. A finite unsuccessful search leaves open whether the departing body will return. For pairs that get arbitrarily close, [the limiting directions](docs/Torque.md) can rule out late collisions in many cases. Deciding exact contact from arbitrary starting data remains open for explicit fractions. For [one way of specifying a speed by a program](docs/Names.md), a general decision method is impossible.
-
-The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
-
-The [research map](docs/ResearchMap.md) explains the difference between predicting positions, counting encounters and deciding whether a collision occurs.
-
-## How to check the proofs
-
-With Git and [elan](https://github.com/leanprover/elan) installed, run
-
-```sh
-git clone https://github.com/flyryan/three-body-lean.git
-cd three-body-lean
-./verify.sh
-```
-
-The [verification script](verify.sh) builds the library and replays all **2560 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **13021 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
-
-**The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
-
-For two examples that include the numerical calculation in the proof, start with [a forecast at time 0.1 and a separate two-encounter flight](docs/KernelRuns.md). Lean checks the supplied fractions and the conclusions about the motion. Neither example requires an external trajectory file.
-
-To [test a launch or count the possible velocities](docs/ExactLaunch.md), run the examples after the build.
-
-```sh
-lake env lean --run RunLaunch.lean
-```
-
-To [run the rational position search](checks/README.md#checking-a-rational-forecast), generate four tables in Python and pass them to [RunSeries.lean](RunSeries.lean). The [calculation guide](checks/README.md) also lists the separate numerical checks. You can [run the solver](checks/README.md#predicting-positions), [check the collapse threshold](checks/README.md#the-collapse-threshold) or [test a connecting orbit in two coordinate systems](checks/README.md#orbits-and-lineups).
 
 ## All findings
 
@@ -508,6 +588,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** Among launches that ever reach a tiny target, the [first visit](docs/Waiting.md) follows the same [limiting law for elapsed time and pass count](ThreeBody/SpatialWaitRecord.lean#L28).
 * **Lean checked, including the numbers.** [The closest pass, its date and the number of launch velocities that collide](docs/Boxes.md) in a narrow speed interval. The [finite probability bound](ThreeBody/WaveFiveResults.lean#L24) includes errors in both velocities. [Reproduce the calculation](checks/wavekernel/README.md).
 * **Lean checked.** [Biased velocity selection](docs/Sampling.md) gives a [necessary and sufficient condition](ThreeBody/SpatialWeightCriterion.lean#L40) for the cube-root coefficient, a test at any one scaled deadline, and [an atomless fourth-root example](ThreeBody/SpatialWeightFourth.lean#L46).
+* **Lean checked.** [Timing unusually close visits](docs/Windows.md) covers [short observation windows](ThreeBody/SpatialProfileUniform.lean#L26), [every deepest approach](ThreeBody/SpatialProfileVisit.lean#L26) and the [first and last visits](ThreeBody/SpatialProfilePhysical.lean#L23) below any fixed fraction of that launch’s eventual closest-pass distance.
 * **Lean proof and program runs.** [Predict or choose the final rotation](docs/Spin.md) and [allow for rounding](ThreeBody/SpaceFlyoutShiftAllow.lean#L48). The [independent calculation](checks/wave/README.md#independent-calculation) agreed with all 794 intervals, including a case where the two answers are distinct yet too uncertain for the rounding guarantee.
 * **Lean proof and program runs.** The [safe interval calculation](docs/Aiming.md#a-calculator-for-safe-intervals) gives a whole range of launch velocities. [The 29 output rows](checks/shooting/README.md#safe-intervals) rely on the runtime.
 * **Lean checked.** [Which launches produce a collision?](docs/Collisions.md) For one fixed geometry, the [classification](ThreeBody/SpatialTuneResults.lean#L28) covers every pass at fixed speed or fixed energy in the stated ranges. The collision velocities [approach the tuned velocity at an inverse-square rate](ThreeBody/SpatialTuneWindow.lean#L51). There is a [deadline for a possible collision](ThreeBody/SpatialTuneHorizon.lean#L30) and a [distance bound for the entire future](ThreeBody/SpatialTuneClosest.lean#L56).
@@ -856,25 +937,6 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 [Exact input and decision problems](docs/drafts/README.md#earlier-lineups-and-exact-decisions)
 
 </details>
-
-## Why I'm sharing this
-
-I'm Ryan ([`@flyryan`](https://github.com/flyryan)). My expertise is in AI. I'm not a mathematician, and the celestial mechanics in this project is well outside my depth.
-
-I've been using the three-body problem as an informal benchmark. When a new model comes out, I give it the work so far, ask it to find mistakes, and see whether it can get any further. I keep coming back to the same problem because the next model has to deal with the claims the last one left behind.
-
-My experience with AI has given me a pretty good sense of when a model is bluffing. It hasn't given me the expertise to referee a proof in celestial mechanics. That's why I asked for a version that other people could run through a proof checker.
-
-The Euler criterion is the first result from that experiment that I felt was worth putting in front of the wider mathematical community. There was a specific question in the literature, a short argument I could point people to, and a way for someone else to inspect exactly what the computer checked. If there's a mistake in how we've translated the physics into mathematics, or a paper that already settles this, I'd like to know.
-
-## Timeline
-
-* **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
-* **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
-* **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
-* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), [a series for that motion](docs/Series.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times. I used [two right triangles](docs/RightTriangle.md) to study escape and compared the results with the [September report](docs/Escape.md#comparison-with-lemma-6). I then checked [when a single observation can confirm escape](docs/Detection.md). I turned that test into [a search from the starting data](docs/Detector.md). I checked [which periodic orbit the pair approaches](docs/Kepler.md) and [how to confirm escape when the pair keeps colliding](docs/Ejection.md). I tested [escape at all three energy signs](docs/Bounded.md) and checked an example where [the closest pair splits up](docs/Work.md). I compared [three ways to measure escape](docs/Speeds.md#three-measurements) and checked how much the speeds can vary for both triangles.
-
-I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
 ## Questions for independent review
 

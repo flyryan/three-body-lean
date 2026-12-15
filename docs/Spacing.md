@@ -69,6 +69,10 @@ Two small errors in the estimates for $`k_n`$ and $`k_{n+1}`$ could exceed the e
 
 The argument uses the stated continuation through a binary collision. A first collision or the absence of one can be read before any choice about what happens afterward.
 
+## When is the closest pass?
+
+[The timing formula](Windows.md#predicting-the-times) uses the same offset constant and the period of the limiting orbit. It works even when two passes tie for closest.
+
 ## How often do close approaches occur?
 
 If the velocity is chosen uniformly, [the spacing gives a probability](Chance.md) for the pair to pass within a chosen distance at some finite time. This question counts a launch once even if the pair returns many times.

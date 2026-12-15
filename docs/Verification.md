@@ -301,6 +301,8 @@ For [the finite forecast](Boxes.md), [build and replay the order-five proof](../
 
 For [biased sampling](Sampling.md#check-the-proof), inspect [what local density means](../ThreeBody/SpatialWeightSampling.lean#L21), [the full equivalence](../ThreeBody/SpatialWeightUniform.lean#L50) and [the two ways of drawing the velocity in the counterexample](../ThreeBody/SpatialWeightExample.lean#L21).
 
+For [first and last visits](Windows.md#check-the-proof), inspect [how the distance threshold is defined](../ThreeBody/SpatialProfileTarget.lean#L22), the [physical visit set](../ThreeBody/SpatialProfileVisits.lean#L21) and the [√3 example](../ThreeBody/SpatialProfileQuarter.lean#L28).
+
 For [final rotation](Spin.md), compare [the physical specification](../ThreeBody/SpaceFlyoutShiftSpecification.lean#L41) with [the two directions of the calculation](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47). The error estimate [extends through collision launches](../ThreeBody/SpaceFlyoutShiftDensity.lean#L33). [Replay the proof or cross-check the output](../checks/wave/README.md) separately.
 
 To check [the collision classification](Collisions.md#reproduction), compare the [statements for every launch](../ThreeBody/SpatialTuneCatalog.lean#L29) with the [proof that all minima are counted](../ThreeBody/SpatialTunePasses.lean#L48) and the [bound across two clocks](../ThreeBody/SpatialTuneSecant.lean#L44). The [rational example](../ThreeBody/SpatialTuneExample.lean#L57) uses a separate estimate for the limiting velocity.

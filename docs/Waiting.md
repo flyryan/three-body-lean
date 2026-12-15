@@ -47,6 +47,8 @@ F(z)=
 
 These limits give no error bars at a chosen finite distance. They do not give a deadline that works for every launch. The selection of successful launches also changes with $`R`$. The factor of two compares two populations. It does not predict a doubling of the wait for an individual orbit.
 
+For a single launch, [the first and last visits within a fraction of its eventual closest-pass distance](Windows.md) answer a different question. The threshold there depends on the velocity chosen.
+
 ## What if the draw is biased?
 
 With a positive local density near the limiting velocity, [one quarter of late successes are still waiting after doubling the deadline](Sampling.md#what-survives-even-when-the-test-fails), even when the full curve changes. The proof also gives [an exact test](Sampling.md#an-exact-test-for-less-regular-sampling) for when this entire waiting-time law survives.

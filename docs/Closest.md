@@ -51,6 +51,8 @@ The [spacing law](Spacing.md) explains why the available room shrinks so rapidly
 
 For [a narrow interval of velocities](Boxes.md), Lean puts every closest pass between times 30,729 and 30,978 and checks the numerical bounds in the kernel.
 
+As the launch approaches the limiting velocity from above, [every time of closest approach follows the same timing law](Windows.md). This includes both tied passes.
+
 ## Check the proof
 
 After [setting up Lean](Verification.md), run

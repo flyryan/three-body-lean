@@ -55,6 +55,8 @@ With **unrounded** inputs, [removing every collision setting](../ThreeBody/WaveF
 
 For the wider launch interval and a shrinking target, [biased sampling](Sampling.md) can change even the exponent of the probability law. The finite calculation above uses a uniform nominal draw on the right interval.
 
+The [limiting timing law](Windows.md) explains why the wait grows as the sideways velocity approaches the critical value from above. The bounds in this note hold at the specified inputs and include numerical error.
+
 ## How the date is predicted
 
 On each pass, record the signed relative angular momentum of B and C. Let $`J_n`$ be its value at time $`t_n`$ and $`J_{\infty}`$ its limit. [The torque estimate](../ThreeBody/SpaceFlyoutMomentsScaled.lean#L76) gives
