@@ -10,6 +10,8 @@ If the lower distance bound is absent, the [full classification](Radial.md) incl
 
 [Lean proves this for both right triangles](../Orbits.lean), including all the starting positions and velocities in their verified ranges. Each launch can have its own limiting orbit and its own error constants. The proof establishes existence and uniqueness. Calculating a certified numerical phase and error constant for a particular launch is a separate task.
 
+The [relative speeds](Speeds.md) of all three pairs keep changing. Every sufficiently late interval of one limiting period contains all the speeds from 4 to 19 for each pair in the first triangle and 5 to 50 in the second.
+
 ## When the result applies
 
 Call the escaping body A and the pair B and C. Start at three distinct points with any velocities and any positive masses and gravitational constant. Use the [maximal motion](Spatial.md) with its stated rule for binary collisions. The following descriptions are [equivalent](../ThreeBody/SpatialKeplerRecognition.lean#L58).
@@ -108,9 +110,9 @@ lake env leanchecker --fresh ThreeBody.SpatialKeplerRecognition
 This includes [a direct example](../ThreeBody/SpatialKeplerRecognition.lean#L74). To check the two right triangles as well, first complete the [3–4–5](Kernel.md#reproduction) and [36–77–85](RightTriangle.md#reproduction) builds. Use a new output directory.
 
 ```sh
-lake build ThreeBody.SpaceFlyoutDelay ThreeBody.SpaceFlyoutInstant
+lake build ThreeBody.SpatialPassageFirst ThreeBody.SpatialPassageSecond
 lake env .local/proof-env/bin/python -B checks/series/observations.py --orbits .local/burrau-proof .local/right-proof .local/orbits
 lake env sh -c 'LEAN_PATH="$PWD/.local/orbits:$PWD/.local/burrau-proof:$PWD/.local/right-proof:$LEAN_PATH" leanchecker --verbose --fresh Orbits'
 ```
 
-The [driver](../checks/series/observations.py) checks and replays [four observation statements](../Observations.lean) and [four orbit statements](../Orbits.lean), including the two families of perturbed launches. The last command replays the combined result and its dependencies in a fresh kernel.
+The [driver](../checks/series/observations.py) checks and replays [four observation statements](../Observations.lean) and [eight orbit and speed statements](../Orbits.lean). These include the two families of perturbed launches. The last command replays the combined result and its dependencies in a fresh kernel.

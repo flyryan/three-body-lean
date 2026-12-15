@@ -37,6 +37,14 @@ For the [arbitrary-mass families](Integrals.md), compare the spatial existence a
 
 For [escape with subsequent binary contacts](Ejection.md), compare [Hietarinta and Mikkola on one-dimensional motion](https://arxiv.org/pdf/chao-dyn/9304001#page=11). The exponent $`2/3`$ already occurs in [Marchal and Saari’s 1976 theorem](https://doi.org/10.1016/0022-0396(76)90101-7), [restated as theorem 1.3 here](https://link.springer.com/content/pdf/10.1007/s00222-024-01289-7.pdf#page=3). Our [interval bound](Ejection.md#a-check-using-positions-at-two-times) concerns a specified body at negative energy, includes binary collisions and gives an explicit coefficient and shift.
 
+## Relative speeds and final motions
+
+[Chazy, 1922, p. 83](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=56) describes the growth of the three distances. [Alekseev, 1981, p. 183](https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&paperid=3000&what=fullteng#page=3) explicitly takes the ratios of distances to time. The [two right triangles](Speeds.md#two-checked-examples) meet the classical hyperbolic–elliptic description.
+
+For a different formulation see Theorem 1.1 of Guardia, Lamas and Seara, [arXiv version, p. 2](https://arxiv.org/pdf/2407.17343v1#page=2) and [author-hosted version, p. 3](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3). The [comparison](Speeds.md#comparison-with-the-literature) concerns the instantaneous speeds of the stated interbody vectors. The [article](https://doi.org/10.1007/s00220-025-05283-9) studies the planar circular restricted problem. Its main results are separate from the introductory classification.
+
+For the classical circle traced by a Kepler velocity vector, see [Gibbons on Hamilton’s hodograph](https://arxiv.org/pdf/1509.01286#page=3). The [single-speed test](Speeds.md#the-velocity-calculation) expresses the geometry of that circle in terms of the asymptotic orbit.
+
 ## Euler’s straight-line action problem
 
 Rick Moeckel, Richard Montgomery and Héctor Sánchez Morgado, [*Free time minimizers for the planar three-body problem*](https://arxiv.org/abs/1705.00723). See [page 2](https://arxiv.org/pdf/1705.00723#page=2) for the question about Euler parabolic homotheties and [page 3](https://arxiv.org/pdf/1705.00723#page=3) for the spiraling condition. The authors' results on the spiraling side and the relation to second variation are important context. The aim here is to check the global comparison for finite segments against arbitrary admissible competitors, as well as the converse.

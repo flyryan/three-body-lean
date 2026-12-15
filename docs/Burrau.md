@@ -108,6 +108,8 @@ The [pair’s angular momentum component](../ThreeBody/SpatialBurrauTurnLimit.le
 
 From mass 4, the path of mass 5 [approaches a fixed ellipse](Ellipse.md). Starting at any time after 72, a two-unit interval suffices for the pair to come close to every point of the ellipse, with an explicit error that tends to zero. [The additional verification](Kernel.md#the-escape-speed-and-two-unit-windows) covers the exact release and nearby starts that tilt the orbital plane.
 
+The relative speed of each pair [takes every value from 4 to 19](Speeds.md#two-checked-examples) in every sufficiently late interval of one limiting period. This includes the speed of mass 3 relative to mass 4, and separately its speed relative to mass 5. The escape speed above uses their center of mass.
+
 ## Reproduce the calculation
 
 ### Full kernel check

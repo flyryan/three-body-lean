@@ -30,6 +30,8 @@ Use Newtonian gravity with $`G=1`$. The triangle has a right angle at C. The len
 
 These bounds prove that A eventually leaves every bounded neighborhood of the other two. The pair’s separation stays bounded for all time.
 
+In every sufficiently late interval as long as one orbit of the limiting binary, each of the three relative speeds [takes every value from 5 to 50](Speeds.md#two-checked-examples). This holds throughout the spatial box. The [combined build](Kepler.md#reproduction) checks the speed statement after the escape proof.
+
 ## How the calculation ends
 
 * **Through time 67**, the [first and last boxes](../ThreeBody/SpaceFlyoutTriple.lean#L30) and every intermediate step are part of the proof. The [join rule](../ThreeBody/SpaceFlyoutTriple.lean) requires matching boxes. Error bounds cover the continuous motion between the endpoints.

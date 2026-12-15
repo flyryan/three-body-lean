@@ -14,7 +14,8 @@ In addition to the library, four separate builds have their own axiom reports.
 | Burrau’s triangle | [3,896 steps and eleven final declarations](../BurrauKernel.lean#L97), including [the planar result](../BurrauKernel.lean#L163) | [82 proof blocks](Kernel.md#reproduction) |
 | Burrau’s escape and ellipse estimates | [Two additional statements](../BurrauTiming.lean) using the same 82 blocks | [Check the stronger bounds](Kernel.md#the-escape-speed-and-two-unit-windows) |
 | When do six fixed comparisons detect escape? | [Four statements for the two triangles and nearby launches](../Observations.lean) | [Reuse both builds](Detection.md#check-the-observation-times) |
-| Which orbit do the remaining bodies approach? | [Four statements about timing and velocity](../Orbits.lean) | [Check both families](Kepler.md#reproduction) |
+| Which orbit do the remaining bodies approach? | [Four orbit statements](../Orbits.lean#L19) | [Check both families](Kepler.md#reproduction) |
+| What do observers on the three bodies measure? | [Four statements on speed intervals](../Orbits.lean#L47) | [Definitions and proof](Speeds.md) |
 
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
@@ -29,6 +30,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 [Infinitely many near misses](NearMisses.md) and [the angle test for collision avoidance](Torque.md) share an [audit](AuditTorque.md).
 
 [Prescribed energy and angular momentum](Integrals.md) and [two-sided estimates from the starting gap](GapScale.md) share an [audit](AuditIntegrals.md).
+
+[Which speeds have limits](Speeds.md#when-both-speeds-can-settle-down) and [which values recur](Speeds.md#two-checked-examples) share an [audit](AuditSpeeds.md).
 
 ## 1. Direct collapse
 
@@ -729,7 +732,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 10938 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 11105 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -792,3 +795,4 @@ These 10938 declarations are grouped by their role in the proofs. The [verificat
 * [Periodic limits, near misses and computability](AuditAxis.md)
 * [Collision-free escape with a sharp distance formula](AuditTorque.md)
 * [Near misses at prescribed energy and angular momentum](AuditIntegrals.md)
+* [Instantaneous speeds during escape](AuditSpeeds.md)

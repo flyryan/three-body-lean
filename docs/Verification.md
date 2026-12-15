@@ -46,7 +46,15 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-The library audit covers `ThreeBody/`. Additional builds verify the numerical proposals and final statements. [Burrau’s triangle](Kernel.md#reproduction) has 82 generated blocks and eleven [named results](../BurrauKernel.lean#L97). [Two further estimates](../BurrauTiming.lean) use those same blocks. The [36–77–85 triangle](RightTriangle.md#reproduction) has nine blocks and four [named results](../RightTriangle.lean). The [combined proof](../Observations.lean) has four named results for the six comparisons. [Four more statements](../Orbits.lean) use both builds to check convergence to periodic two-body motion. The library count excludes these 25 results and the generated steps.
+The library audit covers `ThreeBody/`. The following builds check 29 additional named results and the generated arithmetic.
+
+| Build | Named results | What it checks |
+| --- | ---: | --- |
+| [Burrau](Kernel.md#reproduction) | [11](../BurrauKernel.lean#L97) | The 82 blocks and the permanent escape proof |
+| [Burrau timing](Kernel.md#the-escape-speed-and-two-unit-windows) | [2](../BurrauTiming.lean) | Escape speed and windows of time on the limiting orbit |
+| [36–77–85](RightTriangle.md#reproduction) | [4](../RightTriangle.lean) | Nine blocks and the second permanent escape proof |
+| [Observations](../Observations.lean) | 4 | The six comparisons on both triangles |
+| [Orbits](Kepler.md#reproduction) | [8](../Orbits.lean) | Convergence to periodic motion and [repeated speed intervals](Speeds.md) for both exact releases and both spatial boxes |
 
 Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration. It also compares three lists, the public lemmas and theorems in `ThreeBody/`, the entries in `Audit.lean` and the [complete index](ProofIndex.md#complete-axiom-audit). A missing or duplicate entry fails the run.
 
@@ -278,6 +286,8 @@ For the [six comparisons](Detection.md), first read the definition of [the outco
 To check the [search from initial data](Detector.md), read [the statement for rational inputs](../ThreeBody/SpaceFlyoutRational.lean#L86) and [the proof for real inputs](../ThreeBody/SpaceFlyoutSearch.lean#L58). The [direct launch example](../ThreeBody/SpatialKeplerExample.lean#L55) is in the kernel. The other [demonstration runs](Detector.md#what-the-kernel-checks) use the Lean interpreter. Check the [extra inverse power of time](PairEnergy.md#where-the-extra-power-of-time-comes-from) in the energy estimate by differentiating the corrected energy.
 
 For the [limiting orbit](Kepler.md), start with [the exact conclusion](../ThreeBody/SpatialKeplerRecognition.lean#L41). In the proof, [the phase bound](../ThreeBody/SpatialKeplerPhase.lean#L51) fixes the point on the orbit. [Uniqueness](../ThreeBody/SpatialKeplerAsymptote.lean#L51) requires only agreement in position up to an error tending to zero.
+
+For the [speed intervals](Speeds.md#reproduction), check the definition of [relative speed](../ThreeBody/SpatialPassageSides.lean#L40) and the order of the quantifiers in [Sweep](../ThreeBody/SpatialPassageRecurrent.lean#L30). The low and high times work for all three pairs. Each intermediate value has its own time. [The joined build](Kepler.md#reproduction) includes both certified finite calculations.
 
 For the [search that permits collisions](Ejection.md), check [the negative-energy hypothesis](../ThreeBody/SpaceFlyoutFinder.lean#L122), [the surviving velocity at a collision](../ThreeBody/SpaceFlyoutSpectator.lean#L72) and [the criterion on the regularized variables](../ThreeBody/SpaceFlyoutContactRead.lean#L61). The example proves [existence of a collision in each window](../ThreeBody/SpaceFlyoutHitReports.lean#L51) without supplying its exact numerical time.
 

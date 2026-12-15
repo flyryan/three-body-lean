@@ -47,6 +47,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.clear_positive"] = ""
   smaller["Space.Newton.Radix.All3.map"] = ""
   smaller["Space.Newton.Radix.All3.pick"] = ""
+  smaller["Space.Tidal.Passage.Individual.another"] = ""
   smaller["Matching.glue"] = "Quot.sound"
   smaller["Space.Enclosures.Detect.pin_eq"] = "Quot.sound"
   smaller["Seven.Cube.separation"] = "propext"

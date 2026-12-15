@@ -1,9 +1,13 @@
 module
 
 public import ThreeBody.SpatialKeplerRecognition
+public import ThreeBody.SpatialPassageFirst
+public import ThreeBody.SpatialPassageSecond
 public import Observations
+import RightProof.Complete
+import BurrauKernel
 
-/-! # The limiting periodic motion for two checked right triangles -/
+/-! # The limiting binary and the individual speeds for two checked right triangles -/
 @[expose] public section
 open Set Filter Real
 open scoped Topology RealInnerProductSpace
@@ -35,5 +39,28 @@ theorem second_at_rest :
   obtain ⟨D,f,H,_,_,he⟩ := Detection.second_at_rest
   obtain ⟨ht,hh⟩ := he 162 le_rfl
   exact ⟨D,f,H,quantified H (hh.hyperbolic ht H)⟩
+
+/-- For every release in the 18-dimensional box, the two long distances
+have the same positive growth rate. In every sufficiently late interval of
+one limiting binary period, each of the three relative speeds takes every
+value between 4 and 19. See Passage.Measured and Passage.Sweep. -/
+theorem burrau_speeds (hp : Newton.Family.Box9 (1/2^1200) Q Seven.initial)
+    (hv : Newton.Family.Box9 (1/2^1200) V 0) :
+    ∃! f, Passage.Measured Seven.masses (1/2500) 4 19 Q V f :=
+  Passage.first_triangle Newton.Radix.checked hp hv
+
+theorem burrau_speeds_at_rest :
+    ∃! f, Passage.Measured Seven.masses (1/2500) 4 19 Seven.initial 0 f :=
+  burrau_speeds (Newton.Family.Box9.refl (by positivity) _)
+    (Newton.Family.Box9.refl (by positivity) _)
+
+/-- The second 18-dimensional box gives the speed interval from 5 to 50. -/
+theorem second_speeds (hp : Perturbed Q V) :
+    ∃! f, Passage.Measured system (1/1000) 5 50 Q V f :=
+  Passage.second_triangle Newton.Pythagoras.checked hp
+
+theorem second_speeds_at_rest :
+    ∃! f, Passage.Measured system (1/1000) 5 50 initial 0 f :=
+  second_speeds Perturbed.base
 
 end ThreeBody.Space.Tidal.Scattering
