@@ -4,7 +4,9 @@
 
 Imagine taking a picture of the two remaining bodies at noon every day. Knowing the shape of their ellipse tells you where they *could* be in each picture. You also need their timing to know where they *will* be.
 
-**There is exactly one periodic two-body motion that the pair approaches, with the clocks synchronized.** The error in both relative position and relative velocity eventually stays below a constant times $`1/t^2`$. Doubling the time divides that upper bound by four. The actual error can rise and fall between observations.
+**When the pair stays between two positive distances and the third body escapes at least linearly, there is exactly one periodic two-body motion that the pair approaches, with the clocks synchronized.** The error in both relative position and relative velocity eventually stays below a constant times $`1/t^2`$. Doubling the time divides that upper bound by four. The actual error can rise and fall between observations.
+
+If the lower distance bound is absent, the [full classification](Radial.md) includes a straight-line limit with repeated collisions. That case has different error estimates.
 
 [Lean proves this for both right triangles](../Orbits.lean), including all the starting positions and velocities in their verified ranges. Each launch can have its own limiting orbit and its own error constants. The proof establishes existence and uniqueness. Calculating a certified numerical phase and error constant for a particular launch is a separate task.
 

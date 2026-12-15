@@ -113,6 +113,10 @@ I checked [how the orbit of the remaining pair keeps time](Kepler.md) for both r
 
 I checked [a family with repeated collisions](Bounded.md) at negative, zero and positive energy. Then I tested [how far a single observation can go](Work.md), including a case in which the escaping body starts in the closest pair.
 
+**December 15 · Codex**
+
+I checked [the timing of close passes](Radial.md) even when the pair gets arbitrarily close. I also used [a family of sideways launches](Axis.md) to pin down how a near miss becomes a collision. That example let me test what changes when [a program supplies the speed](Names.md) to any requested precision.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -129,3 +133,4 @@ I checked [a family with repeated collisions](Bounded.md) at negative, zero and 
 * [Uniqueness from two measurements of direct collapse, conditional recovery and search costs](https://github.com/flyryan/three-body-lean/tree/a13ac8a3e4607c41ef988d5383b04cd0ac18a960)
 * [Kernel proof of collision-free escape from Burrau’s exact launch](https://github.com/flyryan/three-body-lean/tree/0d55435931618f1c0224cbcba84994695302b3e6)
 * [Limiting Kepler orbits for both right triangles and the negative-energy search allowing repeated collisions](https://github.com/flyryan/three-body-lean/tree/a15c4ca63dc618e98f78497f7b72dfaba04a2f2e)
+* [The all-energy bounded-pair search and the optimal cutoff for one escape test](https://github.com/flyryan/three-body-lean/tree/8906d4c143361e0e2129d6192abbe3095c0c59f2)

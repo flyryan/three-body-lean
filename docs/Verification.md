@@ -263,6 +263,8 @@ For a changing triangle, [start with the shape test](ShapeRate.md). Check the [c
 
 ## Checking permanent escape
 
+For the case allowing repeated contacts, start with [the periodic orbit theorem](../ThreeBody/SpaceFlyoutRadialRepeat.lean#L70). Check the [definition of the schedule](../ThreeBody/SpaceFlyoutRadialCalendar.lean#L63) and the [equivalence to a finite search success](../ThreeBody/SpaceFlyoutRadialSearch.lean#L29). The [distance bounds](Axis.md#reproduction) and [halting reduction](Names.md#reproduction) have separate checks. The reduction changes the representation of one speed and supplies valid inputs to the same search.
+
 For the [six comparisons](Detection.md), first read the definition of [the outcome](../ThreeBody/SpaceFlyoutHyperbolic.lean#L22). Compare [sufficiency at one observation](../ThreeBody/SpaceFlyoutEquivalence.lean#L69) with [necessity at all sufficiently late observations](../ThreeBody/SpaceFlyoutRecognition.lean#L26). The [proof for the two exact launches](../Observations.lean) uses both numerical builds. [Run the combined check](Detection.md#check-the-observation-times) to see the four additional axiom reports.
 
 To check the [search from initial data](Detector.md), read [the statement for rational inputs](../ThreeBody/SpaceFlyoutRational.lean#L86) and [the proof for real inputs](../ThreeBody/SpaceFlyoutSearch.lean#L58). The [direct launch example](../ThreeBody/SpatialKeplerExample.lean#L55) is in the kernel. The other [demonstration runs](Detector.md#what-the-kernel-checks) use the Lean interpreter. Check the [extra inverse power of time](PairEnergy.md#where-the-extra-power-of-time-comes-from) in the energy estimate by differentiating the corrected energy.

@@ -14,7 +14,7 @@ In all three modes the program follows the [same rule for binary collisions](Spa
 | --- | --- | --- |
 | [Default](Detector.md) | Does A leave at least linearly while B and C eventually stay between fixed positive distances? | The pair eventually avoids collision and [approaches a specific periodic orbit](Kepler.md). |
 | [`--contacts`](Ejection.md) | Is the total energy negative and does A leave at least linearly? | At negative energy this already forces B and C to stay bounded. |
-| [`--bounded`](../RunEscape.lean) | Does A leave at least linearly while B and C stay bounded, at any energy? | There can be any number of collisions. |
+| [`--bounded`](../RunEscape.lean) | Does A leave at least linearly while B and C stay bounded, at any energy? | [One repeating motion](Radial.md) tracks their relative position, even if they collide infinitely often. |
 
 More precisely, the [bounded-pair outcome](../ThreeBody/SpaceFlyoutRay.lean#L23) means that from some time onward the solution exists and there are constants $`c_0,B>0`$ such that
 

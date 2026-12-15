@@ -104,3 +104,6 @@ public import ThreeBody.SpaceFlyoutHitReports
 public import ThreeBody.SpaceFlyoutSizeData
 public import ThreeBody.SpaceFlyoutEverySpeed
 public import ThreeBody.SpatialEscapeEquality
+public import ThreeBody.SpaceFlyoutRadialSearch
+public import ThreeBody.SpatialAdvance
+public import ThreeBody.SpatialNamesReserve

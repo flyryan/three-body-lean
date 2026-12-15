@@ -8,6 +8,8 @@ The program looks for evidence that the distance from A to the center of mass of
 
 Use the default to identify a pair that eventually stays a positive distance apart and [approaches a specific orbit](Kepler.md). [Two other modes](Bounded.md#what-a-successful-search-tells-you) allow infinitely many collisions. [`--contacts`](Ejection.md#reproduction) checks for negative energy and linear escape. [`--bounded`](Bounded.md#reproduction) works at any energy and asks whether the pair stays within a fixed distance.
 
+Any of these three successes proves that [a unique periodic motion](Radial.md) tracks the relative position of B and C. The default test guarantees that this orbit avoids zero separation.
+
 **There is no general stopping rule for a negative answer.** The program can report `escape` or `inconclusive`. It cannot tell from an unsuccessful search whether A will return, whether another body will leave or whether the system needs a longer calculation. It also makes no prediction about what follows a triple collision.
 
 ## Try two starting triangles
