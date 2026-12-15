@@ -28,6 +28,8 @@ and gives the behavior below. At $`p=1`$ the energy in the center-of-mass frame 
 
 **We can calculate the missing velocity.** Within $`|k|\le 1/100`$, [exactly one choice](Tuning.md) makes the pair's angular momentum tend to zero. At $`p=1`$ it is about −0.000001804. The proof supplies approximations with any requested accuracy. The exact value matters for what happens after arbitrarily long times.
 
+**What if the velocity changes?** [Exactly one value per pass](Collisions.md#the-collision-sequence) leads to a collision. These values converge to the velocity used here, which produces no collisions. For a nearby rational velocity [a separate bound](Collisions.md#an-example-with-exact-starting-data) keeps the two bodies apart even though they come extraordinarily close.
+
 ## What happens
 
 Let $`r(t)`$ be the distance from B to C and $`R(t)`$ the distance from A to their midpoint. [Lean verifies the following together](../ThreeBody/SpatialAverageExample.lean#L29).

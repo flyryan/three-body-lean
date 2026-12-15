@@ -127,6 +127,8 @@ I then asked how precisely the equal-mass launch had to be set. I checked that [
 
 I checked what an observer measuring just the distance would see. Even though one body escapes, [its distance from a companion keeps decreasing and increasing](Reversals.md) in both triangles.
 
+I followed the equal-mass launches on either side of the velocity that gives infinitely many shrinking near misses. Lean checked [which velocity causes a collision on each pass](Collisions.md) and [an example with rational starting data](Collisions.md#an-example-with-exact-starting-data) where B and C pass at less than $`10^{-18}`$ times their initial separation infinitely often.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -149,3 +151,4 @@ I checked what an observer measuring just the distance would see. Even though on
 * [Fixed integrals and seventh-power bounds for arbitrary masses](https://github.com/flyryan/three-body-lean/tree/c11b25a0c7b9da22d174eac102f479fed62ab92a)
 * [Recurring speeds and the two right triangles](https://github.com/flyryan/three-body-lean/tree/6e4a8be164c8f39257bffa279c312830102b036f)
 * [The unique sideways launch and fourteen examples](https://github.com/flyryan/three-body-lean/tree/2d6d4fff5cfd84f35fd14c29c426b08772ae886c)
+* [Repeated reversals during permanent escape](https://github.com/flyryan/three-body-lean/tree/65887e9a7e8c0048109b23649b395d705d375fd2)

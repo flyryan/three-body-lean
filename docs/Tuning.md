@@ -15,7 +15,7 @@ Here we use the relative angular momentum per unit of reduced mass. It is twice 
 * For each $`p\ge 1`$, [exactly one](../ThreeBody/SpaceFlyoutLinkUnique.lean#L52) $`k=k_*(p)`$ in the stated interval gives $`F(p,k)=0`$. The proof also gives $`-1/50000\le k_*<0`$.
 * We can instead choose the total energy in the center-of-mass frame. Every $`e\ge-2/3`$ gives [a unique pair](../ThreeBody/SpaceFlyoutLinkUnique.lean#L67) $`(p,k)`$ in this family with energy $`e`$ and final angular momentum zero. The speed-one example has energy below this range. It uses the fixed-speed theorem.
 * For the [selected launch](../ThreeBody/SpaceFlyoutTuneOutput.lean#L57), A recedes forever. B and C have strictly negative relative angular momentum at every finite future time and never touch. At successive closest passes, their separation [shrinks like the inverse fourth power of time](NearMisses.md#what-happens).
-* We can also [specify any final signed value](../ThreeBody/SpaceFlyoutTuneInverse.lean#L50) $`|w|\le499/50000`$ in place of zero. [The computation](../ThreeBody/SpaceFlyoutTuneCommand.lean#L47) works at fixed speed or fixed energy. The guarantee of no contact at **any** future time above concerns the zero target.
+* We can also [specify any final signed value](../ThreeBody/SpaceFlyoutTuneInverse.lean#L50) $`|w|\le499/50000`$ in place of zero. [The computation](../ThreeBody/SpaceFlyoutTuneCommand.lean#L47) works at fixed speed or fixed energy. A nonzero target guarantees a positive lower bound on late separations. Whether there is an earlier collision depends on [the exact launch velocity](Collisions.md#the-collision-sequence).
 
 These are statements about this launch family. The [construction for arbitrary masses](Integrals.md) lets us choose more physical quantities. Its proof leaves some starting data implicit.
 
@@ -96,6 +96,6 @@ lake env leanchecker --fresh ThreeBody.SpaceFlyoutTuneWarm
 
 ## Earlier work and questions for review
 
-In [chapter II, `16 of his 1943 thesis](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=45), Jacques Lévy used continuity and a change of sign to find initial conditions with vanishing limiting angular momentum. In [`19](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=50) he discussed the sets of such motions. The idea of varying a launch to reach this limit goes back at least that far.
+In [chapter II, section 16 of his 1943 thesis](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=45), Jacques Lévy used continuity and a change of sign to find initial conditions with vanishing limiting angular momentum. In [section 19](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=50) he discussed the sets of such motions. The idea of varying a launch to reach this limit goes back at least that far.
 
 The points to compare with earlier work are the **explicit two-sided bound on changes in final angular momentum**, **uniqueness at fixed speed and fixed energy within this family**, and the **error bound calculated from launch data**. Independent review should check the comparison of the two clocks through possible trial collisions and the cancellation used in the error estimate. No priority claim is made.

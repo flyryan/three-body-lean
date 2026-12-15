@@ -32,6 +32,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Computing the unique sideways velocity](Tuning.md) links the [sensitivity and accuracy proofs](AuditTuning.md) to [fourteen examples](../KickRun.lean).
 
+[Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
+
 [Prescribed energy and angular momentum](Integrals.md) and [two-sided estimates from the starting gap](GapScale.md) share an [audit](AuditIntegrals.md).
 
 [Which speeds have limits](Speeds.md#when-both-speeds-can-settle-down) and [which values recur](Speeds.md#two-checked-examples) share an [audit](AuditSpeeds.md).
@@ -735,7 +737,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 11476 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 11695 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -801,3 +803,4 @@ These 11476 declarations are grouped by their role in the proofs. The [verificat
 * [Instantaneous speeds during escape](AuditSpeeds.md)
 * [Choosing a unique launch for repeated near misses](AuditTuning.md)
 * [When a distance decreases during permanent escape](AuditReversals.md)
+* [Which launches produce a collision](AuditContacts.md)
