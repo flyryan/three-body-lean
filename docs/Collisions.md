@@ -24,7 +24,7 @@ Set $`p=1`$ and $`k=-0.000001805`$ exactly. Lean checks [three facts about this 
 * They pass **within $`10^{-18}`$** of each other infinitely often.
 * A escapes and stays at least 498 units away from both of them. All three obey Newton's equations for every future time.
 
-All these conclusions hold for [every $`k`$ from −0.0000018051 through −0.0000018050](../ThreeBody/SpatialTuneExample.lean#L51). The total energy in the center-of-mass frame is below $`-2/3`$. The proof bounds the distances from the initial data. It does not require a numerical simulation to resolve such a small gap. The model treats the bodies as points. Physical bodies with finite size could touch long before a pass this close.
+All these conclusions hold for every $`k`$ in [the interval from −0.0000018051 through −0.0000018050](../ThreeBody/SpatialTuneExample.lean#L51). The total energy in the center-of-mass frame is below $`-2/3`$. The proof bounds the distances from the initial data. It does not require a numerical simulation to resolve such a small gap. The model treats the bodies as points. Physical bodies with finite size could touch long before a pass this close.
 
 ## The collision sequence
 
@@ -42,9 +42,9 @@ Hold $`p\ge 1`$ fixed. Let $`k`$ vary from −0.01 through 0.01. Count every loc
 | $`k=k_{\ast}`$ | [No collision](NearMisses.md). Late closest distances shrink like $`D/t^4`$ with $`D>0`$. |
 | Every other value in the interval | [A positive minimum clearance](../ThreeBody/SpatialTuneClosest.lean#L68) for the entire future. |
 
-A escapes in every case. [The same classification holds at fixed energy](../ThreeBody/SpatialTuneResults.lean#L55) for any $`e\ge -2/3`$, with $`p`$ [adjusted as $`k`$ changes](../ThreeBody/SpaceFlyoutShootEnergy.lean#L39). More generally it holds for any speed rule $`p=\varphi(k)\ge 1`$ whose change is at most three times the change in $`k`$ in absolute value.
+A escapes in every case. [The same classification holds at fixed energy](../ThreeBody/SpatialTuneResults.lean#L55) for any $`e\ge -2/3`$, when [the outer speed](../ThreeBody/SpaceFlyoutShootEnergy.lean#L39) varies with $`k`$. More generally it holds for any speed rule $`p=\varphi(k)\ge 1`$ whose change is at most three times the change in $`k`$ in absolute value.
 
-For any time horizon and any positive tolerance on the velocity, [there is a launch within that tolerance of $`k_{\ast}`$](../ThreeBody/SpatialTuneHorizon.lean#L57) whose only collision comes after that horizon. If we can instead certify that $`k>k_{\ast}`$, there is a [deadline for a possible collision](../ThreeBody/SpatialTuneHorizon.lean#L30). Any such collision time $`t`$ must satisfy
+Pick a future time and a positive tolerance on the launch velocity. Within that tolerance of $`k_{\ast}`$ there is a launch whose [only collision comes after that time](../ThreeBody/SpatialTuneHorizon.lean#L57). If we can instead certify that $`k>k_{\ast}`$, there is a [deadline for a possible collision](../ThreeBody/SpatialTuneHorizon.lean#L30). Any such collision time $`t`$ must satisfy
 
 ```math
 (k-k_{\ast})\,p\,\bigl(498+0.9\,p\,t\bigr)^2\le 4.5.
@@ -69,7 +69,7 @@ There are two further estimates.
 * For the [distance at a specified pass](../ThreeBody/SpatialTuneClosest.lean#L27), use the same bounds with $`d=|k-k_n|`$.
 * For the [limit of the successive closest distances](../ThreeBody/SpatialTuneCatalog.lean#L44), use $`d=|k-k_{\ast}|`$ and replace 0.246 and 0.254 by 0.2468 and 0.2532. This explains how one collision can occur even when the late passes have a positive lower bound.
 
-For the rational example we only need the [checked interval for $`k_{\ast}`$](../ThreeBody/SpaceFlyoutKickBounds.lean#L66). The entire example interval lies below it. The nearest member is therefore $`k_{\ast}`$ itself, and [simple inequalities](../ThreeBody/SpatialTuneNarrow.lean#L39) put $`d`$ between $`9.9\times10^{-10}`$ and $`1.9\times10^{-9}`$.
+For the rational example we only need the [checked interval](../ThreeBody/SpaceFlyoutKickBounds.lean#L66) for $`k_{\ast}`$. The entire example interval lies below it. The nearest member is therefore $`k_{\ast}`$ itself, and [simple inequalities](../ThreeBody/SpatialTuneNarrow.lean#L39) put $`d`$ between $`9.9\times10^{-10}`$ and $`1.9\times10^{-9}`$.
 
 ## How fast do the collision velocities converge?
 
