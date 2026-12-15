@@ -6,7 +6,7 @@
 
 Imagine turning the velocity down a little at a time. The first setting that produces a collision gives contact on the first pass. The next gives contact on the second pass, and so on. These settings get closer and closer together. **At their limit the bodies never collide.** Their passes get arbitrarily close.
 
-This is a classification for one family of launches. The proofs give an exact test in terms of real numbers. Deciding whether a measured velocity equals one of those numbers is a separate problem.
+This is a classification for one family of launches. The proofs give an exact test in terms of real numbers. Deciding whether a measured velocity equals one of those numbers is a separate problem. [The inverse question](Aiming.md) asks which velocities produce a chosen gap.
 
 ## An example with exact starting data
 

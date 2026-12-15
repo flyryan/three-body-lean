@@ -4,6 +4,8 @@
 
 **Aiming for a collision on a late pass?** If you halve the error in the starting velocity, the gap on that pass shrinks to about a quarter. To estimate how close the pair will ever get, you have to measure the error from the nearest of all the collision velocities, including their limit. The same multiplier works for both questions.
 
+[Choosing a launch for a particular gap](Aiming.md) gives the inverse calculation, including a whole range of velocities that avoid contact.
+
 ## The three distances
 
 Use [these starting data](Collisions.md#the-collision-sequence). B and C start one unit apart. Their relative sideways velocity is $`k`$. The distant body A moves outward. We may hold its speed $`p\ge1`$ fixed or hold the total energy $`E\ge-2/3`$ fixed. More generally, we may set $`p=\varphi(k)\ge1`$ with $`|\varphi(k)-\varphi(l)|\le3|k-l|`$ on $`[-0.01,0.01]`$ and require $`\varphi`$ to be continuously differentiable in the interior.

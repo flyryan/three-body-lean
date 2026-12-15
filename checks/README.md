@@ -6,7 +6,7 @@ Run `python3 checks/verify_markdown.py` from the repository root to check the gu
 
 Start with the [nine Python checks](#run-from-the-repository-root). For a specific result, go to the [series tests](#finding-positions-from-one-series), [prediction solver](#predicting-positions), [collapse threshold](#the-collapse-threshold), [repeating orbits](#orbits-and-lineups), [prescribed lineups](#checking-prescribed-lineups), [flyby](#checking-the-almost-symmetric-flyby) or the [seven-pass coefficient check](../docs/Verification.md#checking-the-seven-pass-calculation).
 
-For [the unique sideways velocity](../docs/Wave.md), [compare 30 intervals](shooting/README.md#reproducing-the-checks) from independent Lean and Python implementations, or reproduce the polynomial checks and the separate numerical trajectory test.
+For [the unique sideways velocity](../docs/Wave.md), [compare 30 intervals](shooting/README.md#reproducing-the-checks) from independent Lean and Python implementations, or reproduce the polynomial checks and the separate numerical trajectory test. [The safe interval checks](shooting/README.md#safe-intervals) use the same velocity enclosures to test 29 ranges of starting data.
 
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.
 

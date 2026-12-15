@@ -133,6 +133,8 @@ I checked how precisely the velocity could be calculated from the [initial posit
 
 I found that the pair’s final signed angular momentum changes smoothly with the launch velocity, even where the bodies collide. Lean checked [how the derivative predicts three different distances](Sensitivity.md#the-three-distances).
 
+I reversed the question and asked which velocities give a chosen gap. Lean checked [the count for a specified pass and for the limit](Aiming.md), including a separate example where both velocities can vary independently.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -158,3 +160,4 @@ I found that the pair’s final signed angular momentum changes smoothly with th
 * [Repeated reversals during permanent escape](https://github.com/flyryan/three-body-lean/tree/65887e9a7e8c0048109b23649b395d705d375fd2)
 * [One collision launch per pass and the closest distance at every other launch](https://github.com/flyryan/three-body-lean/tree/8aa7caee00e6a8acc92c499450958ce50d445d09)
 * [A velocity calculation with an error bound over the entire future](https://github.com/flyryan/three-body-lean/tree/e9894f3d81df4f851d52b8f094ea820ca19f2998)
+* [The derivative at collision launches and the three distance laws](https://github.com/flyryan/three-body-lean/tree/86c6f58de373ad54382872d9d21e3b7d6f88c8f2)

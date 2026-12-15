@@ -117,3 +117,4 @@ public import ThreeBody.SpatialSightRecord
 public import ThreeBody.SpatialTuneResults
 public import ThreeBody.SpaceFlyoutWaveRun
 public import ThreeBody.SpatialSmoothResults
+public import ThreeBody.SpaceFlyoutPeriBox

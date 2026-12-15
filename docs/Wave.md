@@ -36,6 +36,8 @@ Each entry is an upper bound on the **full width** in units of sideways velocity
 
 **Evidence for the numbers.** The displayed values depend on running the Lean program. The kernel checks the theorem about successful runs. The individual output rows have no separate kernel proof. All fourteen inputs at orders 6 and 8, and speed one at orders 10 and 12, gave strictly nested intervals beginning with the [short formula](Tuning.md#run-the-examples). All 30 overlapped the independent rational calculation at the matching order ([orders 6 to 10](../checks/shooting/cross.txt), [order 12](../checks/shooting/high.txt)). It uses a separate implementation of the same equations.
 
+The [safe interval calculator](Aiming.md#a-calculator-for-safe-intervals) uses these bounds to choose nearby launches that avoid collision while approaching a specified small distance.
+
 ## Reproduce the calculation
 
 From the repository root with [Lean installed](Verification.md), run

@@ -52,6 +52,33 @@ python3 -B path.py --peri --order 10 --times 1 2 15 100
 * [compare.py](compare.py) checks three orders on all fourteen inputs. The inclusions are observations about these inputs. Higher orders can give wider bounds in other cases.
 * [path.py](path.py) integrates the physical Jacobi variables with a change of time. It evaluates the proposed invariant before and after close encounters and compares two step sizes and orders. The displayed radii measure arithmetic uncertainty along an approximate trajectory. They exclude integration error.
 
+## Safe intervals
+
+For the [closest approach calculator](../../docs/Aiming.md), start in the repository root. The short checks compare three saved outputs with the intervals on which they depend. The last number is the request parameter $`b`$. The requested distance is $`2^{-2b}`$.
+
+```sh
+python3 -B checks/shooting/bands.py checks/shooting/order6.txt checks/shooting/band28.txt 28
+python3 -B checks/shooting/bands.py checks/shooting/order8.txt checks/shooting/band33.txt 33
+python3 -B checks/shooting/bands.py checks/shooting/order12.txt checks/shooting/band76.txt 76
+```
+
+[The checker](bands.py) covers these high-precision runs with $`b\ge10`$. It recalculates the rounding, cutoff and error bounds using Python fractions and an integer square root. It tries seven changes to the first row of each output and must reject all of them. It assumes that the corresponding interval from `WaveRun.lean` encloses the tuned velocity. The [physical implication](../../ThreeBody/SpaceFlyoutPeriProgram.lean#L83) comes from Lean.
+
+For a fresh calculation, run
+
+```sh
+lake build ThreeBody.SpaceFlyoutPeriBox
+set -- p 1 1 p 5 4 p 2 1 p 5 1 p 10 1 p 20 1 p 31 1 e -2 3 e -1 2 e 0 1 e 1 1 e 2 1 e 10 1 e 319 1
+lake env lean --run WaveBand.lean 28 192 6 6 "$@" > band28.out
+cmp band28.out checks/shooting/band28.txt
+lake env lean --run WaveBand.lean 33 192 8 6 "$@" > band33.out
+cmp band33.out checks/shooting/band33.txt
+lake env lean --run WaveBand.lean 76 240 12 7 p 1 1 > band76.out
+cmp band76.out checks/shooting/band76.txt
+```
+
+Allow about half an hour for all three runs on a machine similar to the one used here. The smallest allowed request (`8 0 0 0 p 1 1`) succeeds using a coarse estimate. With `40 0 0 0 p 1 1` the fast calculation reports insufficient precision. That failure gives no information about whether the requested launches exist.
+
 ## Exact normalized equations
 
 Identify the plane with the complex numbers. A bar denotes conjugation and a dot denotes the ordinary time derivative. Put

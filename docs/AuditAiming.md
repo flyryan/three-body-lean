@@ -1,0 +1,133 @@
+# Choosing a closest approach and proving a safe interval
+
+[Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
+
+[Prescribing the distance](Aiming.md) covers individual passes and the limiting gap. [An explicit rectangle](../ThreeBody/SpaceFlyoutPeriBox.lean#L44) has a numerical proof in the kernel. [The interval calculator](../WaveBand.lean) also has a success theorem. The individual output rows depend on the runtime.
+
+## The signed square root of a close pass
+
+* [`Space.Tidal.Shooting.Depth.Value.bounds`](../ThreeBody/SpaceFlyoutPeriSign.lean#L34)
+* [`Space.Tidal.Shooting.Depth.Value.near`](../ThreeBody/SpaceFlyoutPeriSign.lean#L39)
+* [`Space.Tidal.Shooting.Depth.Value.pos`](../ThreeBody/SpaceFlyoutPeriSign.lean#L49)
+* [`Space.Tidal.Shooting.Depth.Value.sq_factor`](../ThreeBody/SpaceFlyoutPeriSign.lean#L51)
+* [`Space.Tidal.Shooting.Depth.Value.spin`](../ThreeBody/SpaceFlyoutPeriSign.lean#L55)
+* [`Space.Tidal.Shooting.Depth.Value.square`](../ThreeBody/SpaceFlyoutPeriSign.lean#L60)
+* [`Space.Tidal.Shooting.Depth.Value.small`](../ThreeBody/SpaceFlyoutPeriSign.lean#L67)
+* [`Space.Tidal.Shooting.Depth.Value.vanish`](../ThreeBody/SpaceFlyoutPeriSign.lean#L72)
+* [`Space.Tidal.Shooting.Depth.Value.sign`](../ThreeBody/SpaceFlyoutPeriSign.lean#L75)
+* [`Space.Tidal.Shooting.Depth.Value.error`](../ThreeBody/SpaceFlyoutPeriSign.lean#L78)
+* [`Space.Tidal.Shooting.Depth.Value.radial`](../ThreeBody/SpaceFlyoutPeriSecant.lean#L25)
+* [`Space.Tidal.Shooting.Depth.Value.factor_sq_delta`](../ThreeBody/SpaceFlyoutPeriSecant.lean#L31)
+* [`Space.Tidal.Shooting.Depth.Value.factor_delta`](../ThreeBody/SpaceFlyoutPeriSecant.lean#L42)
+* [`Space.Tidal.Shooting.Depth.Value.discrepancy`](../ThreeBody/SpaceFlyoutPeriSecant.lean#L50)
+* [`Space.Tidal.Shooting.Depth.Value.ordered`](../ThreeBody/SpaceFlyoutPeriSecant.lean#L63)
+* [`Space.Tidal.Shooting.Depth.Value.inverse`](../ThreeBody/SpaceFlyoutPeriSecant.lean#L69)
+* [`Space.Tidal.Shooting.Depth.energy_motion`](../ThreeBody/SpaceFlyoutPeriEnergy.lean#L24)
+* [`Space.Tidal.Shooting.Depth.thermal_shift`](../ThreeBody/SpaceFlyoutPeriEnergy.lean#L49)
+* [`Space.Tidal.Shooting.Depth.thermal_delta`](../ThreeBody/SpaceFlyoutPeriEnergy.lean#L66)
+* [`Space.Tidal.Shooting.Depth.thermal_compare`](../ThreeBody/SpaceFlyoutPeriSample.lean#L31)
+* [`Space.Tidal.Shooting.Depth.Pass.final_heat`](../ThreeBody/SpaceFlyoutPeriSample.lean#L60)
+* [`Space.Tidal.Shooting.Depth.Pass.peri`](../ThreeBody/SpaceFlyoutPeriSample.lean#L68)
+* [`Space.Tidal.Shooting.Depth.Pass.compare`](../ThreeBody/SpaceFlyoutPeriSample.lean#L76)
+* [`Space.Tidal.Shooting.Depth.Pass.response`](../ThreeBody/SpaceFlyoutPeriSample.lean#L84)
+
+## Exactly two launches for a specified gap
+
+* [`Space.Tidal.Shooting.Depth.Pass.value`](../ThreeBody/SpaceFlyoutPeriMap.lean#L30)
+* [`Space.Tidal.Shooting.Depth.Pass.distance_eq`](../ThreeBody/SpaceFlyoutPeriMap.lean#L37)
+* [`Space.Tidal.Shooting.Depth.Pass.shift`](../ThreeBody/SpaceFlyoutPeriMap.lean#L45)
+* [`Space.Tidal.Shooting.Depth.Pass.secant`](../ThreeBody/SpaceFlyoutPeriMap.lean#L50)
+* [`Space.Tidal.Shooting.Depth.Pass.slope`](../ThreeBody/SpaceFlyoutPeriMap.lean#L58)
+* [`Space.Tidal.Shooting.Depth.Pass.strict`](../ThreeBody/SpaceFlyoutPeriMap.lean#L65)
+* [`Space.Tidal.Shooting.Depth.Pass.continuous`](../ThreeBody/SpaceFlyoutPeriMap.lean#L69)
+* [`Space.Tidal.Shooting.Depth.Pass.unique`](../ThreeBody/SpaceFlyoutPeriMap.lean#L78)
+* [`Space.Tidal.Shooting.Depth.Pass.aims`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L32)
+* [`Space.Tidal.Shooting.Depth.Pass.iff_aim`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L36)
+* [`Space.Tidal.Shooting.Depth.Pass.stability`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L41)
+* [`Space.Tidal.Shooting.Depth.Pass.center_zero`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L57)
+* [`Space.Tidal.Shooting.Depth.Pass.center_in`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L58)
+* [`Space.Tidal.Shooting.Depth.Pass.at_zero`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L60)
+* [`Space.Tidal.Shooting.Depth.Pass.two`](../ThreeBody/SpaceFlyoutPeriInverse.lean#L66)
+* [`Space.Tidal.Shooting.Depth.Pass.spin_zero`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L25)
+* [`Space.Tidal.Shooting.Depth.Pass.final_center`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L30)
+* [`Space.Tidal.Shooting.Depth.Pass.nth_center`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L33)
+* [`Space.Tidal.Shooting.Depth.Pass.positive`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L36)
+* [`Space.Tidal.Shooting.Depth.Pass.negative`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L43)
+* [`Space.Tidal.Shooting.Depth.Pass.left_floor`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L49)
+* [`Space.Tidal.Shooting.Depth.Pass.forbid_other`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L57)
+* [`Space.Tidal.Shooting.Depth.Pass.later_only`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L61)
+* [`Space.Tidal.Shooting.Depth.Pass.earlier_only`](../ThreeBody/SpaceFlyoutPeriCenters.lean#L67)
+
+## Which branch can collide
+
+* [`Space.Tidal.Shooting.Depth.late_eq`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L28)
+* [`Space.Tidal.Shooting.Depth.late_value`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L31)
+* [`Space.Tidal.Shooting.Depth.final_zero`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L38)
+* [`Space.Tidal.Shooting.Depth.final_positive`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L41)
+* [`Space.Tidal.Shooting.Depth.late_strict`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L46)
+* [`Space.Tidal.Shooting.Depth.late_injective`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L53)
+* [`Space.Tidal.Shooting.Depth.positive`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L60)
+* [`Space.Tidal.Shooting.Depth.ordered`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L65)
+* [`Space.Tidal.Shooting.Depth.small`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L68)
+* [`Space.Tidal.Shooting.Depth.upper_collision`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L79)
+* [`Space.Tidal.Shooting.Depth.upper_safe`](../ThreeBody/SpaceFlyoutPeriExceptional.lean#L89)
+* [`Space.Tidal.Shooting.Depth.branches`](../ThreeBody/SpaceFlyoutPeriBranches.lean#L42)
+* [`Space.Tidal.Shooting.Depth.fixed_speed`](../ThreeBody/SpaceFlyoutPeriBranches.lean#L67)
+* [`Space.Tidal.Shooting.Depth.fixed_energy`](../ThreeBody/SpaceFlyoutPeriBranches.lean#L70)
+
+## The exceptional distances and the fourth-power law
+
+* [`Space.Tidal.Shooting.Depth.leading`](../ThreeBody/SpaceFlyoutPeriQuartic.lean#L23)
+* [`Space.Tidal.Shooting.Depth.spin_limit`](../ThreeBody/SpaceFlyoutPeriQuartic.lean#L39)
+* [`Space.Tidal.Shooting.Depth.scaled`](../ThreeBody/SpaceFlyoutPeriQuartic.lean#L47)
+* [`Space.Tidal.Shooting.Depth.fourth`](../ThreeBody/SpaceFlyoutPeriQuartic.lean#L54)
+* [`Space.Tidal.Shooting.Depth.vanishes`](../ThreeBody/SpaceFlyoutPeriQuartic.lean#L61)
+* [`Space.Tidal.Shooting.Depth.exact_coefficient`](../ThreeBody/SpaceFlyoutPeriQuartic.lean#L65)
+* [`Space.Tidal.Shooting.Depth.quadratic_defect`](../ThreeBody/SpaceFlyoutPeriRatio.lean#L21)
+* [`Space.Tidal.Shooting.Depth.width_square`](../ThreeBody/SpaceFlyoutPeriExchange.lean#L24)
+* [`Space.Tidal.Shooting.Depth.exchange`](../ThreeBody/SpaceFlyoutPeriExchange.lean#L41)
+* [`Space.Tidal.Shooting.Depth.exchange_limit`](../ThreeBody/SpaceFlyoutPeriExchange.lean#L60)
+* [`Space.Tidal.Shooting.Depth.same_constant`](../ThreeBody/SpaceFlyoutPeriExchange.lean#L71)
+
+## Safe intervals of real and rational launch velocities
+
+* [`Space.Tidal.Shooting.Depth.Window.span`](../ThreeBody/SpaceFlyoutPeriBand.lean#L32)
+* [`Space.Tidal.Shooting.Depth.Window.below`](../ThreeBody/SpaceFlyoutPeriBand.lean#L35)
+* [`Space.Tidal.Shooting.Depth.Window.permitted`](../ThreeBody/SpaceFlyoutPeriBand.lean#L37)
+* [`Space.Tidal.Shooting.Depth.Window.floor`](../ThreeBody/SpaceFlyoutPeriBand.lean#L43)
+* [`Space.Tidal.Shooting.Depth.Window.ceiling`](../ThreeBody/SpaceFlyoutPeriBand.lean#L50)
+* [`Space.Tidal.Shooting.Depth.Window.limit`](../ThreeBody/SpaceFlyoutPeriBand.lean#L62)
+* [`Space.Tidal.Shooting.Depth.Window.orbit`](../ThreeBody/SpaceFlyoutPeriGuarantee.lean#L47)
+* [`Space.Tidal.Shooting.Depth.Window.guarantee`](../ThreeBody/SpaceFlyoutPeriGuarantee.lean#L59)
+* [`Space.Tidal.Shooting.Depth.snap`](../ThreeBody/SpaceFlyoutPeriRound.lean#L30)
+* [`Space.Tidal.Shooting.Depth.Band.grid`](../ThreeBody/SpaceFlyoutPeriRound.lean#L44)
+* [`Space.Tidal.Shooting.Depth.dyadic`](../ThreeBody/SpaceFlyoutPeriRound.lean#L50)
+* [`Space.Tidal.Shooting.Depth.Band.precision`](../ThreeBody/SpaceFlyoutPeriRound.lean#L62)
+
+## The programs and their guarantees
+
+* [`Space.Tidal.Shooting.Depth.Demand.curve`](../ThreeBody/SpaceFlyoutPeriRequest.lean#L39)
+* [`Space.Tidal.Shooting.Depth.Demand.respects`](../ThreeBody/SpaceFlyoutPeriRequest.lean#L46)
+* [`Space.Tidal.Shooting.Depth.Demand.fits`](../ThreeBody/SpaceFlyoutPeriRequest.lean#L54)
+* [`Space.Tidal.Shooting.Depth.Demand.of_close`](../ThreeBody/SpaceFlyoutPeriRequest.lean#L58)
+* [`Space.Tidal.Shooting.Depth.Demand.dial_ok`](../ThreeBody/SpaceFlyoutPeriRequest.lean#L71)
+* [`Space.Tidal.Shooting.Depth.Demand.origin`](../ThreeBody/SpaceFlyoutPeriGuess.lean#L38)
+* [`Space.Tidal.Shooting.Depth.Demand.choose_ok`](../ThreeBody/SpaceFlyoutPeriGuess.lean#L42)
+* [`Space.Tidal.Shooting.Depth.Demand.seed_ok`](../ThreeBody/SpaceFlyoutPeriGuess.lean#L67)
+* [`Space.Tidal.Shooting.Depth.Demand.Guess.advance_ok`](../ThreeBody/SpaceFlyoutPeriGuess.lean#L80)
+* [`Space.Tidal.Shooting.Depth.Demand.complete`](../ThreeBody/SpaceFlyoutPeriProgram.lean#L43)
+* [`Space.Tidal.Shooting.Depth.Demand.sound`](../ThreeBody/SpaceFlyoutPeriProgram.lean#L47)
+* [`Space.Tidal.Shooting.Depth.Demand.domain`](../ThreeBody/SpaceFlyoutPeriProgram.lean#L63)
+* [`Space.Tidal.Shooting.Depth.Demand.fast_eq`](../ThreeBody/SpaceFlyoutPeriProgram.lean#L71)
+* [`Space.Tidal.Shooting.Depth.Demand.fast_ok`](../ThreeBody/SpaceFlyoutPeriProgram.lean#L83)
+* [`Space.Tidal.Shooting.Depth.Demand.five`](../ThreeBody/SpaceFlyoutPeriProgram.lean#L85)
+* [`Space.Tidal.Shooting.Depth.cutoff_ok`](../ThreeBody/SpaceFlyoutPeriCounts.lean#L26)
+* [`Space.Tidal.Shooting.Depth.Precision.count`](../ThreeBody/SpaceFlyoutPeriCounts.lean#L37)
+* [`Space.Tidal.Shooting.Depth.Precision.after`](../ThreeBody/SpaceFlyoutPeriCounts.lean#L51)
+
+## An explicit rectangle checked in the kernel
+
+* [`Space.Tidal.Shooting.Depth.rectangle_target`](../ThreeBody/SpaceFlyoutPeriBox.lean#L21)
+* [`Space.Tidal.Shooting.Depth.rectangle`](../ThreeBody/SpaceFlyoutPeriBox.lean#L44)
+* [`Space.Tidal.Shooting.Depth.rectangle_cutoff`](../ThreeBody/SpaceFlyoutPeriBox.lean#L54)
+* [`Space.Tidal.Shooting.Depth.rectangle_after`](../ThreeBody/SpaceFlyoutPeriBox.lean#L59)
