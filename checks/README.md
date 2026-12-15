@@ -10,6 +10,8 @@ For [the unique sideways velocity](../docs/Wave.md), [compare 30 intervals](shoo
 
 [Reproduce the order-five kernel proof](wavekernel/README.md) for the closest approach, the number of collision velocities and the probability bound at a fixed distance. You can regenerate each numerical proof file and check its bytes separately.
 
+[Try the order-seven reader](moments/README.md) to see which pass comes closest, including when a velocity reading has an error bar. The [kernel replay and independent simulation](moments/README.md#check-the-mathematics-in-lean) check different parts of the prediction.
+
 [Two other programs](wave/README.md#two-short-examples) predict the final rotation, find a launch for a chosen rotation or calculate both launches for a small gap on late passes. The checks cover 794 numerical intervals and the effect of rounding.
 
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.

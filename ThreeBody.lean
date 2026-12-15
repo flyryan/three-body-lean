@@ -126,3 +126,4 @@ public import ThreeBody.SpatialWaitResults
 public import ThreeBody.WaveFiveResults
 public import ThreeBody.SpatialWeightResults
 public import ThreeBody.SpatialProfileResults
+public import ThreeBody.SpatialNoiseResults

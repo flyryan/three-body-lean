@@ -145,11 +145,13 @@ For each velocity in that interval, [the proof identifies all closest passes](Cl
 
 The [first close approach](Waiting.md) has a predictable distribution in physical time. For small targets, reducing the distance by a factor of 64 roughly doubles the time needed to see half of the successful launches.
 
-I can now point to [a numerical prediction nearly 20,000 passes ahead](Boxes.md) with the arithmetic checked in Lean’s kernel. The proof locates the closest pass in a time interval, narrows the number of collision velocities to 21 or 22 and gives a probability bound for a specific distance, even after rounding the inputs.
+The [order-five calculation](Boxes.md) narrowed the number of collision velocities in a short interval to 21 or 22. It also gave a time window and a probability bound nearly 20,000 passes ahead, with the arithmetic checked in Lean’s kernel.
 
 The [sampling theorem](Sampling.md) explains which changes to the way velocities are picked preserve the waiting-time law. A second sampling rule makes almost every successful launch succeed on the first pass as the target shrinks. Exact collisions still have probability zero.
 
 I can also ask [when unusually close visits begin and end](Windows.md) for one launch at a time. At a quarter of the eventual closest-pass distance, the last visit time divided by the first tends to √3.
+
+The [order-seven calculation](Precision.md) gives the exact count of 22, locates each of the 21 changes of closest pass and settles the midpoint example. I can now [try a different velocity reading](../checks/moments/README.md) and see how much the uncertainty matters.
 
 ## Lean proofs
 
@@ -185,3 +187,4 @@ I can also ask [when unusually close visits begin and end](Windows.md) for one l
 * [The wait until a rare close approach](https://github.com/flyryan/three-body-lean/tree/4d65a19838220ebca8148f3dbeb2e666dd2a5f22)
 * [Checking the launch, the collision count and a finite probability bound in the kernel](https://github.com/flyryan/three-body-lean/tree/6dfb09e97da43050c5602a24393f19eee00e86fa)
 * [The effect of bias in choosing a velocity](https://github.com/flyryan/three-body-lean/tree/ad0e449c0d7f7fc512eb90b75f60eb07caddf4cd)
+* [First and last visits below a fraction of the late gap](https://github.com/flyryan/three-body-lean/tree/3f8f8c88f866f6b5adcb23454029163a5f1a1889)

@@ -2,6 +2,8 @@
 
 [One exact launch](../ThreeBody/WaveFiveDates.lean#L40) · [The whole interval](../ThreeBody/WaveFiveDates.lean#L30) · [Collision count](../ThreeBody/WaveFiveCount.lean#L31) · [Probability after rounding](../ThreeBody/WaveFiveResults.lean#L24) · [Reproduction](../checks/wavekernel/README.md)
 
+**The [order-seven proof](Precision.md) settles the right-hand interval.** It gives exactly 22 collision velocities, 21 ties and a unique closest pass for the midpoint launch. This page explains the order-five bounds for both intervals.
+
 **The pair will come closest between times 30,729 and 30,978.** The proof starts with the positions and velocities. It accounts for every later pass, including the infinitely many still to come after that time window.
 
 At the closest pass the separation is less than $`1.601\times10^{-28}`$ times the starting distance. This upper bound includes zero. A second result shows how often a launch selected from a small interval leads to a much closer pass.
@@ -16,7 +18,7 @@ Use [three unit point masses](Collisions.md#an-example-with-exact-starting-data)
 | B | $`(-1/2,0)`$ | $`(0,-k/2)`$ |
 | C | $`(1/2,0)`$ | $`(0,k/2)`$ |
 
-Take **$`p=1`$ and $`k=-0.0000018031521`$** exactly. This is the [rational example](../ThreeBody/WaveFiveDates.lean#L40). The following bounds cover it and every other launch in the right interval below. The order-five calculation leaves open whether that particular rational launch collides.
+Take **$`p=1`$ and $`k=-0.0000018031521`$** exactly. This is the [rational example](../ThreeBody/WaveFiveDates.lean#L40). The following bounds cover it and every other launch in the right interval below. The order-five calculation leaves open whether that particular rational launch collides. The [sharper distance bound](../ThreeBody/SpatialNoiseResults.lean#L43) excludes a collision for this launch.
 
 ## What the two launch intervals predict
 

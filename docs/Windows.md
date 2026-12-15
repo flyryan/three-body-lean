@@ -48,7 +48,7 @@ For $`0<b<1`$, record all times when the separation is at most $`b^2L`$. For eve
 | $`L/4`$ | 0.816 | 1.414 | $`\sqrt 3`$ |
 | $`9L/16`$ | 0.756 | 2.000 | $`\sqrt 7`$ |
 
-The decimals are rounded limits. For example, if $`T`$ is 30,000 time units, the quarter-distance rule gives leading estimates of about 24,495 and 42,426. The theorem gives no numerical tolerance for that particular $`T`$. For a specific velocity interval with rigorous bounds, see [the separate forecast near pass 19,640](Boxes.md).
+The decimals are rounded limits. For example, if $`T`$ is 30,000 time units, the quarter-distance rule gives leading estimates of about 24,495 and 42,426. The theorem gives no numerical tolerance for that particular $`T`$. For a specific velocity interval with rigorous bounds, see [the separate forecast near pass 19,640](Boxes.md). For an example with rigorous finite bounds, [the midpoint launch](Precision.md) has a unique closest time between 30,849.6538 and 30,849.6551.
 
 ## Why a short observation works
 

@@ -54,7 +54,7 @@ The separate intervals contribute about $`2c^{1/3}\rho^{2/3}`$. The overlapping 
 
 ## Is there a numerical guarantee at a fixed distance?
 
-Yes, for [a much narrower sampling interval](Boxes.md#the-chance-of-a-pass-within-a-fixed-distance). The kernel checks the bound at $`10^{-34}`$, including specified errors in both initial velocities. The change of interval matters when comparing the two probabilities.
+Yes. For [a much narrower sampling interval](Risk.md), Lean checks the bound at $`10^{-34}`$, including specified errors in both initial velocities. That interval contains only 22 collision settings. The square-root bounds there and the cube-root limit here apply to different sampling intervals.
 
 ## How long should a calculation run?
 

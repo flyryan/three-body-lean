@@ -2,6 +2,8 @@
 
 [What the calculation predicts](../../docs/Boxes.md) · [All formal statements](../../docs/AuditBoxes.md) · [Toolchain setup](../../docs/Verification.md)
 
+For the exact count of 22 collision velocities and an executable forecast, [check the order-seven proof](../moments/README.md).
+
 Use the repository root. The first two commands check the theorem and all dependencies in Lean. They use the source files committed in the repository.
 
 ```sh

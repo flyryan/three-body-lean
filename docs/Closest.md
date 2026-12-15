@@ -49,7 +49,7 @@ The [spacing law](Spacing.md) explains why the available room shrinks so rapidly
 
 [The first visit within a given distance](Waiting.md) may be much earlier than the closest pass. Its timing distribution is a separate question.
 
-For [a narrow interval of velocities](Boxes.md), Lean puts every closest pass between times 30,729 and 30,978 and checks the numerical bounds in the kernel.
+For [a narrow interval of velocities](Precision.md), Lean places every closest instant between times 30,833.9458 and 30,866.9339. It also identifies [21 settings where two passes tie](../ThreeBody/WaveSevenResults.lean#L25) for each fixed outward speed.
 
 As the launch approaches the limiting velocity from above, [every time of closest approach follows the same timing law](Windows.md). This includes both tied passes.
 

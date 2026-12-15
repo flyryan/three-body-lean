@@ -52,6 +52,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [The timing forecast](Windows.md) connects [the short-window estimate](../ThreeBody/SpatialProfileUniform.lean#L26) to [actual closest times](../ThreeBody/SpatialProfileClosest.lean#L38) and [the √3 ratio](../ThreeBody/SpatialProfileQuarter.lean#L28). [All 72 proofs](AuditWindows.md) lead to [the two launch families](../ThreeBody/SpatialProfileResults.lean#L23).
 
+[The 22 collision velocities](Precision.md) and [21 ties](../ThreeBody/WaveSevenResults.lean#L25) have [explicit locations with error bounds](../ThreeBody/WaveSevenResults.lean#L33). See [the rational reader](../ThreeBody/WaveSevenUse.lean#L24), [a reading that requires both candidates](../ThreeBody/SpatialNoiseResults.lean#L32) and [the sharp effect of velocity errors on the chance of collision](Risk.md). [Run these checks](../checks/moments/README.md).
+
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
 
 [Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
@@ -759,7 +761,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 13093 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 13549 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -837,3 +839,4 @@ These 13093 declarations are grouped by their role in the proofs. The [verificat
 * [The order-five calculation, the closest pass and a finite probability bound](AuditBoxes.md)
 * [Bias in the launch distribution](AuditSampling.md)
 * [First and last visits below a fraction of the late gap](AuditWindows.md)
+* [Exactly 22 collision velocities and the closest pass](AuditPrecision.md)

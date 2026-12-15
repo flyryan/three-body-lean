@@ -10,7 +10,7 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 * **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
 * **Four questions from the literature.** [Compare each question with its Lean statement](docs/Questions.md). They concern first alignments, nearly symmetric triangles, the middle body in a lineup and the least action of a straight expansion. The [Euler criterion](docs/Euler.md) has a short proof that works for unequal masses.
-* **Near misses and exact collisions.** In [one family](docs/Collisions.md), two bodies pass closer and closer forever without touching. Change one velocity slightly and they can collide on a pass of your choice. We can [predict the timing](docs/Windows.md) and [bound the closest approach nearly 20,000 passes in advance](docs/Boxes.md).
+* **Near misses and exact collisions.** In [one family](docs/Collisions.md), two bodies pass closer and closer forever without touching. For a nearby launch, we can [identify the 19,640th pass as the closest for all time](docs/Precision.md). A tiny change in velocity can instead produce an exact collision.
 * **A general rule for following the motion.** [The proof in three dimensions](docs/Spatial.md) specifies how to continue through a two-body collision. A [convergent series](docs/Series.md) gives positions up to a possible triple collision. [Try the solver](checks/README.md#forecasting-from-positions-and-velocities).
 
 [Main results verified in Lean](#main-results-verified-in-lean) · [Questions for independent review](#questions-for-independent-review)
@@ -38,7 +38,7 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 **How likely is a very close pass?** Pick the sideways velocity uniformly in the same experiment. For very small distances, [reducing the target distance by a factor of eight](docs/Chance.md) roughly halves the chance the bodies will ever come that close. This holds even after removing all launches that collide.
 
-**Can we give a number for a specific target?** For [a much narrower range of launch velocities](docs/Boxes.md), the pair will come closest between times 30,729 and 30,978. Among velocities drawn uniformly across that interval, [at least 0.07106% and less than 0.1%](docs/Boxes.md#the-chance-of-a-pass-within-a-fixed-distance) bring the bodies within $`10^{-34}`$ of their starting separation. Lean checks the numbers, including the allowance for rounding both velocities.
+**How precise is the forecast?** In [an interval one trillionth wide](docs/Precision.md), exactly 22 sideways velocities cause a collision. At the midpoint, the pair comes closest between times 30,849.6538 and 30,849.6551 and stays apart forever. Draw a velocity uniformly from this interval and the [chance of coming closer](docs/Risk.md) than $`10^{-34}`$ times the initial distance is between 0.08730392% and 0.0887128%.
 
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
@@ -66,7 +66,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 13093 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 13549 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -450,7 +450,7 @@ For a gap of $`10^{-24}`$ times the initial distance, [a program run](docs/Spin.
 </details>
 
 <details>
-<summary><strong>Probability, closest passes and waiting times · Questions 34–39</strong></summary>
+<summary><strong>Probability, closest passes and waiting times · Questions 34–40</strong></summary>
 
 ### 34. How often does the pair get very close?
 
@@ -472,9 +472,9 @@ Pick a tiny target distance. Among the launches that ever get that close, [Lean 
 
 ### 37. Can we predict the closest pass nearly 20,000 passes in advance?
 
-In [an interval one trillionth wide](docs/Boxes.md#what-the-two-launch-intervals-predict), every launch has its closest approach at a pass with index between 19,563 and 19,720. The limiting gap on late passes exceeds 325 million times the all-time minimum. This inequality also covers contact. For each permitted speed of the third body, [21 or 22 distinct sideways velocities produce a collision](ThreeBody/WaveFiveCount.lean#L31), once each.
+For [a particular set of velocities](docs/Precision.md#set-up-the-launch), the two bodies come closest on the **19,640th pass**. This is the minimum over every instant in their future. Across a wider range of inputs, [22 distinct settings](ThreeBody/WaveSevenResults.lean#L25) produce a collision and 21 more give two equally close passes. The [calculation](checks/moments/README.md) covers every outward speed in the stated range.
 
-[The finite probability bound](ThreeBody/WaveFiveResults.lean#L24) holds even when both velocities have specified errors. [The order-five proof](checks/wavekernel/README.md) includes the numerical calculation in Lean’s kernel. The separate [higher-precision results](docs/Spin.md) still rely on running the evaluator.
+The [probability bounds](docs/Risk.md) allow errors in both velocities. Lean checks the numbers in the [order-five](docs/Boxes.md) and [order-seven](docs/Precision.md#how-the-forecast-works) proofs. The separate [higher-precision estimates of the limiting velocity](docs/Spin.md) still rely on running the evaluator.
 
 ### 38. What if some velocities are more likely than others?
 
@@ -488,6 +488,12 @@ With a continuous probability density positive at the limiting velocity, the [ch
 
 Measure the [first and last times](ThreeBody/SpatialProfileQuarter.lean#L28) the separation is at most a quarter of the distance that the closest passes approach in the long run. Their ratio, last divided by first, tends to **√3**. The proof includes velocities that lead to an actual collision. [See the curve and its limits](docs/Windows.md).
 
+### 40. Can a velocity reading be too imprecise to choose a pass?
+
+Yes. [One reading](docs/Precision.md#how-much-precision-does-the-forecast-need) is consistent with the 19,640th pass alone, the next pass alone or a tie. [Lean proves that both answers are needed](ThreeBody/SpatialNoiseResults.lean#L32). Every launch covered by this reading avoids collision.
+
+A device may also [change the velocity it delivers](docs/Risk.md#how-a-device-could-change-the-probability-of-exact-contact). An adjustment of at most $`10^{-18}`$ that sends many requests to the same velocity can raise the collision probability from zero to 44 in a million. This is the largest possible value under those assumptions.
+
 </details>
 
 ## How to check the proofs
@@ -500,7 +506,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **2592 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **13093 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **2811 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **13549 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -586,7 +592,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** For one uniformly chosen sideways velocity, the [probability of a close pass](docs/Chance.md) obeys a [cube root law](ThreeBody/SpatialTubeResults.lean#L20). The proof covers fixed speed and fixed energy.
 * **Lean checked.** [Which pass comes closest](docs/Closest.md), including [every tie and the cases with no closest instant](ThreeBody/SpaceFlyoutStepsReport.lean#L29). The proof also identifies the safest velocity between successive collisions.
 * **Lean checked.** Among launches that ever reach a tiny target, the [first visit](docs/Waiting.md) follows the same [limiting law for elapsed time and pass count](ThreeBody/SpatialWaitRecord.lean#L28).
-* **Lean checked, including the numbers.** [The closest pass, its date and the number of launch velocities that collide](docs/Boxes.md) in a narrow speed interval. The [finite probability bound](ThreeBody/WaveFiveResults.lean#L24) includes errors in both velocities. [Reproduce the calculation](checks/wavekernel/README.md).
+* **Lean checked, including the numbers.** [The closest pass, its date and the counts of collisions and ties](docs/Precision.md) in a narrow range of launch velocities. [The probability bounds](docs/Risk.md) include errors in both velocities. [Try the forecast](checks/moments/README.md).
 * **Lean checked.** [Biased velocity selection](docs/Sampling.md) gives a [necessary and sufficient condition](ThreeBody/SpatialWeightCriterion.lean#L40) for the cube-root coefficient, a test at any one scaled deadline, and [an atomless fourth-root example](ThreeBody/SpatialWeightFourth.lean#L46).
 * **Lean checked.** [Timing unusually close visits](docs/Windows.md) covers [short observation windows](ThreeBody/SpatialProfileUniform.lean#L26), [every deepest approach](ThreeBody/SpatialProfileVisit.lean#L26) and the [first and last visits](ThreeBody/SpatialProfilePhysical.lean#L23) below any fixed fraction of that launch’s eventual closest-pass distance.
 * **Lean proof and program runs.** [Predict or choose the final rotation](docs/Spin.md) and [allow for rounding](ThreeBody/SpaceFlyoutShiftAllow.lean#L48). The [independent calculation](checks/wave/README.md#independent-calculation) agreed with all 794 intervals, including a case where the two answers are distinct yet too uncertain for the rounding guarantee.

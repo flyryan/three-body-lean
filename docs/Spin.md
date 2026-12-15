@@ -8,7 +8,7 @@ At outward speed one the [calculation](../checks/wave/probe12.txt#L3) puts the f
 
 **Evidence for the decimals.** The Lean kernel checks the mathematical error bounds and the implications of a successful calculation. The numbers on this page come from running Lean. [A separate program](../checks/wave/README.md#independent-calculation) checks them with a different calculation. An overlap between two computed intervals is a consistency check. The [command-line checks](../checks/wave/refusals.py) also test requests that must fail.
 
-For [a separate order-five result](Boxes.md), Lean checks the numerical inputs and reductions in the kernel. It bounds the date of every closest pass over an entire range of both velocities.
+For [a separate order-five result](Boxes.md), Lean checks the numerical inputs and reductions in the kernel. It bounds the date of every closest pass over an entire range of both velocities. The [order-seven result](Precision.md) gives the exact collision count and covers each pass that could come closest.
 
 ## What can we ask?
 
