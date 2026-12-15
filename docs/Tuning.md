@@ -84,9 +84,13 @@ The [fixed-speed evaluator](../ThreeBody/SpaceFlyoutTuneWarm.lean#L51) works thi
 
 ## What happens if you ask for more digits?
 
+**For a zero target**, a [polynomial calculation](Wave.md) can narrow the interval without calculating any trajectory. At speed one a run at order 12 gave a width below $`2^{-83}`$. Lean proves the bound whenever the calculation succeeds. At some inputs a higher order may yield little or no improvement.
+
+**For any requested accuracy**, the next method calculates trial orbits.
+
 The inputs can be programs that return rational numbers at any requested precision, together with proofs of their accuracy. For a trial velocity, a [search for a sufficiently late observation](../ThreeBody/SpaceFlyoutTuneRead.lean#L33) controls the remaining error in $`F`$. It allows for possible collisions on trial trajectories.
 
-For a desired limit $`w`$ the correction takes the current trial value, subtracts the computed limit and adds $`w`$. It keeps the next trial inside the allowed interval. The [exact correction](../ThreeBody/SpaceFlyoutTuneInverse.lean#L61) reduces the error by a factor of at least 160. Even with rounding and approximate observations, [one step gains seven bits of absolute accuracy](../ThreeBody/SpaceFlyoutTuneIterate.lean#L32). This proves termination for any requested precision. How much work each observation takes is a separate question. The fourteen examples test the first estimate only.
+For a desired limit $`w`$ the correction takes the current trial value, subtracts the computed limit and adds $`w`$. It keeps the next trial inside the allowed interval. The [exact correction](../ThreeBody/SpaceFlyoutTuneInverse.lean#L61) reduces the error by a factor of at least 160. Even with rounding and approximate observations, [one step gains seven bits of absolute accuracy](../ThreeBody/SpaceFlyoutTuneIterate.lean#L32). This proves termination for any requested precision. How much work each observation takes is a separate question. The fourteen examples from `KickRun.lean` test the short formula only.
 
 To replay the proof from its imports, use
 

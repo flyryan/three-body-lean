@@ -26,7 +26,7 @@ For **every** $`p\ge1`$ the unique choice $`k`$ that makes the final relative an
 
 and gives the behavior below. At $`p=1`$ the energy in the center-of-mass frame is strictly less than $`-2/3`$. Alternatively, [prescribe any energy](../ThreeBody/SpatialAverageExample.lean#L54) from $`-2/3`$ upward, including zero. [Both velocities are then determined](../ThreeBody/SpaceFlyoutTuneOutput.lean#L43) in this family.
 
-**We can calculate the missing velocity.** Within $`|k|\le 1/100`$, [exactly one choice](Tuning.md) makes the pair's angular momentum tend to zero. At $`p=1`$ it is about −0.000001804. The proof supplies approximations with any requested accuracy. The exact value matters for what happens after arbitrarily long times.
+**We can calculate the missing velocity.** Within $`|k|\le 1/100`$, [exactly one choice](Tuning.md) makes the pair's angular momentum tend to zero. At $`p=1`$ it is about −0.000001804. The proof supplies approximations with any requested accuracy. The exact value matters for what happens after arbitrarily long times. [The higher-precision calculation](Wave.md) estimates this velocity directly from the starting data.
 
 **What if the velocity changes?** [Exactly one value per pass](Collisions.md#the-collision-sequence) leads to a collision. These values converge to the velocity used here, which produces no collisions. For a nearby rational velocity [a separate bound](Collisions.md#an-example-with-exact-starting-data) keeps the two bodies apart even though they come extraordinarily close.
 

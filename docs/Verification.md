@@ -283,6 +283,8 @@ lake env lean --run KickRun.lean
 lake env leanchecker --fresh ThreeBody.SpaceFlyoutTuneWarm
 ```
 
+For [the higher-precision calculator](Wave.md#reproduce-the-calculation), review [the polynomial test](../ThreeBody/SpaceFlyoutWaveValidator.lean#L26) and [the conclusion on success](../ThreeBody/SpaceFlyoutWaveRun.lean#L43). Replay the proof with `lake env leanchecker --fresh ThreeBody.SpaceFlyoutWaveRun` after building that module. [The numerical checks](../checks/shooting/README.md#reproducing-the-checks) test the runtime outputs separately.
+
 To check [the collision classification](Collisions.md#reproduction), compare the [statements for every launch](../ThreeBody/SpatialTuneCatalog.lean#L29) with the [proof that all minima are counted](../ThreeBody/SpatialTunePasses.lean#L48) and the [bound across two clocks](../ThreeBody/SpatialTuneSecant.lean#L44). The [rational example](../ThreeBody/SpatialTuneExample.lean#L57) uses a separate estimate for the limiting velocity.
 
 ```sh

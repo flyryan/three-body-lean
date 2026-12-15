@@ -73,6 +73,8 @@ For the rational example we only need the [checked interval](../ThreeBody/SpaceF
 
 ## How fast do the collision velocities converge?
 
+[We can enclose the limiting velocity directly from the initial positions and a speed or energy](Wave.md). Even a very narrow interval with that velocity in its interior contains infinitely many collision velocities.
+
 Let $`t_n`$ be the time of pass $`n`$ **on the limiting launch**, with $`p_{\ast}=\varphi(k_{\ast})`$. [Lean proves](../ThreeBody/SpatialTuneWindow.lean#L27) that for all sufficiently large $`n`$,
 
 ```math

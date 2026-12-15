@@ -129,6 +129,8 @@ I checked what an observer measuring just the distance would see. Even though on
 
 I followed the equal-mass launches on either side of the velocity that gives infinitely many shrinking near misses. Lean checked [which velocity causes a collision on each pass](Collisions.md) and [an example with rational starting data](Collisions.md#an-example-with-exact-starting-data) where B and C pass at less than $`10^{-18}`$ times their initial separation infinitely often.
 
+I checked how precisely the velocity could be calculated from the [initial positions and a speed or energy](Wave.md). The Lean and Python programs agreed in [30 comparisons](../checks/shooting/README.md).
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -152,3 +154,4 @@ I followed the equal-mass launches on either side of the velocity that gives inf
 * [Recurring speeds and the two right triangles](https://github.com/flyryan/three-body-lean/tree/6e4a8be164c8f39257bffa279c312830102b036f)
 * [The unique sideways launch and fourteen examples](https://github.com/flyryan/three-body-lean/tree/2d6d4fff5cfd84f35fd14c29c426b08772ae886c)
 * [Repeated reversals during permanent escape](https://github.com/flyryan/three-body-lean/tree/65887e9a7e8c0048109b23649b395d705d375fd2)
+* [One collision launch per pass and the closest distance at every other launch](https://github.com/flyryan/three-body-lean/tree/8aa7caee00e6a8acc92c499450958ce50d445d09)
