@@ -45,6 +45,8 @@ For [escape with subsequent binary contacts](Ejection.md), compare [Hietarinta a
 
 For a different formulation see Theorem 1.1 of Guardia, Lamas and Seara, [arXiv version, p. 2](https://arxiv.org/pdf/2407.17343v1#page=2) and [author-hosted version, p. 3](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3). The [comparison](Speeds.md#comparison-with-the-literature) concerns the instantaneous speeds of the stated interbody vectors. The [article](https://doi.org/10.1007/s00220-025-05283-9) studies the planar circular restricted problem. Its main results are separate from the introductory classification.
 
+Compare [Guardia, Kaloshin and Zhang, Theorem 1.1, preprint p. 1](https://arxiv.org/pdf/1805.00800#page=1). In addition to the index issue described in [the comparison](Speeds.md#comparison-with-the-literature), there is a difference between relative speed and the [rate of change of distance](Reversals.md). The two checked examples exclude limits of both measurements for the long sides.
+
 For the classical circle traced by a Kepler velocity vector, see [Gibbons on Hamilton’s hodograph](https://arxiv.org/pdf/1509.01286#page=3). The [single-speed test](Speeds.md#the-velocity-calculation) expresses the geometry of that circle in terms of the asymptotic orbit.
 
 ## Euler’s straight-line action problem

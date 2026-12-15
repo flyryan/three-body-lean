@@ -16,6 +16,7 @@ In addition to the library, four separate builds have their own axiom reports.
 | When do six fixed comparisons detect escape? | [Four statements for the two triangles and nearby launches](../Observations.lean) | [Reuse both builds](Detection.md#check-the-observation-times) |
 | Which orbit do the remaining bodies approach? | [Four orbit statements](../Orbits.lean#L19) | [Check both families](Kepler.md#reproduction) |
 | What do observers on the three bodies measure? | [Four statements on speed intervals](../Orbits.lean#L47) | [Definitions and proof](Speeds.md) |
+| Can a distance decrease during a permanent escape? | [Four statements on reversals](../Orbits.lean#L66) | [Proof](Reversals.md) and [audit](AuditReversals.md) |
 
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
@@ -734,7 +735,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 11424 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 11476 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -799,3 +800,4 @@ These 11424 declarations are grouped by their role in the proofs. The [verificat
 * [Near misses at prescribed energy and angular momentum](AuditIntegrals.md)
 * [Instantaneous speeds during escape](AuditSpeeds.md)
 * [Choosing a unique launch for repeated near misses](AuditTuning.md)
+* [When a distance decreases during permanent escape](AuditReversals.md)

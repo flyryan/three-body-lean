@@ -110,6 +110,8 @@ From mass 4, the path of mass 5 [approaches a fixed ellipse](Ellipse.md). Starti
 
 The relative speed of each pair [takes every value from 4 to 19](Speeds.md#two-checked-examples) in every sufficiently late interval of one limiting period. This includes the speed of mass 3 relative to mass 4, and separately its speed relative to mass 5. The escape speed above uses their center of mass.
 
+Even the distance to one fixed companion [repeatedly decreases](Reversals.md) at more than eight units per unit time while the other distance increases. The [exact result](../Orbits.lean#L73) and [spatial family](../Orbits.lean#L68) cover arbitrarily late intervals.
+
 ## Reproduce the calculation
 
 ### Full kernel check

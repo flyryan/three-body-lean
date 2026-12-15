@@ -42,6 +42,7 @@ def main():
         names = (
             "burrau_family", "burrau_at_rest", "second_family", "second_at_rest",
             "burrau_speeds", "burrau_speeds_at_rest", "second_speeds", "second_speeds_at_rest",
+            "burrau_reversal", "burrau_reversal_at_rest", "second_reversal", "second_reversal_at_rest",
         )
         audit(["ThreeBody.Space.Tidal.Scattering." + n for n in names], "Orbits")
 

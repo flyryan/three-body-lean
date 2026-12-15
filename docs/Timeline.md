@@ -125,6 +125,8 @@ I went back to the two right triangles to ask what an observer on each body woul
 
 I then asked how precisely the equal-mass launch had to be set. I checked that [only one sideways velocity works](Tuning.md#why-the-answer-is-unique) in the stated interval and ran [fourteen examples](Tuning.md#run-the-examples) that calculate a first estimate directly from the launch data.
 
+I checked what an observer measuring just the distance would see. Even though one body escapes, [its distance from a companion keeps decreasing and increasing](Reversals.md) in both triangles.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -146,3 +148,4 @@ I then asked how precisely the equal-mass launch had to be set. I checked that [
 * [The equal-mass near misses and the leading torque formula](https://github.com/flyryan/three-body-lean/tree/e7578150a34d6e72b385d75dc39d258063363301)
 * [Fixed integrals and seventh-power bounds for arbitrary masses](https://github.com/flyryan/three-body-lean/tree/c11b25a0c7b9da22d174eac102f479fed62ab92a)
 * [Recurring speeds and the two right triangles](https://github.com/flyryan/three-body-lean/tree/6e4a8be164c8f39257bffa279c312830102b036f)
+* [The unique sideways launch and fourteen examples](https://github.com/flyryan/three-body-lean/tree/2d6d4fff5cfd84f35fd14c29c426b08772ae886c)

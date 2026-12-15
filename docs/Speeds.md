@@ -33,6 +33,8 @@ Write $`r=A-B`$ for the displacement from B to A at time $`t`$.
 
 The [formal definition](../ThreeBody/SpatialPassageSides.lean#L32) takes the derivative of the vector before taking its norm. Changing the orientation of the vector preserves that norm.
 
+The last row can even be **negative** as the body escapes. In both examples [one long distance repeatedly shrinks and grows](Reversals.md), and the rates of change of both distances fail to converge.
+
 ## When both speeds can settle down
 
 Suppose a body separates from each companion at least linearly in time, while the distance between the companions stays bounded. We allow all positive masses and all signs of the total energy. The [assumptions](../ThreeBody/SpaceFlyoutRay.lean#L23) require no positive lower bound for the pair.
@@ -91,6 +93,8 @@ Multiply by the appropriate mass fraction. Adding $`c`$ at the slow end and subt
 The introductory Theorem 1.1 in Guardia, Lamas and Seara’s [arXiv version, p. 2](https://arxiv.org/pdf/2407.17343v1#page=2) and [author-hosted text, p. 3](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3) defines each $`r_i`$ as a vector between bodies. Its hyperbolic–elliptic case asks for positive limits of $`\lVert\dot r_i\rVert`$ for both long sides. **Read literally, that condition excludes both triangles.** Their two long distances diverge and the third stays bounded, so none of the other six cases applies either.
 
 Lean [spells out the seven alternatives](../ThreeBody/SpatialPassageList.lean#L46) and [checks the exact exception](../ThreeBody/SpatialPassageClassification.lean#L45). For boundedness it suffices to require a bound at late times, which is weaker than a bound from launch. An independent reader should check the interpretation against the cited versions. The distinction concerns the introductory account of the general problem. The paper’s main theorems concern the planar circular restricted problem, with a different setup. No claim of priority is made for the observation or the underlying Kepler geometry.
+
+Another version appears in [Guardia, Kaloshin and Zhang, Theorem 1.1, preprint p. 1](https://arxiv.org/pdf/1805.00800#page=1). Its hyperbolic–elliptic line as printed uses the same index for a distance going to infinity and a bounded distance. Correcting that index alone leaves the issue with the velocity limits. Even interpreting those velocities as [rates of change of the distances](Reversals.md) does not give the classical statement. These observations concern the summaries of the general problem. Neither restricted-problem result is at issue.
 
 ## Reproduction
 

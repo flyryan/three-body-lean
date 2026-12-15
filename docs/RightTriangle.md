@@ -32,6 +32,8 @@ These bounds prove that A eventually leaves every bounded neighborhood of the ot
 
 In every sufficiently late interval as long as one orbit of the limiting binary, each of the three relative speeds [takes every value from 5 to 50](Speeds.md#two-checked-examples). This holds throughout the spatial box. The [combined build](Kepler.md#reproduction) checks the speed statement after the escape proof.
 
+The escaping body also [repeatedly gets closer to a fixed companion](Reversals.md) at more than 22 units per unit time. The [exact release](../Orbits.lean#L82) and [entire spatial family](../Orbits.lean#L78) share this property.
+
 ## How the calculation ends
 
 * **Through time 67**, the [first and last boxes](../ThreeBody/SpaceFlyoutTriple.lean#L30) and every intermediate step are part of the proof. The [join rule](../ThreeBody/SpaceFlyoutTriple.lean) requires matching boxes. Error bounds cover the continuous motion between the endpoints.

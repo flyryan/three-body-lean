@@ -8,6 +8,8 @@
 
 **Does a steady escape mean the speeds settle down?** In both triangles, each body sees the other two speed up and slow down forever. Lean checks [the whole range from 4 to 19 for Burrau and from 5 to 50 for the second triangle](docs/Speeds.md#two-checked-examples). Each relative speed takes every value in its range during every sufficiently late interval as long as one orbit of the remaining pair.
 
+**Can the escaping body still get closer?** Yes. In both triangles, one of the two long distances [keeps switching between growing and shrinking](docs/Reversals.md). This happens in every sufficiently late orbit of the remaining pair.
+
 **Can a program tell from the starting data?** [Try the escape search](docs/Detector.md#try-two-starting-triangles). It eventually confirms escape whenever one body recedes at least linearly and the other two stay between fixed positive distances. Lean also proves that [the pair approaches one specific orbit](docs/Kepler.md), down to where they are on it at a given time. An unsuccessful run leaves the question open.
 
 **What if the pair keeps colliding?** The [bounded-pair search](docs/Bounded.md) works at any energy. A successful search proves the pair approaches [one specific repeating motion](docs/Radial.md). It can be a straight trip to zero separation and back. In [three checked examples](ThreeBody/SpaceFlyoutLiterals.lean#L63), the real pair collides at least once every 3.75 time units.
@@ -40,7 +42,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 11424 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 11476 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -339,6 +341,8 @@ We can also [choose the starting separation](docs/GapScale.md) of the pair if it
 
 For [both right triangles](Orbits.lean#L47) the speeds keep changing within finite bounds. For the [shrinking near misses](ThreeBody/SpatialPassageExample.lean#L56), all three speeds exceed any chosen bound together, infinitely often. In both situations the two long distances divided by time approach the same positive number. This distinction [matters when reading a summary of the classical classification](docs/Speeds.md#comparison-with-the-literature).
 
+There is a second effect if we track **only the distances**. In every sufficiently late interval of one limiting period, [A gets closer to one companion while moving away from the other](Orbits.lean#L66). At another time both distances grow. The same companion sees A approach in every such interval, at more than 8 distance units per unit time for Burrau and more than 22 in the second triangle. [Lean checks the local highs and lows of that distance](docs/Reversals.md#what-the-observer-measures).
+
 ### 29. Can we calculate the launch that produces those near misses?
 
 **Yes, for the equal-mass example in question 26.** If A leaves at speed one, the sideways velocity of C relative to B is about **−0.000001804**. Lean proves [exactly one value between −0.01 and 0.01](docs/Tuning.md#what-is-unique) gives the required limit. Change it even slightly within that interval and the late passes stay a positive distance apart.
@@ -393,7 +397,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **2195 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **11424 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **2211 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **11476 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -432,6 +436,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** The [initial gap estimate](ThreeBody/SpatialAverageSeventh.lean#L64) gives [a family in a plane](ThreeBody/SpatialAverageGaps.lean#L30) and [one in space](ThreeBody/SpatialAverageGaps.lean#L48). The leading constant at late close passes can be [arbitrarily small](ThreeBody/SpatialAverageSmall.lean#L47) with the energy and angular momentum magnitude held fixed.
 * **Lean checked.** The [speed classification](ThreeBody/SpatialPassageClassification.lean#L45) covers every linearly escaping body with a bounded pair. The [test for one side](ThreeBody/SpatialPassageTests.lean#L46) uses the limiting two-body orbit and the final escape velocity.
 * **Lean checked.** In [both spatial families](Orbits.lean#L47), the three relative speeds [repeatedly cross a whole interval](docs/Speeds.md). The checks use every step from launch and the subsequent estimates for all time.
+* **Lean checked.** For a [periodic limiting pair](docs/Kepler.md), the rate of change of either long distance has a limit [exactly when the escape direction is perpendicular to the orbital plane](ThreeBody/SpatialSightCriterion.lean#L55). In the two right triangles [both rates keep changing and at least one keeps reversing sign](docs/Reversals.md).
 * **Lean checked.** An [eventual speed bound on any one pair](ThreeBody/SpatialPassageTests.lean#L32) forces a positive lower bound on late binary separation in this escape regime. With [arbitrarily close passes](ThreeBody/SpatialPassageCommon.lean#L55), all three speeds become arbitrarily large together at ordinary instants.
 * **Lean checked.** [The smallest separation in every six-unit window](ThreeBody/SpatialAxisThreshold.lean#L50) has matching leading bounds for a whole family. A [single equality test](ThreeBody/SpatialAxisSearch.lean#L33) classifies all three searches for explicit fractions in that family.
 * **Lean checked.** For [one velocity supplied by a program](docs/Names.md), no algorithm can always decide exact contact, or even [predict a guaranteed positive lower bound](ThreeBody/SpatialNamesReserve.lean#L66) on the separated cases while halting for all inputs.

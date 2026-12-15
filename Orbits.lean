@@ -2,12 +2,12 @@ module
 
 public import ThreeBody.SpatialKeplerRecognition
 public import ThreeBody.SpatialPassageFirst
-public import ThreeBody.SpatialPassageSecond
+public import ThreeBody.SpatialSightRecord
 public import Observations
 import RightProof.Complete
 import BurrauKernel
 
-/-! # The limiting binary and the individual speeds for two checked right triangles -/
+/-! # Permanent escape, individual speeds and changes in distance for two right triangles -/
 @[expose] public section
 open Set Filter Real
 open scoped Topology RealInnerProductSpace
@@ -62,5 +62,25 @@ theorem second_speeds (hp : Perturbed Q V) :
 theorem second_speeds_at_rest :
     ∃! f, Passage.Measured system (1/1000) 5 50 initial 0 f :=
   second_speeds Perturbed.base
+
+/-- Reversals of actual distance. See Sight.Repeated for the recurring
+signs and Sight.Repeated.record for the local extrema. -/
+theorem burrau_reversal (hp : Newton.Family.Box9 (1/2^1200) Q Seven.initial)
+    (hv : Newton.Family.Box9 (1/2^1200) V 0) :
+    ∃! f, Sight.Repeated Seven.masses (1/2500) 4 19 8 Q V f :=
+  Sight.first Newton.Radix.checked hp hv
+
+theorem burrau_reversal_at_rest :
+    ∃! f, Sight.Repeated Seven.masses (1/2500) 4 19 8 Seven.initial 0 f :=
+  burrau_reversal (Newton.Family.Box9.refl (by positivity) _)
+    (Newton.Family.Box9.refl (by positivity) _)
+
+theorem second_reversal (hp : Perturbed Q V) :
+    ∃! f, Sight.Repeated system (1/1000) 5 50 22 Q V f :=
+  Sight.second Newton.Pythagoras.checked hp
+
+theorem second_reversal_at_rest :
+    ∃! f, Sight.Repeated system (1/1000) 5 50 22 initial 0 f :=
+  second_reversal Perturbed.base
 
 end ThreeBody.Space.Tidal.Scattering

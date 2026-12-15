@@ -46,7 +46,7 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-The library audit covers `ThreeBody/`. The following builds check 29 additional named results and the generated arithmetic.
+The library audit covers `ThreeBody/`. The following builds check 33 additional named results and the generated arithmetic.
 
 | Build | Named results | What it checks |
 | --- | ---: | --- |
@@ -54,7 +54,7 @@ The library audit covers `ThreeBody/`. The following builds check 29 additional 
 | [Burrau timing](Kernel.md#the-escape-speed-and-two-unit-windows) | [2](../BurrauTiming.lean) | Escape speed and windows of time on the limiting orbit |
 | [36–77–85](RightTriangle.md#reproduction) | [4](../RightTriangle.lean) | Nine blocks and the second permanent escape proof |
 | [Observations](../Observations.lean) | 4 | The six comparisons on both triangles |
-| [Orbits](Kepler.md#reproduction) | [8](../Orbits.lean) | Convergence to periodic motion and [repeated speed intervals](Speeds.md) for both exact releases and both spatial boxes |
+| [Orbits](Kepler.md#reproduction) | [12](../Orbits.lean) | Convergence to periodic motion, [repeated speed intervals](Speeds.md) and [changes of direction](Reversals.md) for both exact releases and both spatial boxes |
 
 Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration. It also compares three lists, the public lemmas and theorems in `ThreeBody/`, the entries in `Audit.lean` and the [complete index](ProofIndex.md#complete-axiom-audit). A missing or duplicate entry fails the run.
 
@@ -298,6 +298,8 @@ To check the [search from initial data](Detector.md), read [the statement for ra
 For the [limiting orbit](Kepler.md), start with [the exact conclusion](../ThreeBody/SpatialKeplerRecognition.lean#L41). In the proof, [the phase bound](../ThreeBody/SpatialKeplerPhase.lean#L51) fixes the point on the orbit. [Uniqueness](../ThreeBody/SpatialKeplerAsymptote.lean#L51) requires only agreement in position up to an error tending to zero.
 
 For the [speed intervals](Speeds.md#reproduction), check the definition of [relative speed](../ThreeBody/SpatialPassageSides.lean#L40) and the order of the quantifiers in [Sweep](../ThreeBody/SpatialPassageRecurrent.lean#L30). The low and high times work for all three pairs. Each intermediate value has its own time. [The joined build](Kepler.md#reproduction) includes both certified finite calculations.
+
+For [changes in the distances](Reversals.md#reproduction), compare [the exact criterion](../ThreeBody/SpatialSightCriterion.lean#L55) with [the two alternatives for a fixed companion](../ThreeBody/SpatialSightObserve.lean#L39). [The last step](../ThreeBody/SpatialSightRecord.lean#L42) forces a local minimum and maximum of the physical distance.
 
 For the [search that permits collisions](Ejection.md), check [the negative-energy hypothesis](../ThreeBody/SpaceFlyoutFinder.lean#L122), [the surviving velocity at a collision](../ThreeBody/SpaceFlyoutSpectator.lean#L72) and [the criterion on the regularized variables](../ThreeBody/SpaceFlyoutContactRead.lean#L61). The example proves [existence of a collision in each window](../ThreeBody/SpaceFlyoutHitReports.lean#L51) without supplying its exact numerical time.
 
