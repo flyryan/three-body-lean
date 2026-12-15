@@ -64,7 +64,7 @@ Let $`d`$ be the distance **in sideways velocity** from $`k`$ to the nearest mem
 
 The infimum is the greatest lower bound on all future separations. The bodies need never reach it. At $`k_{\ast}`$ the infimum is zero even though the distance at every finite time is positive.
 
-There are two further estimates.
+As the launch approaches the limiting velocity, [the bounds narrow to an exact quadratic law](Sensitivity.md). There are two further estimates.
 
 * For the [distance at a specified pass](../ThreeBody/SpatialTuneClosest.lean#L27), use the same bounds with $`d=|k-k_n|`$.
 * For the [limit of the successive closest distances](../ThreeBody/SpatialTuneCatalog.lean#L44), use $`d=|k-k_{\ast}|`$ and replace 0.246 and 0.254 by 0.2468 and 0.2532. This explains how one collision can occur even when the late passes have a positive lower bound.
@@ -89,7 +89,14 @@ There is an exact limit if we label each launch by its **final signed angular mo
 \lim_{n\to\infty}(n+1)^2 F(k_n)=\frac{2\sqrt D}{P^2}.
 ```
 
-The expression on the left uses the final angular momentum **of the launch that actually collides on pass $`n`$**. This limit and the two-sided estimate for the original input $`k_n`$ are separate statements.
+The expression on the left uses the final angular momentum of the launch that collides on pass $`n`$. For fixed speed or fixed energy the [derivative at the limiting velocity](Sensitivity.md#one-multiplier-for-all-three) gives the exact limit in the original velocity as well.
+
+```math
+\lim_{n\to\infty}(n+1)^2(k_n-k_{\ast})
+   = \frac{2\sqrt D}{P^2 F'(k_{\ast})}.
+```
+
+[The proof](../ThreeBody/SpatialSmoothAccumulation.lean#L54) also covers continuously differentiable speed rules satisfying the stated bounds.
 
 ## Why the proof works
 

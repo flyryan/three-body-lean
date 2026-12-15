@@ -38,6 +38,8 @@ So the final angular momentum increases strictly with the initial sideways veloc
 
 **Rounding matters.** If you miss the exact target by any nonzero amount, the first inequality forces a nonzero final angular momentum. The pair then [stays a positive distance apart after some time](../ThreeBody/SpaceFlyoutReserveOrVisits.lean#L25). Even a very accurate decimal can change the long-term answer.
 
+The [derivative of the final signed angular momentum](Sensitivity.md#one-multiplier-for-all-three) stays between 0.99375 and 1.00625 in the open interval. It exists even when the trial launch causes a collision.
+
 ## A calculation without following the orbit
 
 In the zero-target case define
