@@ -38,6 +38,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Prescribing a gap](Aiming.md) covers [both exact answers](../ThreeBody/SpaceFlyoutPeriInverse.lean#L66), [the ranges for both velocities](../ThreeBody/SpaceFlyoutPeriBox.lean#L44), [the program](../WaveBand.lean) and [all 107 proofs](AuditAiming.md).
 
+[Spacing of collision velocities](Spacing.md) covers [two different distance laws](../ThreeBody/SpatialSpacingResults.lean#L26), the [limits at rational velocities](../ThreeBody/SpatialSpacingCluster.lean#L53) and [all 76 proofs](AuditSpacing.md).
+
 [Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
 
 [Prescribed energy and angular momentum](Integrals.md) and [two-sided estimates from the starting gap](GapScale.md) share an [audit](AuditIntegrals.md).
@@ -743,7 +745,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 12212 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 12288 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -813,3 +815,4 @@ These 12212 declarations are grouped by their role in the proofs. The [verificat
 * [A higher-precision calculation of the sideways velocity](AuditWave.md)
 * [How the closest approach changes with the launch velocity](AuditSensitivity.md)
 * [Choosing a closest approach and proving a safe interval](AuditAiming.md)
+* [The spacing of collision velocities and the two sides of the limiting launch](AuditSpacing.md)

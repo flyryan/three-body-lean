@@ -49,7 +49,7 @@ On the launch $`k_{\ast}`$, let $`t_n`$ be the time of pass $`n`$, $`P`$ the lim
 c=\frac{2\sqrt D}{P^2s}>0.
 ```
 
-This is the error from the limit, measured in the same units as the velocity we set at launch. It does not by itself determine the spacing between two consecutive velocities.
+This measures how far a collision velocity is from the limit. To get [the distance between consecutive collision velocities](Spacing.md#how-far-apart-are-the-collision-velocities), we also need to know how much angular momentum changes over one orbit.
 
 ## A parabola for late passes
 

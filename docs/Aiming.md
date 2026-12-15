@@ -44,6 +44,8 @@ choose [either measurement](../ThreeBody/SpaceFlyoutPeriSample.lean#L56).
 
 **Why two?** Record twice the square root of the gap with the sign of the pair’s angular momentum. For the limiting gap use the sign of the limiting angular momentum. This [signed reading](../ThreeBody/SpaceFlyoutPeriMap.lean#L37) increases continuously with $`k`$. A positive distance $`R`$ corresponds to two readings, $`-2\sqrt R`$ and $`2\sqrt R`$. Each occurs exactly once. A [bound on the inverse](../ThreeBody/SpaceFlyoutPeriInverse.lean#L41) says that increasing the signed reading by $`x`$ increases the required velocity by between $`125x/126`$ and $`125x/124`$. The bound holds independently of the pass number.
 
+[How close the bodies get over the entire flight](Spacing.md#between-two-successive-collisions) can be very different from the limiting gap we ask for here.
+
 ## Which of the two is safe?
 
 For a **limiting gap**, the [two launches](../ThreeBody/SpaceFlyoutPeriBranches.lean#L24) lie on opposite sides of the [tuned velocity](Tuning.md). The lower one always gives collision-free escape. Its distance between B and C stays at least $`0.96R`$ throughout the future.

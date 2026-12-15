@@ -18,6 +18,8 @@
 
 **Can we choose which pass ends in a collision?** In [one equal-mass family](docs/Collisions.md), yes. Every numbered pass has exactly one sideways launch that produces a collision. Each of these launches gives just one collision. As the pass number grows, the launch velocities converge to one where the pair always misses.
 
+**Which way did we miss that limiting velocity?** A small error [in one direction](docs/Spacing.md) leaves a gap roughly proportional to the square of the error. The same error in the opposite direction brings the bodies much closer. Lean checks exactly how close they can get.
+
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
 **[Try the Lean program](checks/README.md#forecasting-from-positions-and-velocities)** with masses, positions, velocities, a time and a tolerance. It gives nine coordinates in your original frame. With nonzero angular momentum, the [automatic calculation](docs/Cartesian.md) is guaranteed to finish at every finite time. At zero angular momentum, an [exact test](docs/Safety.md) can still guarantee an answer for a chosen time before computing any of the motion.
@@ -44,7 +46,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 12212 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 12288 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -367,6 +369,12 @@ For [an exact rational example](docs/Collisions.md#an-example-with-exact-startin
 
 In [one fully checked example](docs/Aiming.md#an-example-checked-in-lean-including-the-numbers), both starting speeds can vary. Every sufficiently late close pass comes within 4% of $`2^{-50}`$ times the starting distance. [A separate calculation](docs/Aiming.md#results-from-running-the-program) targeted $`2^{-152}`$. Its numerical output depends on the Lean runtime.
 
+### 32. How close together are the collision velocities?
+
+Double a large pass number and the space between consecutive collision velocities falls to about an eighth of what it was. [Lean proves the exact multiplier](docs/Spacing.md#how-far-apart-are-the-collision-velocities).
+
+That explains why the direction of a small velocity error matters. Below the limiting velocity, halving the error cuts the closest distance to about a quarter. Above it, the closest distance can be zero. Even if we exclude collisions, [the full range of ratios to the cube of the error](docs/Spacing.md#what-happens-after-a-small-error) is possible in the limit.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -415,7 +423,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **2366 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **12212 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **2388 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **12288 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -454,6 +462,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean proof and program runs.** The [higher-precision calculation](docs/Wave.md) bounds the effect of all future swings of the pair at once. [Lean checks the algorithm](ThreeBody/SpaceFlyoutWaveRun.lean#L43). [All 30 results](checks/shooting/README.md) overlap the intervals from a second implementation.
 * **Lean checked.** [How much does a change in velocity matter?](docs/Sensitivity.md) The pair’s final signed angular momentum [has a continuous derivative](ThreeBody/SpatialSmoothResults.lean#L28) even at collision launches. The same derivative gives [the exact rate of approach](ThreeBody/SpatialSmoothPhysical.lean#L52) of the collision velocities and [three distance estimates](docs/Sensitivity.md#the-three-distances).
 * **Lean checked.** For a prescribed [positive gap on a pass or in the limit](docs/Aiming.md), the [two solutions](ThreeBody/SpaceFlyoutPeriInverse.lean#L66) lie on opposite sides of the zero for that measurement. Lean also checks [a rectangle of starting velocities](ThreeBody/SpaceFlyoutPeriBox.lean#L44), including its numerical bounds.
+* **Lean checked.** The [space between consecutive collision velocities](docs/Spacing.md) shrinks like the inverse cube of the pass number. [The distance law on either side of the limit](ThreeBody/SpatialSpacingResults.lean#L26) also applies when the sideways velocity must be rational.
 * **Lean proof and program runs.** The [safe interval calculation](docs/Aiming.md#a-calculator-for-safe-intervals) gives a whole range of launch velocities. [The 29 output rows](checks/shooting/README.md#safe-intervals) rely on the runtime.
 * **Lean checked.** [Which launches produce a collision?](docs/Collisions.md) For one fixed geometry, the [classification](ThreeBody/SpatialTuneResults.lean#L28) covers every pass at fixed speed or fixed energy in the stated ranges. The collision velocities [approach the tuned velocity at an inverse-square rate](ThreeBody/SpatialTuneWindow.lean#L51). There is a [deadline for a possible collision](ThreeBody/SpatialTuneHorizon.lean#L30) and a [distance bound for the entire future](ThreeBody/SpatialTuneClosest.lean#L56).
 * **Lean checked.** The [initial gap estimate](ThreeBody/SpatialAverageSeventh.lean#L64) gives [a family in a plane](ThreeBody/SpatialAverageGaps.lean#L30) and [one in space](ThreeBody/SpatialAverageGaps.lean#L48). The leading constant at late close passes can be [arbitrarily small](ThreeBody/SpatialAverageSmall.lean#L47) with the energy and angular momentum magnitude held fixed.

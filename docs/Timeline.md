@@ -135,6 +135,8 @@ I found that the pair’s final signed angular momentum changes smoothly with th
 
 I reversed the question and asked which velocities give a chosen gap. Lean checked [the count for a specified pass and for the limit](Aiming.md), including a separate example where both velocities can vary independently.
 
+I calculated how quickly [the collision velocities crowd together](Spacing.md). A launch a little above their limit brings the bodies much closer than a launch equally far below it.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -161,3 +163,4 @@ I reversed the question and asked which velocities give a chosen gap. Lean check
 * [One collision launch per pass and the closest distance at every other launch](https://github.com/flyryan/three-body-lean/tree/8aa7caee00e6a8acc92c499450958ce50d445d09)
 * [A velocity calculation with an error bound over the entire future](https://github.com/flyryan/three-body-lean/tree/e9894f3d81df4f851d52b8f094ea820ca19f2998)
 * [The derivative at collision launches and the three distance laws](https://github.com/flyryan/three-body-lean/tree/86c6f58de373ad54382872d9d21e3b7d6f88c8f2)
+* [Two velocities for a chosen distance and a checked rectangle of starting speeds](https://github.com/flyryan/three-body-lean/tree/8ff1e9cb1370f449c35ea94a8282d867ae285556)

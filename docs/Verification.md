@@ -289,6 +289,8 @@ For the [sensitivity law](Sensitivity.md#reproduction), compare the [equations i
 
 For [a prescribed gap](Aiming.md), compare [the count of two](../ThreeBody/SpaceFlyoutPeriInverse.lean#L66) with [the safe branch](../ThreeBody/SpaceFlyoutPeriBranches.lean#L24). Replay `lake env leanchecker --fresh ThreeBody.SpaceFlyoutPeriBox` after building that module. This includes [the rectangle of speeds](../ThreeBody/SpaceFlyoutPeriBox.lean#L44). [The saved program outputs](../checks/shooting/README.md#safe-intervals) have separate checks.
 
+To check [the spacing of collision velocities](Spacing.md#check-the-statements), read [the two limits](../ThreeBody/SpatialSpacingLaws.lean#L29) and [the definition of the smallest separation](../ThreeBody/SpatialSmoothClosest.lean#L26). The key step is the [error from changing the launch for one orbit](../ThreeBody/SpatialSpacingCycle.lean#L62).
+
 To check [the collision classification](Collisions.md#reproduction), compare the [statements for every launch](../ThreeBody/SpatialTuneCatalog.lean#L29) with the [proof that all minima are counted](../ThreeBody/SpatialTunePasses.lean#L48) and the [bound across two clocks](../ThreeBody/SpatialTuneSecant.lean#L44). The [rational example](../ThreeBody/SpatialTuneExample.lean#L57) uses a separate estimate for the limiting velocity.
 
 ```sh
