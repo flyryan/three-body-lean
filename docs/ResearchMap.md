@@ -19,7 +19,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [The limiting motion](Radial.md) of that pair is unique. The straight-line case has one minimum and one maximum of the actual separation in every sufficiently late cycle.
 * [Which escaping systems keep colliding?](Recurrence.md) A single observation of the geometry decides whether the bounded pair collides infinitely many times. [The proof](LongRange.md) shows how the escaping body can keep the pair apart even when their closest distances tend to zero.
 * [When can a pair keep returning?](LateReturns.md) At zero or positive energy, repeated returns below a fixed distance force the third body to escape.
-* [How does the system end up?](FinalMotion.md) The long-term behavior of the moment of inertia distinguishes all seven types of final motion and identifies the mass of a body separating from a pair.
+* [How does the system end up?](FinalMotion.md) The long-term behavior of the moment of inertia distinguishes all seven types of final motion and identifies the mass of a body separating from a pair. [One integer per unit of time](SizeSamples.md) still suffices when the entire list is available.
 * [A different family](NearMisses.md) has infinitely many shrinking near misses with no collision at any time. The [escape direction and the limiting line](Torque.md) determine the leading distance at closest approach.
 * [Which sideways velocity works?](Tuning.md) For one equal-mass geometry Lean proves uniqueness and gives a way to calculate the answer. [Fourteen examples](Tuning.md#run-the-examples) need no trajectory calculation.
 * [How many digits can we get from the starting data?](Wave.md) The calculation bounds all the future swings of the pair. Lean checks the algorithm. The [saved intervals](../checks/shooting/README.md) depend on the program runs.
@@ -205,6 +205,8 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 ## 5. How much can one measurement reveal?
 
 **Lean checked.** If the solution lasts forever, [the growth of the moment of inertia](FinalMotion.md) determines its type of final motion. This requires limits of a scalar record. The tests for recovering a state from a short record below address a different question.
+
+**Lean checked.** The classification tolerates [timing and measurement errors](SizeSamples.md). Comparing [two intervals of different lengths](EnergyRecord.md) in a more precise record can also identify the energy and the limiting separation of an escaping pair up to a mass factor. Both right triangles and an example with repeated collisions satisfy the hypotheses.
 
 **Lean.** Fix the initial triangle, masses and center motion. When we know the bodies will collapse without lining up earlier, [two exact derivatives of squared size](Measurements.md) identify at most one initial velocity triple and time. A single derivative can suffice under additional conditions.
 

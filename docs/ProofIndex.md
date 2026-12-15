@@ -6,7 +6,7 @@ A **definition** spells out which motions or paths count. A **theorem** proves a
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
-In addition to the library, four separate builds have their own axiom reports.
+The following calculations have separate axiom reports in addition to the library audit.
 
 | Calculation | What to inspect | Reproduction |
 |---|---|---|
@@ -17,6 +17,7 @@ In addition to the library, four separate builds have their own axiom reports.
 | Which orbit do the remaining bodies approach? | [Four orbit statements](../Orbits.lean#L19) | [Check both families](Kepler.md#reproduction) |
 | What do observers on the three bodies measure? | [Four statements on speed intervals](../Orbits.lean#L47) | [Definitions and proof](Speeds.md) |
 | Can a distance decrease during a permanent escape? | [Four statements on reversals](../Orbits.lean#L66) | [Proof](Reversals.md) and [audit](AuditReversals.md) |
+| Can we recover energy and the periodic separation in both right triangles? | [Four statements using the two completed calculations](../Readings.lean#L17) | [Reproduction](EnergyRecord.md#check-in-lean) |
 
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
@@ -57,6 +58,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 [Which escaping systems keep colliding?](Recurrence.md) Start with [the symmetry test](../ThreeBody/SpaceFlyoutCoulombCheck.lean#L30) and [its physical equivalence](../ThreeBody/SpaceFlyoutCoulombInfinite.lean#L38). [The long-range argument](LongRange.md) explains why the symmetry is necessary. [The fixed-energy perturbation](../ThreeBody/SpatialKickRelease.lean#L63) preserves both momenta. [Browse the audit](AuditRecurrence.md).
 
 [Final motion from one scalar measurement](FinalMotion.md) compares [two independent definitions](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L41) and proves [their equivalence and uniqueness](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). [Nonnegative energy and repeated collisions](LateReturns.md) covers [a program that recognizes arbitrarily late collisions](../ThreeBody/SpaceFlyoutCoulombScreen.lean#L99). [Review the audit](AuditFinalMotion.md).
+
+[Whole-number readings](SizeSamples.md) and [energy and separation from two intervals](EnergyRecord.md) share an [audit](AuditSizeSamples.md). See the [rounding theorem](../ThreeBody/SpaceFlyoutCoulombCadence.lean#L78), the [energy criterion](../ThreeBody/SpaceFlyoutCoulombScalarRead.lean#L91) and the [recurrent collision example](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60).
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
 
@@ -767,7 +770,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 14492 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 14680 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -849,3 +852,4 @@ These 14492 declarations are grouped by their role in the proofs. The [verificat
 * [Which escaping systems keep colliding?](AuditRecurrence.md)
 * [What can the size of the system tell us?](AuditFinalMotion.md)
 * [Which velocities collide at fixed energy and momenta?](AuditVelocitySphere.md)
+* [What can partial readings of the system’s size reveal?](AuditSizeSamples.md)

@@ -16,6 +16,9 @@ def main():
     parser.add_argument(
         "--orbits", action="store_true", help="also check the limiting periodic motions and relative speeds"
     )
+    parser.add_argument(
+        "--readings", action="store_true", help="also check recovery of energy and periodic separation"
+    )
     args = parser.parse_args()
     first = args.burrau.resolve(strict=True)
     second = args.second.resolve(strict=True)
@@ -34,9 +37,10 @@ def main():
     check_module("Observations")
     names = ("first_triangle", "first_at_rest", "second_triangle", "second_at_rest")
     audit(["ThreeBody.Space.Tidal.Detection." + n for n in names], "Observations")
-    if args.orbits:
+    if args.orbits or args.readings:
         Path("AuditKernel.lean").rename("AuditObservations.lean")
         Path("logs/audit.log").rename("logs/observations.audit.log")
+    if args.orbits:
         shutil.copyfile(ROOT / "Orbits.lean", "Orbits.lean")
         check_module("Orbits")
         names = (
@@ -45,6 +49,14 @@ def main():
             "burrau_reversal", "burrau_reversal_at_rest", "second_reversal", "second_reversal_at_rest",
         )
         audit(["ThreeBody.Space.Tidal.Scattering." + n for n in names], "Orbits")
+    if args.readings:
+        if args.orbits:
+            Path("AuditKernel.lean").rename("AuditOrbits.lean")
+            Path("logs/audit.log").rename("logs/orbits.audit.log")
+        shutil.copyfile(ROOT / "Readings.lean", "Readings.lean")
+        check_module("Readings")
+        names = ("burrau_box", "burrau_rest", "second_box", "second_rest")
+        audit(["ThreeBody.Space.Tidal.LongRange.Echo." + n for n in names], "Readings")
 
 
 if __name__ == "__main__":

@@ -4,11 +4,13 @@
 
 Imagine a recording with just one number at each instant. Take each body’s distance from the center of mass, square it, multiply by the body’s mass and add the three results. That number is the **moment of inertia** $`I(t)`$. It measures spread. It does not record which way the triangle faces.
 
-The question is whether the changes in that number reveal where the bodies were and how they were moving. The reconstruction results below require exact data in known units, with the gravitational constant known. A photograph or a few noisy measurements do not provide such a record. When the masses are unknown, the instrument would still have to supply the *mass-weighted* quantity.
+How much of the motion does that number reveal? The answer depends on the quality of the record. Even if the observer does not know the masses, the instrument still has to supply the *mass-weighted* quantity. The reconstruction arguments about individual launches below use exact data in known units.
 
 ## The seven types of final motion
 
 If the motion lasts forever and the masses are known, [the growth of this one number](FinalMotion.md) distinguishes all seven long-term outcomes. It can reveal the mass of an escaping body even if the other pair also separates. [Lean checks the full equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). This uses limits of the record and leaves open the detailed history of the triangle.
+
+The same classification follows from [one whole number at each integer time](SizeSamples.md). A different test uses [two intervals](EnergyRecord.md) to identify the energy and, in certain escaping systems, the repeating pattern of the separation multiplied by the square root of the reduced mass. It allows drift in the measurement.
 
 ## Identifying a launch that ends in direct collapse
 

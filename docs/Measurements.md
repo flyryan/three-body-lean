@@ -4,6 +4,7 @@
 
 The first experiment tracked how far the three bodies spread out. A second experiment recorded the time and distance of each close pass. In both cases, the information we can recover depends on what we already know about the bodies.
 
+* **Long-term motion · Lean proof.** [One whole number per unit of time](SizeSamples.md) identifies the kind of final motion when the masses and gravity are known and the readings continue forever. In some cases [more precise observations](EnergyRecord.md) reveal the energy and the repeating separation of the pair with a mass factor.
 * **Direct collapse · Lean proof.** Given the masses, starting triangle and motion of the center of mass, two exact measurements of how the system’s size changes can identify at most one direct launch and collision time.
 * **General motion · drafts and calculations.** A [record of the system’s size](ResearchMap.md#5-how-much-can-one-measurement-reveal) can help distinguish nearby starting conditions in some cases. Symmetries and measurement errors complicate the reconstruction.
 * **Seven close passes · conditional Lean proof.** Each pass gives two numbers, its time and the distance between the bodies. Any twelve of the fourteen exact readings identify at most one nearby state if the required derivative bounds hold.

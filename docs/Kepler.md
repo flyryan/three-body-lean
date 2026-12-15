@@ -10,6 +10,8 @@ If the lower distance bound is absent, the [full classification](Radial.md) incl
 
 [Lean proves this for both right triangles](../Orbits.lean), including all the starting positions and velocities in their verified ranges. Each launch can have its own limiting orbit and its own error constants. The proof establishes existence and uniqueness. Calculating a certified numerical phase and error constant for a particular launch is a separate task.
 
+[The system’s size over time](EnergyRecord.md) determines the limiting separation of the pair in both triangles, including its timing. Only a factor depending on the pair’s masses is needed to recover the distance in the original units.
+
 The [relative speeds](Speeds.md) of all three pairs keep changing. Every sufficiently late interval of one limiting period contains all the speeds from 4 to 19 for each pair in the first triangle and 5 to 50 in the second.
 
 For both triangles [one of the long distances keeps reversing direction](Reversals.md). The limiting ellipse determines which rates of change can settle down.

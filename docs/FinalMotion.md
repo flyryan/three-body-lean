@@ -14,6 +14,8 @@ I(t)=\frac{1}{M}\sum_{i<j}m_i m_j r_{ij}(t)^2.
 
 Positions and velocities may be three-dimensional. The bodies are Newtonian point masses with positive masses and $`G>0`$. The motion starts at three distinct positions and exists for every future time. [Two-body collisions](Spatial.md) are allowed. A motion ending in triple collapse falls outside that last assumption.
 
+[One whole number per unit of time](SizeSamples.md) suffices to apply the classification below, even if some early readings are completely wrong. [A more precise record](EnergyRecord.md) can reveal energy and the repeating pattern of a close pair’s separation.
+
 ## The seven outcomes
 
 The first two rows use the largest distance between any two bodies. In the other five, each pair has one of three behaviors. **Bounded** means it stays within a fixed distance. **Fast** means at least linear growth at late times. **Slow** means the distance tends to infinity while the distance divided by time tends to zero. In these slow cases the characteristic growth is $`t^{2/3}`$.
