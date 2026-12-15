@@ -117,6 +117,8 @@ I checked [a family with repeated collisions](Bounded.md) at negative, zero and 
 
 I checked [the timing of close passes](Radial.md) even when the pair gets arbitrarily close. I also used [a family of sideways launches](Axis.md) to pin down how a near miss becomes a collision. That example let me test what changes when [a program supplies the speed](Names.md) to any requested precision.
 
+I then looked for a launch where two bodies keep missing each other by smaller and smaller distances. Lean checked [a family with no collisions](NearMisses.md) and [the formula for how fast those distances shrink](Torque.md). Chazy and Lévy had already studied this behavior. I traced the [points that still need comparison](NearMisses.md#historical-scope).
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -134,3 +136,4 @@ I checked [the timing of close passes](Radial.md) even when the pair gets arbitr
 * [Kernel proof of collision-free escape from Burrau’s exact launch](https://github.com/flyryan/three-body-lean/tree/0d55435931618f1c0224cbcba84994695302b3e6)
 * [Limiting Kepler orbits for both right triangles and the negative-energy search allowing repeated collisions](https://github.com/flyryan/three-body-lean/tree/a15c4ca63dc618e98f78497f7b72dfaba04a2f2e)
 * [The all-energy bounded-pair search and the optimal cutoff for one escape test](https://github.com/flyryan/three-body-lean/tree/8906d4c143361e0e2129d6192abbe3095c0c59f2)
+* [Periodic limits, close passes and the collision decision problem](https://github.com/flyryan/three-body-lean/tree/8fc2e5ac2609f15a016d4c7c9128046569febb0f)

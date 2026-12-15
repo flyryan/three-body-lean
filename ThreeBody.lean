@@ -107,3 +107,4 @@ public import ThreeBody.SpatialEscapeEquality
 public import ThreeBody.SpaceFlyoutRadialSearch
 public import ThreeBody.SpatialAdvance
 public import ThreeBody.SpatialNamesReserve
+public import ThreeBody.SpatialAverageExample

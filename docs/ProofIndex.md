@@ -26,6 +26,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Periodic limits and the timing of close passes](Radial.md), [a collision threshold](Axis.md) and [limits on prediction from a velocity program](Names.md) share an [audit](AuditAxis.md).
 
+[Infinitely many near misses](NearMisses.md) and [the angle test for collision avoidance](Torque.md) share an [audit](AuditTorque.md).
+
 ## 1. Direct collapse
 
 Start with [three positive masses and the gravitational constant](../ThreeBody/Masses.lean#L57), [the accelerations of the three labeled bodies](../ThreeBody/PhysicalForces.lean#L53), [noncollinearity](../ThreeBody/PhysicalForces.lean#L19), [a direct fall in physical time](../ThreeBody/Incoming.lean#L22) and [the starting velocities](../ThreeBody/Incoming.lean#L33). The time starts at the ordinary triangle. The three position limits coincide at the final time. Velocities have limits at the starting end. The space has compact closed balls and a real inner product, as in two and three dimensions.
@@ -725,7 +727,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 10553 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 10748 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -786,3 +788,4 @@ These 10553 declarations are grouped by their role in the proofs. The [verificat
 * [An escaping body and infinitely many binary collisions](AuditRecurrent.md)
 * [Recognizing escape with a bounded pair at any energy](AuditWork.md)
 * [Periodic limits, near misses and computability](AuditAxis.md)
+* [Collision-free escape with a sharp distance formula](AuditTorque.md)

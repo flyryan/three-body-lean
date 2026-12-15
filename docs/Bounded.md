@@ -24,6 +24,8 @@ More precisely, the [bounded-pair outcome](../ThreeBody/SpaceFlyoutRay.lean#L23)
 
 For [negative energy](../ThreeBody/SpaceFlyoutBounded.lean#L54) the first inequality on a complete future already implies the second. At [zero or positive energy](../ThreeBody/SpaceFlyoutBounded.lean#L50) the converse holds. If the solution exists for all future times and B and C stay bounded, A must leave at least linearly. All energy signs here refer to the center-of-mass frame.
 
+A bounded pair can [collide repeatedly](Radial.md) or [miss every time by shrinking distances](NearMisses.md). The same search can succeed in either case.
+
 ## Reproduction
 
 After installing [Lean and the dependencies](Verification.md), run from the repository root

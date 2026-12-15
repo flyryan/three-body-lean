@@ -50,6 +50,8 @@ This gives a [continuous periodic position](../ThreeBody/SpaceFlyoutRadialEquati
 
 A zero of $`X`$ predicts a close approach. **Whether B and C actually collide is a separate question.** At a sufficiently late minimum they collide exactly when the actual $`J`$ vanishes there. [A family on a line](../ThreeBody/SpaceFlyoutRadialSearch.lean#L78) does collide repeatedly.
 
+[Another family](NearMisses.md) never collides, even though its minimum distances tend to zero. An [angle test](Torque.md) rules out late collisions and gives the exact leading term at the minima. A separate sign argument covers the early passes.
+
 ## How the clock survives a collision
 
 The speed of the pair diverges at collision. The scalar $`x\cdot x'`$ has a continuous extension by zero. Set
