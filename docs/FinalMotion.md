@@ -66,7 +66,7 @@ Cubing the residual makes the fractional power easier to handle. The factor of t
 | $`a=0,\ c=81P_i/4`$ | Parabolic–elliptic |
 | $`a=0,\ c\ge81K^2/4`$ | Parabolic |
 
-The [five conditions](../ThreeBody/SpaceFlyoutCoulombSignatures.lean#L61) are disjoint by the strict inequality [$`P_i<K^2`$](../ThreeBody/SpaceFlyoutCoulombThresholds.lean#L41) and the uniqueness of the limits. Equal values of [$`P_i`$](../ThreeBody/SpaceFlyoutCoulombTag.lean#L64) or [$`S_i`$](../ThreeBody/SpaceFlyoutCoulombTag.lean#L71) among the three candidates imply equal isolated masses. The table is for traces of actual solutions. It gives no test that an arbitrary supplied graph comes from three gravitating bodies.
+The [five conditions](../ThreeBody/SpaceFlyoutCoulombSignatures.lean#L61) are disjoint because the limits are unique and [the mass coefficients obey a strict inequality](../ThreeBody/SpaceFlyoutCoulombThresholds.lean#L41), $`P_i<K^2`$. If two candidates share the same value of $`P_i`$, [their masses are equal](../ThreeBody/SpaceFlyoutCoulombTag.lean#L64). [The same argument about labels](../ThreeBody/SpaceFlyoutCoulombTag.lean#L71) applies to $`S_i`$. The table applies to traces of actual solutions. It gives no test that an arbitrary supplied graph comes from three gravitating bodies.
 
 ### Example with masses 3, 4 and 5
 

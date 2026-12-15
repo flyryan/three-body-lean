@@ -49,6 +49,11 @@ def inspect(markdown):
             if token["math"]:
                 inline += 1
                 expr = token["math"][2:-2]
+                # GitHub leaves math delimiters visible when the formula is part of a link.
+                if re.search(r"\[[^\[\]]*$", line[:token.start()]) and re.match(
+                    r"[^\[\]]*\]\s*\(", line[token.end():]
+                ):
+                    errors.append((n, "move inline math outside the link text"))
                 if not expr.strip():
                     errors.append((n, "empty inline math"))
                 if line.lstrip().startswith("|") and "|" in expr:

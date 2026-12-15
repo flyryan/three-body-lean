@@ -63,7 +63,7 @@ r(t)\le L,\qquad p(t)\ge p(T)+v(t-T),\qquad d(t)\ge p(t)+L .
 
 ### Why it works at a collision
 
-Negative energy ensures [at least one pair is at most $`L`$ apart](../ThreeBody/SpaceFlyoutShort.lean). If $`d>L`$, that pair must be B and C. On the positive part of the gap, $`p=\rho-2L`$. The [outer vector has a velocity and acceleration](../ThreeBody/SpaceFlyoutSpectator.lean#L72) even when $`r=0`$. The proof [bounds the inward acceleration](../ThreeBody/SpaceFlyoutConvex.lean#L76) by $`\Gamma/p^2`$. While the motion is outward the quantity $`\dot\rho^2-2\Gamma/p`$ cannot decrease. This [prevents a first turnaround](../ThreeBody/SpaceFlyoutScalar.lean#L92) and excludes a finite end in triple collapse.
+At negative energy [at least one pair](../ThreeBody/SpaceFlyoutShort.lean) is at most $`L`$ apart. If $`d>L`$, that pair must be B and C. On the positive part of the gap, $`p=\rho-2L`$. The [outer vector has a velocity and acceleration](../ThreeBody/SpaceFlyoutSpectator.lean#L72) even when $`r=0`$. The proof [bounds the inward acceleration](../ThreeBody/SpaceFlyoutConvex.lean#L76) by $`\Gamma/p^2`$. While the motion is outward the quantity $`\dot\rho^2-2\Gamma/p`$ cannot decrease. This [prevents a first turnaround](../ThreeBody/SpaceFlyoutScalar.lean#L92) and excludes a finite end in triple collapse.
 
 ### Four polynomial comparisons
 
