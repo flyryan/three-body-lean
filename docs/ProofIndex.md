@@ -17,6 +17,8 @@ In addition to the library, four separate builds have their own axiom reports.
 
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
+[Searching from the launch](Detector.md) and the [estimates for every recognized orbit](PairEnergy.md) are included in the [library audit](AuditDetector.md). Run the [examples](Detector.md#what-the-kernel-checks) separately.
+
 ## 1. Direct collapse
 
 Start with [three positive masses and the gravitational constant](../ThreeBody/Masses.lean#L57), [the accelerations of the three labeled bodies](../ThreeBody/PhysicalForces.lean#L53), [noncollinearity](../ThreeBody/PhysicalForces.lean#L19), [a direct fall in physical time](../ThreeBody/Incoming.lean#L22) and [the starting velocities](../ThreeBody/Incoming.lean#L33). The time starts at the ordinary triangle. The three position limits coincide at the final time. Velocities have limits at the starting end. The space has compact closed balls and a real inner product, as in two and three dimensions.
@@ -716,7 +718,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 9493 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 9631 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -772,3 +774,4 @@ These 9493 declarations are grouped by their role in the proofs. The [verificati
 * [Permanent escape and collision avoidance](AuditDeparture.md)
 * [Recognizing permanent escape at a single observation](AuditRecognition.md)
 * [When the two right triangles pass the six comparisons](AuditObservation.md)
+* [Searching for escape from the starting data](AuditDetector.md)

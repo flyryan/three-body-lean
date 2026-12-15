@@ -360,6 +360,17 @@ After the eight position and velocity lines, look for `counts 7 7 threshold 3/5`
 
 ## Checking permanent escape
 
+To search using [the starting data alone](../docs/Detector.md), try the two launches in [escape.txt](examples/escape.txt).
+
+```sh
+lake build ThreeBody.SpatialKeplerExample
+lake env lean --run RunEscape.lean checks/examples/escape.txt launch 32
+lake env lean --run RunEscape.lean checks/examples/escape.txt search 2
+lake env lean --run RunEscape.lean examples
+```
+
+The [input format](../docs/Detector.md#supply-another-system) uses 22 rational numbers per line. A positive result establishes eventual escape of the first body from the other pair. An inconclusive search gives no negative verdict. [Review the kernel checks and the interpreter runs](../docs/Detector.md#what-the-kernel-checks) separately.
+
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.
 
 From the repository root run `python3.12 -I -S -B -O checks/burrau/run.py`. The [integer calculation](burrau/README.md) follows the exact release from rest through time 72 in 3,895 steps. It requires no third-party packages. For the full [proof inside Lean’s kernel](../docs/Kernel.md#reproduction), use the separate 3,896-step build. The [spatial test](burrau/spatial/README.md) covers a wider range of launches with a calculation outside the kernel.

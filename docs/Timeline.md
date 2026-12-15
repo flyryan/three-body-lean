@@ -107,6 +107,8 @@ I then checked [two tests for permanent escape](Escape.md) that apply to any thr
 
 Next I used six fixed comparisons to [recognize escape](Detection.md) without choosing the parameters of the earlier tests. I checked [when they succeed on both triangles](Detection.md#two-right-triangles). On the 36–77–85 orbit they fail at time 67 and succeed at every time from 162 onward.
 
+I then [ran the search from the starting positions and velocities](Detector.md). One example passed at launch. A second needed a later measurement. I also checked the [rates at which the escape velocity and the pair’s energy settle](PairEnergy.md).
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

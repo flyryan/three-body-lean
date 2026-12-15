@@ -97,3 +97,4 @@ public import ThreeBody.SpatialBurrauJoint
 public import ThreeBody.SpaceFlyoutRecognition
 public import ThreeBody.SpaceFlyoutDelay
 public import ThreeBody.SpaceFlyoutInstant
+public import ThreeBody.SpatialKeplerResult

@@ -5,6 +5,7 @@
 ## Choose a check
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* For a short executable example, [try the escape search](Detector.md#try-two-starting-triangles). The [launch proof](../ThreeBody/SpatialKeplerExample.lean#L49) and [long-term velocity and energy estimates](PairEnergy.md) are part of the library.
 * For [the general escape criterion](Detection.md), [replay one module](Detection.md#reproduction). To check [the observation times](Detection.md#check-the-observation-times) on both triangles, keep the outputs of the next two builds.
 * For a complete calculation from rest to permanent escape, [start with 36–77–85](RightTriangle.md#reproduction). Lean checks all 410 steps, applies two different tests at time 67 and proves that all three distances stay positive for all time.
 * For the [full numerical proof of Burrau’s triangle](Kernel.md#reproduction), use the separate build and replay commands. The basic library build checks the reusable lemmas. The large run generates the 82 additional proof blocks and applies them to the exact initial data.
@@ -261,6 +262,8 @@ For a changing triangle, [start with the shape test](ShapeRate.md). Check the [c
 ## Checking permanent escape
 
 For the [six comparisons](Detection.md), first read the definition of [the outcome](../ThreeBody/SpaceFlyoutHyperbolic.lean#L22). Compare [sufficiency at one observation](../ThreeBody/SpaceFlyoutEquivalence.lean#L69) with [necessity at all sufficiently late observations](../ThreeBody/SpaceFlyoutRecognition.lean#L26). The [proof for the two exact launches](../Observations.lean) uses both numerical builds. [Run the combined check](Detection.md#check-the-observation-times) to see the four additional axiom reports.
+
+To check the [search from initial data](Detector.md), read [the statement for rational inputs](../ThreeBody/SpaceFlyoutRational.lean#L86) and [the proof for real inputs](../ThreeBody/SpaceFlyoutSearch.lean#L58). The [direct launch example](../ThreeBody/SpatialKeplerExample.lean#L55) is in the kernel. The other [demonstration runs](Detector.md#what-the-kernel-checks) use the Lean interpreter. Check the [extra inverse power of time](PairEnergy.md#where-the-extra-power-of-time-comes-from) in the energy estimate by differentiating the corrected energy.
 
 For [Burrau’s triangle](Burrau.md#reproduce-the-calculation), the [full kernel route](Kernel.md#reproduction) proves all 3,896 numerical steps. Two additional calculations use a [short Python program](../checks/burrau/README.md) and a [Lean reader](Burrau.md#lean-route). These two checks run outside the kernel.
 

@@ -48,7 +48,7 @@ The [planar theorem](../BurrauKernel.lean#L163) gives all three conclusions. [Le
 
 The [36–77–85 triangle](RightTriangle.md) provides a second check of the method. Both [sufficient tests for arbitrary masses](Escape.md) apply there. The [comparison with Lemma 6](Escape.md#comparison-with-lemma-6) spells out the additional hypothesis behind collision avoidance.
 
-There is also a [general recognition theorem](Detection.md). For an escaping body whose distance grows at least linearly and a pair whose separation stays between positive bounds, [six comparisons](../ThreeBody/SpaceFlyoutSix.lean#L23) will eventually succeed at every observation. The proof gives no deadline from arbitrary starting data.
+There is also a [general recognition theorem](Detection.md). For an escaping body whose distance grows at least linearly and a pair whose separation stays between positive bounds, [six comparisons](../ThreeBody/SpaceFlyoutSix.lean#L23) will eventually succeed at every observation. The proof gives no deadline from arbitrary starting data. The [executable search](Detector.md) chooses the observations and increases the numerical precision. Success implies [velocity and energy estimates](PairEnergy.md) for the same orbit.
 
 ## Related results
 
