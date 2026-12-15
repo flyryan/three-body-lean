@@ -98,3 +98,6 @@ public import ThreeBody.SpaceFlyoutRecognition
 public import ThreeBody.SpaceFlyoutDelay
 public import ThreeBody.SpaceFlyoutInstant
 public import ThreeBody.SpatialKeplerResult
+public import ThreeBody.SpaceFlyoutFinder
+public import ThreeBody.SpatialKeplerRecognition
+public import ThreeBody.SpaceFlyoutHitReports

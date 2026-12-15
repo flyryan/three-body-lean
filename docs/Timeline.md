@@ -109,6 +109,8 @@ Next I used six fixed comparisons to [recognize escape](Detection.md) without ch
 
 I then [ran the search from the starting positions and velocities](Detector.md). One example passed at launch. A second needed a later measurement. I also checked the [rates at which the escape velocity and the pair’s energy settle](PairEnergy.md).
 
+I checked [how the orbit of the remaining pair keeps time](Kepler.md) for both right triangles. I also tested [a launch with infinitely many collisions](Ejection.md#infinitely-many-collisions). A second search recognizes the escape of one body even when the other two keep meeting.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)

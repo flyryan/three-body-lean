@@ -52,7 +52,7 @@ The correction is of order $`t^{-3}`$ because the pair stays bounded and the out
 
 [Chazy’s 1922 paper, pp. 80–82](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=53) uses the corresponding disturbing potential and gives convergence rates for orbital elements. The calculation here uses displacement vectors and a remainder estimate. It does not require choosing the direction of closest approach or excluding a circular limiting orbit. The review question is how the precise physical quantities, rates and hypotheses compare with the classical results.
 
-An energy estimate alone does not specify where the pair will be on its orbit at a given time. Tracking the phase requires an additional argument.
+To locate the pair on its orbit at a given time, [the phase proof](Kepler.md#how-the-proof-keeps-time) uses the extra power of time in the energy estimate.
 
 ## Checking the calculation
 

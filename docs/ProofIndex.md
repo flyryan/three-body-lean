@@ -14,10 +14,13 @@ In addition to the library, four separate builds have their own axiom reports.
 | Burrau’s triangle | [3,896 steps and eleven final declarations](../BurrauKernel.lean#L97), including [the planar result](../BurrauKernel.lean#L163) | [82 proof blocks](Kernel.md#reproduction) |
 | Burrau’s escape and ellipse estimates | [Two additional statements](../BurrauTiming.lean) using the same 82 blocks | [Check the stronger bounds](Kernel.md#the-escape-speed-and-two-unit-windows) |
 | When do six fixed comparisons detect escape? | [Four statements for the two triangles and nearby launches](../Observations.lean) | [Reuse both builds](Detection.md#check-the-observation-times) |
+| Which orbit do the remaining bodies approach? | [Four statements about timing and velocity](../Orbits.lean) | [Check both families](Kepler.md#reproduction) |
 
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
 [Searching from the launch](Detector.md) and the [estimates for every recognized orbit](PairEnergy.md) are included in the [library audit](AuditDetector.md). Run the [examples](Detector.md#what-the-kernel-checks) separately.
+
+[The limiting orbit](Kepler.md) and the [search allowing collisions](Ejection.md) have a [joint audit](AuditAsymptote.md). The [collinear example](Ejection.md#infinitely-many-collisions) has a [separate set of library proofs](AuditRecurrent.md).
 
 ## 1. Direct collapse
 
@@ -718,7 +721,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 9631 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 9898 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -775,3 +778,5 @@ These 9631 declarations are grouped by their role in the proofs. The [verificati
 * [Recognizing permanent escape at a single observation](AuditRecognition.md)
 * [When the two right triangles pass the six comparisons](AuditObservation.md)
 * [Searching for escape from the starting data](AuditDetector.md)
+* [Two kinds of permanent escape and the limiting orbit](AuditAsymptote.md)
+* [An escaping body and infinitely many binary collisions](AuditRecurrent.md)

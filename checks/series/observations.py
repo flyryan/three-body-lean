@@ -13,6 +13,9 @@ def main():
     parser.add_argument("burrau", type=Path, help="completed burrau_kernel.py directory")
     parser.add_argument("second", type=Path, help="completed right_triangle.py directory")
     parser.add_argument("out", type=Path, help="new verification directory")
+    parser.add_argument(
+        "--orbits", action="store_true", help="also check the limiting periodic motions"
+    )
     args = parser.parse_args()
     first = args.burrau.resolve(strict=True)
     second = args.second.resolve(strict=True)
@@ -31,6 +34,13 @@ def main():
     check_module("Observations")
     names = ("first_triangle", "first_at_rest", "second_triangle", "second_at_rest")
     audit(["ThreeBody.Space.Tidal.Detection." + n for n in names], "Observations")
+    if args.orbits:
+        Path("AuditKernel.lean").rename("AuditObservations.lean")
+        Path("logs/audit.log").rename("logs/observations.audit.log")
+        shutil.copyfile(ROOT / "Orbits.lean", "Orbits.lean")
+        check_module("Orbits")
+        names = ("burrau_family", "burrau_at_rest", "second_family", "second_at_rest")
+        audit(["ThreeBody.Space.Tidal.Scattering." + n for n in names], "Orbits")
 
 
 if __name__ == "__main__":

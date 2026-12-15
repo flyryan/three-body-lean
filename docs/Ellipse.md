@@ -63,4 +63,4 @@ Pick any direction that the pair might miss. [Track the angle to that direction]
 
 In two units the reading would increase by at least 8.4. Its entire allowed range has width $`2(\pi+1)<8.4`$. [That contradiction](../ThreeBody/SpatialBurrauShortSweep.lean) proves that every direction occurs.
 
-The result [identifies exactly the set of positions approached arbitrarily late](../ThreeBody/SpatialBurrauRevisited.lean). It leaves open here which position the pair reaches at a prescribed future time on a limiting Kepler orbit. An [earlier submission](https://github.com/lefttosolve2/open-math-agents/pull/285602) discusses that additional timing question for the exact release.
+The result [identifies exactly the set of positions approached arbitrarily late](../ThreeBody/SpatialBurrauRevisited.lean). A [separate argument](Kepler.md#restoring-physical-time) also identifies a unique periodic motion at the same physical time, with errors in position and velocity of order $`t^{-2}`$. An [earlier submission](https://github.com/lefttosolve2/open-math-agents/pull/285602) discusses the timing question for the exact release.

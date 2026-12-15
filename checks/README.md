@@ -363,13 +363,23 @@ After the eight position and velocity lines, look for `counts 7 7 threshold 3/5`
 To search using [the starting data alone](../docs/Detector.md), try the two launches in [escape.txt](examples/escape.txt).
 
 ```sh
-lake build ThreeBody.SpatialKeplerExample
+lake build ThreeBody.SpatialKeplerExample ThreeBody.SpaceFlyoutFinder
 lake env lean --run RunEscape.lean checks/examples/escape.txt launch 32
 lake env lean --run RunEscape.lean checks/examples/escape.txt search 2
 lake env lean --run RunEscape.lean examples
 ```
 
 The [input format](../docs/Detector.md#supply-another-system) uses 22 rational numbers per line. A positive result establishes eventual escape of the first body from the other pair. An inconclusive search gives no negative verdict. [Review the kernel checks and the interpreter runs](../docs/Detector.md#what-the-kernel-checks) separately.
+
+Use [the second search](../docs/Ejection.md) when B and C might collide. It checks for negative energy and linear departure of A. The [example on a line](examples/line.txt) has infinitely many binary collisions. Both [the launch verdict](../ThreeBody/SpaceFlyoutSeparation.lean#L34) and [the all-time theorem](../ThreeBody/SpaceFlyoutHitReports.lean#L65) are checked in Lean.
+
+```sh
+lake env lean --run RunEscape.lean --contacts checks/examples/line.txt launch 32
+lake env lean --run RunEscape.lean --contacts checks/examples/contacts.txt search 0
+lake env lean --run RunEscape.lean --contacts examples
+```
+
+For [the limiting orbit of each pair](../docs/Kepler.md#reproduction) in the two right-triangle examples, the optional `--orbits` check reuses the two numerical proof builds.
 
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.
 

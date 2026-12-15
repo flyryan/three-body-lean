@@ -1,6 +1,6 @@
 # A kernel proof of permanent escape from Burrau’s triangle
 
-[What happens](Burrau.md) · [Final theorem in the plane](../BurrauKernel.lean#L163) · [Starting data](../ThreeBody/SpacePlanarFrame.lean#L83) · [Newton’s equations](../ThreeBody/SpacePlanarLaw.lean#L20) · [Lean proof index](AuditRadix.md)
+[What happens](Burrau.md) · [Final theorem in the plane](../BurrauKernel.lean#L163) · [Starting data](../ThreeBody/SpacePlanarFrame.lean#L83) · [Newton’s equations](../ThreeBody/SpacePlanarLaw.lean#L20) · [Lean proof index](AuditRadix.md) · [Use these blocks to check the limiting orbit](Kepler.md#reproduction)
 
 Start the masses 3, 4 and 5 at $`(1,3),(-2,-1),(1,-1)`$ respectively, all at rest, with $`G=1`$. The question is whether any collision can occur and which bodies stay together.
 
