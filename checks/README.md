@@ -8,6 +8,8 @@ Start with the [nine Python checks](#run-from-the-repository-root). For a specif
 
 For [the unique sideways velocity](../docs/Wave.md), [compare 30 intervals](shooting/README.md#reproducing-the-checks) from independent Lean and Python implementations, or reproduce the polynomial checks and the separate numerical trajectory test. [The safe interval checks](shooting/README.md#safe-intervals) use the same velocity enclosures to test 29 ranges of starting data.
 
+[Two other programs](wave/README.md#two-short-examples) predict the final rotation, find a launch for a chosen rotation or calculate both launches for a small gap on late passes. The checks cover 794 numerical intervals and the effect of rounding.
+
 Each check tests examples or intermediate bounds. The [proof index](../docs/ProofIndex.md) lists what Lean verifies.
 
 ## Run from the repository root

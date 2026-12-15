@@ -119,3 +119,4 @@ public import ThreeBody.SpaceFlyoutWaveRun
 public import ThreeBody.SpatialSmoothResults
 public import ThreeBody.SpaceFlyoutPeriBox
 public import ThreeBody.SpatialSpacingResults
+public import ThreeBody.SpaceFlyoutShiftAllow

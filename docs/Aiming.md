@@ -67,6 +67,8 @@ In particular, [the leading coefficient is the same](../ThreeBody/SpaceFlyoutPer
 
 For a **specified finite pass**, the target controls that pass only. An exact positive gap there leaves open whether a different pass contains a collision.
 
+To [calculate both answers and allow for rounding](Spin.md#an-example-with-room-to-round), use [WaveDistance](../WaveDistance.lean) for the small distances it supports. The test below gives a separate way to obtain a safe interval.
+
 ## A calculator for safe intervals
 
 The executable solves a related problem with a tolerance. Choose an integer $`b\ge8`$ and request a distance $`R=2^{-2b}`$. Specify a rational speed or energy. The program returns an entire interval of starting velocities for which the distance between B and C stays above $`0.96R`$ at all times. At every minimum [from this index onward](../ThreeBody/SpaceFlyoutPeriCounts.lean#L37) it also stays below $`1.04R`$.

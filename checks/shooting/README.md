@@ -52,6 +52,8 @@ python3 -B path.py --peri --order 10 --times 1 2 15 100
 * [compare.py](compare.py) checks three orders on all fourteen inputs. The inclusions are observations about these inputs. Higher orders can give wider bounds in other cases.
 * [path.py](path.py) integrates the physical Jacobi variables with a change of time. It evaluates the proposed invariant before and after close encounters and compares two step sizes and orders. The displayed radii measure arithmetic uncertainty along an approximate trajectory. They exclude integration error.
 
+For [forward and inverse rotation calculations](../wave/README.md), the same expansion checks velocities away from the tuned value. The separate distance program can calculate both branches for a specified gap.
+
 ## Safe intervals
 
 For the [closest approach calculator](../../docs/Aiming.md), start in the repository root. The short checks compare three saved outputs with the intervals on which they depend. The last number is the request parameter $`b`$. The requested distance is $`2^{-2b}`$.
