@@ -125,6 +125,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.Radix.stripe_succ"] = "propext"
   smaller["Space.Newton.Radix.Spec.safe_of_test"] = "propext"
   smaller["Space.Newton.Radix.all3"] = "propext"
+  smaller["Space.Tidal.Shooting.Reduce.equalList_ok"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -174,6 +175,8 @@ reports="$(awk 'BEGIN {
   smaller["Space.Newton.Ribbon.Sec.Refine.bits_succ"] = "propext, Quot.sound"
   smaller["Space.Newton.Radix.digit_and"] = "propext, Quot.sound"
   smaller["Space.Newton.Radix.lower_bound"] = "propext, Quot.sound"
+  smaller["Space.Tidal.Shooting.Reduce.join_eq"] = "propext, Quot.sound"
+  smaller["Space.Tidal.Shooting.Reduce.Five.ordered"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

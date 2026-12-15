@@ -145,6 +145,8 @@ For each velocity in that interval, [the proof identifies all closest passes](Cl
 
 The [first close approach](Waiting.md) has a predictable distribution in physical time. For small targets, reducing the distance by a factor of 64 roughly doubles the time needed to see half of the successful launches.
 
+I can now point to [a numerical prediction nearly 20,000 passes ahead](Boxes.md) with the arithmetic checked in Lean’s kernel. The proof locates the closest pass in a time interval, narrows the number of collision velocities to 21 or 22 and gives a probability bound for a specific distance, even after rounding the inputs.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -176,3 +178,4 @@ The [first close approach](Waiting.md) has a predictable distribution in physica
 * [Predicting final angular momentum and allowing for rounding](https://github.com/flyryan/three-body-lean/tree/82b259bdd04fc3f2a2362528021de9ce8060295e)
 * [The cube root probability law for close passes](https://github.com/flyryan/three-body-lean/tree/e898d7e77fed5b4a82e0f1d760aaec3134b6ea24)
 * [All closest passes and the best clearance between collisions](https://github.com/flyryan/three-body-lean/tree/28cdc8fd3513bb79c6ac94b29e7e6691f28afddc)
+* [The wait until a rare close approach](https://github.com/flyryan/three-body-lean/tree/4d65a19838220ebca8148f3dbeb2e666dd2a5f22)

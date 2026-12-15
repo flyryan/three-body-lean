@@ -8,6 +8,8 @@ Set all masses and the gravitational constant to one. Start A at (300, 400), mov
 
 At speed one, the order-12 run puts the target between **−0.000001803617831666477205269256** and **−0.000001803617831666477205204979**, rounding the endpoints outward. A decimal inside that interval can still give a different long-term outcome. The rounded endpoints put the target strictly inside the displayed interval. Every such interval contains [infinitely many launches with an actual collision](Collisions.md#the-collision-sequence).
 
+[An order-five calculation checked in the kernel](Boxes.md#what-the-kernel-checks) gives a wider interval at speed one. It also predicts [the date of the closest pass](Boxes.md#how-the-date-is-predicted) for a whole rectangle of nearby launches.
+
 ## What Lean proves
 
 The [input](../ThreeBody/SpaceFlyoutWaveQueries.lean#L22) is a rational speed $`p\ge1`$ or total energy $`E\ge-2/3`$. The question at fixed energy allows A’s speed to change with $`k`$ so that the energy stays fixed.

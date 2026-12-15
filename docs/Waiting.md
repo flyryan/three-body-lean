@@ -62,6 +62,8 @@ The clocks of different launches can drift. A trajectory can also cross the targ
 * [Check measurability](../ThreeBody/SpatialWaitBefore.lean#L61) of the event with a strict physical deadline, including launches that collide.
 * [Cancel the velocity sensitivity](../ThreeBody/SpatialWaitCalibration.lean#L22) using $`Qc^2=D/P^4`$. The timing formula needs just the period and the late gap coefficient of the limiting orbit.
 
+For a [specific distance and launch interval](Boxes.md), the proof gives finite bounds including the dates of **all closest passes**. That question differs from the time to the first visit.
+
 ## Check the proof
 
 After [setting up Lean](Verification.md), run

@@ -49,6 +49,8 @@ The [spacing law](Spacing.md) explains why the available room shrinks so rapidly
 
 [The first visit within a given distance](Waiting.md) may be much earlier than the closest pass. Its timing distribution is a separate question.
 
+For [a narrow interval of velocities](Boxes.md), Lean puts every closest pass between times 30,729 and 30,978 and checks the numerical bounds in the kernel.
+
 ## Check the proof
 
 After [setting up Lean](Verification.md), run

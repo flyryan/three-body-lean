@@ -8,6 +8,8 @@ At outward speed one the [calculation](../checks/wave/probe12.txt#L3) puts the f
 
 **Evidence for the decimals.** The Lean kernel checks the mathematical error bounds and the implications of a successful calculation. The numbers on this page come from running Lean. [A separate program](../checks/wave/README.md#independent-calculation) checks them with a different calculation. An overlap between two computed intervals is a consistency check. The [command-line checks](../checks/wave/refusals.py) also test requests that must fail.
 
+For [a separate order-five result](Boxes.md), Lean checks the numerical inputs and reductions in the kernel. It bounds the date of every closest pass over an entire range of both velocities.
+
 ## What can we ask?
 
 Use [three unit masses](Collisions.md#an-example-with-exact-starting-data) with B and C initially one unit apart. Write $`k`$ for the velocity of C relative to B in the sideways direction and $`F(k)`$ for the signed quantity above. Keep either A’s outward speed $`p\ge1`$ or the energy $`E\ge-2/3`$ fixed. At fixed energy, A’s speed changes with $`k`$ according to the [energy equation](../ThreeBody/SpaceFlyoutPeriRequest.lean#L27).

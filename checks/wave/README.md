@@ -27,6 +27,8 @@ The [short Python check](examples.py) uses only exact fractions from the standar
 
 To check the command-line error cases, run `lake env python3 -B checks/wave/refusals.py` from the root. [Fourteen test cases](refusals.py) cover invalid inputs and a request at order six for two intervals too close to separate. The test requires a nonzero exit code, the expected diagnostic and no numerical output.
 
+For an example with the numerical tests checked by the Lean kernel, see the [order-five proof](../wavekernel/README.md).
+
 ## Independent calculation
 
 Use Python 3.12 with `python-flint==0.9.0` for the larger orders. The [probe checker](probe.py) and [distance checker](distance.py) use a [separate harmonic expansion](../shooting/homology.py), [bounds on the derivative](../shooting/bracket.py) and outward rounding on a grid of width $`2^{-240}`$. Every reported interval must overlap its independently calculated counterpart. Both checkers require the complete query list for each order. The last two commands in each group also check strict inclusion in the earlier result for every shared query.
