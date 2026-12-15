@@ -72,7 +72,7 @@ The [antiderivative proof](../ThreeBody/SpatialAverageSquare.lean#L43) avoids di
 
 ## Scope and review
 
-The hypotheses already specify an escaping body and a bounded pair. The angle test uses their **limiting** directions. [The separate launch construction](NearMisses.md) bounds these directions from the initial data for a particular family. The proof gives no universal time at which a specified error tolerance is reached.
+The hypotheses already specify an escaping body and a bounded pair. The angle test uses their **limiting** directions. [The separate launch construction](NearMisses.md) bounds these directions from the initial data for a particular family. The proof gives no universal time at which a specified error tolerance is reached. The [arbitrary-mass construction](Integrals.md) also works in three dimensions. It gives [quantitative bounds](GapScale.md) even when the energy and angular momentum magnitude are prescribed.
 
 [Chazy and Lévy](NearMisses.md#historical-scope) studied the small angular momentum and near-collision regime. Tidal forcing and averaging over a Kepler orbit are familiar tools in [distant encounters](https://arxiv.org/pdf/astro-ph/9506082#page=3). Here the error estimate comes directly from the Newtonian solution and allows the limiting orbit to pass through zero separation. The coefficient for actual minima and the exact hypotheses are the points to compare.
 

@@ -119,6 +119,8 @@ I checked [the timing of close passes](Radial.md) even when the pair gets arbitr
 
 I then looked for a launch where two bodies keep missing each other by smaller and smaller distances. Lean checked [a family with no collisions](NearMisses.md) and [the formula for how fast those distances shrink](Torque.md). Chazy and Lévy had already studied this behavior. I traced the [points that still need comparison](NearMisses.md#historical-scope).
 
+I extended the construction to [unequal masses, arbitrary energy and motion in three dimensions](Integrals.md). I also asked how much those close passes could vary with the conserved quantities fixed. Lean checked [two bounds involving the seventh power of the starting gap](GapScale.md).
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -137,3 +139,4 @@ I then looked for a launch where two bodies keep missing each other by smaller a
 * [Limiting Kepler orbits for both right triangles and the negative-energy search allowing repeated collisions](https://github.com/flyryan/three-body-lean/tree/a15c4ca63dc618e98f78497f7b72dfaba04a2f2e)
 * [The all-energy bounded-pair search and the optimal cutoff for one escape test](https://github.com/flyryan/three-body-lean/tree/8906d4c143361e0e2129d6192abbe3095c0c59f2)
 * [Periodic limits, close passes and the collision decision problem](https://github.com/flyryan/three-body-lean/tree/8fc2e5ac2609f15a016d4c7c9128046569febb0f)
+* [The equal-mass near misses and the leading torque formula](https://github.com/flyryan/three-body-lean/tree/e7578150a34d6e72b385d75dc39d258063363301)

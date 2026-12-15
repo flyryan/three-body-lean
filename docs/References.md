@@ -29,6 +29,8 @@ There is earlier work on the speed needed for escape. See [Bozis (1981)](https:/
 
 For [the example with no collisions at any time](NearMisses.md), compare Lévy’s [sections 15–18](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=36) on the existence of trajectories with zero limiting angular momentum. The questions for review are the negative-energy case, the exclusion of every finite collision and the two-sided bounds on the leading distance constant.
 
+For the [arbitrary-mass families](Integrals.md), compare the spatial existence argument in [Lévy, section 18](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49). Here the construction fixes the centered energy, a signed planar angular momentum or a positive spatial magnitude, a sufficiently small [initial pair separation](GapScale.md) and a lower bound on both exterior distances. Priority for these combined conclusions is open.
+
 [Heggie and Rasio (1996)](https://arxiv.org/pdf/astro-ph/9506082#page=3) and [Hamers and Samsing (2019)](https://arxiv.org/pdf/1906.08666#page=2) provide context for the use of tidal forces and orbit averages in distant encounters. The [proof here](Torque.md) takes a limit in the exact equations along an escaping orbit and evaluates the minimum distances even when the limiting eccentricity is one.
 
 [Chazy’s 1929 account](https://archive.numdam.org/item/JMPA_1929_9_8__353_0.pdf#page=2) describes motion with one body escaping and limiting orbital elements for the bound pair. The [ellipse estimate](Ellipse.md) gives explicit bounds for the two directions of approximation on every late two-unit interval for the specified 3–4–5 launches.

@@ -6,6 +6,8 @@
 
 A simulation of a thousand near misses would leave the next pass in doubt. Here the proof covers every pass. It also tells us how quickly the distances shrink.
 
+For unequal masses and motion in three dimensions see [the construction at prescribed energy and angular momentum](Integrals.md). It also allows a [choice of the starting gap](GapScale.md).
+
 ## Starting positions and velocities
 
 All three masses and the gravitational constant equal one. Everything happens in a plane. These coordinates use the same length and time units throughout.

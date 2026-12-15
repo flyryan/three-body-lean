@@ -271,6 +271,8 @@ To check [infinitely many near misses](NearMisses.md), start with [the physical 
 lake env leanchecker --fresh ThreeBody.SpatialAverageExample
 ```
 
+For [fixed energy and angular momentum](Integrals.md), read the [launch conditions](../ThreeBody/SpaceFlyoutSlopeApproach.lean#L34), [signed component estimate](../ThreeBody/SpaceFlyoutSlopeMiss.lean#L44), [physical conclusions](../ThreeBody/SpatialAverageLevels.lean#L50) and [bounds from the starting gap](../ThreeBody/SpatialAverageGaps.lean#L30). To include these proofs in the replay, use `lake env leanchecker --fresh ThreeBody.SpatialAverageSmall` after building that module.
+
 For the [six comparisons](Detection.md), first read the definition of [the outcome](../ThreeBody/SpaceFlyoutHyperbolic.lean#L22). Compare [sufficiency at one observation](../ThreeBody/SpaceFlyoutEquivalence.lean#L69) with [necessity at all sufficiently late observations](../ThreeBody/SpaceFlyoutRecognition.lean#L26). The [proof for the two exact launches](../Observations.lean) uses both numerical builds. [Run the combined check](Detection.md#check-the-observation-times) to see the four additional axiom reports.
 
 To check the [search from initial data](Detector.md), read [the statement for rational inputs](../ThreeBody/SpaceFlyoutRational.lean#L86) and [the proof for real inputs](../ThreeBody/SpaceFlyoutSearch.lean#L58). The [direct launch example](../ThreeBody/SpatialKeplerExample.lean#L55) is in the kernel. The other [demonstration runs](Detector.md#what-the-kernel-checks) use the Lean interpreter. Check the [extra inverse power of time](PairEnergy.md#where-the-extra-power-of-time-comes-from) in the energy estimate by differentiating the corrected energy.
