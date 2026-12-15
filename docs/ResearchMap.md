@@ -18,6 +18,8 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * At any energy, the [bounded-pair test](Bounded.md) recognizes escape even with repeated collisions. At negative energy [two diameter readings](Bounded.md#two-measurements-without-naming-the-escaping-body) can establish that someone escapes without identifying the body.
 * [The limiting motion](Radial.md) of that pair is unique. The straight-line case has one minimum and one maximum of the actual separation in every sufficiently late cycle.
 * [Which escaping systems keep colliding?](Recurrence.md) A single observation of the geometry decides whether the bounded pair collides infinitely many times. [The proof](LongRange.md) shows how the escaping body can keep the pair apart even when their closest distances tend to zero.
+* [When can a pair keep returning?](LateReturns.md) At zero or positive energy, repeated returns below a fixed distance force the third body to escape.
+* [How does the system end up?](FinalMotion.md) The long-term behavior of the moment of inertia distinguishes all seven types of final motion and identifies the mass of a body separating from a pair.
 * [A different family](NearMisses.md) has infinitely many shrinking near misses with no collision at any time. The [escape direction and the limiting line](Torque.md) determine the leading distance at closest approach.
 * [Which sideways velocity works?](Tuning.md) For one equal-mass geometry Lean proves uniqueness and gives a way to calculate the answer. [Fourteen examples](Tuning.md#run-the-examples) need no trajectory calculation.
 * [How many digits can we get from the starting data?](Wave.md) The calculation bounds all the future swings of the pair. Lean checks the algorithm. The [saved intervals](../checks/shooting/README.md) depend on the program runs.
@@ -200,6 +202,8 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 **When can we skip ahead?** A different experiment puts the third body so far away that the inner pair completes billions of revolutions before it feels much of a disturbance. The [repeatable calculation](Prediction.md#a-pair-with-a-very-distant-third-body) counts 699,970,842,190 close approaches in each of two examples. The seven-pass system changes partners, so it needs another method.
 
 ## 5. How much can one measurement reveal?
+
+**Lean checked.** If the solution lasts forever, [the growth of the moment of inertia](FinalMotion.md) determines its type of final motion. This requires limits of a scalar record. The tests for recovering a state from a short record below address a different question.
 
 **Lean.** Fix the initial triangle, masses and center motion. When we know the bodies will collapse without lining up earlier, [two exact derivatives of squared size](Measurements.md) identify at most one initial velocity triple and time. A single derivative can suffice under additional conditions.
 

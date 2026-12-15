@@ -56,6 +56,8 @@ There is also a [general recognition theorem](Detection.md). For an escaping bod
 
 ## Related results
 
+[The seven types of final motion](FinalMotion.md) are classical. [The Lean equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105) relates a test using the moment of inertia alone to an independent classification by all three mutual distances.
+
 The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.
 
 The [spatial solution](Spatial.md) and [convergent series](Series.md) build on classical work on regularization and prediction. The [seven-visit calculation](Ribbon.md) tests the error estimates on a family of trajectories. These results address different parts of the [general problem](ResearchMap.md).

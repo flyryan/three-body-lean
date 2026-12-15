@@ -155,6 +155,8 @@ The [order-seven calculation](Precision.md) gives the exact count of 22, locates
 
 How can I tell shrinking near misses from repeated collisions? With [one body escaping and a bounded pair](Recurrence.md), the answer is visible in the masses and starting geometry. The proof covers [a possibility Lévy raised in 1943](LongRange.md#what-lévy-suggested). [Holding energy and both momenta fixed](Recurrence.md#can-the-energy-and-momenta-settle-it) still leaves room for both outcomes.
 
+The question about [the system’s size](SizeRecords.md) goes back to the beginning of the project. I now have [a Lean proof](FinalMotion.md) that long-term values of that single measurement distinguish all seven types of final motion. At zero or positive energy, [a pair returning below a fixed distance at arbitrarily late times](LateReturns.md) tells me which body escapes.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -191,3 +193,4 @@ How can I tell shrinking near misses from repeated collisions? With [one body es
 * [The effect of bias in choosing a velocity](https://github.com/flyryan/three-body-lean/tree/ad0e449c0d7f7fc512eb90b75f60eb07caddf4cd)
 * [First and last visits below a fraction of the late gap](https://github.com/flyryan/three-body-lean/tree/3f8f8c88f866f6b5adcb23454029163a5f1a1889)
 * [The 22 collision velocities and forecasts with uncertain inputs](https://github.com/flyryan/three-body-lean/tree/df218848bb7e6ba8a240ebd35ace124e0742383d)
+* [Repeated collisions and exceptional near misses](https://github.com/flyryan/three-body-lean/tree/c3f8c5eade800f575436ca88d1d462a9fa62f8fb)

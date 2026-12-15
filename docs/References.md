@@ -43,6 +43,8 @@ For [escape with subsequent binary contacts](Ejection.md), compare [Hietarinta a
 
 ## Relative speeds and final motions
 
+Chazy’s [1929 paper, pp. 353–356](https://www.numdam.org/item/JMPA_1929_9_8__353_0.pdf#page=2) discusses several types of final motion. [Duignan, Moeckel, Montgomery and Yu](https://arxiv.org/pdf/1910.05871#page=1) study expansions for hyperbolic motion. [The seven-way test](FinalMotion.md) uses a single scalar record. A useful comparison would identify earlier derivations of the mass tests and their scope at binary collisions.
+
 [Chazy, 1922, p. 83](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=56) describes the growth of the three distances. [Alekseev, 1981, p. 183](https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&paperid=3000&what=fullteng#page=3) explicitly takes the ratios of distances to time. The [two right triangles](Speeds.md#two-checked-examples) meet the classical hyperbolic–elliptic description.
 
 For a different formulation see Theorem 1.1 of Guardia, Lamas and Seara, [arXiv version, p. 2](https://arxiv.org/pdf/2407.17343v1#page=2) and [author-hosted version, p. 3](https://web.mat.upc.edu/tere.m-seara/articles/GuardiaLSCMP2025legal.pdf#page=3). The [comparison](Speeds.md#comparison-with-the-literature) concerns the instantaneous speeds of the stated interbody vectors. The [article](https://doi.org/10.1007/s00220-025-05283-9) studies the planar circular restricted problem. Its main results are separate from the introductory classification.

@@ -6,6 +6,8 @@ Start three masses at rest at the corners of either right triangle below. The li
 
 Now put an observer on B. As B swings around C, its own motion changes how fast A appears to move. An observer on C experiences a similar effect. **All three relative speeds keep changing forever.** Lean gives numerical bounds on how much they change.
 
+[The seven types of final motion](FinalMotion.md) use distance growth. A distance can grow at least linearly even while its rate of change oscillates.
+
 ## Two checked examples
 
 A relative speed here means the magnitude of the difference between two velocity vectors. All quantities use the units of the [initial data](RightTriangle.md#the-starting-data), with the gravitational constant equal to one.

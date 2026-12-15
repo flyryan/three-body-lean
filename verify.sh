@@ -179,6 +179,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.Shooting.Reduce.join_eq"] = "propext, Quot.sound"
   smaller["Space.Tidal.Shooting.Reduce.Five.ordered"] = "propext, Quot.sound"
   smaller["Space.Tidal.Shooting.Precise.district_of"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.relabel_valid"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

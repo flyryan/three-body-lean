@@ -6,7 +6,11 @@ Imagine a recording with just one number at each instant. Take each body’s dis
 
 The question is whether the changes in that number reveal where the bodies were and how they were moving. The reconstruction results below require exact data in known units, with the gravitational constant known. A photograph or a few noisy measurements do not provide such a record. When the masses are unknown, the instrument would still have to supply the *mass-weighted* quantity.
 
-## A result verified in Lean
+## The seven types of final motion
+
+If the motion lasts forever and the masses are known, [the growth of this one number](FinalMotion.md) distinguishes all seven long-term outcomes. It can reveal the mass of an escaping body even if the other pair also separates. [Lean checks the full equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). This uses limits of the record and leaves open the detailed history of the triangle.
+
+## Identifying a launch that ends in direct collapse
 
 Suppose we know the starting triangle, masses and center motion, and that all three bodies will meet without first lining up. In this class of motions, [the first two derivatives of size squared](Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) pick out **at most one** set of starting velocities and one collision time. The first derivative gives the rate of shrinkage and the second determines the energy.
 

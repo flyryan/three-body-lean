@@ -46,6 +46,8 @@ The second line describes collinearity. The third describes reflection symmetry.
 
 ## What if we only know A escapes?
 
+At zero or positive energy, [arbitrarily late collisions imply escape](LateReturns.md) even without this assumption. The following statements take escape as given and cover either sign of the total energy.
+
 Here and in the theorem, **A escapes** means its distances from both other bodies eventually exceed a common positive constant times elapsed time. That can happen even when B and C also separate.
 
 * At zero or negative energy in the center-of-mass frame, [the launch geometry suffices](../ThreeBody/SpaceFlyoutCoulombInfinite.lean#L50).

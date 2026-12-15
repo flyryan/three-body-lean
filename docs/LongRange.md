@@ -8,6 +8,8 @@ The hard direction is necessity. The escaping body exerts a small torque on the 
 
 ## What can happen to the pair?
 
+The [classification by the moment of inertia](FinalMotion.md) covers all motions that last forever. The calculation below focuses on a particular departing body.
+
 Take a Newtonian solution in space with positive masses and the [binary continuation used here](Spatial.md). Write $`e`$ for its energy in the center-of-mass frame. Suppose both distances from A eventually exceed $`ct`$ for some $`c>0`$. Set
 
 ```math
