@@ -1,6 +1,6 @@
 # When one body escapes and the other two stay apart
 
-[Lean proofs](AuditDeparture.md) · [3–4–5 example](Burrau.md) · [36–77–85 example](RightTriangle.md) · [Comparison with Lemma 6](#comparison-with-lemma-6) · [Escape allowing binary collisions](Ejection.md)
+[Lean proofs](AuditDeparture.md) · [3–4–5 example](Burrau.md) · [36–77–85 example](RightTriangle.md) · [Comparison with Lemma 6](#comparison-with-lemma-6) · [Escape allowing binary collisions](Ejection.md) · [All energy signs](Bounded.md) · [Sharper radial bound](Work.md)
 
 Suppose a third body is already moving away from a close pair. Three things could still go wrong. It could turn around. It could pull the pair apart. Or the two bodies left behind could collide.
 

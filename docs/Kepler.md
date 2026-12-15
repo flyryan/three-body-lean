@@ -15,7 +15,7 @@ Call the escaping body A and the pair B and C. Start at three distinct points wi
 1. At every sufficiently late time, the distance from A to the center of mass of B and C is at least a positive constant times time. The distance from B to C stays between two fixed positive numbers.
 2. At every sufficiently late time the motion exists. The velocity of A relative to the center of mass of B and C tends to a nonzero vector. The vector from B to C approaches a [periodic, collision-free two-body solution](../ThreeBody/SpatialKeplerLaw.lean#L21) in position at the same physical time.
 
-For rational data these are also equivalent to [success at some finite stage](../ThreeBody/SpatialKeplerRecognition.lean#L62) of the [six-comparison search](Detector.md). We do not know a stopping time that works for all inputs. A different [four-comparison search](Ejection.md) allows the pair to collide arbitrarily late, so this conclusion does not follow from that search.
+For rational data these are also equivalent to [success at some finite stage](../ThreeBody/SpatialKeplerRecognition.lean#L62) of the [default search](Detector.md). We do not know a stopping time that works for all inputs. [Two other modes](Bounded.md) allow the pair to collide arbitrarily late, so success there alone cannot give a collision-free limiting orbit.
 
 ## What the estimates say
 

@@ -1,6 +1,6 @@
 # Escape when the other two bodies can collide
 
-[Exact example](../ThreeBody/SpaceFlyoutHitReports.lean#L65) · [General criterion](../ThreeBody/SpaceFlyoutDichotomy.lean#L40) · [Search](../ThreeBody/SpaceFlyoutFinder.lean#L122) · [Collision-free alternative](Detection.md)
+[Exact example](../ThreeBody/SpaceFlyoutHitReports.lean#L65) · [General criterion](../ThreeBody/SpaceFlyoutDichotomy.lean#L40) · [Search](../ThreeBody/SpaceFlyoutFinder.lean#L122) · [Collision-free alternative](Detection.md) · [All energy signs](Bounded.md)
 
 **Can we know for certain that one body escapes, even if the other two keep hitting each other?** Yes. The example below proves both things happen on the same trajectory. A general test works for any positive masses in space when the total energy in the center-of-mass frame is negative.
 
@@ -36,6 +36,7 @@ For rational input, [some stage succeeds exactly when](../ThreeBody/SpaceFlyoutF
 | --- | --- | --- |
 | [`Detect`](Detector.md) | Any sign | A fixed positive minimum and a finite maximum distance after some time, plus [one limiting orbit](Kepler.md) |
 | [`Depart`](../ThreeBody/SpaceFlyoutFinder.lean#L122) | Negative | A finite maximum distance after some time. Contacts may recur forever. |
+| [`Partition`](Bounded.md) | Any sign | A finite maximum distance after some time. Contacts may recur forever. |
 
 ## The test at a single instant
 
@@ -93,6 +94,8 @@ If this escape never occurs, [the following upper bound](../ThreeBody/SpaceFlyou
 
 This separates linear departure from growth on the scale of $`t^{2/3}`$ or slower. The bound leaves open slower escape, repeated returns and bounded motion. It refers to the designated body A.
 
+[Two diameter measurements](Bounded.md#two-measurements-without-naming-the-escaping-body) can also prove escape if the observations do not identify which body is leaving. The [sharper test for one observation](Work.md) works even in some cases where the departing body starts in the closest pair.
+
 ## Prior work and scope
 
 [Griffith, section 2](https://doi.org/10.1017/S007418090007056X) gives earlier sufficient escape conditions. [Hietarinta and Mikkola](https://arxiv.org/pdf/chao-dyn/9304001#page=11) study escape and binary outcomes on a line. The exponent $`2/3`$ is classical. See the [Marchal–Saari alternative, theorem 1.3](https://link.springer.com/content/pdf/10.1007/s00222-024-01289-7.pdf#page=3) for forward motions. The comparison here concerns the explicit finite-interval inequality, the treatment of contacts and the connection to an executable search. No priority claim follows from Lean verification.
@@ -102,7 +105,7 @@ This separates linear departure from growth on the scale of $`t^{2/3}`$ or slowe
 After [installing the dependencies](Verification.md#run-from-source), run
 
 ```sh
-lake build ThreeBody.SpaceFlyoutHitReports ThreeBody.SpatialKeplerExample
+lake build ThreeBody.SpaceFlyoutHitReports ThreeBody.SpatialKeplerExample ThreeBody.SpaceFlyoutPartition
 lake env lean --run RunEscape.lean --contacts checks/examples/line.txt launch 32
 lake env lean --run RunEscape.lean checks/examples/line.txt search 2
 lake env lean --run RunEscape.lean --contacts checks/examples/contacts.txt search 0

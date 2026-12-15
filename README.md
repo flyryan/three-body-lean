@@ -8,7 +8,7 @@
 
 **Can a program tell from the starting data?** [Try the escape search](docs/Detector.md#try-two-starting-triangles). It eventually confirms escape whenever one body recedes at least linearly and the other two stay between fixed positive distances. Lean also proves that [the pair approaches one specific orbit](docs/Kepler.md), down to where they are on it at a given time. An unsuccessful run leaves the question open.
 
-**What if the pair keeps colliding?** A [second search](docs/Ejection.md) allows that at negative energy. In [one exact example](ThreeBody/SpaceFlyoutHitReports.lean#L65), one body escapes forever and the other two collide at least once every four time units.
+**What if the pair keeps colliding?** The [bounded-pair search](docs/Bounded.md) works at any energy. In [three exact examples](ThreeBody/SpaceFlyoutLiterals.lean#L63), Lean checks the answer at launch. One body escapes forever and the other two meet at least once every 3.75 time units. In [another example](docs/Work.md), the escaping body starts in the closest pair.
 
 **We can also calculate where the bodies are.** Lean checks [one convergent series for the entire flight](docs/Series.md). Choose a time inside that flight and say how much position error you can tolerate. A finite calculation can meet that tolerance, even at the exact instant two bodies collide.
 
@@ -36,7 +36,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 9898 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 10199 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 ## Main results verified in Lean
 
@@ -295,6 +295,18 @@ The [velocity of the escaping body relative to the pair](docs/PairEnergy.md) app
 
 [Four comparisons](docs/Ejection.md#four-polynomial-comparisons) detect this kind of escape for any positive masses when the total energy in the center-of-mass frame is negative. [The launch test succeeds](ThreeBody/SpaceFlyoutSeparation.lean#L34) on the example. The original search requires a positive minimum distance within the pair, so [it can never succeed on these starting data](ThreeBody/SpaceFlyoutSeparation.lean#L75).
 
+### 22. Can we tell which two bodies will stay together?
+
+**The closest pair at launch can give the wrong answer.** Put three equal masses on a line. B and C are one unit apart, both at rest. A starts three quarters of a unit beyond C and moves away at speed 2.5. With unit gravity, [A escapes and B and C stay less than 1.05 apart](docs/Work.md). After time two they collide at least once every three time units.
+
+The [proof](ThreeBody/SpatialEscapeMinimum.lean#L89) finds the best distance cutoff for one family of escape tests. In [an exact example](ThreeBody/SpatialEscapeEquality.lean#L35), two energy comparisons both land on equality. Allowing equality proves escape immediately. Requiring strict inequalities would miss it at launch for every cutoff.
+
+[One search from the starting data](docs/Bounded.md#reproduction) covers negative, zero and positive energy. It eventually confirms escape whenever A pulls away at least linearly and B and C stay within a fixed distance of each other. B and C can collide. A separate proof is needed to tell whether they do.
+
+### 23. Can two measurements prove escape without identifying a body?
+
+**At negative energy, a big enough change in the longest distance proves that somebody escapes.** The longest side can belong to different pairs at the two times. In [one checked example](docs/Bounded.md#two-measurements-without-naming-the-escaping-body), an initial diameter of at most 25 and a later diameter of at least 47 within 33 time units suffice, given bounds on the masses, energy and gravity. A reading of 46 leaves the test inconclusive.
+
 ## What Lean checks in the research drafts
 
 | Question | What Lean proves | What needs independent review |
@@ -327,7 +339,7 @@ The complete physical claims in this table remain drafts. Each proof identifies 
 2. **How much work will a reliable forecast take?** With nonzero angular momentum, we can bound the number of terms for [one time](docs/Plan.md) or [an entire time window](docs/Reuse.md). Those bounds can be astronomically large. We know the [27-visit calculation](docs/LongRun.md) took 1,888 steps because we ran it. The [cost estimate for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. We still need a practical way to predict the work from the starting data alone.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
-We can [confirm two kinds of escape](docs/Ejection.md#what-the-general-search-detects) from the starting data. For a pair that stays apart, we can also prove [which periodic motion it approaches](docs/Kepler.md). A run of failed checks leaves open whether the departing body will return. We still lack a general method to classify every long-term outcome from arbitrary starting data.
+We can [recognize escape with a bounded pair](docs/Bounded.md) from the starting data, even when the pair keeps colliding. If the two stay a fixed positive distance apart, we can also prove [which periodic motion they approach](docs/Kepler.md). We still lack a practical limit on the work. An inconclusive run leaves open whether the departing body will return. There is no general classification here of every long-term outcome.
 
 The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
 
@@ -343,7 +355,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **1873 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **9898 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **1935 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **10199 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -366,13 +378,16 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Draft** marks a proposed argument for review. The [technical index](docs/drafts/README.md) groups the full notes by subject.
 
 <details>
-<summary><strong>Which triple systems escape?</strong> · Two right triangles, a pair that keeps colliding and two searches from starting data</summary>
+<summary><strong>Which triple systems escape?</strong> · Two right triangles, repeated collisions and three ways to check the launch</summary>
 
 * **Lean checked.** [Six polynomial comparisons](ThreeBody/SpaceFlyoutSix.lean#L23) recognize [one type of permanent escape](docs/Detection.md). Checking [only at integer times](ThreeBody/SpaceFlyoutRecognition.lean#L49) suffices. [Both examples](Observations.lean) have verified observation times.
 * **Lean checked.** [The search from initial data](ThreeBody/SpaceFlyoutRational.lean#L86) tries successively more sample locations and precisions. A [positive result](ThreeBody/SpaceFlyoutRational.lean#L66) proves permanent escape of the requested body.
-* **Reproduced calculation.** The [command](RunEscape.lean) passed [21 checks for the first search](docs/Detector.md#what-the-kernel-checks) and [21 for the second](docs/Ejection.md#reproduction). [One launch and its first stage](ThreeBody/SpatialKeplerExample.lean#L49) have direct kernel proofs.
+* **Reproduced calculation.** The [command](RunEscape.lean) passed [21 default checks](docs/Detector.md#what-the-kernel-checks), [21 checks for negative energy](docs/Ejection.md#reproduction) and [30 checks for a bounded pair](docs/Bounded.md#reproduction). [One default launch and stage](ThreeBody/SpatialKeplerExample.lean#L49) and [three bounded-pair launches](ThreeBody/SpaceFlyoutLiterals.lean#L63) also have direct kernel proofs.
 * **Lean checked.** At negative energy, [a second search](ThreeBody/SpaceFlyoutFinder.lean#L122) recognizes linear escape of the specified body even when the pair can collide. [The test at a collision](ThreeBody/SpaceFlyoutContactRead.lean#L61) uses a velocity that remains finite.
 * **Lean checked.** On [one exact launch](ThreeBody/SpaceFlyoutHitReports.lean#L65), the second test succeeds at launch and at every collision, while the first search fails at every stage. [The argument for recurring collisions](ThreeBody/SpaceFlyoutRepeated.lean#L54) applies to a wider class of motions along a line.
+* **Lean checked.** The [bounded-pair search](ThreeBody/SpaceFlyoutPartition.lean#L119) allows collisions at every energy. [At zero or positive energy](ThreeBody/SpaceFlyoutBounded.lean#L50), a bounded pair and existence for all future times already imply that the third body escapes at least linearly. [An entire family](ThreeBody/SpaceFlyoutEverySpeed.lean#L77) has recurring collisions at all three signs of the energy.
+* **Lean checked.** [One arrangement gives the strongest pull and largest binding](ThreeBody/SpatialEscapeExact.lean#L30). The [best cutoff](docs/Work.md#choosing-the-length) works for any masses in this test. It recognizes [escape from the closest pair](ThreeBody/SpatialEscapeWindows.lean#L61) and [an exact launch with both margins zero](ThreeBody/SpatialEscapeEquality.lean#L71).
+* **Lean checked.** At negative energy, [two diameter readings](ThreeBody/SpaceFlyoutTwoReadings.lean#L73) can reveal that a body escapes without identifying it. The result allows [rounding errors](ThreeBody/SpaceFlyoutResolution.lean#L69).
 * **Lean checked.** A [test using the whole system’s energy](ThreeBody/SpaceFlyoutClassical.lean#L25) requires only the state at one time. A [second test](ThreeBody/SpatialTidalEscape.lean#L90) uses the full angular momentum of the pair.
 * **Lean checked.** The [comparison with Lemma 6](docs/Escape.md#comparison-with-lemma-6) includes [a case with outer distance only three times the inner distance](ThreeBody/SpatialTidalWitness.lean#L42) and [an example with no angular reserve](ThreeBody/SpatialTidalComparison.lean#L67).
 * **Lean checked.** [The 36–77–85 triangle](RightTriangle.lean#L15) escapes from rest, as do [nearby launches in space](RightTriangle.lean#L21). [Both escape arguments](RightTriangle.lean#L27) apply to the same verified state at time 67. The [calculation](docs/RightTriangle.md#reproduction) has its own build.
@@ -724,7 +739,7 @@ The Euler criterion is the first result from that experiment that I felt was wor
 * **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
 * **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
 * **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
-* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), [a series for that motion](docs/Series.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times. I used [two right triangles](docs/RightTriangle.md) to study escape and compared the results with the [September report](docs/Escape.md#comparison-with-lemma-6). I then checked [when a single observation can confirm escape](docs/Detection.md). I turned that test into [a search from the starting data](docs/Detector.md). I checked [which periodic orbit the pair approaches](docs/Kepler.md) and [how to confirm escape when the pair keeps colliding](docs/Ejection.md).
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), [a series for that motion](docs/Series.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times. I used [two right triangles](docs/RightTriangle.md) to study escape and compared the results with the [September report](docs/Escape.md#comparison-with-lemma-6). I then checked [when a single observation can confirm escape](docs/Detection.md). I turned that test into [a search from the starting data](docs/Detector.md). I checked [which periodic orbit the pair approaches](docs/Kepler.md) and [how to confirm escape when the pair keeps colliding](docs/Ejection.md). I tested [escape at all three energy signs](docs/Bounded.md) and checked an example where [the closest pair splits up](docs/Work.md).
 
 I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
@@ -732,6 +747,7 @@ I chose the questions and asked for checks. The models developed the arguments a
 
 * **Permanent escape.** Can independent reviewers [rebuild the 410-step example](docs/RightTriangle.md#reproduction), check [the comparison with Lemma 6](docs/Escape.md#comparison-with-lemma-6) and [reproduce Burrau’s full proof](docs/Kernel.md#reproduction)? Does the [planar theorem](BurrauKernel.lean#L163) capture the physical question?
 * **Recognizing escape.** Where do [earlier criteria](docs/References.md#conditions-for-escape) imply the same [eventual success guarantee](ThreeBody/SpaceFlyoutRecognition.lean#L26) for a pair with a positive minimum separation? What is already known about [testing at a collision](docs/Ejection.md#why-it-works-at-a-collision) and [the bound between two observations](docs/Ejection.md#a-check-using-positions-at-two-times)?
+* **A sharper escape test.** Does an earlier result give the same [optimal cutoff and equality cases](docs/Work.md#choosing-the-length) for arbitrary masses? The [comparison with Griffith](docs/Work.md#comparison-with-griffith) isolates one change in a specific formula.
 * **Forecasting.** Can we [reduce the cost of the search](docs/Detector.md#how-a-finite-search-can-be-complete-for-this-outcome)? How do the [phase and velocity estimates](docs/Kepler.md#prior-work-and-scope) compare with the classical results, particularly for circular limits?
 * **Checking close passes.** Can we predict a reasonable number of steps for the [27-visit example](docs/LongRun.md) using only the initial data? Which parts of the error estimates cost the most precision?
 * **Series solution.** How does the [uniform width in the new clock](ThreeBody/SpaceExplicit.lean#L16) compare with existing bounds after allowing for the change of time? Can the [repeated short steps](docs/Steps.md) reach useful physical times at an affordable cost?

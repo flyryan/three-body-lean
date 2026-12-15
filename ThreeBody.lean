@@ -101,3 +101,6 @@ public import ThreeBody.SpatialKeplerResult
 public import ThreeBody.SpaceFlyoutFinder
 public import ThreeBody.SpatialKeplerRecognition
 public import ThreeBody.SpaceFlyoutHitReports
+public import ThreeBody.SpaceFlyoutSizeData
+public import ThreeBody.SpaceFlyoutEverySpeed
+public import ThreeBody.SpatialEscapeEquality

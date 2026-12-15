@@ -22,6 +22,8 @@ See the [two general tests](Escape.md) and their [library audit](AuditDeparture.
 
 [The limiting orbit](Kepler.md) and the [search allowing collisions](Ejection.md) have a [joint audit](AuditAsymptote.md). The [collinear example](Ejection.md#infinitely-many-collisions) has a [separate set of library proofs](AuditRecurrent.md).
 
+The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md#two-measurements-without-naming-the-escaping-body) and [one optimal distance cutoff](Work.md) share [an audit](AuditWork.md). The kernel evaluates [three exact launches](../ThreeBody/SpaceFlyoutLiterals.lean#L63), one at each energy sign.
+
 ## 1. Direct collapse
 
 Start with [three positive masses and the gravitational constant](../ThreeBody/Masses.lean#L57), [the accelerations of the three labeled bodies](../ThreeBody/PhysicalForces.lean#L53), [noncollinearity](../ThreeBody/PhysicalForces.lean#L19), [a direct fall in physical time](../ThreeBody/Incoming.lean#L22) and [the starting velocities](../ThreeBody/Incoming.lean#L33). The time starts at the ordinary triangle. The three position limits coincide at the final time. Velocities have limits at the starting end. The space has compact closed balls and a real inner product, as in two and three dimensions.
@@ -721,7 +723,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 9898 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 10199 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -780,3 +782,4 @@ These 9898 declarations are grouped by their role in the proofs. The [verificati
 * [Searching for escape from the starting data](AuditDetector.md)
 * [Two kinds of permanent escape and the limiting orbit](AuditAsymptote.md)
 * [An escaping body and infinitely many binary collisions](AuditRecurrent.md)
+* [Recognizing escape with a bounded pair at any energy](AuditWork.md)

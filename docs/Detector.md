@@ -6,7 +6,7 @@
 
 The program looks for evidence that the distance from A to the center of mass of B and C eventually grows at least linearly, while the distance between B and C stays between fixed positive limits. If that happens, some finite search will confirm it. Every successful search implies that it happens.
 
-The default search also tells us [which kind of orbit the pair approaches](Kepler.md). Use [`--contacts`](Ejection.md#reproduction) to ask a different question at negative energy. That mode can confirm the departure of A even if B and C collide infinitely often.
+Use the default to identify a pair that eventually stays a positive distance apart and [approaches a specific orbit](Kepler.md). [Two other modes](Bounded.md#what-a-successful-search-tells-you) allow infinitely many collisions. [`--contacts`](Ejection.md#reproduction) checks for negative energy and linear escape. [`--bounded`](Bounded.md#reproduction) works at any energy and asks whether the pair stays within a fixed distance.
 
 **There is no general stopping rule for a negative answer.** The program can report `escape` or `inconclusive`. It cannot tell from an unsuccessful search whether A will return, whether another body will leave or whether the system needs a longer calculation. It also makes no prediction about what follows a triple collision.
 
@@ -15,7 +15,7 @@ The default search also tells us [which kind of orbit the pair approaches](Keple
 After [installing Lean and the project dependencies](Verification.md#run-from-source), run these commands in the repository root.
 
 ```sh
-lake build ThreeBody.SpatialKeplerExample ThreeBody.SpaceFlyoutFinder
+lake build ThreeBody.SpatialKeplerExample ThreeBody.SpaceFlyoutPartition
 lake env lean --run RunEscape.lean checks/examples/escape.txt launch 32
 lake env lean --run RunEscape.lean checks/examples/escape.txt search 2
 ```

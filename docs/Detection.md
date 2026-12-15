@@ -10,7 +10,7 @@ Take the positions and velocities of all three bodies at a single instant. If [s
 
 A failed observation leaves the question open. The theorem gives no deadline for the first success from arbitrary starting data. A trajectory that escapes more slowly, or one whose remaining pair makes arbitrarily close approaches, falls outside this guarantee.
 
-[Run the search from the launch](Detector.md) · [See the test on two right triangles](#two-right-triangles) · [Check the proof](#reproduction) · [Limiting velocity and energy](PairEnergy.md) · [The limiting orbit](Kepler.md) · [When the pair can collide](Ejection.md)
+[Run the search from the launch](Detector.md) · [See the test on two right triangles](#two-right-triangles) · [Check the proof](#reproduction) · [Limiting velocity and energy](PairEnergy.md) · [The limiting orbit](Kepler.md) · [When the pair can collide](Bounded.md)
 
 ## Exactly what Lean proves
 

@@ -363,7 +363,7 @@ After the eight position and velocity lines, look for `counts 7 7 threshold 3/5`
 To search using [the starting data alone](../docs/Detector.md), try the two launches in [escape.txt](examples/escape.txt).
 
 ```sh
-lake build ThreeBody.SpatialKeplerExample ThreeBody.SpaceFlyoutFinder
+lake build ThreeBody.SpatialKeplerExample ThreeBody.SpaceFlyoutPartition
 lake env lean --run RunEscape.lean checks/examples/escape.txt launch 32
 lake env lean --run RunEscape.lean checks/examples/escape.txt search 2
 lake env lean --run RunEscape.lean examples
@@ -371,12 +371,21 @@ lake env lean --run RunEscape.lean examples
 
 The [input format](../docs/Detector.md#supply-another-system) uses 22 rational numbers per line. A positive result establishes eventual escape of the first body from the other pair. An inconclusive search gives no negative verdict. [Review the kernel checks and the interpreter runs](../docs/Detector.md#what-the-kernel-checks) separately.
 
-Use [the second search](../docs/Ejection.md) when B and C might collide. It checks for negative energy and linear departure of A. The [example on a line](examples/line.txt) has infinitely many binary collisions. Both [the launch verdict](../ThreeBody/SpaceFlyoutSeparation.lean#L34) and [the all-time theorem](../ThreeBody/SpaceFlyoutHitReports.lean#L65) are checked in Lean.
+Use [`--contacts`](../docs/Ejection.md) to test for negative energy and linear departure of A. The [example on a line](examples/line.txt) has infinitely many binary collisions. Both [the launch verdict](../ThreeBody/SpaceFlyoutSeparation.lean#L34) and [the all-time theorem](../ThreeBody/SpaceFlyoutHitReports.lean#L65) are checked in Lean.
 
 ```sh
 lake env lean --run RunEscape.lean --contacts checks/examples/line.txt launch 32
 lake env lean --run RunEscape.lean --contacts checks/examples/contacts.txt search 0
 lake env lean --run RunEscape.lean --contacts examples
+```
+
+Use [`--bounded`](../docs/Bounded.md) for a pair that stays within a fixed distance. This works at any energy and allows collisions. [The three examples](examples/bounded.txt) all pass immediately. [Lean checks each launch](../ThreeBody/SpaceFlyoutLiterals.lean#L63) in the kernel at precision 32.
+
+```sh
+lake build ThreeBody.SpaceFlyoutEverySpeed
+lake env lean --run RunEscape.lean --bounded checks/examples/bounded.txt launch 32
+lake env lean --run RunEscape.lean --bounded checks/examples/bounded.txt search 1
+lake env lean --run RunEscape.lean --bounded examples
 ```
 
 For [the limiting orbit of each pair](../docs/Kepler.md#reproduction) in the two right-triangle examples, the optional `--orbits` check reuses the two numerical proof builds.

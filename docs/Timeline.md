@@ -111,6 +111,8 @@ I then [ran the search from the starting positions and velocities](Detector.md).
 
 I checked [how the orbit of the remaining pair keeps time](Kepler.md) for both right triangles. I also tested [a launch with infinitely many collisions](Ejection.md#infinitely-many-collisions). A second search recognizes the escape of one body even when the other two keep meeting.
 
+I checked [a family with repeated collisions](Bounded.md) at negative, zero and positive energy. Then I tested [how far a single observation can go](Work.md), including a case in which the escaping body starts in the closest pair.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -126,3 +128,4 @@ I checked [how the orbit of the remaining pair keeps time](Kepler.md) for both r
 * [Tests on starting velocities, collision times and the effect of rounding](https://github.com/flyryan/three-body-lean/tree/7729b29cb4f1058aa5268e9645d05cec0d1dc276)
 * [Uniqueness from two measurements of direct collapse, conditional recovery and search costs](https://github.com/flyryan/three-body-lean/tree/a13ac8a3e4607c41ef988d5383b04cd0ac18a960)
 * [Kernel proof of collision-free escape from Burrau’s exact launch](https://github.com/flyryan/three-body-lean/tree/0d55435931618f1c0224cbcba84994695302b3e6)
+* [Limiting Kepler orbits for both right triangles and the negative-energy search allowing repeated collisions](https://github.com/flyryan/three-body-lean/tree/a15c4ca63dc618e98f78497f7b72dfaba04a2f2e)
