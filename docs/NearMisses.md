@@ -18,15 +18,15 @@ All three masses and the gravitational constant equal one. Everything happens in
 | B | $`(-1/2,0)`$ | $`(0,-k/2)`$ |
 | C | $`(1/2,0)`$ | $`(0,k/2)`$ |
 
-For **every** $`p\ge1`$ there exists a choice of $`k`$ with
+For **every** $`p\ge1`$ the unique choice $`k`$ that makes the final relative angular momentum zero satisfies
 
 ```math
 -\frac{1}{50000}\le k<0
 ```
 
-that gives the behavior below. At $`p=1`$ the energy in the center-of-mass frame is strictly less than $`-2/3`$. Alternatively, [prescribe any energy](../ThreeBody/SpatialAverageExample.lean#L54) from $`-2/3`$ upward, including zero. Then both $`p`$ and $`k`$ are chosen by the proof.
+and gives the behavior below. At $`p=1`$ the energy in the center-of-mass frame is strictly less than $`-2/3`$. Alternatively, [prescribe any energy](../ThreeBody/SpatialAverageExample.lean#L54) from $`-2/3`$ upward, including zero. [Both velocities are then determined](../ThreeBody/SpaceFlyoutTuneOutput.lean#L43) in this family.
 
-**One input is still implicit at fixed speed.** Lean proves existence of a suitable $`k`$. It does not supply its digits, establish uniqueness, or say that rounding it preserves the behavior. The [3–4–5](Kernel.md) and [36–77–85](RightTriangle.md) triangles answer a different question, with every input specified and a positive lower separation.
+**We can calculate the missing velocity.** Within $`|k|\le 1/100`$, [exactly one choice](Tuning.md) makes the pair's angular momentum tend to zero. At $`p=1`$ it is about −0.000001804. The proof supplies approximations with any requested accuracy. The exact value matters for what happens after arbitrarily long times.
 
 ## What happens
 

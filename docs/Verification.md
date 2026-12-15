@@ -275,6 +275,16 @@ For the case allowing repeated contacts, start with [the periodic orbit theorem]
 
 To check [infinitely many near misses](NearMisses.md), start with [the physical statement](../ThreeBody/SpatialAverageExample.lean#L29). Read [the choice of velocity](../ThreeBody/SpaceFlyoutShootIVT.lean#L42) and [the proof excluding contact](../ThreeBody/SpaceFlyoutShootNever.lean#L36) separately. [The torque calculation](Torque.md) gives the constant at [actual minima](../ThreeBody/SpatialAverageDistance.lean#L31). One command replays all their dependencies after the build.
 
+For [the unique sideways velocity](Tuning.md), [the comparison of two launches](../ThreeBody/SpaceFlyoutLinkMonotone.lean#L55) is the key analytic step. Check [the bound at launch](../ThreeBody/SpaceFlyoutKickBounds.lean#L36) and [the executable accuracy statement](../ThreeBody/SpaceFlyoutTuneWarm.lean#L51). The example prints fourteen rational approximations with an absolute error bound. The [proof audit](AuditTuning.md) covers the functions used to compute them.
+
+```sh
+lake build ThreeBody.SpaceFlyoutTuneWarm
+lake env lean --run KickRun.lean
+lake env leanchecker --fresh ThreeBody.SpaceFlyoutTuneWarm
+```
+
+The near-miss and distance proofs can also be replayed separately.
+
 ```sh
 lake env leanchecker --fresh ThreeBody.SpatialAverageExample
 ```

@@ -123,6 +123,8 @@ I extended the construction to [unequal masses, arbitrary energy and motion in t
 
 I went back to the two right triangles to ask what an observer on each body would measure. Lean checked [a whole interval of recurring speeds](Speeds.md) for each pair. I also compared the distinction between speed and distance divided by time with [Chazy’s and Alekseev’s accounts](Speeds.md#comparison-with-the-literature).
 
+I then asked how precisely the equal-mass launch had to be set. I checked that [only one sideways velocity works](Tuning.md#why-the-answer-is-unique) in the stated interval and ran [fourteen examples](Tuning.md#run-the-examples) that calculate a first estimate directly from the launch data.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -143,3 +145,4 @@ I went back to the two right triangles to ask what an observer on each body woul
 * [Periodic limits, close passes and the collision decision problem](https://github.com/flyryan/three-body-lean/tree/8fc2e5ac2609f15a016d4c7c9128046569febb0f)
 * [The equal-mass near misses and the leading torque formula](https://github.com/flyryan/three-body-lean/tree/e7578150a34d6e72b385d75dc39d258063363301)
 * [Fixed integrals and seventh-power bounds for arbitrary masses](https://github.com/flyryan/three-body-lean/tree/c11b25a0c7b9da22d174eac102f479fed62ab92a)
+* [Recurring speeds and the two right triangles](https://github.com/flyryan/three-body-lean/tree/6e4a8be164c8f39257bffa279c312830102b036f)

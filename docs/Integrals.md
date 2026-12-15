@@ -53,7 +53,7 @@ On the boundary of that disk, the change due to the departing body is too small 
 
 ## What to check
 
-The existence argument leaves the exact tuned velocity implicit. There is no guarantee that rounding it preserves the limit. For the history of this question, see [Chazy and Lévy](NearMisses.md#historical-scope). A useful comparison would check exactly which initial quantities earlier proofs allow a reader to fix simultaneously and how they handle earlier contacts.
+This arbitrary-mass construction leaves the exact tuned velocity implicit. The [equal-mass calculation](Tuning.md) gives a unique, computable launch for one particular geometry. For the history of the question, see [Chazy and Lévy](NearMisses.md#historical-scope). A useful comparison would check exactly which quantities earlier proofs allow a reader to fix simultaneously and how they handle earlier contacts.
 
 ```sh
 lake build ThreeBody.SpatialAverageSmall
