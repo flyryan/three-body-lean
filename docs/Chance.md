@@ -48,6 +48,10 @@ Imagine drawing a short interval on the velocity axis around every collision set
 
 The separate intervals contribute about $`2c^{1/3}\rho^{2/3}`$. The overlapping part contributes about $`c^{1/3}\rho^{2/3}`$. Substituting the radius gives a total velocity length of about $`3(c/Q)^{1/3}R^{1/3}`$. Dividing by the length of the full launch interval, $`1/50`$, gives the factor 150.
 
+## How long should a calculation run?
+
+[The waiting time law](Waiting.md) gives the fraction of successes a calculation would have seen by a given time, in the limit of small target distances. Making the target 64 times smaller roughly quarters the probability of a visit and doubles the median wait among successful launches.
+
 ## Where the proof needs care
 
 1. The spacing formula holds in the limit. It gives no guarantee that the spacings decrease at each step. [Separate upper and lower estimates](../ThreeBody/SpatialTubeLength.lean#L53) leave a narrow transition range where individual intervals may behave either way.

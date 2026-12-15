@@ -47,6 +47,8 @@ The [spacing law](Spacing.md) explains why the available room shrinks so rapidly
 3. As the launch velocity increases, the two readings both increase. Their sum [vanishes at exactly one velocity](../ThreeBody/SpaceFlyoutStepsDivider.lean#L47). That is where the two gaps [exchange order](../ThreeBody/SpaceFlyoutStepsExchange.lean#L43).
 4. The proof checks [every physical time](../ThreeBody/SpaceFlyoutStepsNearest.lean#L73) and applies to [every maximal flight](../ThreeBody/SpaceFlyoutStepsResult.lean#L51) with these data, including the specified continuation through contact.
 
+[The first visit within a given distance](Waiting.md) may be much earlier than the closest pass. Its timing distribution is a separate question.
+
 ## Check the proof
 
 After [setting up Lean](Verification.md), run

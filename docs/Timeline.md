@@ -143,6 +143,8 @@ The same calculation now covers a sideways velocity drawn uniformly from an inte
 
 For each velocity in that interval, [the proof identifies all closest passes](Closest.md). In some cases the pair never reaches its lower bound. In others two passes tie. Those ties give the greatest clearance between successive collision velocities.
 
+The [first close approach](Waiting.md) has a predictable distribution in physical time. For small targets, reducing the distance by a factor of 64 roughly doubles the time needed to see half of the successful launches.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -173,3 +175,4 @@ For each velocity in that interval, [the proof identifies all closest passes](Cl
 * [The spacing of collision velocities and the two sides of the limiting launch](https://github.com/flyryan/three-body-lean/tree/6095aaf4399dbcbd801f591e365bb5cc6de5390b)
 * [Predicting final angular momentum and allowing for rounding](https://github.com/flyryan/three-body-lean/tree/82b259bdd04fc3f2a2362528021de9ce8060295e)
 * [The cube root probability law for close passes](https://github.com/flyryan/three-body-lean/tree/e898d7e77fed5b4a82e0f1d760aaec3134b6ea24)
+* [All closest passes and the best clearance between collisions](https://github.com/flyryan/three-body-lean/tree/28cdc8fd3513bb79c6ac94b29e7e6691f28afddc)
