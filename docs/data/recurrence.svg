@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="634" viewBox="0 0 580 634" role="img" aria-labelledby="title desc">
+<title id="title">Three starting arrangements, given escape with a bounded pair</title>
+<desc id="desc">The masses B and C have no relative sideways velocity. When all motion is along their line, collisions recur. They also recur for equal B and C if A starts on the perpendicular bisector and stays in the symmetry plane. A velocity out of that plane gives only finitely many collisions in this escape. Distances and angles are schematic.</desc>
+<defs>
+ <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#096982"/></marker>
+ <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a44122"/></marker>
+ <g id="pair">
+  <path d="M-122 0H122" stroke="#52687a" stroke-width="2.4"/>
+  <circle cx="-90" r="11" fill="#243f58"/><circle cx="90" r="11" fill="#243f58"/>
+  <text x="-90" y="36" text-anchor="middle">B</text>
+  <text x="90" y="36" text-anchor="middle">C</text>
+ </g>
+</defs>
+<rect width="580" height="634" rx="16" fill="#f5f8fb"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#172f47">
+ <g font-weight="700"><text x="27" y="39">A moves along the line</text>
+ <text x="552" y="39" text-anchor="end" fill="#096982">Collisions recur</text>
+ <text x="27" y="209">A stays in the symmetry plane</text>
+ <text x="27" y="428">A moves out of that plane</text></g>
+ <path d="M25 166H555M25 386H555" stroke="#c7d5de" stroke-width="2"/>
+ <g transform="translate(164 91)">
+  <path d="M120 0H202" stroke="#52687a" stroke-width="2.4"/>
+  <use href="#pair"/>
+  <circle cx="202" r="12" fill="#096982"/>
+  <text x="202" y="36" text-anchor="middle">A</text>
+  <path d="M220 0H329" fill="none" stroke="#096982" stroke-width="5" marker-end="url(#blue)"/>
+ </g>
+ <g transform="translate(164 327)">
+  <path d="M0 -93V14" stroke="#458398" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M0 -13H13V0" fill="none" stroke="#52687a" stroke-width="2"/>
+  <use href="#pair"/>
+  <circle cy="-55" r="12" fill="#096982"/>
+  <text x="-35" y="-48">A</text>
+  <path d="M0 -72V-108" fill="none" stroke="#096982" stroke-width="5" marker-end="url(#blue)"/>
+ </g>
+ <g transform="translate(164 549)">
+  <path d="M0 -107V14" stroke="#458398" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M0 -13H13V0" fill="none" stroke="#52687a" stroke-width="2"/>
+  <use href="#pair"/>
+  <circle cy="-55" r="12" fill="#a44122"/>
+  <text x="-35" y="-48">A</text>
+  <path d="M11 -66L62 -107" fill="none" stroke="#a44122" stroke-width="5" marker-end="url(#red)"/>
+ </g>
+ <text x="307" y="270" fill="#096982" font-weight="700">Collisions recur</text>
+ <text x="307" y="303">when B and C</text>
+ <text x="307" y="332">have equal mass.</text>
+ <text x="307" y="492" fill="#a44122" font-weight="700">Finitely many</text>
+ <text x="307" y="522" fill="#a44122" font-weight="700">collisions</text>
+ <text x="307" y="552">Possibly none.</text>
+ <text x="290" y="617" text-anchor="middle" font-size="18" fill="#425870">Side view in the frame of the midpoint of B and C.</text>
+</g>
+</svg>

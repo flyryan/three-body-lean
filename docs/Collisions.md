@@ -112,6 +112,8 @@ The expression on the left uses the final angular momentum of the launch that co
 
 ## Earlier work and scope
 
+In the wider class of escapes with a bounded pair, [a symmetry test](Recurrence.md) decides whether there are infinitely many collisions. The count and location of individual collision velocities studied here require additional information.
+
 Jacques Lévy studied [binary collisions](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=33) and [infinitely many close passes](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=37) in his 1943 thesis. In chapter II he worked at positive total energy. In sections 15 and 16 he discussed the exception where every minimum is a collision and varied initial data to obtain zero limiting spin. [Section 19](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=52) describes how the limiting sense of rotation changes across the set of close approaches.
 
 The comparison worth checking is whether earlier work gives **a unique collision velocity for every pass in a specified family**, the **inverse-square approach to a collision-free limit** and the **two-sided distance estimate for the whole future**. Priority is open. These proofs use one planar geometry with equal masses. A complete classification for arbitrary inputs remains open. The [limits of exact decisions from approximations](Names.md) are a separate issue.

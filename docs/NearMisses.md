@@ -71,6 +71,8 @@ The [asymptotic calculation](Torque.md) then gives the constant $`D`$. A sign ar
 
 The existence idea, the use of continuity and the inverse fourth power all have historical precedents. The precise comparisons worth checking are the **negative-energy family**, the proof of **no collision at any future time** for the selected launch, and the **two-sided bound on the actual asymptotic distance constant**. Independent review and a broader priority check are still needed.
 
+For the distinction between infinitely many close passes and infinitely many actual collisions, see [Lévy’s footnote on symmetry](LongRange.md#what-lévy-suggested) and [the exact test](Recurrence.md).
+
 ## Reproduction
 
 ```sh

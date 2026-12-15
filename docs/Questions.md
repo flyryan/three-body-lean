@@ -40,6 +40,10 @@ An Euler expansion keeps three bodies on a line with a fixed ratio of gaps. Othe
 
 For two unit outer masses the middle-mass threshold $`55/4`$ was already known in the isosceles problem at zero energy. [Moeckel’s Theorem 3](https://par.nsf.gov/servlets/purl/10142537#page=21) includes the equality case. The questions for review concern arbitrary outer masses, unrestricted competitors and the full energy range. The [literature notes](References.md#the-earlier-threshold-in-the-isosceles-problem) also describe a symmetry argument for equal outer masses.
 
+## A suggestion in Lévy’s thesis
+
+[Jacques Lévy, `18, p. 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) suggested that certain symmetric motions might account for all cases of infinitely many collisions in his escape discussion. [The launch test](Recurrence.md) proves the equivalence when one body escapes at least linearly and the remaining pair stays bounded. [The historical comparison](LongRange.md#what-lévy-suggested) explains the hypotheses and why the two exceptional directions matter.
+
 ## A separate verification question
 
 [Burrau’s Pythagorean triangle](Burrau.md) poses a different kind of question. [Szebehely and Peters](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) computed the outcome in 1967. The [verification challenge](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) asks for a proof from the exact initial data that the lightest body escapes, the heavier pair stays bound and no collision ever occurs.

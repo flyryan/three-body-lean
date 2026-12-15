@@ -136,6 +136,10 @@ The [series proof](Series.md) uses a bounded polynomial system and an explicit w
 
 For comparison, [`Physical`](../ThreeBody/SpatialFlight.lean#L26) gives the exact conditions at a collision. [`Start.longest`](../ThreeBody/SpatialExtension.lean#L66) quantifies over other physical curves. The principal questions for review are which continuations this definition admits and how it relates to analytic regularization. No priority claim rests on the Lean check.
 
+## Repeated collisions during escape
+
+[Chazy, 1922, pp. 85–86](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=58) discusses small relative angular momentum and a fourth-power estimate for the instantaneous orbit. [Lévy, *Les approches dans le problème des trois corps*, 1943, `18, p. 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) asks in passing whether the listed symmetries exhaust the motions with infinitely many collisions in that setting. [Compare the hypotheses](LongRange.md#what-lévy-suggested) and [the theorem at launch](Recurrence.md#what-to-look-for).
+
 ## Background for the other investigations
 
 * Mikel Antoñana, Philippe Chartier and Ander Murua, [*Majorant series for the N-body problem*](https://arxiv.org/abs/2103.12839). Bounds on convergence and numerical errors for equations with a changed clock.

@@ -33,6 +33,8 @@ The default [annulus search](Detector.md) succeeds exactly in the first case. A 
 
 ## When the limiting motion is a line
 
+The limiting motion reaches zero on every cycle. The actual pair may miss on every cycle. [A symmetry test on the starting data](Recurrence.md) distinguishes infinitely many actual contacts from finitely many.
+
 Write $`\kappa=G(m_B+m_C)`$. The limiting specific energy of the pair is $`-\ell^2/2<0`$. Put $`a=\kappa/\ell^2`$ and $`n=\ell^3/\kappa`$. There are a fixed unit vector $`d`$ and a fixed phase $`\theta`$ for which
 
 ```math

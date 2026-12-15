@@ -11,6 +11,7 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 * **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
 * **Four questions from the literature.** [Compare each question with its Lean statement](docs/Questions.md). They concern first alignments, nearly symmetric triangles, the middle body in a lineup and the least action of a straight expansion. The [Euler criterion](docs/Euler.md) has a short proof that works for unequal masses.
 * **Near misses and exact collisions.** In [one family](docs/Collisions.md), two bodies pass closer and closer forever without touching. For a nearby launch, we can [identify the 19,640th pass as the closest for all time](docs/Precision.md). A tiny change in velocity can instead produce an exact collision.
+* **Which pairs collide forever?** If one body escapes and the other two stay together, [a test of their masses, starting positions and velocities](docs/Recurrence.md) settles whether they collide infinitely often. The answer confirms [a possibility Jacques Lévy raised in 1943](docs/LongRange.md#what-lévy-suggested) under these assumptions.
 * **A general rule for following the motion.** [The proof in three dimensions](docs/Spatial.md) specifies how to continue through a two-body collision. A [convergent series](docs/Series.md) gives positions up to a possible triple collision. [Try the solver](checks/README.md#forecasting-from-positions-and-velocities).
 
 [Main results verified in Lean](#main-results-verified-in-lean) · [Questions for independent review](#questions-for-independent-review)
@@ -28,7 +29,7 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 **Can a program tell from the starting data?** [Try the escape search](docs/Detector.md#try-two-starting-triangles). It eventually confirms escape whenever one body recedes at least linearly and the other two stay between fixed positive distances. Lean also proves that [the pair approaches one specific orbit](docs/Kepler.md), down to where they are on it at a given time. An unsuccessful run leaves the question open.
 
-**What if the pair keeps colliding?** The [bounded-pair search](docs/Bounded.md) works at any energy. A successful search proves the pair approaches [one specific repeating motion](docs/Radial.md). It can be a straight trip to zero separation and back. In [three checked examples](ThreeBody/SpaceFlyoutLiterals.lean#L63), the real pair collides at least once every 3.75 time units.
+**Can we tell if the pair will keep colliding?** Yes, once we know [one body escapes and the other two stay together](docs/Bounded.md). The pair must move along their shared line. The third body must either stay on that line or, for equal inner masses, in the plane halfway between them. [Lean proves that checking the geometry at launch is enough](docs/Recurrence.md#what-to-look-for). In [three examples](ThreeBody/SpaceFlyoutLiterals.lean#L63), the pair collides at least once every 3.75 time units.
 
 **Can two bodies miss each other forever by smaller and smaller distances?** Yes. We can [choose the three masses, total energy and magnitude of angular momentum](docs/Integrals.md) and still find such launches. The bodies never touch. Late in the motion, doubling the elapsed time makes the closest passes about sixteen times closer. [A simple example](docs/NearMisses.md) shows how it works.
 
@@ -66,7 +67,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 13549 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 14031 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -78,7 +79,7 @@ The [proof index](docs/ProofIndex.md) links all 13549 audited Lean declarations 
 2. **How much work will a reliable forecast take?** With nonzero angular momentum, we can bound the number of terms for [one time](docs/Plan.md) or [an entire time window](docs/Reuse.md). Those bounds can be astronomically large. We know the [27-visit calculation](docs/LongRun.md) took 1,888 steps because we ran it. The [cost estimate for counting encounters](docs/EncounterBudget.md) requires numerical bounds prepared separately. We still need a practical way to predict the work from the starting data alone.
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
-We can [recognize escape with a bounded pair](docs/Bounded.md) and [classify the periodic motion the pair approaches](docs/Radial.md), even through repeated collisions. A finite unsuccessful search leaves open whether the departing body will return. For pairs that get arbitrarily close, [the limiting directions](docs/Torque.md) can rule out late collisions in many cases. Deciding exact contact from arbitrary starting data remains open for explicit fractions. For [one way of specifying a speed by a program](docs/Names.md), a general decision method is impossible.
+We can [recognize escape with a bounded pair](docs/Bounded.md), [classify the repeating motion the pair approaches](docs/Radial.md) and [tell whether collisions continue forever](docs/Recurrence.md). A search that has found nothing so far leaves open whether the departing body will return. Even a proof of finitely many collisions can leave open whether there is **one**. Deciding exact contact from arbitrary starting data remains open for explicit fractions. For [one way of specifying a speed by a program](docs/Names.md), a general decision method is impossible.
 
 The [snapshot theorem](docs/Snapshots.md) recovers one stretch of motion under a specific assumption. All three bodies were at rest together, and there was no earlier lineup. An arbitrary set of starting velocities need never have such a history.
 
@@ -450,7 +451,7 @@ For a gap of $`10^{-24}`$ times the initial distance, [a program run](docs/Spin.
 </details>
 
 <details>
-<summary><strong>Probability, closest passes and waiting times · Questions 34–40</strong></summary>
+<summary><strong>Collision risk, closest passes and repeated collisions · Questions 34–42</strong></summary>
 
 ### 34. How often does the pair get very close?
 
@@ -494,6 +495,14 @@ Yes. [One reading](docs/Precision.md#how-much-precision-does-the-forecast-need) 
 
 A device may also [change the velocity it delivers](docs/Risk.md#how-a-device-could-change-the-probability-of-exact-contact). An adjustment of at most $`10^{-18}`$ that sends many requests to the same velocity can raise the collision probability from zero to 44 in a million. This is the largest possible value under those assumptions.
 
+### 41. Can the same energy and momenta give different collision histories?
+
+Yes. For [a range of launches that lead to escape](docs/Recurrence.md#can-the-energy-and-momenta-settle-it), start with a pair that collides repeatedly forever. Keep every mass and position, the energy and both momenta fixed. [Arbitrarily small velocity changes](ThreeBody/SpatialKickRelease.lean#L63) can reduce the number of collisions to a finite number. The same body still escapes.
+
+### 42. If the pair comes closer and closer, how can it keep missing?
+
+The distant body’s gravity can leave the pair just enough sideways motion to miss on every late pass. [The direction and offset of the departing body](docs/LongRange.md#how-close-are-the-near-misses) determine which estimate applies. The proof examines distances proportional to $`t^{-4}`$, $`t^{-6}`$ and $`t^{-8}`$ at successive closest approaches. [When all the applicable terms vanish](docs/LongRange.md#why-the-symmetry-must-be-exact), an exact symmetry forces repeated collisions.
+
 </details>
 
 ## How to check the proofs
@@ -506,7 +515,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **2811 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **13549 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **2922 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **14031 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -597,6 +606,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean checked.** [Timing unusually close visits](docs/Windows.md) covers [short observation windows](ThreeBody/SpatialProfileUniform.lean#L26), [every deepest approach](ThreeBody/SpatialProfileVisit.lean#L26) and the [first and last visits](ThreeBody/SpatialProfilePhysical.lean#L23) below any fixed fraction of that launch’s eventual closest-pass distance.
 * **Lean proof and program runs.** [Predict or choose the final rotation](docs/Spin.md) and [allow for rounding](ThreeBody/SpaceFlyoutShiftAllow.lean#L48). The [independent calculation](checks/wave/README.md#independent-calculation) agreed with all 794 intervals, including a case where the two answers are distinct yet too uncertain for the rounding guarantee.
 * **Lean proof and program runs.** The [safe interval calculation](docs/Aiming.md#a-calculator-for-safe-intervals) gives a whole range of launch velocities. [The 29 output rows](checks/shooting/README.md#safe-intervals) rely on the runtime.
+* **Lean checked.** [Repeated collisions during escape](docs/Recurrence.md) are equivalent to [a symmetry at launch](ThreeBody/SpaceFlyoutCoulombInitial.lean#L56) when one body escapes at least linearly and the pair stays bounded. [The proof](docs/LongRange.md) covers arbitrary positive masses in space. [Eight exact examples](ThreeBody/SpaceFlyoutCoulombExamples.lean#L48) exercise the quick test.
 * **Lean checked.** [Which launches produce a collision?](docs/Collisions.md) For one fixed geometry, the [classification](ThreeBody/SpatialTuneResults.lean#L28) covers every pass at fixed speed or fixed energy in the stated ranges. The collision velocities [approach the tuned velocity at an inverse-square rate](ThreeBody/SpatialTuneWindow.lean#L51). There is a [deadline for a possible collision](ThreeBody/SpatialTuneHorizon.lean#L30) and a [distance bound for the entire future](ThreeBody/SpatialTuneClosest.lean#L56).
 * **Lean checked.** The [initial gap estimate](ThreeBody/SpatialAverageSeventh.lean#L64) gives [a family in a plane](ThreeBody/SpatialAverageGaps.lean#L30) and [one in space](ThreeBody/SpatialAverageGaps.lean#L48). The leading constant at late close passes can be [arbitrarily small](ThreeBody/SpatialAverageSmall.lean#L47) with the energy and angular momentum magnitude held fixed.
 * **Lean checked.** The [speed classification](ThreeBody/SpatialPassageClassification.lean#L45) covers every linearly escaping body with a bounded pair. The [test for one side](ThreeBody/SpatialPassageTests.lean#L46) uses the limiting two-body orbit and the final escape velocity.
@@ -947,6 +957,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 ## Questions for independent review
 
 * **Permanent escape.** Can independent reviewers [rebuild the 410-step example](docs/RightTriangle.md#reproduction), check [the comparison with Lemma 6](docs/Escape.md#comparison-with-lemma-6) and [reproduce Burrau’s full proof](docs/Kernel.md#reproduction)? Does the [planar theorem](BurrauKernel.lean#L163) capture the physical question?
+* **Infinitely many collisions.** Is there an earlier proof of [the necessity of the symmetries Lévy listed](docs/LongRange.md#what-lévy-suggested)? The [last distance estimate for unequal masses](ThreeBody/SpaceFlyoutCoulombEighth.lean#L45) and [exact symmetry from limiting data](ThreeBody/SpaceFlyoutCoulombRigidity.lean#L53) are the two steps I’d most like checked.
 * **Infinitely many near misses.** How much of [the launch construction](docs/Integrals.md), [the distance constant at actual minima](docs/Torque.md) and [the seventh-power bounds](docs/GapScale.md) follows from [Chazy or Lévy](docs/NearMisses.md#historical-scope)? Which quantities did earlier results fix simultaneously?
 * **Finding the launch.** Has the [change in final angular momentum](docs/Tuning.md#why-the-answer-is-unique) been bounded this tightly before? Can the estimate [from starting data alone](docs/Tuning.md#a-calculation-without-following-the-orbit) be extended to unequal masses?
 * **Collision sequence.** Does earlier work give [one collision launch per pass](docs/Collisions.md#the-collision-sequence) on an explicit velocity interval? Can the [two-sided distance estimate](docs/Collisions.md#how-close-can-they-ever-get) be extended to less restricted initial data?
