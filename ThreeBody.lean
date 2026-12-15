@@ -121,3 +121,4 @@ public import ThreeBody.SpaceFlyoutPeriBox
 public import ThreeBody.SpatialSpacingResults
 public import ThreeBody.SpaceFlyoutShiftAllow
 public import ThreeBody.SpatialTubeResults
+public import ThreeBody.SpaceFlyoutStepsResult

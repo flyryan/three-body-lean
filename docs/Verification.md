@@ -293,6 +293,8 @@ To check [the spacing of collision velocities](Spacing.md#check-the-statements),
 
 For [the probability of a close pass](Chance.md#check-the-proof), inspect [the finite-time visit](../ThreeBody/SpatialTubeEncounter.lean#L24), [why the event is measurable](../ThreeBody/SpatialTubeMeasurable.lean#L25) and [the two-sided length bound](../ThreeBody/SpatialTubeSandwich.lean#L24). The proof is independent of the numerical examples.
 
+To check [which pass comes closest](Closest.md#check-the-proof), start with the [strict change from pass to pass](../ThreeBody/SpaceFlyoutStepsRising.lean#L42) and [all the times at which the pair is closest](../ThreeBody/SpaceFlyoutStepsReport.lean#L29).
+
 For [final rotation](Spin.md), compare [the physical specification](../ThreeBody/SpaceFlyoutShiftSpecification.lean#L41) with [the two directions of the calculation](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47). The error estimate [extends through collision launches](../ThreeBody/SpaceFlyoutShiftDensity.lean#L33). [Replay the proof or cross-check the output](../checks/wave/README.md) separately.
 
 To check [the collision classification](Collisions.md#reproduction), compare the [statements for every launch](../ThreeBody/SpatialTuneCatalog.lean#L29) with the [proof that all minima are counted](../ThreeBody/SpatialTunePasses.lean#L48) and the [bound across two clocks](../ThreeBody/SpatialTuneSecant.lean#L44). The [rational example](../ThreeBody/SpatialTuneExample.lean#L57) uses a separate estimate for the limiting velocity.

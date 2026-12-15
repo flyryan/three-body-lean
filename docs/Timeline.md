@@ -141,6 +141,8 @@ I extended [the calculation at launch](Spin.md) to predict the final rotation fo
 
 The same calculation now covers a sideways velocity drawn uniformly from an interval. [The chance of ever approaching within a small distance](Chance.md) follows a cube root law, even for the launches that stay clear of collisions.
 
+For each velocity in that interval, [the proof identifies all closest passes](Closest.md). In some cases the pair never reaches its lower bound. In others two passes tie. Those ties give the greatest clearance between successive collision velocities.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -170,3 +172,4 @@ The same calculation now covers a sideways velocity drawn uniformly from an inte
 * [Two velocities for a chosen distance and a checked rectangle of starting speeds](https://github.com/flyryan/three-body-lean/tree/8ff1e9cb1370f449c35ea94a8282d867ae285556)
 * [The spacing of collision velocities and the two sides of the limiting launch](https://github.com/flyryan/three-body-lean/tree/6095aaf4399dbcbd801f591e365bb5cc6de5390b)
 * [Predicting final angular momentum and allowing for rounding](https://github.com/flyryan/three-body-lean/tree/82b259bdd04fc3f2a2362528021de9ce8060295e)
+* [The cube root probability law for close passes](https://github.com/flyryan/three-body-lean/tree/e898d7e77fed5b4a82e0f1d760aaec3134b6ea24)

@@ -56,6 +56,8 @@ If the inequality already fails at release, there will be no collision. The clas
 
 ## How close can they ever get?
 
+[Which pass comes closest?](Closest.md) At some velocities there is a tie between consecutive passes. At others there is no closest instant, even with a positive lower bound.
+
 Let $`d`$ be the distance **in sideways velocity** from $`k`$ to the nearest member of $`\{k_{\ast},k_0,k_1,\ldots\}`$. Between consecutive collision velocities it is enough to [check the two neighbors](../ThreeBody/SpatialTuneBracket.lean#L49). Write $`r(t)`$ for the **physical distance** between B and C.
 
 [The two-sided bound](../ThreeBody/SpatialTuneClosest.lean#L56) is

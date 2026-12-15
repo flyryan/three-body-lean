@@ -42,6 +42,8 @@ The reason is simple. Above the intended velocity there are infinitely many sett
 
 ## Between two successive collisions
 
+Within each interval, [the best clearance occurs at exactly one velocity](Closest.md#how-much-room-is-there-between-collisions). The two passes tie there. This gives a bound even for the first interval.
+
 Choose a fraction $`x_n`$ of the way from $`k_{n+1}`$ to $`k_n`$, giving a velocity $`u_n`$. If $`x_n\to x`$ with each $`x_n\in[0,1]`$, [the exact limit](../ThreeBody/SpatialSpacingProfile.lean#L47) is
 
 ```math

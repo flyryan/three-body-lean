@@ -42,6 +42,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Probability of a close pass](Chance.md) links [the physical event](../ThreeBody/SpatialTubeEncounter.lean#L24), the [cube root law](../ThreeBody/SpatialTubeLaw.lean#L42) and [all 65 proofs](AuditChance.md).
 
+[Which pass comes closest](Closest.md) covers the [classification by velocity](../ThreeBody/SpaceFlyoutStepsReport.lean#L29), [the best clearance between collisions](../ThreeBody/SpaceFlyoutStepsResult.lean#L27) and [all 88 proofs](AuditClosest.md).
+
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
 
 [Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
@@ -749,7 +751,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 12458 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 12546 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -822,3 +824,4 @@ These 12458 declarations are grouped by their role in the proofs. The [verificat
 * [The spacing of collision velocities and the two sides of the limiting launch](AuditSpacing.md)
 * [From launch velocity to final rotation and back](AuditSpin.md)
 * [How often a very close approach occurs](AuditChance.md)
+* [Which pass is closest and when the answer changes](AuditClosest.md)
