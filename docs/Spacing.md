@@ -67,6 +67,10 @@ Two small errors in the estimates for $`k_n`$ and $`k_{n+1}`$ could exceed the e
 
 The argument uses the stated continuation through a binary collision. A first collision or the absence of one can be read before any choice about what happens afterward.
 
+## How often do close approaches occur?
+
+If the velocity is chosen uniformly, [the spacing gives a probability](Chance.md) for the pair to pass within a chosen distance at some finite time. This question counts a launch once even if the pair returns many times.
+
 ## Check the statements
 
 After [setting up Lean](Verification.md), run

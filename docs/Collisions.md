@@ -8,6 +8,8 @@ Imagine turning the velocity down a little at a time. The first setting that pro
 
 This is a classification for one family of launches. The proofs give an exact test in terms of real numbers. Deciding whether a measured velocity equals one of those numbers is a separate problem. [The inverse question](Aiming.md) asks which velocities produce a chosen gap. [The calculation for final rotation](Spin.md) applies even to velocities that produce a collision.
 
+The [probability of an actual close pass](Chance.md) uses a uniform draw of the sideways velocity. Every exact collision setting can be removed without changing that probability.
+
 ## An example with exact starting data
 
 Start three unit point masses in a plane with gravitational constant one. All distances below use the starting distance between B and C as the unit.
