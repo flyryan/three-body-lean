@@ -95,7 +95,7 @@ For the whole motion one must also recover the relative directions of the outsid
 
 At [a single collision with unequal partners](AxialContact.md), the eighth quantity can recover both the mass ratio and the missing sign. The extra conditions are essential to the argument. See the [exact limit on using one date](AxialThreshold.md) when the pair’s total mass is large.
 
-For [known masses, gravity and energy](AnyContact.md), every collision direction works. Higher coefficients in a local time variable supply the remaining geometric information.
+For [known masses, gravity and energy](AnyContact.md), every collision direction works. Higher coefficients in a local time variable supply the remaining geometric information. The [optimal uniform order](SharpOrders.md) is 16.
 
 ## Measurements before the first collision
 

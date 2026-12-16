@@ -181,6 +181,8 @@ The next step was to find where that guarantee breaks down. The [mass-ratio boun
 
 With the masses and energy given, I could ask a different question. What if the collision happens at an awkward angle? The [all-angle proof](AnyContact.md) uses derivatives through order 16 on a clock that slows down near the collision. In three dimensions it recovers even the starting velocities, up to the same frame and mass-preserving labels as the positions.
 
+I wanted to know whether we really needed that much detail. We found [two launches that agree through order 15 and differ at 16](SharpOrders.md#when-the-masses-are-known) for any choice of masses and energy. Returning to unknown masses, the [cutoff for eight readings](SharpOrders.md#when-the-masses-are-unknown) turned out to tell us when we needed to look one order beyond 13.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -232,3 +234,4 @@ With the masses and energy given, I could ask a different question. What if the 
 * [Comparing rational launches and separating finite lists of motions](https://github.com/flyryan/three-body-lean/tree/11b75e66d5bdda470170f78cb83091560d504cc5)
 * [One collision of unequal partners and the ambiguity of seven readings](https://github.com/flyryan/three-body-lean/tree/2b60a3fe1e80b5cc26ed644b56470425ce33bcb5)
 * [The exact mass-ratio limit for eight readings](https://github.com/flyryan/three-body-lean/tree/29dace10f4d1b009164da8a5c3febd386e445353)
+* [One collision at any angle with masses and energy given](https://github.com/flyryan/three-body-lean/tree/37509690d0e1ad689aa19f4e5ddcd5f257de3e9b)

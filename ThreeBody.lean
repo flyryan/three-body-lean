@@ -143,3 +143,4 @@ public import ThreeBody.SpatialScaleObservation
 public import ThreeBody.SpatialRaySharp
 public import ThreeBody.SpatialAliasEnclosure
 public import ThreeBody.SpatialEveryThreshold
+public import ThreeBody.SpatialFourthUniversal

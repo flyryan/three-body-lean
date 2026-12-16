@@ -54,7 +54,7 @@ The [first eight readings](AxialContact.md) include the effect of the third body
 * **Perpendicular approach**, $`z=0`$. The ninth measurement loses sensitivity to a velocity component. For unequal partners a later term recovers its sign. For equal partners a squared component suffices because exchanging the partners reverses their direction.
 * **Unequal partners with** $`z^2=3/5`$. A term proportional to $`5z^3-3z`$ vanishes. The [fifth angular polynomial](../ThreeBody/SpaceFlyoutCoulombImpactFinalAngle.lean#L65) retains the sign. At this angle it reduces to $`-27z/50`$ on a unit sphere.
 
-The [higher-order comparison](../ThreeBody/SpaceFlyoutCoulombImpactJetTwin.lean#L58) covers both exceptions. The number 16 is an upper bound proved for every orientation.
+The [higher-order comparison](../ThreeBody/SpaceFlyoutCoulombImpactJetTwin.lean#L58) covers both exceptions. [Order 16 is the smallest guarantee at all angles](SharpOrders.md#when-the-masses-are-known). For each choice of masses and energy, two physical launches can agree through 15 and differ at 16.
 
 ## If the masses are unknown
 
@@ -62,7 +62,7 @@ The [nine readings and the cubic-clock derivatives through order 13](../ThreeBod
 
 There is an important limitation. When both motions have zero angular momentum and the same energy, [a match on the first eight readings forces the ninth to agree](../ThreeBody/SpatialEveryConservation.lean#L58). At contact the outside velocity is radial. If $`D=I'/2`$ and $`T`$ is the measured tidal term, its rate is already fixed by $`-3DT/I`$.
 
-As a result, the [two escaping systems at a mass ratio of 6.72](AxialThreshold.md#two-numerical-checks) agree **exactly through order 13** while having different starting data. In fact the [sharp cutoff](../ThreeBody/SpatialEveryThreshold.lean#L77) for a guarantee across all mass splits in the axial problem is identical for eight readings and for derivatives through order 13. This statement retains the axial, slope and energy conditions in [the cutoff theorem](AxialThreshold.md#what-the-cutoff-means).
+As a result, the [two escaping systems at a mass ratio of 6.72](AxialThreshold.md#two-numerical-checks) agree **exactly through order 13** while having different starting data. In fact the [sharp cutoff](../ThreeBody/SpatialEveryThreshold.lean#L77) for a guarantee across all mass splits in the axial problem is identical for eight readings and for derivatives through order 13. This statement retains the axial, slope and energy conditions in [the cutoff theorem](AxialThreshold.md#what-the-cutoff-means). [Order 14 removes this ambiguity](SharpOrders.md#when-the-masses-are-unknown) and also works in [two ranges of tilted collisions](SharpOrders.md#two-ranges-of-angles) with the stated conditions.
 
 ## Independent series checks
 

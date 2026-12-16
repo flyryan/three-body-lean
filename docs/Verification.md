@@ -324,6 +324,8 @@ For the [sharp mass-ratio limit](AxialThreshold.md#check-the-result), build `Thr
 
 For [one collision at any angle](AnyContact.md#check-in-lean), build `ThreeBody.SpatialEveryThreshold`. Inspect `sixteen_orbit`, `sixteen_named` and `one_samples`. The [two checks](AnyContact.md#independent-series-checks) use exact arithmetic for finite series. The Lean proofs cover actual maximal motions.
 
+For [the optimal observation orders](SharpOrders.md#check-the-proofs), build `ThreeBody.SpatialFourthUniversal`. Inspect `fixed_iff`, `Fork.sixteen_sharp`, `Ambiguous.minimum` and `FourthBand.orbit`. The [independent series check](../checks/research/impact_orders.py) compares orders 12, 13 and 14.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

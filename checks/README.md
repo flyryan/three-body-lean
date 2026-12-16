@@ -418,6 +418,8 @@ Run `python3 -B checks/research/axial_threshold.py` for the [mass-ratio cutoff](
 
 Run `python3 -B checks/research/impact_jets.py` and `python3 -B checks/research/impact_angles.py` for the [all-angle comparison](../docs/AnyContact.md#independent-series-checks). Both use only the standard library. The first tests 149 series through degree 14. The second checks 36 pairs through degree 18 at the exceptional angles.
 
+Run `python3 -B checks/research/impact_orders.py` with `python-flint==0.9.0` for the [sharp observation orders](../docs/SharpOrders.md#check-the-proofs). It tests 54 rational series and 21 pairs of different mass triples, including a ratio within one quadrillionth of the threshold. The algebraic examples use 640-bit intervals.
+
 For the [rational orbit comparison](../docs/OrbitTest.md#run-the-examples), build `ThreeBody.SpatialScaleObservation`. The examples evaluate five expressions. The [theorem audit](../docs/AuditOrbitTest.md) covers correctness, finite observation lists and a counterexample to unrestricted recovery.
 
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.

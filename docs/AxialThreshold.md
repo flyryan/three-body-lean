@@ -88,7 +88,7 @@ The [independent script](../checks/research/axial_threshold.py) checks the lower
 | 6.72 | All intervals overlap | 0.00000470816482 |
 | 8 | All intervals overlap | 0.00558566158 |
 
-These calculations test truncated series and the separation at degree 14. Interval overlap cannot establish equality. [Lean proves exact agreement through degree 13](AnyContact.md#if-the-masses-are-unknown) and the existence of the two motions.
+These calculations test truncated series and the separation at degree 14. Interval overlap cannot establish equality. [Lean proves exact agreement through degree 13](AnyContact.md#if-the-masses-are-unknown) and the existence of the two motions. [Lean also proves separation at degree 14](../ThreeBody/SpatialFourthOptimal.lean#L50).
 
 ## Check the result
 
@@ -110,3 +110,5 @@ open Impact.Ambiguous
 After [installing the numerical dependencies](../checks/README.md), run `python3 -B checks/research/axial_threshold.py`. The script prints the bracket, both mass lists for each example and the first degree at which the series separate.
 
 The [same cutoff](../ThreeBody/SpatialEveryThreshold.lean#L77) applies if the observer uses all derivatives through order 13 of $`I(\tau+u^3)`$. No uncertainty bound for noisy readings or general collision prediction from arbitrary starting data follows.
+
+Using one more order settles the question at every mass ratio. The [exact least order](SharpOrders.md#when-the-masses-are-unknown) for a guarantee at all splits is 12 up to and including the threshold and 14 above it.
