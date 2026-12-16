@@ -81,7 +81,9 @@ For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infi
 
 [At orders 14 and 15](FreeDirection.md) we can distinguish the records that give a finite list from those compatible with a continuous range of sixteenth coefficients.
 
-The smallest **number of coefficients** needed for a finite list is [nine](NineNumbers.md). The smallest **highest order** is [16](FiniteOrbits.md). The same nine choices attain both.
+Without the masses, the smallest **number of coefficients** needed for a finite list is [nine](NineNumbers.md). The smallest **highest order** is [16](FiniteOrbits.md). The same nine choices attain both.
+
+**Lean checked.** With known masses and gravity and a known collision, [six exact coefficients](SixNumbers.md) leave at most 24 orbits. [One more reading with limited error](SixNumbers.md#how-accurate-must-it-be) selects a single orbit.
 
 **Lean checked.** [Five orbits can look the same through order 17](MoreOrbits.md) and three through 19. With the masses and gravity known, order 16 leaves at most two orbits and the tie can persist through order 19.
 

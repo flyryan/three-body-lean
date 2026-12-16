@@ -78,7 +78,7 @@ With only the size graph at a binary collision, [order 16 leaves at most 120 orb
 
 At order 15, [try both signs of one square root](FreeDirection.md#how-to-check-a-record). This tells you whether the next coefficient can vary over a whole interval. If neither sign passes, at most 240 orbits match.
 
-If we can ask for particular coefficients, [nine always give a finite list](NineNumbers.md). Eight can fail even if we choose each order as we go.
+If the masses are unknown, [nine questions always give a finite list](NineNumbers.md). Eight can fail even if we choose each order as we go. If we know the masses and gravity and every candidate has a binary collision, [the minimum drops to six](SixNumbers.md). One more ordinary size measurement near impact identifies the motion if the error is small enough.
 
 With just the energy or the angular momentum supplied, [three alternatives can survive through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record). Can four? Given a finite list of possible motions and an instrument error bound, [two dates suffice for all decisions on short intervals](ThreeChoices.md). How can we compute a safe interval length?
 

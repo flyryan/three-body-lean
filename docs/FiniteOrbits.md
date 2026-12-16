@@ -27,6 +27,8 @@ The **order** 16 is sharp. At that order the largest possible **number** of dist
 
 **How many of those coefficients do we need?** [Nine are necessary and sufficient for a finite list](NineNumbers.md). The nine alone give a bound of 480. The bound of 120 here uses all the information through order 16.
 
+If we know the masses, gravity and the fact of a binary collision, [six coefficients](SixNumbers.md) leave at most 24 orbits.
+
 At orders 14 and 15, [we can tell which records leave a finite list](FreeDirection.md). At order 15 the test needs just two candidates. When neither passes, at most 240 orbits fit.
 
 An orbit starts with three separate bodies at time zero and follows them as far as possible in both directions. We use [binary continuation](Spatial.md) when just two meet. The collision we observe can be the first or a later one. For the orbit count, compare all possible histories at the same time $`\tau`$. Only the reference history has to be known to have a collision there.

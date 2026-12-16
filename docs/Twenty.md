@@ -35,6 +35,8 @@ The paths follow Newton's equations in three dimensions with [continuation throu
 
 [The calculator](MassTest.md#try-the-calculator) finds the least sufficient order for any list of positive rational masses. For arbitrary real masses [one polynomial and tests at its real roots](MassTest.md#how-the-test-works) settle the question. Here is a quick sufficient condition that requires no root calculations.
 
+If you can also take an ordinary size reading near the collision, [six exact coefficients followed by that one reading](SixNumbers.md) suffice. The required precision depends on the mass list and the observed record.
+
 Start with the heaviest body. If it weighs at most **11 times the other two combined**, order 16 always works. It also works if the two lighter masses are equal, however heavy the third body is. In [this range](../ThreeBody/SpaceFlyoutCoulombImpactKnownLabels.lean#L42) 16 is [the smallest order that works for every collision](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L107) with those masses.
 
 * For masses 3, 4 and 5, the largest mass is 5. The other two add to 7. The bound is 77, so order 16 is enough.

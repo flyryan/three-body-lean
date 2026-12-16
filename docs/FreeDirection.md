@@ -67,6 +67,8 @@ The bounds here describe exact records. They give no error tolerance for testing
 
 If we can choose individual coefficients, [nine questions always suffice](NineNumbers.md) to narrow the possibilities to a finite list.
 
+For known masses and a known collision, [six questions](SixNumbers.md) are enough. The schedule still uses order 16.
+
 ## Check the proofs
 
 Save the following as `Review.lean` in the project root. The short [build instructions](Verification.md) explain how to get Lean and the pinned dependencies.

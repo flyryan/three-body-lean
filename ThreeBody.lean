@@ -159,3 +159,4 @@ public import ThreeBody.SpatialPrefixDichotomy
 public import ThreeBody.SpatialSimilarityLeast
 public import ThreeBody.SpatialTimeMirrorCheck
 public import ThreeBody.SpatialMassInputsExamples
+public import ThreeBody.SpatialSampleFive

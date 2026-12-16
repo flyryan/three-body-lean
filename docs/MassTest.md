@@ -12,7 +12,7 @@ I(\tau+u^3)=\sum_{k\ge0}J_k u^k.
 
 How far along this list must you read to identify **one complete motion** in every case? The answer is the last index you need when you start at zero. No energy, angular momentum or identity of the colliding pair is supplied. We count motions up to a fixed change of frame and exchanges of equal masses.
 
-The result concerns [exact coefficients at a binary collision](Twenty.md). It does not predict whether a particular launch will collide. It gives neither a noise tolerance nor the minimum number of separate measurements for a [finite list](NineNumbers.md).
+The result concerns [exact coefficients at a binary collision](Twenty.md). It does not predict whether a particular launch will collide. To see how many separate questions can give a finite list, and how accurate a final size measurement must be to tell its members apart, see [Six numbers at a collision](SixNumbers.md).
 
 ## Try the calculator
 

@@ -213,6 +213,8 @@ I then looked at what the two motions that agree through 19 have in common. [Thr
 
 With all four possible orders accounted for, I could put the test into [a calculator](MassTest.md). The three masses alone determine how far we need to read in the worst case.
 
+Next I asked how many separate questions I needed once I knew the masses. [Six coefficients](SixNumbers.md) narrowed the answer to 24 motions. I could get all 24 with any three distinct masses. A single extra size reading can pick out the right one, and the proof tells me how the required precision changes as I move closer to impact.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -280,3 +282,4 @@ With all four possible orders accounted for, I could put the test into [a calcul
 * [A test for infinitely many motions](https://github.com/flyryan/three-body-lean/tree/e1b9c836ff52e6b525809f31c5ad1e7d7bf58f51)
 * [Nine measurements for a finite list](https://github.com/flyryan/three-body-lean/tree/5fbb7626edc557fbeae7d9943206987d1fc5557f)
 * [Testing time symmetry](https://github.com/flyryan/three-body-lean/tree/9b7aaa3586e117478697e39345276c41a11e9622)
+* [The mass calculator](https://github.com/flyryan/three-body-lean/tree/af1ea3f57a06eda5a48ed5b5043409787e039232)

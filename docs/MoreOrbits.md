@@ -48,6 +48,7 @@ Supply the three masses and the gravitational constant $`G`$. We still don't kno
 
 * [Order 8 leaves at most two energies](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesLabels.lean#L69). The comparison even allows different collision dates.
 * [Nine fixed orders](NineNumbers.md) suffice for a finite list without knowing any masses. The bound for that shorter list of measurements is 480.
+* [Six fixed orders](SixNumbers.md) suffice for a finite list with the masses, gravity and a binary collision given.
 * [Check whether order 15 already gives a finite list](FreeDirection.md) when the masses are unknown.
 * [Order 16 leaves at most two whole orbits](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54) at the given date. For each possible energy, [at most one orbit fits](AnyContact.md).
 * [Order 20 identifies the orbit for every mass triple](Twenty.md). The example below shows that 19 can fail.

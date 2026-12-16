@@ -356,6 +356,8 @@ For [time symmetry](Reversal.md#check-the-proofs), build `ThreeBody.SpatialTimeM
 
 For [the least order for a mass list](MassTest.md#check-the-proofs), build `ThreeBody.SpatialMassInputsExamples`. Check `Resolution.Locator.rational_test`, `Resolution.all_cutoffs`, `ThreeBody.Space.RootSigns.Classify.order_ok` and `Lift.Prescribed.solver`. [The calculator](../MassOrder.lean) uses the Lean interpreter. [Separate tests](../checks/README.md#the-mass-calculator) exercise the runtime and the input parser.
 
+For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

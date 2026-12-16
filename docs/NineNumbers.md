@@ -6,6 +6,8 @@ You can ask for any detail of the size graph at the instant two bodies collide. 
 
 **How many exact coefficients do you need to reduce the possibilities to a finite list of motions?** [Nine are necessary and sufficient](../ThreeBody/SpatialSimilarityLeast.lean#L90). The same nine always work. For every strategy that asks for eight or fewer, a single set of answers can fit as many distinct orbits as there are real numbers.
 
+If you know the three masses and gravity, the answer drops to [six](SixNumbers.md). In that test, every candidate has a binary collision at the observation date.
+
 ## Which nine?
 
 The graph is the moment of inertia $`I`$ about the center of mass. Write time near the collision as $`t=\tau+u^3`$. Using $`u`$ lets us take ordinary Taylor coefficients even when derivatives in clock time fail to exist.
