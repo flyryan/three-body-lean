@@ -85,7 +85,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 20315 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 20411 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -595,6 +595,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **How often do we need the last two orders?** Fix the two lighter masses. [At most one choice for the heaviest mass requires order 19 and at most two require order 20](docs/ThreeRatios.md). With 41 and 59 as the lighter masses there are [exactly three exceptions](docs/ThreeRatios.md#the-split-41-to-59). The answer for every rational choice of the heaviest mass in that example is 16 or 18.
 
+**How hard is it to tell 16 from 18?** With masses 41, 59 and a rational third mass at least 59, [a single threshold decides](docs/TwoSigns.md). The simplest polynomial with rational coefficients that vanishes there has degree 29. On the full range, two polynomial signs suffice. No single polynomial sign works even if we allow a higher degree.
+
 **Would the motion look the same in reverse?** [Three numbers in the size graph tell us](docs/Reversal.md#three-numbers). If the coefficients at 3, 13 and 15 all vanish, one change of frame and a possible exchange of equal masses make the whole motion match its reverse about the collision. If any one is nonzero, [order 19 already identifies the orbit](docs/Reversal.md#why-order-19-matters) when we know the masses and gravity.
 
 **Could we test that with fewer numbers?** With unknown masses, [two coefficients can fail](docs/ThreeNumbers.md#why-two-can-fail). This holds for any choice of orders, even if we choose the second after seeing the first answer.
@@ -659,7 +661,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **4250 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **20315 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **4273 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **20411 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -1059,6 +1061,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** [Three is the minimum](ThreeBody/SpatialSymmetryQueriesMinimum.lean#L64) for a symmetry test with unknown masses. In a separate identification test with known masses, [a seventh coefficient can fail](ThreeBody/SpatialParitySeventh.lean#L86) after the prescribed six.
 * **Lean checked.** [All four least orders occur](ThreeBody/SpaceFlyoutCoulombImpactKnownFour.lean#L61) for positive real masses. [One polynomial of degree at most ten](docs/MassTest.md#how-the-test-works) determines which applies. [The calculator](MassOrder.lean) runs the [proved function](ThreeBody/SpaceSturmOrder.lean#L54) for three rational masses. [A second mode](ThreeBody/SpatialMassInputsExamples.lean#L51) uses two rational ratios.
 * **Lean checked.** [At most three exceptions](ThreeBody/SpaceRarityThree.lean#L62) for any fixed lighter pair. The [complete classification with masses 41 and 59](ThreeBody/SpaceRarityPhase.lean#L15) gives [three irrational exceptions](ThreeBody/SpaceRaritySharp.lean#L56). See [why a decimal search misses all three](docs/ThreeRatios.md#independent-arithmetic-checks).
+* **Lean checked.** For [the rational 41-to-59 family](docs/TwoSigns.md), the transition has [degree 29](ThreeBody/SpaceRarityExactDegree.lean#L45). A fixed list of rational polynomial signs must contain [at least two tests, one of degree 29 or more](ThreeBody/SpaceRarityPhysicalTests.lean#L86). Two tests of degrees 1 and 29 attain both bounds.
 * **Lean checked.** With the masses known, [six coefficients are necessary and sufficient for a finite list](ThreeBody/SpatialWeighedMinimum.lean#L90). The proposed six admit [exactly 24 orbits in the worst case](ThreeBody/SpatialTwoDozenSharp.lean#L74) for distinct masses. [One size measurement](ThreeBody/SpatialSampleReliable.lean#L82) can resolve the list. [All five sharp error exponents occur](ThreeBody/SpatialSampleFive.lean#L68).
 * **Lean checked.** [Sharp orders at a changing angle](docs/SharpAngles.md) are 17 in general and 15 when the squared cosine is at least one third, assuming its rate is nonzero and the two conserved quantities are given. For [known masses with equal colliding partners](ThreeBody/SpatialSplitEqual.lean#L67) the least order for the orbit is 16 without supplying energy.
 * **Lean checked.** [One collision on the axis](ThreeBody/SpatialAxialEvent.lean#L57) suffices even for unequal masses under [slope, energy sign and mass conditions](docs/AxialContact.md#what-the-eight-readings-determine). An [explicit example](ThreeBody/SpatialAxialWindow.lean#L63) guarantees a collision within 4/3 time units. The [first-contact calculation](checks/research/axial_record.py) is separate.

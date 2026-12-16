@@ -46,6 +46,8 @@ Use positive integers, fractions such as `41/100` or decimals such as `0.41`. Ea
 
 **Keep the exact masses.** For the split 41 to 59, [exactly three values of the heaviest mass give these last two answers](ThreeRatios.md#the-split-41-to-59). All three are irrational. If you enter a nearby decimal, the calculator correctly returns 18 for that decimal. For any split, [at most three choices of the heaviest mass](ThreeRatios.md#which-masses) can require order 19 or 20.
 
+For rational inputs with this split there is a [shorter test with two polynomial signs](TwoSigns.md). It decides on which side of the degree-29 boundary the mass ratio lies.
+
 ## Two ratios are enough
 
 Call a heaviest mass $`a`$ and the other two $`b,c`$. The first number measures how heavy the largest body is compared with the rest. The second measures how unevenly the other two masses are split.

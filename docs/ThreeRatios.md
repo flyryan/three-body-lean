@@ -37,7 +37,7 @@ Take masses $`100q,41,59`$ with $`q\ge0.59`$. Equivalently, $`q`$ is the heavies
 | $`b`$ | 81.0407318 | 81.0407319 | 19 |
 | $`c`$ | 95.4551842 | 95.4551844 | 20 |
 
-[The proof narrows the first interval](../ThreeBody/SpaceRarityTransition.lean#L31) to a width of $`10^{-24}`$.
+[This interval for the transition](../ThreeBody/SpaceRarityTransition.lean#L31) has width $`10^{-24}`$. [Lean also proves a bound to 40 decimal places](TwoSigns.md#the-test).
 
 ```math
 \begin{aligned} d&>56.368252798478494186805563,\\ d&<56.368252798478494186805564. \end{aligned}
@@ -48,6 +48,8 @@ Take masses $`100q,41,59`$ with $`q\ge0.59`$. Equivalently, $`q`$ is the heavies
 For example, with 41 and 59 fixed, a third mass of 5,600 needs order 16 and a third mass of 5,700 needs order 18. A third mass of exactly $`100a`$ needs order 20. If you replace $`a`$ by the nearby decimal 59.2694057 the answer drops to 18. Every terminating decimal there misses the exceptional point, however many digits you keep.
 
 [Lean proves that all three exceptions are irrational](../ThreeBody/SpaceRaritySharp.lean#L56). Any **rational** $`q`$ for this split therefore needs only 16 or 18. These conclusions concern exact coefficients and exact masses. They give no bound on the precision needed to tell nearly identical records apart.
+
+The boundary $`d`$ is [algebraic of degree 29](TwoSigns.md#why-degree-29). It too is irrational. For rational $`q`$, [two polynomial signs distinguish 16 from 18](TwoSigns.md).
 
 ### Try four rational inputs
 
@@ -135,6 +137,6 @@ python3 -B checks/research/impact_exceptions.py --run
 
 [The first script](../checks/research/impact_places.py) reconstructs all 126 modular witnesses and checks that altering each one breaks the corresponding test. [The second](../checks/research/impact_exceptions.py) uses the same reduced equations, with a separate contraction calculation and rational Bernstein subdivision. It encloses the four ratios to 40 decimal places. It rejects 16 shifted boxes and compares all eight rational endpoint answers with the Lean executable.
 
-The endpoints around $`d`$ give orders 16 and 18. Both endpoints around each of $`a,b,c`$ give 18. This explains why a search using decimals can miss all three exceptions. The longer decimal enclosures and runtime comparisons are separate from the [Lean bounds](../ThreeBody/SpaceRaritySharp.lean#L56) in the table.
+The endpoints around $`d`$ give orders 16 and 18. Both endpoints around each of $`a,b,c`$ give 18. This explains why a search using decimals can miss all three exceptions. [Lean confirms the 40-place bounds for the transition](../ThreeBody/SpaceRarityDigits.lean#L20). For the [three isolated exceptions](../ThreeBody/SpaceRaritySharp.lean#L56), the extra decimal places come from the separate calculation.
 
 [The calculator](MassTest.md) · [The two motions at order 19](MoreOrbits.md#two-motions-with-the-same-three-masses) · [Full proof index](ProofIndex.md)

@@ -1131,7 +1131,17 @@ python3 -B checks/research/impact_exceptions.py --run
 
 [The modular check](research/impact_places.py) reconstructs the two tables from the reduced equations. It checks 19 and 107 witnesses respectively and rejects the corresponding 126 alterations. [The root check](research/impact_exceptions.py) encloses four roots with contractions and rational subdivision, rejects 16 shifted boxes and reproduces the eight endpoint orders using `MassOrder.lean`. The endpoints around the transition have orders 16 and 18. All six endpoints around the isolated exceptions have order 18.
 
-The [Lean proof](../docs/ThreeRatios.md#check-the-proofs) verifies the global counts and physical implications. It uses wider enclosures for the four values.
+The [Lean proof](../docs/ThreeRatios.md#check-the-proofs) verifies the global counts and physical implications. It confirms the full 40-place interval for the boundary. It uses wider enclosures for the other three values.
+
+## Checking the transition polynomial
+
+To [reproduce the data](research/impact_discriminant.py) for [the degree-29 transition](../docs/TwoSigns.md), use SymPy 1.14.0 from the pinned requirements.
+
+```sh
+python3 -B checks/research/impact_discriminant.py
+```
+
+Run again with `--emit` and compare its output with the lines between the two certificate markers in [SpaceRarityDiscData](../ThreeBody/SpaceRarityDiscData.lean#L16). For `--orbit` compare with [SpaceRarityDiscField](../ThreeBody/SpaceRarityDiscField.lean#L16). We reproduced both blocks byte for byte. Lean checks the identities without running Python.
 
 ## The order-20 cutoff
 
