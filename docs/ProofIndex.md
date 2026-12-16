@@ -100,6 +100,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Opposite signs of energy through order 25](HiddenEnergy.md). Check the [impossibility of a sign test](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxFreeRule.lean#L65), [two physical examples](../ThreeBody/SpatialHiddenEnergyExamples.lean#L68), [general noise exponents](../ThreeBody/SpatialHiddenEnergyUniform.lean#L90) and [worst-case estimation](../ThreeBody/SpatialHiddenEnergyEstimate.lean#L79).
 
+[How many readings are enough?](ThreeChoices.md) Check the [three physical alternatives](../ThreeBody/SpatialWindowCases.lean#L64), [decision equivalence](../ThreeBody/SpatialWindowTransfer.lean#L103) and [sharp sample counts](../ThreeBody/SpatialWindowSharpBudget.lean#L139).
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -811,7 +813,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 17930 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 18082 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -914,3 +916,4 @@ These 17930 declarations are grouped by their role in the proofs. The [verificat
 * [One finite comparison at any time](AuditAllOrders.md)
 * [Two different mass triples agree through order 23](AuditLongMatch.md)
 * [The sign of the energy can stay hidden through order 25](AuditHiddenEnergy.md)
+* [How many size readings are enough to decide between known motions?](AuditThreeChoices.md)

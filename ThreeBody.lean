@@ -151,3 +151,4 @@ public import ThreeBody.SpatialSplitEqual
 public import ThreeBody.SpatialAllRowsExample
 public import ThreeBody.SpatialLongMatchExamples
 public import ThreeBody.SpatialHiddenEnergyExamples
+public import ThreeBody.SpatialWindowSharpBudget

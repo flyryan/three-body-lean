@@ -70,6 +70,8 @@ If the masses, gravity and energy are known, [one binary collision](AnyContact.m
 
 With unknown masses and the two conserved quantities given, [order 16 can leave two orbits](TwoOrbits.md). [Order 17 separates a tie exactly when the squared cosine is changing](AngleTest.md). [Two examples with equal energy and angular momentum](LongMatch.md) require order 24. Without those extra measurements, [even opposite signs of energy can give the same graph through order 25](HiddenEnergy.md). Does some finite order always identify the orbit? How many orbits fit if we have only the graph?
 
+With just the energy or the angular momentum supplied, [three alternatives can survive through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record). Can four? Given a finite list of possible motions and an instrument error bound, [two dates suffice for all decisions on short intervals](ThreeChoices.md). How can we compute a safe interval length?
+
 When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#what-the-general-theorem-requires) can identify them without a known total. The two outside masses must differ and at least one of the two slopes must be nonzero.
 
 When a bounded pair collide arbitrarily late and the third body escapes at least linearly, [a single size graph](OneGraph.md) identifies the whole motion. A comparison with any earlier theorem allowing unknown masses and gravity would be helpful.

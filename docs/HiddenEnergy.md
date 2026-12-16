@@ -62,6 +62,8 @@ There is also [an exact test for estimation](../ThreeBody/SpatialHiddenEnergyEst
 
 For a [yes or no question](../ThreeBody/SpatialHiddenEnergyEstimate.lean#L105), every pair that gives different answers must be farther apart than twice the allowed error at some observation time. These tests describe what the data can determine. Finding all the candidates and implementing the decision can still be difficult.
 
+If the family is finite and each reading has the same error allowance, [two or three readings suffice](ThreeChoices.md) for every decision possible on a sufficiently short window.
+
 ## How the examples are certified
 
 The [twelve equations](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxFreeMatch.lean#L63) impose four physical constraints and match the eight even coefficients from 10 through 24. The choice of variables makes the earlier coefficients agree and the odd coefficients vanish. We let the conserved quantities vary across the two systems.

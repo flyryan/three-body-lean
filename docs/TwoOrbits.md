@@ -19,7 +19,7 @@ The bounds apply to spatial Newtonian motion, at every collision angle, with no 
 | Angular momentum alone | [At most 2](../ThreeBody/SpatialDoubleTwoOrbits.lean#L88) | [At most 4](../ThreeBody/SpatialDoubleFour.lean#L100) |
 | Neither | [At most 4](../ThreeBody/SpatialDoubleFour.lean#L94) | Open in this proof |
 
-Every bound of two in the table is attained. Whether four is necessary is open here. When the slope is nonzero and the observed collision passes an [energy sign test](../ThreeBody/SpatialDoubleFree.lean#L41), [two suffice](../ThreeBody/SpatialDoubleFree.lean#L58) with no extra measurement. That bound is also attained.
+Every bound of two in the table is attained. At zero slope, [three orbits can fit even through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record) when either energy or angular momentum is given. We do not know whether the bound of four is sharp in any row. When the slope is nonzero and the observed collision passes an [energy sign test](../ThreeBody/SpatialDoubleFree.lean#L41), [two suffice](../ThreeBody/SpatialDoubleFree.lean#L58) with no extra measurement. That bound is also attained.
 
 When two orbits have the same energy and angular momentum magnitude, [this six-coefficient test](AngleTest.md) tells us whether the next derivative separates them. [A second example](CollisionData.md) has exactly two orbits through 19 and one for each order-20 record. [In a family with zero limiting internal energy](SharpAngles.md#why-order-16-can-miss-a-difference) the size record alone leaves exactly two orbits at 16 and one at 17.
 
@@ -27,7 +27,7 @@ When two orbits have the same energy and angular momentum magnitude, [this six-c
 
 We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a regular start, including its initial positions, velocities, lifetime and later binary collisions. A change of labels, a rotation or reflection, a translation or a uniform change of velocity gives the same explanation. If gravity is unknown there is [one freedom to change scale](OneGraph.md). Fixing gravity removes it.
 
-This counts possible answers to an inverse problem. It does not provide an algorithm that finds each answer, a guarantee for noisy measurements, or a prediction that a given launch will collide.
+The count concerns exact collision data. We still lack a practical algorithm for finding all the candidates. For a given finite list of predictions, [the sampling theorem](ThreeChoices.md) describes how much information can survive measurement error.
 
 ## Two escaping systems
 

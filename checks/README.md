@@ -1073,6 +1073,16 @@ python3 -B impact_precision.py
 
 [The generator](research/impact_unknown.py) compares both Lean certificate files byte for byte. [The interval check](research/impact_precision.py) also rejects 24 incorrect intervals. Both scripts use the standard library and files in this directory, including [the root check](research/impact_root.py) and [the certificate generator](research/impact_certificates.py). Lean checks the proposals without executing Python.
 
+## Three alternatives at a collision
+
+[The Lean proof](../docs/ThreeChoices.md#check-the-proofs) includes two examples with three motions giving the same size coefficients through order 17. To regenerate their proposed certificates and compare the Lean files byte for byte, run the following command from the repository root with Python 3.12.
+
+```sh
+python3 -B checks/research/impact_three.py
+```
+
+[The script](research/impact_three.py) uses the standard library and the adjacent [interval](research/impact_root.py) and [certificate](research/impact_certificates.py) routines. Each box has 15 coordinates. The printed differences at order 18 are rounded for display. Lean checks the bounds with integers. The proof of the two and three reading minimums uses explicit ordinary launches and requires no numerical certificate.
+
 ## Negative energy
 
 Run `python checks/run.py collapse`.

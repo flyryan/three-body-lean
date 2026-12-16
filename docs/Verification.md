@@ -340,6 +340,8 @@ For [two orbits matching through order 23](LongMatch.md#check-the-proofs), build
 
 For [opposite signs of energy and the accuracy of size measurements](HiddenEnergy.md#check-the-proofs), build `ThreeBody.SpatialHiddenEnergyExamples`. Check `Program.ProofBox.Free.no_sign_test`, `Lift.Hidden.examples` and `Lift.Measurement.all_pairs` in `ContactSeries`. The [two Python checks](../checks/README.md#opposite-energy-signs) reproduce the proposed certificates and check the bounds independently.
 
+For [three orbits from one collision record and optimal sampling](ThreeChoices.md#check-the-proofs), build `ThreeBody.SpatialWindowSharpBudget`. Check `Lift.Measurement.three_cases` and `Lift.Measurement.Sharp.optimal` in `ContactSeries`. The [optional script](../checks/README.md#three-alternatives-at-a-collision) reproduces the two certificates.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.
