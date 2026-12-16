@@ -182,6 +182,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Trio.SameEnergy.gap"] = "propext"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Trio.SameSpin.domain"] = "propext"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Trio.SameSpin.gap"] = "propext"
+  smaller["Space.Tidal.LongRange.Impact.Turning.Zero.scale_p"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -246,6 +247,8 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.Sim.agree_mixed"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.Sim.agree_completeSides"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.Sim.agree_step"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.Turning.Shape.expand"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.Turning.Zero.scale_q"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

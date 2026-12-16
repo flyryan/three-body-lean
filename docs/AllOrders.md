@@ -32,6 +32,8 @@ This compares **graphs**. Two different motions can draw the same graph. See [wh
 
 There are [least orders](../ThreeBody/SpatialHiddenEnergyBound.lean#L56) for the comparison at a known binary collision and for the comparison at an arbitrary instant. Both must be at least 26 since [two orbits agree through 25 and then separate](HiddenEnergy.md). The first order could be smaller than the second. The [explicit upper estimate for ordinary time](FiniteRecord.md#an-explicit-upper-bound-outside-lean) uses a different clock and covers ordinary observations only.
 
+There is a shorter route if you can make one more measurement at a nearby time. At a binary collision, [order 16 always leaves a finite list of orbits](FiniteOrbits.md). [One sufficiently accurate reading](FiniteOrbits.md#one-more-size-reading) then identifies the complete graph.
+
 ## Could any collision produce these numbers?
 
 Suppose we have proposed values for some of the $`J_n`$ at a binary collision. We can even have gaps in the list.

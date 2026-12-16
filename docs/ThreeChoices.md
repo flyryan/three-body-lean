@@ -18,7 +18,7 @@ The list of predictions can be any fixed finite size. Pick a time $`t`$ shared b
 | [Just two candidates](../ThreeBody/SpatialWindowDecision.lean#L62) | One of the three dates, chosen for that pair |
 | [Symmetric graphs with a common central value](../ThreeBody/SpatialWindowSymmetry.lean#L74) | The right endpoint alone |
 
-The interval may have to be very short. How short depends on the list, and the proof gives no usable time cutoff. We assume the predictions are already available. We make no claim here about a continuous range of unknown starting states.
+The interval may have to be very short. How short depends on the list, and the proof gives no usable time cutoff. In [one case we can dispense with the list](FiniteOrbits.md#one-more-size-reading). If we know the exact size coefficients through order 16 at a binary collision, the endpoints suffice for all compatible motions.
 
 ### What does it mean to keep every decision?
 

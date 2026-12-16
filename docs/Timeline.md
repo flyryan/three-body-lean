@@ -199,6 +199,8 @@ When we let the energy and angular momentum vary, we found [two motions with opp
 
 We found [three orbits sharing one collision record](ThreeChoices.md#three-orbits-fit-the-same-collision-record) even with the energy or the angular momentum given. We then studied how to tell known predictions apart. Two readings suffice over a short interval if the error bound is known. If I have to schedule the readings before I know the instrument’s accuracy, it can take three.
 
+I wanted to know whether there was any limit on the possible motions if all we had was the size graph near one collision. [Order 15 can leave infinitely many](FiniteOrbits.md). Order 16 always leaves at most 120. Once we have those coefficients exactly, a single nearby measurement can settle the whole size history if it is accurate enough.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -259,3 +261,4 @@ We found [three orbits sharing one collision record](ThreeChoices.md#three-orbit
 * [The finite comparison at any time and a test for collision data at every order](https://github.com/flyryan/three-body-lean/tree/e2306e712a11d2c62a51a4e584a0f034d057cd0f)
 * [Two mass triples agreeing through order 23 and the measurement limit](https://github.com/flyryan/three-body-lean/tree/9cad107fe0596f85f1d869ae3f563ac0dfe7924e)
 * [Opposite energy signs through order 25 and the general measurement limit](https://github.com/flyryan/three-body-lean/tree/a53e24e726a8c173f244f8141ed3210d0ccd15fe)
+* [Optimal sampling and three alternatives at a collision](https://github.com/flyryan/three-body-lean/tree/5e9cc7fbf7f139feb160b43a38c3b206a1e9879d)

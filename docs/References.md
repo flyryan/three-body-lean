@@ -57,6 +57,8 @@ For the classical circle traced by a Kepler velocity vector, see [Gibbons on Ham
 
 [Gerbet and Röbenack, pp. 3–4](https://d-nb.info/1308694458/34#page=3) explain the ascending chain of polynomial ideals used to compare two output histories. The [finite comparison in Lean](FiniteRecord.md) also handles the change of time at binary collisions and determines the maximal interval. [Binyamini, Corollary 1](https://arxiv.org/pdf/1406.1858#page=4) supplies the multiplicity estimate for a [separate upper bound](FiniteRecord.md#an-explicit-upper-bound-outside-lean).
 
+Two related inverse problems use different information. [Moeckel’s proof of Saari’s conjecture](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631) characterizes motions with constant moment of inertia. [Hsiang and Straume](https://arxiv.org/abs/1803.06866) study how the geometry of a changing triangle shape and the shape potential can determine the timed planar motion. [The finite count here](FiniteOrbits.md) uses only local coefficients of the moment of inertia at a binary collision in space. The three masses, energy and angular momentum can all be unknown.
+
 ## Three separate distance histories
 
 [Albouy, pp. 3–4](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf#page=3) and [Moeckel, Section 2](https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf#page=4) explain the classical reduction to ten scalar quantities. [The distance comparison](SideRecord.md) uses those equations to find the first derivative that separates two launches, including a case in which the first difference occurs at order five.

@@ -17,7 +17,7 @@ The bounds apply to spatial Newtonian motion, at every collision angle, with no 
 | Energy and angular momentum | [At most 2](../ThreeBody/SpatialDoubleTwoOrbits.lean#L75) | [At most 2](../ThreeBody/SpatialDoubleTwoOrbits.lean#L75) |
 | Energy alone | [At most 2](../ThreeBody/SpatialDoubleTwoOrbits.lean#L88) | [At most 4](../ThreeBody/SpatialDoubleFour.lean#L97) |
 | Angular momentum alone | [At most 2](../ThreeBody/SpatialDoubleTwoOrbits.lean#L88) | [At most 4](../ThreeBody/SpatialDoubleFour.lean#L100) |
-| Neither | [At most 4](../ThreeBody/SpatialDoubleFour.lean#L94) | Open in this proof |
+| Neither | [At most 4](../ThreeBody/SpatialDoubleFour.lean#L94) | [At most 120](FiniteOrbits.md) |
 
 Every bound of two in the table is attained. At zero slope, [three orbits can fit even through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record) when either energy or angular momentum is given. We do not know whether the bound of four is sharp in any row. When the slope is nonzero and the observed collision passes an [energy sign test](../ThreeBody/SpatialDoubleFree.lean#L41), [two suffice](../ThreeBody/SpatialDoubleFree.lean#L58) with no extra measurement. That bound is also attained.
 
@@ -26,6 +26,8 @@ When two orbits have the same energy and angular momentum magnitude, [this six-c
 [The tie can last through order 23](LongMatch.md). One mass ratio in the colliding pair exceeds 100,000 and the other is below 2. The same examples give a [sharp limit on the accuracy needed to distinguish the orbits](LongMatch.md#what-if-the-instrument-has-a-small-error).
 
 We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a regular start, including its initial positions, velocities, lifetime and later binary collisions. A change of labels, a rotation or reflection, a translation or a uniform change of velocity gives the same explanation. If gravity is unknown there is [one freedom to change scale](OneGraph.md). Fixing gravity removes it.
+
+[Order 16 is the first order](FiniteOrbits.md#infinitely-many-motions-through-order-15) at which the list is always finite. One more sufficiently accurate reading [determines the entire size graph](FiniteOrbits.md#one-more-size-reading).
 
 The count concerns exact collision data. We still lack a practical algorithm for finding all the candidates. For a given finite list of predictions, [the sampling theorem](ThreeChoices.md) describes how much information can survive measurement error.
 
