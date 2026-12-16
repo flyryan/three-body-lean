@@ -61,6 +61,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Batch.energy_read"] = ""
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Batch.weight_read"] = ""
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Batch.contrast_read"] = ""
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Band.not_both"] = ""
   smaller["Matching.glue"] = "Quot.sound"
   smaller["Space.Enclosures.Detect.pin_eq"] = "Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Circuit.apply"] = "Quot.sound"

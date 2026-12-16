@@ -346,6 +346,8 @@ For [the first order that gives a finite list of orbits](FiniteOrbits.md#check-t
 
 For [the five, three and two orbit examples](MoreOrbits.md#check-the-proofs), build `ThreeBody.SpatialTrialsWorst`. Check `Batch.five_records`, `Batch.three_records`, `Known.exactly_twenty` and `Lift.Trials.worst`. The [Python scripts](../checks/README.md#five-motions-and-a-pair-with-fixed-masses) regenerate the certificates.
 
+For [the sharp order with the masses known](Twenty.md#check-the-proofs), build `ThreeBody.SpaceFlyoutCoulombImpactKnownSharp`. In `Impact.ContactSeries.Resolution`, check `twenty_orbit`, `sixteen_iff`, `Frame.impossible` and `sharp`. The [additional calculation](../checks/README.md#the-order-20-cutoff) uses rational arithmetic and an independent subdivision.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

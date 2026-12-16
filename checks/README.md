@@ -1094,6 +1094,16 @@ python3 -B checks/research/impact_known.py
 
 [The first script](research/impact_clusters.py) checks groups of three and five with varying masses. [The second](research/impact_known.py) checks a pair with identical masses. Both compare their generated Lean source byte for byte. Printed decimals are for orientation. The [formal proofs](../docs/MoreOrbits.md#check-the-proofs) independently check every integer bound and include deliberately corrupted proposals.
 
+## The order-20 cutoff
+
+[Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.
+
+```sh
+python3 -B checks/research/impact_twenty.py
+```
+
+[The script](research/impact_twenty.py) reads polynomials from the Lean sources. It checks 84 rational interpolation points and 32 normalizations. It retains the known example before using order 20 and excludes it with order 20. Changing the subdivision order and using rational endpoints gives 550 terminal boxes at maximum depth 17. Lean checks [291 terminal boxes](../ThreeBody/SpaceFlyoutCoulombImpactKnownBoxes.lean#L304) using [outward bounds on a grid](../ThreeBody/SpaceFlyoutCoulombImpactKnownDyadic.lean#L44) with spacing $`2^{-48}`$. Neither calculation relies on rounding to the nearest floating-point number.
+
 ## Negative energy
 
 Run `python checks/run.py collapse`.

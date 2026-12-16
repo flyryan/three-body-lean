@@ -30,6 +30,8 @@ For any fixed masses, gravity and centered total energy, [16 is the least order 
 
 If the two colliding masses are equal, [the same order is sharp without supplying the energy](SharpAngles.md#when-the-colliding-bodies-have-equal-mass). In that case we can already recover energy at 12 or 14.
 
+Across all choices of the known masses and gravity, with energy left open, [the least uniform order is 20](Twenty.md). A [test on the three masses](Twenty.md#a-test-using-just-the-masses) guarantees 16 for a wide range of unequal triples.
+
 The proof that 15 can fail starts with [two actual launches](../ThreeBody/SpaceFlyoutCoulombImpactSharpOrders.lean#L103) from distinct positions. For every sufficiently small positive time chosen for their first collision, the two systems agree through order 15. At order 16 the coefficients differ. Their size graphs differ at every sufficiently close time on either side of the collision.
 
 Which collisions can hide the difference that long? At contact let $`Y`$ point from the pair’s center of mass to the third body, let $`V`$ be the velocity of that vector, and let $`d`$ be the limiting unit vector from one partner to the other. Write $`z=(Y\cdot d)/\lVert Y\rVert`$. The [classification](../ThreeBody/SpaceFlyoutCoulombImpactSharpCriterion.lean#L56) leaves two possibilities.

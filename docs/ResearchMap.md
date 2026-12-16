@@ -24,7 +24,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [How many derivatives determine all three distances?](SideRecord.md) At fixed masses and gravity, five is the sharp upper bound. An exact test takes positions and velocities as input.
 * [When are the actual motions equivalent?](SameMotion.md) One change of reference frame suffices unless a permanently equilateral triangle turns in opposite directions. In a plane the sharp upper bound on the derivative order is three.
 * [Can we weigh the bodies at the instant of release?](SixReadings.md) At rest, six readings suffice for a triangle of positive area with at least two unequal sides. Known gravity fixes the mass scale.
-* [Can one collision identify the motion in three dimensions?](AnyContact.md) With the masses, gravity and energy known, derivatives through order 16 after a clock change suffice at any angle.
+* [Can one collision identify the motion in three dimensions?](Twenty.md) With masses and gravity known, the smallest order that works for every mass triple is 20. [Supply the energy too](AnyContact.md) and it drops to 16.
 * [How much detail is necessary?](SharpOrders.md) The worst case with masses and energy fixed requires order 16. For aligned collisions passing a slope and energy test, even with unknown masses we can give a sharp answer.
 * [Can different mass triples give the same readings?](TwoOrbits.md) Even at order 16 and with energy and angular momentum known, exactly two orbits can fit.
 * [Does the next measurement separate the two?](AngleTest.md) Six coefficients tell us whether to expect a difference at order 17, given the two conserved quantities.

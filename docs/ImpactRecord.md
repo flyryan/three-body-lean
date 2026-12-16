@@ -33,6 +33,7 @@ Any other physical motion with the same gravity and the same size graph near tho
 
 Use three positive point masses in space. The time and size units are fixed. A binary contact means that two bodies coincide while the third remains apart. The **outside mass** is the mass of that third body. Equal masses cannot be distinguished by name.
 
+* **Known masses and gravity, energy unknown.** At [any one binary collision](Twenty.md), order 20 identifies the entire orbit. This is the least order that works for every choice of the three masses.
 * **Known masses, gravity and energy.** At [any one binary collision](AnyContact.md), the derivatives through degree 16 in a cubic clock determine the entire motion in space. This [order is optimal](SharpOrders.md#when-the-masses-are-known).
 * **Two ranges of collision angles.** The [fourth angular polynomial](SharpOrders.md#two-ranges-of-angles) provides a test for recovering the whole orbit and masses when that information is missing.
 * **No extra data.** At any binary collision, [at most 120 orbits fit through order 16](FiniteOrbits.md). This includes cases where the size graph has zero slope and neither energy nor angular momentum is known.

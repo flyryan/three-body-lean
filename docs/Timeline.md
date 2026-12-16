@@ -203,6 +203,8 @@ I wanted to know whether there was any limit on the possible motions if all we h
 
 I was curious how many of those 120 possibilities could actually occur together. [We found five that match through order 17 and three through order 19](MoreOrbits.md). We also found a pair that agrees through 19 even with exactly the same three masses.
 
+We could then ask if the next coefficient would break every tie with the masses known. [It does](Twenty.md). I can now say exactly how far we ever need to go in that case, even when the energy, angular momentum and identity of the colliding pair are all missing.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -265,3 +267,4 @@ I was curious how many of those 120 possibilities could actually occur together.
 * [Opposite energy signs through order 25 and the general measurement limit](https://github.com/flyryan/three-body-lean/tree/a53e24e726a8c173f244f8141ed3210d0ccd15fe)
 * [Optimal sampling and three alternatives at a collision](https://github.com/flyryan/three-body-lean/tree/5e9cc7fbf7f139feb160b43a38c3b206a1e9879d)
 * [From a continuum to at most 120 orbits at one collision](https://github.com/flyryan/three-body-lean/tree/1e4c77b124abd9037e710a78563ca38c9f711820)
+* [Five motions, three motions and a fixed-mass pair](https://github.com/flyryan/three-body-lean/tree/db8f3d9dbe13dd92a75d86fce56697e6af8ccd41)

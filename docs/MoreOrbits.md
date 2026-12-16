@@ -48,6 +48,7 @@ Supply the three masses and the gravitational constant $`G`$. We still don't kno
 
 * [Order 8 leaves at most two energies](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesLabels.lean#L69). The comparison even allows different collision dates.
 * [Order 16 leaves at most two whole orbits](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54) at the given date. For each possible energy, [at most one orbit fits](AnyContact.md).
+* [Order 20 identifies the orbit for every mass triple](Twenty.md). The example below shows that 19 can fail.
 
 Here's why there are two choices. Label the colliding pair 2 and 3. Let $`M`$ be the sum of all three masses. Compute
 

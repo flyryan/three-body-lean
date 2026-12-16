@@ -81,6 +81,8 @@ For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infi
 
 **Lean checked.** [Five orbits can look the same through order 17](MoreOrbits.md) and three through 19. With the masses and gravity known, order 16 leaves at most two orbits and the tie can persist through order 19.
 
+**Lean checked.** With the masses and gravity known, [order 20 is the smallest order that always identifies the orbit](Twenty.md). The proof can omit the coefficient at order 19. Some mass triples require [only order 16](Twenty.md#a-test-using-just-the-masses).
+
 **Lean checked.** With masses, gravity and total energy known, [order 16 suffices](AnyContact.md) at every binary collision and [15 can fail](SharpOrders.md#when-the-masses-are-known). There are also results [without known masses](SharpOrders.md#two-ranges-of-angles) under extra conditions. At every angle with only energy and angular momentum supplied, [order 16 gives at most two possible orbits](TwoOrbits.md). At nonzero slope with neither supplied, the bound is four. If the colliding bodies have equal mass, [energy need not be supplied](SharpAngles.md#when-the-colliding-bodies-have-equal-mass).
 
 For two orbits matching through 16 with the same energy and angular momentum magnitude, [a test from six coefficients](AngleTest.md) tells us whether order 17 separates them. The [least uniform order is 17](SharpAngles.md) when the squared cosine is changing.

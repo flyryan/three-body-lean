@@ -6,6 +6,8 @@ Imagine watching three bodies through an instrument that reports a single number
 
 **If you know the masses, gravity and total energy, a single binary collision leaves enough information in that number to identify the entire motion.** It works even when you have no idea which bodies collided, at what angle they approached, or what happens to them later.
 
+Without a separate energy measurement, [order 20 always works](Twenty.md). The result on this page explains how knowing the energy brings that down to 16.
+
 The number is the moment of inertia $`I`$ about the center of mass. You need very precise information about its shape near the collision. Just knowing its value and the date would leave many possibilities.
 
 ## What to measure
@@ -60,7 +62,7 @@ The [higher-order comparison](../ThreeBody/SpaceFlyoutCoulombImpactJetTwin.lean#
 
 ## If the masses are unknown
 
-If the energy is missing but all the masses and gravity are known, [at most two orbits fit at order 16](MoreOrbits.md#what-we-gain-by-weighing-the-bodies). Two can still agree through order 19.
+If the energy is missing but all the masses and gravity are known, [at most two orbits fit at order 16](MoreOrbits.md#what-we-gain-by-weighing-the-bodies). A tie can persist through 19. [Order 20 resolves every tie](Twenty.md#why-the-last-tie-has-to-break).
 
 At order 16, [energy and angular momentum alone leave at most two orbits](TwoOrbits.md#how-many-orbits-fit), regardless of the collision angle. [Two escaping systems](TwoOrbits.md#two-escaping-systems) show why uniqueness fails in general. [The angle test](AngleTest.md) determines when order 17 breaks such a tie. A [pair with different masses](CollisionData.md) first separates at order 20.
 

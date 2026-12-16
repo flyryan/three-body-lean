@@ -23,7 +23,7 @@ These are exact numbers. Seventeen readings taken at different times would be a 
 | [Through order 16](../ThreeBody/SpatialTurningOrbits.lean#L87) | At most 120 complete orbits, with none of those extra inputs |
 | [Through 16 and one sufficiently accurate nearby size reading](../ThreeBody/SpatialShortThreshold.lean#L88) | One complete size graph, including its time span and every binary collision date |
 
-The **order** 16 is sharp. At that order the largest possible **number** of distinct orbits is [between 5 and 120](MoreOrbits.md#how-large-could-the-list-be). The [upper bound drops to 60](../ThreeBody/SpatialTurningOrbits.lean#L81) if $`J_8=0`$ and to 24 if also $`J_{10}=0`$. Knowing the [energy or angular momentum](TwoOrbits.md) gives much smaller bounds.
+The **order** 16 is sharp. At that order the largest possible **number** of distinct orbits is [between 5 and 120](MoreOrbits.md#how-large-could-the-list-be). The [upper bound drops to 60](../ThreeBody/SpatialTurningOrbits.lean#L81) if $`J_8=0`$ and to 24 if also $`J_{10}=0`$. Knowing the [energy or angular momentum](TwoOrbits.md) gives much smaller bounds. If we know the masses and gravity, [order 20 leaves exactly one motion](Twenty.md).
 
 An orbit starts with three separate bodies at time zero and follows them as far as possible in both directions. We use [binary continuation](Spatial.md) when just two meet. The collision we observe can be the first or a later one. For the orbit count, compare all possible histories at the same time $`\tau`$. Only the reference history has to be known to have a collision there.
 

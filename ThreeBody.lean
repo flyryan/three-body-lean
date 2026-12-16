@@ -154,3 +154,4 @@ public import ThreeBody.SpatialHiddenEnergyExamples
 public import ThreeBody.SpatialWindowSharpBudget
 public import ThreeBody.SpatialShortSparse
 public import ThreeBody.SpatialTrialsWorst
+public import ThreeBody.SpaceFlyoutCoulombImpactKnownSharp
