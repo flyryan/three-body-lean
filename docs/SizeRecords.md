@@ -85,6 +85,8 @@ For two orbits matching through 16 with the same energy and angular momentum mag
 
 [Two more examples](LongMatch.md) agree through 23. The first difference is of order eight in ordinary time. These are examples with different masses and fixed conserved quantities.
 
+When energy and angular momentum are unknown, [even the sign of the energy](HiddenEnergy.md) can remain ambiguous through order 25. One pair in that note has every mass between 10% and 77% of the system total.
+
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.

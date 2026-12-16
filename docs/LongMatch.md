@@ -33,7 +33,7 @@ For each pair we get three conclusions.
 * Given the energy and angular momentum magnitude, [exactly two orbits fit through order 23](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxObservation.lean#L65). This counts [orbits up to changes of frame, labels and scale](AngleTest.md#what-counts-as-one-orbit). A separate [upper bound of two](TwoOrbits.md) excludes any third possibility.
 * Order 24 differs. With the same conserved quantities given, [each order-24 record identifies just one orbit](../ThreeBody/SpatialLiftCount.lean#L46).
 
-**What this proves in general.** Any prefix of measurements guaranteed to compare complete size graphs at a binary collision [must reach at least order 24](../ThreeBody/SpatialLongMatchBound.lean#L51). This includes the [finite comparison at an arbitrary instant](AllOrders.md). The examples leave open whether order 24 always suffices when energy and angular momentum are known.
+**What this proves in general.** Even with matching energy and angular momentum, a test for equality of the entire size graphs [must reach at least order 24](../ThreeBody/SpatialLongMatchBound.lean#L51) in the worst case. We don’t know whether 24 suffices with those quantities given. When they can differ, [opposite signs of energy can stay hidden through order 25](HiddenEnergy.md).
 
 ## What if the instrument has a small error?
 

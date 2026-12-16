@@ -1061,6 +1061,18 @@ python3 -B impact_resolution.py
 
 The [eight negative controls in Lean](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxControls.lean#L66) change the width, center, one matrix column or the proposed output interval. Each change affects both examples. Lean checks these failures independently of Python.
 
+## Opposite energy signs
+
+[The proof and review commands](../docs/HiddenEnergy.md#check-the-proofs) cover two pairs agreeing through order 25. To regenerate the proposed certificates and check the energy intervals and first two differences, run these commands from the repository root with Python 3.12.
+
+```sh
+cd checks/research
+python3 -B impact_unknown.py
+python3 -B impact_precision.py
+```
+
+[The generator](research/impact_unknown.py) compares both Lean certificate files byte for byte. [The interval check](research/impact_precision.py) also rejects 24 incorrect intervals. Both scripts use the standard library and files in this directory, including [the root check](research/impact_root.py) and [the certificate generator](research/impact_certificates.py). Lean checks the proposals without executing Python.
+
 ## Negative energy
 
 Run `python checks/run.py collapse`.

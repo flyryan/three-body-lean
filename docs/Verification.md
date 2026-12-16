@@ -338,6 +338,8 @@ For [the comparison at any instant and the test for a proposed list](AllOrders.m
 
 For [two orbits matching through order 23](LongMatch.md#check-the-proofs), build `ThreeBody.SpatialLongMatchExamples`. In `ContactSeries` check `Program.ProofBox.twenty_three`, `Program.ProofBox.ambiguity`, `Lift.least_orders` and `Lift.Resolution.sharp_examples`. The [independent checks](../checks/README.md#two-orbits-through-order-23) use Python’s standard library.
 
+For [opposite signs of energy and the accuracy of size measurements](HiddenEnergy.md#check-the-proofs), build `ThreeBody.SpatialHiddenEnergyExamples`. Check `Program.ProofBox.Free.no_sign_test`, `Lift.Hidden.examples` and `Lift.Measurement.all_pairs` in `ContactSeries`. The [two Python checks](../checks/README.md#opposite-energy-signs) reproduce the proposed certificates and check the bounds independently.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

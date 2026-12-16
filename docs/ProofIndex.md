@@ -98,6 +98,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Two mass triples agree through order 23](LongMatch.md). [The physical statement](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxExact.lean#L63) uses ordinary launches. [The count](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxWitness.lean#L77) uses the shared energy and angular momentum magnitude. [The noise theorem](../ThreeBody/SpatialLongMatchExamples.lean#L51) covers both examples and resolves equality at the precision limit.
 
+[Opposite signs of energy through order 25](HiddenEnergy.md). Check the [impossibility of a sign test](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxFreeRule.lean#L65), [two physical examples](../ThreeBody/SpatialHiddenEnergyExamples.lean#L68), [general noise exponents](../ThreeBody/SpatialHiddenEnergyUniform.lean#L90) and [worst-case estimation](../ThreeBody/SpatialHiddenEnergyEstimate.lean#L79).
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -809,7 +811,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 17821 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 17930 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -911,3 +913,4 @@ These 17821 declarations are grouped by their role in the proofs. The [verificat
 * [How many derivatives are necessary?](AuditSharpAngles.md)
 * [One finite comparison at any time](AuditAllOrders.md)
 * [Two different mass triples agree through order 23](AuditLongMatch.md)
+* [The sign of the energy can stay hidden through order 25](AuditHiddenEnergy.md)

@@ -195,6 +195,8 @@ We showed that [one finite comparison](AllOrders.md) works at any time, even at 
 
 We found that [a pair of nearly equal masses and a pair with a ratio above 100,000 to 1](LongMatch.md) could leave identical measurements through order 23. We worked out how accurate a measurement would have to be to tell the two predictions apart, including what happens exactly at the limit.
 
+When we let the energy and angular momentum vary, we found [two motions with opposite signs of energy](HiddenEnergy.md) that give the same measurements through order 25. We also proved how the first difference between any two size graphs determines the precision needed to tell them apart over a short interval.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -253,3 +255,4 @@ We found that [a pair of nearly equal masses and a pair with a ratio above 100,0
 * [Collision data and two histories through order 19](https://github.com/flyryan/three-body-lean/tree/f9ca9f76bde29e5526d0bc82f38122778c6c5207)
 * [Sharp orders for angular change and equal partners](https://github.com/flyryan/three-body-lean/tree/16e88729e81a8281334508b2fad731e02dd8a64f)
 * [The finite comparison at any time and a test for collision data at every order](https://github.com/flyryan/three-body-lean/tree/e2306e712a11d2c62a51a4e584a0f034d057cd0f)
+* [Two mass triples agreeing through order 23 and the measurement limit](https://github.com/flyryan/three-body-lean/tree/9cad107fe0596f85f1d869ae3f563ac0dfe7924e)
