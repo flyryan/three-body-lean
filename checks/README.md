@@ -414,6 +414,8 @@ For [the full inverse theorem](../docs/OneGraph.md#check-in-lean), build `ThreeB
 
 For [a single contact of two unequal partners](../docs/AxialContact.md#reproduce-the-calculation), build `ThreeBody.SpatialRaySharp`. Run `python3 -B checks/research/axial_record.py` with Python 3.12 and `python-flint==0.9.0`. Two meshes bracket the first encounter, infer the masses, and test the signed term with the partner order reversed.
 
+Run `python3 -B checks/research/axial_threshold.py` for the [mass-ratio cutoff](../docs/AxialThreshold.md#two-numerical-checks). It checks an interval of width 10⁻¹⁵ by exact rational interpolation, then computes the three bodies’ series with `python-flint` for two examples where all eight readings agree. The first resolved difference in each pair is at degree 14 of the cubic clock.
+
 For the [rational orbit comparison](../docs/OrbitTest.md#run-the-examples), build `ThreeBody.SpatialScaleObservation`. The examples evaluate five expressions. The [theorem audit](../docs/AuditOrbitTest.md) covers correctness, finite observation lists and a counterexample to unrestricted recovery.
 
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.

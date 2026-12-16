@@ -8,6 +8,8 @@ Imagine watching three bodies through an instrument that records just one number
 
 The result includes a concrete example where **one collision suffices**. The first encounter in that example is at about time 3.262, according to an [independent numerical calculation](#check-the-first-collision-numerically). Lean proves an observation window directly from the starting data. A [second example with three different masses](AxialContact.md#three-different-masses) uses the eighth reading.
 
+What if all eight readings agree at one collision? [Two separate escaping systems](AxialThreshold.md) can do that, even with the same gravity and energy. Here the whole graph contains more information than the eight readings.
+
 ## What the theorem says
 
 Take any positive masses and gravity in three-dimensional Newtonian space. Start at three distinct positions. At an isolated two-body collision use the [specified continuation](Spatial.md). The record is

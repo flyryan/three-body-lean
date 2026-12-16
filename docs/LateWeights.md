@@ -93,7 +93,7 @@ Equal partners [attain equality](../ThreeBody/SpaceFlyoutCoulombImpactMassRatio.
 
 For the whole motion one must also recover the relative directions of the outside position, its velocity and the collision line. With repeated observations and equal partners [the geometry fixes these up to an isometry and a swap](../ThreeBody/SpaceFlyoutCoulombImpactResolve.lean). [Uniqueness from the contact state](../ThreeBody/SpaceFlyoutCoulombImpactRigidity.lean#L45) then continues the match in both time directions. For unequal partners [an eighth local quantity](OneGraph.md#why-the-eighth-quantity-helps) distinguishes the two possible directions in the recurrent case.
 
-At [a single collision with unequal partners](AxialContact.md), the eighth quantity can recover both the mass ratio and the missing sign. The extra conditions are essential to the argument.
+At [a single collision with unequal partners](AxialContact.md), the eighth quantity can recover both the mass ratio and the missing sign. The extra conditions are essential to the argument. See the [exact limit on using one date](AxialThreshold.md) when the pair’s total mass is large.
 
 ## Measurements before the first collision
 

@@ -68,7 +68,7 @@ When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#
 
 When a bounded pair collide arbitrarily late and the third body escapes at least linearly, [a single size graph](OneGraph.md) identifies the whole motion. A comparison with any earlier theorem allowing unknown masses and gravity would be helpful.
 
-[One collision of unequal partners](AxialContact.md) can already suffice. The theorem has explicit conditions on the direction, masses, energy sign and slope. Do other sets of measurements recover the same data from fewer limits?
+[One collision of unequal partners](AxialContact.md) can already suffice. For eight specific measurements, a [sharp cutoff](AxialThreshold.md) tells us when the mass ratio gives a guarantee for every split, under the stated direction, energy sign and slope conditions. Can a different set of measurements work for more systems?
 
 For a finite catalogue, [one measurement suffices](OrbitTest.md#how-to-tell-a-finite-list-apart) to separate the different size histories with a positive tolerance. Can we bound that tolerance in terms of the starting data?
 

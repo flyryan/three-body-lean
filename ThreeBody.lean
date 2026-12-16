@@ -141,3 +141,4 @@ public import ThreeBody.SpatialSignalIdentified
 public import ThreeBody.SpatialImprintFull
 public import ThreeBody.SpatialScaleObservation
 public import ThreeBody.SpatialRaySharp
+public import ThreeBody.SpatialAliasEnclosure

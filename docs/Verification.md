@@ -320,6 +320,8 @@ For [arbitrary masses](OneGraph.md#check-in-lean), build `ThreeBody.SpatialImpri
 
 For [one collision with unequal partners](AxialContact.md#reproduce-the-calculation), build `ThreeBody.SpatialRaySharp`. Check `AxialEvent.alone` and `Fork.seven_short` together, then `Axial.Trial.eight_example` for the observation window. The script `checks/research/axial_record.py` checks the first collision numerically.
 
+For the [sharp mass-ratio limit](AxialThreshold.md#check-the-result), build `ThreeBody.SpatialAliasEnclosure`. Inspect `Ambiguous.universal_iff`, `Ambiguous.beyond` and `Ambiguous.enclosure`. The separate script `checks/research/axial_threshold.py` checks the polynomial bound by interpolation and compares numerical series for two pairs of escaping motions.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

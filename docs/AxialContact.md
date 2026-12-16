@@ -37,13 +37,15 @@ Call the outside mass $`a`$ and the colliding masses $`b,c`$. Only the true moti
 1. **Direction.** As the pair meet, the line through them approaches the line joining their collision point to A. The velocity of A relative to the pair can have a transverse component.
 2. **Slope.** The derivative of $`I`$ at the collision is nonzero.
 3. **Energy sign.** The internal energy of the pair is zero or passes [one of two sign tests](#the-sign-test).
-4. **Mass ratios.** Either condition below suffices. The exact [algebraic test](../ThreeBody/SpatialAxialTest.lean#L33) also allows additional cases.
+4. **Mass ratios.** Either condition below suffices. The first uses a convenient number just below the [exact cutoff](AxialThreshold.md#the-exact-boundary).
 
 ```math
 \begin{aligned}q&=\frac{b+c}{a},&u&=\frac{bc}{(b+c)^2},\\q&\le 6.719&\text{or}\quad 3q(1-36u)&\le16.\end{aligned}
 ```
 
 The second condition holds whenever the heavier partner weighs [at most 33 times](../ThreeBody/SpatialAxialTest.lean#L49) as much as the lighter partner, regardless of the outside mass.
+
+If we know only the total mass ratio $`q`$, the [largest value that works for every split](AxialThreshold.md) is about 6.71934806. For every larger value, two different escaping systems can give the same eight readings. At least one of them meets the first three conditions above. The second mass test still covers many individual systems above that cutoff.
 
 The competing motion can have different masses and gravity. It need only exist at the observation time and give the same readings. [The proof](../ThreeBody/SpatialAxialResolve.lean) deduces that it has a binary collision and determines how to line up the labels. The same choices of names, translation, common velocity, rotation or reflection work for the full lifetime. If gravity is unknown, multiplying all lengths and speeds by $`s>0`$, masses by $`s^{-2}`$ and gravity by $`s^5`$ preserves the data.
 
