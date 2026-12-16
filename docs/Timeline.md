@@ -235,6 +235,8 @@ The [first split that needs a longer record](CriticalMass.md) turned out to be u
 
 For three heavy masses, I got counts of 6, 78 and 214. [Lean checks those counts](MillionSplits.md) from just four boundary cases per mass. I then added a [search](GridSearch.md) that finds those boundaries in at most 34 tests without any starting guesses.
 
+I also wanted an exact description of the threshold. [Lean connects it to a degree-401 polynomial](CriticalAlgebra.md). The share of the lighter mass has degree 802. Neither number has a formula using rational numbers, arithmetic and roots.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -314,3 +316,4 @@ For three heavy masses, I got counts of 6, 78 and 214. [Lean checks those counts
 * [All positive masses and the limits of reading the split](https://github.com/flyryan/three-body-lean/tree/3902f2aedce2213f89218687250f028daf0e3ead)
 * [The critical mass ratio and the interval that opens there](https://github.com/flyryan/three-body-lean/tree/322fb9bd85b992fb5efd748cc557930e79aabf4d)
 * [Exact counts for three heavy masses and a million lighter units](https://github.com/flyryan/three-body-lean/tree/b28287d63c4fe89489a6db449d361681a5a3bdf0)
+* [A verified search over the integer splits](https://github.com/flyryan/three-body-lean/tree/79c4511a4d0d9946789f8466ed92034b187c9df9)

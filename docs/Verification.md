@@ -374,6 +374,8 @@ For [all 500,000 integer splits](MillionSplits.md#run-the-checks), build `ThreeB
 
 For [the search over integer splits](GridSearch.md#check-the-proof), build `ThreeBody.SpatialSplitSearchLimit`. Check `SplitSearch.classify`, `exact_count`, `calls` and `at_most_thirty_four` in the same namespace. Run `python3 -B checks/research/impact_grid.py --run` for a separate comparison with the executable.
 
+For [the exact cutoff and the obstruction to radicals](CriticalAlgebra.md#check-in-lean), build `ThreeBody.SpatialCriticalThreshold`. Check `Critical.physical_threshold`, `Mod71.group_401` and `Critical.Mix.radicals_iff_proportional`. The [two arithmetic checks](CriticalAlgebra.md#independent-arithmetic-checks) run separately.
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.

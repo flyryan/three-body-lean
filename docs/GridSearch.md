@@ -8,6 +8,8 @@ The measurement is the moment of inertia, a measure of how spread out the bodies
 
 Order 16 uses 17 exact coefficients, starting with the value at the collision. Order 18 uses 19. The [coefficients](Twenty.md#how-much-do-we-have-to-measure) describe the record in powers of the cube root of time from the collision. The search classifies the masses. It assumes exact data and does not predict whether an arbitrary launch will collide.
 
+The [exact point where the interval first appears](CriticalAlgebra.md) is irrational. Whole masses can get close to it, but can never equal it.
+
 ## Try the search
 
 From the [built project](Verification.md), give the heavy mass first and the total mass of the two lighter bodies second. You can pass several pairs.

@@ -36,7 +36,7 @@ D   11.7012879378312146835414098493598123535450329474886394842390333386069493982
 X   0.486178721525869792013902539509145792410650450187419814895824
 ```
 
-The decimal bounds leave the rationality of both constants open.
+[Both constants are irrational](CriticalAlgebra.md). Their algebraic degrees are 401 for the heavy ratio and 802 for the share. Neither admits a formula built from rational numbers by arithmetic and roots. The [joint theorem](../ThreeBody/SpatialCriticalThreshold.lean#L58) takes no numerical estimate as an assumption.
 
 ## Just above the cutoff
 

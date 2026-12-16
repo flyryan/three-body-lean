@@ -1182,6 +1182,17 @@ python3 -B checks/research/impact_band.py --run
 
 For the [automatic search](../docs/GridSearch.md), run `python3 -B checks/research/impact_grid.py --run`. [This check](research/impact_grid.py) compares the executable with exhaustive tests for eight small totals and separate endpoint searches for the three examples. It also checks the upper limit on the lighter total and nine rejected inputs.
 
+### The exact mass threshold
+
+[The proof guide](../docs/CriticalAlgebra.md) connects the physical threshold to a degree-401 polynomial. Rebuild the integer tables with the standard library. Then run the independent identities check with `python-flint` installed from [the pinned requirements](requirements.txt).
+
+```sh
+python3 -B checks/research/impact_tables.py
+python3 -B checks/research/impact_401.py ThreeBody
+```
+
+[The generator check](research/impact_tables.py) compares the seven generated Lean files and both Bézout lists. Its inputs are [three lists](research/optimum_full.json) and a [support file](research/optimum_support.json). The generator divides the first list by its content to obtain the primitive polynomial and differentiates the original list to obtain the denominator. The next two lists are numerators. The support file supplies the third numerator. [The identities check](research/impact_401.py) tests the original squared speed equation and its tangent determinant. It rejects 17 changed inputs. Lean checks the link to the global optimum independently.
+
 ## Checking direct rounding
 
 [The rounding test](../docs/Rounding.md) assumes masses 41, 59 and a rational heaviest mass. Run the [independent arithmetic checks](research/impact_rounding.py) from the repository root with Python 3.10 or later. The script uses the standard library and shares the polynomial and the Python fraction search in `impact_farey.py`.

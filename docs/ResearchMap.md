@@ -42,6 +42,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [How accurate a measurement will choose the right order?](MassPrecision.md) For each bound on the denominator of that rational ratio, two neighboring fractions give the sharp limit. The calculator also tests individual readings.
 * [Which order works for any three masses?](Thresholds.md) A continuous threshold and two finite lists give the exact answer. With real masses, [a finite string of digits may never settle the question](Thresholds.md#arbitrary-real-masses).
 * [Where does order 16 first fail?](CriticalMass.md) At the exact heavy ratio, a single split requires 18. Just beyond it the splits form one interval. The proof bounds the motion of its endpoints.
+* [Can the threshold be written using roots?](CriticalAlgebra.md) Neither the heavy ratio nor the lighter share can. The proof identifies the exact numbers and shows that the first has degree 401 and the second 802.
 * [How fast can the count change?](MillionSplits.md) For a million units, four certificates per heavy mass determine all 500,000 possible splits.
 * [How do we find the boundaries?](GridSearch.md) For the same total, at most 34 tests suffice throughout the range near the first transition.
 * [How many heaviest masses need orders 19 or 20 for any pair of lighter masses?](LightSplit.md) The smaller share of the lighter pair gives the exact count. It passes from three to two, then one at a single share, then zero.

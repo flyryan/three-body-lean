@@ -16,7 +16,7 @@ Let $`j`$ be the smaller lighter mass, in whole units. The other has $`1{,}000{,
 | 11,701,300 | [486,140 through 486,217](../ThreeBody/SpatialMassProbeMillion.lean#L29) | 78 |
 | 11,701,380 | [486,072 through 486,285](../ThreeBody/SpatialMassProbeMillion.lean#L41) | 214 |
 
-**Every other split requires 16.** [Lean checks both directions](../ThreeBody/SpatialMassProbePhysical.lean#L49) and [all three counts](../ThreeBody/SpatialMassProbeMillion.lean#L54). The result holds for any positive gravity and any common mass unit. The first example gives six distinct mass lists, each of which needs order 18 in the worst case. It says nothing about how frequently such collisions occur.
+**Every other split requires 16.** [Lean checks both directions](../ThreeBody/SpatialMassProbePhysical.lean#L49) and [all three counts](../ThreeBody/SpatialMassProbeMillion.lean#L54). The result holds for any positive gravity and any common mass unit. The first example gives six distinct mass lists, each of which needs order 18 in the worst case. It says nothing about how frequently such collisions occur. The [exact threshold](CriticalAlgebra.md) cannot be reached with whole masses.
 
 ## Why four checks suffice
 
