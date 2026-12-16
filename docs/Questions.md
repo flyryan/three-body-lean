@@ -70,7 +70,7 @@ When the masses and gravity are known, [order 20 determines the orbit](Twenty.md
 
 **How far do we need to read for particular masses?** [The calculator](MassTest.md) accepts exact rational inputs. A separate formula applies to arbitrary positive real masses. The four possible answers are 16, 18, 19 and 20.
 
-**Does the motion look the same backward from the collision?** [Three coefficients decide](Reversal.md). If any of the three is nonzero, order 19 suffices for identification with the masses and gravity known.
+**Does the motion look the same backward from the collision?** [Three coefficients decide](Reversal.md). If any of the three is nonzero, order 19 suffices for identification with the masses and gravity known. With unknown masses, [two coefficients cannot always decide](ThreeNumbers.md#why-two-can-fail), even if you choose the second after the first answer.
 
 With unknown masses and the two conserved quantities given, [order 16 can leave two orbits](TwoOrbits.md). [Order 17 separates a tie exactly when the squared cosine is changing](AngleTest.md). [Two examples with equal energy and angular momentum](LongMatch.md) require order 24. Without those extra measurements, [even opposite signs of energy can give the same graph through order 25](HiddenEnergy.md).
 
@@ -78,7 +78,7 @@ With only the size graph at a binary collision, [order 16 leaves at most 120 orb
 
 At order 15, [try both signs of one square root](FreeDirection.md#how-to-check-a-record). This tells you whether the next coefficient can vary over a whole interval. If neither sign passes, at most 240 orbits match.
 
-If the masses are unknown, [nine questions always give a finite list](NineNumbers.md). Eight can fail even if we choose each order as we go. If we know the masses and gravity and every candidate has a binary collision, [the minimum drops to six](SixNumbers.md). One more ordinary size measurement near impact identifies the motion if the error is small enough.
+If the masses are unknown, [nine questions always give a finite list](NineNumbers.md). Eight can fail even if we choose each order as we go. If we know the masses and gravity and every candidate has a binary collision, [the minimum drops to six](SixNumbers.md). One more ordinary size measurement near impact identifies the motion if the error is small enough. After those six readings, [a seventh coefficient can leave a tie](ThreeNumbers.md#why-the-last-measurement-matters).
 
 With just the energy or the angular momentum supplied, [three alternatives can survive through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record). Can four? Given a finite list of possible motions and an instrument error bound, [two dates suffice for all decisions on short intervals](ThreeChoices.md). How can we compute a safe interval length?
 

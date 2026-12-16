@@ -358,6 +358,8 @@ For [the least order for a mass list](MassTest.md#check-the-proofs), build `Thre
 
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
+For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

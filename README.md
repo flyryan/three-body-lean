@@ -81,7 +81,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 19489 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 19650 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -591,6 +591,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **Would the motion look the same in reverse?** [Three numbers in the size graph tell us](docs/Reversal.md#three-numbers). If the coefficients at 3, 13 and 15 all vanish, one change of frame and a possible exchange of equal masses make the whole motion match its reverse about the collision. If any one is nonzero, [order 19 already identifies the orbit](docs/Reversal.md#why-order-19-matters) when we know the masses and gravity.
 
+**Could we test that with fewer numbers?** With unknown masses, [two coefficients can fail](docs/ThreeNumbers.md#why-two-can-fail). This holds for any choice of orders, even if we choose the second after seeing the first answer.
+
 **Why go all the way to 16?** For every choice of masses and energy, [two different launches can agree through 15](docs/SharpOrders.md#when-the-masses-are-known). Their first collisions happen at the same time. The difference appears at 16.
 
 **How many different motions could explain the same measurements?** When the two colliding bodies weigh the same, [as many motions as there are real numbers](docs/FiniteOrbits.md#infinitely-many-motions-through-order-15) can agree through order 15. They can even share the same energy, angular momentum vector and collision date. At 16, [the list always drops to 120 or fewer](docs/FiniteOrbits.md), even if we don’t know the masses, gravity or any conserved quantities.
@@ -598,6 +600,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 **How many numbers do we need without the masses?** [Nine exact coefficients](docs/NineNumbers.md) at orders 0, 3, 4, 6, 8, 10, 12, 14 and 16 leave at most 480 orbits. A continuum of possibilities can remain after any eight questions, even if you choose each order based on earlier answers and know the exact time of the first collision.
 
 **What if we know the masses and gravity?** [Six exact coefficients](docs/SixNumbers.md#which-six) at orders 0, 3, 6, 8, 10 and 16 always give a finite list. Five can fail. We assume every candidate has a binary collision then. If we also know the energy and angular momentum, [three or four suffice](docs/SixNumbers.md#if-you-already-know-more).
+
+**Why take a size measurement after those six readings?** In a [four-orbit example](docs/ThreeNumbers.md#why-the-last-measurement-matters), every possible seventh coefficient leaves at least two motions tied. A nearby size measurement can still distinguish them. The example works whenever at least two masses differ.
 
 **How precise must one extra reading be?** For masses 3, 4 and 5, the worst-case error allowance shrinks by a factor of 100,000 when you measure ten times closer to impact. [Five different rates occur](docs/SixNumbers.md#how-accurate-must-it-be) across all possible mass lists. Only the final reading can have error in this test.
 
@@ -649,7 +653,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **4096 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **19489 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **4134 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **19650 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -1045,6 +1049,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** [Five different mass triples](docs/MoreOrbits.md) give the same size coefficients through order 17. With known masses and gravity, [two orbits can agree through order 19](ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L71).
 * **Lean checked.** [Order 20 is the smallest guaranteed order](ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L61) for all mass triples when the masses and gravity are given. The [proof](docs/Twenty.md#why-the-last-tie-has-to-break) identifies the initial data and entire orbit at any binary collision.
 * **Lean checked.** [Three coefficients decide time symmetry](ThreeBody/SpatialTimeMirrorCheck.lean#L54) for the whole orbit. For an asymmetric motion with known masses, [order 19 suffices](ThreeBody/SpatialTimeMirrorCheck.lean#L66). [Two examples](docs/Reversal.md#why-order-19-matters) require 19 and 20 respectively, even at a prescribed time to first collision.
+* **Lean checked.** [Three is the minimum](ThreeBody/SpatialSymmetryQueriesMinimum.lean#L64) for a symmetry test with unknown masses. In a separate identification test with known masses, [a seventh coefficient can fail](ThreeBody/SpatialParitySeventh.lean#L86) after the prescribed six.
 * **Lean checked.** [All four least orders occur](ThreeBody/SpaceFlyoutCoulombImpactKnownFour.lean#L61) for positive real masses. [One polynomial of degree at most ten](docs/MassTest.md#how-the-test-works) determines which applies. [The calculator](MassOrder.lean) runs the [proved function](ThreeBody/SpaceSturmOrder.lean#L54) for three rational masses. [A second mode](ThreeBody/SpatialMassInputsExamples.lean#L51) uses two rational ratios.
 * **Lean checked.** With the masses known, [six coefficients are necessary and sufficient for a finite list](ThreeBody/SpatialWeighedMinimum.lean#L90). The proposed six admit [exactly 24 orbits in the worst case](ThreeBody/SpatialTwoDozenSharp.lean#L74) for distinct masses. [One size measurement](ThreeBody/SpatialSampleReliable.lean#L82) can resolve the list. [All five sharp error exponents occur](ThreeBody/SpatialSampleFive.lean#L68).
 * **Lean checked.** [Sharp orders at a changing angle](docs/SharpAngles.md) are 17 in general and 15 when the squared cosine is at least one third, assuming its rate is nonzero and the two conserved quantities are given. For [known masses with equal colliding partners](ThreeBody/SpatialSplitEqual.lean#L67) the least order for the orbit is 16 without supplying energy.

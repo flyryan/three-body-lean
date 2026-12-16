@@ -160,3 +160,4 @@ public import ThreeBody.SpatialSimilarityLeast
 public import ThreeBody.SpatialTimeMirrorCheck
 public import ThreeBody.SpatialMassInputsExamples
 public import ThreeBody.SpatialSampleFive
+public import ThreeBody.SpatialParityComparison

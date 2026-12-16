@@ -114,6 +114,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Time symmetry](Reversal.md). Check the [three-coefficient test](../ThreeBody/SpatialTimeMirrorCheck.lean#L54), [the order-19 bound](../ThreeBody/SpatialTimeMirrorCheck.lean#L66), [when 17 is redundant](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L63) and [examples at any first collision date](../ThreeBody/SpatialFixedDateSharp.lean#L52).
 
+[Why three readings are necessary](ThreeNumbers.md). Check the [counterexamples for two odd orders](../ThreeBody/SpatialOddTestPair.lean#L67) and the [minimum against adaptive rules](../ThreeBody/SpatialSymmetryQueriesMinimum.lean#L64). For known masses see the [four motions that agree on six readings](../ThreeBody/SpatialParityDate.lean#L88) and [why a seventh coefficient can fail](../ThreeBody/SpatialParitySeventh.lean#L86). [Declaration list](AuditThreeNumbers.md).
+
 [The mass calculator](MassTest.md). Check [the real-root test](../ThreeBody/SpaceFlyoutCoulombImpactKnownArithmetic.lean#L83), [the four examples](../ThreeBody/SpaceFlyoutCoulombImpactKnownFour.lean#L61), [rational inputs](../ThreeBody/SpaceSturmOrder.lean#L54), [admissible ratios at a given first date](../ThreeBody/SpatialMassInputsExamples.lean#L51) and [the order-18 rectangle](../ThreeBody/SpatialMassInputsRectangle.lean#L64).
 
 [Six numbers at a collision](SixNumbers.md). Check [the reading schedules](../ThreeBody/SpatialWeighedPlans.lean#L58), [the lower bound against adaptive queries](../ThreeBody/SpatialWeighedMinimum.lean#L90), [all 24 alternatives](../ThreeBody/SpatialTwoDozenSharp.lean#L74), [the test for a noisy size reading](../ThreeBody/SpatialSampleReliable.lean#L59) and [the five sharp exponents](../ThreeBody/SpatialSampleFive.lean#L68). [Declaration list](AuditSixNumbers.md).
@@ -829,7 +831,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 19489 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 19650 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -941,3 +943,4 @@ These 19489 declarations are grouped by their role in the proofs. The [verificat
 * [When the entire motion is symmetric in time](AuditReversal.md)
 * [The exact cutoff for a mass list and a calculator for two rational ratios](AuditMassTest.md)
 * [The minimum number of coefficients with known masses](AuditSixNumbers.md)
+* [Three exact coefficients are necessary and sufficient to detect time symmetry](AuditThreeNumbers.md)

@@ -215,6 +215,8 @@ With all four possible orders accounted for, I could put the test into [a calcul
 
 Next I asked how many separate questions I needed once I knew the masses. [Six coefficients](SixNumbers.md) narrowed the answer to 24 motions. I could get all 24 with any three distinct masses. A single extra size reading can pick out the right one, and the proof tells me how the required precision changes as I move closer to impact.
 
+I tried replacing that last size measurement with one more coefficient. [Four motions can defeat every choice](ThreeNumbers.md#why-the-last-measurement-matters) after those six readings. I also found that [three coefficients are necessary](ThreeNumbers.md#why-two-can-fail) to test time symmetry without knowing the masses, even if I choose each order after seeing the previous answer.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -283,3 +285,4 @@ Next I asked how many separate questions I needed once I knew the masses. [Six c
 * [Nine measurements for a finite list](https://github.com/flyryan/three-body-lean/tree/5fbb7626edc557fbeae7d9943206987d1fc5557f)
 * [Testing time symmetry](https://github.com/flyryan/three-body-lean/tree/9b7aaa3586e117478697e39345276c41a11e9622)
 * [The mass calculator](https://github.com/flyryan/three-body-lean/tree/af1ea3f57a06eda5a48ed5b5043409787e039232)
+* [Six readings for known masses](https://github.com/flyryan/three-body-lean/tree/96f275c39c89fcab960667141f8670201a7d1844)

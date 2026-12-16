@@ -6,6 +6,8 @@ Imagine watching the three bodies until two meet. Now play the film backward fro
 
 **Three numbers answer that question.** They all come from the same graph of the system’s size. You don’t need the masses, the energy or the directions of motion to run the test.
 
+With unknown masses, [three is the minimum](ThreeNumbers.md). Two coefficients can fail at any orders, even if we choose the second after learning the first answer.
+
 ## Three numbers
 
 Here size means the moment of inertia $`I`$ about the center of mass. Write $`\tau`$ for the time when two bodies collide. Use the signed cube root of the time difference as a local clock, so the graph has an ordinary convergent power series.

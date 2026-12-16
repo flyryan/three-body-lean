@@ -60,6 +60,8 @@ Imagine drawing every candidate size graph on one sheet. At impact all pass thro
 
 Choose **any one time** in that window other than the collision itself. If one observation agrees within the allowed error with two predictions, [both predictions come from the same orbit](../ThreeBody/SpatialSampleRates.lean#L49). This works for every row in the table, including zero angular momentum.
 
+**Could you just ask for one more coefficient?** After the six orders 0, 3, 6, 8, 10 and 16, [four motions can give the same answers](ThreeNumbers.md#why-the-last-measurement-matters). Two agree at every odd order. The other two agree at every even order. Any choice of seventh coefficient leaves a tie. This works whenever at least two masses differ.
+
 ## How accurate must it be?
 
 Let $`d=|t-\tau|`$ be the time from impact. For some $`c>0`$, an error at most $`c\,d^\alpha`$ suffices whenever $`d`$ is small enough. Both $`c`$ and the size of that window can depend on the exact record. A larger exponent demands finer precision as impact approaches.

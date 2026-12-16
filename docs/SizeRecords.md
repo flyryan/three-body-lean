@@ -89,7 +89,7 @@ Without the masses, the smallest **number of coefficients** needed for a finite 
 
 **Lean checked.** With the masses and gravity known, [order 20 is the smallest order that always identifies the orbit](Twenty.md). The proof can omit the coefficient at order 19. Some mass triples require [only order 16](Twenty.md#a-test-using-just-the-masses).
 
-**Lean checked.** [Three coefficients test whether the entire orbit has time symmetry](Reversal.md). With masses and gravity known, only symmetric motions can still be ambiguous at order 19.
+**Lean checked.** [Three coefficients test whether the entire orbit has time symmetry](Reversal.md). With masses and gravity known, only symmetric motions can still be ambiguous at order 19. [Two can fail](ThreeNumbers.md) if the observer does not know the masses.
 
 **Lean checked.** [The mass calculator](MassTest.md) gives the smallest order guaranteed to work at every binary collision for a given list of rational masses. It also accepts two rational ratios.
 
