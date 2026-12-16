@@ -169,6 +169,8 @@ I also checked what the single size graph reveals during a collision. In a [32, 
 
 I found that [two derivatives leave at most two possible motions](SameMotion.md). Comparing all three graphs leaves just one up to a change of frame, except when an equilateral triangle keeps its shape and the rotation can go either way.
 
+I asked how far we could get with just one graph. For two equal partners that keep colliding as a third body escapes, [the size graph identifies their entire motion](LateWeights.md), even when the other possible explanations can change all three masses.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -214,3 +216,4 @@ I found that [two derivatives leave at most two possible motions](SameMotion.md)
 * [A sharp fifth-derivative test for all three distance graphs](https://github.com/flyryan/three-body-lean/tree/f2ab5cf3a26169446382b120836a5f3cb050478e)
 * [Finding the mass at each corner from six measurements at release](https://github.com/flyryan/three-body-lean/tree/c2a7afa84bac52b92af0f122c43170c5203f491c)
 * [The information in binary contacts and a 32, 8, 1 example](https://github.com/flyryan/three-body-lean/tree/4fa3041ac9c899fbc83a5885e265b79755b9f17b)
+* [Counting motions from their three distance graphs](https://github.com/flyryan/three-body-lean/tree/269ff3774b10743b3805f4a9da3b94dc8a918754)

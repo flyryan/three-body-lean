@@ -88,14 +88,14 @@ Try increasing $`c`$ while holding both leading coefficients fixed. Each of $`a,
 
 At one contact of nonzero slope, the [local calculation](../ThreeBody/SpaceFlyoutCoulombImpactAmbiguity.lean#L88) leaves at most two candidates for the energy and squared angular momentum. The sign of the pair’s internal energy is the issue. Sometimes the other choice would make the square of the angular momentum negative. Then [only one candidate survives](../ThreeBody/SpaceFlyoutCoulombImpactLate.lean#L42).
 
-Suppose one body eventually recedes at least linearly while the other two stay a bounded distance apart and collide arbitrarily late. [Every sufficiently late contact](../ThreeBody/SpaceFlyoutCoulombImpactOneLate.lean#L49) passes this test. In the [example with three unit masses](../ThreeBody/SpaceFlyoutCoulombImpactOneLate.lean#L85), one such local observation identifies the energy and zero angular momentum. Given the total of three and gravity $`245/968`$, it also forces all three masses to be one.
+Suppose one body eventually recedes at least linearly while the other two stay a bounded distance apart and collide arbitrarily late. [Every sufficiently late contact](../ThreeBody/SpaceFlyoutCoulombImpactOneLate.lean#L49) passes this test. In the example with three unit masses, one such observation identifies the energy and zero angular momentum. With gravity $`245/968`$, [all three masses must be one](../ThreeBody/SpaceFlyoutCoulombImpactBlindExample.lean#L66). No total mass is needed. [Seven local quantities](LateWeights.md#the-seven-quantities) suffice for this inference.
 
 ## Measurements away from contact
 
 For any pair of launches from distinct positions the [finite comparison theorem](FiniteRecord.md) relates measurements at the start to the whole size record. [A single finite order](../ThreeBody/SpatialSignalTests.lean#L33) works for both examples here.
 
 * In the [32, 8, 1 example](../ThreeBody/SpatialSignalImpact.lean#L22), a competing ordinary launch at the same gravity that matches the starting value of $`I`$ and enough derivatives must have the same lifetime, masses up to relabelling, outside masses at both contacts, energy and angular momentum magnitude.
-* In the [unit-mass example](../ThreeBody/SpatialSignalImpact.lean#L43), the same finite comparison gives the energy and zero angular momentum. It gives the masses with the total and gravity supplied.
+* In the [unit-mass example](LateWeights.md#an-example-with-no-total-mass-supplied), the same finite comparison fixes all three masses at known gravity. It even identifies [the whole motion](../ThreeBody/SpatialSignalIdentified.lean#L64), with the usual freedom to choose labels and a reference frame.
 
 The same conclusions hold from matching size readings at distinct times accumulating at any shared interior instant. That instant can itself be a collision. The theorem leaves the necessary derivative order unspecified. It gives no error tolerance for a short sequence of noisy samples.
 

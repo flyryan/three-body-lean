@@ -408,6 +408,8 @@ For [masses from lengths and accelerations at release](../docs/SixReadings.md#ru
 
 For [the size graph near one or more contacts](../docs/ImpactRecord.md#check-in-lean), build `ThreeBody.SpatialSignalImpact`. For the independent decimal times run `python3.12 -B checks/research/collision_readout.py` with the packages in [requirements.txt](requirements.txt). It uses two different step grids and polynomial orders for each contact, checks conserved quantities and compares nearby samples with the predicted limits.
 
+For [seven exact quantities at a collision and the inverse problem for a recurrent pair](../docs/LateWeights.md#check-in-lean), run `lake build ThreeBody.SpatialSignalIdentified`. The example and the general statements are Lean proofs.
+
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.
 
 From the repository root run `python3.12 -I -S -B -O checks/burrau/run.py`. The [integer calculation](burrau/README.md) follows the exact release from rest through time 72 in 3,895 steps. It requires no third-party packages. For the full [proof inside Lean’s kernel](../docs/Kernel.md#reproduction), use the separate 3,896-step build. The [spatial test](burrau/spatial/README.md) covers a wider range of launches with a calculation outside the kernel.

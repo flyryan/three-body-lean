@@ -41,6 +41,8 @@ There are cases where the graph identifies unknown parameters. For [both verifie
 
 [Two collisions in one example](ImpactRecord.md#measurements-away-from-contact) allow mass recovery from this finite comparison with gravity known and no prescribed total. Matching the size graph also identifies the energy and forces zero angular momentum in that example.
 
+For an escaping body and a recurrent colliding pair, [a finite order suffices for all compatible mass lists](LateWeights.md#measurements-before-the-first-collision). If the partners have equal mass, [a finite order also identifies the whole motion](../ThreeBody/SpatialSignalIdentified.lean#L64) up to labels, scale and choice of frame.
+
 The whole graph can also hide differences in the physical state. For instance, reflecting the system or adding a common velocity leaves $`I`$ unchanged. Separate [research drafts](SizeRecords.md#how-many-derivatives-might-be-enough-more-generally) ask when a shorter list can recover a state up to symmetries.
 
 For [three separate distance graphs](SideRecord.md) at fixed masses and gravity, a different argument gives the sharp order of five. This leaves the least sufficient order for the single size graph open.

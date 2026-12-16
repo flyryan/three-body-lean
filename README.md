@@ -11,6 +11,7 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 * **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
 * **One whole number per unit of time.** If the motion continues forever, [a coarse record of how spread out the bodies are](docs/SizeSamples.md) distinguishes [all seven kinds of final motion](docs/FinalMotion.md). The observer needs the masses and gravity. A [more precise record](docs/EnergyRecord.md) can also reveal the energy and the repeating separation of a pair, even when the observer has no list of masses.
 * **A finite test for an entire history.** Compare two launches using one number, the system’s moment of inertia, and its exact derivatives at the start. [A finite list](docs/FiniteRecord.md) tells whether the two size records will ever differ. Matching records have the same binary collision dates and the same time of triple collapse, if one occurs. Lean proves that a uniform list length exists. We don’t know the shortest one.
+* **An orbit from one size graph.** Suppose one body escapes and the other two stay together and keep colliding. [A graph of the moment of inertia](docs/LateWeights.md) gives all three masses at known gravity. If the partners have equal mass, the graph also fixes the **entire motion** up to labels and the choice of reference frame. The competing system can start in three dimensions with no masses specified.
 * **Weighing the bodies.** With gravity and a total mass of 12, [Burrau’s size record](docs/Weigh.md) tells us the escaping mass is 3 and the other two are 4 and 5. If we can observe the three distances separately at release from rest, [six exact readings](docs/SixReadings.md) give the mass at each corner of a triangle with positive area and at least two unequal sides.
 * **The motion from three distances.** Keep masses and gravity fixed. The distances and their [first five derivatives at launch](docs/SideRecord.md) determine all three distance graphs. In a plane three derivatives suffice. [The graphs also fix the actual motion](docs/SameMotion.md) up to a change of reference frame, with one exception. A triangle that stays equilateral can hide which way it turns.
 * **Four questions from the literature.** [Compare each question with its Lean statement](docs/Questions.md). They concern first alignments, nearly symmetric triangles, the middle body in a lineup and the least action of a straight expansion. The [Euler criterion](docs/Euler.md) has a short proof that works for unequal masses.
@@ -79,7 +80,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 15582 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 15799 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -93,7 +94,7 @@ The [proof index](docs/ProofIndex.md) links all 15582 audited Lean declarations 
 
 [One whole number per unit of time](docs/SizeSamples.md) distinguishes [all seven types of final motion](docs/FinalMotion.md) if we know the masses and gravity and the motion lasts forever. The test uses limits of an infinite record. We still need a way to certify which limit will occur from a finite observation.
 
-[Exact derivatives at launch](docs/FiniteRecord.md) let us compare two complete size records with a finite test. When we track [all three distances](docs/SameMotion.md), we can even identify the whole motion in many cases. Knowing that the answer is unique still leaves the cost of computing it open. We lack a practical guarantee for predicting the first collision date or the final outcome of an arbitrary launch.
+[Exact derivatives at launch](docs/FiniteRecord.md) let us compare two complete size records with a finite test. We can recover the whole motion from [one size graph in a recurrent collision case](docs/LateWeights.md) or from [three distance graphs in much broader circumstances](docs/SameMotion.md). Knowing what a record determines still leaves the cost of making a prediction open. We lack a practical guarantee for predicting the first collision date or the final outcome of an arbitrary launch.
 
 We can [recognize escape with a bounded pair](docs/Bounded.md), [classify the repeating motion the pair approaches](docs/Radial.md) and [tell whether collisions continue forever](docs/Recurrence.md). A search that has found nothing so far leaves open whether the departing body will return. Even a proof of finitely many collisions can leave open whether there is **one**. We can [answer that question for a whole sphere of velocities](docs/VelocitySphere.md). It remains open for arbitrary explicit fractions. When a program supplies increasingly precise approximations, [a general decision method is impossible](docs/FixedData.md), even for rational velocities.
 
@@ -467,7 +468,7 @@ For a gap of $`10^{-24}`$ times the initial distance, [a program run](docs/Spin.
 </details>
 
 <details>
-<summary><strong>Collision risk, repeated encounters and final motion · Questions 34–55</strong></summary>
+<summary><strong>Collision risk, repeated encounters and final motion · Questions 34–56</strong></summary>
 
 ### 34. How often does the pair get very close?
 
@@ -571,6 +572,10 @@ Suppose we know the masses and gravity, and the solution lasts forever. [The mom
 
 [Only in one case](docs/SameMotion.md#when-are-there-two-motions), if the masses and gravity stay fixed and we identify motions related by one fixed change of reference frame. A triangle that stays equilateral can turn in either direction. Even after measuring just the lengths and their first two derivatives, [at most two motions fit](docs/SameMotion.md#why-two-is-the-most-we-can-get). With unknown masses and known gravity, [six measurements at rest or fifteen in motion](docs/SameMotion.md#if-the-masses-are-unknown) identify the masses and the motion for any triangle of positive area with at least two unequal sides.
 
+### 56. How can a single size graph reveal all three bodies?
+
+Suppose one body moves away at least linearly and the other two remain within a bounded distance and collide arbitrarily late. Near a collision the graph bends more and more sharply. [Seven exact quantities](docs/LateWeights.md#the-seven-quantities) describe how it bends. With known gravity, arbitrarily late matching observations force the same three masses. If the partners have equal mass, one sufficiently late observation already gives the masses. The [complete graph identifies their motion](docs/LateWeights.md#what-counts-as-the-same-motion) up to a change of labels and frame, plus one scale if gravity is unknown. These seven quantities include limits, which can be hard to estimate from noisy data.
+
 </details>
 
 ## How to check the proofs
@@ -583,7 +588,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **3252 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **15582 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **3301 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **15799 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -951,7 +956,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 </details>
 
 <details>
-<summary><strong>Reconstructing motion from changes in size</strong> · Lean proofs for direct collapse, broader questions in draft</summary>
+<summary><strong>Reconstructing motion from changes in size</strong> · Lean proofs and open questions</summary>
 
 Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal). Each derivative measures how quickly the previous measurement is changing.
 
@@ -961,6 +966,8 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** A [six-reading test](ThreeBody/SpatialWeighSix.lean#L68) identifies all three masses at rest on a noncollinear triangle with at least two unequal sides. The [rational solver](ThreeBody/SpatialWeighSolve.lean#L52) checks existence as well as uniqueness. A [moving triangle](ThreeBody/SpatialWeighLaunch.lean#L24) requires different data, including the relative speeds.
 * **Lean checked.** The same [six readings at rest](ThreeBody/SpatialCongruenceRelease.lean#L37) determine the entire motion up to frame. [Fifteen suffice for a moving triangle](ThreeBody/SpatialCongruenceFifteen.lean#L54) under the same geometric assumptions. If only the moment of inertia is available and gravity can vary, [an exact scaling](ThreeBody/SpatialCongruenceSignal.lean#L32) preserves the graph and lifetime.
 * **Lean checked.** [Two contacts with distinct outside masses](ThreeBody/SpaceFlyoutCoulombImpactTwoSystems.lean#L75) and nonzero slope at one recover all three masses at known gravity. [The 32, 8, 1 motion](ThreeBody/SpaceFlyoutCoulombImpactRunOrbit.lean#L94) and [an example with recurring collisions](ThreeBody/SpaceFlyoutCoulombImpactOneLate.lean#L85) also have [finite tests at launch](docs/ImpactRecord.md#measurements-away-from-contact). [Decimal contact times](docs/ImpactRecord.md#independent-numerical-check) come from a separate interval calculation.
+* **Lean checked.** For a recurrent colliding pair with a linearly escaping third body, [all possible mass lists](ThreeBody/SpatialSignalSpectrum.lean#L54) are permutations and changes of scale. [One sufficiently late contact of equal partners](ThreeBody/SpaceFlyoutCoulombImpactMeasured.lean#L53) recovers all masses at known gravity, the energy and the angular momentum magnitude.
+* **Lean checked.** In the equal-partner case, [one finite order of exact launch derivatives](ThreeBody/SpatialSignalIdentified.lean#L64) determines the entire motion, including the maximal lifetime. The order exists but its smallest value is open. [Audit](docs/AuditLateWeights.md)
 * **Lean checked.** [Seven types of final motion](docs/FinalMotion.md) can be distinguished using [the long-term behavior of this number](ThreeBody/SpaceFlyoutCoulombReadout.lean#L105), with no velocity, energy or time derivative supplied. The proof includes motions through binary collisions.
 * **Lean checked.** The same outcomes follow from [integer readings](ThreeBody/SpaceFlyoutCoulombCadence.lean#L78) or [bounded time errors and specified measurement errors](docs/SizeSamples.md#what-survives-errors). The tests use infinitely many readings.
 * **Lean checked.** With enough variation, [two differences of the size record](docs/EnergyRecord.md) recover the [conserved energy](ThreeBody/SpaceFlyoutCoulombScalarRead.lean#L91). For a linearly escaping body and a bounded pair whose separation keeps varying, they also give the [periodic separation multiplied by a mass factor](ThreeBody/SpaceFlyoutCoulombRecoveredWave.lean#L88).
@@ -1043,6 +1050,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Final motion from size alone.** How much of [the test using only the moment of inertia](docs/FinalMotion.md#how-to-read-the-coefficients) follows directly from earlier asymptotic expansions? The key comparison includes motions through binary collisions and identification of the isolated mass.
 * **A finite comparison.** Can anyone improve the [order bound](docs/FiniteRecord.md#an-explicit-upper-bound-outside-lean) or point to an earlier argument that includes every binary collision and both ends of the time interval?
 * **Three distance records.** Does earlier work on Lagrange’s equations give [the sharp orders of three and five](docs/SameMotion.md), including the equilateral exception and motions with binary collisions?
+* **The size graph at collisions.** Do known inverse results recover [the masses with no given total](docs/LateWeights.md) or the whole motion of this escaping system? Which conclusions survive measurement error?
 * **Weighing a triangle.** Where else does the [factorization and sign of the determinant](docs/SixReadings.md#where-the-linear-equations-come-from) appear? How does the sensitivity to measurement errors depend on the shape?
 * **Information in a collision.** Does earlier work on the local expansion of a binary collision contain [this recovery of three masses from the size graph](docs/ImpactRecord.md#where-the-third-mass-comes-from)?
 * **The motion of a hidden pair.** Are there earlier results that recover [the energy, masses and limiting separation including phase](docs/Weigh.md) from a scalar record with an unknown offset and linear drift?

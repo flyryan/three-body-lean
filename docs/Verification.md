@@ -314,6 +314,8 @@ For [one integer at each integer time](SizeSamples.md#check-in-lean), run `lake 
 
 For [the sharp derivative count for three distances](SideRecord.md#run-the-test-in-lean), run `lake build ThreeBody.SpatialSideIsolated`. This includes the exact comparison program and examples.
 
+To check the [mass and orbit theorems for a recurrent pair](LateWeights.md#check-in-lean), run `lake build ThreeBody.SpatialSignalIdentified`. Inspect `read_twins` for a single local observation, `spectrum` for the possible mass lists and `twins_at_launch` for the full motion. The [audit](AuditLateWeights.md) lists the dependencies.
+
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.
 
 Run `lake build ThreeBody.SpatialSignalImpact` for [the collision measurements and examples](ImpactRecord.md#check-in-lean). [The independent interval calculation](ImpactRecord.md#independent-numerical-check) gives decimal estimates of the two collision times.

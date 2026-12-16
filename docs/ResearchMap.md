@@ -25,6 +25,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [When are the actual motions equivalent?](SameMotion.md) One change of reference frame suffices unless a permanently equilateral triangle turns in opposite directions. In a plane the sharp upper bound on the derivative order is three.
 * [Can we weigh the bodies at the instant of release?](SixReadings.md) At rest, six readings suffice for a triangle of positive area with at least two unequal sides. Known gravity fixes the mass scale.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.
+* [When does one size graph determine the whole orbit?](LateWeights.md)
 * [Which three masses fit the record?](Weigh.md) In both right triangles, total mass and gravity are enough extra information to recover the escaping mass and the two other masses up to interchange.
 * [A different family](NearMisses.md) has infinitely many shrinking near misses with no collision at any time. The [escape direction and the limiting line](Torque.md) determine the leading distance at closest approach.
 * [Which sideways velocity works?](Tuning.md) For one equal-mass geometry Lean proves uniqueness and gives a way to calculate the answer. [Fourteen examples](Tuning.md#run-the-examples) need no trajectory calculation.

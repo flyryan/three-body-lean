@@ -71,6 +71,8 @@ The record cannot locate the center of mass or detect a common velocity, a rotat
 
 **Lean proof.** At [two contacts with different outside masses](ImpactRecord.md), knowing gravity and having a nonzero slope at one contact suffice to identify the masses from local size records. If the two sizes differ, we also get the energy and angular momentum magnitude. [One example](ImpactRecord.md#two-different-pairs) uses masses 32, 8 and 1. Recovering the full relative state is a separate question.
 
+**Lean proof.** With a linearly escaping body and a bounded pair that collide arbitrarily late, [the whole size record identifies all three masses](LateWeights.md) at known gravity. For equal partners it also fixes all positions and velocities up to a single frame change and relabelling.
+
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.
