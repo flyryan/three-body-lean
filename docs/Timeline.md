@@ -179,6 +179,8 @@ I wanted to know whether the eighth reading really carried new information. Lean
 
 The next step was to find where that guarantee breaks down. The [mass-ratio boundary](AxialThreshold.md) is about 6.71935. I can give two systems just above it that have the same first collision time and agree on all eight readings, even though their size curves are different.
 
+With the masses and energy given, I could ask a different question. What if the collision happens at an awkward angle? The [all-angle proof](AnyContact.md) uses derivatives through order 16 on a clock that slows down near the collision. In three dimensions it recovers even the starting velocities, up to the same frame and mass-preserving labels as the positions.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -229,3 +231,4 @@ The next step was to find where that guarantee breaks down. The [mass-ratio boun
 * [Recovering the full orbit from the size graph for arbitrary masses](https://github.com/flyryan/three-body-lean/tree/298273d8ac2d14a16bd4a11f2191ec6e7ecc104e)
 * [Comparing rational launches and separating finite lists of motions](https://github.com/flyryan/three-body-lean/tree/11b75e66d5bdda470170f78cb83091560d504cc5)
 * [One collision of unequal partners and the ambiguity of seven readings](https://github.com/flyryan/three-body-lean/tree/2b60a3fe1e80b5cc26ed644b56470425ce33bcb5)
+* [The exact mass-ratio limit for eight readings](https://github.com/flyryan/three-body-lean/tree/29dace10f4d1b009164da8a5c3febd386e445353)

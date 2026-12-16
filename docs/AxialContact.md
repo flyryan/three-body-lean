@@ -55,7 +55,7 @@ For **any unequal pair** and any positive outside mass and gravity, [the paired 
 
 At the shared collision the partners approach in opposite orders. The first seven readings agree exactly. The eighth separates them. For masses passing the test above, each eight-number reading singles out its orbit among **all** admissible competitors.
 
-This is a lower bound for this particular sequence of readings. It leaves open whether a different choice of seven quantities would work.
+This is a lower bound for this particular sequence of readings. It leaves open whether a different choice of seven quantities would work. When the masses, gravity and energy are given, [one collision at any angle](AnyContact.md) suffices with enough higher derivatives.
 
 How do we know both motions exist? The [realization theorem](../ThreeBody/SpatialRayRealization.lean#L54) permits any positive masses and gravity, any energy, any nonzero displacement of A from the collision, any relative velocity of A and any unit direction for the colliding edge. It places that contact a short time after a regular launch, with no earlier encounters. The paired examples choose the two opposite directions and [verify the escape inequalities](../ThreeBody/SpatialRayEscape.lean) at contact.
 

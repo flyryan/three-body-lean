@@ -95,6 +95,8 @@ For the whole motion one must also recover the relative directions of the outsid
 
 At [a single collision with unequal partners](AxialContact.md), the eighth quantity can recover both the mass ratio and the missing sign. The extra conditions are essential to the argument. See the [exact limit on using one date](AxialThreshold.md) when the pair’s total mass is large.
 
+For [known masses, gravity and energy](AnyContact.md), every collision direction works. Higher coefficients in a local time variable supply the remaining geometric information.
+
 ## Measurements before the first collision
 
 The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L54) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.

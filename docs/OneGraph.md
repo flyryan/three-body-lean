@@ -10,6 +10,8 @@ The result includes a concrete example where **one collision suffices**. The fir
 
 What if all eight readings agree at one collision? [Two separate escaping systems](AxialThreshold.md) can do that, even with the same gravity and energy. Here the whole graph contains more information than the eight readings.
 
+If the masses, gravity and energy are known, [a single binary collision at any angle](AnyContact.md) suffices. It can occur anywhere in the lifetime. No escape or later collision is required.
+
 ## What the theorem says
 
 Take any positive masses and gravity in three-dimensional Newtonian space. Start at three distinct positions. At an isolated two-body collision use the [specified continuation](Spatial.md). The record is

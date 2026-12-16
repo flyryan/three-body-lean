@@ -142,3 +142,4 @@ public import ThreeBody.SpatialImprintFull
 public import ThreeBody.SpatialScaleObservation
 public import ThreeBody.SpatialRaySharp
 public import ThreeBody.SpatialAliasEnclosure
+public import ThreeBody.SpatialEveryThreshold

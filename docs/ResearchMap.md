@@ -24,6 +24,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [How many derivatives determine all three distances?](SideRecord.md) At fixed masses and gravity, five is the sharp upper bound. An exact test takes positions and velocities as input.
 * [When are the actual motions equivalent?](SameMotion.md) One change of reference frame suffices unless a permanently equilateral triangle turns in opposite directions. In a plane the sharp upper bound on the derivative order is three.
 * [Can we weigh the bodies at the instant of release?](SixReadings.md) At rest, six readings suffice for a triangle of positive area with at least two unequal sides. Known gravity fixes the mass scale.
+* [Can one collision identify the motion in three dimensions?](AnyContact.md) With the masses, gravity and energy known, derivatives through order 16 after a clock change suffice at any angle.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.
 * [When does one size graph determine the whole orbit?](OneGraph.md) For a recurrent colliding pair during escape, arbitrary positive masses are allowed. [Seven local quantities](LateWeights.md) already recover the masses at known gravity from arbitrarily late matches.
 * [Why measure an eighth quantity at a collision?](AxialContact.md) Two different motions with the same unequal masses, energy and first collision time can agree on the first seven.

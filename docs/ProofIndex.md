@@ -82,6 +82,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [The sharp mass-ratio limit](AxialThreshold.md) identifies the largest ratio that covers every mass split. Two escaping motions can give the same eight readings above it. [Audit](AuditAxialThreshold.md)
 
+[One collision at any angle](AnyContact.md) determines the initial conditions and the entire orbit for given masses, gravity and energy. [Audit](AuditAnyContact.md)
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -793,7 +795,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 16132 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 16483 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -887,3 +889,4 @@ These 16132 declarations are grouped by their role in the proofs. The [verificat
 * [Testing two starts and distinguishing a list with one observation](AuditOrbitTest.md)
 * [One collision of unequal partners](AuditAxialContact.md)
 * [The exact limit of the eight-reading test](AuditAxialThreshold.md)
+* [One collision at any angle with known masses and energy](AuditAnyContact.md)
