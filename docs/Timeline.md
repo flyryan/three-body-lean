@@ -200,3 +200,4 @@ I looked for the least detail needed in a size record. [One integer per unit of 
 * [Repeated collisions and exceptional near misses](https://github.com/flyryan/three-body-lean/tree/c3f8c5eade800f575436ca88d1d462a9fa62f8fb)
 * [All seven final motions from the system’s size and a test for late returns](https://github.com/flyryan/three-body-lean/tree/9c28a344feee24f04783dfb46fcebb48a0840998)
 * [Two colliding launches on a velocity sphere and a limit on deciding contact](https://github.com/flyryan/three-body-lean/tree/7de9d777c2a9696759c881ae94232fc5896d42da)
+* [Whole-number readings, energy and the separation of an escaping pair](https://github.com/flyryan/three-body-lean/tree/0a31a5dfb32ea2491cca82d1f299a9b719d67917)

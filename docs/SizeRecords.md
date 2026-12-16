@@ -6,6 +6,10 @@ Imagine a recording with just one number at each instant. Take each body’s dis
 
 How much of the motion does that number reveal? The answer depends on the quality of the record. Even if the observer does not know the masses, the instrument still has to supply the *mass-weighted* quantity. The reconstruction arguments about individual launches below use exact data in known units.
 
+## Comparing two whole graphs
+
+**Lean proof.** At any time when both systems have three distinct positions, compare the value of $`I`$ and its derivatives through order $`N`$. [One finite order works for every pair of launches](FiniteRecord.md). Agreement fixes the entire size graph, every binary collision date and the full interval of existence, even for systems with different masses. The smallest such order is unknown. The question of recovering the individual bodies comes later.
+
 ## The seven types of final motion
 
 If the motion lasts forever and the masses are known, [the growth of this one number](FinalMotion.md) distinguishes all seven long-term outcomes. It can reveal the mass of an escaping body even if the other pair also separates. [Lean checks the full equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). This uses limits of the record and leaves open the detailed history of the triangle.
@@ -35,6 +39,8 @@ The draft builds on [prescribed lineups](LineupSequences.md#could-we-keep-the-st
 **Why it matters for prediction.** Two launches could agree to many decimal places and still give different readings much later. The draft proposes that the number of input digits needed in the worst case grows in proportion to the number of readings, even at a fixed accuracy. A [separate finite version](drafts/inertia_alphabet.md#precision-complexity-and-rational-finite-records) uses rational velocities for a nearby choice of fixed parameters and guarantees the readings only through the requested time.
 
 ## How many derivatives might be enough more generally?
+
+Here the goal is to recover **the state of the system**, a stronger demand than comparing two size records.
 
 **Research drafts.** Start at a time when no two bodies coincide. Include $`I`$ itself and every derivative up to the stated order. An entry of 7 means eight exact numbers, from $`I`$ through its seventh derivative.
 

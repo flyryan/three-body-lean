@@ -312,6 +312,8 @@ For [the seven types of final motion](FinalMotion.md#reproduce-the-proof) run `l
 
 For [one integer at each integer time](SizeSamples.md#check-in-lean), run `lake build ThreeBody.SpaceFlyoutCoulombCadence`. For [the energy and the repeating separation](EnergyRecord.md#check-in-lean), run `lake build ThreeBody.SpaceFlyoutCoulombEchoCases`. This includes [the example with collisions](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60). The separate `--readings` option for [the two completed triangle calculations](../checks/series/observations.py) checks [four additional statements](../Readings.lean).
 
+For the [finite test comparing complete size records](FiniteRecord.md#check-in-lean), run `lake build ThreeBody.SpatialSignalLaunch`. The [audit](AuditFiniteRecord.md) covers the uniform existence theorem. The numerical upper bound is outside Lean.
+
 For [the two colliding velocities](VelocitySphere.md#check-in-lean) and [the limit on deciding contact](FixedData.md#check-in-lean), run `lake build ThreeBody.SpatialShearExplicit`. Check that [the level](../ThreeBody/SpatialShearShell.lean#L42) includes the expansion rate at launch, that the [same level holds at every precision](../ThreeBody/SpatialShearDecode.lean#L64), and that [an exact packet suffices](../ThreeBody/SpatialShearExplicit.lean#L42).
 
 For [final rotation](Spin.md), compare [the physical specification](../ThreeBody/SpaceFlyoutShiftSpecification.lean#L41) with [the two directions of the calculation](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47). The error estimate [extends through collision launches](../ThreeBody/SpaceFlyoutShiftDensity.lean#L33). [Replay the proof or cross-check the output](../checks/wave/README.md) separately.

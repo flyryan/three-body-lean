@@ -10,6 +10,7 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 * **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
 * **One whole number per unit of time.** If the motion continues forever, [a coarse record of how spread out the bodies are](docs/SizeSamples.md) distinguishes [all seven kinds of final motion](docs/FinalMotion.md). The observer needs the masses and gravity. A [more precise record](docs/EnergyRecord.md) can also reveal the energy and the repeating separation of a pair, even when the observer has no list of masses.
+* **A finite test for an entire history.** Compare two launches using one number, the system’s moment of inertia, and its exact derivatives at the start. [A finite list](docs/FiniteRecord.md) tells whether the two size records will ever differ. Matching records have the same binary collision dates and the same time of triple collapse, if one occurs. Lean proves that a uniform list length exists. We don’t know the shortest one.
 * **Four questions from the literature.** [Compare each question with its Lean statement](docs/Questions.md). They concern first alignments, nearly symmetric triangles, the middle body in a lineup and the least action of a straight expansion. The [Euler criterion](docs/Euler.md) has a short proof that works for unequal masses.
 * **Near misses and exact collisions.** In [one family](docs/Collisions.md), two bodies pass closer and closer forever without touching. For a nearby launch, we can [identify the 19,640th pass as the closest for all time](docs/Precision.md). A tiny change in velocity can instead produce an exact collision.
 * **Exactly two launches collide.** Fix the positions, energy, momenta and initial expansion rate in [one example](docs/VelocitySphere.md). The allowed velocities form a sphere. At its two poles, collisions repeat forever. At every other point, all three bodies miss each other forever. Even when all the velocities are rational, [how we supply them to a computer matters](docs/FixedData.md).
@@ -75,7 +76,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 14680 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 14783 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -88,6 +89,8 @@ The [proof index](docs/ProofIndex.md) links all 14680 audited Lean declarations 
 3. **What happens after all three meet?** Newton’s point-mass equations become singular. The [six-directions argument](docs/PeriodicMotion.md#three-related-claims) suggests six outgoing motions can fit the same incoming collapse, even at exactly zero angular momentum. Choosing a continuation would require more physics.
 
 [One whole number per unit of time](docs/SizeSamples.md) distinguishes [all seven types of final motion](docs/FinalMotion.md) if we know the masses and gravity and the motion lasts forever. The test uses limits of an infinite record. We still need a way to certify which limit will occur from a finite observation.
+
+[Exact derivatives at launch](docs/FiniteRecord.md) let us compare two complete size records with a finite test. Predicting what happens to one system is harder. The comparison gives no practical way to compute the first collision date or determine the final outcome.
 
 We can [recognize escape with a bounded pair](docs/Bounded.md), [classify the repeating motion the pair approaches](docs/Radial.md) and [tell whether collisions continue forever](docs/Recurrence.md). A search that has found nothing so far leaves open whether the departing body will return. Even a proof of finitely many collisions can leave open whether there is **one**. We can [answer that question for a whole sphere of velocities](docs/VelocitySphere.md). It remains open for arbitrary explicit fractions. When a program supplies increasingly precise approximations, [a general decision method is impossible](docs/FixedData.md), even for rational velocities.
 
@@ -461,7 +464,7 @@ For a gap of $`10^{-24}`$ times the initial distance, [a program run](docs/Spin.
 </details>
 
 <details>
-<summary><strong>Collision risk, repeated encounters and final motion · Questions 34–48</strong></summary>
+<summary><strong>Collision risk, repeated encounters and final motion · Questions 34–49</strong></summary>
 
 ### 34. How often does the pair get very close?
 
@@ -537,6 +540,10 @@ Suppose we know the masses and gravity, and the solution lasts forever. [The mom
 
 [Sometimes](docs/EnergyRecord.md). Suppose the true inertia grows beyond every bound and stays there. Compare consecutive changes over two time intervals whose lengths differ by a factor of √2. If either comparison keeps varying without approaching a finite limit, exactly one energy fits. This takes continuous observations at arbitrarily late times. Lean checks it for [two right triangles](Readings.lean) and [a motion with repeated collisions](ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60).
 
+### 49. Can two size records agree at first and then split at a collision?
+
+[No](docs/FiniteRecord.md). If they agree on any open time interval, they agree throughout their lifetimes, including through binary collisions. In fact, the starting value and enough exact derivatives already settle this comparison. The same finite number of derivatives works for every pair of launches from distinct positions, even if the masses differ.
+
 </details>
 
 ## How to check the proofs
@@ -549,7 +556,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **3061 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **14680 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **3090 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **14783 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -921,6 +928,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 
 Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can-one-measurement-reveal). Each derivative measures how quickly the previous measurement is changing.
 
+* **Lean checked.** One [finite list of derivatives](ThreeBody/SpatialSignalLaunch.lean#L28) of the moment of inertia determines [the entire size record, the maximal time interval and all binary collision dates](ThreeBody/SpatialSignalOutcomes.lean#L25). It works for every ordinary launch. [The proof and an independent upper estimate](docs/FiniteRecord.md) explain the limits of this result.
 * **Lean checked.** [Seven types of final motion](docs/FinalMotion.md) can be distinguished using [the long-term behavior of this number](ThreeBody/SpaceFlyoutCoulombReadout.lean#L105), with no velocity, energy or time derivative supplied. The proof includes motions through binary collisions.
 * **Lean checked.** The same outcomes follow from [integer readings](ThreeBody/SpaceFlyoutCoulombCadence.lean#L78) or [bounded time errors and specified measurement errors](docs/SizeSamples.md#what-survives-errors). The tests use infinitely many readings.
 * **Lean checked.** With enough variation, [two differences of the size record](docs/EnergyRecord.md) recover the [conserved energy](ThreeBody/SpaceFlyoutCoulombScalarRead.lean#L91). For a linearly escaping body and a bounded pair whose separation keeps varying, they also give the [periodic separation multiplied by a mass factor](ThreeBody/SpaceFlyoutCoulombRecoveredWave.lean#L88).
@@ -934,7 +942,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Draft.** For bodies that stay on a line but change their spacing ratios, the proposed derivative bounds are seven while the shape is changing and twelve even at a turning point, given masses and energy.
 * **Draft.** If the starting triangle, masses and energy are known and angular momentum is zero, order seven would generally recover the velocities. One unequal-mass test requires order six.
 * **Draft.** At an isolated binary collision, a fractional power in the size record would identify the colliding pair up to equal masses. Higher terms can encode the incoming direction.
-* **Draft.** Other work bounds how many derivatives suffice to compare exact size histories, covers possible states when masses are unknown, and studies the effects of noise and near symmetry.
+* **Draft.** [Numerical bounds](docs/drafts/finite_observation_order.md) on the order needed to compare exact histories for fixed masses require further review. Other drafts study unknown masses, noise and near symmetry.
 
 [Size records and their limits](docs/SizeRecords.md)
 
@@ -999,6 +1007,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 
 * **Permanent escape.** Can independent reviewers [rebuild the 410-step example](docs/RightTriangle.md#reproduction), check [the comparison with Lemma 6](docs/Escape.md#comparison-with-lemma-6) and [reproduce Burrau’s full proof](docs/Kernel.md#reproduction)? Does the [planar theorem](BurrauKernel.lean#L163) capture the physical question?
 * **Final motion from size alone.** How much of [the test using only the moment of inertia](docs/FinalMotion.md#how-to-read-the-coefficients) follows directly from earlier asymptotic expansions? The key comparison includes motions through binary collisions and identification of the isolated mass.
+* **A finite comparison.** Can anyone improve the [order bound](docs/FiniteRecord.md#an-explicit-upper-bound-outside-lean) or point to an earlier argument that includes every binary collision and both ends of the time interval?
 * **The motion of a hidden pair.** Are there earlier results that recover [the energy and limiting separation including phase](docs/EnergyRecord.md) with unknown masses and an arbitrary offset and linear drift?
 * **Infinitely many collisions.** Is there an earlier proof of [the necessity of the symmetries Lévy listed](docs/LongRange.md#what-lévy-suggested)? The [last distance estimate for unequal masses](ThreeBody/SpaceFlyoutCoulombEighth.lean#L45) and [exact symmetry from limiting data](ThreeBody/SpaceFlyoutCoulombRigidity.lean#L53) are the two steps I’d most like checked.
 * **Ruling out even one collision.** Is a [uniform bound on the change in the pair’s angular momentum](ThreeBody/SpatialShearAvoidance.lean#L50) proportional to its starting value known for [this full set of velocities](docs/VelocitySphere.md)?

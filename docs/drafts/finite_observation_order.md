@@ -2,7 +2,7 @@
 
 [Subject index](README.md#background-for-the-size-calculations) · [Reader’s guide](../SizeRecords.md) · [Lean coverage](../ProofIndex.md)
 
-**Research draft.** The full argument has not been verified in Lean.
+**Research draft.** The [Lean theorem](../FiniteRecord.md) establishes the existence of a uniform finite order, even across binary collisions. The smaller numerical bounds and regularity conditions below require separate review.
 
 Fix positive masses and gravity. Write $`h_j=I^{(j)}`$, with the time
 origin at the two initial states being compared. The states may have

@@ -4,7 +4,7 @@
 
 Imagine a camera that takes one picture every second. It throws away the picture and saves one number for how spread out the bodies are, rounded down to a whole number. **The infinite list still distinguishes all seven kinds of final motion.** Any finite number of entries can be wrong, by any amount.
 
-This is a statement about what the entire record determines. It gives no deadline after which a finite list of readings must settle the answer.
+This is a statement about what the entire record determines. It gives no deadline after which a finite list of readings must settle the answer. Comparing [exact derivatives at a single instant](FiniteRecord.md) is a different test.
 
 ## What to measure
 

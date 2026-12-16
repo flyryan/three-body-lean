@@ -61,6 +61,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Whole-number readings](SizeSamples.md) and [energy and separation from two intervals](EnergyRecord.md) share an [audit](AuditSizeSamples.md). See the [rounding theorem](../ThreeBody/SpaceFlyoutCoulombCadence.lean#L78), the [energy criterion](../ThreeBody/SpaceFlyoutCoulombScalarRead.lean#L91) and the [recurrent collision example](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60).
 
+[One finite list of derivatives](FiniteRecord.md) determines the whole size record and all collision dates. Inspect [the theorem at launch](../ThreeBody/SpatialSignalLaunch.lean#L28), [its version in terms of starting data](../ThreeBody/SpatialSignalLaunch.lean#L43), [the conclusions](../ThreeBody/SpatialSignalOutcomes.lean#L25) and [the audit](AuditFiniteRecord.md).
+
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
 
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
@@ -770,7 +772,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 14680 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 14783 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -853,3 +855,4 @@ These 14680 declarations are grouped by their role in the proofs. The [verificat
 * [What can the size of the system tell us?](AuditFinalMotion.md)
 * [Which velocities collide at fixed energy and momenta?](AuditVelocitySphere.md)
 * [What can partial readings of the system’s size reveal?](AuditSizeSamples.md)
+* [How much does the size at launch determine?](AuditFiniteRecord.md)
