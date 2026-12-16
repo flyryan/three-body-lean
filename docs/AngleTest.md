@@ -18,7 +18,7 @@ Let $`I(t)`$ be the moment of inertia about the center of mass. At a binary coll
 | $`\cos^2\theta`$ is changing and is below $`1/3`$ | [Order 17 gives one orbit](../ThreeBody/SpatialSweepTest.lean#L73). |
 | $`\cos^2\theta`$ has zero derivative | [Order 17 leaves the order-16 list unchanged](../ThreeBody/SpatialSweepTest.lean#L62). The list may already have a single entry. |
 
-These are sufficient orders. The [exact criterion](../ThreeBody/SpatialSweepTest.lean#L80) concerns the change from 16 to 17. If a tie really survives through 16 and breaks at 17, the second row must apply.
+[Both orders are sharp for their respective ranges](SharpAngles.md). If two different orbits fit through 16 and the [next derivative separates them](../ThreeBody/SpatialSweepTest.lean#L80), the second row must apply.
 
 A change in the overall size and a change in this angle are different measurements. For example, the third body can move across the line of sight while the graph of $`I(t)`$ has [zero slope](#an-example-with-a-flat-size-graph). Conversely, the third body can move directly away while keeping the angle fixed. With [zero angular momentum](../ThreeBody/SpatialSweepDecision.lean#L78), every order-16 tie survives. There are [exactly two escaping orbits](../ThreeBody/SpatialSweepTwins.lean#L65) giving one particular order-17 record, even if no conserved quantities are supplied.
 

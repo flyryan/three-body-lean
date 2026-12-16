@@ -189,6 +189,8 @@ The next question was whether one more derivative would tell the two apart. We f
 
 We then found [two sets of masses](CollisionData.md) with the same energy and angular momentum that give the same size record through order 19. The first difference shows up at 20. We also worked out how to test whether a proposed record through that order comes from a real collision.
 
+We found [a family of collisions](SharpAngles.md#why-order-16-can-miss-a-difference) for which order 16 leaves two orbits and 17 gives one. When the two colliding bodies have equal mass, the size record also tells us the energy at a [sharp order that depends on the third mass](SharpAngles.md#when-the-colliding-bodies-have-equal-mass).
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -244,3 +246,4 @@ We then found [two sets of masses](CollisionData.md) with the same energy and an
 * [The sharp orders at fixed masses and on the axis](https://github.com/flyryan/three-body-lean/tree/d2204991cc5591624448f3b296ad3b55841ed99b)
 * [Counting the possible orbits at one collision](https://github.com/flyryan/three-body-lean/tree/8d85c10c97ec3488b8f3a16c693bedeb90cea266)
 * [The six-coefficient angle test](https://github.com/flyryan/three-body-lean/tree/0ff820772395e26cea5c9eea4271d4508a66d0f3)
+* [Collision data and two histories through order 19](https://github.com/flyryan/three-body-lean/tree/f9ca9f76bde29e5526d0bc82f38122778c6c5207)

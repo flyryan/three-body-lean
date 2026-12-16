@@ -147,3 +147,4 @@ public import ThreeBody.SpatialFourthUniversal
 public import ThreeBody.SpatialDoubleWitness
 public import ThreeBody.SpatialSweepTest
 public import ThreeBody.SpatialLiftCount
+public import ThreeBody.SpatialSplitEqual

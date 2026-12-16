@@ -21,7 +21,7 @@ The bounds apply to spatial Newtonian motion, at every collision angle, with no 
 
 Every bound of two in the table is attained. Whether four is necessary is open here. When the slope is nonzero and the observed collision passes an [energy sign test](../ThreeBody/SpatialDoubleFree.lean#L41), [two suffice](../ThreeBody/SpatialDoubleFree.lean#L58) with no extra measurement. That bound is also attained.
 
-When two orbits have the same energy and angular momentum magnitude, [this six-coefficient test](AngleTest.md) tells us whether the next derivative separates them. [A second example](CollisionData.md) has exactly two orbits through 19 and one for each order-20 record.
+When two orbits have the same energy and angular momentum magnitude, [this six-coefficient test](AngleTest.md) tells us whether the next derivative separates them. [A second example](CollisionData.md) has exactly two orbits through 19 and one for each order-20 record. [In a family with zero limiting internal energy](SharpAngles.md#why-order-16-can-miss-a-difference) the size record alone leaves exactly two orbits at 16 and one at 17.
 
 We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a regular start, including its initial positions, velocities, lifetime and later binary collisions. A change of labels, a rotation or reflection, a translation or a uniform change of velocity gives the same explanation. If gravity is unknown there is [one freedom to change scale](OneGraph.md). Fixing gravity removes it.
 

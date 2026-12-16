@@ -75,9 +75,9 @@ The record cannot locate the center of mass or detect a common velocity, a rotat
 
 For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infinite-list), a single exact reading distinguishes all distinct size histories outside a countable set of times, whenever both candidates are alive.
 
-**Lean checked.** With masses, gravity and total energy known, [order 16 suffices](AnyContact.md) at every binary collision and [15 can fail](SharpOrders.md#when-the-masses-are-known). There are also results [without known masses](SharpOrders.md#two-ranges-of-angles) under extra conditions. At every angle with only energy and angular momentum supplied, [order 16 gives at most two possible orbits](TwoOrbits.md). At nonzero slope with neither supplied, the bound is four.
+**Lean checked.** With masses, gravity and total energy known, [order 16 suffices](AnyContact.md) at every binary collision and [15 can fail](SharpOrders.md#when-the-masses-are-known). There are also results [without known masses](SharpOrders.md#two-ranges-of-angles) under extra conditions. At every angle with only energy and angular momentum supplied, [order 16 gives at most two possible orbits](TwoOrbits.md). At nonzero slope with neither supplied, the bound is four. If the colliding bodies have equal mass, [energy need not be supplied](SharpAngles.md#when-the-colliding-bodies-have-equal-mass).
 
-For two orbits matching through 16 with the same energy and angular momentum magnitude, [a test from six coefficients](AngleTest.md) tells us whether order 17 separates them.
+For two orbits matching through 16 with the same energy and angular momentum magnitude, [a test from six coefficients](AngleTest.md) tells us whether order 17 separates them. The [least uniform order is 17](SharpAngles.md) when the squared cosine is changing.
 
 [Lean also checks exactly which records are possible](CollisionData.md) through order 20. One example with **different** mass triples has two global motions matching through 19 with the same energy and angular momentum vector. At order 20 each is unique. The calculation for **fixed** masses below concerns different data.
 

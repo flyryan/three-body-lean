@@ -64,7 +64,7 @@ If we know the masses and gravity and record each pair’s distance separately, 
 
 [The planar bound is three](SameMotion.md#why-the-plane-is-different). In space, even the distances and their first two derivatives leave at most two possibilities up to a single fixed change of frame.
 
-If the masses, gravity and energy are known, [one binary collision](AnyContact.md) can reveal the entire orbit at any angle. How accurately can one estimate the required derivatives from noisy observations? Near the [unknown-mass cutoff](SharpOrders.md#check-the-proofs), how does the required precision depend on the mass ratios?
+If the masses, gravity and energy are known, [one binary collision](AnyContact.md) can reveal the entire orbit at any angle. How accurately can one estimate the required derivatives from noisy observations? Near the [unknown-mass cutoff](SharpOrders.md#check-the-proofs), how does the required precision depend on the mass ratios? When the colliding pair have equal mass, [the size graph also supplies the energy](SharpAngles.md#when-the-colliding-bodies-have-equal-mass). Can that conclusion be extended to unequal partners?
 
 With unknown masses and the two conserved quantities given, [order 16 can leave two orbits](TwoOrbits.md). [Order 17 separates a tie exactly when the squared cosine is changing](AngleTest.md). An [example with equal energy and angular momentum](CollisionData.md) shows that any universal order must be at least 20. Does some finite order always work? How many orbits fit if we have only the graph?
 

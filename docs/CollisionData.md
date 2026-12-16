@@ -36,7 +36,7 @@ Write $`\Delta I=I_1-I_2`$. In physical time, on either side of the collision,
 
 where [Lean bounds the coefficient](../ThreeBody/SpaceFlyoutCoulombImpactTiltAgreement.lean#L42) by $`0.00034263<c<0.00034264`$. The same strict bounds hold for the ratio [sufficiently close to the collision](../ThreeBody/SpaceFlyoutCoulombImpactTiltLimit.lean#L75). Getting ten times closer makes the leading difference about 4.6 million times smaller.
 
-**Any universal order for recovering the orbit under these assumptions must be at least 20.** This example leaves open whether 20 always suffices. The [separate calculation for known masses](SizeRecords.md#when-two-bodies-meet) addresses a different question.
+**Any universal order for recovering the orbit under these assumptions must be at least 20.** This example leaves open whether 20 always suffices. The [separate calculation for known masses](SizeRecords.md#when-two-bodies-meet) addresses a different question. For [collisions where the squared cosine is changing](SharpAngles.md), the least order is 17.
 
 ## A test for any record through order 20
 

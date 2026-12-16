@@ -29,6 +29,8 @@ Compare the value and the [derivatives through order 16](../ThreeBody/SpaceFlyou
 
 All four rows use the same known masses, gravitational constant and total energy. Here energy is measured in the center-of-mass frame. The last two rows allow the observations to lie far from the collision. The limit date of accumulating samples must be inside the lifetimes of both motions.
 
+If the colliding bodies have equal mass, the [size record through 16 suffices by itself at fixed masses and gravity](SharpAngles.md#when-the-colliding-bodies-have-equal-mass). Energy can be recovered by order 14.
+
 ## What a match guarantees
 
 Both systems consist of three positive point masses in space. They start at three distinct positions. We use Newtonian gravity and the [regularized continuation](Spatial.md) at isolated two-body collisions. Each motion extends for its maximal lifetime.

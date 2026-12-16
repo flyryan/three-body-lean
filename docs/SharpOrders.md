@@ -28,6 +28,8 @@ Each result concerns a single collision and an exact local record. In practice a
 
 For any fixed masses, gravity and centered total energy, [16 is the least order that works at every angle](../ThreeBody/SpatialFourthUniversal.lean#L51). A match through that order fixes the complete [motion and starting data](AnyContact.md#what-to-measure) up to a change of frame and exchanges of equal masses. The colliding pair can be unknown.
 
+If the two colliding masses are equal, [the same order is sharp without supplying the energy](SharpAngles.md#when-the-colliding-bodies-have-equal-mass). In that case we can already recover energy at 12 or 14.
+
 The proof that 15 can fail starts with [two actual launches](../ThreeBody/SpaceFlyoutCoulombImpactSharpOrders.lean#L103) from distinct positions. For every sufficiently small positive time chosen for their first collision, the two systems agree through order 15. At order 16 the coefficients differ. Their size graphs differ at every sufficiently close time on either side of the collision.
 
 Which collisions can hide the difference that long? At contact let $`Y`$ point from the pair’s center of mass to the third body, let $`V`$ be the velocity of that vector, and let $`d`$ be the limiting unit vector from one partner to the other. Write $`z=(Y\cdot d)/\lVert Y\rVert`$. The [classification](../ThreeBody/SpaceFlyoutCoulombImpactSharpCriterion.lean#L56) leaves two possibilities.
@@ -72,7 +74,7 @@ The [theorem](../ThreeBody/SpatialFourthOrbit.lean#L54) applies under any one of
 
 Within those ranges, [14 suffices](../ThreeBody/SpatialFourthResolution.lean#L38) unless the approach is exactly perpendicular to $`Y`$. In that case 14 still suffices when $`V`$ is parallel to $`Y`$ or zero. Otherwise 15 works for unequal partners and 16 for equal partners.
 
-When the angle lies between the two ranges, [different masses can agree through 19](CollisionData.md). With energy and angular momentum magnitude known, [at most two orbits fit](TwoOrbits.md#how-many-orbits-fit) at order 16 at any angle. When the squared cosine is changing, [order 17 identifies the whole orbit](AngleTest.md) and in part of that range order 15 suffices.
+When the angle lies between the two ranges, [different masses can agree through 19](CollisionData.md). With energy and angular momentum magnitude known, [at most two orbits fit](TwoOrbits.md#how-many-orbits-fit) at order 16 at any angle. When the squared cosine is changing, [order 17 identifies the whole orbit](AngleTest.md) and in part of that range order 15 suffices. [These last two bounds are sharp](SharpAngles.md) for the corresponding ranges of squared cosine.
 
 ## Check the proofs
 
