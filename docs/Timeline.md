@@ -183,6 +183,8 @@ With the masses and energy given, I could ask a different question. What if the 
 
 I wanted to know whether we really needed that much detail. We found [two launches that agree through order 15 and differ at 16](SharpOrders.md#when-the-masses-are-known) for any choice of masses and energy. Returning to unknown masses, the [cutoff for eight readings](SharpOrders.md#when-the-masses-are-unknown) turned out to tell us when we needed to look one order beyond 13.
 
+I then asked what happens when none of the masses are known. At order 16 with energy and angular momentum given, we could [narrow the possibilities to two](TwoOrbits.md) at every angle. We also found a pair of genuinely different systems that reach this limit. Both have a third body that gets away.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -235,3 +237,4 @@ I wanted to know whether we really needed that much detail. We found [two launch
 * [One collision of unequal partners and the ambiguity of seven readings](https://github.com/flyryan/three-body-lean/tree/2b60a3fe1e80b5cc26ed644b56470425ce33bcb5)
 * [The exact mass-ratio limit for eight readings](https://github.com/flyryan/three-body-lean/tree/29dace10f4d1b009164da8a5c3febd386e445353)
 * [One collision at any angle with masses and energy given](https://github.com/flyryan/three-body-lean/tree/37509690d0e1ad689aa19f4e5ddcd5f257de3e9b)
+* [The sharp orders at fixed masses and on the axis](https://github.com/flyryan/three-body-lean/tree/d2204991cc5591624448f3b296ad3b55841ed99b)

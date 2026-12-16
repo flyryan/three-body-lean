@@ -75,7 +75,7 @@ The record cannot locate the center of mass or detect a common velocity, a rotat
 
 For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infinite-list), a single exact reading distinguishes all distinct size histories outside a countable set of times, whenever both candidates are alive.
 
-**Lean checked.** With masses, gravity and total energy known, [order 16 suffices](AnyContact.md) at every binary collision and [15 can fail](SharpOrders.md#when-the-masses-are-known). There are also results [without known masses](SharpOrders.md#two-ranges-of-angles) under extra conditions.
+**Lean checked.** With masses, gravity and total energy known, [order 16 suffices](AnyContact.md) at every binary collision and [15 can fail](SharpOrders.md#when-the-masses-are-known). There are also results [without known masses](SharpOrders.md#two-ranges-of-angles) under extra conditions. At every angle with only energy and angular momentum supplied, [order 16 gives at most two possible orbits](TwoOrbits.md). At nonzero slope with neither supplied, the bound is four.
 
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 

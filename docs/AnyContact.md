@@ -58,6 +58,8 @@ The [higher-order comparison](../ThreeBody/SpaceFlyoutCoulombImpactJetTwin.lean#
 
 ## If the masses are unknown
 
+At order 16, [energy and angular momentum alone leave at most two orbits](TwoOrbits.md#how-many-orbits-fit), regardless of the collision angle. [Two escaping systems](TwoOrbits.md#two-escaping-systems) show why uniqueness fails in general.
+
 The [nine readings and the cubic-clock derivatives through order 13](../ThreeBody/SpatialEveryThirteen.lean#L58) contain equivalent information at a binary contact. This equivalence even allows different masses, energies, gravitational constants and observation dates.
 
 There is an important limitation. When both motions have zero angular momentum and the same energy, [a match on the first eight readings forces the ninth to agree](../ThreeBody/SpatialEveryConservation.lean#L58). At contact the outside velocity is radial. If $`D=I'/2`$ and $`T`$ is the measured tidal term, its rate is already fixed by $`-3DT/I`$.

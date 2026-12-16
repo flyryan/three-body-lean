@@ -111,4 +111,4 @@ After [installing the numerical dependencies](../checks/README.md), run `python3
 
 The [same cutoff](../ThreeBody/SpatialEveryThreshold.lean#L77) applies if the observer uses all derivatives through order 13 of $`I(\tau+u^3)`$. No uncertainty bound for noisy readings or general collision prediction from arbitrary starting data follows.
 
-Using one more order settles the question at every mass ratio. The [exact least order](SharpOrders.md#when-the-masses-are-unknown) for a guarantee at all splits is 12 up to and including the threshold and 14 above it.
+Using one more order settles the question at every mass ratio. The [exact least order](SharpOrders.md#when-the-masses-are-unknown) for a guarantee at all splits is 12 up to and including the threshold and 14 above it. Outside the axial class, [two systems can still agree at order 16](TwoOrbits.md#two-escaping-systems).

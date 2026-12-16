@@ -57,7 +57,7 @@ At the shared collision the partners approach in opposite orders. The first seve
 
 This is a lower bound for this particular sequence of readings. It leaves open whether a different choice of seven quantities would work. When the masses, gravity and energy are given, [one collision at any angle](AnyContact.md) suffices with enough higher derivatives.
 
-When the readings are taken in [increasing order on the cubic clock](SharpOrders.md#what-an-order-means), Lean gives a complete answer for this class of collisions. [Order 12 or 14](SharpOrders.md#when-the-masses-are-unknown) suffices, depending on the range of masses.
+When the readings are taken in [increasing order on the cubic clock](SharpOrders.md#what-an-order-means), Lean gives a complete answer for this class of collisions. [Order 12 or 14](SharpOrders.md#when-the-masses-are-unknown) suffices, depending on the range of masses. The [all-angle count](TwoOrbits.md) allows up to two orbits with energy and angular momentum supplied.
 
 How do we know both motions exist? The [realization theorem](../ThreeBody/SpatialRayRealization.lean#L54) permits any positive masses and gravity, any energy, any nonzero displacement of A from the collision, any relative velocity of A and any unit direction for the colliding edge. It places that contact a short time after a regular launch, with no earlier encounters. The paired examples choose the two opposite directions and [verify the escape inequalities](../ThreeBody/SpatialRayEscape.lean) at contact.
 

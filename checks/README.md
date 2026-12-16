@@ -420,6 +420,8 @@ Run `python3 -B checks/research/impact_jets.py` and `python3 -B checks/research/
 
 Run `python3 -B checks/research/impact_orders.py` with `python-flint==0.9.0` for the [sharp observation orders](../docs/SharpOrders.md#check-the-proofs). It tests 54 rational series and 21 pairs of different mass triples, including a ratio within one quadrillionth of the threshold. The algebraic examples use 640-bit intervals.
 
+For [two escaping orbits with different mass triples](../docs/TwoOrbits.md#review-the-result), run `python3 -B checks/research/impact_twins.py` with `python-flint==0.9.0`. It refines the parameter bracket, checks the arithmetic of the escape conditions and resolves a difference at degree 18. Run `python3 -B checks/research/impact_masses.py` for 38 further series with exact algebraic coefficients. The equality and orbit count at degree 16 are in Lean.
+
 For the [rational orbit comparison](../docs/OrbitTest.md#run-the-examples), build `ThreeBody.SpatialScaleObservation`. The examples evaluate five expressions. The [theorem audit](../docs/AuditOrbitTest.md) covers correctness, finite observation lists and a counterexample to unrestricted recovery.
 
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.

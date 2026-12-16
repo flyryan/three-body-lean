@@ -72,7 +72,7 @@ The [theorem](../ThreeBody/SpatialFourthOrbit.lean#L54) applies under any one of
 
 Within those ranges, [14 suffices](../ThreeBody/SpatialFourthResolution.lean#L38) unless the approach is exactly perpendicular to $`Y`$. In that case 14 still suffices when $`V`$ is parallel to $`Y`$ or zero. Otherwise 15 works for unequal partners and 16 for equal partners.
 
-The restriction on the angle is sufficient. The proof gives no general conclusion for unknown masses in the middle range. Nor does this inverse problem decide which starting conditions will lead to a collision.
+When the angle lies between the two ranges, [different masses can still agree through 16](TwoOrbits.md#two-escaping-systems). With energy and angular momentum magnitude known, [at most two orbits fit](TwoOrbits.md#how-many-orbits-fit) at any angle. This inverse problem leaves open which starting conditions will lead to a collision.
 
 ## Check the proofs
 

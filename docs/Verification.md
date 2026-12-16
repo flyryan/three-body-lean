@@ -326,6 +326,8 @@ For [one collision at any angle](AnyContact.md#check-in-lean), build `ThreeBody.
 
 For [the optimal observation orders](SharpOrders.md#check-the-proofs), build `ThreeBody.SpatialFourthUniversal`. Inspect `fixed_iff`, `Fork.sixteen_sharp`, `Ambiguous.minimum` and `FourthBand.orbit`. The [independent series check](../checks/research/impact_orders.py) compares orders 12, 13 and 14.
 
+For [the count of possible orbits](TwoOrbits.md#review-the-result), build `ThreeBody.SpatialDoubleWitness`. Check `Double.Trial.two`, `Double.Trial.four_free` and `Magic.sharp_free`. The two scripts compare higher coefficients independently.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

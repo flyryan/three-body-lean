@@ -12,6 +12,8 @@ What if all eight readings agree at one collision? [Two separate escaping system
 
 If the masses, gravity and energy are known, [a single binary collision at any angle](AnyContact.md) suffices. It can occur anywhere in the lifetime. No escape or later collision is required. See the [sharp orders for one collision](SharpOrders.md), including two ranges of angles where the masses can also be recovered.
 
+Different size histories can agree through [order 16 at a single collision](TwoOrbits.md) when the masses are unknown. The distinction between a local list of coefficients and the whole graph matters here.
+
 ## What the theorem says
 
 Take any positive masses and gravity in three-dimensional Newtonian space. Start at three distinct positions. At an isolated two-body collision use the [specified continuation](Spatial.md). The record is
