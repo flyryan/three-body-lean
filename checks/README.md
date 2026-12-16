@@ -1083,6 +1083,17 @@ python3 -B checks/research/impact_three.py
 
 [The script](research/impact_three.py) uses the standard library and the adjacent [interval](research/impact_root.py) and [certificate](research/impact_certificates.py) routines. Each box has 15 coordinates. The printed differences at order 18 are rounded for display. Lean checks the bounds with integers. The proof of the two and three reading minimums uses explicit ordinary launches and requires no numerical certificate.
 
+## Five motions and a pair with fixed masses
+
+Rebuild the three proposals for [motions with matching size measurements](../docs/MoreOrbits.md) from the repository root with Python 3.12.
+
+```sh
+python3 -B checks/research/impact_clusters.py
+python3 -B checks/research/impact_known.py
+```
+
+[The first script](research/impact_clusters.py) checks groups of three and five with varying masses. [The second](research/impact_known.py) checks a pair with identical masses. Both compare their generated Lean source byte for byte. Printed decimals are for orientation. The [formal proofs](../docs/MoreOrbits.md#check-the-proofs) independently check every integer bound and include deliberately corrupted proposals.
+
 ## Negative energy
 
 Run `python checks/run.py collapse`.

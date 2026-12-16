@@ -201,6 +201,8 @@ We found [three orbits sharing one collision record](ThreeChoices.md#three-orbit
 
 I wanted to know whether there was any limit on the possible motions if all we had was the size graph near one collision. [Order 15 can leave infinitely many](FiniteOrbits.md). Order 16 always leaves at most 120. Once we have those coefficients exactly, a single nearby measurement can settle the whole size history if it is accurate enough.
 
+I was curious how many of those 120 possibilities could actually occur together. [We found five that match through order 17 and three through order 19](MoreOrbits.md). We also found a pair that agrees through 19 even with exactly the same three masses.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -262,3 +264,4 @@ I wanted to know whether there was any limit on the possible motions if all we h
 * [Two mass triples agreeing through order 23 and the measurement limit](https://github.com/flyryan/three-body-lean/tree/9cad107fe0596f85f1d869ae3f563ac0dfe7924e)
 * [Opposite energy signs through order 25 and the general measurement limit](https://github.com/flyryan/three-body-lean/tree/a53e24e726a8c173f244f8141ed3210d0ccd15fe)
 * [Optimal sampling and three alternatives at a collision](https://github.com/flyryan/three-body-lean/tree/5e9cc7fbf7f139feb160b43a38c3b206a1e9879d)
+* [From a continuum to at most 120 orbits at one collision](https://github.com/flyryan/three-body-lean/tree/1e4c77b124abd9037e710a78563ca38c9f711820)

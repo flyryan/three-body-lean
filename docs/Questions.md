@@ -70,7 +70,7 @@ If the masses, gravity and energy are known, [one binary collision](AnyContact.m
 
 With unknown masses and the two conserved quantities given, [order 16 can leave two orbits](TwoOrbits.md). [Order 17 separates a tie exactly when the squared cosine is changing](AngleTest.md). [Two examples with equal energy and angular momentum](LongMatch.md) require order 24. Without those extra measurements, [even opposite signs of energy can give the same graph through order 25](HiddenEnergy.md).
 
-With only the size graph at a binary collision, [order 16 leaves at most 120 orbits](FiniteOrbits.md) and order 15 can leave a continuum. How many of the 120 can occur together? Does some finite order always identify a single orbit? How accurate must [one additional reading](FiniteOrbits.md#one-more-size-reading) be to recover the entire graph?
+With only the size graph at a binary collision, [order 16 leaves at most 120 orbits](FiniteOrbits.md) and order 15 can leave a continuum. [Five can agree through order 17 and three through order 19](MoreOrbits.md). What is the largest possible count at each order? Does some finite order always identify a single orbit when the masses are unknown? How accurate must [one additional reading](FiniteOrbits.md#one-more-size-reading) be to recover the entire graph?
 
 With just the energy or the angular momentum supplied, [three alternatives can survive through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record). Can four? Given a finite list of possible motions and an instrument error bound, [two dates suffice for all decisions on short intervals](ThreeChoices.md). How can we compute a safe interval length?
 

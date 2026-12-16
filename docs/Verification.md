@@ -344,6 +344,8 @@ For [three orbits from one collision record and optimal sampling](ThreeChoices.m
 
 For [the first order that gives a finite list of orbits](FiniteOrbits.md#check-the-proofs), build `ThreeBody.SpatialShortSparse`. Check `Counts.finite_orbits`, `Continuum.least_order`, `Resolve.noisy` and `Resolve.optimal` in `Impact.ContactSeries.Lift`.
 
+For [the five, three and two orbit examples](MoreOrbits.md#check-the-proofs), build `ThreeBody.SpatialTrialsWorst`. Check `Batch.five_records`, `Batch.three_records`, `Known.exactly_twenty` and `Lift.Trials.worst`. The [Python scripts](../checks/README.md#five-motions-and-a-pair-with-fixed-masses) regenerate the certificates.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

@@ -29,6 +29,8 @@ We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a reg
 
 [Order 16 is the first order](FiniteOrbits.md#infinitely-many-motions-through-order-15) at which the list is always finite. One more sufficiently accurate reading [determines the entire size graph](FiniteOrbits.md#one-more-size-reading).
 
+With neither conserved quantity supplied, [five orbits can fit through order 17](MoreOrbits.md#five-motions-one-record). If we know all three masses and gravity instead, [two can fit through order 19](MoreOrbits.md#two-motions-with-the-same-three-masses).
+
 The count concerns exact collision data. We still lack a practical algorithm for finding all the candidates. For a given finite list of predictions, [the sampling theorem](ThreeChoices.md) describes how much information can survive measurement error.
 
 ## Two escaping systems

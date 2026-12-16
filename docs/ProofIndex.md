@@ -104,6 +104,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [From a continuum to at most 120 orbits](FiniteOrbits.md). Check the [root count](../ThreeBody/SpatialTurningSixty.lean#L50), [flight theorem](../ThreeBody/SpatialTurningOrbits.lean#L87), [order-15 family](../ThreeBody/SpatialInfiniteCrowd.lean#L57), [sharp order](../ThreeBody/SpatialInfiniteLeast.lean#L71) and [precision for one more reading](../ThreeBody/SpatialShortThreshold.lean#L80).
 
+[How many motions fit one record?](MoreOrbits.md) Inspect [five through 17](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterBatchSeventeen.lean#L51), [three through 19](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterBatchNineteen.lean#L51), [bounds on the maximum](../ThreeBody/SpatialTrialsWorst.lean#L59), the [two-orbit bound with masses known](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54) and the [tie through 19](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L71).
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -815,7 +817,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 18221 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 18409 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -920,3 +922,4 @@ These 18221 declarations are grouped by their role in the proofs. The [verificat
 * [The sign of the energy can stay hidden through order 25](AuditHiddenEnergy.md)
 * [How many size readings are enough to decide between known motions?](AuditThreeChoices.md)
 * [The first order that guarantees finitely many orbits](AuditFiniteOrbits.md)
+* [Five alternatives with the masses unknown and two with the same masses](AuditMoreOrbits.md)
