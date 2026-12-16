@@ -158,3 +158,4 @@ public import ThreeBody.SpaceFlyoutCoulombImpactKnownSharp
 public import ThreeBody.SpatialPrefixDichotomy
 public import ThreeBody.SpatialSimilarityLeast
 public import ThreeBody.SpatialTimeMirrorCheck
+public import ThreeBody.SpatialMassInputsExamples

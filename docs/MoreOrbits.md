@@ -52,6 +52,7 @@ Supply the three masses and the gravitational constant $`G`$. We still don't kno
 * [Order 16 leaves at most two whole orbits](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54) at the given date. For each possible energy, [at most one orbit fits](AnyContact.md).
 * [Order 20 identifies the orbit for every mass triple](Twenty.md). The example below shows that 19 can fail.
 * [Both alternatives have time symmetry](Reversal.md). For motions without that symmetry, 19 always works with known masses and gravity.
+* [Calculate the least order from the masses](MassTest.md). The examples requiring 19 and 20 use exact roots. Replacing one mass by a nearby decimal can change the answer.
 
 Here's why there are two choices. Label the colliding pair 2 and 3. Let $`M`$ be the sum of all three masses. Compute
 

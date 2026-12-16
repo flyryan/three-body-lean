@@ -114,6 +114,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Time symmetry](Reversal.md). Check the [three-coefficient test](../ThreeBody/SpatialTimeMirrorCheck.lean#L54), [the order-19 bound](../ThreeBody/SpatialTimeMirrorCheck.lean#L66), [when 17 is redundant](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L63) and [examples at any first collision date](../ThreeBody/SpatialFixedDateSharp.lean#L52).
 
+[The mass calculator](MassTest.md). Check [the real-root test](../ThreeBody/SpaceFlyoutCoulombImpactKnownArithmetic.lean#L83), [the four examples](../ThreeBody/SpaceFlyoutCoulombImpactKnownFour.lean#L61), [rational inputs](../ThreeBody/SpaceSturmOrder.lean#L54), [admissible ratios at a given first date](../ThreeBody/SpatialMassInputsExamples.lean#L51) and [the order-18 rectangle](../ThreeBody/SpatialMassInputsRectangle.lean#L64).
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -825,7 +827,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 18971 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 19296 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -935,3 +937,4 @@ These 18971 declarations are grouped by their role in the proofs. The [verificat
 * [A test for infinitely many motions at order 15](AuditFreeDirection.md)
 * [Nine size coefficients are necessary and sufficient for a finite list](AuditNineNumbers.md)
 * [When the entire motion is symmetric in time](AuditReversal.md)
+* [The exact cutoff for a mass list and a calculator for two rational ratios](AuditMassTest.md)

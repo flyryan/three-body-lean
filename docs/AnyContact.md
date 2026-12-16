@@ -6,7 +6,7 @@ Imagine watching three bodies through an instrument that reports a single number
 
 **If you know the masses, gravity and total energy, a single binary collision leaves enough information in that number to identify the entire motion.** It works even when you have no idea which bodies collided, at what angle they approached, or what happens to them later.
 
-Without a separate energy measurement, [order 20 always works](Twenty.md). The result on this page explains how knowing the energy brings that down to 16. [A test using three coefficients](Reversal.md) brings it down to 19 whenever the motion is asymmetric about the collision.
+Without a separate energy measurement, [order 20 always works](Twenty.md). The result on this page explains how knowing the energy brings that down to 16. [A test using three coefficients](Reversal.md) brings it down to 19 whenever the motion is asymmetric about the collision. [The exact worst case for a given list of masses](MassTest.md) can be lower still.
 
 The number is the moment of inertia $`I`$ about the center of mass. You need very precise information about its shape near the collision. Just knowing its value and the date would leave many possibilities.
 

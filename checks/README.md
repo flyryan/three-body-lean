@@ -1105,6 +1105,21 @@ python3 -B checks/research/impact_slope_newton.py
 
 [The first](research/impact_slope.py) checks a rational interval certificate for a root in nine variables and compares the generated Lean source byte for byte. [The second](research/impact_slope_newton.py) evaluates Newton’s equations at the rational centers of both fixed-mass examples. The agreeing coefficients there differ by less than $`2^{-230}`$. [Lean proves exact agreement at the enclosed roots](../docs/Reversal.md#check-the-proofs).
 
+## The mass calculator
+
+Build the [verified functions](../docs/MassTest.md#check-the-proofs) before using the [command-line interface](../MassOrder.lean). Run these checks from the repository root.
+
+```sh
+LEAN_NUM_THREADS=2 lake build \
+  ThreeBody.SpatialMassInputsExamples
+python3 -B checks/research/impact_order.py --run
+python3 -B checks/research/impact_ratios.py
+```
+
+[The arithmetic check](research/impact_order.py) uses a separate rational subdivision on 51 triples. It shares the underlying equations with the proof. It found 29 cases of order 18 and 22 of order 16. The Lean runtime agreed on all 51, including the four interval endpoints described in [the examples](../docs/MassTest.md#try-the-calculator).
+
+[The interface check](research/impact_ratios.py) covers 21 triples, 31 pairs of ratios and 8 rejected inputs. It includes permutations, common changes of units, exact decimals, fractions and boundary values.
+
 ## The order-20 cutoff
 
 [Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.

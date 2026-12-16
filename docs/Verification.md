@@ -354,6 +354,8 @@ For [the nine-coefficient result](NineNumbers.md#check-the-proofs), build `Three
 
 For [time symmetry](Reversal.md#check-the-proofs), build `ThreeBody.SpatialTimeMirrorCheck`. In `Impact.ContactSeries.Lift` check `Mirror.iff_test`, `Mirror.both`, `Mirror.nineteen`, `Dates.first_iff`, `Dates.rising` and `Dates.stationary`. [Two arithmetic checks](../checks/README.md#the-order-19-example) compare the proof data and recompute the coefficients at nearby rational points.
 
+For [the least order for a mass list](MassTest.md#check-the-proofs), build `ThreeBody.SpatialMassInputsExamples`. Check `Resolution.Locator.rational_test`, `Resolution.all_cutoffs`, `ThreeBody.Space.RootSigns.Classify.order_ok` and `Lift.Prescribed.solver`. [The calculator](../MassOrder.lean) uses the Lean interpreter. [Separate tests](../checks/README.md#the-mass-calculator) exercise the runtime and the input parser.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

@@ -67,6 +67,8 @@ For an individual record, the next coefficient can matter. Here the question con
 
 The possibilities are [16, 18, 19 and 20](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L75). [Requiring a first collision on a given date](../ThreeBody/SpatialFixedDateAdmits.lean#L85) leaves the minimum unchanged for every mass list. To check a proposed minimum between 16 and 19 one can test the [remaining scalar equations](../ThreeBody/SpaceFlyoutCoulombImpactKnownLevels.lean#L42) for each possible choice of pair. A physical solution with two energies is exactly the obstruction to uniqueness.
 
+[All four possibilities occur](MassTest.md). For any three positive rational masses, the [calculator](MassTest.md#try-the-calculator) evaluates the test with exact arithmetic.
+
 ## Check the proofs
 
 Save the following as `Review.lean` in the project root.
