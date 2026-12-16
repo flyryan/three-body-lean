@@ -52,8 +52,7 @@ Here we allow different mass lists in the two motions. We need symmetric and asy
 
 We first study a [limiting recurrence](../ThreeBody/SpatialRadialLimitRows.lean#L16). The limiting parameters themselves do not represent a launch. At this limit [every even coefficient from order 4 onward is nonzero](../ThreeBody/SpatialRadialLimitPositive.lean#L54). For any two selected orders, continuity gives a common neighborhood in which their nonzero signs persist. Order 0 is positive on the physical examples and order 2 is identically zero.
 
-<details>
-<summary>Why the sign argument works at arbitrarily high orders</summary>
+#### Why the sign argument works at arbitrarily high orders
 
 Write $`F`$ for the formal radius, $`B`$ for its reciprocal and $`D=u\,d/du`$. The recurrence gives
 
@@ -62,8 +61,6 @@ Write $`F`$ for the formal radius, $`B`$ for its reciprocal and $`D=u\,d/du`$. T
 ```
 
 The [coefficient relations](../ThreeBody/SpatialRadialLimitRelations.lean#L22) give $`F_n\le0`$ and $`B_n\ge0`$ for positive orders. Since $`B_2=1/2`$, the term $`-F_2 B_{n-2}`$ gives strict positivity of $`B_n`$ at every higher even order. The limiting reading at order $`n+4`$ is the coefficient of $`u^n`$ in $`F^2`$. For $`n\ne2`$ that coefficient is $`4B_n/((n+4)(n+1))`$. The exceptional coefficient at $`n=2`$ is $`-1`$.
-
-</details>
 
 Near this limit, [a family of physical data](../ThreeBody/SpatialSymmetryQueriesPatch.lean#L51) contains a symmetric center and an arc of asymmetric points. The endpoints are related by reversal and exchange of the partners. If the other reading is odd, its value changes sign between the endpoints or is already zero. We can choose a point on the arc where it vanishes.
 

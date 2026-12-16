@@ -4,6 +4,8 @@
 
 **How much can I change the inputs without changing the encounter count?** The [22-input test](Families.md) bounds each change separately and covers all combinations inside the box. A probability question also requires a distribution over the inputs.
 
+**What if all three bodies get close at once?** In [a family of nearly collapsing triangles](NearCollapse.md#one-date-for-a-whole-neighborhood), the launch tolerances are proportional to the square of the target distance. Every allowed launch reaches the observation date with no earlier collision.
+
 Two predictions sound similar. Where is the third body at noon? Did it enter a particular region at any time before noon? A fast pair can complete many turns between observations. The second question can depend on every one of them.
 
 **Lean checks parts of the 36-observation example.** The wider results remain drafts. They use explicit bounds on the inputs, a specified model for the measurement errors and a stated accuracy. The probability arguments still need independent review.

@@ -10,6 +10,12 @@ For the [four examples you can run](Motion.md), the program encloses quantities 
 
 The [Lean program](Cartesian.md) takes the physical starting data and returns all nine coordinates. Its [twelve tests](Cartesian.md#what-we-ran) cover short times. A distant event can require much more work.
 
+## Two limits on prediction
+
+**Speed with explicit fractions.** [Doron-Arad and Mossel, Theorem 1](https://arxiv.org/pdf/2612.22767#page=4), report that even a rough approximation of one pair distance is PSPACE-hard. That means an efficient solution in every case would give efficient solutions to every problem solvable with polynomial memory. Their construction allows rational inputs and planar motion with no collisions through a fixed prediction time. Under the usual assumption that P and PSPACE differ, there is no polynomial-time algorithm for all such inputs. This still allows fast calculations on particular families. The [authors discuss](https://arxiv.org/pdf/2612.22767#page=7) the separate question of fixing the whole initial system and varying only the time.
+
+**Deciding whether the motion exists at the requested time.** In [a family of nearly collapsing triangles](NearCollapse.md), the velocities are rational, supplied by a program that can answer requests for any precision. The estimates eventually become exact. Lean proves that no always-terminating algorithm can decide from those programs whether a triple collision happens before time one. This question is easy on the same family if we get the actual fractions up front.
+
 ## Three experiments with different starting conditions
 
 ### Seven close passes

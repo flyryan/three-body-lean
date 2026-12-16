@@ -6,6 +6,8 @@
 
 The distinction matters because an approximation can be accurate to a million decimal places and still leave open whether one component is exactly zero.
 
+The same input issue occurs for [a meeting of all three bodies before time one](NearCollapse.md). There, a family of nearly collapsing triangles also gives an explicit relation between velocity error and how close all three bodies come.
+
 ## What the program supplies
 
 Use [the three starting positions on a line](VelocitySphere.md#what-stays-fixed). Fix $`j=1`$ for a negative energy example, or $`j=2`$ for positive energy. Keep that choice throughout. Every input and every approximation has the same energy, linear and angular momenta and initial rate of expansion, with $`p=j`$ in that example. All these motions have a complete future and an escaping body.

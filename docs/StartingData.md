@@ -6,6 +6,8 @@ Give the three bodies positions and velocities. Can we tell whether they will ev
 
 **For an equilateral triangle at zero or positive energy, yes.** Subtract one body's velocity from another's. The difference must point straight along the side, toward the other body. Every side must be shrinking by the same fraction per unit time. The masses can all be different. This [test](../ThreeBody/Equilateral.lean#L84) uses exact data.
 
+[How the velocities are supplied matters](NearCollapse.md). With explicit fractions the equality checks are exact. With a program that supplies arbitrarily accurate approximations they can be undecidable, even if the estimates eventually equal the exact fractions.
+
 **If there is no earlier lineup**, the [equilateral test covers negative energy too](RadialLaunches.md). The bodies can start at relative rest or even move apart, provided that all relative velocities are proportional to the corresponding sides with the same multiplier. On a triangle with unequal sides, any such launch rules out direct collapse.
 
 For **any triangle with unequal sides**, you can [measure the rate of shape change](ShapeRate.md) using just the starting data. During a direct collapse the triangle must become more equilateral, and it must do so fast enough. A launch can fail that test with all three pair distances decreasing and zero angular momentum.

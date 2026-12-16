@@ -2,7 +2,7 @@
 
 [Physical example](Axis.md) · [Undecidability theorem](../ThreeBody/SpatialNamesHalting.lean#L23) · [Distance bound obstruction](../ThreeBody/SpatialNamesReserve.lean#L66) · [Proof index](AuditAxis.md)
 
-It depends on how you give the program the starting velocities. [The same difficulty persists](FixedData.md) if the energy and momenta are fixed and the estimates eventually become exact.
+It depends on how you give the program the starting velocities. [The same difficulty persists](FixedData.md) if the energy and momenta are fixed and the estimates eventually become exact. A [related result for triple collapse](NearCollapse.md) concerns the end of the motion itself.
 
 In the [three-body example](Axis.md), one speed controls whether the pair collides. A positive speed as tiny as $`2^{-10000}`$ still prevents every collision. A speed of exactly zero produces a collision before time 4. Either way the third body escapes and the pair stays bounded.
 

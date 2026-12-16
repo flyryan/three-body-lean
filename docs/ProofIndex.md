@@ -124,6 +124,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
 
+[Near triple collapse](NearCollapse.md). Check [the neighborhood bound](../ThreeBody/SpatialTripleLimitClock.lean#L48), [the example](../ThreeBody/SpatialTripleLimitExample.lean#L55), [the rational approximation guarantee](../ThreeBody/SpatialTripleLimitRep.lean#L51), [the reduction](../ThreeBody/SpatialTripleLimitDichotomy.lean#L40) and [the limit on size estimates](../ThreeBody/SpatialTripleLimitReserve.lean#L73). [Declaration list](AuditNearCollapse.md).
+
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
 
 [Which launches produce a collision?](Collisions.md) Read the [classification](../ThreeBody/SpatialTuneResults.lean#L46), the [rational example](../ThreeBody/SpatialTuneExample.lean#L57) or the [supporting proofs](AuditContacts.md).
@@ -831,7 +833,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 19650 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 19764 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -944,3 +946,4 @@ These 19650 declarations are grouped by their role in the proofs. The [verificat
 * [The exact cutoff for a mass list and a calculator for two rational ratios](AuditMassTest.md)
 * [The minimum number of coefficients with known masses](AuditSixNumbers.md)
 * [Three exact coefficients are necessary and sufficient to detect time symmetry](AuditThreeNumbers.md)
+* [Triple collapse, near misses and how the velocities are supplied](AuditNearCollapse.md)

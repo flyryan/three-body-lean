@@ -6,6 +6,8 @@
 
 The [earliest-date test](Endpoint.md) can sometimes settle the question directly from the starting data. Its `beyond` answer leaves open what happens later. The search below can still recognize every complete future at nonnegative energy given a high enough limit.
 
+**Can we compute a sufficient limit every time?** For [programs that supply rational velocity estimates](NearCollapse.md#can-we-at-least-estimate-how-close-they-get), a budget rule that always terminates can fail even if it only needs to give a useful answer on complete motions.
+
 Here a forecast means a solution from the specified starting data, followed continuously through ordinary motion and any [regularized two-body collisions](Passage.md). A measurement of three separated bodies at a later date would be a different kind of evidence. The mathematical solution ends at a triple collision.
 
 ## Choosing a single time

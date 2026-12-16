@@ -161,3 +161,4 @@ public import ThreeBody.SpatialTimeMirrorCheck
 public import ThreeBody.SpatialMassInputsExamples
 public import ThreeBody.SpatialSampleFive
 public import ThreeBody.SpatialParityComparison
+public import ThreeBody.SpatialTripleLimitExample

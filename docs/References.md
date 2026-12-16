@@ -156,6 +156,11 @@ For comparison, [`Physical`](../ThreeBody/SpatialFlight.lean#L26) gives the exac
 
 [Chazy, 1922, pp. 85–86](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=58) discusses small relative angular momentum and a fourth-power estimate for the instantaneous orbit. [Lévy, *Les approches dans le problème des trois corps*, 1943, `18, p. 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) asks in passing whether the listed symmetries exhaust the motions with infinitely many collisions in that setting. [Compare the hypotheses](LongRange.md#what-lévy-suggested) and [the theorem at launch](Recurrence.md#what-to-look-for).
 
+## The cost of prediction
+
+* Ilan Doron-Arad and Elchanan Mossel, [*The Three-Body Problem is Computationally Hard*](https://arxiv.org/abs/2612.22767), preprint. [Theorem 1](https://arxiv.org/pdf/2612.22767#page=4) concerns the complexity of approximating a pair distance from rational data. The [discussion](https://arxiv.org/pdf/2612.22767#page=7) describes the role of variable mass ratios.
+* [Vasiliev and Pavlov](https://arxiv.org/abs/1704.08762) study prediction with access to digits of the starting data in the restricted Sitnikov problem. Compare the [different input models](Prediction.md#two-limits-on-prediction) and the [fixed-orbit draft](drafts/fixed_orbit.md).
+
 ## Background for the other investigations
 
 * Mikel Antoñana, Philippe Chartier and Ander Murua, [*Majorant series for the N-body problem*](https://arxiv.org/abs/2103.12839). Bounds on convergence and numerical errors for equations with a changed clock.

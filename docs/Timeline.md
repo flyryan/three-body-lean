@@ -217,6 +217,8 @@ Next I asked how many separate questions I needed once I knew the masses. [Six c
 
 I tried replacing that last size measurement with one more coefficient. [Four motions can defeat every choice](ThreeNumbers.md#why-the-last-measurement-matters) after those six readings. I also found that [three coefficients are necessary](ThreeNumbers.md#why-two-can-fail) to test time symmetry without knowing the masses, even if I choose each order after seeing the previous answer.
 
+I went back to the question of deciding triple collapse from the starting velocities. I got an [example where all three come within five millionths of each other](NearCollapse.md) and never collapse. I also found a limit on what I can decide if I get the velocities one approximation at a time, even when those approximations eventually become exact.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -286,3 +288,4 @@ I tried replacing that last size measurement with one more coefficient. [Four mo
 * [Testing time symmetry](https://github.com/flyryan/three-body-lean/tree/9b7aaa3586e117478697e39345276c41a11e9622)
 * [The mass calculator](https://github.com/flyryan/three-body-lean/tree/af1ea3f57a06eda5a48ed5b5043409787e039232)
 * [Six readings for known masses](https://github.com/flyryan/three-body-lean/tree/96f275c39c89fcab960667141f8670201a7d1844)
+* [The minimum test for time symmetry](https://github.com/flyryan/three-body-lean/tree/44ea5ecaaf7c6cab7019e560690b1bb7be02b517)
