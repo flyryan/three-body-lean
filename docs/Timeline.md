@@ -175,6 +175,8 @@ For unequal partners, I had to tell which body approached from which side. [An e
 
 I also wanted to know what a measurement could tell me if I already had a list of possible explanations. With a finite list, [one well-timed reading](OrbitTest.md) can tell different size histories apart, even with small errors in both the clock and the reading. The proof leaves the tolerances unknown.
 
+I wanted to know whether the eighth reading really carried new information. Lean verified [two ordinary launches](AxialContact.md#why-the-eighth-reading-matters) with equal first seven readings and different eighth readings. In a separate [three-mass example](AxialContact.md#three-different-masses), every future collision of the pair identifies the entire motion.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -223,3 +225,4 @@ I also wanted to know what a measurement could tell me if I already had a list o
 * [Counting motions from their three distance graphs](https://github.com/flyryan/three-body-lean/tree/269ff3774b10743b3805f4a9da3b94dc8a918754)
 * [Inferring the mass list from seven local quantities](https://github.com/flyryan/three-body-lean/tree/77d471bbe9038ecb8adc485378c6adeda63d69da)
 * [Recovering the full orbit from the size graph for arbitrary masses](https://github.com/flyryan/three-body-lean/tree/298273d8ac2d14a16bd4a11f2191ec6e7ecc104e)
+* [Comparing rational launches and separating finite lists of motions](https://github.com/flyryan/three-body-lean/tree/11b75e66d5bdda470170f78cb83091560d504cc5)

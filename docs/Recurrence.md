@@ -23,6 +23,8 @@ In all four cases the motion exists for every future time, A escapes, and B and 
 
 In [one example with three unit masses](OneGraph.md#an-observation-window-you-can-predict), seven exact quantities around any positive-time collision identify the entire trajectory. For the broader recurrent escape class, [arbitrarily late observations](OneGraph.md#what-the-theorem-says) of eight exact quantities suffice, even when the masses differ.
 
+The [single-collision result](AxialContact.md) also includes unequal partners under extra hypotheses. It can apply without recurrence.
+
 ## What to look for
 
 Draw a line through B and C. Work with velocities relative to one another, so adding the same velocity to all three makes no difference.

@@ -68,6 +68,8 @@ When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#
 
 When a bounded pair collide arbitrarily late and the third body escapes at least linearly, [a single size graph](OneGraph.md) identifies the whole motion. A comparison with any earlier theorem allowing unknown masses and gravity would be helpful.
 
+[One collision of unequal partners](AxialContact.md) can already suffice. The theorem has explicit conditions on the direction, masses, energy sign and slope. Do other sets of measurements recover the same data from fewer limits?
+
 For a finite catalogue, [one measurement suffices](OrbitTest.md#how-to-tell-a-finite-list-apart) to separate the different size histories with a positive tolerance. Can we bound that tolerance in terms of the starting data?
 
 The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.

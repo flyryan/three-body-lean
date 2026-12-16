@@ -45,7 +45,7 @@ Each number in the first system must equal $`z`$ times its counterpart in the se
 * `equivalent` means at least one permutation passed. The [size graphs agree](../ThreeBody/SpatialScaleDecision.lean#L68) for all time in the common lifetime.
 * `distinct` means the two launches represent different motions under these rules.
 
-What does `distinct` tell us about the size graph? Suppose the first motion has a body escaping at least linearly and two partners that stay a bounded distance apart and collide arbitrarily late. In that case the [reconstruction theorem](OneGraph.md) rules out equal size histories, no matter how the other system behaves. The program [does not test the escape and collision assumptions](../ThreeBody/SpatialScaleDecision.lean#L82).
+What does `distinct` tell us about the size graph? Suppose the first motion has a body escaping at least linearly and two partners that stay a bounded distance apart and collide arbitrarily late. In that case the [reconstruction theorem](OneGraph.md) rules out equal size histories, no matter how the other system behaves. The program [does not test the escape and collision assumptions](../ThreeBody/SpatialScaleDecision.lean#L82). [One qualifying collision](AxialContact.md#what-the-eight-readings-determine) also suffices, even without an escape assumption.
 
 ## How to tell a finite list apart
 

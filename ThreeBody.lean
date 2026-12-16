@@ -140,3 +140,4 @@ public import ThreeBody.SpatialCongruenceCount
 public import ThreeBody.SpatialSignalIdentified
 public import ThreeBody.SpatialImprintFull
 public import ThreeBody.SpatialScaleObservation
+public import ThreeBody.SpatialRaySharp

@@ -93,6 +93,8 @@ Equal partners [attain equality](../ThreeBody/SpaceFlyoutCoulombImpactMassRatio.
 
 For the whole motion one must also recover the relative directions of the outside position, its velocity and the collision line. With repeated observations and equal partners [the geometry fixes these up to an isometry and a swap](../ThreeBody/SpaceFlyoutCoulombImpactResolve.lean). [Uniqueness from the contact state](../ThreeBody/SpaceFlyoutCoulombImpactRigidity.lean#L45) then continues the match in both time directions. For unequal partners [an eighth local quantity](OneGraph.md#why-the-eighth-quantity-helps) distinguishes the two possible directions in the recurrent case.
 
+At [a single collision with unequal partners](AxialContact.md), the eighth quantity can recover both the mass ratio and the missing sign. The extra conditions are essential to the argument.
+
 ## Measurements before the first collision
 
 The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L54) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.

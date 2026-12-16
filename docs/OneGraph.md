@@ -6,7 +6,7 @@ Imagine watching three bodies through an instrument that records just one number
 
 **For the following class of motions, the graph determines the orbit.** One body recedes at least linearly. The other two stay within a bounded distance of each other and collide at arbitrarily late times. Their masses can differ.
 
-The result includes a concrete example where **one collision suffices**. The first encounter in that example is at about time 3.262, according to an [independent numerical calculation](#check-the-first-collision-numerically). Lean proves an observation window directly from the starting data.
+The result includes a concrete example where **one collision suffices**. The first encounter in that example is at about time 3.262, according to an [independent numerical calculation](#check-the-first-collision-numerically). Lean proves an observation window directly from the starting data. A [second example with three different masses](AxialContact.md#three-different-masses) uses the eighth reading.
 
 ## What the theorem says
 
@@ -35,7 +35,7 @@ With [different clock origins](../ThreeBody/SpatialImprintRecurrent.lean#L38), a
 
 ## Why the eighth quantity helps
 
-The [first seven quantities](LateWeights.md#the-seven-quantities) recover the masses up to scale, the energy, the magnitude of angular momentum and information about the angle at collision. They involve the **square** of a directional projection. For unequal partners on a line that loses a sign. It can matter which of the two masses approaches from which side.
+**With arbitrarily late collisions during escape**, [seven readings per contact](LateWeights.md#the-seven-quantities) recover the masses up to scale, energy, angular momentum magnitude and some information about the angle. They involve a squared directional projection. [Two actual launches](AxialContact.md#why-the-eighth-reading-matters) agree on the seven readings at their first collision and differ on which partner approaches from which side.
 
 Call the colliding masses $`b,c`$ and the outside mass $`a`$. Let $`Y`$ point from the center of the pair to the outside body, $`R=\|Y\|`$, and $`d`$ be the limiting unit direction from B to C. Write $`z=Y\cdot d/R`$. A term in the [eighth quantity](../ThreeBody/SpaceFlyoutCoulombImpactSixLimits.lean#L33) is proportional to
 

@@ -318,6 +318,8 @@ To check the [mass and orbit theorems for a recurrent pair](LateWeights.md#check
 
 For [arbitrary masses](OneGraph.md#check-in-lean), build `ThreeBody.SpatialImprintFull`. Inspect `recurrent_tail_iff` and `finite_motion` for the full inverse theorem and `seven_example` for the observation window. Run [the interval calculation](OneGraph.md#check-the-first-collision-numerically) separately to check the first date and recover the masses from the seven quantities.
 
+For [one collision with unequal partners](AxialContact.md#reproduce-the-calculation), build `ThreeBody.SpatialRaySharp`. Check `AxialEvent.alone` and `Fork.seven_short` together, then `Axial.Trial.eight_example` for the observation window. The script `checks/research/axial_record.py` checks the first collision numerically.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

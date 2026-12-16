@@ -78,6 +78,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [The whole orbit for any positive masses](OneGraph.md) covers a recurrent colliding pair during escape. In one example, any single future contact suffices. [Audit](AuditOneGraph.md)
 
+[One collision of unequal partners](AxialContact.md) explains when eight readings suffice and why the first seven can agree for two different motions. [Audit](AuditAxialContact.md)
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -789,7 +791,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 15986 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 16069 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -881,3 +883,4 @@ These 15986 declarations are grouped by their role in the proofs. The [verificat
 * [When does one size graph determine the whole orbit?](AuditLateWeights.md)
 * [Reconstructing the motion from one size graph](AuditOneGraph.md)
 * [Testing two starts and distinguishing a list with one observation](AuditOrbitTest.md)
+* [One collision of unequal partners](AuditAxialContact.md)

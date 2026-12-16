@@ -96,6 +96,7 @@ For any pair of launches from distinct positions the [finite comparison theorem]
 
 * In the [32, 8, 1 example](../ThreeBody/SpatialSignalImpact.lean#L22), a competing ordinary launch at the same gravity that matches the starting value of $`I`$ and enough derivatives must have the same lifetime, masses up to relabelling, outside masses at both contacts, energy and angular momentum magnitude.
 * In the [unit-mass example](LateWeights.md#an-example-with-no-total-mass-supplied), the same finite comparison fixes all three masses at known gravity. It even identifies [the whole motion](../ThreeBody/SpatialSignalIdentified.lean#L64), with the usual freedom to choose labels and a reference frame. [The full graph theorem](OneGraph.md#what-the-theorem-says) applies to recurrent colliding pairs during escape with arbitrary positive masses.
+* In the [unequal-mass example](AxialContact.md#three-different-masses), any positive-time collision of the pair identifies the masses and motion from eight exact measurements.
 
 The same conclusions hold from matching size readings at distinct times accumulating at any shared interior instant. That instant can itself be a collision. The theorem leaves the necessary derivative order unspecified. It gives no error tolerance for a short sequence of noisy samples.
 
