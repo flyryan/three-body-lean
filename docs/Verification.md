@@ -316,6 +316,8 @@ For [the sharp derivative count for three distances](SideRecord.md#run-the-test-
 
 To check the [mass and orbit theorems for a recurrent pair](LateWeights.md#check-in-lean), run `lake build ThreeBody.SpatialSignalIdentified`. Inspect `read_twins` for a single local observation, `spectrum` for the possible mass lists and `twins_at_launch` for the full motion. The [audit](AuditLateWeights.md) lists the dependencies.
 
+For [arbitrary masses](OneGraph.md#check-in-lean), build `ThreeBody.SpatialImprintFull`. Inspect `recurrent_tail_iff` and `finite_motion` for the full inverse theorem and `seven_example` for the observation window. Run [the interval calculation](OneGraph.md#check-the-first-collision-numerically) separately to check the first date and recover the masses from the seven quantities.
+
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.
 
 Run `lake build ThreeBody.SpatialSignalImpact` for [the collision measurements and examples](ImpactRecord.md#check-in-lean). [The independent interval calculation](ImpactRecord.md#independent-numerical-check) gives decimal estimates of the two collision times.

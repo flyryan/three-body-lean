@@ -76,6 +76,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Recovering the masses and motion from the size graph](LateWeights.md) explains what one contact and repeated encounters tell us separately. [Audit](AuditLateWeights.md)
 
+[The whole orbit for any positive masses](OneGraph.md) covers a recurrent colliding pair during escape. In one example, any single future contact suffices. [Audit](AuditOneGraph.md)
+
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
 
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
@@ -785,7 +787,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 15799 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 15929 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -875,3 +877,4 @@ These 15799 declarations are grouped by their role in the proofs. The [verificat
 * [What do collisions reveal about the masses?](AuditImpactRecord.md)
 * [How much of the actual motion do three distances determine?](AuditSameMotion.md)
 * [When does one size graph determine the whole orbit?](AuditLateWeights.md)
+* [Reconstructing the motion from one size graph](AuditOneGraph.md)

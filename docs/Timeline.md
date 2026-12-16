@@ -171,6 +171,8 @@ I found that [two derivatives leave at most two possible motions](SameMotion.md)
 
 I asked how far we could get with just one graph. For two equal partners that keep colliding as a third body escapes, [the size graph identifies their entire motion](LateWeights.md), even when the other possible explanations can change all three masses.
 
+For unequal partners, I had to tell which body approached from which side. [An eighth local quantity](OneGraph.md#why-the-eighth-quantity-helps) resolved that ambiguity in the recurring case. In [a launch with three unit masses](OneGraph.md#an-observation-window-you-can-predict), I could use any one future collision and guarantee an observation window from the starting data.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -217,3 +219,4 @@ I asked how far we could get with just one graph. For two equal partners that ke
 * [Finding the mass at each corner from six measurements at release](https://github.com/flyryan/three-body-lean/tree/c2a7afa84bac52b92af0f122c43170c5203f491c)
 * [The information in binary contacts and a 32, 8, 1 example](https://github.com/flyryan/three-body-lean/tree/4fa3041ac9c899fbc83a5885e265b79755b9f17b)
 * [Counting motions from their three distance graphs](https://github.com/flyryan/three-body-lean/tree/269ff3774b10743b3805f4a9da3b94dc8a918754)
+* [Inferring the mass list from seven local quantities](https://github.com/flyryan/three-body-lean/tree/77d471bbe9038ecb8adc485378c6adeda63d69da)

@@ -150,6 +150,8 @@ For comparison, [`Physical`](../ThreeBody/SpatialFlight.lean#L26) gives the exac
 
 ## Repeated collisions during escape
 
+[The discussion of binary collisions in Féjoz’s survey, PDF p. 25](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz_2014_nbp.pdf#page=25) describes the classical change of time that makes a pair collision regular. [Moeckel, Theorem 1](https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf#page=2) characterizes three-body motions with constant moment of inertia. [The inverse question here](OneGraph.md) compares two varying size records, with no masses supplied for the second solution. A useful comparison would be a reconstruction theorem for this same class of escaping systems.
+
 [Chazy, 1922, pp. 85–86](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=58) discusses small relative angular momentum and a fourth-power estimate for the instantaneous orbit. [Lévy, *Les approches dans le problème des trois corps*, 1943, `18, p. 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) asks in passing whether the listed symmetries exhaust the motions with infinitely many collisions in that setting. [Compare the hypotheses](LongRange.md#what-lévy-suggested) and [the theorem at launch](Recurrence.md#what-to-look-for).
 
 ## Background for the other investigations

@@ -21,7 +21,7 @@ In all four cases the motion exists for every future time, A escapes, and B and 
 
 [The input list](../ThreeBody/SpaceFlyoutCoulombExamples.lean#L42) uses exact fractions. [The physical theorem](../ThreeBody/SpaceFlyoutCoulombVerdict.lean#L70) links the calculations to the trajectories. “Finitely many” includes zero. This test alone gives no count or last collision date.
 
-In the example with three unit masses, [one sufficiently late collision](LateWeights.md#an-example-with-no-total-mass-supplied) reveals all three masses at known gravity. It also gives the energy and the magnitude of angular momentum. The [seven observations](LateWeights.md#the-seven-quantities) include exact limits of the size graph near that instant.
+In [one example with three unit masses](OneGraph.md#an-observation-window-you-can-predict), seven exact quantities around any positive-time collision identify the entire trajectory. For the broader recurrent escape class, [arbitrarily late observations](OneGraph.md#what-the-theorem-says) of eight exact quantities suffice, even when the masses differ.
 
 ## What to look for
 

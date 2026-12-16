@@ -138,3 +138,4 @@ public import ThreeBody.SpatialWeighRelease
 public import ThreeBody.SpatialSignalImpact
 public import ThreeBody.SpatialCongruenceCount
 public import ThreeBody.SpatialSignalIdentified
+public import ThreeBody.SpatialImprintFull

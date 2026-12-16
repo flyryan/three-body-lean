@@ -66,7 +66,7 @@ If we know the masses and gravity and record each pair’s distance separately, 
 
 When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#what-the-general-theorem-requires) can identify them without a known total. The two outside masses must differ and at least one of the two slopes must be nonzero.
 
-If the same pair collides arbitrarily late while a third body escapes at least linearly and the pair stays bounded, [a different proof](LateWeights.md) identifies the three masses at known gravity. For equal partners the record identifies the entire motion.
+When a bounded pair collide arbitrarily late and the third body escapes at least linearly, [a single size graph](OneGraph.md) identifies the whole motion. A comparison with any earlier theorem allowing unknown masses and gravity would be helpful.
 
 The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.
 

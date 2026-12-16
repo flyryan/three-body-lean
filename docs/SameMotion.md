@@ -100,7 +100,7 @@ For an observer who measures **only the moment of inertia**, even a complete gra
 
 More generally [any positive length factor](../ThreeBody/SpatialCongruenceScaleFlight.lean#L73) $`s`$ works. Masses scale by $`s^{-2}`$ and gravity by $`s^5`$. Time stays fixed. [Every positive choice of gravity](../ThreeBody/SpatialCongruenceSignal.lean#L32) is possible, with the same lifetime and size record. This also explains the scale factor in the [two-contact result](ImpactRecord.md#what-the-general-theorem-requires).
 
-For a [linearly escaping spectator and recurrent equal partners](LateWeights.md), one size graph alone fixes the motion up to this scale, a permutation and a single change of frame.
+For a [linearly escaping spectator and a bounded pair that collide arbitrarily late](OneGraph.md), one size graph alone fixes the motion up to this scale, a permutation and a single change of frame. The partners can have unequal masses.
 
 ## Count the possibilities in Lean
 

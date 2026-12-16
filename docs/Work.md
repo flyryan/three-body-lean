@@ -25,44 +25,37 @@ All entries are exact. The positions and velocities are listed in order A, B, C 
 **First example.** The proof still works if A starts faster. For every speed $`v\ge 5/2`$, write $`R`$ for A’s distance from the midpoint of B and C and $`d`$ for its distance to the nearer of the two. [Lean gives these bounds](../ThreeBody/SpatialEscapeWindows.lean#L30) for every $`t\ge0`$.
 
 ```math
-R(t)\ge\frac54+\frac{16}{25}t,\qquad
-d(t)\ge\frac{29}{40}+\frac{16}{25}t.
+\begin{aligned}R(t)&\ge\frac54+\frac{16}{25}t,\\ d(t)&\ge\frac{29}{40}+\frac{16}{25}t.\end{aligned}
 ```
 
 Every open interval of length three starting at or after time two [contains a collision of B and C](../ThreeBody/SpatialEscapeWindows.lean#L48). The [energy](../ThreeBody/SpatialEscapeClose.lean) is $`v^2/3-61/21`$. The same proof covers negative energy at $`5/2`$, zero at $`\sqrt{61/7}`$ and positive energy at $`3`$.
 
-**Second example.** B and C initially move apart. At exactly the [best length](../ThreeBody/SpatialEscapeExactData.lean#L69), both energy comparisons in the test below are [equalities](../ThreeBody/SpatialEscapeEquality.lean#L35). A still escapes at a positive rate. For some $`v_0>0`$, $`R(t)\ge 7/4+v_0t`$ for all future times. Every open interval of length eight starting at or after $`1/v_0`$ [contains a collision of B and C](../ThreeBody/SpatialEscapeEquality.lean#L71). The proof establishes that such a rate exists. It gives no numerical value for it.
+**Second example.** B and C initially move apart. At exactly the [best length](../ThreeBody/SpatialEscapeExactData.lean#L69), both energy comparisons in the test below are [equalities](../ThreeBody/SpatialEscapeEquality.lean#L35). A still escapes at a positive rate. The [speed bound](../ThreeBody/SpatialEscapeEquality.lean#L71) gives $`R(t)\ge 7/4+v_0t`$ for some $`v_0>0`$ and all future times. A [finite-distance argument](../ThreeBody/SpatialImprintWindow.lean#L34) shows that A reaches distance 5/2 by time 1. Every open interval of length eight starting at or after **time 1** [contains a collision of B and C](../ThreeBody/SpatialImprintWindow.lean#L42). Around any one positive-time collision [seven exact quantities determine the whole motion](OneGraph.md#an-observation-window-you-can-predict).
 
 ## The test
 
 Let $`a,b,c`$ be the masses of A, B, C. Use energy $`E`$ in the center-of-mass frame. At time $`T`$ measure the separation $`r`$ of B and C, the distance $`R`$ from A to their center of mass and the radial speed $`u=\dot R`$. The last two measurements still make sense when B and C meet.
 
 ```math
-\alpha=\frac{\min(b,c)}{b+c},\quad \beta=1-\alpha,\quad
-\Gamma=G(a+b+c),\quad \mu=\frac{a(b+c)}{a+b+c},\quad
-S=\mu\Gamma,\quad J=Gbc.
+\begin{aligned}\alpha&=\frac{\min(b,c)}{b+c},&\beta&=1-\alpha,\\\Gamma&=G(a+b+c),& \mu&=\frac{a(b+c)}{a+b+c},\\ S&=\mu\Gamma,& J&=Gbc.\end{aligned}
 ```
 
 Choose a proposed upper bound $`L`$ for the pair distance. Put
 
 ```math
-U(R,L)=\frac{\alpha}{R-\beta L}+\frac{\beta}{R+\alpha L},
-\qquad K=u^2-2\Gamma U(R,L).
+\begin{aligned}U(R,L)&=\frac{\alpha}{R-\beta L}+\frac{\beta}{R+\alpha L},\\ K&=u^2-2\Gamma U(R,L).\end{aligned}
 ```
 
 **Sufficient conditions for permanent escape** [in Lean](../ThreeBody/SpatialEscapeBorder.lean#L27)
 
 ```math
-r<L,\qquad \beta L<R,\qquad u>0,\qquad K\ge0,\qquad
-E+\frac{J}{L}\le\frac{\mu K}{2}.
+\begin{gathered}r<L,\quad\beta L<R,\quad u>0,\\ K\ge0,\quad E+\frac{J}{L}\le\frac{\mu K}{2}.\end{gathered}
 ```
 
 Then the [regularized motion](Spatial.md) exists at every future time. There is a speed $`v_0>\sqrt K`$ such that for all $`t\ge T`$,
 
 ```math
-r(t)<L,\quad \dot R(t)>v_0,\quad
-R(t)\ge R+v_0(t-T),\quad
-\min(AB(t),AC(t))\ge R-\beta L+v_0(t-T).
+\begin{gathered}r(t)<L,\quad \dot R(t)>v_0,\\ R(t)\ge R+v_0(t-T),\\ \min(AB(t),AC(t))\\ \ge R-\beta L+v_0(t-T).\end{gathered}
 ```
 
 Here $`AB(t)`$ and $`AC(t)`$ denote distances. The [positive gain](../ThreeBody/SpatialEscapeGain.lean#L37) matters when $`K=0`$. If both energy comparisons are strict, [the explicit choice](../ThreeBody/SpatialEscapeLaunch.lean#L33) $`\sqrt K`$ already gives positive lower bounds without computing the gain.
@@ -74,9 +67,7 @@ For $`E<0`$ one simple choice is $`L=J/(-E)`$. The last inequality follows from 
 **Find the strongest possible pull.** Keep $`R`$ fixed and allow $`r\le L`$. Both the binding of A to the pair and the magnitude of A’s acceleration relative to the pair’s center have [simultaneous upper bounds](../ThreeBody/SpatialEscapeBounds.lean#L43).
 
 ```math
-G a\left(\frac{b}{AB}+\frac{c}{AC}\right)\le S U(R,L),\qquad
-\|\ddot z\|\le\Gamma\left(\frac{\alpha}{(R-\beta L)^2}
-    +\frac{\beta}{(R+\alpha L)^2}\right).
+\begin{gathered}G a\left(\frac{b}{AB}+\frac{c}{AC}\right)\le S U(R,L),\\ \|\ddot z\|\le\Gamma\left(\frac{\alpha}{(R-\beta L)^2}+\frac{\beta}{(R+\alpha L)^2}\right).\end{gathered}
 ```
 
 Here $`z`$ points from the pair’s center of mass to A. Each squared distance is affine in the cosine of the angle between the two relative position vectors. Convexity bounds the weighted reciprocals and inverse squares by their values at the two ends of that angle range. Comparing the ends and increasing $`r`$ to $`L`$ gives the bounds. [One arrangement attains both](../ThreeBody/SpatialEscapeExact.lean#L30). Put the three bodies on a line with the lighter member of the pair nearer A, and separate B and C by $`L`$. This is an instantaneous maximum over the allowed positions.
@@ -98,8 +89,7 @@ A small $`L`$ can make the term $`J/L`$ expensive. A large $`L`$ can bring one m
 Find the [unique root](../ThreeBody/SpatialEscapePolynomial.lean#L68) $`0<\lambda<1/\beta`$ of
 
 ```math
-S\alpha\beta\lambda^2\big((1+\alpha\lambda)^2-(1-\beta\lambda)^2\big)
-=J(1-\beta\lambda)^2(1+\alpha\lambda)^2.
+\begin{gathered}S\alpha\beta\lambda^2\big((1+\alpha\lambda)^2-(1-\beta\lambda)^2\big)\\=J(1-\beta\lambda)^2(1+\alpha\lambda)^2.\end{gathered}
 ```
 
 Only the mass ratios enter the root. Use $`L_*=\lambda R`$ for nonnegative energy. For negative energy use the smaller of $`\lambda R`$ and $`J/(-E)`$. The quartic comes from differentiating $`S U+J/L`$. On the other branch $`S U`$ increases with $`L`$.
@@ -113,9 +103,7 @@ J. S. Griffith already used radial speed and the distance from the pair’s cent
 Remove the common factor $`\Gamma`$ from the integrated force allowance on that page. At the same positive $`L`$ and $`R>\beta L`$ the resulting expression is
 
 ```math
-\frac{1}{R}
-+\frac{\alpha(\beta L)^2}{R^2(R-\beta L)}
-+\frac{\beta(\alpha L)^2}{R^2(R-\alpha L)}.
+\begin{gathered}\frac{1}{R}+\frac{\alpha(\beta L)^2}{R^2(R-\beta L)}\\+\frac{\beta(\alpha L)^2}{R^2(R-\alpha L)}.\end{gathered}
 ```
 
 [Expanding our expression](../ThreeBody/SpatialEscapeSeries.lean) changes only the last denominator, to $`R^2(R+\alpha L)`$. This gives a [strictly smaller allowance](../ThreeBody/SpatialEscapeSeries.lean#L55) at the same inputs. Lean also proves [an improvement over the simpler shifted-distance test](../ThreeBody/SpatialEscapeComparison.lean#L48) in this repository, including its pair constraint.

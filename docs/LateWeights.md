@@ -6,7 +6,7 @@ Imagine a telescope that reports just one number over time. The number grows as 
 
 Suppose one body escapes at least linearly while the other two stay within a bounded distance of each other and collide at arbitrarily late times. The collisions are isolated, and the [binary continuation](Spatial.md) specifies how the bodies move through them.
 
-**The graph determines all three masses if you know the strength of gravity.** You can start with no estimate of the total mass. For equal partners, it even [determines the whole motion](#what-counts-as-the-same-motion) up to the choice of labels and reference frame.
+**The graph determines all three masses if you know the strength of gravity.** You can start with no estimate of the total mass. It also [determines the whole motion](OneGraph.md) up to the choice of labels and reference frame. This page explains how much can be inferred from seven local quantities at each observed collision.
 
 These are identification results. We assume the stated behavior of one system and allow any competing Newtonian motion from distinct starting positions. The competitor can have different masses, starting positions, velocities and even a different value of gravity. No escape or symmetry assumption is made about it.
 
@@ -19,7 +19,7 @@ The graph shows the moment of inertia $`I(t)=\sum_i m_i\|q_i(t)-q_{\rm cm}(t)\|^
 | [Seven quantities at one sufficiently late collision](../ThreeBody/SpaceFlyoutCoulombImpactMeasured.lean#L53) of equal partners | At fixed gravity, all three masses, the mass outside the collision, the energy and the magnitude of angular momentum. The comparison can be at another date. |
 | [The same seven quantities at arbitrarily late contacts](../ThreeBody/SpaceFlyoutCoulombImpactWeigh.lean#L47), for any positive masses | The masses agree up to a common factor if gravity can vary. The energy and angular momentum magnitude agree exactly. The other motion also has an escaping body and a bounded pair that collide repeatedly. |
 | [Seven quantities at arbitrarily late contacts of equal partners](../ThreeBody/SpaceFlyoutCoulombImpactSeven.lean#L78), at fixed gravity | After matching labels, the relative motion agrees at every time measured from a matched contact. With synchronized clocks [the whole histories agree](../ThreeBody/SpaceFlyoutCoulombImpactSeven.lean#L86). |
-| [The size graph from some time onward](../ThreeBody/SpatialSignalSpectrum.lean#L54) | All possible mass lists can be stated exactly. For equal partners [one change of scale, labels and frame](../ThreeBody/SpatialSignalTwins.lean#L52) accounts for the whole trajectory. |
+| [The size graph from some time onward](../ThreeBody/SpatialSignalSpectrum.lean#L54) | All possible mass lists can be stated exactly. [One change of scale, labels and frame](OneGraph.md#what-the-theorem-says) accounts for the whole trajectory, including for unequal partners. |
 
 “Arbitrarily late” means there is no last observation. Both observation times must become arbitrarily large together. [The matching rule](../ThreeBody/SpaceFlyoutCoulombImpactJoint.lean#L46) can require equal times, allow an offset or leave the dates unrelated. It does not require observing every collision.
 
@@ -35,7 +35,7 @@ Use $`G=245/968`$. Start on a line with these [exact data](../ThreeBody/SpatialE
 
 A recedes. B and C keep meeting. An observer who knows gravity and has the exact size graph near [one sufficiently late contact](../ThreeBody/SpaceFlyoutCoulombImpactBlindExample.lean#L66) can deduce that each mass is one, the energy is −35/176 and the angular momentum is zero. The observer need never see the launch. With gravity free, the same energy and zero angular momentum still follow.
 
-With the [complete size record](../ThreeBody/SpatialSignalIdentified.lean#L81), the starting positions and velocities must agree up to the freedoms below. Even a competing launch in three dimensions must reduce to this line.
+For this example [one positive-time collision](OneGraph.md#an-observation-window-you-can-predict) is enough to determine the complete motion. The proof includes the first collision. Even a competing launch in three dimensions must reduce to this line.
 
 ## What counts as the same motion?
 
@@ -91,11 +91,11 @@ Why can one late contact suffice for equal partners? Every candidate satisfies
 
 Equal partners [attain equality](../ThreeBody/SpaceFlyoutCoulombImpactMassRatio.lean#L76). Their $`q`$ is the smallest possible. A larger value in another explanation of the same observation would push the numerator beyond its allowed range $`[-1,2]`$. [The single-contact proof](../ThreeBody/SpaceFlyoutCoulombImpactOneRecord.lean#L52) makes this comparison without assuming that the competing pair is equal.
 
-For the whole motion one must also recover the relative directions of the outside position, its velocity and the collision line. With repeated observations and equal partners [the geometry fixes these up to an isometry and a swap](../ThreeBody/SpaceFlyoutCoulombImpactResolve.lean). [Uniqueness from the contact state](../ThreeBody/SpaceFlyoutCoulombImpactRigidity.lean#L45) then continues the match in both time directions.
+For the whole motion one must also recover the relative directions of the outside position, its velocity and the collision line. With repeated observations and equal partners [the geometry fixes these up to an isometry and a swap](../ThreeBody/SpaceFlyoutCoulombImpactResolve.lean). [Uniqueness from the contact state](../ThreeBody/SpaceFlyoutCoulombImpactRigidity.lean#L45) then continues the match in both time directions. For unequal partners [an eighth local quantity](OneGraph.md#why-the-eighth-quantity-helps) distinguishes the two possible directions in the recurrent case.
 
 ## Measurements before the first collision
 
-The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L54) identifies all possible mass lists, even when both gravity and the total mass are unknown. For equal partners [one finite order also identifies the whole motion](../ThreeBody/SpatialSignalIdentified.lean#L64).
+The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L54) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.
 
 Lean proves that such an order exists. It gives no small numerical order or estimate of stability under measurement errors. The theorem also assumes the behavior of the first motion. Testing an arbitrary launch for that behavior is a separate problem.
 

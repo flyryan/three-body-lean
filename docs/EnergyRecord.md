@@ -55,7 +55,7 @@ z''(t)=4E-2a+\frac{k}{\sqrt{z(t)}}+o(1).
 
 ## Three checked examples
 
-* [Repeated collisions](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60). Take unit masses, $`G=245/968`$, [positions along a line](../ThreeBody/SpatialEscapeExactData.lean#L30) of $`7/4,-1/2,1/2`$ and velocities $`1,-25/132,25/132`$. The pair collides arbitrarily late. The record recovers the exact energy $`-35/176`$ and the limiting separation including the zeros.
+* [Repeated collisions](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60). Take unit masses, $`G=245/968`$, [positions along a line](../ThreeBody/SpatialEscapeExactData.lean#L30) of $`7/4,-1/2,1/2`$ and velocities $`1,-25/132,25/132`$. The pair collides arbitrarily late. The record recovers the exact energy $`-35/176`$ and the limiting separation including the zeros. The [single-contact result](OneGraph.md#an-observation-window-you-can-predict) also fixes the masses at known gravity and identifies the motion.
 * [Burrau’s 3–4–5 triangle](../Readings.lean#L22). The bodies start at rest. [The same result holds for a box of nearby positions and velocities](../Readings.lean#L17).
 * [The 36–77–85 triangle](../Readings.lean#L34). The corresponding [18-coordinate box](../Readings.lean#L29) is covered as well. In both triangle examples the pair remains separated.
 

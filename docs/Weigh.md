@@ -10,7 +10,7 @@ The result also holds throughout two families of spatial launches. Each launch s
 
 If instead each pair’s distance is available separately at release from rest, [six readings suffice](SixReadings.md) in any noncollinear triangle with at least two different lengths. The three masses are then assigned to the individual bodies without a known total.
 
-For a bounded pair that collide arbitrarily late while one body escapes at least linearly, [a separate theorem](LateWeights.md) recovers the masses from a size graph with no known total. That hypothesis excludes Burrau’s collision-free orbit.
+For a bounded pair that collide arbitrarily late while one body escapes at least linearly, [a separate theorem](LateWeights.md) recovers the masses from a size graph with no known total. That hypothesis excludes Burrau’s collision-free orbit. Under these escape and collision hypotheses the size graph even [identifies the whole motion](OneGraph.md).
 
 The same moment of inertia can sometimes identify the masses without a prescribed total. [Two binary contacts](ImpactRecord.md#two-different-pairs) give an example of that kind.
 
