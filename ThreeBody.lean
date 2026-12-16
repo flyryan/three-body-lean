@@ -1,6 +1,7 @@
 module
 
 public import ThreeBody.BinaryLineup
+public import ThreeBody.GapCommutation
 public import ThreeBody.SevenCount
 public import ThreeBody.UnitTriangle
 public import ThreeBody.SevenNeighborhood

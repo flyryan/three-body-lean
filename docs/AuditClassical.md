@@ -11,6 +11,8 @@
 * [`Gaps.xy_rank`](../ThreeBody/ForceFrame.lean#L81)
 * [`Masses.center_accel`](../ThreeBody/PhysicalForces.lean#L58)
 * [`Masses.project_accel`](../ThreeBody/PhysicalForces.lean#L72)
+* [`Masses.gap_accel`](../ThreeBody/GapCommutation.lean#L34)
+* [`Masses.gapMatrix_commute_iff`](../ThreeBody/GapCommutation.lean#L44)
 
 **Restoring all three bodies and reversing time in both directions**
 

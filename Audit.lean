@@ -103,6 +103,8 @@ open ThreeBody
 #print axioms Gaps.xy_rank
 #print axioms Masses.center_accel
 #print axioms Masses.project_accel
+#print axioms Masses.gap_accel
+#print axioms Masses.gapMatrix_commute_iff
 #print axioms Masses.project_place
 #print axioms Masses.center_place
 #print axioms Masses.restore
