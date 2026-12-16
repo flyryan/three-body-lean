@@ -5,6 +5,7 @@
 The first experiment tracked how far the three bodies spread out. A second experiment recorded the time and distance of each close pass. In both cases, the information we can recover depends on what we already know about the bodies.
 
 * **A complete size record · Lean proof.** A [finite comparison of exact derivatives](FiniteRecord.md) at one ordinary time settles whether two size graphs agree everywhere. If they do, all collision times agree.
+* **Three distances · Lean proof.** Keep masses and gravity fixed. [Five derivatives of each length](SideRecord.md), along with its starting value, determine whether two launches give identical distances for their whole lifetimes. The fifth derivative can be necessary in space.
 * **Masses from the record · Lean proof.** Given total mass and gravity, [a sufficient condition](Weigh.md) allows recovery of the escaping mass and the two masses left together. It holds for both verified right triangles.
 * **Long-term motion · Lean proof.** [One whole number per unit of time](SizeSamples.md) identifies the kind of final motion when the masses and gravity are known and the readings continue forever. In some cases [more precise observations](EnergyRecord.md) reveal the energy and the repeating separation of the pair with a mass factor.
 * **Direct collapse · Lean proof.** Given the masses, starting triangle and motion of the center of mass, two exact measurements of how the system’s size changes can identify at most one direct launch and collision time.

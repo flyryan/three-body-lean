@@ -41,6 +41,8 @@ There are cases where the graph identifies unknown parameters. For [both verifie
 
 The whole graph can also hide differences in the physical state. For instance, reflecting the system or adding a common velocity leaves $`I`$ unchanged. Separate [research drafts](SizeRecords.md#how-many-derivatives-might-be-enough-more-generally) ask when a shorter list can recover a state up to symmetries.
 
+For [three separate distance graphs](SideRecord.md) at fixed masses and gravity, a different argument gives the sharp order of five. This leaves the least sufficient order for the single size graph open.
+
 ## Why finitely many derivatives suffice
 
 1. **Use the equations of motion.** The [26 quantities](../ThreeBody/SpatialSignalFrame.lean#L35) are the 18 position and velocity components, three masses, gravity, the reciprocal of total mass and three reciprocal distances. For a relative position $`x`$, its velocity $`v`$ and $`r=1/\|x\|`$, the derivative is $`r'=-r^3(x\cdot v)`$. Newton's accelerations also use polynomial operations on this list. [Differentiating keeps us in the same algebra](../ThreeBody/SpatialSignalEquations.lean#L59). Each derivative of $`I`$ is therefore a [polynomial function of the inputs](../ThreeBody/SpatialSignalLaunch.lean#L43).

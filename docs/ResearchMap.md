@@ -21,6 +21,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [When can a pair keep returning?](LateReturns.md) At zero or positive energy, repeated returns below a fixed distance force the third body to escape.
 * [How does the system end up?](FinalMotion.md) The long-term behavior of the moment of inertia distinguishes all seven types of final motion and identifies the mass of a body separating from a pair. [One integer per unit of time](SizeSamples.md) still suffices when the entire list is available.
 * [Do two launches have the same size graph?](FiniteRecord.md) A uniform finite list of exact derivatives suffices for this comparison, even when either launch has binary collisions.
+* [How many derivatives determine all three distances?](SideRecord.md) At fixed masses and gravity, five is the sharp upper bound. An exact test takes positions and velocities as input.
 * [Which three masses fit the record?](Weigh.md) In both right triangles, total mass and gravity are enough extra information to recover the escaping mass and the two other masses up to interchange.
 * [A different family](NearMisses.md) has infinitely many shrinking near misses with no collision at any time. The [escape direction and the limiting line](Torque.md) determine the leading distance at closest approach.
 * [Which sideways velocity works?](Tuning.md) For one equal-mass geometry Lean proves uniqueness and gives a way to calculate the answer. [Fourteen examples](Tuning.md#run-the-examples) need no trajectory calculation.

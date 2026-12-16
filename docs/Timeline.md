@@ -161,6 +161,8 @@ I wanted to know if holding the energy and momenta fixed would settle whether tw
 
 I looked for the least detail needed in a size record. [One integer per unit of time](SizeSamples.md) still distinguishes all seven outcomes. With [more precise measurements](EnergyRecord.md), the proof recovers the energy and the repeating pattern of the pair’s separation in both right triangles.
 
+I found a [finite comparison for whole size records](FiniteRecord.md). For the three separate distances I could pin down the order. [A pair of launches](SideRecord.md#why-four-can-fail) agrees through four derivatives, and the fifth settles every case with the masses and gravity fixed.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -202,3 +204,4 @@ I looked for the least detail needed in a size record. [One integer per unit of 
 * [Two colliding launches on a velocity sphere and a limit on deciding contact](https://github.com/flyryan/three-body-lean/tree/7de9d777c2a9696759c881ae94232fc5896d42da)
 * [Whole-number readings, energy and the separation of an escaping pair](https://github.com/flyryan/three-body-lean/tree/0a31a5dfb32ea2491cca82d1f299a9b719d67917)
 * [A finite comparison of size records, lifetimes and binary collision dates](https://github.com/flyryan/three-body-lean/tree/1ff74014cdcae28622c6a9e8f105c6e9060622ba)
+* [Recovering three masses and predicting a pair during slow escape](https://github.com/flyryan/three-body-lean/tree/9190f5d5c00133c7a66fa36fea68940cc54b8d97)

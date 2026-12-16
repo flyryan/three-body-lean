@@ -66,6 +66,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [A limiting orbit for slow escape](SlowPair.md) and [mass recovery](Weigh.md) share an [audit](AuditSlowPair.md). See [the periodic limit](../ThreeBody/SpaceFlyoutCoulombOrbitPrediction.lean#L79), [the competing systems](../ThreeBody/SpaceFlyoutCoulombOrbitIdentify.lean#L45) and [the finite derivative test](../ThreeBody/SpatialSignalWeigh.lean#L36).
 
+[Five derivatives of each distance](SideRecord.md) are sufficient and sometimes necessary. [The audit](AuditSideRecord.md) includes the rational comparison program and its examples.
+
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
 
 [Final rotation](Spin.md) includes [forward and inverse bounds](../ThreeBody/SpaceFlyoutShiftBatch.lean#L47), [a test for rounded inputs](../ThreeBody/SpaceFlyoutShiftAllow.lean#L48), [794 numerical intervals](../checks/wave/README.md) and [all 105 proofs](AuditSpin.md).
@@ -775,7 +777,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 14959 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 15137 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -860,3 +862,4 @@ These 14959 declarations are grouped by their role in the proofs. The [verificat
 * [What can partial readings of the system’s size reveal?](AuditSizeSamples.md)
 * [How much does the size at launch determine?](AuditFiniteRecord.md)
 * [Can we recover the orbit of the pair and all three masses?](AuditSlowPair.md)
+* [How many derivatives determine all three distances?](AuditSideRecord.md)

@@ -10,6 +10,8 @@ How much of the motion does that number reveal? The answer depends on the qualit
 
 **Lean proof.** At any time when both systems have three distinct positions, compare the value of $`I`$ and its derivatives through order $`N`$. [One finite order works for every pair of launches](FiniteRecord.md). Agreement fixes the entire size graph, every binary collision date and the full interval of existence, even for systems with different masses. The smallest such order is unknown. The question of recovering the individual bodies comes later.
 
+There is a sharper answer when we measure the distances separately and keep the masses and gravity fixed. [Five derivatives of each distance](SideRecord.md) plus the lengths themselves suffice. If any two sides have different lengths at the start, three derivatives suffice.
+
 ## The seven types of final motion
 
 If the motion lasts forever and the masses are known, [the growth of this one number](FinalMotion.md) distinguishes all seven long-term outcomes. It can reveal the mass of an escaping body even if the other pair also separates. [Lean checks the full equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). This uses limits of the record and leaves open the detailed history of the triangle.
