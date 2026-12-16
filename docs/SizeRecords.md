@@ -81,6 +81,8 @@ For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infi
 
 [At orders 14 and 15](FreeDirection.md) we can distinguish the records that give a finite list from those compatible with a continuous range of sixteenth coefficients.
 
+The smallest **number of coefficients** needed for a finite list is [nine](NineNumbers.md). The smallest **highest order** is [16](FiniteOrbits.md). The same nine choices attain both.
+
 **Lean checked.** [Five orbits can look the same through order 17](MoreOrbits.md) and three through 19. With the masses and gravity known, order 16 leaves at most two orbits and the tie can persist through order 19.
 
 **Lean checked.** With the masses and gravity known, [order 20 is the smallest order that always identifies the orbit](Twenty.md). The proof can omit the coefficient at order 19. Some mass triples require [only order 16](Twenty.md#a-test-using-just-the-masses).

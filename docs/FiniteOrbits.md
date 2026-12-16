@@ -25,6 +25,8 @@ These are exact numbers. Seventeen readings taken at different times would be a 
 
 The **order** 16 is sharp. At that order the largest possible **number** of distinct orbits is [between 5 and 120](MoreOrbits.md#how-large-could-the-list-be). The [upper bound drops to 60](../ThreeBody/SpatialTurningOrbits.lean#L81) if $`J_8=0`$ and to 24 if also $`J_{10}=0`$. Knowing the [energy or angular momentum](TwoOrbits.md) gives much smaller bounds. If we know the masses and gravity, [order 20 leaves exactly one motion](Twenty.md).
 
+**How many of those coefficients do we need?** [Nine are necessary and sufficient for a finite list](NineNumbers.md). The nine alone give a bound of 480. The bound of 120 here uses all the information through order 16.
+
 At orders 14 and 15, [we can tell which records leave a finite list](FreeDirection.md). At order 15 the test needs just two candidates. When neither passes, at most 240 orbits fit.
 
 An orbit starts with three separate bodies at time zero and follows them as far as possible in both directions. We use [binary continuation](Spatial.md) when just two meet. The collision we observe can be the first or a later one. For the orbit count, compare all possible histories at the same time $`\tau`$. Only the reference history has to be known to have a collision there.

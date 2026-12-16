@@ -65,6 +65,8 @@ Every value in the resulting interval [comes from an actual trajectory](../Three
 
 The bounds here describe exact records. They give no error tolerance for testing whether a real measurement is exactly zero. The largest attainable number of isolated alternatives remains open in this project.
 
+If we can choose individual coefficients, [nine questions always suffice](NineNumbers.md) to narrow the possibilities to a finite list.
+
 ## Check the proofs
 
 Save the following as `Review.lean` in the project root. The short [build instructions](Verification.md) explain how to get Lean and the pinned dependencies.

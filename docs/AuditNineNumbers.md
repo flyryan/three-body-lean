@@ -1,0 +1,115 @@
+# Nine size coefficients are necessary and sufficient for a finite list
+
+[Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
+
+[Nine fixed coefficients give at most 480 orbits](NineNumbers.md). Eight adaptive queries at any orders can leave a continuum of distinct global motions.
+
+## A universal list using nine coefficients and two signs
+
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.count`](../ThreeBody/SpatialSparseSquare.lean#L53)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.input_iff`](../ThreeBody/SpatialSparseSquare.lean#L59)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.complete_square`](../ThreeBody/SpatialSparseSquare.lean#L87)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.anchored`](../ThreeBody/SpatialSparseSquare.lean#L92)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.squared`](../ThreeBody/SpatialSparseSquare.lean#L109)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.sign_test`](../ThreeBody/SpatialSparseBranches.lean#L57)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.centered_product`](../ThreeBody/SpatialSparseBranches.lean#L67)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.match_geometry`](../ThreeBody/SpatialSparseBranches.lean#L79)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.tags`](../ThreeBody/SpatialSparseBranches.lean#L106)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.low_terms`](../ThreeBody/SpatialSparseDetect.lean#L52)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.detected`](../ThreeBody/SpatialSparseDetect.lean#L71)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.nine_small`](../ThreeBody/SpatialSparseDetect.lean#L85)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.witness`](../ThreeBody/SpatialSparseDetect.lean#L93)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.first_sixteen`](../ThreeBody/SpatialSparseUpper.lean#L49)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.unique_orbit`](../ThreeBody/SpatialSparseUpper.lean#L65)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.nine_enough`](../ThreeBody/SpatialSparseUpper.lean#L86)
+
+## A dimension bound for arbitrary adaptive smooth scalar observations
+
+* [`MeasurementDimension.vector`](../ThreeBody/SpatialDimensionInverse.lean#L24)
+* [`MeasurementDimension.component`](../ThreeBody/SpatialDimensionInverse.lean#L31)
+* [`MeasurementDimension.derivative`](../ThreeBody/SpatialDimensionInverse.lean#L36)
+* [`MeasurementDimension.inverse_chart`](../ThreeBody/SpatialDimensionInverse.lean#L47)
+* [`MeasurementDimension.loses_at_most_one`](../ThreeBody/SpatialDimensionSlice.lean#L17)
+* [`MeasurementDimension.slice`](../ThreeBody/SpatialDimensionSlice.lean#L27)
+* [`MeasurementDimension.pullback`](../ThreeBody/SpatialDimensionHistory.lean#L21)
+* [`MeasurementDimension.start`](../ThreeBody/SpatialDimensionHistory.lean#L40)
+* [`MeasurementDimension.extend`](../ThreeBody/SpatialDimensionHistory.lean#L54)
+* [`MeasurementDimension.adaptive`](../ThreeBody/SpatialDimensionAdaptive.lean#L18)
+
+## The nine independent parameters and smoothness at every order
+
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.dimension`](../ThreeBody/SpatialParametersDomain.lean#L64)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.open_domain`](../ThreeBody/SpatialParametersDomain.lean#L67)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.inhabited`](../ThreeBody/SpatialParametersDomain.lean#L73)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.possible`](../ThreeBody/SpatialParametersDomain.lean#L77)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.active`](../ThreeBody/SpatialParametersDomain.lean#L92)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.evaluate`](../ThreeBody/SpatialParametersSmooth.lean#L50)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.components`](../ThreeBody/SpatialParametersSmooth.lean#L64)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.reading`](../ThreeBody/SpatialParametersSmooth.lean#L70)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.pinned`](../ThreeBody/SpatialParametersVary.lean#L50)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.fits`](../ThreeBody/SpatialParametersVary.lean#L79)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.varying`](../ThreeBody/SpatialParametersVary.lean#L86)
+
+## Identical replies from distinct global motions and the least query count
+
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.regular`](../ThreeBody/SpatialParametersQuery.lean#L61)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.interval`](../ThreeBody/SpatialParametersQuery.lean#L68)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.launch`](../ThreeBody/SpatialParametersLaunch.lean#L61)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.physical_interval`](../ThreeBody/SpatialParametersLaunch.lean#L80)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.many`](../ThreeBody/SpatialParametersLaunch.lean#L101)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.Many.fails`](../ThreeBody/SpatialParametersLeast.lean#L57)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.schedule`](../ThreeBody/SpatialParametersLeast.lean#L79)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.same_answers`](../ThreeBody/SpatialParametersLeast.lean#L82)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.upper`](../ThreeBody/SpatialParametersLeast.lean#L90)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.lower`](../ThreeBody/SpatialParametersLeast.lean#L97)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Parameters.least`](../ThreeBody/SpatialParametersLeast.lean#L107)
+
+## A common time interval without a second collision
+
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.norm`](../ThreeBody/SpatialAnalyticWindowBounds.lean#L53)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.shrink_pos`](../ThreeBody/SpatialAnalyticWindowBounds.lean#L64)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.bounded`](../ThreeBody/SpatialAnalyticWindowBounds.lean#L66)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.extend`](../ThreeBody/SpatialAnalyticWindowBounds.lean#L79)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.injective`](../ThreeBody/SpatialAnalyticWindowCube.lean#L50)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.onto`](../ThreeBody/SpatialAnalyticWindowCube.lean#L54)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.forward`](../ThreeBody/SpatialAnalyticWindowCube.lean#L67)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.back_at`](../ThreeBody/SpatialAnalyticWindowCube.lean#L70)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.radius`](../ThreeBody/SpatialAnalyticWindowCube.lean#L73)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.away`](../ThreeBody/SpatialAnalyticWindowCube.lean#L81)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.common`](../ThreeBody/SpatialAnalyticWindowCommon.lean#L53)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.ordinary`](../ThreeBody/SpatialAnalyticWindowIsolation.lean#L48)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.branched`](../ThreeBody/SpatialAnalyticWindowIsolation.lean#L60)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.isolation`](../ThreeBody/SpatialAnalyticWindowIsolation.lean#L68)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.rebase`](../ThreeBody/SpatialAnalyticWindowRebase.lean#L54)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.earlier`](../ThreeBody/SpatialAnalyticWindowPhysical.lean#L51)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.physical`](../ThreeBody/SpatialAnalyticWindowPhysical.lean#L68)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.interval_of_realizes`](../ThreeBody/SpatialAnalyticWindowLocal.lean#L54)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Window.local_interval`](../ThreeBody/SpatialAnalyticWindowLocal.lean#L68)
+
+## The optimal query count for any prescribed delay and any gravity
+
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.center`](../ThreeBody/SpatialSimilarityLaw.lean#L50)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.energy`](../ThreeBody/SpatialSimilarityLaw.lean#L54)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.vector`](../ThreeBody/SpatialSimilarityLaw.lean#L59)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.velocity`](../ThreeBody/SpatialSimilarityLaw.lean#L68)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.acceleration`](../ThreeBody/SpatialSimilarityLaw.lean#L74)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.time`](../ThreeBody/SpatialSimilarityFlight.lean#L46)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.cross`](../ThreeBody/SpatialSimilarityFlight.lean#L49)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.regular`](../ThreeBody/SpatialSimilarityFlight.lean#L60)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.laws`](../ThreeBody/SpatialSimilarityFlight.lean#L74)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.flight`](../ThreeBody/SpatialSimilarityFlight.lean#L89)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.initial`](../ThreeBody/SpatialSimilarityScale.lean#L46)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.maximal`](../ThreeBody/SpatialSimilarityScale.lean#L52)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.global`](../ThreeBody/SpatialSimilarityScale.lean#L71)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.rate`](../ThreeBody/SpatialSimilarityTerms.lean#L46)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.positive`](../ThreeBody/SpatialSimilarityTerms.lean#L62)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.row`](../ThreeBody/SpatialSimilarityTerms.lean#L64)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.eligible`](../ThreeBody/SpatialSimilarityObserve.lean#L51)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.adjust`](../ThreeBody/SpatialSimilarityObserve.lean#L56)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.scale_exists`](../ThreeBody/SpatialSimilarityObserve.lean#L80)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.scaled_query`](../ThreeBody/SpatialSimilarityInterval.lean#L52)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.interval`](../ThreeBody/SpatialSimilarityInterval.lean#L65)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.any_policy`](../ThreeBody/SpatialSimilarityInterval.lean#L82)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.Ambiguous.continuum`](../ThreeBody/SpatialSimilarityLeast.lean#L59)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.Ambiguous.infinite`](../ThreeBody/SpatialSimilarityLeast.lean#L74)
+* [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Similarity.least`](../ThreeBody/SpatialSimilarityLeast.lean#L90)

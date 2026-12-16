@@ -38,6 +38,7 @@ Use three positive point masses in space. The time and size units are fixed. A b
 * **Two ranges of collision angles.** The [fourth angular polynomial](SharpOrders.md#two-ranges-of-angles) provides a test for recovering the whole orbit and masses when that information is missing.
 * **No extra data.** At any binary collision, [at most 120 orbits fit through order 16](FiniteOrbits.md). This includes cases where the size graph has zero slope and neither energy nor angular momentum is known.
 * **One order earlier.** [The two-sign test](FreeDirection.md) separates a finite list from a continuous range of possibilities for the next coefficient.
+* **Choose the orders.** [Nine fixed coefficients](NineNumbers.md) suffice for a finite list. Eight can fail even if we know the date of the first collision.
 * **All angles with unknown masses.** With energy and angular momentum known, [the order-16 data leave at most two possible orbits](TwoOrbits.md). The bound is attained.
 * **Resolving a tie.** Given both conserved quantities, [the next derivative separates two orbits](AngleTest.md) exactly when the squared cosine of the angle at collision has nonzero rate. [Order 17 is sharp](SharpAngles.md).
 * **Testing the input.** [Eleven real numbers](AllOrders.md#could-any-collision-produce-these-numbers) determine which collision records are physically possible at any order. Examples with [19](CollisionData.md) and [23](LongMatch.md) matching orders give exactly two orbits with the supplied conserved quantities.

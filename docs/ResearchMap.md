@@ -34,6 +34,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [Can the graph tell us the sign of the energy?](HiddenEnergy.md) Even opposite signs can give identical coefficients through 25. The first difference also sets the scale of the measurement error we can tolerate.
 * [When does one collision leave only finitely many orbits?](FiniteOrbits.md) Order 15 can leave a continuum. Order 16 always leaves at most 120. One extra size reading can determine the whole graph.
 * [Which records hide a direction?](FreeDirection.md) At order 15, two tests decide whether the next coefficient can vary continuously.
+* [How many coefficients do we need?](NineNumbers.md) Nine leave a finite list. Eight can fail even if we choose the next question after hearing the last answer.
 * [How many motions can fit the same numbers?](MoreOrbits.md) Five through order 17 and three through 19. If masses and gravity are known, at most two through 16 and sometimes still two through 19.
 * [How many readings are enough?](ThreeChoices.md) For any finite list of predictions, two dates suffice if the error bound is known. Three dates cover all accuracies. Both counts are sharp.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.

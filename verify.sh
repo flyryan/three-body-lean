@@ -282,6 +282,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Batch.Five.pairs2"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Batch.Five.pairs3"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Batch.Five.pairs4"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Lift.Sparse.count"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"
