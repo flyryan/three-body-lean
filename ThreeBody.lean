@@ -169,3 +169,4 @@ public import ThreeBody.SpatialShareNoise
 public import ThreeBody.SpatialRoundingHistory
 public import ThreeBody.SpatialTransferBoundary
 public import ThreeBody.SpatialMassBandRule
+public import ThreeBody.SpatialMassProbeMillion

@@ -48,7 +48,7 @@ Use positive integers, fractions such as `41/100` or decimals such as `0.41`. Ea
 
 [The complete rule for positive real masses](Thresholds.md#all-positive-masses) determines where 16 stops working. If the two lighter masses are unequal, increase the heaviest mass past the threshold and the answer stays at 18 except on two finite lists.
 
-[The first ratio where any split requires 18](CriticalMass.md) is about 11.70129. At that exact ratio only one split does.
+[The first ratio where any split requires 18](CriticalMass.md) is about 11.70129. At that exact ratio only one split does. [Four verified inputs per heavy mass](MillionSplits.md) determine the answer for every integer split in three complete examples.
 
 [The number of exceptional choices](LightSplit.md#the-count) is known for every split. With the two lighter masses 42 and 58, for example, there are none.
 

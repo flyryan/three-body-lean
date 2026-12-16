@@ -85,7 +85,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 21402 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 21441 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -593,6 +593,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **Where does 16 first fail?** [The lowest threshold](docs/CriticalMass.md#the-cutoff) is about 11.70128794. At that exact threshold, only one split needs 18. The smaller body has about 48.617872% of the combined lighter mass. Just above it, [one interval of splits needs 18](docs/CriticalMass.md#just-above-the-cutoff) and every other split still gives 16. Lean gives rigorous bounds to 120 decimal places for the heavy ratio and 60 for the split.
 
+**How quickly does that interval grow?** Divide a million units between the two lighter bodies. Of the 500,000 possible splits, [six require order 18](docs/MillionSplits.md) if the heavy body has 11,701,288 units. Give it another 12 and the count rises to 78. Lean checks all the splits by proving where the interval begins and ends.
+
 **Can we calculate the answer for a particular mass list?** [Enter the three masses](docs/MassTest.md#try-the-calculator). With 3, 4 and 5 the answer is 16. With 7000, 41 and 59 it’s 18. The calculator uses exact rational arithmetic and also accepts [two ratios](docs/MassTest.md#two-ratios-are-enough) that cover some irrational masses.
 
 **How often do we need the last two orders?** Fix the two lighter masses. [At most three choices for the heaviest mass](docs/ThreeRatios.md) require going past 18. [The smaller body’s share of the combined lighter mass](docs/LightSplit.md#the-count) tells us the exact count. With 41 and 59 the exceptional orders are 20, 19 and 20, in that order. With 417 and 583 just the two 20s remain. With 42 and 58, order 18 always suffices.
@@ -671,7 +673,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **4444 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21402 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **4456 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21441 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -1073,6 +1075,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** [At most three exceptions](ThreeBody/SpaceRarityThree.lean#L62) for any fixed lighter pair. The [complete classification with masses 41 and 59](ThreeBody/SpaceRarityPhase.lean#L15) gives [three irrational exceptions](ThreeBody/SpaceRaritySharp.lean#L56). See [why a decimal search misses all three](docs/ThreeRatios.md#independent-arithmetic-checks).
 * **Lean checked.** The [full mass diagram](docs/Thresholds.md) gives [the least order](ThreeBody/SpaceRarityFull.lean#L49) for every positive mass triple. See [the sharp cutoff](ThreeBody/SpaceRarityUniform.lean#L77), [the one-unit transfer](ThreeBody/SpatialTransferInteger.lean#L42), [the exact error limit](ThreeBody/SpatialTransferPrecision.lean#L30) and [the limit of finite readings](ThreeBody/SpatialTransferBoundary.lean#L41).
 * **Lean checked.** [The critical ratio](docs/CriticalMass.md) has [one exceptional split](ThreeBody/SpaceRarityOptimal.lean#L38) at equality. See [the exact decimal bounds](ThreeBody/SpaceRarityOptimal.lean#L50), [the interval of order-18 splits](ThreeBody/SpatialMassBandRule.lean#L30) and [how fast its endpoints can move](ThreeBody/SpatialMassBandBounds.lean#L42).
+* **Lean checked.** [Six splits become seventy-eight](docs/MillionSplits.md) when the heavy mass increases by 12 units. See [the first four boundary points](ThreeBody/SpatialMassProbeSix.lean), [all the other splits](ThreeBody/SpatialMassProbePhysical.lean#L49) and [three exact counts](ThreeBody/SpatialMassProbeMillion.lean#L54).
 * **Lean checked.** The [exact count for every pair of lighter masses](docs/LightSplit.md) takes the values 3, 2, 1 and 0. See the [two cutoffs](ThreeBody/SpaceRaritySplits.lean#L13), [realization at any gravity](ThreeBody/SpaceRaritySplitData.lean#L33) and [rounding thresholds](ThreeBody/SpatialShareBinary.lean#L30).
 * **Lean checked.** For [the rational 41-to-59 family](docs/TwoSigns.md), the transition has [degree 29](ThreeBody/SpaceRarityExactDegree.lean#L45). A fixed list of rational polynomial signs must contain [at least two tests, one of degree 29 or more](ThreeBody/SpaceRarityPhysicalTests.lean#L86). Two tests of degrees 1 and 29 attain both bounds.
 * **Lean checked.** For that same family, [the exact measurement limit](docs/MassPrecision.md#the-exact-limit) follows from the two closest fractions with different answers. Given a denominator bound and a reading with an error bar, [the calculator](MassPrecision.lean) finds [every compatible order and a simplest example for each](ThreeBody/SpatialFareyWitness.lean#L24).
