@@ -157,3 +157,4 @@ public import ThreeBody.SpatialTrialsWorst
 public import ThreeBody.SpaceFlyoutCoulombImpactKnownSharp
 public import ThreeBody.SpatialPrefixDichotomy
 public import ThreeBody.SpatialSimilarityLeast
+public import ThreeBody.SpatialTimeMirrorCheck

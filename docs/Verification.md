@@ -352,6 +352,8 @@ For [the test at order 15](FreeDirection.md#check-the-proofs), build `ThreeBody.
 
 For [the nine-coefficient result](NineNumbers.md#check-the-proofs), build `ThreeBody.SpatialSimilarityLeast`. Check `MeasurementDimension.adaptive` and, in `Impact.ContactSeries.Lift`, check `Sparse.nine_enough`, `Window.physical`, `Similarity.any_policy` and `Similarity.least`.
 
+For [time symmetry](Reversal.md#check-the-proofs), build `ThreeBody.SpatialTimeMirrorCheck`. In `Impact.ContactSeries.Lift` check `Mirror.iff_test`, `Mirror.both`, `Mirror.nineteen`, `Dates.first_iff`, `Dates.rising` and `Dates.stationary`. [Two arithmetic checks](../checks/README.md#the-order-19-example) compare the proof data and recompute the coefficients at nearby rational points.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

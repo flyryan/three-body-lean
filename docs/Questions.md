@@ -68,6 +68,8 @@ If we know the masses and gravity and record each pair’s distance separately, 
 
 When the masses and gravity are known, [order 20 determines the orbit](Twenty.md) at any binary collision. A [simple mass test](Twenty.md#a-test-using-just-the-masses) often gives 16, and [knowing the energy](AnyContact.md) always does. Can we tell exactly which mass triples need more than 16? How accurately can we estimate the coefficients from noisy observations? Near the [unknown-mass cutoff](SharpOrders.md#check-the-proofs), how does the required precision depend on the mass ratios?
 
+**Does the motion look the same backward from the collision?** [Three coefficients decide](Reversal.md). If any of the three is nonzero, order 19 suffices for identification with the masses and gravity known.
+
 With unknown masses and the two conserved quantities given, [order 16 can leave two orbits](TwoOrbits.md). [Order 17 separates a tie exactly when the squared cosine is changing](AngleTest.md). [Two examples with equal energy and angular momentum](LongMatch.md) require order 24. Without those extra measurements, [even opposite signs of energy can give the same graph through order 25](HiddenEnergy.md).
 
 With only the size graph at a binary collision, [order 16 leaves at most 120 orbits](FiniteOrbits.md) and order 15 can leave a continuum. [Five can agree through order 17 and three through order 19](MoreOrbits.md). What is the largest possible count at each order? Does some finite order always identify a single orbit when the masses are unknown? How accurate must [one additional reading](FiniteOrbits.md#one-more-size-reading) be to recover the entire graph?

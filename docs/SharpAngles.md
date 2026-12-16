@@ -83,7 +83,7 @@ The two squares must be different. Their sum is therefore positive, which forces
 
 Once the total energy is known, [order 16 identifies the whole orbit](AnyContact.md). [The proof that 15 can fail](SharpOrders.md#when-the-masses-are-known) already includes every equal-partner mass triple. Together these give the [two different thresholds for energy and motion](../ThreeBody/SpatialSplitEqual.lean#L67).
 
-With unequal colliding bodies, known masses and gravity, [a pair can agree through 19](MoreOrbits.md#two-motions-with-the-same-three-masses) if we have no energy measurement. [Order 20 always resolves the ambiguity](Twenty.md).
+With unequal colliding bodies, known masses and gravity, [a pair can agree through 19](MoreOrbits.md#two-motions-with-the-same-three-masses) if we have no energy measurement. [Order 20 always resolves the ambiguity](Twenty.md). [That last ambiguity requires symmetry in time](Reversal.md).
 
 The right angle is special at orders 14 and 15. When it hides a direction of motion, [the possible sixteenth coefficients fill an interval](FreeDirection.md#why-a-direction-can-disappear). At order 15 this requires a compatible pair of equal masses.
 

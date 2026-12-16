@@ -1094,6 +1094,17 @@ python3 -B checks/research/impact_known.py
 
 [The first script](research/impact_clusters.py) checks groups of three and five with varying masses. [The second](research/impact_known.py) checks a pair with identical masses. Both compare their generated Lean source byte for byte. Printed decimals are for orientation. The [formal proofs](../docs/MoreOrbits.md#check-the-proofs) independently check every integer bound and include deliberately corrupted proposals.
 
+## The order-19 example
+
+[The increasing example](../docs/Reversal.md#why-order-19-matters) uses the same masses in both motions. From the project root run
+
+```sh
+python3 -B checks/research/impact_slope.py
+python3 -B checks/research/impact_slope_newton.py
+```
+
+[The first](research/impact_slope.py) checks a rational interval certificate for a root in nine variables and compares the generated Lean source byte for byte. [The second](research/impact_slope_newton.py) evaluates Newton’s equations at the rational centers of both fixed-mass examples. The agreeing coefficients there differ by less than $`2^{-230}`$. [Lean proves exact agreement at the enclosed roots](../docs/Reversal.md#check-the-proofs).
+
 ## The order-20 cutoff
 
 [Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.

@@ -209,6 +209,8 @@ I wanted to know when we could stop earlier. [Two simple checks](FreeDirection.m
 
 What if I could choose the next measurement based on the answers so far? [Nine are enough to leave a finite list](NineNumbers.md) without knowing the masses. With only eight, that freedom still leaves infinitely many possibilities in the worst case.
 
+I then looked at what the two motions that agree through 19 have in common. [Three numbers in the graph](Reversal.md) decide whether the whole orbit has time symmetry. With the masses and gravity known, every orbit that fails the test is unique by order 19.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -274,3 +276,4 @@ What if I could choose the next measurement based on the answers so far? [Nine a
 * [Five motions, three motions and a fixed-mass pair](https://github.com/flyryan/three-body-lean/tree/db8f3d9dbe13dd92a75d86fce56697e6af8ccd41)
 * [The order-20 result with masses known](https://github.com/flyryan/three-body-lean/tree/381a9670fdf8026a4d98dec205525b8544ad01c2)
 * [A test for infinitely many motions](https://github.com/flyryan/three-body-lean/tree/e1b9c836ff52e6b525809f31c5ad1e7d7bf58f51)
+* [Nine measurements for a finite list](https://github.com/flyryan/three-body-lean/tree/5fbb7626edc557fbeae7d9943206987d1fc5557f)
