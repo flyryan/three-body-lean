@@ -205,6 +205,8 @@ I was curious how many of those 120 possibilities could actually occur together.
 
 We could then ask if the next coefficient would break every tie with the masses known. [It does](Twenty.md). I can now say exactly how far we ever need to go in that case, even when the energy, angular momentum and identity of the colliding pair are all missing.
 
+I wanted to know when we could stop earlier. [Two simple checks](FreeDirection.md) tell us which order-15 records still leave a whole interval of possible values for the next coefficient.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -268,3 +270,4 @@ We could then ask if the next coefficient would break every tie with the masses 
 * [Optimal sampling and three alternatives at a collision](https://github.com/flyryan/three-body-lean/tree/5e9cc7fbf7f139feb160b43a38c3b206a1e9879d)
 * [From a continuum to at most 120 orbits at one collision](https://github.com/flyryan/three-body-lean/tree/1e4c77b124abd9037e710a78563ca38c9f711820)
 * [Five motions, three motions and a fixed-mass pair](https://github.com/flyryan/three-body-lean/tree/db8f3d9dbe13dd92a75d86fce56697e6af8ccd41)
+* [The order-20 result with masses known](https://github.com/flyryan/three-body-lean/tree/381a9670fdf8026a4d98dec205525b8544ad01c2)

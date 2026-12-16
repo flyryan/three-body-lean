@@ -155,3 +155,4 @@ public import ThreeBody.SpatialWindowSharpBudget
 public import ThreeBody.SpatialShortSparse
 public import ThreeBody.SpatialTrialsWorst
 public import ThreeBody.SpaceFlyoutCoulombImpactKnownSharp
+public import ThreeBody.SpatialPrefixDichotomy

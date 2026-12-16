@@ -348,6 +348,8 @@ For [the five, three and two orbit examples](MoreOrbits.md#check-the-proofs), bu
 
 For [the sharp order with the masses known](Twenty.md#check-the-proofs), build `ThreeBody.SpaceFlyoutCoulombImpactKnownSharp`. In `Impact.ContactSeries.Resolution`, check `twenty_orbit`, `sixteen_iff`, `Frame.impossible` and `sharp`. The [additional calculation](../checks/README.md#the-order-20-cutoff) uses rational arithmetic and an independent subdivision.
 
+For [the test at order 15](FreeDirection.md#check-the-proofs), build `ThreeBody.SpatialPrefixDichotomy`. In `Impact.ContactSeries.Lift.Prefix`, check `physical`, `one_interval`, `explicit` and `finite_orbits`.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

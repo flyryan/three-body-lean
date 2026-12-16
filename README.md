@@ -81,7 +81,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 18606 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 18657 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -591,6 +591,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **How many different motions could explain the same measurements?** When the two colliding bodies weigh the same, [as many motions as there are real numbers](docs/FiniteOrbits.md#infinitely-many-motions-through-order-15) can agree through order 15. They can even share the same energy, angular momentum vector and collision date. At 16, [the list always drops to 120 or fewer](docs/FiniteOrbits.md), even if we don’t know the masses, gravity or any conserved quantities.
 
+**Can we tell which records leave infinitely many possibilities?** Yes. With the numbers through 15, [two checks on the measurements](docs/FreeDirection.md) decide whether order 16 can vary over a whole interval. If neither check passes, at most 240 orbits fit at the collision date. The ambiguity comes from a direction of sideways motion that the size graph can hide.
+
 **Can we see several of those possibilities?** [Five motions agree through order 17](docs/MoreOrbits.md#five-motions-one-record), each with different masses, energy and angular momentum. Three other motions agree through 19. Even if we weigh all three bodies and know gravity, [two motions can still match through 19](docs/MoreOrbits.md#two-motions-with-the-same-three-masses).
 
 **What if we don’t know any of the masses?** At the same order and any angle, [there are at most two possible orbits](docs/TwoOrbits.md#how-many-orbits-fit) if we know the energy and angular momentum magnitude. [Two different mass triples](docs/TwoOrbits.md#two-escaping-systems) actually produce this ambiguity. In each case the third body escapes while the pair stays together. When the size graph has a nonzero slope at the collision, knowing either energy or angular momentum suffices for the bound of two. Knowing neither leaves at most four possibilities.
@@ -637,7 +639,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **3897 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **18606 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **3909 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **18657 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -1028,6 +1030,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** [No test through order 25 always recovers the sign of the energy](ThreeBody/SpaceFlyoutCoulombImpactProgBoxFreeRule.lean#L65). The [two examples](docs/HiddenEnergy.md) and the [general measurement theorem](ThreeBody/SpatialHiddenEnergyUniform.lean#L90) quantify how the precision needed to distinguish two alternatives depends on the observation time.
 * **Lean checked.** [Three orbits through order 17](ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterTrioExact.lean#L65) can share the same energy or the same angular momentum. [Two or three readings](ThreeBody/SpatialWindowSharpBudget.lean#L139) are optimal in the two [sampling problems](docs/ThreeChoices.md).
 * **Lean checked.** [Order 16 is the first order](ThreeBody/SpatialInfiniteLeast.lean#L71) that always leaves a finite list of orbits at a binary collision. The [upper bound of 120](docs/FiniteOrbits.md#where-120-comes-from) requires no mass measurements.
+* **Lean checked.** [The test for an infinite family](ThreeBody/SpatialPrefixDichotomy.lean#L102) uses both signs of one square root. At order 15, the [possible next coefficients](docs/FreeDirection.md#what-can-the-next-coefficient-be) fill at most one interval of positive length plus isolated points.
 * **Lean checked.** [Five different mass triples](docs/MoreOrbits.md) give the same size coefficients through order 17. With known masses and gravity, [two orbits can agree through order 19](ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L71).
 * **Lean checked.** [Order 20 is the smallest guaranteed order](ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L61) for all mass triples when the masses and gravity are given. The [proof](docs/Twenty.md#why-the-last-tie-has-to-break) identifies the initial data and entire orbit at any binary collision.
 * **Lean checked.** [Sharp orders at a changing angle](docs/SharpAngles.md) are 17 in general and 15 when the squared cosine is at least one third, assuming its rate is nonzero and the two conserved quantities are given. For [known masses with equal colliding partners](ThreeBody/SpatialSplitEqual.lean#L67) the least order for the orbit is 16 without supplying energy.

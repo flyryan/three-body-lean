@@ -85,6 +85,8 @@ Once the total energy is known, [order 16 identifies the whole orbit](AnyContact
 
 With unequal colliding bodies, known masses and gravity, [a pair can agree through 19](MoreOrbits.md#two-motions-with-the-same-three-masses) if we have no energy measurement. [Order 20 always resolves the ambiguity](Twenty.md).
 
+The right angle is special at orders 14 and 15. When it hides a direction of motion, [the possible sixteenth coefficients fill an interval](FreeDirection.md#why-a-direction-can-disappear). At order 15 this requires a compatible pair of equal masses.
+
 ## Check the proofs
 
 Run `lake build ThreeBody.SpatialSplitEqual` with the [pinned toolchain](Verification.md). Save this as `Check.lean` and run `lake env lean Check.lean`.

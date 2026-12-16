@@ -72,6 +72,8 @@ With unknown masses and the two conserved quantities given, [order 16 can leave 
 
 With only the size graph at a binary collision, [order 16 leaves at most 120 orbits](FiniteOrbits.md) and order 15 can leave a continuum. [Five can agree through order 17 and three through order 19](MoreOrbits.md). What is the largest possible count at each order? Does some finite order always identify a single orbit when the masses are unknown? How accurate must [one additional reading](FiniteOrbits.md#one-more-size-reading) be to recover the entire graph?
 
+At order 15, [try both signs of one square root](FreeDirection.md#how-to-check-a-record). This tells you whether the next coefficient can vary over a whole interval. If neither sign passes, at most 240 orbits match.
+
 With just the energy or the angular momentum supplied, [three alternatives can survive through order 17](ThreeChoices.md#three-orbits-fit-the-same-collision-record). Can four? Given a finite list of possible motions and an instrument error bound, [two dates suffice for all decisions on short intervals](ThreeChoices.md). How can we compute a safe interval length?
 
 When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#what-the-general-theorem-requires) can identify them without a known total. The two outside masses must differ and at least one of the two slopes must be nonzero.

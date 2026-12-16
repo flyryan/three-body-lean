@@ -31,6 +31,8 @@ We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a reg
 
 With neither conserved quantity supplied, [five orbits can fit through order 17](MoreOrbits.md#five-motions-one-record). If we know all three masses and gravity instead, [two can fit through order 19](MoreOrbits.md#two-motions-with-the-same-three-masses). [Order 20 then settles the motion](Twenty.md).
 
+One order earlier, [a test at order 15](FreeDirection.md) decides which records can hide a continuous range of sixteenth coefficients.
+
 The count concerns exact collision data. We still lack a practical algorithm for finding all the candidates. For a given finite list of predictions, [the sampling theorem](ThreeChoices.md) describes how much information can survive measurement error.
 
 ## Two escaping systems

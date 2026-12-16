@@ -47,6 +47,7 @@ The [upper bound of 120](FiniteOrbits.md#where-120-comes-from) counts possibilit
 Supply the three masses and the gravitational constant $`G`$. We still don't know which two bodies met. We haven't measured energy or angular momentum.
 
 * [Order 8 leaves at most two energies](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesLabels.lean#L69). The comparison even allows different collision dates.
+* [Check whether order 15 already gives a finite list](FreeDirection.md) when the masses are unknown.
 * [Order 16 leaves at most two whole orbits](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54) at the given date. For each possible energy, [at most one orbit fits](AnyContact.md).
 * [Order 20 identifies the orbit for every mass triple](Twenty.md). The example below shows that 19 can fail.
 

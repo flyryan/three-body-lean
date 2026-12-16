@@ -64,6 +64,8 @@ The [higher-order comparison](../ThreeBody/SpaceFlyoutCoulombImpactJetTwin.lean#
 
 If the energy is missing but all the masses and gravity are known, [at most two orbits fit at order 16](MoreOrbits.md#what-we-gain-by-weighing-the-bodies). A tie can persist through 19. [Order 20 resolves every tie](Twenty.md#why-the-last-tie-has-to-break).
 
+If the masses are unknown too, [two tests at order 15](FreeDirection.md) decide whether an interval of sixteenth coefficients is possible.
+
 At order 16, [energy and angular momentum alone leave at most two orbits](TwoOrbits.md#how-many-orbits-fit), regardless of the collision angle. [Two escaping systems](TwoOrbits.md#two-escaping-systems) show why uniqueness fails in general. [The angle test](AngleTest.md) determines when order 17 breaks such a tie. A [pair with different masses](CollisionData.md) first separates at order 20.
 
 The [nine readings and the cubic-clock derivatives through order 13](../ThreeBody/SpatialEveryThirteen.lean#L58) contain equivalent information at a binary contact. This equivalence even allows different masses, energies, gravitational constants and observation dates.
