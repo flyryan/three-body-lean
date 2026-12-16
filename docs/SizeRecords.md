@@ -79,6 +79,8 @@ For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infi
 
 For two orbits matching through 16 with the same energy and angular momentum magnitude, [a test from six coefficients](AngleTest.md) tells us whether order 17 separates them.
 
+[Lean also checks exactly which records are possible](CollisionData.md) through order 20. One example with **different** mass triples has two global motions matching through 19 with the same energy and angular momentum vector. At order 20 each is unique. The calculation for **fixed** masses below concerns different data.
+
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.

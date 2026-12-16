@@ -28,6 +28,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [How much detail is necessary?](SharpOrders.md) The worst case with masses and energy fixed requires order 16. For aligned collisions passing a slope and energy test, even with unknown masses we can give a sharp answer.
 * [Can different mass triples give the same readings?](TwoOrbits.md) Even at order 16 and with energy and angular momentum known, exactly two orbits can fit.
 * [Does the next measurement separate the two?](AngleTest.md) Six coefficients tell us whether to expect a difference at order 17, given the two conserved quantities.
+* [Which collision records can gravity produce?](CollisionData.md) Eleven numbers give a feasibility test through order 20. Two unequal mass triples agree through 19 and first differ at 20.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.
 * [When does one size graph determine the whole orbit?](OneGraph.md) For a recurrent colliding pair during escape, arbitrary positive masses are allowed. [Seven local quantities](LateWeights.md) already recover the masses at known gravity from arbitrarily late matches.
 * [Why measure an eighth quantity at a collision?](AxialContact.md) Two different motions with the same unequal masses, energy and first collision time can agree on the first seven.
@@ -238,7 +239,7 @@ The July calculation tested whether a short list of derivatives serves as a syst
 
 Further work examined unknown masses, ambiguous symmetric configurations, sensitivity to noisy observations, and reconstruction when a generic binary collision is visible in the exact record. Recovering a state locally, identifying a state globally and predicting from that state are three separate problems. The figure-eight simulation at the start of the experiment tested numerical accuracy on a [known orbit](https://arxiv.org/abs/math/0011268).
 
-**What happens when two bodies meet?** In a [worked example](SizeRecords.md#when-two-bodies-meet), two different motions give the same terms through degree 19 of the size record. The term at degree 20 distinguishes them. The [algebraic checks](../checks/README.md#recovering-motion-from-size) help test the proposed general bound.
+**What happens when two bodies meet?** With the masses given, a [draft](SizeRecords.md#when-two-bodies-meet) proposes a general degree-20 bound and the [calculations](../checks/README.md#recovering-motion-from-size) test parts of the proof. With the masses unknown, [two orbits in Lean](CollisionData.md) agree through 19 even with energy and angular momentum given.
 
 **How many input digits do we need?** A draft for unequal masses asks whether [size readings every six time units](SizeRecords.md#one-number-every-six-time-units) can encode any sequence of three symbols. Its proposed answer would force the precision of the starting velocities to grow with the number of readings in the worst case.
 

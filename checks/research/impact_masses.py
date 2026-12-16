@@ -225,6 +225,35 @@ def pair(D, v, delta, speed, velocity, H, order, N=18):
     return I,K,X,T,U
 
 
+def check_tilted(H, coefficient):
+    """Match Tilted.one and Tilted.two to the independent Cartesian recurrence.
+
+    The recurrence sets the outer length to one and lets gravity vary.
+    The two rescalings to the same prescribed gravity leave these data fixed.
+    """
+    h = (o-rad**3)/9
+    g = F(2,9)+h
+    L = (955-3888*h)/1456
+    V = (8575+872640*h)/257544
+    a = F(4486868204,2165485051)-F(67112581536,10827425255)*h
+    gap = (42355815391762056783123401*h/153898351042415475618257587200
+           + F(4179996561451858810547075851,12465766434435653525078864563200))
+    check(2*band==V and H==5*L*a/9, "squared speed and inner energy")
+    check(coefficient==gap and F(34263,10**8)<gap<F(34264,10**8), "gap in physical time")
+    q = 2/(o-rad**3)
+    for ratio, delta, k, strength, mix in [(q,s3/2,o,h,F(1,16)),
+            ((q+1)/3-1,s3/(6*rad),rad,3*h,F(3,16))]:
+        A = (1+ratio)/ratio
+        B,C = ((1+ratio)*(1+j*delta)/2 for j in (1,-1))
+        G = 2*k**3/(9*(B+C))
+        check(G*A==strength and G*(A+B+C)==g, "strengths")
+        check(k*k*B*C/(B+C)==L and k*k*B*C/(B+C)**2==mix, "pair factors")
+        check(k*delta==3*d[0]*h/(2*strength), "signed mass imbalance")
+    check(ij.dot(x,d)==s3/3 and ij.dot(d,(z,transverse,-transverse))==0,
+          "common angle and zero projected velocity")
+    print("PASS exact contact parameters and order-20 gap in Tilted.agreement and Tilted.delta20")
+
+
 def main():
     check(s3*s3==3 and s10*s10==10 and rad*rad==F(5,6), "field basis")
     check(0<rad<1 and 0<s3/2<1 and (s3+s10)/(s3+s10)==1, "field arithmetic")
@@ -252,6 +281,7 @@ def main():
         coefficient = (F(228059944998885866079759323,623288321721782676253943228160)
                        -s3*s10*F(42355815391762056783123401,9972613147548522820063091650560))
         check(coefficient>0 and I[20]-K[20]==coefficient, "twentieth order")
+        check_tilted(H, coefficient)
         check(not any(I[1::2]+K[1::2]), "odd coefficients")
         check(meta[1]>0 and ij.cross(x,u)!=ij.ZERO, "positive energy and nonzero spin")
         print("order 20 first signed difference",I[20]-K[20])

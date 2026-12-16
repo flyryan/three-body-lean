@@ -21,7 +21,7 @@ The bounds apply to spatial Newtonian motion, at every collision angle, with no 
 
 Every bound of two in the table is attained. Whether four is necessary is open here. When the slope is nonzero and the observed collision passes an [energy sign test](../ThreeBody/SpatialDoubleFree.lean#L41), [two suffice](../ThreeBody/SpatialDoubleFree.lean#L58) with no extra measurement. That bound is also attained.
 
-When two orbits have the same energy and angular momentum magnitude, [this six-coefficient test](AngleTest.md) tells us whether the next derivative separates them.
+When two orbits have the same energy and angular momentum magnitude, [this six-coefficient test](AngleTest.md) tells us whether the next derivative separates them. [A second example](CollisionData.md) has exactly two orbits through 19 and one for each order-20 record.
 
 We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a regular start, including its initial positions, velocities, lifetime and later binary collisions. A change of labels, a rotation or reflection, a translation or a uniform change of velocity gives the same explanation. If gravity is unknown there is [one freedom to change scale](OneGraph.md). Fixing gravity removes it.
 
@@ -124,4 +124,4 @@ python3 -B impact_masses.py
 ```
 
 * [The tilted escaping pair](../checks/research/impact_twins.py) uses 1,024-bit interval arithmetic to isolate the parameter more closely, check the escape inequalities and independently evaluate all three Newton equations in series form.
-* [Further examples with different masses](../checks/research/impact_masses.py) use exact algebraic arithmetic. They include coefficient lists that first differ at orders 14, 15, 16, 18, 19 and 20. The tests verify finite series. The physical existence and counting proofs above concern the cases stated in Lean.
+* [Further examples with different masses](../checks/research/impact_masses.py) use exact arithmetic. They include coefficient lists that first differ at orders 14, 15, 16, 18, 19 and 20. The script checks its order-20 difference against the [two global motions proved in Lean](CollisionData.md#how-small-is-the-difference).

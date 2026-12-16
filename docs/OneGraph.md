@@ -12,7 +12,7 @@ What if all eight readings agree at one collision? [Two separate escaping system
 
 If the masses, gravity and energy are known, [a single binary collision at any angle](AnyContact.md) suffices. It can occur anywhere in the lifetime. No escape or later collision is required. See the [sharp orders for one collision](SharpOrders.md), including two ranges of angles where the masses can also be recovered.
 
-Even two escaping histories can [agree through order 17 at a single collision](AngleTest.md#the-decision). These finite records keep much less information than the exact graph over a time interval.
+Even two escaping histories can [agree through order 17 at a single collision](AngleTest.md#the-decision). These finite records keep much less information than the exact graph over a time interval. [Two other orbits](CollisionData.md) with the same energy and angular momentum vector agree through 19.
 
 ## What the theorem says
 

@@ -22,6 +22,8 @@ These are sufficient orders. The [exact criterion](../ThreeBody/SpatialSweepTest
 
 A change in the overall size and a change in this angle are different measurements. For example, the third body can move across the line of sight while the graph of $`I(t)`$ has [zero slope](#an-example-with-a-flat-size-graph). Conversely, the third body can move directly away while keeping the angle fixed. With [zero angular momentum](../ThreeBody/SpatialSweepDecision.lean#L78), every order-16 tie survives. There are [exactly two escaping orbits](../ThreeBody/SpatialSweepTwins.lean#L65) giving one particular order-17 record, even if no conserved quantities are supplied.
 
+[Two more orbits](CollisionData.md) agree through order 19 with the same nonzero angular momentum vector. Their squared cosine is stationary at the collision. The first difference is at order 20.
+
 ### What counts as one orbit?
 
 The result covers ordinary launches of three positive point masses in three dimensions. Each rival must exist at the same date. Its masses, gravity constant, labels and even the identity of the colliding pair can be unknown. Matching the graph [forces a collision on the rival](../ThreeBody/SpatialDoubleTrial.lean#L97).
