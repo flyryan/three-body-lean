@@ -20,7 +20,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [Which escaping systems keep colliding?](Recurrence.md) A single observation of the geometry decides whether the bounded pair collides infinitely many times. [The proof](LongRange.md) shows how the escaping body can keep the pair apart even when their closest distances tend to zero.
 * [When can a pair keep returning?](LateReturns.md) At zero or positive energy, repeated returns below a fixed distance force the third body to escape.
 * [How does the system end up?](FinalMotion.md) The long-term behavior of the moment of inertia distinguishes all seven types of final motion and identifies the mass of a body separating from a pair. [One integer per unit of time](SizeSamples.md) still suffices when the entire list is available.
-* [Do two launches have the same size graph?](FiniteRecord.md) A uniform finite list of exact derivatives suffices for this comparison, even when either launch has binary collisions.
+* [Do two launches have the same size graph?](AllOrders.md) A uniform finite list of exact derivatives suffices at any shared time, even during a binary collision.
 * [How many derivatives determine all three distances?](SideRecord.md) At fixed masses and gravity, five is the sharp upper bound. An exact test takes positions and velocities as input.
 * [When are the actual motions equivalent?](SameMotion.md) One change of reference frame suffices unless a permanently equilateral triangle turns in opposite directions. In a plane the sharp upper bound on the derivative order is three.
 * [Can we weigh the bodies at the instant of release?](SixReadings.md) At rest, six readings suffice for a triangle of positive area with at least two unequal sides. Known gravity fixes the mass scale.
@@ -29,7 +29,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [Can different mass triples give the same readings?](TwoOrbits.md) Even at order 16 and with energy and angular momentum known, exactly two orbits can fit.
 * [Does the next measurement separate the two?](AngleTest.md) Six coefficients tell us whether to expect a difference at order 17, given the two conserved quantities.
 * [Which orders are sharp?](SharpAngles.md) With changing squared cosine the answer can be 15 or 17. With known masses and equal colliding partners, the energy requires 12 or 14 and the orbit requires 16.
-* [Which collision records can gravity produce?](CollisionData.md) Eleven numbers give a feasibility test through order 20. Two unequal mass triples agree through 19 and first differ at 20.
+* [Which collision records can gravity produce?](AllOrders.md#could-any-collision-produce-these-numbers) Eleven numbers give a test at any order. [Two unequal mass triples](CollisionData.md) agree through 19 and first differ at 20.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.
 * [When does one size graph determine the whole orbit?](OneGraph.md) For a recurrent colliding pair during escape, arbitrary positive masses are allowed. [Seven local quantities](LateWeights.md) already recover the masses at known gravity from arbitrarily late matches.
 * [Why measure an eighth quantity at a collision?](AxialContact.md) Two different motions with the same unequal masses, energy and first collision time can agree on the first seven.
@@ -221,6 +221,8 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 ## 5. How much can one measurement reveal?
 
 **Lean checked.** Compare two ordinary launches, even with different masses. [One finite order of differentiation](FiniteRecord.md) suffices to decide whether the size records will ever differ. Matching records force identical lifetimes and collision dates. This leaves open how short the list can be and when it recovers the full state.
+
+**Lean checked.** [One finite bound](AllOrders.md) works across ordinary times and binary collisions. If every finite beginning of a proposed collision record can be realized, one motion realizes the entire record.
 
 **Lean checked.** If the solution lasts forever, [the growth of the moment of inertia](FinalMotion.md) determines its type of final motion. This requires limits of a scalar record. The tests for recovering a state from a short record below address a different question.
 

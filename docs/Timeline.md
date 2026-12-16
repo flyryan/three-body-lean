@@ -191,6 +191,8 @@ We then found [two sets of masses](CollisionData.md) with the same energy and an
 
 We found [a family of collisions](SharpAngles.md#why-order-16-can-miss-a-difference) for which order 16 leaves two orbits and 17 gives one. When the two colliding bodies have equal mass, the size record also tells us the energy at a [sharp order that depends on the third mass](SharpAngles.md#when-the-colliding-bodies-have-equal-mass).
 
+We showed that [one finite comparison](AllOrders.md) works at any time, even at the instant two bodies collide. We also proved that if every finite beginning of a proposed collision record can occur, one actual motion can produce the entire record.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -247,3 +249,4 @@ We found [a family of collisions](SharpAngles.md#why-order-16-can-miss-a-differe
 * [Counting the possible orbits at one collision](https://github.com/flyryan/three-body-lean/tree/8d85c10c97ec3488b8f3a16c693bedeb90cea266)
 * [The six-coefficient angle test](https://github.com/flyryan/three-body-lean/tree/0ff820772395e26cea5c9eea4271d4508a66d0f3)
 * [Collision data and two histories through order 19](https://github.com/flyryan/three-body-lean/tree/f9ca9f76bde29e5526d0bc82f38122778c6c5207)
+* [Sharp orders for angular change and equal partners](https://github.com/flyryan/three-body-lean/tree/16e88729e81a8281334508b2fad731e02dd8a64f)

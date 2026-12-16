@@ -1028,6 +1028,22 @@ Five scripts test the [proposed reconstruction results](../docs/SizeRecords.md).
 
 The two pairs of examples in steps 1 and 4 have different starting conditions. The calculations test parts of the derivation. They still require review of how the algebra represents every allowed physical state.
 
+## Collision coefficients at any order
+
+[Run the example with three unit masses](../docs/AllOrders.md#try-three-equal-masses) from the repository root. To compare the [Lean recurrence](../ThreeBody/SpaceFlyoutCoulombImpactProgPhysical.lean#L71) with a separate Newtonian calculation, use Python 3.12 with the standard library.
+
+```sh
+lake build \
+  ThreeBody.SpatialAllRowsExample
+python3 -B checks/research/impact_ledger.py
+python3 -B checks/research/impact_program.py \
+  lake env lean
+```
+
+The [first script](research/impact_ledger.py) checks 2,016 coefficients through order 20 and another 2,016 after relabeling the bodies. Of 96 cases, 66 have a nonzero scalar triple product. The calculation also detects deliberate changes in each of the eleven inputs.
+
+The [second script](research/impact_program.py) compares 2,604 exact fractions across 100 rows from the [Lean program](research/ImpactRows.lean). Twelve original cases go through order 32 and the rest through 24. Four more rows reverse time. The theorem proves the recurrence for all orders. These runs check the output independently on particular inputs.
+
 ## Negative energy
 
 Run `python checks/run.py collapse`.

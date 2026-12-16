@@ -60,6 +60,8 @@ There is also a [general recognition theorem](Detection.md). For an escaping bod
 
 A [finite comparison at one ordinary time](FiniteRecord.md) determines whether the size records agree everywhere. It also covers solutions with a finite lifetime. In [two right triangles](Weigh.md#three-tests) the finite list identifies all three masses when their sum and gravity are known.
 
+[One finite order](AllOrders.md) now works at any shared instant, even a binary collision. What is the smallest such order? Does allowing ordinary observations in addition to collisions increase it?
+
 If we know the masses and gravity and record each pair’s distance separately, [five derivatives and the initial lengths](SideRecord.md) determine all three graphs. In space four can fail.
 
 [The planar bound is three](SameMotion.md#why-the-plane-is-different). In space, even the distances and their first two derivatives leave at most two possibilities up to a single fixed change of frame.

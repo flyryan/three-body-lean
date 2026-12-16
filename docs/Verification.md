@@ -334,6 +334,8 @@ For [collision data and a tie through 19](CollisionData.md#check-the-result), bu
 
 For [the sharp orders for angular change and equal colliding partners](SharpAngles.md#check-the-proofs), build `ThreeBody.SpatialSplitEqual`. In `ContactSeries` check `Lift.TurningRay.sharp`, `Lift.Crossing.sharp` and `PairEnergy.both`.
 
+For [the comparison at any instant and the test for a proposed list](AllOrders.md#check-the-proofs), build `ThreeBody.SpatialAllRowsExample`. In `ContactSeries.Lift` check `universal`, `least`, `common_motion`, `false_extension` and `Example.exact_record`. [Independent calculations](../checks/README.md#collision-coefficients-at-any-order) compare exact rational coefficients.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

@@ -8,6 +8,8 @@ Imagine two simulations. Each reports a single number at each instant, the momen
 
 Lean proves that such an order exists. **We don't know the smallest order.** A [large upper bound](#an-explicit-upper-bound-outside-lean) illustrates the difference between knowing a test is finite and knowing how to run it efficiently.
 
+The [comparison at any time](AllOrders.md) allows the measurement itself to be made at a binary collision. It uses the same clock for every observation and gives one finite bound across both kinds of time.
+
 ## What has to match?
 
 Use three positive point masses in space with Newtonian gravity. All three starting positions must be distinct. The two launches may have different masses, gravitational constants, positions and velocities. Measure time and size in common units. If a binary collision occurs, use the [continuation rule](Spatial.md) in both systems.

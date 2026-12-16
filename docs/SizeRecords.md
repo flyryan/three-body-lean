@@ -10,6 +10,8 @@ How much of the motion does that number reveal? The answer depends on the qualit
 
 **Lean proof.** At any time when both systems have three distinct positions, compare the value of $`I`$ and its derivatives through order $`N`$. [One finite order works for every pair of launches](FiniteRecord.md). Agreement fixes the entire size graph, every binary collision date and the full interval of existence, even for systems with different masses. The smallest such order is unknown. The question of recovering the individual bodies comes later.
 
+[One comparison covers ordinary times and binary collisions](AllOrders.md) with a common choice of clock.
+
 There is a sharper answer when we measure the distances separately and keep the masses and gravity fixed. [Five derivatives of each distance](SideRecord.md) plus the lengths themselves suffice. If any two sides have different lengths at the start, three derivatives suffice.
 
 If the masses are unknown, measuring each side separately also allows a [six-reading mass test at release from rest](SixReadings.md). It requires a triangle with positive area and at least two different side lengths.
@@ -79,7 +81,7 @@ For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infi
 
 For two orbits matching through 16 with the same energy and angular momentum magnitude, [a test from six coefficients](AngleTest.md) tells us whether order 17 separates them. The [least uniform order is 17](SharpAngles.md) when the squared cosine is changing.
 
-[Lean also checks exactly which records are possible](CollisionData.md) through order 20. One example with **different** mass triples has two global motions matching through 19 with the same energy and angular momentum vector. At order 20 each is unique. The calculation for **fixed** masses below concerns different data.
+[Lean checks which collision records are possible at every order](AllOrders.md#could-any-collision-produce-these-numbers). In [one example](CollisionData.md), two global motions with different masses have the same energy and angular momentum vector. Both match through order 19. Order 20 identifies each uniquely given those conserved quantities.
 
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 

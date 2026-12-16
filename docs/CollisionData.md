@@ -8,6 +8,8 @@ Imagine weighing three bodies by watching a single graph of how spread out they 
 
 There is a more general question behind that example. Given a list of numbers, how do we know whether any motion under gravity could produce it? [Lean proves a test in eleven real variables](../ThreeBody/SpatialLiftCriterion.lean#L81). It works at any angle, including head-on approaches, and allows zero angular momentum.
 
+The formulas on this page go through order 20. The [general test](AllOrders.md#could-any-collision-produce-these-numbers) works to any order and allows missing entries. [Try the calculation](AllOrders.md#try-three-equal-masses) with three equal masses.
+
 ## Two orbits through order 19
 
 Measure size by the moment of inertia $`I(t)`$ about the center of mass. At the collision time $`\tau`$ use the signed cube-root clock $`t=\tau+u^3`$. The graph in this clock has an ordinary Taylor series. Write $`J_n`$ for the coefficient of $`u^n`$. An order-19 record starts at $`J_0`$ and ends at $`J_{19}`$.

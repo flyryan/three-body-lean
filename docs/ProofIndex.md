@@ -94,6 +94,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Sharp orders for a changing squared cosine](SharpAngles.md) are 17 in general and 15 at or above one third. [With equal colliding partners](../ThreeBody/SpatialSplitEqual.lean#L67) fixed masses and gravity suffice to recover the energy by 12 or 14, and the orbit by 16.
 
+[One finite comparison at any time](AllOrders.md) covers [all size graphs](../ThreeBody/SpatialAllRowsUniform.lean#L72). At a collision [the eleven-variable test at any order](../ThreeBody/SpatialAllRowsFits.lean#L109) extends to [infinite lists](../ThreeBody/SpatialAllRowsConsistent.lean#L69). [An example with three unit masses](../ThreeBody/SpatialAllRowsExample.lean#L90) identifies the orbit through order 15.
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -805,7 +807,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 17593 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 17683 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -905,3 +907,4 @@ These 17593 declarations are grouped by their role in the proofs. The [verificat
 * [When one more derivative separates two orbits](AuditAngleTest.md)
 * [Which collision records are physically possible?](AuditCollisionData.md)
 * [How many derivatives are necessary?](AuditSharpAngles.md)
+* [One finite comparison at any time](AuditAllOrders.md)
