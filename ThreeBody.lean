@@ -145,3 +145,4 @@ public import ThreeBody.SpatialAliasEnclosure
 public import ThreeBody.SpatialEveryThreshold
 public import ThreeBody.SpatialFourthUniversal
 public import ThreeBody.SpatialDoubleWitness
+public import ThreeBody.SpatialSweepTest

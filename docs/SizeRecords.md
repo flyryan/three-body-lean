@@ -77,6 +77,8 @@ For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infi
 
 **Lean checked.** With masses, gravity and total energy known, [order 16 suffices](AnyContact.md) at every binary collision and [15 can fail](SharpOrders.md#when-the-masses-are-known). There are also results [without known masses](SharpOrders.md#two-ranges-of-angles) under extra conditions. At every angle with only energy and angular momentum supplied, [order 16 gives at most two possible orbits](TwoOrbits.md). At nonzero slope with neither supplied, the bound is four.
 
+For two orbits matching through 16 with the same energy and angular momentum magnitude, [a test from six coefficients](AngleTest.md) tells us whether order 17 separates them.
+
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.

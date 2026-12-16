@@ -88,6 +88,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Counting the possible orbits](TwoOrbits.md) gives an upper bound of two for unknown masses with energy and angular momentum given. The matching examples can both escape. [Audit](AuditTwoOrbits.md)
 
+[The angle test](AngleTest.md) gives an exact condition for order 17 to separate two different orbits with the same energy, angular momentum magnitude and order-16 record. It uses six graph coefficients.
+
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
@@ -799,7 +801,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 16899 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 17310 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -896,3 +898,4 @@ These 16899 declarations are grouped by their role in the proofs. The [verificat
 * [One collision at any angle with known masses and energy](AuditAnyContact.md)
 * [Exactly how much of one collision is enough?](AuditSharpOrders.md)
 * [Counting the possible orbits from one collision](AuditTwoOrbits.md)
+* [When one more derivative separates two orbits](AuditAngleTest.md)

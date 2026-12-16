@@ -328,6 +328,8 @@ For [the optimal observation orders](SharpOrders.md#check-the-proofs), build `Th
 
 For [the count of possible orbits](TwoOrbits.md#review-the-result), build `ThreeBody.SpatialDoubleWitness`. Check `Double.Trial.two`, `Double.Trial.four_free` and `Magic.sharp_free`. The two scripts compare higher coefficients independently.
 
+For [the angle test](AngleTest.md#check-the-proof), build `ThreeBody.SpatialSweepTest`. Check `Double.Trial.separates`, `Double.Trial.unique_high`, `Double.Trial.unique_sweep` and `Magic.sharp17_free`.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

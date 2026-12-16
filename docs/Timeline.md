@@ -185,6 +185,8 @@ I wanted to know whether we really needed that much detail. We found [two launch
 
 I then asked what happens when none of the masses are known. At order 16 with energy and angular momentum given, we could [narrow the possibilities to two](TwoOrbits.md) at every angle. We also found a pair of genuinely different systems that reach this limit. Both have a third body that gets away.
 
+The next question was whether one more derivative would tell the two apart. We found [an exact test](AngleTest.md) using six numbers from the graph and the two conserved quantities. It works even when we have no observations of the angle at the collision.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -238,3 +240,4 @@ I then asked what happens when none of the masses are known. At order 16 with en
 * [The exact mass-ratio limit for eight readings](https://github.com/flyryan/three-body-lean/tree/29dace10f4d1b009164da8a5c3febd386e445353)
 * [One collision at any angle with masses and energy given](https://github.com/flyryan/three-body-lean/tree/37509690d0e1ad689aa19f4e5ddcd5f257de3e9b)
 * [The sharp orders at fixed masses and on the axis](https://github.com/flyryan/three-body-lean/tree/d2204991cc5591624448f3b296ad3b55841ed99b)
+* [Counting the possible orbits at one collision](https://github.com/flyryan/three-body-lean/tree/8d85c10c97ec3488b8f3a16c693bedeb90cea266)

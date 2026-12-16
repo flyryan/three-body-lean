@@ -27,6 +27,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [Can one collision identify the motion in three dimensions?](AnyContact.md) With the masses, gravity and energy known, derivatives through order 16 after a clock change suffice at any angle.
 * [How much detail is necessary?](SharpOrders.md) The worst case with masses and energy fixed requires order 16. For aligned collisions passing a slope and energy test, even with unknown masses we can give a sharp answer.
 * [Can different mass triples give the same readings?](TwoOrbits.md) Even at order 16 and with energy and angular momentum known, exactly two orbits can fit.
+* [Does the next measurement separate the two?](AngleTest.md) Six coefficients tell us whether to expect a difference at order 17, given the two conserved quantities.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.
 * [When does one size graph determine the whole orbit?](OneGraph.md) For a recurrent colliding pair during escape, arbitrary positive masses are allowed. [Seven local quantities](LateWeights.md) already recover the masses at known gravity from arbitrarily late matches.
 * [Why measure an eighth quantity at a collision?](AxialContact.md) Two different motions with the same unequal masses, energy and first collision time can agree on the first seven.

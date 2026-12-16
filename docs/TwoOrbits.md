@@ -21,6 +21,8 @@ The bounds apply to spatial Newtonian motion, at every collision angle, with no 
 
 Every bound of two in the table is attained. Whether four is necessary is open here. When the slope is nonzero and the observed collision passes an [energy sign test](../ThreeBody/SpatialDoubleFree.lean#L41), [two suffice](../ThreeBody/SpatialDoubleFree.lean#L58) with no extra measurement. That bound is also attained.
 
+When two orbits have the same energy and angular momentum magnitude, [this six-coefficient test](AngleTest.md) tells us whether the next derivative separates them.
+
 We count a complete [orbit](../ThreeBody/SpatialSignalStart.lean#L30) from a regular start, including its initial positions, velocities, lifetime and later binary collisions. A change of labels, a rotation or reflection, a translation or a uniform change of velocity gives the same explanation. If gravity is unknown there is [one freedom to change scale](OneGraph.md). Fixing gravity removes it.
 
 This counts possible answers to an inverse problem. It does not provide an algorithm that finds each answer, a guarantee for noisy measurements, or a prediction that a given launch will collide.
@@ -45,7 +47,7 @@ There is more freedom if we drop the requirement of escape. Keep these two exact
 
 ### What distinguishes them?
 
-This is agreement up to a finite order. The [independent calculation](../checks/research/impact_twins.py) for the escaping example finds overlapping intervals through degree 17 and a strict difference at degree 18. In the clock above, the coefficient of $`u^{18}`$ differs by about $`-0.000104511`$. The size curves can thus separate very slowly near the collision. The exact Lean equality here is through 16.
+[Lean proves that the escaping pair still agree through order 17](../ThreeBody/SpatialSweepTwins.lean#L65). The [independent calculation](../checks/research/impact_twins.py) finds a strict difference in the coefficient of $`u^{18}`$, about $`-0.000104511`$. The size curves separate very slowly near the collision. The degree-18 difference for this pair is an interval computation.
 
 ## Why there cannot be a third
 

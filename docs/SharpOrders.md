@@ -72,7 +72,7 @@ The [theorem](../ThreeBody/SpatialFourthOrbit.lean#L54) applies under any one of
 
 Within those ranges, [14 suffices](../ThreeBody/SpatialFourthResolution.lean#L38) unless the approach is exactly perpendicular to $`Y`$. In that case 14 still suffices when $`V`$ is parallel to $`Y`$ or zero. Otherwise 15 works for unequal partners and 16 for equal partners.
 
-When the angle lies between the two ranges, [different masses can still agree through 16](TwoOrbits.md#two-escaping-systems). With energy and angular momentum magnitude known, [at most two orbits fit](TwoOrbits.md#how-many-orbits-fit) at any angle. This inverse problem leaves open which starting conditions will lead to a collision.
+When the angle lies between the two ranges, [different masses can agree through 17](AngleTest.md#the-decision). With energy and angular momentum magnitude known, [at most two orbits fit](TwoOrbits.md#how-many-orbits-fit) at order 16 at any angle. When the squared cosine is changing, [order 17 identifies the whole orbit](AngleTest.md) and in part of that range order 15 suffices.
 
 ## Check the proofs
 

@@ -420,7 +420,7 @@ Run `python3 -B checks/research/impact_jets.py` and `python3 -B checks/research/
 
 Run `python3 -B checks/research/impact_orders.py` with `python-flint==0.9.0` for the [sharp observation orders](../docs/SharpOrders.md#check-the-proofs). It tests 54 rational series and 21 pairs of different mass triples, including a ratio within one quadrillionth of the threshold. The algebraic examples use 640-bit intervals.
 
-For [two escaping orbits with different mass triples](../docs/TwoOrbits.md#review-the-result), run `python3 -B checks/research/impact_twins.py` with `python-flint==0.9.0`. It refines the parameter bracket, checks the arithmetic of the escape conditions and resolves a difference at degree 18. Run `python3 -B checks/research/impact_masses.py` for 38 further series with exact algebraic coefficients. The equality and orbit count at degree 16 are in Lean.
+For [two escaping orbits with different mass triples](../docs/TwoOrbits.md#review-the-result), run `python3 -B checks/research/impact_twins.py` with `python-flint==0.9.0`. It refines the parameter bracket, checks the arithmetic of the escape conditions and resolves a difference at degree 18. Run `python3 -B checks/research/impact_masses.py` for 38 further series with exact algebraic coefficients. [Lean proves exact agreement through degree 17](../docs/AngleTest.md#check-the-proof) for the escaping pair.
 
 For the [rational orbit comparison](../docs/OrbitTest.md#run-the-examples), build `ThreeBody.SpatialScaleObservation`. The examples evaluate five expressions. The [theorem audit](../docs/AuditOrbitTest.md) covers correctness, finite observation lists and a counterexample to unrestricted recovery.
 

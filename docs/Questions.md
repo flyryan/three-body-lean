@@ -66,7 +66,7 @@ If we know the masses and gravity and record each pair’s distance separately, 
 
 If the masses, gravity and energy are known, [one binary collision](AnyContact.md) can reveal the entire orbit at any angle. How accurately can one estimate the required derivatives from noisy observations? Near the [unknown-mass cutoff](SharpOrders.md#check-the-proofs), how does the required precision depend on the mass ratios?
 
-With unknown masses, [order 16 can leave two orbits](TwoOrbits.md). Is there a sharp count with no other quantities supplied? Does some finite order determine the orbit for every angle?
+With unknown masses and the two conserved quantities given, [order 16 can leave two orbits](TwoOrbits.md). [Order 17 separates a tie exactly when the squared cosine is changing](AngleTest.md). What order would always suffice? Can we get a sharp count when nothing beyond the graph is supplied?
 
 When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#what-the-general-theorem-requires) can identify them without a known total. The two outside masses must differ and at least one of the two slopes must be nonzero.
 
