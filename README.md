@@ -1,26 +1,28 @@
 # The three-body problem
 
-**Give three point masses their starting positions and velocities. Can we predict what happens next?** For Newtonian gravity with distinct starting positions and a specified rule for two-body collisions, we can calculate the positions to any requested accuracy at any time before a possible triple collision. We still lack a general test for whether all three will collide, and some guaranteed calculations would take far too long to run.
+**Give three point masses their starting positions and velocities. Can we predict what happens next?** Start them at three distinct points under Newtonian gravity. If we can read the inputs to increasing precision, we can calculate the positions to any requested accuracy before a possible triple collision. We use [one specific rule](docs/Spatial.md#what-counts-as-continuing-the-motion) to continue through a two-body collision. We still lack a general test for whether all three will collide, and some guaranteed calculations would take far too long to run.
 
 I work in AI and use this problem to [test successive models](#why-im-sharing-this). I’m looking for mathematicians to check the physics behind the formal statements and tell me which results are already known.
 
-[What remains open](#how-close-are-we-to-a-general-solution) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [Research drafts](#research-drafts) · [Timeline](#timeline)
+[What remains open](#how-close-are-we-to-a-general-solution) · [Proof index](docs/ProofIndex.md) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [Research drafts](#research-drafts) · [Timeline](#timeline)
 
 ## Key findings
 
+How spread out are the three bodies? Measure each body’s distance from their common center of mass. Square each distance, multiply by that body’s mass, then add the three results. This number is the **moment of inertia**. Plot it over time and you get the **size graph** used below.
+
 * **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
-* **One whole number per unit of time.** If the motion continues forever, [a coarse record of how spread out the bodies are](docs/SizeSamples.md) distinguishes [all seven kinds of final motion](docs/FinalMotion.md). The observer needs the masses and gravity. A [more precise record](docs/EnergyRecord.md) can also reveal the energy and the repeating separation of a pair, even when the observer has no list of masses.
+* **One whole number per unit of time.** Take the square root of the moment of inertia at each whole unit of time and round down. If the motion continues forever, [the infinite list](docs/SizeSamples.md) distinguishes [all seven kinds of final motion](docs/FinalMotion.md). The observer needs the masses and gravity. A [more precise record](docs/EnergyRecord.md) can also reveal the energy and the repeating separation of a pair, even when the observer has no list of masses.
 * **A finite test for an entire history.** At any one time, [a finite list of exact measurements](docs/AllOrders.md) of how spread out the bodies are tells whether two size graphs will ever differ. Even the dates of collisions agree if the list matches. The same rule works if the measurement is made during a collision. The shortest list is unknown.
-* **What one collision reveals.** With known masses and gravity, [six exact coefficients](docs/SixNumbers.md) of the size graph at a binary collision leave at most 24 motions. All 24 are possible for any three distinct masses. [One sufficiently accurate size reading nearby](docs/SixNumbers.md#one-more-measurement) selects the whole trajectory. We still need a practical way to calculate that tolerance.
+* **What one collision reveals.** With known masses and gravity, [six exact coefficients](docs/SixNumbers.md) of the size graph at a binary collision leave at most 24 motions, allowing for changes of reference frame and exchanges of equal masses. All 24 are possible for any three distinct masses. [One sufficiently accurate size reading nearby](docs/SixNumbers.md#one-more-measurement) selects the whole trajectory. We still need a practical way to calculate that tolerance.
 * **When to measure.** To choose between a fixed finite list of predictions, [two size readings can be as informative as watching continuously](docs/ThreeChoices.md) on a short interval. If the same dates have to work at every accuracy, the worst case takes three.
 * **Weighing the bodies.** With gravity and a total mass of 12, [Burrau’s size record](docs/Weigh.md) tells us the escaping mass is 3 and the other two are 4 and 5. If we can observe the three distances separately at release from rest, [six exact readings](docs/SixReadings.md) give the mass at each corner of a triangle with positive area and at least two unequal sides.
 * **The motion from three distances.** Keep masses and gravity fixed. The distances and their [first five derivatives at launch](docs/SideRecord.md) determine all three distance graphs. In a plane three derivatives suffice. [The graphs also fix the actual motion](docs/SameMotion.md) up to a change of reference frame, with one exception. A triangle that stays equilateral can hide which way it turns.
 * **Four questions from the literature.** [Compare each question with its Lean statement](docs/Questions.md). They concern first alignments, nearly symmetric triangles, the middle body in a lineup and the least action of a straight expansion. The [Euler criterion](docs/Euler.md) has a short proof that works for unequal masses.
 * **Near misses and exact collisions.** In [one family](docs/Collisions.md), two bodies pass closer and closer forever without touching. For a nearby launch, we can [identify the 19,640th pass as the closest for all time](docs/Precision.md). A tiny change in velocity can instead produce an exact collision.
 * **A near triple collapse.** [All three distances are between four and five millionths](docs/NearCollapse.md#four-millionths-apart) at exactly 0.666666666. All started above four. Lean proves there is no earlier collision and no future triple collapse.
-* **When do we need more information at a collision?** A longer record of the system’s size first becomes necessary when the heaviest body weighs about 11.70129 times as much as the other two combined. Exactly [one split of the lighter masses](docs/CriticalMass.md) needs it at that boundary. [Lean proves](docs/CriticalAlgebra.md) that neither number can be expressed using fractions, arithmetic and roots.
+* **When do we need more information at a collision?** With known masses and gravity, the first 17 coefficients of the size graph always identify the motion below a sharp threshold. The threshold is a ratio of about 11.70129 between the heaviest mass and the other two combined. At that exact ratio, [only one split of the lighter masses](docs/CriticalMass.md) requires a longer record. [Lean proves](docs/CriticalAlgebra.md) that neither the exact ratio nor that split can be expressed using fractions, arithmetic and roots.
 * **Exactly two launches collide.** Fix the positions, energy, momenta and initial expansion rate in [one example](docs/VelocitySphere.md). The allowed velocities form a sphere. At its two poles, collisions repeat forever. At every other point, all three bodies miss each other forever. Even when all the velocities are rational, [how we supply them to a computer matters](docs/FixedData.md).
-* **Which pairs collide forever?** If one body escapes and the other two stay together, [a test of their masses, starting positions and velocities](docs/Recurrence.md) settles whether they collide infinitely often. The answer confirms [a possibility Jacques Lévy raised in 1943](docs/LongRange.md#what-lévy-suggested) under these assumptions.
+* **Which pairs collide forever?** If one body escapes at least linearly and the other two stay a bounded distance apart, [a test of their masses, starting positions and velocities](docs/Recurrence.md) settles whether they collide infinitely often. The answer confirms [a possibility Jacques Lévy raised in 1943](docs/LongRange.md#what-lévy-suggested) under these assumptions.
 * **What collisions reveal.** In a [system with masses 32, 8 and 1](docs/ImpactRecord.md), the graph of a single size measurement near two collisions identifies all three masses, the two pairs that meet, the energy and the magnitude of the angular momentum. The observer knows gravity and needs no total mass.
 * **A general rule for following the motion.** [The proof in three dimensions](docs/Spatial.md) specifies how to continue through a two-body collision. A [convergent series](docs/Series.md) gives positions up to a possible triple collision. [Try the solver](checks/README.md#forecasting-from-positions-and-velocities).
 
@@ -344,7 +346,7 @@ An [adaptive calculation](docs/Refine.md) distinguished launches whose multiplie
 
 ### 16. Can a finite calculation establish permanent escape?
 
-**Lean checked two exact right triangles and small changes to all 18 starting coordinates.** In [Burrau’s triangle](docs/Burrau.md), the [1967 numerical solution](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
+**Lean checked two exact right triangles and small changes to all 18 starting coordinates.** In [Burrau’s triangle](docs/Burrau.md), the [1967 numerical solution](https://doi.org/10.1086/110355) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
 
 ![Burrau’s triangle from release to escape](docs/data/burrau.svg)
 
@@ -477,7 +479,7 @@ For a gap of $`10^{-24}`$ times the initial distance, [a program run](docs/Spin.
 </details>
 
 <details>
-<summary><strong>Collision risk, repeated encounters and final motion · Questions 34–58</strong></summary>
+<summary><strong>Collision risk and the timing of close passes · Questions 34–40</strong></summary>
 
 ### 34. How often does the pair get very close?
 
@@ -521,6 +523,11 @@ Yes. [One reading](docs/Precision.md#how-much-precision-does-the-forecast-need) 
 
 A device may also [change the velocity it delivers](docs/Risk.md#how-a-device-could-change-the-probability-of-exact-contact). An adjustment of at most $`10^{-18}`$ that sends many requests to the same velocity can raise the collision probability from zero to 44 in a million. This is the largest possible value under those assumptions.
 
+</details>
+
+<details>
+<summary><strong>Repeated encounters and final motion · Questions 41–46</strong></summary>
+
 ### 41. Can the same energy and momenta give different collision histories?
 
 Yes. For [a range of launches that lead to escape](docs/Recurrence.md#can-the-energy-and-momenta-settle-it), start with a pair that collides repeatedly forever. Keep every mass and position, the energy and both momenta fixed. [Arbitrarily small velocity changes](ThreeBody/SpatialKickRelease.lean#L63) can reduce the number of collisions to a finite number. The same body still escapes.
@@ -544,6 +551,11 @@ Suppose we know the masses and gravity, and the solution lasts forever. [The mom
 ### 46. If the velocities are rational, can a computer always tell whether the pair collides?
 
 [It depends on the input](docs/FixedData.md). In this example, given the actual fractions, one numerator settles the question. Given a program that supplies those fractions to any requested accuracy, even deciding contact in the next 13 time units can be impossible. The estimates can eventually become exact without telling us when.
+
+</details>
+
+<details>
+<summary><strong>What measurements of size and distance reveal · Questions 47–56</strong></summary>
 
 ### 47. Can we throw away most of the measurements?
 
@@ -585,11 +597,18 @@ Suppose we know the masses and gravity, and the solution lasts forever. [The mom
 
 Suppose one body recedes at least linearly while the other two stay within a bounded distance and collide arbitrarily late. The graph bends sharply near each collision. [Seven exact quantities](docs/LateWeights.md#the-seven-quantities) describe that bend and give the masses from arbitrarily late matches, assuming known gravity. [An eighth quantity](docs/OneGraph.md#why-the-eighth-quantity-helps) tells us which unequal partner approached from which side in this setting. The complete graph determines the whole motion up to labels, a reference frame and one scale if gravity is unknown.
 
+</details>
+
+<details>
+<summary><strong>Identifying orbits from a collision or a short observation · Questions 57–58</strong></summary>
+
 ### 57. Can we identify the orbit from just one collision?
 
 **Yes, if we know the three masses and gravity.** Two bodies collide while the third stays separate. We can identify the whole motion from the way a single number changes near that instant. The number is the moment of inertia, a measure of how spread out the bodies are. We don’t need to know which pair collided or supply the energy or angular momentum.
 
 Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$, where $`\tau`$ is the collision date. [The value and derivatives through order 20](docs/Twenty.md#how-much-do-we-have-to-measure) at $`u=0`$ identify the initial positions and velocities, up to a change of frame and swaps of equal masses. These are exact derivatives. Measuring the size at 21 separate times gives different information.
+
+#### Known masses and gravity
 
 **When can we stop at 16?** [Knowing the energy](docs/AnyContact.md#what-to-measure) is enough. Without it, divide the heaviest mass by the sum of the other two. Order 16 works exactly when this ratio is below [the threshold for that split](docs/Thresholds.md#all-positive-masses) or the two lighter masses are equal.
 
@@ -613,9 +632,13 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **What if the instrument rounds the ratio directly?** [The first two precisions that work tell us every precision that works](docs/Rounding.md). With a denominator limit of two million, 34 binary places suffice, 35 through 40 can each fail, and 41 or more always suffice. Keeping the earlier readings preserves the answer.
 
+#### Time reversal
+
 **Would the motion look the same in reverse?** [Three numbers in the size graph tell us](docs/Reversal.md#three-numbers). If the coefficients at 3, 13 and 15 all vanish, one change of frame and a possible exchange of equal masses make the whole motion match its reverse about the collision. If any one is nonzero, [order 19 already identifies the orbit](docs/Reversal.md#why-order-19-matters) when we know the masses and gravity.
 
 **Could we test that with fewer numbers?** With unknown masses, [two coefficients can fail](docs/ThreeNumbers.md#why-two-can-fail). This holds for any choice of orders, even if we choose the second after seeing the first answer.
+
+#### How many readings and how many possible motions?
 
 **Why go all the way to 16?** For every choice of masses and energy, [two different launches can agree through 15](docs/SharpOrders.md#when-the-masses-are-known). Their first collisions happen at the same time. The difference appears at 16.
 
@@ -633,6 +656,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **Can we see several of those possibilities?** [Five motions agree through order 17](docs/MoreOrbits.md#five-motions-one-record), each with different masses, energy and angular momentum. Three other motions agree through 19. Even if we weigh all three bodies and know gravity, [two motions can still match through 19](docs/MoreOrbits.md#two-motions-with-the-same-three-masses).
 
+#### Unknown masses and the limits of measurement
+
 **What if we don’t know any of the masses?** Through order 16, [there are at most two possible orbits](docs/TwoOrbits.md#how-many-orbits-fit) if we know the energy and angular momentum magnitude. [Two different mass triples](docs/TwoOrbits.md#two-escaping-systems) produce this ambiguity. In each case the third body escapes while the pair stays together. When the size graph has a nonzero slope at the collision, knowing either energy or angular momentum suffices for the bound of two. Knowing neither leaves at most four possibilities.
 
 **What happens when the size graph is flat at the collision?** A zero slope makes the problem harder. Even with the energy given, [three orbits can fit through order 17](docs/ThreeChoices.md#three-orbits-fit-the-same-collision-record). The same is possible with the full angular momentum vector given instead. Four is the upper bound for each. We don’t know whether four can occur.
@@ -648,6 +673,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 **Can the graph tell us the sign of the energy?** With only the collision date, the identity of the pair and the gravitational constant, [orders 0 through 25 can agree exactly for opposite signs of energy](docs/HiddenEnergy.md). Order 26 distinguishes the two examples in that comparison. We also know [how much measurement error is tolerable](docs/HiddenEnergy.md#what-applies-to-other-motions) for any two given predictions that agree at one instant and differ elsewhere.
 
 **How often do we have to measure?** Suppose we already have a finite list of possible motions and know the maximum error in each size reading. Over a sufficiently short interval, [the center alone or the two endpoints](docs/ThreeChoices.md#choosing-when-to-measure) preserve every decision we could guarantee by watching continuously. [Three equal masses on a line](docs/ThreeChoices.md#where-one-reading-fails) show why one date can fail. If the dates must work at every accuracy, we may need both endpoints and the center.
+
+#### What the colliding pair can tell us
 
 **What if the two colliding bodies have equal mass?** Suppose we know the masses and gravity. We can now recover the energy from the size graph. The [least order is 12 or 14](docs/SharpAngles.md#when-the-colliding-bodies-have-equal-mass), depending on how heavy the third body is. The whole orbit requires 16 in the worst case.
 

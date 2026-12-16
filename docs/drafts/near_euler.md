@@ -95,7 +95,7 @@ Use shape and shape-velocity coordinates centered at the Euler state, with two c
 
 ```math
  \begin{split}
-  u_x&=\nu u+f(q,k),\\ y_x&=A y+g(q,k),\qquad A=\operatorname{diag}(-\xi,-\mathrm{Id}/4+\beta J),\\ f(0,k)&=g(0,k)=0,\qquad \|D_q(f,g)\|\le C(|q|+k).
+  u_x&=\nu u+f(q,k),\\ y_x&=A y+g(q,k),\qquad A=\mathop{\mathrm{diag}}\nolimits(-\xi,-\mathrm{Id}/4+\beta J),\\ f(0,k)&=g(0,k)=0,\qquad \|D_q(f,g)\|\le C(|q|+k).
  \end{split}                                                   \tag{R4}
 ```
 

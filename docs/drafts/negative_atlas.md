@@ -9,6 +9,7 @@
 
 * [N · Deciding collapse by a deadline](finite_clock.md)
 * [P · Returns near collision with unequal masses](unequal_returns.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [S · Isolating possible launches](launch_atlas.md)
 * [AP · Counting all launches by a deadline](prompt_collapse.md)
 * [NC · An interval with exactly two direct launches](negative_count.md)

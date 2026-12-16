@@ -4,6 +4,8 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
+The scattering data and programs named below, including `verify_scattering.py`, belong to the original research project. They are outside this repository.
+
 <details>
 <summary>Definitions and results used below</summary>
 
@@ -237,7 +239,7 @@ At each proposed pass the signs of $`r_\lambda`$ at the two ends are strictly ne
              r_{\lambda\lambda}=\delta+r(2e+x\cdot f)>\!0
 ```
 
-using $`2e>1+r\epsilon^2 m_Q(z_1^2+z_2^2)`$. Thus there is a single minimum in this chart. One-sided inversion of $`r_\lambda=2u\cdot w`$ brackets it and proves $`r>0`$ there. Each of the intermediate minima satisfies $`\epsilon^4/40<r<\epsilon^4/12`$ and $`-\epsilon/3<b<-\epsilon/5`$, where $`b=2\operatorname{Im}(\bar u w)/\delta`$ is taken at the minimum. At the first and last minima $`\epsilon^2/1000<r<\epsilon^2/10`$. Both exterior gaps exceed $`1/4`$ on every chart and all three exceed $`1/4`$ on the final continuation from the last chart to $`H`$. Each switching gap is an exterior gap in the neighboring chart. In particular the table counts **all** distance minima below $`10^{-4}`$, with the relative topology on the closed interval.
+using $`2e>1+r\epsilon^2 m_Q(z_1^2+z_2^2)`$. Thus there is a single minimum in this chart. One-sided inversion of $`r_\lambda=2u\cdot w`$ brackets it and proves $`r>0`$ there. Each of the intermediate minima satisfies $`\epsilon^4/40<r<\epsilon^4/12`$ and $`-\epsilon/3<b<-\epsilon/5`$, where $`b=2\mathop{\mathrm{Im}}\nolimits(\bar u w)/\delta`$ is taken at the minimum. At the first and last minima $`\epsilon^2/1000<r<\epsilon^2/10`$. Both exterior gaps exceed $`1/4`$ on every chart and all three exceed $`1/4`$ on the final continuation from the last chart to $`H`$. Each switching gap is an exterior gap in the neighboring chart. In particular the table counts **all** distance minima below $`10^{-4}`$, with the relative topology on the closed interval.
 
 Run **python3 research/verify_scattering.py --refine**. The first enclosure uses $`190+20k`$ fractional bits, and degree $`77+9(k-j)`$ on the passage indexed by $`j`$ starting at zero. The last row uses 864 cells per path including the continuation. The refined center calculation raises precision by 48 bits and degree on the passages by 18, changes the step sizes and subdivides the derivative tests. It uses 1,048 cells per path on that row. The clock, gap and angular enclosures at every minimum and the endpoint coordinates must overlap. The verifier additionally takes two ordinary instants bracketing each closest approach, with distance in time comparable to the local Kepler time. It restarts in Cartesian coordinates from the first enclosure. The independent calculation of Section 157 crosses the minimum with a positive separation bound and checks the final positions and velocities against (BT11). This checks all 80 passages using 1,040 Cartesian cells. It is a local check with a shared starting enclosure, not an independent integration from time zero. The finite examples check the claimed behavior at the indicated scales. The limiting argument and its uniform estimates are mathematical ones.
 

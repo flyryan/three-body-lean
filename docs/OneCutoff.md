@@ -29,16 +29,17 @@ The [time and energy theorem](ArrivalTimes.md) answers the corresponding questio
 Fix $`G>0`$, three positive masses and total energy $`-h<0`$. Work in a finite-dimensional real inner product space of dimension at least two. Label the bodies and keep all three distances $`s=(r_{12},r_{23},r_{13})`$. Assume each distance is positive and one is the sum of the other two. Write $`P`$ for the set of first-lineup records from noncollinear releases at rest. Include a first binary collision and the equilateral triple collision. Define
 
 ```math
-U(s)=G\sum_{i<j}\frac{m_i m_j}{r_{ij}},\qquad
-p_0=\frac{\min_{i<j}(m_i m_j)}{\sum_{i<j}m_i m_j}.
+U(s)=G\sum_{i < j}\frac{m_i m_j}{r_{ij}},\qquad
+p_0=\frac{\min_{i < j}(m_i m_j)}{\sum_{i < j}m_i m_j}.
 ```
 
 There is [exactly one scale](../ThreeBody/OneCutoff.lean#L56) $`a>0`$ with $`as`$ on the boundary of $`P`$ in the lineup plane. For every $`b\ge 0`$,
 
 ```math
-bs\in P \iff b<a,\qquad
-bs\in\overline P \iff b\le a,\qquad
+\begin{gathered}
+bs\in P \iff b < a,\qquad bs\in\overline P \iff b\le a,\\[5pt]
 a\le \frac{U(s)}{h\sqrt{1+p_0^3/96}} < \frac{U(s)}h .
+\end{gathered}
 ```
 
 Choosing a unit span for $`s`$ makes $`a`$ the cutoff in units of length. Choosing $`U(s)=h`$ makes it a fraction of the span allowed by energy alone. [The unique release](../ThreeBody/OneCutoff.lean#L74) is a triple of labeled starting distances. [Rigid placement](../ThreeBody/ReleaseCongruence.lean#L70) recovers the corresponding history up to a single isometry.
@@ -73,7 +74,10 @@ At the first match the first fall has kinetic energy and the second is at rest. 
 Write $`J=\ell n+\ell m x^2+mn b^2`$, $`A=m(\ell x-nb)`$, $`C=m(\ell+n)`$. The [energy identity](../ThreeBody/FallMetric.lean#L82) and the direction of contraction give
 
 ```math
-Jv^2-2Avp+Cp^2=2M\big(G(\ell m/x+mn/b+\ell n)-hr\big),\qquad Jv-Ap\ge 0.
+\begin{gathered}
+Jv^2-2Avp+Cp^2=2M\big(G(\ell m/x+mn/b+\ell n)-hr\big),\\[5pt]
+Jv-Ap\ge 0.
+\end{gathered}
 ```
 
 At a first tie of speeds $`p_1=p_2`$, this would force $`v_1>v_2`$. The derivative of $`p_1^2-p_2^2`$ in the second clock would be positive there. A positive difference cannot first reach zero that way. Thus [the first fall passes each matched fraction faster](../ThreeBody/RaySpeed.lean#L51), including at the last match.
@@ -82,11 +86,13 @@ At a first tie of speeds $`p_1=p_2`$, this would force $`v_1>v_2`$. The derivati
 
 The comparison matrix $`R`$ of the [joint equations](../ThreeBody/JointField.lean#L34) is negative semidefinite. Its trace controls every entry. The bodies remain distinct at the focus, so a bounded matrix would allow the joint solution to continue. This would contradict the [maximal time](../ThreeBody/EdgeClock.lean). Hence [the trace tends to minus infinity](../ThreeBody/TracePole.lean#L40).
 
-Put $`k=-r^{3/2}\operatorname{tr}R-2v`$. The [trace and determinant calculation](../ThreeBody/FallDeterminant.lean#L66) works even when the area is zero. It gives
+Put $`k=-r^{3/2}\mathop{\mathrm{tr}}\nolimits R-2v`$. The [trace and determinant calculation](../ThreeBody/FallDeterminant.lean#L66) works even when the area is zero. It gives
 
 ```math
-k'=k^2+\alpha k+c,\qquad
-\alpha=v/2+2Ap/J,\qquad c=B+2Cp^2/J .
+\begin{gathered}
+k'=k^2+\alpha k+c,\qquad \alpha=v/2+2Ap/J,\\[5pt]
+c=B+2Cp^2/J .
+\end{gathered}
 ```
 
 Starting at zero, $`k`$ stays nonnegative and tends to positive infinity at the focus. To compare the falls there, use the [bounded quantities](../ThreeBody/RayFocus.lean) $`Y=1/(1+k)`$ and $`\eta=1-Y`$. Their final values are exactly 0 and 1. Lean [derives all these hypotheses from the physical motion](../ThreeBody/FallFocus.lean#L51).

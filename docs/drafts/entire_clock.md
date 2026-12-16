@@ -44,12 +44,12 @@ All three are dimensionless under Newtonian similarity. The term $`\eta`$ allows
 has the following properties.
 
 1. It is real analytic jointly in all initial data, including the masses and $`G`$, and in the real parameter. The physical clock is strictly increasing onto $`(-T_-,T_+)`$. Its only critical points are binaries, where its first nonconstant term is cubic. At a finite total-collision endpoint the limiting positions are the affine center there.
-2. With masses and $`G`$ restricted to any fixed compact subinterval of $`(0,\infty)`$ there is a common effective $`a>0`$ for holomorphic continuation in $`\xi`$ to $`|\operatorname{Im}\xi|<a`$. For instance one global series at zero uses $`z=\tanh(\pi\xi/(4a))`$ and converges throughout $`|z|<1`$. This says nothing about the efficiency of summing by consecutive terms at large real $`\xi`$.
+2. With masses and $`G`$ restricted to any fixed compact subinterval of $`(0,\infty)`$ there is a common effective $`a>0`$ for holomorphic continuation in $`\xi`$ to $`|\mathop{\mathrm{Im}}\nolimits\xi|<a`$. For instance one global series at zero uses $`z=\tanh(\pi\xi/(4a))`$ and converges throughout $`|z|<1`$. This says nothing about the efficiency of summing by consecutive terms at large real $`\xi`$.
 3. Put
 
 ```math
  B_i=2+\left\lceil\log_2\left(2+\max_j(|q_j(0)|+|\dot q_j(0)|)
-                            +1/\min_{j<k}r_{jk}(0)\right)\right\rceil .
+                            +1/\min_{j < k}r_{jk}(0)\right)\right\rceil .
 ```
 
 For a requested parameter $`\xi_*`$, the bit work to return (AE3) to absolute error $`2^{-n}`$ is polynomial in
@@ -121,7 +121,7 @@ Both have positive lower bounds at their centers and bounded analytic extensions
 On a sufficiently small such disk in $`\eta`$, the function $`b=d\sigma/d\eta`$ satisfies
 
 ```math
-             0<b_0\le 1+2^{3/2},\qquad |b/b_0-1|\le 1/20 .
+             0 < b_0\le 1+2^{3/2},\qquad |b/b_0-1|\le 1/20 .
 ```
 
 For the relative claim, each summand in (AE2) has small relative change and their real center values are positive. Hence $`\sigma`$ stays within a small absolute distance of its real center. Since $`|\tanh\sigma_0|\le1`$, the addition formula gives small relative change also in $`\cosh\sigma`$. The derivative $`1+b\cosh\sigma`$ of $`\xi`$ therefore stays within a quarter of its center value on a uniform disk, and that value is at least one. The same inverse argument gives a common disk in $`\xi`$ around every real point. The analytic continuations agree on overlapping disks by their agreement on the real line. This proves the strip assertion.
@@ -132,7 +132,7 @@ The bounds also control the series coefficients. On these disks the change in ph
                      2^{O(B_i)}(1+|\xi|)^{3/2}.
 ```
 
-Use this smaller width for $`a`$. On $`|z|=1-1/(k+2)`$ the modulus of $`(4a/\pi)\operatorname{arctanh}z`$ is $`O(1+\log(k+2))`$. Cauchy's estimate bounds each degree $`k`$ coefficient by $`2^{O(B_i)}(1+\log(k+2))^{3/2}`$. They are computable from local power series alone. For example expand Newton's equations and (AE2) at the ordinary initial state, inverting the nonzero initial derivative of $`\xi`$. One can adjoin a hyperbolic cosine and sine with the differentiated equations and use reciprocal and square-root series with positive leading arguments. The complex estimate is uniform even for solutions with many binaries.
+Use this smaller width for $`a`$. On $`|z|=1-1/(k+2)`$ the modulus of $`(4a/\pi)\mathop{\mathrm{arctanh}}\nolimits z`$ is $`O(1+\log(k+2))`$. Cauchy's estimate bounds each degree $`k`$ coefficient by $`2^{O(B_i)}(1+\log(k+2))^{3/2}`$. They are computable from local power series alone. For example expand Newton's equations and (AE2) at the ordinary initial state, inverting the nonzero initial derivative of $`\xi`$. One can adjoin a hyperbolic cosine and sine with the differentiated equations and use reciprocal and square-root series with positive leading arguments. The complex estimate is uniform even for solutions with many binaries.
 
 ## The length in physical units
 
@@ -166,7 +166,7 @@ Finally $`d\eta/d\sigma\le RK`$. Throughout a prefix of length $`\sigma_*`$, (AE
 
 ## Computing the analytic parameter
 
-Take $`\xi_*\ge0`$. On the desired prefix $`\sigma\le \operatorname{arsinh}\xi_*`$, so (AE7) places the input to the work estimates of Theorem AA within
+Take $`\xi_*\ge0`$. On the desired prefix $`\sigma\le \mathop{\mathrm{arsinh}}\nolimits\xi_*`$, so (AE7) places the input to the work estimates of Theorem AA within
 
 ```math
                 B+\Gamma\lesssim L,\qquad

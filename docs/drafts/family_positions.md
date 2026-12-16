@@ -22,7 +22,7 @@ One can extend Theorem BV from the minimum radius to all three positions. A very
 Use the fixed compact bounds and domain $`\mathcal B`$ of BV with variable physical horizon $`H`$. Isolated binaries use their continuous positions. Let $`X`$ denote the centered configuration in mass coordinates. Use $`M_H`$ from (CD1). Define
 
 ```math
-                  Z_H=M_H X(H)\quad(H<T),\qquad
+                  Z_H=M_H X(H)\quad(H < T),\qquad
                   Z_H=0\quad(H\ge T).
 ```
 
@@ -42,7 +42,7 @@ For example one may ask for the largest possible distance of a selected pair ove
 Take a large fixed number $`V_0`$ exceeding all initial $`2|v|`$, with $`v=D_r/\sqrt R`$ as in CD. Up to first attainment of $`v=V_0`$ the second version of (BV1) applies. If the radius is at least $`\delta=2^{-p}`$, this part has the bounded-piece description of BV with log lengths $`O(1+p)`$. If the level is attained, choose a switch just before it while
 
 ```math
-                          3V_0/4<v<7V_0/8 .
+                          3V_0/4 < v<7V_0/8 .
 ```
 
 For this choice the following estimates have constants independent of large $`V_0`$. Before the first attainment,
@@ -96,13 +96,13 @@ With $`D_0=V_0^2`$, on a fixed complex neighborhood of each entrance box and for
  \begin{split}
  |A_i|+|\eta|+1/|\eta|+|V| &\le C,\\ |A_i'|+|\eta'|&\le C(D_0+\theta)^{-3},\qquad
                |V'|\le C(D_0+\theta)^{-2},\\ |y|+|\tau|&\le C(D_0+\theta),\qquad
-        \operatorname{Re}(e\cdot y)\ge c(D_0+\theta).
+        \mathop{\mathrm{Re}}\nolimits(e\cdot y)\ge c(D_0+\theta).
  \end{split}                                                     \tag{BW2}
 ```
 
 Here $`e`$ is a real exterior entrance direction fixed on each sufficiently small box. Vector magnitude is the ordinary complex Euclidean norm and the analytic formulas use bilinear products.
 
-For a proof, initially $`|A_1|^2+|A_2|^2`$ at real physical data has two positive uniform bounds by the lift energy equation. Use a small fixed tube about the initial real oscillator amplitudes, exterior velocity and negative energy. Require also the displayed lower bound with a smaller constant and $`|\operatorname{Im} y|\le\epsilon_0(D_0+\theta)`$ for small fixed $`\epsilon_0`$. Then both outer squared gaps have real parts bounded below by a positive multiple of $`(D_0+\theta)^2`$. The ordinary inverse powers give $`|F_y|\le C(D_0+\theta)^{-2}`$ and, by subtraction, $`|f|\le C(D_0+\theta)^{-3}`$. Variation of the oscillator gives the second line of (BW2). Integration to infinity gives changes $`O(1/D_0)`$ or smaller in the tube variables. On every $`2\pi`$ interval the real part of the time increment is positive with a uniform margin by comparison with the initial real oscillator, whose integral is $`\pi(|A_1|^2+|A_2|^2)/\omega`$. Likewise the real part of $`e\cdot y`$ increases by at least a fixed positive amount per cycle, using positive initial radial speed. Changes over partial cycles are bounded and imaginary increments can be made uniformly small. Choose the lower rate first, then the tube width sufficiently small, $`D_0`$ large and the complex enlargement small. These estimates strictly improve the assumed bounds, proving (BW2) by continuation. The proof works in a neighborhood in raw oscillator variables, without imposing physical constraints on complex samples. It permits the exact inner collision $`u=0`$ on the real flow. In particular the physical motion exists thereafter with no total collision.
+For a proof, initially $`|A_1|^2+|A_2|^2`$ at real physical data has two positive uniform bounds by the lift energy equation. Use a small fixed tube about the initial real oscillator amplitudes, exterior velocity and negative energy. Require also the displayed lower bound with a smaller constant and $`|\mathop{\mathrm{Im}}\nolimits y|\le\epsilon_0(D_0+\theta)`$ for small fixed $`\epsilon_0`$. Then both outer squared gaps have real parts bounded below by a positive multiple of $`(D_0+\theta)^2`$. The ordinary inverse powers give $`|F_y|\le C(D_0+\theta)^{-2}`$ and, by subtraction, $`|f|\le C(D_0+\theta)^{-3}`$. Variation of the oscillator gives the second line of (BW2). Integration to infinity gives changes $`O(1/D_0)`$ or smaller in the tube variables. On every $`2\pi`$ interval the real part of the time increment is positive with a uniform margin by comparison with the initial real oscillator, whose integral is $`\pi(|A_1|^2+|A_2|^2)/\omega`$. Likewise the real part of $`e\cdot y`$ increases by at least a fixed positive amount per cycle, using positive initial radial speed. Changes over partial cycles are bounded and imaginary increments can be made uniformly small. Choose the lower rate first, then the tube width sufficiently small, $`D_0`$ large and the complex enlargement small. These estimates strictly improve the assumed bounds, proving (BW2) by continuation. The proof works in a neighborhood in raw oscillator variables, without imposing physical constraints on complex samples. It permits the exact inner collision $`u=0`$ on the real flow. In particular the physical motion exists thereafter with no total collision.
 
 On real data, the angle to the final observation is at most
 
@@ -157,7 +157,7 @@ For some fixed $`A,a`$, removing the integer and using only rational semialgebra
 Use the equal-mass isosceles zero-energy motion from Theorem O before its change of units. In the past it approaches the incoming parabolic equilateral motion. In the future $`v`$ is unbounded and the argument in CD supplies the strict escape test with positive limiting binding. The unique short pair must be the base: the other two sides always have equal length. The base moves on a fixed axis with zero relative angular momentum by symmetry. In the tail it has repeated binary encounters with a definite positive gap in between. Here is a verification. In a real signed square-root lift of that axis, (AA9) gives
 
 ```math
-                            u''+a(s)u=0,\qquad 0<c\le a(s)\le C
+                            u''+a(s)u=0,\qquad 0 < c\le a(s)\le C
 ```
 
 with primes in the pair parameter. Indeed $`-\eta/(2\mu)`$ is bounded positively on both sides and the tidal correction divided by $`u`$ extends with size $`O(|u|^4/|y|^3)`$. The lift-energy identity bounds $`u^2+(u')^2`$ above and away from zero. Thus the angle of $`(u',u)`$ has derivative between two positive constants, by direct differentiation. There is a zero and a point with $`|u|`$ bounded below in every full turn, and physical time per turn is bounded above and away from zero by integrating $`u^2`$. The motion has a strictly positive global minimum mass radius.

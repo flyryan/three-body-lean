@@ -108,7 +108,7 @@ This holds by the virial identity, also across isolated binaries. From $`m`$ up 
  \ \le\ \frac1{\sqrt2}\big(\log(z/m)+4\big).                    \tag{BD5}
 ```
 
-Indeed $`(1-R-m)^{-1/2}\le1+4R`$ and the first integral without this factor equals $`\sqrt2\,\operatorname{arcosh}\sqrt{z/m}`$. The correction before the factor $`1/\sqrt2`$ is at most $`8z`$.
+Indeed $`(1-R-m)^{-1/2}\le1+4R`$ and the first integral without this factor equals $`\sqrt2\,\mathop{\mathrm{arcosh}}\nolimits\sqrt{z/m}`$. The correction before the factor $`1/\sqrt2`$ is at most $`8z`$.
 
 Two points of radii $`m_1,m_2\le a`$ in different low components are separated by at least
 
@@ -156,7 +156,7 @@ The integral comparison does not by itself establish a lower bound on informatio
 Use physical units again. Fix any positive masses and gravity, and use
 
 ```math
-  \beta=\frac{27\sum_{i<j}m_i m_j}{(\sum m_i)^2},\qquad
+  \beta=\frac{27\sum_{i < j}m_i m_j}{(\sum m_i)^2},\qquad
   \alpha_s=\sqrt{13+4\sqrt{9-\beta}},\quad
   \alpha_w=\sqrt{13-4\sqrt{9-\beta}},\quad
   \bar\alpha=(\alpha_s+\alpha_w)/2.

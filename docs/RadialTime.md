@@ -64,10 +64,10 @@ This distinction depends on knowing the inputs exactly. A measurement too coarse
 Use positions $`q_i`$ and velocities $`v_i`$ relative to the moving center of mass. Let $`B`$ be the positive magnitude of the gravitational potential energy. Write
 
 ```math
-I=\sum_i m_i \|q_i\|^2,\qquad
-r=\sum_i m_i q_i\cdot v_i,\qquad
-K=\sum_i m_i\|v_i\|^2,\qquad
-e=K/2-B<0 .
+\begin{gathered}
+I=\sum_i m_i \|q_i\|^2,\qquad r=\sum_i m_i q_i\cdot v_i,\\[5pt]
+K=\sum_i m_i\|v_i\|^2,\qquad e=K/2-B<0 .
+\end{gathered}
 ```
 
 Here $`K`$ is **twice** the kinetic energy. Let $`x=\sqrt I`$, $`\ell=\sqrt{-2e}`$, and $`y=r/(\ell x)`$. The sign of $`y`$ records whether the system is growing or shrinking. The [forward time estimate](../ThreeBody/SpatialRadialDuration.lean#L29) is

@@ -2,7 +2,7 @@
 
 [Subject index](README.md#escape-and-long-term-predictions) · [Reader’s guide](../AlmostSymmetric.md) · [Lean coverage](../ProofIndex.md) · [Example check](../../checks/research/verify_isosceles_escape.py)
 
-**Research draft.** The full argument has not been verified in Lean.
+**Research draft.** Lean now proves the [family result](../AlmostSymmetric.md#why-a-whole-neighborhood-works). The [particular starting values](../AlmostSymmetric.md#an-example-with-exact-starting-data) have separate numerical evidence.
 
 This proposed counterexample to [Question 3](https://arxiv.org/pdf/1412.2263#page=17) allows escape in both directions of time. The bounded-motion version remains separate. See the [worked example and its numerical checks](../../checks/README.md#checking-the-almost-symmetric-flyby).
 
@@ -97,8 +97,8 @@ The inner force gives no torque and the difference of the other forces is bounde
 The set with either limiting value zero has volume zero. It suffices to work with ordinary collision-free data after the first null set is removed. At large positive time the image of the set with zero future limit has
 
 ```math
-      c_1 t< r<c_2 t,\qquad \dot r>c_3,\qquad
-      0<l\le2/H,\qquad |J_x|\le C/t^2 .
+      c_1 t< r < c_2 t,\qquad \dot r>c_3,\qquad
+      0 < l\le2/H,\qquad |J_x|\le C/t^2 .
 ```
 
 The upper bound on $`r`$ follows from the integrated exterior acceleration. In polar canonical coordinates the volume before the level restrictions is
@@ -197,7 +197,7 @@ For all $`0\le f\le10^{-6}`$ the [certified integrations](../../checks/research/
 
 ```math
  \begin{gather}
- \text{At }16:\quad 12<t<13,\quad r=|y|>20,\quad \dot r>1.4,\\ h<-.62,\quad B<1,\quad \mathcal J>1.2,\quad |P|<2.1,\quad |X|<2r.
+ \text{At }16:\quad 12 < t<13,\quad r=|y|>20,\quad \dot r>1.4,\\ h<-.62,\quad B<1,\quad \mathcal J>1.2,\quad |P|<2.1,\quad |X|<2r.
  \end{gather} \tag{AY4}
 ```
 
@@ -256,7 +256,7 @@ Here $`N`$ bounds $`\Delta|F(P+\delta)-F(P)-DF(p)\delta|`$ for $`|\delta|\le w`$
 before the step factor. The remaining linear coefficient is bounded in modulus by $`A\ge\Delta|DF(p)|`$ via interval differentiation. Require
 
 ```math
-         \sup|V|b+\exp(A)(R+Db+N(w))<w
+         \sup|V|b+\exp(A)(R+Db+N(w)) < w
 ```
 
 componentwise, using the outward exponential majorant of AW. This proves the enclosure by a first-exit argument. The second term alone bounds the new independent error at the cell end. Transport each previous independent error through the **signed** matrix $`V(1)`$, taking entrywise absolute values only when summing effects. Matrix products rounded down by less than one last-place unit per entry cost at most that unit times the sum of previous error radii in each output component. Similarly each normalized input column costs one unit. All these allowances enter the new error. The [transport code](../../checks/src/lineup.hpp) uses the [graph rules](../../checks/src/global_variations.hpp) for both passes. $`\square`$

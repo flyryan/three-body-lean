@@ -44,7 +44,7 @@ There is a fixed rational triangle $`q^*`$, and a family of incoming velocities 
 
 ```math
  \begin{split}
-  0<c_0\le K_\rho\le C,\qquad
+  0 < c_0\le K_\rho\le C,\qquad
   \|D K_\rho\|\le C\rho^{-\beta},\qquad
   \|D^2 K_\rho\|\le C\rho^{-2\beta},\\ \|D t_\rho\|\le C,\qquad
   \max_i|\partial_{p_i}K_\rho(a_\rho)|\ge c_0\rho^{-\alpha}.

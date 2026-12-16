@@ -8,7 +8,10 @@
 <summary>Definitions and results used below</summary>
 
 * [J · Counting launches at nonnegative energy](all_collapses.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
+* [S5–S8 · Starting at a triple collision](ejection_chart.md)
 * [S · Isolating possible launches](launch_atlas.md)
+* [S12–S14 · Three reported collapse launches](velocity_cover.md)
 * [T · Starting on a line](collinear_launches.md)
 * [NC · An interval with exactly two direct launches](negative_count.md)
 

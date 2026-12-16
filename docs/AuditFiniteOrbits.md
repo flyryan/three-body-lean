@@ -94,7 +94,7 @@
 * [`Space.Tidal.LongRange.Impact.Turning.vanishing_quadrupole`](../ThreeBody/SpatialTurningBound.lean#L14)
 * [`Space.Tidal.LongRange.Impact.Turning.strengths`](../ThreeBody/SpatialTurningBound.lean#L22)
 
-## Eight coefficients and at most 120 complete orbits
+## Eight coefficients bound the conserved quantities. Order 16 bounds the orbits
 
 * [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Counts.Reads.radial`](../ThreeBody/SpatialTurningRead.lean#L82)
 * [`Space.Tidal.LongRange.Impact.ContactSeries.Lift.Counts.Reads.offset`](../ThreeBody/SpatialTurningRead.lean#L87)

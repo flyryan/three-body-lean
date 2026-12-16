@@ -71,6 +71,8 @@ The record cannot locate the center of mass or detect a common velocity, a rotat
 
 ## When two bodies meet
 
+At a two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
+
 **Lean proof.** At [two contacts with different outside masses](ImpactRecord.md), knowing gravity and having a nonzero slope at one contact suffice to identify the masses from local size records. If the two sizes differ, we also get the energy and angular momentum magnitude. [One example](ImpactRecord.md#two-different-pairs) uses masses 32, 8 and 1. Recovering the full relative state is a separate question.
 
 **Lean proof.** With a linearly escaping body and a bounded pair that collide arbitrarily late, [the size graph identifies the whole orbit](OneGraph.md). At known gravity it gives all three masses, positions and velocities up to a fixed choice of frame and labels. With gravity free there is an additional scale.
@@ -105,7 +107,9 @@ For two orbits matching through 16 with the same energy and angular momentum mag
 
 When energy and angular momentum are unknown, [even the sign of the energy](HiddenEnergy.md) can remain ambiguous through order 25. One pair in that note has every mass between 10% and 77% of the system total.
 
-**Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
+### Earlier computer-assisted arguments
+
+The drafts below describe the earlier calculations. For the current Lean proofs see [the finite list](FiniteOrbits.md) and [the known-mass result](Twenty.md).
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.
 * With known masses, degree 16 would leave at most two possibilities. Knowing the energy or the magnitude of angular momentum as well would remove that ambiguity.

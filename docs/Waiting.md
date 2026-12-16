@@ -18,11 +18,10 @@ At the [limiting velocity](Collisions.md#the-collision-sequence) $`k_{\ast}`$, t
 [Lean uses that same orbit](../ThreeBody/SpatialWaitRecord.lean#L28) to set a time scale $`T_R`$ and a pass count scale $`N_R`$.
 
 ```math
-T_R=\left(\frac{P^2D}{R}\right)^{1/6},
-\qquad
-N_R=\left(\frac{D}{P^4R}\right)^{1/6},
-\qquad
-T_R=P N_R.
+\begin{gathered}
+T_R=\left(\frac{P^2D}{R}\right)^{1/6},\\[5pt]
+N_R=\left(\frac{D}{P^4R}\right)^{1/6},\qquad T_R=P N_R.
+\end{gathered}
 ```
 
 For each fixed $`z>0`$, take the fraction of successful launches that get closer than $`R`$ **before physical time** $`zT_R`$. As $`R`$ tends to zero that fraction approaches
@@ -30,7 +29,7 @@ For each fixed $`z>0`$, take the fraction of successful launches that get closer
 ```math
 F(z)=
 \begin{cases}
-2z/3 & 0<z\le1,\\ 1-1/(3z^2) & z>1.
+2z/3 & 0 < z\le1,\\ 1-1/(3z^2) & z>1.
 \end{cases}
 ```
 

@@ -104,8 +104,8 @@ The right side is regular at $`z=0`$. The limiting initial value is $`-\ell`$. N
 The barrier verification (`verify_spiral_return.py`) replaces negative radicands by zero only to evaluate comparison functions. It constructs piecewise linear lower and upper barriers starting strictly to either side of $`-\ell`$. On each cell the increase of the upper barrier strictly exceeds the largest right side on that barrier times cell width. The lower barrier has zero increase or a positive increase strictly below the corresponding minimum times width. Interval arithmetic checks these final tests independently of how the increases were proposed. At a first touch the derivative inequalities, or monotonicity against a constant lower barrier, preclude crossing. At $`a=1/8`$ using 4096 cells on each of $`[-p,0],[0,m],[m,p]`$ gives
 
 ```math
- 0.0030<v(0)<0.0144,\quad
- 1.1914<v(m)<1.1995,\quad 1.384706<\ell<1.384707 .
+ 0.0030 < v(0)<0.0144,\quad
+ 1.1914 < v(m)<1.1995,\quad 1.384706<\ell<1.384707 .
 ```
 
 The upper barrier up through $`m`$ is below $`\ell`$, so no earlier turn could invalidate the calculation. The branch reaches $`m`$ in finite regularized time after any fixed initial departure. A proposed earlier ordinary asymptotic stop would require $`u\to0`$ at an intermediate limiting $`v`$ strictly between $`-\ell`$ and $`\ell`$. The binary is a regular passage. By cell 3739 on $`[m,p]`$ the lower barrier exceeds $`1.384710`$. Thus the branch must reach $`v=\ell`$ inside $`|\theta|<L`$, or would have crossed this lower barrier. A turn there already requires $`v>\ell`$. At an interior point with $`v=\ell`$ we have $`u\ne0`$, so the strict inequality follows. The same test with 5000 cells passes, as does a uniform interval-mass calculation with 4096 cells, passing by cell 3756.

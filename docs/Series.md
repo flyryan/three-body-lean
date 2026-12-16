@@ -60,16 +60,18 @@ The normalized state stays on a sphere. With a [change of clock](../ThreeBody/Sp
 Let $`e`$ be the energy in the frame of the center of mass. Use
 
 ```math
+\begin{gathered}
 P=\max\left(1,\sum_{i=1}^3 \frac1{m_i}
-    +G(m_1m_2+m_2m_3+m_3m_1)+|e|\right),
-\qquad \delta=\frac1{20480P}.
+    +G(m_1m_2+m_2m_3+m_3m_1)+|e|\right),\\[5pt]
+\delta=\frac1{20480P}.
+\end{gathered}
 ```
 
-The solution [extends to complex values](../ThreeBody/SpaceExplicit.lean#L16) with $`|\operatorname{Im}s|<\delta`$, with a bound independent of where we are on the real line. This lets us use the single substitution
+The solution [extends to complex values](../ThreeBody/SpaceExplicit.lean#L16) with $`|\mathop{\mathrm{Im}}\nolimits s|<\delta`$, with a bound independent of where we are on the real line. This lets us use the single substitution
 
 ```math
 s=\frac{\delta}{2}\log\frac{1+u}{1-u},
-\qquad -1<u<1.
+\qquad -1 < u<1.
 ```
 
 The [complex unit disk](../ThreeBody/SpatialDisc.lean) maps inside that strip. The series $`B(u)=\sum_{n\ge0}a_n u^n`$ therefore converges everywhere we need it. The proof [bounds every coefficient](../ThreeBody/SpatialTaylor.lean#L52) by 3 in the maximum of the six four-vector norms and the two scalar magnitudes.
@@ -101,7 +103,7 @@ The [first](../ThreeBody/SpatialFormula.lean#L66) covers all omitted terms. The 
 Write $`X_N,h_N`$ for the two clock coordinates of the partial sum. For target time $`T`$, check that $`X_N-Th_N`$ is below $`-(1+|T|)E`$ at the left endpoint and above $`(1+|T|)E`$ at the right. This [proves that the clock reaches the target](../ThreeBody/SpaceCertRange.lean#L42). At the midpoint let $`H=h_N((l+r)/2)`$. For requested error $`\varepsilon`$ the [remaining tests](../ThreeBody/SpaceCertificate.lean#L50) are
 
 ```math
-D<1,\qquad 2D<H,\qquad 32D<\varepsilon H^3.
+D<1,\qquad 2D < H,\qquad 32D<\varepsilon H^3.
 ```
 
 Reconstruct positions from the midpoint, then restore the known motion of the center of mass. [The error bound follows](../ThreeBody/SpaceCertSound.lean#L63). The [converse](../ThreeBody/SpatialForecast.lean#L40) guarantees that for every attainable target, some fixed bracket works for all sufficiently long sums.

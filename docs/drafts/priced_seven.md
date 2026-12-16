@@ -9,7 +9,7 @@ See the [conditional Lean result](../EncounterBudget.md) for the exact scan hypo
 <details>
 <summary>Definitions and results used below</summary>
 
-* [Z · Unknown masses at a changing collapse](collapse_masses.md)
+* [Multiplying all three velocities by one number](seven_response.md)
 
 </details>
 

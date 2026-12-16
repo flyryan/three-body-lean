@@ -61,8 +61,10 @@ A zero of $`X`$ predicts a close approach. **Whether B and C actually collide is
 The speed of the pair diverges at collision. The scalar $`x\cdot x'`$ has a continuous extension by zero. Set
 
 ```math
-C=1-\frac{\ell^2 r}{\kappa},\qquad S=\frac{\ell}{\kappa}x\cdot x',\qquad
+\begin{gathered}
+C=1-\frac{\ell^2 r}{\kappa},\qquad S=\frac{\ell}{\kappa}x\cdot x',\\[5pt]
 Z=(C+iS)\exp\bigl(-i(S+nt)\bigr).
+\end{gathered}
 ```
 
 The [derivative of this combination](../ThreeBody/SpaceFlyoutRadialMean.lean#L69) has a cancellation. The singular terms disappear and the remaining derivative is $`O(t^{-3})`$. Thus $`Z`$ approaches a [fixed point on the unit circle](../ThreeBody/SpaceFlyoutRadialRotation.lean#L83) with error $`O(t^{-2})`$. Following the angle continuously gives the timing estimate. Near a collision the inverse of $`\psi-\sin\psi`$ is poorly conditioned. A [global bound for the radius](../ThreeBody/SpaceFlyoutRadialHolder.lean#L49) turns a phase error of order $`t^{-2}`$ into a position error of order $`t^{-4/3}`$.

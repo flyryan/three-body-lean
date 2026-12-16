@@ -8,7 +8,7 @@
 <summary>Definitions and results used below</summary>
 
 * [N · Deciding collapse by a deadline](finite_clock.md)
-* [V · When the launch count stays bounded](real_passages.md)
+* [A common set of equations for all three pairs](global_flow.md)
 
 </details>
 

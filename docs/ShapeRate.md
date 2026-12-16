@@ -52,9 +52,10 @@ Lean checks the [numerator in physical coordinates](../ThreeBody/ScoreDerivative
 For the stronger test let $`M`$ be total mass, $`p_k=m_im_j/M`$ for pair $`k`$, $`m=\min_k p_k`$ and $`f=m_1m_2m_3/M`$. The moment of inertia and inward dilation are $`I=\sum_k p_k a_k`$ and $`D=-\sum_k p_k r_k=-I'/2`$. Put
 
 ```math
-B=\frac{fS}{4z}z',\qquad
-\kappa=G M\left(\sum_k p_k\right)^{3/2},\qquad
+\begin{gathered}
+B=\frac{fS}{4z}z',\qquad \kappa=G M\left(\sum_k p_k\right)^{3/2},\\[5pt]
 L=1+\max\left(0,\frac{2e\sqrt{I(0)}}{\kappa}\right),
+\end{gathered}
 ```
 
 where $`e`$ is energy relative to the center of mass. In particular $`L=1`$ whenever $`e\le 0`$. Every direct launch [must satisfy](../ThreeBody/ShapeLaunch.lean#L71)
@@ -98,7 +99,7 @@ For a positive factor, the ratio $`r`$ stays fixed. Slowing the bodies down can 
 For the table at the top of this page, these two tests alone [restrict the multiplier](../ThreeBody/SpeedInterval.lean#L55) to
 
 ```math
-1.146420606783<s<7.726643608454.
+1.146420606783 < s<7.726643608454.
 ```
 
 Lean checks the [endpoints and adjacent trillionths](../ThreeBody/SpeedInterval.lean#L32). The upper exclusion also rules out the broader collision model with earlier lineups. The open interval only tells us which speeds these two tests leave to check. A [different test using the direction of a single side](Turning.md#can-we-fix-the-launch-by-changing-the-speed) excludes direct collapse on the entire interval.
@@ -122,7 +123,7 @@ Use forward physical time here. The [fixed equilateral reference comparison](Rad
 Let $`x_i=\sqrt{a_i}`$ be the three side lengths, indexed by pair. The kinetic contribution to $`-B'`$ is nonnegative. The [force contribution](../ThreeBody/PhysicalShapeForce.lean#L93) is
 
 ```math
-GM\sum_{i<j}p_i p_j(x_i^2-x_j^2)(x_j^{-3}-x_i^{-3}).
+GM\sum_{i < j}p_i p_j(x_i^2-x_j^2)(x_j^{-3}-x_i^{-3}).
 ```
 
 For each pair of lengths $`x,y`$, [a scalar inequality](../ThreeBody/ShapeForce.lean#L14) gives

@@ -2,7 +2,7 @@
 
 [Subject index](README.md#reading-the-motion-from-its-size) · [Reader’s guide](../SizeRecords.md) · [Lean coverage](../ProofIndex.md) · [Example check](../../checks/research/verify_binary_identification.py)
 
-**Research draft.** The full argument has not been verified in Lean.
+**Research draft.** Lean now proves that [order 16 leaves at most 120 orbits](../FiniteOrbits.md) without knowing the masses. The generic claim at order 14 in part 1 remains a draft.
 
 An isolated binary leaves a cusp in the measured moment of inertia. Let $`s`$ be proportional to the signed cube root of elapsed physical time from the collision. Use the value and the coefficients **through** the indicated degree in $`s`$ on either side. Here $`G>0`$ is known, and all masses are positive. Recovery allows simultaneous relabeling, a common orthogonal map, translation and boost.
 

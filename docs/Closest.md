@@ -33,9 +33,10 @@ Suppose the launch must lie between $`k_{n+1}`$ and $`k_n`$. Which velocity give
 Let $`M(k)`$ be the greatest lower bound on distance over all future times. Lean gives [two bounds](../ThreeBody/SpaceFlyoutStepsOptimum.lean#L59) at the best setting and [one error bound](../ThreeBody/SpaceFlyoutStepsEnvelope.lean#L84) valid throughout the entire launch range.
 
 ```math
-\frac{(0.496d)^2}{4}\le M(b_n)\le\frac{(0.504d)^2}{4},
-\qquad
+\begin{gathered}
+\frac{(0.496d)^2}{4}\le M(b_n)\le\frac{(0.504d)^2}{4},\\[5pt]
 \left|\sqrt{M(k)}-\sqrt{M(k')}\right|\le 0.504\,|k-k'|.
+\end{gathered}
 ```
 
 The [spacing law](Spacing.md) explains why the available room shrinks so rapidly as the pass number grows.

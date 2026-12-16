@@ -106,14 +106,14 @@ Group equal $`Q_i`$ together, writing $`p_g,H_g`$ for the sums over the group. T
 
 ## Reconstructing the limiting velocities and masses
 
-Let $`S=A^\top A`$. Then the four numbers $`\operatorname{tr}(S H^j)`$ for $`j=0,1,2,3`$ are known. The first three are $`K,H_0,L_0`$. The last is the quadratic coefficient of $`\sum_g p_g Q_g`$. Write the numbers as $`m^{[j]}`$ for this paragraph. The equations
+Let $`S=A^\top A`$. Then the four numbers $`\mathop{\mathrm{tr}}\nolimits(S H^j)`$ for $`j=0,1,2,3`$ are known. The first three are $`K,H_0,L_0`$. The last is the quadratic coefficient of $`\sum_g p_g Q_g`$. Write the numbers as $`m^{[j]}`$ for this paragraph. The equations
 
 ```math
  m^{[2]}=a m^{[1]}-b m^{[0]},\qquad
  m^{[3]}=a m^{[2]}-b m^{[1]}
 ```
 
-determine $`a=\operatorname{tr}H,\ b=\det H`$ by (HI2). The matrix $`H`$ is positive definite. It has distinct eigenvalues $`\lambda,\mu`$ since otherwise $`B`$ would be proportional to $`A`$. Choose their order and use the corresponding orthonormal Jacobi basis. Put
+determine $`a=\mathop{\mathrm{tr}}\nolimits H,\ b=\det H`$ by (HI2). The matrix $`H`$ is positive definite. It has distinct eigenvalues $`\lambda,\mu`$ since otherwise $`B`$ would be proportional to $`A`$. Choose their order and use the corresponding orthonormal Jacobi basis. Put
 
 ```math
  S=\begin{pmatrix}d_1&c\\ c&d_2\end{pmatrix},\qquad
@@ -170,10 +170,10 @@ This gives all three quadratic values and hence $`C_\perp^\top C_\perp`$. An ort
 
 ## The two-group case
 
-Now $`c=0`$ and $`A`$ has rank two. Choose physical axes such that the in-plane part of $`A`$ is $`\operatorname{diag}(\sqrt{d_1},\sqrt{d_2})`$. Use the already reconstructed common axes for both motions. For affine functions of $`z`$, (HI6) determines
+Now $`c=0`$ and $`A`$ has rank two. Choose physical axes such that the in-plane part of $`A`$ is $`\mathop{\mathrm{diag}}\nolimits(\sqrt{d_1},\sqrt{d_2})`$. Use the already reconstructed common axes for both motions. For affine functions of $`z`$, (HI6) determines
 
 ```math
-        \operatorname{tr}(H_g Y_0^\top C)
+        \mathop{\mathrm{tr}}\nolimits(H_g Y_0^\top C)
        =\sqrt{d_1}l_1\, C_{1,\bullet} H_g e_1
         +\sqrt{d_2}l_2\, C_{2,\bullet} H_g e_2                     \tag{HI8}
 ```
@@ -203,7 +203,7 @@ On subtracting the two motions the terms with denominator $`Q_g^{3/2}`$ have **c
 In either case denote the remaining difference of perpendicular Gram matrices by $`D`$. Equation (HI7) gives only
 
 ```math
-                \operatorname{tr}(D H_s)=\operatorname{tr}(D H_p)=0.
+                \mathop{\mathrm{tr}}\nolimits(D H_s)=\mathop{\mathrm{tr}}\nolimits(D H_p)=0.
                                                                     \tag{HI9}
 ```
 
@@ -233,7 +233,7 @@ For the second equation, all parallel terms through $`Y_2`$ already agree. The o
 ```math
  \begin{aligned}
  \Delta U_3={}&-\langle Y_0 H(z),W\rangle
-             -\operatorname{tr}(D T H(z))\\ &+\tfrac32 Q_p^{-5/2}\langle Y_0 J_D,Y_1\rangle .
+             -\mathop{\mathrm{tr}}\nolimits(D T H(z))\\ &+\tfrac32 Q_p^{-5/2}\langle Y_0 J_D,Y_1\rangle .
  \end{aligned}                                                    \tag{HI11}
 ```
 

@@ -153,7 +153,7 @@ Continue the fold to small $`\psi\ne0`$ by the implicit function theorem on the 
 
 ```math
         \frac{d\psi(K)}{2}
-          \int_{-\infty}^s \operatorname{area}
+          \int_{-\infty}^s \mathop{\mathrm{area}}\nolimits
                                 (n_\psi(u,\psi),n_u(u,\psi))\,du .\tag{BY8}
 ```
 

@@ -10,7 +10,7 @@
 * [A · Action, straight paths and the first lineup](collision_minimizers.md)
 * [J · Counting launches at nonnegative energy](all_collapses.md)
 * [K · How the number of launches changes](collapse_count.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [T · Starting on a line](collinear_launches.md)
 * [BZ · Sensitivity with zero angular momentum](zero_deadline.md)
 * [CB · Which energies need separate treatment?](exceptional_energies.md)
@@ -22,14 +22,14 @@ Prescribe the ordinary triangle $`(0,0),(1,0),(1/2,H)`$, with three unit masses 
 **Proposed theorem CF (computer assisted).** Write $`H_1`$ for the first turning height in Theorem K. Then
 
 ```math
-     0.1331457802806102<H_1<0.1331457802806103 .
+     0.1331457802806102 < H_1<0.1331457802806103 .
 ```
 
 For every $`0.13299\le H<H_1`$ there is one transition energy $`E_c(H)>0`$, strictly decreasing and analytic in $`H`$. The complete count is
 
 ```math
  \begin{array}{c|ccc}
-   &0\le E<E_c&E=E_c&E>E_c\\ \hline
+   &0\le E < E_c&E=E_c&E>E_c\\ \hline
    \text{direct}&1&1&1\\ \text{exactly one earlier alignment}&2&1&0\\ \text{all other histories}&0&0&0
  \end{array}                                                     \tag{CF1}
 ```
@@ -41,7 +41,7 @@ At the rational placement $`H=133/1000`$ the transition lies within $`10^{-69}`$
 ```math
  \begin{split}
  E_c={}&0.051263949834182443859627839457915783\\[-2pt]
-       &\phantom{0.}2049153145758459961296636899537415\ldots
+       &\hspace{0.8em}2049153145758459961296636899537415\ldots
  \end{split}
 ```
 
@@ -87,7 +87,7 @@ The graph equation is $`D_\theta+G D_k=F`$. Take partial derivatives of $`F,G`$ 
 For $`k\le0.1`$ on this arc we have $`2.44<v<2.70`$, $`0<w<1.04`$, from $`3\le D\le V\le5/\sqrt2`$. Along every such arc
 
 ```math
-                    0<a\le0.21w^2,\qquad -w^2/5\le b\le0.     \tag{CF3}
+                    0 < a\le0.21w^2,\qquad -w^2/5\le b\le0.     \tag{CF3}
 ```
 
 Indeed both derivatives tend to zero at the pole by the analytic graph there. With $`C=0.21`$, at $`a=Cw^2`$ the derivative of $`a-Cw^2`$ is at most
@@ -172,7 +172,7 @@ The [verifier](../../checks/research/verify_first_lobe.py) uses 288 fractional b
 The post-window $`d`$ bound excludes **all later times**, since $`d`$ increases and $`V`$ strictly decreases in $`|\theta|`$ between the poles. An ejection after the line cannot escape this angular interval, since $`d>3`$ there. On the window $`K(t,0)=0`$, $`K_\ell>4.2`$, so at every $`t`$ the inverse exists throughout $`0\le K\le0.05`$. It also exists up to the end of the measured range at that $`t`$. If $`K\ge0.05`$ in this range, then
 
 ```math
-              S(t,K)\le S(t,0)-0.0036 K<s_{\min},
+              S(t,K)\le S(t,0)-0.0036 K < s_{\min},
 ```
 
 using the first parabolic maximum. This also excludes **every** possible target at $`\ell=0.015`$, with strict clearance in the entire finite calculation.
@@ -184,8 +184,8 @@ To exclude arbitrarily large $`\ell`$, take the $`\ell=0.015`$ reference arc. By
 For each $`K\in[0,0.05]`$, the strictly concave profile in the window has a unique interior maximum $`M(K)`$. The bounds give
 
 ```math
-  -0.005<M'=S_K<-0.0036,\qquad
-  0.0008<M''=S_{KK}-S_{tK}^2/S_{tt}<0.0036 .                \tag{CF4}
+  -0.005 < M'=S_K<-0.0036,\qquad
+  0.0008 < M''=S_{KK}-S_{tK}^2/S_{tt}<0.0036 .                \tag{CF4}
 ```
 
 At the ends, $`M(0)=s_*`$, $`M(0.05)<s_{\min}`$. Analytic inversion gives precisely (CF1), with
@@ -206,7 +206,7 @@ Indeed normalize final size to one along the maximizing curve. The endpoint cont
 
 For example this gives $`9.8120419\,10^{-8}<E_c(0.13314578)<9.8120422\,10^{-8}`$.
 
-For the finer enclosure at $`H=0.133`$ use the independent pole chart of the velocity construction, at the rational energy printed as E_EXAMPLE in the code. Set the second mode to zero. This gives exactly the meridian by reflection and uniqueness of the chart. Take the first amplitude at the rational A_EXAMPLE and at offsets $`\pm10^{-36}`$. The chart has degree 26 and 480 fractional bits. Propagate each over 26 log-radius units in 208 steps of degree 76, then repeat over 27 units with 243 steps of degree 84. This time propagate only the state. In each case the output has a single earlier line-up at a verified log radius $`x=\log(\ell/K)`$. The early chart stays at the pole side. The three endpoint sines exceed $`s_{\min}`$, so the window applies, and $`0.03<K<0.05`$. At fixed $`K`$,
+For the finer enclosure at $`H=0.133`$ use the independent pole chart of the velocity construction, at the rational energy printed as `E_EXAMPLE` in the code. Set the second mode to zero. This gives exactly the meridian by reflection and uniqueness of the chart. Take the first amplitude at the rational `A_EXAMPLE` and at offsets $`\pm10^{-36}`$. The chart has degree 26 and 480 fractional bits. Propagate each over 26 log-radius units in 208 steps of degree 76, then repeat over 27 units with 243 steps of degree 84. This time propagate only the state. In each case the output has a single earlier line-up at a verified log radius $`x=\log(\ell/K)`$. The early chart stays at the pole side. The three endpoint sines exceed $`s_{\min}`$, so the window applies, and $`0.03<K<0.05`$. At fixed $`K`$,
 
 ```math
             |dx/dt|=vK/(\ell K_\ell)>0.75 .

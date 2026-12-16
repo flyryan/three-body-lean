@@ -44,9 +44,10 @@ If both tests pass, the entire shape stays fixed as the size changes. In the rem
 Write $`I`$ for the moment of inertia about the center of mass, $`R=I'/2`$ and $`e`$ for the internal energy. Define
 
 ```math
-\kappa=G\sqrt{\frac{(m_1m_2+m_2m_3+m_3m_1)^3}{m_1+m_2+m_3}},
-\qquad
+\begin{gathered}
+\kappa=G\sqrt{\frac{(m_1m_2+m_2m_3+m_3m_1)^3}{m_1+m_2+m_3}},\\[5pt]
 B=2eI+2\kappa\sqrt I .
+\end{gathered}
 ```
 
 At zero or positive energy, if $`\min(0,R)^2<B`$, the motion lasts forever in the future. [Equality is enough](../ThreeBody/SpatialPositiveThreshold.lean) if the velocities or accelerations fail the common-factor test. At equality the lower and upper bounds on any collision time coincide. A failure of either common-factor test makes that single time impossible.

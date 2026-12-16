@@ -4,6 +4,8 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
+Run the prediction commands below from the `checks/` directory. The [calculation guide](../../checks/README.md#predicting-positions) gives commands from the repository root.
+
 <details>
 <summary>Definitions and results used below</summary>
 
@@ -100,7 +102,7 @@ Read the requested endpoints separately by interval inversion, using the origina
 On a certain portion one can use endpoint values when the sign of the radial derivative is certified. Otherwise form the scalar polynomial of degree at most $`4p`$ for a distance or $`8p`$ for inertia, using
 
 ```math
-        r_i=a^2 |U_i|^2,\qquad I=\sum_{i<j}\frac{m_i m_j}{\sum m_i}r_{ij}^2 .
+        r_i=a^2 |U_i|^2,\qquad I=\sum_{i < j}\frac{m_i m_j}{\sum m_i}r_{ij}^2 .
 ```
 
 A product of polynomials with coefficient norms $`A,B`$ and uniform errors $`u,v`$ needs allowance $`(A+u)(B+v)-AB`$. This also holds for multiple factors. In the inertia calculation a dropped gap tail is added to its gap error before squaring. The allowed drop is at most one in gap units and at most $`\mathrm{tol}/[256w(1+A+u)]`$ for a gap of weight $`w`$, norm $`A`$ and original error $`u`$. Thus each added squared-gap error after weighting is at most $`\mathrm{tol}/128`$. The last scalar truncation costs at most $`\mathrm{tol}/64`$. Coefficient products are exact integer convolutions. Signed digit packing uses a base strictly greater than twice the maximum possible absolute convolution coefficient.

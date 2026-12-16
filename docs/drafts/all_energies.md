@@ -29,7 +29,7 @@ Choose $`B>V(q_0)`$ and a common large rational radius $`R_1`$. From the variati
 Throughout the four-dimensional box of shapes and velocities, the positive radial square root exists for $`R_1`$ large and the Cartesian velocity is $`Y+O(R_1^{-1/2})`$ by the energy identity. The outward hyperbolic test in Theorem CB therefore holds on the whole box. For an explicit search use a lower bound $`b`$ on every gap of the unit configuration and an upper bound $`C`$ for the norm of each gap map. If all gaps are at least $`b(R_1+s)/2`$, the force norm is bounded by $`L/(R_1+s)^2`$, with $`L=4 C\sum Gm_i m_j/b^2`$ summing over pairs. Check
 
 ```math
-        C\big(\|\dot X-Y\|+L/R_1\big)<b/2 .
+        C\big(\|\dot X-Y\|+L/R_1\big) < b/2 .
 ```
 
 This closes the estimate for every future elapsed time $`s`$ by integration, with positive slack.

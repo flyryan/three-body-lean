@@ -42,8 +42,10 @@ A=(1,3),\quad B=(-2,-1),\quad C=(1,-1).
 All initial velocities are zero. The center of mass is zero. The total energy is $`E=-12/5-15/4-20/3=-769/60`$. Define
 
 ```math
-x=C-B,\qquad y=A-(4B+5C)/9,\qquad
- u=\dot x,\quad v=\dot y,\quad r=|x|,\quad R=|y|.
+\begin{gathered}
+x=C-B,\qquad y=A-(4B+5C)/9,\\[5pt]
+u=\dot x,\quad v=\dot y,\quad r=|x|,\quad R=|y|.
+\end{gathered}
 ```
 
 Here $`|\cdot|`$ is Euclidean length for vectors. Write $`J=x_0u_1-x_1u_0`$, the specific angular momentum of the inner pair. The program proves the following boxes at time 72. Decimals here are exact rationals.
@@ -134,8 +136,10 @@ L=p_*+z_*\sum r_i+800 h^2 d^2/g_*^4,\qquad \rho=2L.
 The program checks $`3(d+\rho)<a_*-g_*`$. Until $`\|w\|_\infty`$ reaches $`\rho`$, all the comparison segments have the required clearance. Integrating the error equation, using the Taylor remainder at $`P+Z\alpha`$ and the Lipschitz bound from there to $`P+Z\alpha+w`$, yields
 
 ```math
-\|w'(z)\|_\infty\le L+\tfrac12\int_0^z\|w(s)\|_\infty\,ds,\qquad
- \|w(z)\|_\infty\le L+\tfrac14\sup_{0\le s\le z}\|w(s)\|_\infty .
+\begin{gathered}
+\|w'(z)\|_\infty\le L+\tfrac12\int_0^z\|w(s)\|_\infty\,ds,\\[5pt]
+\|w(z)\|_\infty\le L+\tfrac14\sup_{0\le s\le z}\|w(s)\|_\infty .
+\end{gathered}
 ```
 
 The latter is at most $`3\rho/4`$ at a putative first exit, a contradiction. The positive clearance and bounds on position and velocity permit ordinary continuation through the whole step. Hence both errors are at most $`\rho`$ and every distance exceeds $`g_*`$ on it.
@@ -163,9 +167,11 @@ give $`a^2\le D(z)\le b^2`$. The minimum of the three $`a/S`$ gives $`a_*`$.
 The raw target inverse cube is $`W_*=S^4 D^{-3/2}`$, since the physical edge length is $`\sqrt D/S`$ and $`W`$ also carries one factor $`S`$. Use
 
 ```math
-W_0=\left\lfloor\sqrt{S^8/D_0^3}\right\rfloor,\qquad
- W_n=\left\lfloor-\frac{\sum_{j=1}^n(2n+j)D_jW_{n-j}}{2nD_0}\right\rfloor,
- \quad 1\le n<N.
+\begin{gathered}
+W_0=\left\lfloor\sqrt{S^8/D_0^3}\right\rfloor,\\[5pt]
+W_n=\left\lfloor-\frac{\sum_{j=1}^n(2n+j)D_jW_{n-j}}{2nD_0}\right\rfloor,\\[5pt]
+1\le n < N.
+\end{gathered}
 ```
 
 Taking the integer quotient before the integer square root preserves its floor. To bound the error of this finite polynomial, use
@@ -179,7 +185,7 @@ For the coefficient of $`z^{n-1}`$ inside the parentheses, flooring leaves an er
 ```math
 |W-W_*|\le E_W =
  \left\lceil\frac{b}{a^3}\left(
- ND_0+2\left[T_N(D_{<N},W)+\text{extra}\,|W|_1\right]\right)\right\rceil .
+ ND_0+2\left[T_N(D_{< N},W)+\text{extra}\,|W|_1\right]\right)\right\rceil .
 ```
 
 This argument uses only the residual on the real segment. It needs no assumption about a complex radius of convergence.
@@ -204,8 +210,10 @@ All bounds concern the actual finite polynomials, including rounding and discard
 **Derivative of one force.** Put $`M=17`$. For raw edge coordinates $`X_i,X_j`$ define $`B=D\delta_{ij}-3X_iX_j`$. An entry of the raw scaled derivative $`S h^2 Dg`$ is $`h^2 B W_*/D`$. In `edge_jacobian` the polynomial $`U`$ of degree $`<M`$ approximating this entry is obtained by coefficient division of $`h^2 BW`$ by $`D`$ with floor rounding. For each degree $`<M`$ the coefficient residual in $`DU-h^2 BW`$ is at most $`D_0`$ in absolute value. The code bounds the omitted absolute sums for $`D,B`$ by
 
 ```math
-e_D=\sum_{j=M}^{N-1}|D_j|+\text{extra},\qquad
- e_B=\delta_{ij} e_D+3T_M(X_i,X_j).
+\begin{gathered}
+e_D=\sum_{j=M}^{N-1}|D_j|+\text{extra},\\[5pt]
+e_B=\delta_{ij} e_D+3T_M(X_i,X_j).
+\end{gathered}
 ```
 
 It follows that the integral of the absolute derivative error in raw units is at most
@@ -213,7 +221,7 @@ It follows that the integral of the absolute derivative error in raw units is at
 ```math
 \frac{1}{a^2}\left(
  M D_0+\frac{t_{DU}+h^2 t_{BW}}{M+1}
- +h^2(|B_{<M}|_1+e_B)E_W\right),
+ +h^2(|B_{< M}|_1+e_B)E_W\right),
 ```
 
 where $`t_{DU}=T_M(D_{<M},U)+e_D|U|_1`$ and $`t_{BW}=T_M(B_{<M},W)+e_B|W|_1`$. The code uses ceilings in these sums and divisions.
@@ -232,7 +240,7 @@ The maximum over rows of the sum of the integrated absolute entry errors relativ
 **Eight columns.** Write $`Z_p=SZ`$. In `tangent` the constant coefficient is the position part of $`SQ`$. The linear coefficient is the entrywise floor of $`S(h/\tau)Q_{\rm velocity}`$. Here `prev` stores $`S\tau`$. The remaining coefficients through degree $`M+1`$ are
 
 ```math
-(Z_p)_{n+2}=\left\lfloor\frac{[J_p Z_p]_n}{S(n+1)(n+2)}\right\rfloor,\quad 0\le n<M.
+(Z_p)_{n+2}=\left\lfloor\frac{[J_p Z_p]_n}{S(n+1)(n+2)}\right\rfloor,\quad 0\le n < M.
 ```
 
 Let $`j_k`$ be the maximum absolute row sum of coefficient $`k`$ of $`J_p`$, and $`s_k`$ the maximum absolute entry of coefficient $`k`$ of $`Z_p`$. Set `bound` $`=\sum s_k=S B_*`$. The code's `loss` is

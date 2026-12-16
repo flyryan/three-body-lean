@@ -168,13 +168,13 @@ where $`m_{\rm block}`$ is the minimum on that block. The same estimate holds on
 Write $`L_i=\log^+(1/M_i)`$ for the running minimum $`M_i`$ at the end of block $`i`$, with $`L_0`$ given by the initial radius. Use a common logarithm base for estimates up to constants. In block $`i`$ the new record portion below $`b`$ is part of a single decreasing leg. By (CD4) it consists of a bounded number of visits and a bounded log loss outside them. At a visit beginning after additional log loss $`z`$ below $`\min(b,M_{i-1})`$ in the block, (CD8) gives
 
 ```math
-                 Z(t)\le C\left(iB+\sum_{j<i}L_j+z\right).
+                 Z(t)\le C\left(iB+\sum_{j < i}L_j+z\right).
 ```
 
 If necessary the previous record term $`L_0=O(B)`$ is absorbed here. By the contrapositive of (CD7) with $`p>D`$ just above $`D`$, the length of this visit is at most $`C(Z(t)+D+1)`$. Iterating only a bounded number of times on this block gives
 
 ```math
-                 L_i\le C\left(D+iB+\sum_{j<i}L_j\right).
+                 L_i\le C\left(D+iB+\sum_{j < i}L_j\right).
 ```
 
 This also holds if no new small record occurs. Induction now gives $`B+L_N\le C^{1+\Gamma}(B+D)`$ after enlarging $`C`$. This is the second inequality in (CD2).

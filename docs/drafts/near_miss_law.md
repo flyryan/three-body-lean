@@ -11,6 +11,7 @@
 * [J · Counting launches at nonnegative energy](all_collapses.md)
 * [L · Bounding earlier lineups](lineup_bound.md)
 * [O · Evaluating at a possible final instant](endpoint_evaluation.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [S · Isolating possible launches](launch_atlas.md)
 * [Y · Size histories that end in total collision](collapse_inertia.md)
 * [AA · Predicting positions through close encounters](fast_forecast.md)
@@ -50,7 +51,7 @@ Let $`M`$ be the infimum of $`r`$ over the future. Write $`B_i`$ for the final b
 ```math
  \begin{split}
     \Pr(M\le\epsilon)&= C\epsilon^\Lambda+o(\epsilon^\Lambda),\\ \Pr(B_i\ge1/\epsilon)&= C_i\epsilon^\Lambda+o(\epsilon^\Lambda),
-            \qquad 0<C<\infty,\qquad 0\le C_i<\infty .
+            \qquad 0 < C<\infty,\qquad 0\le C_i<\infty .
  \end{split} \tag{AD2}
 ```
 
@@ -93,18 +94,18 @@ Divide out rotations of the placement but **retain** rotational velocity. This i
 
 On the vertical components it is just $`P_s=P/2`$. In fact the rotating-frame terms are quadratic in the tangent variables, and the potential is rotation invariant. The horizontal eigenvalues of the Hessian are precisely the $`\lambda_i`$ in (AD1). From (Y2) the Hessian in the mass metric is $`3\kappa`$ times the weighted second moment of the $`\ell_i`$. Its normalized trace is one. The determinant of the planar covariance of three unit vertices $`120^\circ`$ apart is $`27w_1 w_2 w_3/4`$ by the squared area formula, for weights $`w_i=m_jm_k/W`$. Divide by $`(1-|\sum w_i t_i|^2)^2=(3\sum_{i<j}w_iw_j)^2`$ to obtain $`3W/(4M_{\rm tot}^2)`$. This gives (AD1).
 
-The incoming direct graph from the local hyperbolic construction (S9) gives $`P=\Omega(z,k)`$ with zero vertical components, analytic, $`\Omega(0,k)=0`$. Its horizontal linearization at $`k=0`$ is $`-\operatorname{diag}(\beta_i)`$, where $`\beta_i=\gamma_i-1/2>0`$. The graph is invariant also in the unrestricted equations, by zero spin. Let
+The incoming direct graph from the local hyperbolic construction (S9) gives $`P=\Omega(z,k)`$ with zero vertical components, analytic, $`\Omega(0,k)=0`$. Its horizontal linearization at $`k=0`$ is $`-\mathop{\mathrm{diag}}\nolimits(\beta_i)`$, where $`\beta_i=\gamma_i-1/2>0`$. The graph is invariant also in the unrestricted equations, by zero spin. Let
 
 ```math
               h=P-\Omega(z,k).
 ```
 
-Here $`h`$ denotes a vector measuring the velocity mismatch, no longer the energy of a pair. Its equation has derivative $`L=\operatorname{diag}(\gamma_1,\gamma_2,1/2,\ldots,1/2)`$ in $`h`$ at zero. There are $`j`$ last entries. Make a fixed linear change $`x=z-Kh`$ removing the linear $`h`$ term in $`z_s`$. Such a $`K`$ exists since all $`\beta_i+\gamma_l`$ and $`\beta_i+1/2`$ are positive. We have
+Here $`h`$ denotes a vector measuring the velocity mismatch, no longer the energy of a pair. Its equation has derivative $`L=\mathop{\mathrm{diag}}\nolimits(\gamma_1,\gamma_2,1/2,\ldots,1/2)`$ in $`h`$ at zero. There are $`j`$ last entries. Make a fixed linear change $`x=z-Kh`$ removing the linear $`h`$ term in $`z_s`$. Such a $`K`$ exists since all $`\beta_i+\gamma_l`$ and $`\beta_i+1/2`$ are positive. We have
 
 ```math
  \begin{split}
- x_s&=f(x,h,k)=-A x+f_2(x,h,k),\qquad A=\operatorname{diag}(\beta_1,\beta_2),\\ h_s&=g(x,h,k)=L h+g_2(x,h,k),\qquad k_s=-k,                   \\ f_2&=O((|x|+|h|+k)^2),\quad
- g_2=O((|x|+|h|+k)|h|),\qquad \operatorname{tr} L=\Lambda .
+ x_s&=f(x,h,k)=-A x+f_2(x,h,k),\qquad A=\mathop{\mathrm{diag}}\nolimits(\beta_1,\beta_2),\\ h_s&=g(x,h,k)=L h+g_2(x,h,k),\qquad k_s=-k,                   \\ f_2&=O((|x|+|h|+k)^2),\quad
+ g_2=O((|x|+|h|+k)|h|),\qquad \mathop{\mathrm{tr}}\nolimits L=\Lambda .
  \end{split} \tag{AD4}
 ```
 
@@ -144,7 +145,7 @@ We include the Jacobian calculation since merely multiplying linear growth facto
 It remains small. The linear operator $`P\mapsto-AP-PL`$ is strictly contracting in Frobenius norm, and the other terms are uniformly small on a small slope ball. The solution of $`H_s=(g_xP+g_h)H`$, $`H(0)=\mathrm{Id}`$, stays invertible. This justifies the slope calculation throughout the passage. The slopes converge on both end collars as above. At the initial end use continuous dependence. On the translated end the bounded solution on $`(-\infty,0]`$ is unique, since differences contract forward at a uniform exponential rate on the small ball. Let
 
 ```math
-       b(t)=\operatorname{tr}(g_xP+g_h)-\Lambda .
+       b(t)=\mathop{\mathrm{tr}}\nolimits(g_xP+g_h)-\Lambda .
 ```
 
 By (AD4) and (AD6), $`|b(t)|\le C(e^{-ct}+e^{-c(S-t)})`$. Thus

@@ -32,7 +32,7 @@ If $`|v(0)|\le e`$, check
 
 ```math
  \begin{split}
- l &= \exp(A)\big(Re+R_0+|w|n_{\rm out}\big),\\ He+l&<d .
+ l &= \exp(A)\big(Re+R_0+|w|n_{\rm out}\big),\\ He+l& < d .
  \end{split}                                                        \tag{SV1}
 ```
 

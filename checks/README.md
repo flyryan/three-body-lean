@@ -2,7 +2,9 @@
 
 [Project](../README.md) · [Technical drafts](../docs/drafts/README.md) · [Run Lean separately](../docs/Verification.md)
 
-Run `python3 checks/verify_markdown.py` from the repository root to check the guides and drafts for misplaced math delimiters, including formulas inside tables. This uses the Python standard library. Inspect the rendered page on GitHub to check the typesetting.
+Run `python3 checks/verify_markdown.py` from the repository root to check the guides and drafts for misplaced math delimiters, including formulas inside tables. The script uses only the Python standard library.
+
+Check the rendered equations on GitHub too. In a display equation, leave a space between a less-than sign and the next letter, as in `i < j`. Without the space, the browser can mistake the comparison for an HTML tag and drop the rest of the equation.
 
 Start with the [nine Python checks](#run-from-the-repository-root). For a specific result, go to the [series tests](#finding-positions-from-one-series), [prediction solver](#predicting-positions), [collapse threshold](#the-collapse-threshold), [repeating orbits](#orbits-and-lineups), [prescribed lineups](#checking-prescribed-lineups), [flyby](#checking-the-almost-symmetric-flyby) or the [seven-pass coefficient check](../docs/Verification.md#checking-the-seven-pass-calculation).
 

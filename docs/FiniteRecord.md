@@ -59,7 +59,7 @@ For [three separate distance graphs](SideRecord.md) at fixed masses and gravity,
 4. **Read the lifetime and the collision times.** The size is positive at every interior time and tends to zero at a finite endpoint. That [forces the two intervals to agree](../ThreeBody/SpatialSignalLifetime.lean#L45). At ordinary times the Lagrange–Jacobi identity gives
 
 ```math
-\frac{I''}{2}=2E+\sum_{i<j}\frac{Gm_im_j}{\|q_i-q_j\|},
+\frac{I''}{2}=2E+\sum_{i < j}\frac{Gm_im_j}{\|q_i-q_j\|},
 ```
 
 where $`E`$ is the internal energy. At an interior time, $`I''/2`$ tends to positive infinity on approach [exactly when a pair collides](../ThreeBody/SpatialSignalContact.lean#L40). No second derivative at contact is required.
@@ -75,7 +75,7 @@ For each system take two relative position vectors, their two velocities and thr
 Use both copies and adjoin a clock $`\tau'=1`$ starting at zero. The vector field in dimension $`n=31`$ is nonsingular, of degree $`\delta\le5`$. Each inertia is quadratic in relative positions since
 
 ```math
-I=\frac{\sum_{i<j}m_im_j\|q_i-q_j\|^2}{m_1+m_2+m_3}.
+I=\frac{\sum_{i < j}m_im_j\|q_i-q_j\|^2}{m_1+m_2+m_3}.
 ```
 
 Multiply the difference of the two inertia polynomials by $`(1+\tau)^{29}`$. The degree is now $`d=31>n-1`$ and the order of vanishing at zero is unchanged. If that order is finite, the corollary bounds it by

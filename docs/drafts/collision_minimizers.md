@@ -26,7 +26,7 @@ Work in the center-of-mass frame and reverse time so that total collision is the
 Here $`t`$ in a superscript means transpose and the norm is Frobenius. Take a solution free of collisions on $`0<t<T`$ with finite action and $`X(0)=0`$. Terminal collisions are allowed. Define the quadratic form, summing the same form on rows,
 
 ```math
- \mathcal Q_X(Z)=\int_0^T\big(\|\dot Z\|_F^2-\operatorname{tr}(Z L(X) Z^t)\big)\,dt .
+ \mathcal Q_X(Z)=\int_0^T\big(\|\dot Z\|_F^2-\mathop{\mathrm{tr}}\nolimits(Z L(X) Z^t)\big)\,dt .
 ```
 
 The hypothesis will be $`\mathcal Q_X(Z)\ge0`$ for every smooth compactly supported $`Z`$ on the open interval.
@@ -58,12 +58,12 @@ A Newtonian triple ejection regular up to its first syzygy has the required fini
 
 If $`s=1`$ and actions agree, then $`Y^tY=X^tX`$ at every time.
 
-**Proof.** Positivity extends to $`H^1_0`$ by density. In detail the map $`Z\mapsto Z L^{1/2}`$ on compact tests is a contraction from the derivative norm to $`L^2`$. Its continuous extension is pointwise multiplication almost everywhere, by convergence on interior compact intervals. Also $`\int\operatorname{tr}(X L X^t)=\int U(X)<\infty`$. Thus the polarized form $`\mathcal Q_X(X,Z)`$ is continuous on $`H^1_0`$ and vanishes there by the interior Newton equation and density. This step avoids evaluating singular endpoint velocities.
+**Proof.** Positivity extends to $`H^1_0`$ by density. In detail the map $`Z\mapsto Z L^{1/2}`$ on compact tests is a contraction from the derivative norm to $`L^2`$. Its continuous extension is pointwise multiplication almost everywhere, by convergence on interior compact intervals. Also $`\int\mathop{\mathrm{tr}}\nolimits(X L X^t)=\int U(X)<\infty`$. Thus the polarized form $`\mathcal Q_X(X,Z)`$ is continuous on $`H^1_0`$ and vanishes there by the interior Newton equation and density. This step avoids evaluating singular endpoint velocities.
 
 By strict convexity of $`r\mapsto r^{-1/2}`$ for positive *squared* lengths $`r`$,
 
 ```math
- U(Y)-U(X)\ \ge\ -\tfrac12\operatorname{tr}(Y L(X)Y^t-X L(X)X^t).
+ U(Y)-U(X)\ \ge\ -\tfrac12\mathop{\mathrm{tr}}\nolimits(Y L(X)Y^t-X L(X)X^t).
 ```
 
 Apply this inequality under the integral. Put $`Z=Y-sX\in H^1_0`$ and expand the resulting difference of quadratic forms. The cross term vanishes, giving (1). Equality in the potential comparison requires equality of all squared distances almost everywhere, hence everywhere by continuity. These determine the Gram matrix in centered coordinates by polarization. $`\square`$
@@ -166,13 +166,13 @@ For the initial length estimate, quotient by rotations near the full-rank equila
 
 ## Continuity at the binary directions for equal masses
 
-For equal masses one also obtains a topological parametrization. Let $`a=\det Y>0`$ in the chosen plane. It starts at $`1/2`$ and decreases strictly to zero along each of these arcs. Indeed $`wY^t`$ is symmetric and traceless, and $`\operatorname{tr}(Y^tY)=1`$ gives $`\det w=-a\|w\|_F^2`$. Differentiating yields
+For equal masses one also obtains a topological parametrization. Let $`a=\det Y>0`$ in the chosen plane. It starts at $`1/2`$ and decreases strictly to zero along each of these arcs. Indeed $`wY^t`$ is symmetric and traceless, and $`\mathop{\mathrm{tr}}\nolimits(Y^tY)=1`$ gives $`\det w=-a\|w\|_F^2`$. Differentiating yields
 
 ```math
- a''+\tfrac12 va'+(\operatorname{tr}L(Y)-2\mathcal U+4\|w\|_F^2)a=0 .
+ a''+\tfrac12 va'+(\mathop{\mathrm{tr}}\nolimits L(Y)-2\mathcal U+4\|w\|_F^2)a=0 .
 ```
 
-For equal mass $`m`$, the mean of the three normalized squared distances is $`1/m`$ and $`|b_a|^2=2/m`$. Therefore $`\operatorname{tr}L(Y)-2\mathcal U\ge0`$ by the negative covariance of a positive number and its power $`-3/2`$, strictly unless all distances agree. The derivative of $`\sqrt r\,a'`$ is negative on the nonconstant arc, and its limit at the initial end is zero. This proves strict descent.
+For equal mass $`m`$, the mean of the three normalized squared distances is $`1/m`$ and $`|b_a|^2=2/m`$. Therefore $`\mathop{\mathrm{tr}}\nolimits L(Y)-2\mathcal U\ge0`$ by the negative covariance of a positive number and its power $`-3/2`$, strictly unless all distances agree. The derivative of $`\sqrt r\,a'`$ is negative on the nonconstant arc, and its limit at the initial end is zero. This proves strict descent.
 
 Normalize the equator endpoints to radius one. The value of the zero-energy free-duration minimum is continuous, even at binaries. Here is a direct modulus. Between two distinct configurations at mass distance $`\delta`$, take the affine chord in $`0\le u\le1`$ plus $`\delta [u(1-u)]^{2/3}Z`$, with $`Z`$ a matrix of independent standard real normal entries, in duration $`\delta^{3/2}`$. The expected kinetic integral is $`O(\sqrt\delta)`$. For each nonzero $`b_a`$, $`Zb_a`$ is a nondegenerate planar Gaussian. Its expected inverse distance from any specified point is uniformly bounded, by the bounded density on a unit disk and the estimate one outside. Scaling gives an expected potential integral $`O(\sqrt\delta)`$ also. Thus a connector of cost $`O(\sqrt\delta)`$ exists. Concatenation in both directions proves continuity.
 
@@ -200,7 +200,7 @@ For a fully unequal example place masses $`(1,m,2)`$ at $`(-1,0,x)`$ before cent
  x^3(x^2+3x+3)+m(x^3-1)(x+1)^2-2(1+3x+3x^2)=0 .
 ```
 
-There is one positive root by the coefficient signs. With $`G=1`$ the occupied multiplier is $`\mu=m+1+2/(1+x)^2-2/x^2`$ and the trace is $`m+1+(m+2)/x^3+3/(1+x)^3`$. At $`m=21`$ the root lies between $`1.025`$ and $`1.026`$, giving $`\operatorname{tr}L/\mu-1`$ between $`1.1205`$ and $`1.1240`$. At $`m=20`$ the root lies between $`1.026`$ and $`1.027`$, giving a ratio between $`1.1270`$ and $`1.1305`$. The first is minimizing and the second fails the test.
+There is one positive root by the coefficient signs. With $`G=1`$ the occupied multiplier is $`\mu=m+1+2/(1+x)^2-2/x^2`$ and the trace is $`m+1+(m+2)/x^3+3/(1+x)^3`$. At $`m=21`$ the root lies between $`1.025`$ and $`1.026`$, giving $`\mathop{\mathrm{tr}}\nolimits L/\mu-1`$ between $`1.1205`$ and $`1.1240`$. At $`m=20`$ the root lies between $`1.026`$ and $`1.027`$, giving a ratio between $`1.1270`$ and $`1.1305`$. The first is minimizing and the second fails the test.
 
 For arbitrary rational masses the decision routine (`euler_minimizers.py`) clears positive denominators in the centrality and threshold equations. Each polynomial has one simple positive root by its coefficient signs. A polynomial greatest common divisor detects coincidence of those positive roots by its signs at zero and infinity. Otherwise rational bisection separates the roots. Exact controls (`verify_collision_minimizers.py`) construct thirteen rational gap ratios on the threshold, test changes of the middle mass on both sides, reconstruct the force spectrum in the original body coordinates and check the algebra in (1)–(2). These tests do not substitute for the compactness or density arguments.
 

@@ -104,7 +104,7 @@ and its reverse. This first acceleration decreases with the other gap. Let $`a_0
 If the minimum of both ratios were $`s<1`$, say $`a=s a_0`$ at an interior minimum and $`b\ge s b_0`$, then
 
 ```math
-              s\ddot a_0\le\ddot a\le s^{-2}\ddot a_0<s\ddot a_0 .
+              s\ddot a_0\le\ddot a\le s^{-2}\ddot a_0 < s\ddot a_0 .
 ```
 
 The last sign uses $`\ddot a_0<0`$. The same reasoning applies to the other gap. Consequently all three gaps dominate the parabolic Euler gaps. Termwise comparison gives

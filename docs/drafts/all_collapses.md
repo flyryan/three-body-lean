@@ -10,7 +10,7 @@
 * [A · Action, straight paths and the first lineup](collision_minimizers.md)
 * [E · Two measurements of a direct launch](direct_pair.md)
 * [F · First lineups for unequal masses](shape_rays.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 
 </details>
 

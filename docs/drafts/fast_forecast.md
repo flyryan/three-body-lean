@@ -20,7 +20,7 @@ Use Euclidean three-space or a fixed plane. Take masses and $`G`$ in any fixed c
 ```math
  \begin{split}
  \Gamma&=H E_-^{3/2},\\ B&=2+\left\lceil\log_2\left(2+H+\max_i(|q_i(0)|+|\dot q_i(0)|)
-       +1/\min_{i<j}r_{ij}(0)+1/\min_{0\le t\le H}R(t)\right)\right\rceil .
+       +1/\min_{i < j}r_{ij}(0)+1/\min_{0\le t\le H}R(t)\right)\right\rceil .
  \end{split}                                                    \tag{AA1}
 ```
 
@@ -97,7 +97,7 @@ For $`E\ge0`$ convexity gives two monotone pieces. Otherwise use $`u=E_-^{3/2}t`
 Set $`D=I'`$, $`W=I^{1/4}+|D|`$ and
 
 ```math
-      Z=\operatorname{sgn}(D)\log(1+|D|/I^{1/4}).
+      Z=\mathop{\mathrm{sgn}}\nolimits(D)\log(1+|D|/I^{1/4}).
 ```
 
 At zero use continuous value zero. Differentiation gives
@@ -269,7 +269,7 @@ Consider the rotating collinear Euler solution with one fixed ordering in the pl
 
 ```math
  \mu_0/G=m_1+m_2-m_3(x^{-2}-(1+x)^{-2})
-        <m_1+m_2,\qquad
+        < m_1+m_2,\qquad
  \mu_0/G<(m_2+m_3)/x^3.
 ```
 

@@ -13,9 +13,10 @@ Moeckel, Montgomery and Venturelli described numerical evidence of a missing reg
 Use the positive magnitude $`U`$ of gravitational potential energy, so total energy is $`K-U=-h`$ with $`h>0`$. The kinetic energy $`K`$ is measured in the center-of-mass frame. Write $`s=(a,b,c)=(r_{12},r_{23},r_{13})`$ for the actual distances at first alignment. Assume all three are positive.
 
 ```math
-U(s)=G\left(\frac{m_1m_2}{a}+\frac{m_2m_3}{b}+\frac{m_1m_3}{c}\right),
-\qquad
+\begin{gathered}
+U(s)=G\left(\frac{m_1m_2}{a}+\frac{m_2m_3}{b}+\frac{m_1m_3}{c}\right),\\[5pt]
 p=\frac{\min(m_1m_2,m_2m_3,m_1m_3)}{m_1m_2+m_2m_3+m_1m_3}.
+\end{gathered}
 ```
 
 Energy alone requires $`U(s)\ge h`$. A release from rest at the vertices of a noncollinear triangle has to meet the [stronger condition](../ThreeBody/UniformExclusion.lean#L24)

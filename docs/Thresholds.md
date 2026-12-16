@@ -67,7 +67,7 @@ Increasing the heaviest mass makes $`r`$ smaller. For each $`k>1`$, [there is a 
 Let $`D`$ be the smallest value of $`d(s)`$ over all unequal splits. [The minimum is attained](../ThreeBody/SpaceRarityBest.lean#L50). The [sharp decimal bounds](CriticalMass.md#the-cutoff) give
 
 ```math
-11.7012879378312<D<11.7012879378313.
+11.7012879378312 < D<11.7012879378313.
 ```
 
 * **Below $`D`$**, every split gives 16.

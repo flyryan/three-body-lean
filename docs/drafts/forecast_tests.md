@@ -76,7 +76,7 @@ For the finite record (AG1), on a resolved prefix retain both endpoints and all 
 Write $`m`$ for the actual positive record through the requested time. In the zero-record case the weighted output is zero by convention. Take $`b=m/(7\sqrt{\sum m_i m_j/M_{\rm tot}})`$, the sum over unordered pairs, rounding the denominator up as in the code. Then the diameter is at least $`7b`$. In a close episode with pair gap below $`b`$ the exterior separation $`Y`$ is at least $`6b`$. Let
 
 ```math
-  K=E_++\sum_{i<j}Gm_i m_j/b,\qquad
+  K=E_++\sum_{i < j}Gm_i m_j/b,\qquad
   V^2=\max(2K/\min\nu_i,\ 4G M_{\rm tot}/b,\ \max_i|\dot y_i(0)|^2),
 ```
 
@@ -126,7 +126,7 @@ For $`V'`$ the finite computation and escape certificate give
 
 ```math
  \begin{split}
- 6.1311978\,10^{-20}&<M<6.1311979\,10^{-20},\\ 9.198652544\,10^{-27}&<1-t_*<9.198652545\,10^{-27}.
+ 6.1311978\,10^{-20}& < M<6.1311979\,10^{-20},\\ 9.198652544\,10^{-27}&<1-t_*<9.198652545\,10^{-27}.
  \end{split}
 ```
 

@@ -76,7 +76,7 @@ Reversing the direction changes the sign of $`S`$. The harder issue is that an e
 Suppose a second explanation has pair-to-outside mass ratio $`p`$. Matching $`C`$ forces $`p\le q`$. If $`p<q`$, put $`v=w'/w`$ and $`l=(q-p)/(1+p)`$, where primes refer to the other explanation. Matching the leading coefficient and the exterior field gives
 
 ```math
-\begin{aligned}0&<v<1,&l&=q(1-v^3),\\v^2u'&=u(1+l),& (m')^2&<m^2.\end{aligned}
+\begin{aligned}0& < v<1,&l&=q(1-v^3),\\v^2u'&=u(1+l),& (m')^2& < m^2.\end{aligned}
 ```
 
 Squaring the equality of the two signed expressions would require

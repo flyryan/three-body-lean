@@ -99,7 +99,7 @@ for some $`d>\delta`$. Here one takes $`d<\min(2\beta,\delta_f)`$ and uses varia
 
 ```math
          w=e^{-\delta s}(as+b_0)+O(e^{-d s}),
-                 \qquad \delta<d<2\beta,
+                 \qquad \delta < d<2\beta,
  \tag{I4}
 ```
 
@@ -126,7 +126,7 @@ For an equilateral limit take its parabolic homothety and $`P=2\mathrm{Id}/(3t)`
 
 For an Euler limit with $`a>0`$ use the local stable manifold of (I2)–(I3). The coefficient of the slower eigenvector, or of $`s e^{-s/6}`$ in the double case, is a nonzero linear functional of the linear stable data, plus $`O(\|\xi\|^2)`$ for small stable parameter $`\xi`$. Indeed in the weighted contraction with $`2\beta>\delta`$ the solution has norm $`O(\|\xi\|)`$ and the correction to that coefficient is the integral of $`N`$ against at most $`C(1+s)e^{\delta s}`$. This gives small positive coefficients. Each lifts by (I3) to a genuine solution with positive transverse column on a late interval. Newtonian similarity $`R(t)\mapsto cR(t/c^{3/2})`$ multiplies the coefficient by $`c^{3\delta/2}`$, also for the logarithmic leading term. This realizes every positive $`a`$ on a late interval.
 
-For that full-rank solution put $`P=R^{-1}\dot R`$ in the fixed plane. To check (I5), $`tP=2\mathrm{Id}/3+Z^{-1}Z'`$. In (I3), $`w'/w`$ is bounded and $`\phi'/w=(b'-bw'/w)/(u^2+b^2+w^2)`$ decays exponentially in $`s`$. Thus $`Z^{-1}Z'`$ differs from $`\operatorname{diag}(0,w'/w)`$ by an exponentially decreasing matrix. In the distinct case $`w'/w\to-\delta`$ with $`\delta<1/6`$. In the double case $`w'/w=-1/6+1/s+O(s^{-2})`$. This proves (I5), for instance with $`q=3/4`$ at sufficiently large $`t_0`$.
+For that full-rank solution put $`P=R^{-1}\dot R`$ in the fixed plane. To check (I5), $`tP=2\mathrm{Id}/3+Z^{-1}Z'`$. In (I3), $`w'/w`$ is bounded and $`\phi'/w=(b'-bw'/w)/(u^2+b^2+w^2)`$ decays exponentially in $`s`$. Thus $`Z^{-1}Z'`$ differs from $`\mathop{\mathrm{diag}}\nolimits(0,w'/w)`$ by an exponentially decreasing matrix. In the distinct case $`w'/w\to-\delta`$ with $`\delta<1/6`$. In the double case $`w'/w=-1/6+1/s+O(s^{-2})`$. This proves (I5), for instance with $`q=3/4`$ at sufficiently large $`t_0`$.
 
 For each $`T>t_0`$ minimize from the prescribed initial Gram matrix to that of $`R(T)`$, aligning $`X_T(T)=R(T)`$. A fixed finite-action connector on $`[0,t_0]`$ followed by $`R`$ gives the uniform bound
 

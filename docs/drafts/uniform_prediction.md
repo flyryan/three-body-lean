@@ -7,7 +7,7 @@
 <details>
 <summary>Definitions and results used below</summary>
 
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [AD · Near misses and the pair left behind](near_miss_law.md)
 * [AF · How many input digits are needed?](linear_precision.md)
 * [AM · Sensitivity at closest approach](turn_regularity.md)

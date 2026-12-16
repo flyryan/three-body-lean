@@ -19,7 +19,7 @@ Use ordinary starting data and the notation of Theorems AA and AE, and write $`X
 
 ```math
  \begin{aligned}
- m(t)&=\min_{0\le s\le t} R(s),\qquad Z(t)=m(t) X(t) &&(t<T),\\ m(t)&=0,\qquad Z(t)=0 &&(t\ge T).
+ m(t)&=\min_{0\le s\le t} R(s),\qquad Z(t)=m(t) X(t) &&(t < T),\\ m(t)&=0,\qquad Z(t)=0 &&(t\ge T).
  \end{aligned} \tag{AG1}
 ```
 
@@ -39,7 +39,7 @@ suffices. One compressed description supports arbitrary time queries there. At a
 
 ```math
             T\le P=\frac{\pi\kappa}{\sqrt2 H_0^{3/2}},
-       \qquad \kappa=G\sqrt{\frac{(\sum_{i<j}m_i m_j)^3}{\sum_i m_i}} .
+       \qquad \kappa=G\sqrt{\frac{(\sum_{i < j}m_i m_j)^3}{\sum_i m_i}} .
 ```
 
 Then the collision time and unweighted positions through it have polynomial bit cost in $`n+B_i+\log(2+H_0+1/H_0)`$ and linear input precision in that sum. The first-period restriction is substantive in view of Theorem N.
@@ -88,7 +88,7 @@ Choose a lower bound $`s_0>0`$ of size $`2^{-O(B_i)}`$ for the time needed to re
 
 ```math
   \delta<\min(R(0)/2,\kappa/(4H_0),1),\qquad
-               2\delta^{3/2}/(3\sqrt{\kappa})<s_0/2 .
+               2\delta^{3/2}/(3\sqrt{\kappa}) < s_0/2 .
 ```
 
 For $`A=\kappa/H_0`$, $`x\le\delta`$, the integral in (N1) satisfies $`F_A(x)\le 2x^{3/2}/(3\sqrt\kappa)`$ by $`A-x\ge A/2`$. A first small sample at time $`s`$ cannot be followed by any increase before the promised collision. Otherwise (N2) forces $`T\ge s+P-F_A(x)>P`$. On the final descent Theorem N gives $`T-s\le2x^{3/2}/(3\sqrt\kappa)`$. Shrink $`\delta`$ further for the desired time and position errors exactly as in the preceding calculation. Its bit length remains linear in the stated sum.

@@ -13,6 +13,8 @@
 * [N · Deciding collapse by a deadline](finite_clock.md)
 * [P · Returns near collision with unequal masses](unequal_returns.md)
 * [Q · Computing a path stopped at collapse](solution_operator.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
+* [S5–S8 · Starting at a triple collision](ejection_chart.md)
 
 </details>
 
@@ -53,7 +55,7 @@ Use the two matrices
 ```
 
 The square root is the positive spectral one. Both matrices are self-adjoint in the $`H`$ inner product. The eigenvalues of $`R_+`$ are positive, those of $`R_-`$ negative. The square root needs no eigenvector choices even at equal masses. For the matrix $`C`$ under the root one can use
-$`(C+\sqrt{\det C}\,\mathrm{Id})/\sqrt{\operatorname{tr}C+2\sqrt{\det C}}`$.
+$`(C+\sqrt{\det C}\,\mathrm{Id})/\sqrt{\mathop{\mathrm{tr}}\nolimits C+2\sqrt{\det C}}`$.
 In the coordinates $`z=x+y`$, $`u_0w=R_+x+R_-y`$ the equations are
 
 ```math

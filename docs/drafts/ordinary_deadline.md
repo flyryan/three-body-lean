@@ -123,7 +123,7 @@ has no binary up to $`\tau=199/10`$ from that chart point. At the end, normalize
 
 ```math
  \begin{split}
-      1.49<v<1.50,\quad 0.112<|x|<0.114,\qquad 1.93<W<2.01,\\ B-C/X>0.16,\qquad j>0.11 .
+      1.49 < v<1.50,\quad 0.112<|x|<0.114,\qquad 1.93 < W<2.01,\\ B-C/X>0.16,\qquad j>0.11 .
  \end{split}  \tag{CA6}
 ```
 
@@ -235,7 +235,7 @@ For the last inequality $`|P-a|\le K/(\sqrt W\,Y)`$ and $`|P-P_0|\le e`$. This c
 For (CA1) the absolute starting altitude divided by the base is within $`2\cdot10^{-17}`$ of $`0.001181536419842067`$, and
 
 ```math
-    0.652594742700643<T_*<0.652594742700645,\qquad
+    0.652594742700643 < T_*<0.652594742700645,\qquad
     1.02156306779423<|v_*|<1.02156306779424 .
 ```
 

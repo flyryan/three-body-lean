@@ -69,13 +69,16 @@ Suppose the requested time is noon. The twentieth step might end a little before
 After a sequence of half steps, try two shorter final steps with rational arguments $`l<r`$. Compute the two endpoint states $`A,B`$ with a common error allowance $`b`$. Write $`X`$ and $`h`$ for the final two entries of a state. The clock reads $`X/h`$. For a requested physical time $`T`$, the [test](../ThreeBody/SpatialBracket.lean#L23) requires
 
 ```math
-X_A-T h_A<-(1+|T|)b,\qquad X_B-T h_B>(1+|T|)b.
+\begin{gathered}
+X_A-T h_A<-(1+|T|)b,\\[5pt]
+X_B-T h_B>(1+|T|)b.
+\end{gathered}
 ```
 
 These strict margins leave enough room for all the rounding errors. With both arguments in $`[-1/2,1/2]`$, put $`D=b+12(r-l)`$. The remaining tests are
 
 ```math
-D<1,\qquad 2D<h_A,\qquad 32D<\varepsilon h_A^3.
+D<1,\qquad 2D < h_A,\qquad 32D<\varepsilon h_A^3.
 ```
 
 [Passing the test](../ThreeBody/SpatialRoute.lean#L69) certifies the positions reconstructed from the left endpoint to within $`\varepsilon`$. [Restore the center of mass](../ThreeBody/SpatialAdaptive.lean#L73) at the requested time. There is no division by the rate of the clock, which vanishes when two bodies collide.
@@ -97,7 +100,7 @@ A second test begins ten half steps **before** the known state. From that ordina
 
 ### An independent check of the arithmetic
 
-[The first program](../checks/series/recenter.py) calculates the local series directly at each rounded center. [The second](../checks/series/recenter_ref.py) starts with an ordinary Taylor series in auxiliary time, then substitutes $`\operatorname{atanh} u`$. It keeps only powers below $`N`$ in the composition. Both programs use the same gravitational equations and the same interval library.
+[The first program](../checks/series/recenter.py) calculates the local series directly at each rounded center. [The second](../checks/series/recenter_ref.py) starts with an ordinary Taylor series in auxiliary time, then substitutes $`\mathop{\mathrm{atanh}}\nolimits u`$. It keeps only powers below $`N`$ in the composition. Both programs use the same gravitational equations and the same interval library.
 
 For the second calculation write $`C_j`$ for the coefficient of degree $`j`$ in the Taylor series with time scaled by the common width. The [degree-eight and degree-ten estimates](../ThreeBody/SpaceMajorField.lean#L98) give a simple bound. Put $`B=11/10`$. The sum of the norms of the Taylor coefficients weighted by $`16^j`$ is at most $`B`$. Indeed, the initial norm is at most one. If the bound holds through degree $`k`$, integrating the polynomial field bounds the sum through degree $`k+1`$ by
 
@@ -105,6 +108,6 @@ For the second calculation write $`C_j`$ for the coefficient of degree $`j`$ in 
 1+\frac{16}{20480}(12B^8+39B^{10})\le B.
 ```
 
-The coefficients of $`\operatorname{atanh}u`$ are nonnegative and its value at $`1/2`$ is below $`2/3`$. After truncating the composition, omitting outer orders $`j\ge J`$ therefore costs at most $`B/24^J`$. The script includes that error and chooses $`J`$ to keep it at most $`2^{-(N+16)}`$. When $`J=N`$, the remaining terms contribute nothing below degree $`N`$.
+The coefficients of $`\mathop{\mathrm{atanh}}\nolimits u`$ are nonnegative and its value at $`1/2`$ is below $`2/3`$. After truncating the composition, omitting outer orders $`j\ge J`$ therefore costs at most $`B/24^J`$. The script includes that error and chooses $`J`$ to keep it at most $`2^{-(N+16)}`$. When $`J=N`$, the remaining terms contribute nothing below degree $`N`$.
 
 This last estimate explains the independent numerical check. The Lean theorem about rounding uses its own proof. The [seven close passes](Seven.md) use a different calculation.

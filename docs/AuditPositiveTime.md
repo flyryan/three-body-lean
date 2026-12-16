@@ -2,7 +2,7 @@
 
 [Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
 
-[What the bounds say](PositiveTime.md) · [Conditions on the motion](../ThreeBody/TotalApproach.lean#L30) · [Proof of the interval](../ThreeBody/RadialSeriesDates.lean#L43)
+[What the bounds say](PositiveTime.md) · [Conditions on the motion](../ThreeBody/TotalApproach.lean#L30) · [Proof of the interval](../ThreeBody/RadialSeriesDates.lean#L44)
 
 ## Two finite sums and their common limit
 

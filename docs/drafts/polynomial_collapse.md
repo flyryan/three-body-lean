@@ -27,12 +27,12 @@ The proof gives an algorithm with large constants. The working solver based on [
 
 ## Normalization
 
-Use ejection time and the two-edge matrix notation of the direct variational argument. Rescale the duration to one, replacing $`G`$ by $`T^2 G`$. The resulting action is the original action multiplied by $`T`$. Use $`H`$ for the terminal Gram matrix, $`B`$ for the two-edge mass matrix, $`C=B^{-1}`$, $`\ell_i`$ for the three edge covectors, $`c_i`$ for the three positive potential coefficients, and $`W(H)`$ for the unit-duration minimum. Write $`\langle P,Q\rangle=\operatorname{tr}(P^t Q)`$. In this section *controlled* means at most $`2^{O(B_0+1)}`$ in magnitude. Constants in this notation are absolute. A positive quantity bounded below by the reciprocal of a controlled number will be called separated. For the fixed-time proof a positive definite rational $`H`$ can also be supplied directly.
+Use ejection time and the two-edge matrix notation of the direct variational argument. Rescale the duration to one, replacing $`G`$ by $`T^2 G`$. The resulting action is the original action multiplied by $`T`$. Use $`H`$ for the terminal Gram matrix, $`B`$ for the two-edge mass matrix, $`C=B^{-1}`$, $`\ell_i`$ for the three edge covectors, $`c_i`$ for the three positive potential coefficients, and $`W(H)`$ for the unit-duration minimum. Write $`\langle P,Q\rangle=\mathop{\mathrm{tr}}\nolimits(P^t Q)`$. In this section *controlled* means at most $`2^{O(B_0+1)}`$ in magnitude. Constants in this notation are absolute. A positive quantity bounded below by the reciprocal of a controlled number will be called separated. For the fixed-time proof a positive definite rational $`H`$ can also be supplied directly.
 
 The norms of $`B,C,H,H^{-1}`$, the coefficients $`c_i`$ and their inverses are controlled, by rational arithmetic in fixed dimension. The path $`t^{2/3} X_1`$ for endpoint $`X_1`$ gives
 
 ```math
-          W(H)\le U_*=\tfrac23\operatorname{tr}(BH)+3 V(H).
+          W(H)\le U_*=\tfrac23\mathop{\mathrm{tr}}\nolimits(BH)+3 V(H).
                                                                     \tag{BJ1}
 ```
 
@@ -76,7 +76,7 @@ For the upper test use a continuous symmetric matrix $`F`$ on $`[\delta,1]`$ wit
  \begin{split}
  F&\succeq\epsilon\mathrm{Id},\quad
  u_i\ge\epsilon,\quad d_i\ge c_i^2/u_i^2,\\ 4y&\ge\langle\dot F,{\cal L}_F^{-1}\dot F\rangle ,\\ U_0&=\int_\delta^1(y+\textstyle\sum u_i)\,dt+
-        \tfrac{2}{3\delta}\operatorname{tr}(B F(\delta))
+        \tfrac{2}{3\delta}\mathop{\mathrm{tr}}\nolimits(B F(\delta))
                            +3\delta\textstyle\sum u_i(\delta).
  \end{split}                                                        \tag{BJ5}
 ```
@@ -217,7 +217,7 @@ $`\int\|N-F_*\|^2`$ with $`N=Y^tY`$, since all lengths are bounded above, the se
 Consequently its squared integral there is controlled by the two remainders. The endpoint squared norm is bounded by a constant times the sum of the squared integral and squared derivative integral on this last half, by the fundamental theorem of calculus. Since $`\|H\|`$ is separated, the supporting remainder for $`w`$ is at least a separated multiple of the squared $`z`$ difference. In particular $`w'(z_2)-w'(z_1)`$ is at least a separated multiple of $`z_2-z_1`$ when $`z_2>z_1`$. The upper estimate (BJ6) gives controlled Lipschitz constants as well.
 
 We give the two sides of an initial bracket. For $`0<z\le1`$ the trial
-$`([t(1-t)]^{2/3}+t\sqrt z) X_1`$ has controlled cost independent of $`z`$. Also $`w`$ has a separated lower bound for every $`z`$, since reaching mass radius one costs at least $`1/2`$ and staying inside it costs at least the minimum shape potential. For sufficiently small separated $`z_0`$, $`w'<0`$ throughout $`(0,2z_0]`$. Indeed if $`w'\ge0`$ then at the normalized endpoint $`D_1=2z w'\ge0`$. The upper bound $`P(1)\preceq\mathrm{Id}`$ and nonnegative trace against the endpoint mass Gram $`z B^{1/2}HB^{1/2}`$ give a controlled bound on the magnitude of a negative eigenvalue of $`P(1)`$ independent of $`z`$. Therefore terminal kinetic energy is at most a controlled multiple of $`z`$, whereas the potential is $`V(H)/\sqrt z`$. This contradicts $`E_1=(2D_1-w)/3\ge-w/3`$ when $`z`$ is too small. Applying the quantitative lower estimate on $`[z_0,2z_0]`$ separates $`w'(z_0)`$ from zero. At the other end $`w(z)\ge z\operatorname{tr}(BH)/2`$ and the secant from 1 gives $`w'`$ a separated positive lower bound for sufficiently large controlled $`z`$. Convexity then gives $`w(z)\le w(1)+(z-1)w'(z)`$ for $`z\ge1`$. These bounds place both target crossings between separated and controlled $`u`$ with strict margins of separated size.
+$`([t(1-t)]^{2/3}+t\sqrt z) X_1`$ has controlled cost independent of $`z`$. Also $`w`$ has a separated lower bound for every $`z`$, since reaching mass radius one costs at least $`1/2`$ and staying inside it costs at least the minimum shape potential. For sufficiently small separated $`z_0`$, $`w'<0`$ throughout $`(0,2z_0]`$. Indeed if $`w'\ge0`$ then at the normalized endpoint $`D_1=2z w'\ge0`$. The upper bound $`P(1)\preceq\mathrm{Id}`$ and nonnegative trace against the endpoint mass Gram $`z B^{1/2}HB^{1/2}`$ give a controlled bound on the magnitude of a negative eigenvalue of $`P(1)`$ independent of $`z`$. Therefore terminal kinetic energy is at most a controlled multiple of $`z`$, whereas the potential is $`V(H)/\sqrt z`$. This contradicts $`E_1=(2D_1-w)/3\ge-w/3`$ when $`z`$ is too small. Applying the quantitative lower estimate on $`[z_0,2z_0]`$ separates $`w'(z_0)`$ from zero. At the other end $`w(z)\ge z\mathop{\mathrm{tr}}\nolimits(BH)/2`$ and the secant from 1 gives $`w'`$ a separated positive lower bound for sufficiently large controlled $`z`$. Convexity then gives $`w(z)\le w(1)+(z-1)w'(z)`$ for $`z\ge1`$. These bounds place both target crossings between separated and controlled $`u`$ with strict margins of separated size.
 
 For target $`D_0\ge0`$ use the sign of $`2w'-D_0/u^3`$. It increases with a separated lower slope on the bracket. For $`E_0\ge0`$ use $`4zw'-w-3E_0/u^2`$. If it is at least minus half the common positive lower bound for $`w`$, then $`w'`$ is positive and separated, and the secant inequality
 
@@ -253,10 +253,10 @@ For two minimizing paths $`X,Y`$, put their edge columns in mutually orthogonal 
 
 where $`1/c_0`$ is controlled for controlled $`U`$. For instance use the minimum of $`3c_i/(4R^5)`$ for lengths at most $`R`$, the midpoint factor $`1/8`$, and the smallest singular value squared of the three length forms. For coincident endpoint Grams this proves equality of the Gram histories. At full rank the horizontal lift is unique after fixing the frame at any interior time. At rank one throughout, the line is fixed and a nonzero edge fixes its sign continuously. Thus the physical ambiguity is exactly as stated.
 
-Take $`H`$ on the boundary of the positive cone, and $`H_a=H+a J`$ for rational $`0<a<1`$. Choose $`J=\mathrm{Id}`$ at nonzero $`H`$ and the unit-side equilateral Gram at zero. Fix $`L^t L=J`$. In two extra dimensions append $`\sqrt a\,t L`$ to a path ending at $`H`$. Kinetic cost increases by $`a\operatorname{tr}(BJ)/2`$ and potential decreases. In the opposite direction, arrange the terminal columns of the regularized problem as the original columns with extra rows $`\sqrt a L`$. Compress the path into duration $`1-\eta`$, and over the remaining time freeze its original terminal rows and multiply the extra rows by $`(1-s)^{2/3}`$ in the unit fraction $`s`$ of that last interval. Compression increases the cost by at most $`\eta W(H_a)/(1-\eta)`$. The last segment costs at most
+Take $`H`$ on the boundary of the positive cone, and $`H_a=H+a J`$ for rational $`0<a<1`$. Choose $`J=\mathrm{Id}`$ at nonzero $`H`$ and the unit-side equilateral Gram at zero. Fix $`L^t L=J`$. In two extra dimensions append $`\sqrt a\,t L`$ to a path ending at $`H`$. Kinetic cost increases by $`a\mathop{\mathrm{tr}}\nolimits(BJ)/2`$ and potential decreases. In the opposite direction, arrange the terminal columns of the regularized problem as the original columns with extra rows $`\sqrt a L`$. Compress the path into duration $`1-\eta`$, and over the remaining time freeze its original terminal rows and multiply the extra rows by $`(1-s)^{2/3}`$ in the unit fraction $`s`$ of that last interval. Compression increases the cost by at most $`\eta W(H_a)/(1-\eta)`$. The last segment costs at most
 
 ```math
-           2a\operatorname{tr}(BJ)/(3\eta)+3\eta V(J)/\sqrt a .
+           2a\mathop{\mathrm{tr}}\nolimits(BJ)/(3\eta)+3\eta V(J)/\sqrt a .
 ```
 
 This first gives a controlled trial bound at $`H`$, by taking fixed $`a,\eta`$, since the constructed path can be projected to a plane by minimizing in the larger space first. Finiteness in a plane also follows directly by a collision-free piecewise path between small neighborhoods of the two ends and $`2/3`$ powers for opening any coincident points. With $`\eta=a^{3/4}`$ and $`a`$ sufficiently small we have
@@ -289,7 +289,7 @@ On the chosen hemisphere this has bounded derivative. The integral of $`|\dot A|
 $`\dot\theta=-\langle J_0 Z,\dot Z\rangle`$ by zero angular momentum and $`\|Z\|_F=1`$. Subtract the two angle integrals and integrate by parts on the term involving the derivative of the difference. The resulting angle difference is bounded by
 
 ```math
-        (2+\operatorname{Var} Z_0+\operatorname{Var} Z_a)
+        (2+\mathop{\mathrm{Var}}\nolimits Z_0+\mathop{\mathrm{Var}}\nolimits Z_a)
                                \|Z_a-Z_0\|_\infty .
 ```
 

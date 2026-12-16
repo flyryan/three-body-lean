@@ -28,10 +28,10 @@ These factors come from $`16\,384=2^{14}`$ and the exponents $`-1/7`$ and $`3/14
 Take positive masses $`l,m,n`$ in order along the limiting line. The close pair is $`l,m`$. Gravity is $`G>0`$, the energy is $`-h<0`$ in the center-of-mass frame, and the motion begins at rest. Write $`a_0`$ and $`a_T`$ for the initial and final close gaps, and $`r_0,r_T`$ for the corresponding outer spans. Use
 
 ```math
-\alpha=\frac{a_0}{r_0},\qquad
-\chi=\frac{a_T}{r_T},\qquad
-s=G(l+m),\quad \lambda=Gn,\quad
-K=\frac{15\pi\lambda}{16s}.
+\begin{gathered}
+\alpha=\frac{a_0}{r_0},\qquad \chi=\frac{a_T}{r_T},\\[5pt]
+s=G(l+m),\quad \lambda=Gn,\quad K=\frac{15\pi\lambda}{16s}.
+\end{gathered}
 ```
 
 As $`\alpha\to0^+`$ along this boundary, [Lean checks all three terms](../ThreeBody/PairSeries.lean#L46) in the expansion
@@ -46,18 +46,21 @@ The little $`o`$ means that dividing the remaining error inside the parentheses 
 The actual gap obeys a [sixth-power law](../ThreeBody/PairReading.lean). The limiting physical duration $`T`$ has a [positive correction](../ThreeBody/PairSeries.lean#L73) to the time the isolated pair would need to collide from rest.
 
 ```math
-\frac{a_T}{a_0}\sim K^2\alpha^6,\qquad
+\begin{gathered}
+\frac{a_T}{a_0}\sim K^2\alpha^6,\\[5pt]
 \frac{T}{a_0^{3/2}}=
 \frac{\pi}{2\sqrt{2s}}
 \left(1+\frac{11\lambda}{16s}\alpha^3+o(\alpha^3)\right).
+\end{gathered}
 ```
 
 Here $`a_0\to Glm/h`$. It follows that $`a_T r_T^6\to K^2(Glm/h)^7`$. The [inverse argument](../ThreeBody/PairInverse.lean#L82) shows that every small positive final fraction is covered. For a given $`x`$, let $`R_*(x)`$ be the span cutoff at energy $`-h`$ and $`T_*(x)`$ the time infimum for span one. Then
 
 ```math
-R_*(x)\sim \frac{Glm}{h}\left(\frac{K^2}{x}\right)^{1/7},
-\qquad
+\begin{gathered}
+R_*(x)\sim \frac{Glm}{h}\left(\frac{K^2}{x}\right)^{1/7},\\[5pt]
 T_*(x)\sim \frac{\pi}{2\sqrt{2s}}\left(\frac{x}{K^2}\right)^{3/14}.
+\end{gathered}
 ```
 
 [Lean proves the exact exponents](../ThreeBody/PairExponents.lean#L62) for the reciprocal cutoff at unit binding and for the time infimum. [Rescaling](../ThreeBody/GaugeRange.lean#L26) gives any negative energy. The comparison of values at an endpoint alone gives no estimate for the derivative of the spacing map.
@@ -69,9 +72,10 @@ Measure distances in units of $`a_0`$, so the initial gap is one. The third body
 Let $`a`$ be the close gap, $`u=-\dot a`$ the closing speed, $`\theta`$ the linear response of the relative angle normalized to start at one, and $`W`$ the corresponding angular impulse divided by $`\alpha^3`$. The [linear equation](../ThreeBody/FocusLinear.lean#L28) and [change of coordinates](../ThreeBody/PairMotion.lean#L62) give
 
 ```math
-\dot a=-u,\qquad \dot u=f/a^2,\qquad
-\dot\theta=-\alpha^3 W(1/a^2+j),\qquad
-\dot W=g a^2\theta .
+\begin{gathered}
+\dot a=-u,\qquad \dot u=f/a^2,\\[5pt]
+\dot\theta=-\alpha^3 W(1/a^2+j),\qquad \dot W=g a^2\theta .
+\end{gathered}
 ```
 
 The [estimates hold uniformly](../ThreeBody/PairCoefficients.lean#L60) until the tilt reaches zero. In the limit, $`f\to s`$, $`g\to3\lambda`$ and $`j\to0`$. The gap can become tiny, so simply substituting these limits into terms containing $`1/a^2`$ would leave an error we could not control.

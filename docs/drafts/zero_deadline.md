@@ -121,7 +121,7 @@ For the incoming perturbation set $`z=c\theta_\tau`$, $`b=\sqrt r`$ and $`d\tau=
 
 These follow by differentiation and the energy identity. At a base binary $`c=z=0`$, $`c''=1/\sqrt2`$, so this gives the same returning gap and cubic clock as ordinary analytic regularization. The minimum is the unique zero of $`v`$. A change in angular direction from toward the binary to away from it while the orbit stays in an outer sector requires a binary there by the sign of $`V_\theta`$ at an ordinary turn. Enclose this change between two ordinary parameter values. The polynomial residual and variational transport use the same certified engine as the all-pairs flow.
 
-At a later ordinary test point $`t_0<T_*`$ let $`Y_0`$ be the absolute altitude, with outward speed $`V_0`$. These are obtained from $`b^2 |s|/\sqrt{\nu}`$ and $`\operatorname{sgn}(s)(v s+z)/(b\sqrt\nu)`$. Put $`m=2+a`$. A positive $`V_0`$ with $`W=V_0^2-2m/Y_0>0`$ guarantees permanent escape, since
+At a later ordinary test point $`t_0<T_*`$ let $`Y_0`$ be the absolute altitude, with outward speed $`V_0`$. These are obtained from $`b^2 |s|/\sqrt{\nu}`$ and $`\mathop{\mathrm{sgn}}\nolimits(s)(v s+z)/(b\sqrt\nu)`$. Put $`m=2+a`$. A positive $`V_0`$ with $`W=V_0^2-2m/Y_0>0`$ guarantees permanent escape, since
 
 ```math
              Y''=-m Y/(Y^2+x^2/4)^{3/2}\ge-m/Y^2
@@ -166,7 +166,7 @@ For $`a=13/5`$, $`k=128`$ the same tests give
 
 ```math
  \begin{split}
-  1.157\cdot10^{-80}<M<1.158\cdot10^{-80},\\ 0.00192491<r(T_*)<0.00192505 .
+  1.157\cdot10^{-80} < M<1.158\cdot10^{-80},\\ 0.00192491 < r(T_*)<0.00192505 .
  \end{split}
 ```
 

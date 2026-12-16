@@ -15,10 +15,10 @@ For a middle mass $`m`$ between two unit masses, $`m=55/4`$ is the dividing line
 Work in relative coordinates for three positive masses and $`G>0`$. Removing the center of mass leaves two vector coordinates, each in $`\mathbb R^d`$, with $`d\ge 2`$. Let $`X_*`$ be a collinear central configuration of unit mass norm. In orthonormal coordinates aligned with it, a configuration is $`(x,y)`$, with $`X_*=(e,0)`$ for a unit vector $`e`$. Write
 
 ```math
-V(x,y)=\sum_i\frac{c_i}{\lVert x+z_i y\rVert},\qquad
-U=\sum_i c_i,\qquad
-L=\sum_i c_i z_i^2,\qquad
-\sum_i c_i z_i=0.
+\begin{gathered}
+V(x,y)=\sum_i\frac{c_i}{\lVert x+z_i y\rVert},\\[5pt]
+U=\sum_i c_i,\qquad L=\sum_i c_i z_i^2,\qquad \sum_i c_i z_i=0.
+\end{gathered}
 ```
 
 Here $`i`$ runs over the three pairs, $`c_i>0`$ and $`V`$ is the positive Newtonian force function. The last equation is the Euler balance condition. The force matrix in these coordinates is diagonal with entries $`U,L`$. Explicit formulas follow below.
@@ -91,7 +91,7 @@ The essential steps are in [Model](../ThreeBody/Model.lean), [Action](../ThreeBo
 Suppose $`8L>9U`$. Pick $`k>0`$ so that $`\mu=1/4+k^2<2L/(9U)`$. Applying the mean value theorem to $`r\sqrt r`$ on $`[0,t]`$ gives
 
 ```math
-r(t)^3=\tfrac92\big(U+h\,r(c)\big)t^2\qquad(0<c<t).
+r(t)^3=\tfrac92\big(U+h\,r(c)\big)t^2\qquad(0 < c < t).
 ```
 
 Consequently $`L/r(t)^3>\mu/t^2`$ for all sufficiently small positive $`t`$. Choose $`0<b<T`$ in this range and $`a=b\exp(-\pi/k)`$. Define
@@ -124,7 +124,10 @@ See [Hardy](../ThreeBody/Hardy.lean), [Window](../ThreeBody/Window.lean), [Loss]
 Choose labels in order along the reference line. Put $`M=m_1+m_2+m_3`$ and
 
 ```math
-p=m_1m_2/M,\qquad q=m_2m_3/M,\qquad s=m_1m_3/M,\qquad C=GM.
+\begin{gathered}
+p=m_1m_2/M,\qquad q=m_2m_3/M,\\[5pt]
+s=m_1m_3/M,\qquad C=GM.
+\end{gathered}
 ```
 
 For adjacent displacement vectors $`u=q_2-q_1`$ and $`w=q_3-q_2`$, the relative squared mass norm is $`p|u|^2+q|w|^2+s|u+w|^2`$. The corresponding force function is $`C(p/|u|+q/|w|+s/|u+w|)`$.
@@ -132,9 +135,11 @@ For adjacent displacement vectors $`u=q_2-q_1`$ and $`w=q_3-q_2`$, the relative 
 Choose positive reference gaps $`a,b`$ satisfying
 
 ```math
-pa^2+qb^2+s(a+b)^2=1,\qquad
+\begin{gathered}
+pa^2+qb^2+s(a+b)^2=1,\\[5pt]
 A_0\left(\frac q{b^2}+\frac{s}{(a+b)^2}\right)=
 B_0\left(\frac p{a^2}+\frac{s}{(a+b)^2}\right),
+\end{gathered}
 ```
 
 where $`A_0=pa+s(a+b)`$ and $`B_0=qb+s(a+b)`$. An interior root of [`balancePoly`](../ThreeBody/Masses.lean) followed by normalization supplies such gaps for every positive mass triple. Write $`D=\sqrt{pq+s(p+q)}`$, $`\ell=-B_0/D`$, $`j=A_0/D`$. The invertible change of variables
@@ -146,8 +151,10 @@ u=ax+\ell y,\qquad w=bx+jy
 makes the relative squared mass norm exactly $`|x|^2+|y|^2`$. In the same order as the pairs $`(12,23,13)`$,
 
 ```math
-(c_1,c_2,c_3)=C\left(\frac p a,\frac q b,\frac s{a+b}\right),\qquad
+\begin{gathered}
+(c_1,c_2,c_3)=C\left(\frac p a,\frac q b,\frac s{a+b}\right),\\[5pt]
 (z_1,z_2,z_3)=\left(\frac{\ell}a,\frac j b,\frac{\ell+j}{a+b}\right).
+\end{gathered}
 ```
 
 The [coordinate proof](../ThreeBody/Coordinates.lean) and the [path transformation](../ThreeBody/Physical.lean) check both directions. [Newton](../ThreeBody/Newton.lean) derives the two gap acceleration equations. [Clock](../ThreeBody/Clock.lean) constructs the ray by inverting the strictly increasing time integral

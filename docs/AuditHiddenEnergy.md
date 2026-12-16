@@ -2,7 +2,7 @@
 
 [Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
 
-[The first 25 derivatives can hide even the sign of the total energy](HiddenEnergy.md). The examples give exact measurement limits. The general comparison bounds the possible exponents for all pairs of distinct size graphs.
+[The size coefficients through order 25 in the signed cube-root clock can hide even the sign of the total energy](HiddenEnergy.md). The examples give exact measurement limits. The general comparison bounds the possible exponents for all pairs of distinct size graphs.
 
 ## Two exact roots without fixed energy or angular momentum
 

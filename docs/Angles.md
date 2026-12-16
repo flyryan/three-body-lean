@@ -36,12 +36,13 @@ For equal masses the midpoint and the center of mass coincide. There is only one
 
 ## What Lean proves
 
-Let the near masses be $`l,m`$ and the distant one $`n`$. The inner vector points from $`l`$ to $`m`$. The outer vector points from their center of mass to $`n`$. Write $`a_0,R_0`$ for their starting lengths and $`c`$ for the cosine of the angle between them. In the [Lean coordinates](../ThreeBody/TiltGeometry.lean#L20), the mass order is $`(n,l,m)`$ and $`G>0`$ is Newton’s gravitational constant. Put
+Let the near masses be $`l,m`$ and the distant one $`n`$. The inner vector points from $`l`$ to $`m`$. The outer vector points from their center of mass to $`n`$. Write $`a_0,R_0`$ for their starting lengths and $`c`$ for the cosine of the angle between them. In the [Lean coordinates](../ThreeBody/TiltGeometry.lean#L22), the mass order is $`(n,l,m)`$ and $`G>0`$ is Newton’s gravitational constant. Put
 
 ```math
-\varepsilon=\frac{a_0}{R_0},\qquad
-M=\frac{m-l}{m+l},\qquad
+\begin{gathered}
+\varepsilon=\frac{a_0}{R_0},\qquad M=\frac{m-l}{m+l},\\[5pt]
 s=G(l+m),\qquad \lambda=Gn,\qquad K=\frac{15\pi\lambda}{16s}.
+\end{gathered}
 ```
 
 Write $`T`$ for the first alignment time. Let $`q=a(T)/a_0`$ be the fraction of the inner gap remaining. At this alignment the distant body is still separate and the inner gap is shorter than either outer distance, for all sufficiently small $`\varepsilon`$. Use the sign $`\sigma=+1`$ when $`m`$ is in the middle, $`-1`$ when $`l`$ is in the middle, and zero at a pair collision.

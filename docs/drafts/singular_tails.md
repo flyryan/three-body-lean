@@ -10,7 +10,7 @@
 * [J · Counting launches at nonnegative energy](all_collapses.md)
 * [K · How the number of launches changes](collapse_count.md)
 * [O · Evaluating at a possible final instant](endpoint_evaluation.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [AD · Near misses and the pair left behind](near_miss_law.md)
 * [AG · Following the smallest size reached so far](closest_record.md)
 * [AH · Final average velocities and pair energy](escape_observables.md)
@@ -76,7 +76,7 @@ There is a real analytic change of the unstable coordinates, invertible near the
 
 Here $`A_0>0`$, the $`N_{ijk}`$ are constant bilinear forms, $`\delta>0`$ is fixed and the estimate is uniform in small $`y`$. The prime is $`d/ds`$ with $`s=\log(r_0/r)`$. The change is tangent to identity at the equilibrium. It is important that coefficients depending on the stable variables have been treated even when the initial stable coordinates are nonzero.
 
-To prove (AN4), first write the linear equation normal to the stable graph over $`y' = f_0(y)`$, the equation at $`h=0`$. It is $`h'=(L+C(y))h`$, $`L=\operatorname{diag}(w_i)`$, $`C(0)=0`$. For each split at a strict gap between weights there is an invariant analytic graph from the slower to the faster coordinates. Here are elementary details. A matrix $`P`$ for the graph satisfies
+To prove (AN4), first write the linear equation normal to the stable graph over $`y' = f_0(y)`$, the equation at $`h=0`$. It is $`h'=(L+C(y))h`$, $`L=\mathop{\mathrm{diag}}\nolimits(w_i)`$, $`C(0)=0`$. For each split at a strict gap between weights there is an invariant analytic graph from the slower to the faster coordinates. Here are elementary details. A matrix $`P`$ for the graph satisfies
 
 ```math
   D P\, f_0=L_f P-P L_s+
@@ -279,7 +279,7 @@ There is also a consequence of adding spin at an equal-mass fold. Let $`j=1`$ or
 
 In particular it is $`O(\epsilon^{j/2+3\gamma/2})`$ since the admissible $`y`$ lengths are uniformly $`O(\epsilon^{\gamma/2})`$. Thus at all the equal-mass heights of Theorem K the binding has **finite variance** for both of the spheres allowing spin. For binding use (AN2) and the bound on $`M B`$. This distinction depends on how velocities are sampled.
 
-For detail the full size order here takes only the following forms. Write $`f(0,z)=Lz+Q(z)+O(|z|^3)`$ and $`r=\operatorname{rank} Q`$. All the terms involving $`x`$ in $`f`$ are $`o(\epsilon^\gamma)`$ on the indicated boxes.
+For detail the full size order here takes only the following forms. Write $`f(0,z)=Lz+Q(z)+O(|z|^3)`$ and $`r=\mathop{\mathrm{rank}}\nolimits Q`$. All the terms involving $`x`$ in $`f`$ are $`o(\epsilon^\gamma)`$ on the indicated boxes.
 
 * If $`L\ne0`$, the order is $`\epsilon^{j/2+2\gamma-1/4}`$. Use $`y=\epsilon^{1/4}Y`$ and $`z=\epsilon^{1/2}Z`$, then integrate in one $`Z`$ coordinate with derivative separated from zero after division by $`\epsilon^{1/2}`$. The slab width is of order $`\epsilon^{\gamma-1/2}`$ and a fixed open set of the other scaled coordinates crosses it.
 * If $`L=0`$ and $`Q\ge0`$, the order is $`\epsilon^{j/2+3\gamma/2+r(\gamma-1)/2}`$. Scale $`y,z`$ by $`\epsilon^{1/2}`$. The remaining quadratic sublevel set has thickness of order $`\epsilon^{(\gamma-1)/2}`$ in each of $`1+r`$ constrained directions.
@@ -363,8 +363,8 @@ The following values display the computed size to a few significant places. Ever
 For $`p=72`$ each primary size interval has width below $`1.1\,10^{-71}`$, and
 
 ```math
-         1.029\,10^{39}<B<1.030\,10^{39},\qquad
-                  0.5767<M B<0.5769 .
+         1.029\,10^{39} < B<1.030\,10^{39},\qquad
+                  0.5767 < M B<0.5769 .
 ```
 
 The normalized sizes $`2^{2p/\gamma}M`$ at $`p=50,72`$ all lie between $`0.02495135232000`$ and $`0.02495135232001`$. The primary mesh is $`1/32`$ with degree 65. The positive kicks at $`p=10,72`$ are repeated at $`1/36`$ with degree 66 and the separate height enclosure. On this mesh the ratio on the left of (AN12) minus $`a^{1/\gamma}`$ is between $`-4.0\,10^{-22}`$ and $`-3.9\,10^{-22}`$ at $`p=72`$, whereas its absolute value exceeds $`10^{-4}`$ at $`p=10`$. These are finite bounds on the comparisons. The limiting statements use the proof of (AN12).

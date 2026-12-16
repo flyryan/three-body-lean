@@ -20,7 +20,7 @@ Use centered positions and the first total-collision time $`T\in(0,\infty]`$ in 
 ```math
  X_{\rm stop}(t)=
  \begin{cases}
- X(t), &0\le t<T,\\ 0,&T\le t<\infty ,
+ X(t), &0\le t < T,\\ 0,&T\le t<\infty ,
  \end{cases}
  \quad
  J(B)=\int_0^B\|X_{\rm stop}(t)\|^2\,dt .

@@ -43,8 +43,10 @@ For rational input, [some stage succeeds exactly when](../ThreeBody/SpaceFlyoutF
 Let $`E<0`$ denote the conserved energy with center-of-mass motion removed. Write $`r=BC`$, let $`z`$ point from the center of mass of B and C to A, and write $`\rho=\lVert z\rVert`$. Define
 
 ```math
-\Gamma=G(a+b+c),\qquad w=G(ab+ac+bc),\qquad L=\frac{w}{-E},
-\qquad p=\min(\rho-2L,\ d-L).
+\begin{gathered}
+\Gamma=G(a+b+c),\qquad w=G(ab+ac+bc),\\[5pt]
+L=\frac{w}{-E},\qquad p=\min(\rho-2L,\ d-L).
+\end{gathered}
 ```
 
 At a time in the motion, check
@@ -56,7 +58,10 @@ p>0,\qquad \dot\rho>0,\qquad \dot\rho^2>\frac{2\Gamma}{p}.
 When these hold at $`T`$, put $`v=\sqrt{\dot\rho(T)^2-2\Gamma/p(T)}`$. [Every later time exists](../ThreeBody/SpaceFlyoutAdmission.lean#L73), with
 
 ```math
-r(t)\le L,\qquad p(t)\ge p(T)+v(t-T),\qquad d(t)\ge p(t)+L .
+\begin{gathered}
+r(t)\le L,\qquad p(t)\ge p(T)+v(t-T),\\[5pt]
+d(t)\ge p(t)+L .
+\end{gathered}
 ```
 
 [One successful observation](../ThreeBody/SpaceFlyoutDichotomy.lean#L40), [success at some nonnegative integer](../ThreeBody/SpaceFlyoutDichotomy.lean#L54) and [success at all sufficiently late times](../ThreeBody/SpaceFlyoutDichotomy.lean#L46) are equivalent to the outcome above. One may use any larger $`L`$ too. For the example on the line, $`E=-(2/3+2/47+2/49)`$. Taking $`L=4`$ gives $`p(0)=16`$ and $`v^2=5/8`$.

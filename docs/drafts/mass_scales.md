@@ -19,7 +19,7 @@ An asteroid between two stars and two planets orbiting one star can have very di
 Keep the length unit. With $`M`$ the sum of masses, use mass unit $`P`$ and time unit $`(GM)^{-1/2}`$, where
 
 ```math
- P=\frac{\sum_{i<j} m_i m_j}{M},\qquad
+ P=\frac{\sum_{i < j} m_i m_j}{M},\qquad
  \Lambda=\sqrt{P/m_{\min}}\asymp\sqrt{m_{\rm middle}/m_{\min}} .
                                                                \tag{BS1}
 ```

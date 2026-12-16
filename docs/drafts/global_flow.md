@@ -13,7 +13,7 @@ This is a representation in a new time variable. The endpoint of the physical cl
 Take cyclic oriented edges $`01,12,20`$. Their incidence matrix $`B`$ has entries $`-1,+1`$ at the start and end of each edge. In the center-of-mass frame let $`x=Bq`$, $`r_i=|x_i|`$, $`R=\sum r_i`$, $`a=\sqrt R`$. Let $`c_i`$ be $`G`$ times the product of the masses at an edge and put
 
 ```math
- A=B\operatorname{diag}(1/m_b)B^t,\quad \alpha_i=A_{ii},\quad
+ A=B\mathop{\mathrm{diag}}\nolimits(1/m_b)B^t,\quad \alpha_i=A_{ii},\quad
  H=\tfrac12\sum_{i,j} A_{ij}P_i\cdot P_j-\sum_i c_i/r_i.
 ```
 
@@ -36,7 +36,7 @@ The energy $`E`$ is fixed by the initial data. In the following sums $`j,k`$ are
 
 ```math
  K=\sum_i r_j r_k(\alpha_i|w_i|^2/8-c_i)
- +\sum_{i<j} A_{ij} r_k b_i\cdot b_j-E\prod_i r_i,\qquad r_i=|u_i|^2 .
+ +\sum_{i < j} A_{ij} r_k b_i\cdot b_j-E\prod_i r_i,\qquad r_i=|u_i|^2 .
  \tag{1}
 ```
 
@@ -67,7 +67,7 @@ No test for $`E=0`$ is required. Set $`\rho_i=|U_i|^2`$, $`Z_i=L(U_i)V_i`$, $`\P
 
 ```math
  F=\sum_i \rho_j\rho_k(|V_i|^2-k_i h^2)
-      +2\sum_{i<j}g_{ij}\rho_k Z_i\cdot Z_j-e\Pi .
+      +2\sum_{i < j}g_{ij}\rho_k Z_i\cdot Z_j-e\Pi .
 ```
 
 Take the partial derivatives $`X_i=F_{V_i}`$, $`Y_i=-F_{U_i}`$ with $`h,e`$ held fixed. Define
@@ -117,7 +117,7 @@ On a compact ordinary interval all right-hand terms are bounded. In a single-pai
 
 ```math
        \sum_i \rho_i|P_i|^2
-       =\sum_{i<j}\rho_i\rho_j|P_i-P_j|^2
+       =\sum_{i < j}\rho_i\rho_j|P_i-P_j|^2
 ```
 
 keeps (3) bounded there, since each large momentum occurs with the small weight $`\rho_i`$. The local derivative $`ds/d\lambda`$ is bounded. Together with the physical endpoint theorem this proves that the image of the real $`s`$ axis is exactly the maximal incoming and past binary-regularized physical interval. Either end is infinite or a total collision. At a finite end every centered position tends to zero.
@@ -153,7 +153,7 @@ We give explicit majorants. Use the maximum of the Euclidean norm of the twelve 
 
 Bounds for $`K_i,B_i,A_i`$ are $`2q^3,2\sqrt3 q^5,9q^5`$, respectively. Hence $`\|X\|\le8q^6`$, $`\|Y\|\le24q^6`$, $`|\Delta|\le32\sqrt3 q^7`$, $`\|D\|\le120q^9`$, $`|\gamma|\le8q^8`$ and $`|\chi|\le128q^{10}`$. All field blocks are bounded by $`272q^{15}`$. Each product estimate holds coefficientwise for series of nonnegative majorants with constant term at least one, by convolution and the same norm inequalities. Lower powers are majorized coefficientwise by higher powers.
 
-The scalar solution of $`q'=272q^{15}`$, $`q(0)=1`$, is $`(1-3808s)^{-1/14}`$. At any real center this majorizes the series of (2), (4). Disks of radius $`\omega=1/8192`$ glue uniquely on overlaps along the real line. On $`|\operatorname{Im}s|<\omega`$ every component has magnitude less than two. With
+The scalar solution of $`q'=272q^{15}`$, $`q(0)=1`$, is $`(1-3808s)^{-1/14}`$. At any real center this majorizes the series of (2), (4). Disks of radius $`\omega=1/8192`$ glue uniquely on overlaps along the real line. On $`|\mathop{\mathrm{Im}}\nolimits s|<\omega`$ every component has magnitude less than two. With
 
 ```math
  u=\tanh\!\left(\frac{\pi s}{4\omega}\right),\qquad

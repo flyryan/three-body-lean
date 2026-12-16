@@ -43,7 +43,7 @@ X   0.486178721525869792013902539509145792410650450187419814895824
 Suppose
 
 ```math
-D<q\le\frac{11}{0.94006}=11.70138076293\ldots
+D < q\le\frac{11}{0.94006}=11.70138076293\ldots
 ```
 
 [Exactly one closed interval](../ThreeBody/SpatialMassBandRule.lean#L30) of splits requires order 18. Call its endpoints $`L(q)`$ and $`U(q)`$. The interval contains $`X`$ in its interior and lies strictly between 48% and 49%.

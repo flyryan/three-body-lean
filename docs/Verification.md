@@ -4,6 +4,8 @@
 
 ## Choose a check
 
+[Limits of the proofs](#where-the-proofs-stop) · [Build from source](#run-from-source) · [Find a proof by topic](ProofIndex.md) · [Two escape calculations](#the-two-right-triangles) · [Seven close passes](#checking-the-seven-pass-calculation)
+
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
 * For a short executable example, [try the escape search](Detector.md#try-two-starting-triangles). The [launch proof](../ThreeBody/SpatialKeplerExample.lean#L49) and [long-term velocity and energy estimates](PairEnergy.md) are part of the library.
 * For a case where the remaining pair collides infinitely often, [try the launch on a line](Ejection.md#reproduction). Both the [executable verdict](../ThreeBody/SpaceFlyoutSeparation.lean#L34) and [the physical result](../ThreeBody/SpaceFlyoutHitReports.lean#L65) are in the library.
@@ -289,7 +291,11 @@ For a changing triangle, [start with the shape test](ShapeRate.md). Check the [c
 
 ## Checking permanent escape
 
+Skip to [the escape tests](#the-escape-tests) or [the two right triangles](#the-two-right-triangles). For the inverse problem, see [what one collision reveals](#what-one-collision-reveals) and [mass ratios and measurement precision](#mass-ratios-and-measurement-precision).
+
 For the case allowing repeated contacts, start with [the periodic orbit theorem](../ThreeBody/SpaceFlyoutRadialRepeat.lean#L70). Check the [definition of the schedule](../ThreeBody/SpaceFlyoutRadialCalendar.lean#L63) and the [equivalence to a finite search success](../ThreeBody/SpaceFlyoutRadialSearch.lean#L29). The [distance bounds](Axis.md#reproduction) and [halting reduction](Names.md#reproduction) have separate checks. The reduction changes the representation of one speed and supplies valid inputs to the same search.
+
+### Near misses and the distribution of close passes
 
 To check [infinitely many near misses](NearMisses.md), start with [the physical statement](../ThreeBody/SpatialAverageExample.lean#L29). Read [the choice of velocity](../ThreeBody/SpaceFlyoutShootIVT.lean#L42) and [the proof excluding contact](../ThreeBody/SpaceFlyoutShootNever.lean#L36) separately. [The torque calculation](Torque.md) gives the constant at [actual minima](../ThreeBody/SpatialAverageDistance.lean#L31). One command replays all their dependencies after the build.
 
@@ -323,6 +329,8 @@ For [first and last visits](Windows.md#check-the-proof), inspect [how the distan
 
 For [the 22 collision settings](Precision.md), [replay the order-seven theorem](../checks/moments/README.md#check-the-mathematics-in-lean) and check [the probability bounds](Risk.md). The [two readers](../checks/moments/README.md#compare-the-two-readers) agree on 1,134 test inputs. A [separate simulation](../checks/moments/README.md#try-to-contradict-the-predictions-numerically) checks 188 trajectories, including both sides of all 21 changes of closest pass.
 
+### Repeated collisions and final motion
+
 For [repeated collisions during escape](Recurrence.md#how-to-reproduce-the-checks), run `lake build ThreeBody.SpatialKickRelease` and `lake env leanchecker --fresh ThreeBody.SpatialKickRelease`. Inspect [the launch equivalence](../ThreeBody/SpaceFlyoutCoulombInitial.lean#L56), [the three escape cases](../ThreeBody/SpaceFlyoutCoulombThreeWays.lean#L67), [the physical verdicts for four exact inputs](../ThreeBody/SpaceFlyoutCoulombVerdict.lean#L70) and [the fixed-energy perturbation](../ThreeBody/SpatialKickRelease.lean#L63). [The audit](AuditRecurrence.md) gives the intermediate declarations.
 
 For [the seven types of final motion](FinalMotion.md#reproduce-the-proof) run `lake build ThreeBody.SpaceFlyoutCoulombReadout` and `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombReadout`. Check [the physical and scalar definitions](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L41), [the five ways to diverge](../ThreeBody/SpaceFlyoutCoulombSignatures.lean#L61) and [the equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). The same replay covers [the exact examples of recurrence and its exclusion](LateReturns.md#try-the-examples).
@@ -334,6 +342,8 @@ For [the sharp derivative count for three distances](SideRecord.md#run-the-test-
 To check the [mass and orbit theorems for a recurrent pair](LateWeights.md#check-in-lean), run `lake build ThreeBody.SpatialSignalIdentified`. Inspect `read_twins` for a single local observation, `spectrum` for the possible mass lists and `twins_at_launch` for the full motion. The [audit](AuditLateWeights.md) lists the dependencies.
 
 For [arbitrary masses](OneGraph.md#check-in-lean), build `ThreeBody.SpatialImprintFull`. Inspect `recurrent_tail_iff` and `finite_motion` for the full inverse theorem and `seven_example` for the observation window. Run [the interval calculation](OneGraph.md#check-the-first-collision-numerically) separately to check the first date and recover the masses from the seven quantities.
+
+### What one collision reveals
 
 For [one collision with unequal partners](AxialContact.md#reproduce-the-calculation), build `ThreeBody.SpatialRaySharp`. Check `AxialEvent.alone` and `Fork.seven_short` together, then `Axial.Trial.eight_example` for the observation window. The script `checks/research/axial_record.py` checks the first collision numerically.
 
@@ -350,6 +360,8 @@ For [the angle test](AngleTest.md#check-the-proof), build `ThreeBody.SpatialSwee
 For [collision data and a tie through 19](CollisionData.md#check-the-result), build `ThreeBody.SpatialLiftCount`. Check `ContactSeries.Lift.criterion` and `ContactSeries.Lift.Pair.nineteen`. The [exact Python check](../checks/research/impact_masses.py) independently calculates the difference at order 20.
 
 For [the sharp orders for angular change and equal colliding partners](SharpAngles.md#check-the-proofs), build `ThreeBody.SpatialSplitEqual`. In `ContactSeries` check `Lift.TurningRay.sharp`, `Lift.Crossing.sharp` and `PairEnergy.both`.
+
+### How many measurements distinguish two motions?
 
 For [the comparison at any instant and the test for a proposed list](AllOrders.md#check-the-proofs), build `ThreeBody.SpatialAllRowsExample`. In `ContactSeries.Lift` check `universal`, `least`, `common_motion`, `false_extension` and `Example.exact_record`. [Independent calculations](../checks/README.md#collision-coefficients-at-any-order) compare exact rational coefficients.
 
@@ -370,6 +382,8 @@ For [the test at order 15](FreeDirection.md#check-the-proofs), build `ThreeBody.
 For [the nine-coefficient result](NineNumbers.md#check-the-proofs), build `ThreeBody.SpatialSimilarityLeast`. Check `MeasurementDimension.adaptive` and, in `Impact.ContactSeries.Lift`, check `Sparse.nine_enough`, `Window.physical`, `Similarity.any_policy` and `Similarity.least`.
 
 For [time symmetry](Reversal.md#check-the-proofs), build `ThreeBody.SpatialTimeMirrorCheck`. In `Impact.ContactSeries.Lift` check `Mirror.iff_test`, `Mirror.both`, `Mirror.nineteen`, `Dates.first_iff`, `Dates.rising` and `Dates.stationary`. [Two arithmetic checks](../checks/README.md#the-order-19-example) compare the proof data and recompute the coefficients at nearby rational points.
+
+### Mass ratios and measurement precision
 
 For [the least order for a mass list](MassTest.md#check-the-proofs), build `ThreeBody.SpatialMassInputsExamples`. Check `Resolution.Locator.rational_test`, `Resolution.all_cutoffs`, `ThreeBody.Space.RootSigns.Classify.order_ok` and `Lift.Prescribed.solver`. [The calculator](../MassOrder.lean) uses the Lean interpreter. [Separate tests](../checks/README.md#the-mass-calculator) exercise the runtime and the input parser.
 
@@ -393,6 +407,8 @@ For [the search over integer splits](GridSearch.md#check-the-proof), build `Thre
 
 For [the exact cutoff and the obstruction to radicals](CriticalAlgebra.md#check-in-lean), build `ThreeBody.SpatialCriticalThreshold`. Check `Critical.physical_threshold`, `Mod71.group_401` and `Critical.Mix.radicals_iff_proportional`. The [two arithmetic checks](CriticalAlgebra.md#independent-arithmetic-checks) run separately.
 
+### Reconstruction and symmetry
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.
@@ -406,6 +422,8 @@ Run `lake build ThreeBody.SpatialSignalImpact` for [the collision measurements a
 Run `lake build ThreeBody.SpatialCongruenceCount` for [the reference frame, planar and scaling results](SameMotion.md#count-the-possibilities-in-lean). The [separate symbolic check](SameMotion.md#independent-symbolic-check) computes the size of the differences directly from Newton’s equations.
 
 For the [finite test comparing complete size records](FiniteRecord.md#check-in-lean), run `lake build ThreeBody.SpatialSignalLaunch`. The [audit](AuditFiniteRecord.md) covers the uniform existence theorem. The numerical upper bound is outside Lean.
+
+### Collisions after a change of velocity
 
 For [the two colliding velocities](VelocitySphere.md#check-in-lean) and [the limit on deciding contact](FixedData.md#check-in-lean), run `lake build ThreeBody.SpatialShearExplicit`. Check that [the level](../ThreeBody/SpatialShearShell.lean#L42) includes the expansion rate at launch, that the [same level holds at every precision](../ThreeBody/SpatialShearDecode.lean#L64), and that [an exact packet suffices](../ThreeBody/SpatialShearExplicit.lean#L42).
 
@@ -428,6 +446,8 @@ lake env leanchecker --fresh ThreeBody.SpatialAverageExample
 
 For [fixed energy and angular momentum](Integrals.md), read the [launch conditions](../ThreeBody/SpaceFlyoutSlopeApproach.lean#L34), [signed component estimate](../ThreeBody/SpaceFlyoutSlopeMiss.lean#L44), [physical conclusions](../ThreeBody/SpatialAverageLevels.lean#L50) and [bounds from the starting gap](../ThreeBody/SpatialAverageGaps.lean#L30). To include these proofs in the replay, use `lake env leanchecker --fresh ThreeBody.SpatialAverageSmall` after building that module.
 
+### The escape tests
+
 For the [six comparisons](Detection.md), first read the definition of [the outcome](../ThreeBody/SpaceFlyoutHyperbolic.lean#L22). Compare [sufficiency at one observation](../ThreeBody/SpaceFlyoutEquivalence.lean#L69) with [necessity at all sufficiently late observations](../ThreeBody/SpaceFlyoutRecognition.lean#L26). The [proof for the two exact launches](../Observations.lean) uses both numerical builds. [Run the combined check](Detection.md#check-the-observation-times) to see the four additional axiom reports.
 
 To check the [search from initial data](Detector.md), read [the statement for rational inputs](../ThreeBody/SpaceFlyoutRational.lean#L86) and [the proof for real inputs](../ThreeBody/SpaceFlyoutSearch.lean#L58). The [direct launch example](../ThreeBody/SpatialKeplerExample.lean#L55) is in the kernel. The other [demonstration runs](Detector.md#what-the-kernel-checks) use the Lean interpreter. Check the [extra inverse power of time](PairEnergy.md#where-the-extra-power-of-time-comes-from) in the energy estimate by differentiating the corrected energy.
@@ -443,6 +463,8 @@ For the [search that permits collisions](Ejection.md), check [the negative-energ
 For [the search at every energy](Bounded.md), compare [the physical outcome](../ThreeBody/SpaceFlyoutRay.lean#L23) with [the search from initial data](../ThreeBody/SpaceFlyoutPartition.lean#L119). Lean also checks [the three launch verdicts](../ThreeBody/SpaceFlyoutLiterals.lean#L63) and [infinitely many collisions for the family](../ThreeBody/SpaceFlyoutEverySpeed.lean#L77). To check the [two-reading test](Bounded.md#two-measurements-without-naming-the-escaping-body), examine [the directions of the rounding inequalities](../ThreeBody/SpaceFlyoutResolution.lean#L69).
 
 For the [sharper one-observation test](Work.md), check the [simultaneous maximum](../ThreeBody/SpatialEscapeExact.lean#L30), the [strict speed gain](../ThreeBody/SpatialEscapeGain.lean#L37) and the [equivalence between one selected cutoff and all cutoffs](../ThreeBody/SpatialEscapeMinimum.lean#L89). [The case with both equalities](../ThreeBody/SpatialEscapeEquality.lean#L71) needs no external computation. The [library audit](AuditWork.md) lists the steps.
+
+### The two right triangles
 
 For [Burrau’s triangle](Burrau.md#reproduce-the-calculation), the [full kernel route](Kernel.md#reproduction) proves all 3,896 numerical steps. Two additional calculations use a [short Python program](../checks/burrau/README.md) and a [Lean reader](Burrau.md#lean-route). These two checks run outside the kernel.
 

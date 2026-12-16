@@ -9,7 +9,7 @@
 
 * [J · Counting launches at nonnegative energy](all_collapses.md)
 * [L · Bounding earlier lineups](lineup_bound.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [T · Starting on a line](collinear_launches.md)
 * [AH · Final average velocities and pair energy](escape_observables.md)
 * [BR · Finitely many velocities near zero energy](isolated_velocities.md)
@@ -171,7 +171,7 @@ Indeed use the outgoing description at energy $`1/2`$ and $`x=\log R`$. Along th
 in the horizontal lift with shape velocity $`w`$ of (S1). By Cauchy–Schwarz the variation of $`Y`$ on the part $`R\ge R_1`$ is at most $`\sqrt{2B/R_1}`$. This integral calculation passes isolated binaries by taking one-sided limits and using continuity. Thus choosing $`R_1`$ fixed and sufficiently large keeps every gap in units of size bounded below on this part, **even when the endpoint area is small**. There $`|w|`$ is bounded. In (L3) remove the first derivative by writing $`\alpha=\exp(-\int v/4)\,f`$, $`v=\sqrt{2d+R}`$. The resulting coefficient is
 
 ```math
-      \operatorname{tr} L(Y)-2V+4|w|^2-v'/4-v^2/16 <0
+      \mathop{\mathrm{tr}}\nolimits L(Y)-2V+4|w|^2-v'/4-v^2/16 <0
 ```
 
 after increasing $`R_1`$, since $`v'\ge0`$ in the ejection direction. Two zeros are impossible by integration by parts.

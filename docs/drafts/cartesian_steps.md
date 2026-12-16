@@ -4,6 +4,8 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
+The original verifier `verify_cartesian_steps.py` is outside this repository. A [separate check of the seven passes](../../checks/README.md#following-the-orbit-to-time-12) is available here.
+
 <details>
 <summary>Definitions and results used below</summary>
 
@@ -33,7 +35,7 @@ In particular $`2kR_0 W_k=-\sum_{j=1}^k(2k+j)R_j W_{k-j}`$. This recurrence is r
 For a scalar polynomial use $`\|p\|_1`$ for the sum of absolute coefficients. In the single-pair notation take
 
 ```math
-  0<b\le \sqrt{R(0)-\|R-R(0)\|_1},
+  0 < b\le \sqrt{R(0)-\|R-R(0)\|_1},
   \qquad B\ge\sqrt{\|R\|_1},\quad W(0)>0 .
 ```
 

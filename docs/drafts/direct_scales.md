@@ -27,8 +27,8 @@ Use units with total mass and $`G`$ equal to one. This amounts to using $`m_i/M`
 ```math
  \begin{split}
  \dot X=XP,\qquad \dot P+P^2=-L,\qquad
- -\mathrm{Id}/(T-t)\preceq P(t)\preceq\mathrm{Id}/t,\\ L=\sum_{i<j}m_i m_j b_{ij}b_{ij}^t/r_{ij}^3,\qquad
- \operatorname{tr} L=\sum_{i<j}(m_i+m_j)/r_{ij}^3.
+ -\mathrm{Id}/(T-t)\preceq P(t)\preceq\mathrm{Id}/t,\\ L=\sum_{i < j}m_i m_j b_{ij}b_{ij}^t/r_{ij}^3,\qquad
+ \mathop{\mathrm{tr}}\nolimits L=\sum_{i < j}(m_i+m_j)/r_{ij}^3.
  \end{split}                                                      \tag{BH2}
 ```
 
@@ -37,7 +37,7 @@ Here $`X b_{ij}=x_{ij}`$ and $`|b_{ij}|^2=1/m_i+1/m_j`$ by the mass metric. Zero
 On any interval $`J`$ of length at most $`2u`$ with $`d\ge u`$ the trace equation and Hölder's inequality give
 
 ```math
- \int_J\operatorname{tr}L\le4/u,\qquad
+ \int_J\mathop{\mathrm{tr}}\nolimits L\le4/u,\qquad
  \int_J\frac{\mu}{r_{ij}^2}\le 4\mu^{1/3}u^{-1/3},\qquad \mu=m_i+m_j .
                                                                     \tag{BH3}
 ```

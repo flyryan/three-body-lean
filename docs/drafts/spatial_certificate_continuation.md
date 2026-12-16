@@ -47,7 +47,7 @@ those open sets, respectively, choose the following circle representatives:
 For physical pair momentum $`p=\mu\dot x`$, set $`w=DQ(u)^Tp`$;
 in the other direction set $`p=DQ(u)w/(4\rho)`$. These are inverse
 on the constrained cotangent variables up to the circle action, since
-$`DQ(u)DQ(u)^T=4\rho\operatorname{Id}`$ and
+$`DQ(u)DQ(u)^T=4\rho\mathop{\mathrm{Id}}\nolimits`$ and
 $`\ker DQ(u)=\mathbb R\,iu`$. The two representatives on an overlap
 may differ by a phase at the switching point. Keep that phase fixed when
 comparing the two lifted solution arcs. At each transition, initialization from the

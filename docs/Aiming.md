@@ -32,7 +32,7 @@ Keep the same masses and starting positions. Vary $`k`$ from −0.01 to 0.01 at 
 For any target satisfying
 
 ```math
-0<R\le\frac{39601}{1600000000}=0.000024750625,
+0 < R\le\frac{39601}{1600000000}=0.000024750625,
 ```
 
 choose [either measurement](../ThreeBody/SpaceFlyoutPeriSample.lean#L56).

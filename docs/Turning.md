@@ -29,15 +29,19 @@ At every nonnegative energy in this family [exactly one other launch works](../T
 Label the chosen side from 2 to 3. Write $`a,b,c`$ for the **squared** lengths of sides 12, 23 and 13, respectively. Put $`S=a+b+c`$, $`p=m_2+m_3`$ and $`d=m_2-m_3`$. Define
 
 ```math
-R^2=2\big((a-b)^2+(b-c)^2+(c-a)^2\big),\qquad
+\begin{gathered}
+R^2=2\big((a-b)^2+(b-c)^2+(c-a)^2\big),\\[5pt]
 F=3p(a-c)+d(3b-S).
+\end{gathered}
 ```
 
 Whenever $`F>0`$ and $`F^2>d^2R^2`$, the [turning theorem](../ThreeBody/MiddleDirection.lean#L41) requires
 
 ```math
-\|x\|^2 w\cdot u-(x\cdot u)(w\cdot x)<0,\qquad
+\begin{gathered}
+\|x\|^2 w\cdot u-(x\cdot u)(w\cdot x)<0,\\[5pt]
 x=q_3-q_2,\quad w=v_3-v_2,\quad u=q_1-q_2.
+\end{gathered}
 ```
 
 Divide the left side by $`\|x\|^2`$ to get the dot product of the sideways part of $`w`$ with $`u`$. A positive sign means turning toward body 1. The [program](../ThreeBody/ExactDirection.lean) checks both directions of all three sides. It uses only rational arithmetic here.
@@ -49,17 +53,20 @@ For the middle side we have $`a\ge b\ge c`$ with $`a>c`$. Then $`3(a-c)-|3b-S|\g
 Here are the main steps of the proof. Write $`y=p u-m_3x`$, which points from the pair’s center of mass toward body 1. Set
 
 ```math
-\Delta=\|x\|^2\|y\|^2-(x\cdot y)^2,\qquad
-h=\frac{x\cdot y}{\sqrt{\Delta}},\qquad
+\begin{gathered}
+\Delta=\|x\|^2\|y\|^2-(x\cdot y)^2,\qquad h=\frac{x\cdot y}{\sqrt{\Delta}},\\[5pt]
 j=\frac{\|x\|^2(w\cdot y)-(x\cdot y)(w\cdot x)}{\sqrt{\Delta}}.
+\end{gathered}
 ```
 
 The quantity $`h`$ measures how far the projection lies toward body 3 in units of perpendicular height. The sign of $`j`$ is the sign of the turn. Before the lineup, $`\Delta>0`$. Total angular momentum vanishes in a direct fall. [Newton’s equations then give](../ThreeBody/PairArc.lean#L69)
 
 ```math
-h'=\frac{\|y\|^2+K\|x\|^2}{\Delta}j,\qquad
-j'=\frac{Gm_1}{p}\sqrt{\Delta}\left(c^{-3/2}-a^{-3/2}\right),
-\qquad K=\frac{m_2m_3(m_1+m_2+m_3)}{m_1}.
+\begin{gathered}
+h'=\frac{\|y\|^2+K\|x\|^2}{\Delta}j,\\[5pt]
+j'=\frac{Gm_1}{p}\sqrt{\Delta}\left(c^{-3/2}-a^{-3/2}\right),\\[5pt]
+K=\frac{m_2m_3(m_1+m_2+m_3)}{m_1}.
+\end{gathered}
 ```
 
 Let $`z=48A^2/S^2`$ be the [shape measure](ShapeRate.md#calculating-the-test-from-one-observation). It increases toward one in a direct fall. Use the threshold

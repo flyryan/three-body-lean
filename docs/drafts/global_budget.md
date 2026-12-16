@@ -7,7 +7,7 @@
 <details>
 <summary>Definitions and results used below</summary>
 
-* [G · Motion between two prescribed shapes and sizes](gram_arcs.md)
+* [A common set of equations for all three pairs](global_flow.md)
 
 </details>
 

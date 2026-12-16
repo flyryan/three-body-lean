@@ -10,7 +10,7 @@ The [energy curve](direct_fold.md) counts direct launches. The deadline is essen
 <summary>Definitions and results used below</summary>
 
 * [N · Deciding collapse by a deadline](finite_clock.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [AO · The energy curve of direct collapse](direct_fold.md)
 * [NC · An interval with exactly two direct launches](negative_count.md)
 
@@ -157,7 +157,7 @@ Start from a speed strip $`[a,b]`$ with zero a mesh boundary. Initialize a lower
 Always use the adverse limits $`k=1.06,\Lambda=0.534`$. Require $`2k(S+e)<1`$, $`l>0`$ and
 
 ```math
-             h\sqrt{2W}/l<e,\qquad h\max(0,b)W/l<f.             \tag{AP7}
+             h\sqrt{2W}/l < e,\qquad h\max(0,b)W/l < f.             \tag{AP7}
 ```
 
 The first-exit argument with (AP3) now justifies these bounds throughout the cell. In fact $`B_0\le W`$, $`z'\ge l`$ and $`|ds/dz|\le\sqrt{2W}/l`$. The two left sides in (AP7) suffice as actual increments to $`S`$ and losses to $`d`$. Add $`h\max(0,-a)W/l`$ to $`A`$ and, except on the first strip, add $`h\sqrt{x_-}`$ to $`t`$ using $`d\xi/dz\ge\sqrt x`$. Even an initially partial strip is covered. Strict bounds keep every gap positive, all speeds finite and $`x`$ bounded away from zero. Thus the solution continues through the cell.

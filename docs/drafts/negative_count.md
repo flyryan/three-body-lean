@@ -8,7 +8,7 @@
 <summary>Definitions and results used below</summary>
 
 * [G · Motion between two prescribed shapes and sizes](gram_arcs.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 
 </details>
 

@@ -28,7 +28,7 @@ Every two-sided list of the middle body at successive line-ups occurs **exactly*
 
 ```math
  \begin{gathered}
-     .199<R=\sqrt I<.87,\qquad
+     .199 < R=\sqrt I<.87,\qquad
      r_{ik}>.166,\qquad r_{ik}>.49R,\\ \frac{K-j^2/(2R^2)}{U_{\rm phys}}>4\cdot10^{-6}.
  \end{gathered}                                                   \tag{AZ1}
 ```
@@ -50,7 +50,7 @@ with $`z`$ as in (AW3) and the two positive half lengths in $`\tau`$. Launch the
 Associate six letters to each turn, three on each side, in its normalized reading order. For every such list $`W`$ choose an untrusted rational center $`c_W`$ and invertible rational matrix $`B_W`$. The actual tuple is
 
 ```math
- c_W+B_W\operatorname{diag}(\delta,\delta)\,(\xi_+,\xi_-)^t,
+ c_W+B_W\mathop{\mathrm{diag}}\nolimits(\delta,\delta)\,(\xi_+,\xi_-)^t,
  \qquad
  \delta=(22,46,65)\cdot10^{-6},\qquad
  |\xi_\pm|_\infty\le1 .                                          \tag{AZ2}
@@ -58,7 +58,7 @@ Associate six letters to each turn, three on each side, in its normalized readin
 
 Here $`\xi_\pm`$ are triples. The first belongs to the incident positive letter, the second to the negative one. Each **letter** has six free inputs in total, three from each end. The same six inputs of the two letters incident to a turn supply its single tuple in (AZ2). Thus joining at the turns requires no equation. Mixing the time and position components of (AZ2) matters when $`j`$ is large enough that the two halves strongly influence one another.
 
-At a given letter take the seven-letter list with that letter in the center. Write $`A`$ for its first six, $`B`$ for its last six and $`\operatorname{rev}`$ for reversal. The two tables needed are $`(A,\operatorname{rev} B)`$ at positive sign and $`(\operatorname{rev} A,B)`$ at negative sign. In the first case take the positive half of both entries, in the second the negative half of both. This is just the normalized reading convention. The signs of $`b`$ on the two halves, the reversal of velocities and reflection of $`n_3`$ are exactly as in (AW5). Consequently the six equations
+At a given letter take the seven-letter list with that letter in the center. Write $`A`$ for its first six, $`B`$ for its last six and $`\mathop{\mathrm{rev}}\nolimits`$ for reversal. The two tables needed are $`(A,\mathop{\mathrm{rev}}\nolimits B)`$ at positive sign and $`(\mathop{\mathrm{rev}}\nolimits A,B)`$ at negative sign. In the first case take the positive half of both entries, in the second the negative half of both. This is just the normalized reading convention. The signs of $`b`$ on the two halves, the reversal of velocities and reflection of $`n_3`$ are exactly as in (AW5). Consequently the six equations
 
 ```math
              n_{3,L}=n_{3,R}=0,\quad v_L+v_R=0,\quad
@@ -104,7 +104,7 @@ is **strictly below $`.55`$**. This check covers $`2\cdot3^6=1458`$ half integra
 
 ## Why the local tests suffice
 
-Use the simultaneous update $`\mathcal F_i=\xi_i-D_i^{-1}\Phi_i`$. Equation (AZ4) shows that every output coordinate maps a complex unit polydisk inside the disk of radius $`\sigma=.55`$. To get strict contraction even at this radius, give each real coordinate the distance $`|\operatorname{arctanh} x-\operatorname{arctanh} y|`$ and use the maximum distance.
+Use the simultaneous update $`\mathcal F_i=\xi_i-D_i^{-1}\Phi_i`$. Equation (AZ4) shows that every output coordinate maps a complex unit polydisk inside the disk of radius $`\sigma=.55`$. To get strict contraction even at this radius, give each real coordinate the distance $`|\mathop{\mathrm{arctanh}}\nolimits x-\mathop{\mathrm{arctanh}}\nolimits y|`$ and use the maximum distance.
 
 Here is the differential estimate. Fix a real input $`x`$ and a real direction $`v`$ with $`|v_j|\le1-x_j^2`$. Use the disk
 
@@ -120,7 +120,7 @@ For any scalar output $`f`$ the function $`f(z(\lambda))/\sigma`$ maps the unit 
                             \le \sigma(1-f(x)^2).
 ```
 
-This gives the stated contraction by integrating along straight lines in the $`\operatorname{arctanh}`$ coordinates. Only the three incident sites are differentiated. The closed product of real intervals $`[-\sigma,\sigma]`$ with the supremum distance is complete. Thus the simultaneous map has a unique fixed point for the prescribed list and sign. Any other zero in the original boxes would already be in that smaller product.
+This gives the stated contraction by integrating along straight lines in the $`\mathop{\mathrm{arctanh}}\nolimits`$ coordinates. Only the three incident sites are differentiated. The closed product of real intervals $`[-\sigma,\sigma]`$ with the supremum distance is complete. Thus the simultaneous map has a unique fixed point for the prescribed list and sign. Any other zero in the original boxes would already be in that smaller product.
 
 Iteration from zero converges uniformly. Each iterate at one site uses one additional site in each direction besides the fixed three-letter range on each side needed to select boxes. This proves continuity in the record. Conversely the ordinary orbit and the small-turn and contact tests recover the sign and all letters from the section point. Hence there is a conjugacy, by compactness. Even cyclic lists give the asserted returns. The lower bound on elapsed time gives completeness in both directions.
 

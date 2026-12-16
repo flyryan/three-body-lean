@@ -58,13 +58,15 @@ To remove translation, take the gaps $`q_2-q_1`$ and $`q_3-q_2`$ and make a fixe
 Read the motion backward, with total collision at time zero and the prescribed triangle at time $`T`$. In coordinates that remove the center of mass and normalize the kinetic energy, write $`P=(x,y)`$ for the two position columns. Let
 
 ```math
-I=\lVert P\rVert^2,\qquad d=\langle P,P'\rangle,\qquad
+\begin{gathered}
+I=\lVert P\rVert^2,\qquad d=\langle P,P'\rangle,\\[5pt]
 e=\tfrac12\lVert P'\rVert^2-V(P),\qquad W_P=2d(T)-3eT.
+\end{gathered}
 ```
 
 Here $`V`$ is the positive sum of gravitational terms. In this time convention $`d(T)`$ equals the inward dilation of the original launch. [Flight](../ThreeBody/Flight.lean) requires a continuous departure from zero, full rank at positive times through the endpoint, Newton’s equations in the interior and finite limiting velocities at the regular end. It imposes no value of the energy or angular momentum.
 
-The [initial estimates](../ThreeBody/FlightInitial.lean) prove that $`K(t)=d(t)-et`$ starts at zero, has derivative $`\lVert P'(t)\rVert^2/2`$, and obeys $`I(t)\le 2tK(t)`$. Angular momentum vanishes. Full rank then gives a symmetric matrix $`R_P`$ satisfying $`P'=P R_P`$. Write $`R_P[Q]=\operatorname{tr}(R_P Q^\top Q)`$.
+The [initial estimates](../ThreeBody/FlightInitial.lean) prove that $`K(t)=d(t)-et`$ starts at zero, has derivative $`\lVert P'(t)\rVert^2/2`$, and obeys $`I(t)\le 2tK(t)`$. Angular momentum vanishes. Full rank then gives a symmetric matrix $`R_P`$ satisfying $`P'=P R_P`$. Write $`R_P[Q]=\mathop{\mathrm{tr}}\nolimits(R_P Q^\top Q)`$.
 
 ### Two paths of the same duration
 
@@ -133,8 +135,10 @@ Finally, [convergence of the velocity vectors](../ThreeBody/EndpointSpeeds.lean)
 With the triangle fixed, let $`e(T)`$ and $`d(T)`$ be the energy and inward dilation of the unique launch with travel time $`T`$. They are [continuous](../ThreeBody/FlightGraph.lean#L65). To see what values they can take, fix a comparison arc $`Q`$ of duration $`S`$ and put $`T=2u^3S`$. Write $`I`$ for the squared size of the prescribed triangle. The [duration estimates](../ThreeBody/DurationEstimates.lean#L26) give
 
 ```math
-\frac{I}{T}-\frac{4uW_Q}{3}\le d(T)\le\frac{I}{T},\qquad
+\begin{gathered}
+\frac{I}{T}-\frac{4uW_Q}{3}\le d(T)\le\frac{I}{T},\\[5pt]
 \frac{I}{2T}-\frac{4uW_Q}{3}\le e(T)T\le\frac{I}{2T}.
+\end{gathered}
 ```
 
 For a [short enough trip](../ThreeBody/DurationEstimates.lean#L62), both quantities exceed any prescribed nonnegative number. For long trips the bounds force $`e(T)`$ close to zero. We still need its sign.
@@ -154,7 +158,7 @@ Continuous variation from a short trip to a long one now gives every nonnegative
 Take a reference arc of duration one with action $`W>0`$. Fix any $`a>0`$ and a positive lower bound $`i`$ on initial squared size. Put $`C=1+W/a`$. The [comparison estimate](../ThreeBody/TimeWindow.lean#L25) gives a finite interval for every trip with $`e(T)\le -a`$ and $`I\ge i`$.
 
 ```math
-\frac{i}{4CW}<T<2C^3.
+\frac{i}{4CW} < T<2C^3.
 ```
 
 Choose one trip of negative energy and use that energy as $`-a`$. Every trip with lower energy lies inside this same interval. The [minimum on the closed interval](../ThreeBody/EnergyFloor.lean#L38) is therefore the global minimum. A nearby triangle still has squared size bounded below by a common positive number. This lets the [continuity argument](../ThreeBody/EnergyFloor.lean#L69) compare minima on a common interval. It does not require the time of the minimum to be unique.

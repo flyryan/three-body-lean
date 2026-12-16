@@ -20,10 +20,10 @@ The bounds have room between them. Halving the gap divides both bounds by 128. I
 Let $`G>0`$ and the masses be positive. Use $`E`$ for the energy in the center-of-mass frame. Define
 
 ```math
-\kappa=G(m_B+m_C),\qquad
-\beta=Gm_Bm_C,\qquad
-\mu=\frac{m_Bm_C}{m_B+m_C},\qquad
-\nu=\frac{m_A(m_B+m_C)}{m_A+m_B+m_C}.
+\begin{gathered}
+\kappa=G(m_B+m_C),\qquad \beta=Gm_Bm_C,\\[5pt]
+\mu=\frac{m_Bm_C}{m_B+m_C},\qquad \nu=\frac{m_A(m_B+m_C)}{m_A+m_B+m_C}.
+\end{gathered}
 ```
 
 For the [planar family](../ThreeBody/SpatialAverageGaps.lean#L30), choose any signed total angular momentum and any initial gap satisfying

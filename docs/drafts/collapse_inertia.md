@@ -7,7 +7,7 @@
 <details>
 <summary>Definitions and results used below</summary>
 
-* [S · Isolating possible launches](launch_atlas.md)
+* [S5–S8 · Starting at a triple collision](ejection_chart.md)
 
 </details>
 
@@ -71,7 +71,7 @@ Here and below $`i`$ indexes the three edges. The $`\ell_i`$ form an equilateral
 
 To check this description, choose a planar complex equilateral representative and let $`t_i`$ be the three unit complex numbers given by twice the edge angles, separated by $`120^\circ`$. Write $`d=\sum w_i t_i`$, $`l=\sqrt{1-|d|^2}`$. The deformation $`z\mapsto z+\eta\bar z`$ has relative squared-length derivatives $`2t_i\cdot\eta`$. Unit mass normalization subtracts $`2d\cdot\eta`$. The length of the horizontal deformation on the unit mass sphere is $`l|\eta|`$ by subtracting its projections on the original representative and its rotation by $`90^\circ`$ (their combined squared length is $`|d|^2|\eta|^2`$ by the pairwise mass formula). The round length on the shape sphere is twice this. Thus in a suitable tangent frame $`\ell_i=(t_i-d)/l`$, $`C=d/l`$. Each squared length is affine on the sphere with minimum zero. Its coefficient along $`P`$ is consequently $`(1-|\ell_i|^2)/2=C\cdot\ell_i`$. This proves (Y2), including after any change of tangent frame.
 
-In a principal frame the weighted second moment of the $`\ell_i`$ is $`\operatorname{diag}(q,Q)`$ with $`0<q\le Q`$, $`q+Q=1`$. Equality of the eigenvalues occurs precisely for equal masses. Indeed after rotating $`t_i`$ to cube roots of unity, a zero centered complex second moment says $`\bar d=d^2`$, forcing $`d=0`$. For unequal eigenvalues put $`D=q-Q`$ and $`C=(X,Y)`$. Writing tangent vectors as complex numbers, at all three vertices
+In a principal frame the weighted second moment of the $`\ell_i`$ is $`\mathop{\mathrm{diag}}\nolimits(q,Q)`$ with $`0<q\le Q`$, $`q+Q=1`$. Equality of the eigenvalues occurs precisely for equal masses. Indeed after rotating $`t_i`$ to cube roots of unity, a zero centered complex second moment says $`\bar d=d^2`$, forcing $`d=0`$. For unequal eigenvalues put $`D=q-Q`$ and $`C=(X,Y)`$. Writing tangent vectors as complex numbers, at all three vertices
 
 ```math
  \ell^2=D-2C\ell+\xi\bar\ell,\qquad
@@ -89,7 +89,7 @@ The quadratic term of $`V`$ is $`3(qx^2+Qy^2)/8`$. For $`q<Q`$ its four cubic co
  \tag{Y4}
 ```
 
-These follow by expanding (Y2) with (Y3). Except for the reflections, the only zeros are $`V_{21}`$ at $`q=2/9`$ and $`V_{03}`$ at $`q=4/13`$. For equal masses the cubic is a nonzero multiple of $`\operatorname{Re}(x+{\rm i}y)^3`$ in a frame with a vertex on the real axis.
+These follow by expanding (Y2) with (Y3). Except for the reflections, the only zeros are $`V_{21}`$ at $`q=2/9`$ and $`V_{03}`$ at $`q=4/13`$. For equal masses the cubic is a nonzero multiple of $`\mathop{\mathrm{Re}}\nolimits(x+{\rm i}y)^3`$ in a frame with a vertex on the real axis.
 
 ## An expansion that permits logarithms
 
@@ -107,7 +107,7 @@ Indeed in (S5) the sphere velocity in blown-up time is $`v`$ times its $`s`$ der
 The two shape exponents $`a\le b`$ satisfy
 
 ```math
-   a(a+1/2)=3q/2,\qquad b(b+1/2)=3Q/2,\qquad 0<a\le b<1.
+   a(a+1/2)=3q/2,\qquad b(b+1/2)=3Q/2,\qquad 0 < a\le b<1.
 ```
 
 The complete state of this germ, up to the physical symmetries, is specified by three real numbers $`A,B,e`$. To any required finite order it has an ordinary power expansion in

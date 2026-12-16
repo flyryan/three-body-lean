@@ -16,7 +16,7 @@ Count the first close pass as $`n=0`$. For each $`n`$ there is one velocity $`k_
 | --- | --- | --- |
 | How close on [pass number n](../ThreeBody/SpatialSmoothParabola.lean#L29)? | $`r_n(k)`$ | $`\vert k-k_n\vert`$ |
 | What do the [successive minimum distances tend to](../ThreeBody/SpatialSmoothLate.lean#L29)? | $`\liminf_{t\to\infty}r(t;k)`$ | $`\vert k-k_{\ast}\vert`$ |
-| How close [at any time from launch onward](../ThreeBody/SpatialSmoothPrice.lean#L39)? | $`\inf_{t\ge0}r(t;k)`$ | $`\operatorname{dist}(k,\{k_{\ast},k_0,k_1,\ldots\})`$ |
+| How close [at any time from launch onward](../ThreeBody/SpatialSmoothPrice.lean#L39)? | $`\inf_{t\ge0}r(t;k)`$ | $`\mathop{\mathrm{dist}}\nolimits(k,\{k_{\ast},k_0,k_1,\ldots\})`$ |
 
 The distinction matters. At $`k_n`$ the first and third distances vanish. The second is positive because a collision occurs only once on that launch. At $`k_{\ast}`$ the second and third vanish, yet every individual gap is positive. In a trajectory with a collision the later passes refer to the [regularized continuation](Collisions.md#the-collision-sequence).
 

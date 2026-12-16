@@ -18,7 +18,7 @@ Choose a question for a short explanation of the claims and the evidence.
 * [How far ahead can we predict the motion?](../Prediction.md)
 * [How much can we infer from a single measurement over time?](../SizeRecords.md)
 
-The [calculation guide](../../checks/README.md) lists every included replay and its limits. Some technical notes also describe experiments from the larger research project. Filenames in plain text identify material outside this repository.
+Some drafts name programs and data from the wider research project. The [calculation guide](../../checks/README.md) lists the checks you can run from this repository and explains their limits.
 
 ## Contents
 

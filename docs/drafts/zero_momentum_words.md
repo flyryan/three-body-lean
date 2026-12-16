@@ -169,7 +169,7 @@ in the unit-speed angle on the collinear subset. The boundary term $`r^2\eta\dot
 It is useful to check quantitatively that the two spirals do not just touch. The radial orbit, with time origin at the maximum, has
 
 ```math
- r=\frac{U}{|h|}\operatorname{sech}^2(2\gamma\tau),\qquad
+ r=\frac{U}{|h|}\mathop{\mathrm{sech}}\nolimits^2(2\gamma\tau),\qquad
  v=-4\gamma\tanh(2\gamma\tau).
 ```
 
@@ -177,13 +177,13 @@ The linear normal equation for $`f=r^{1/4}\alpha`$ becomes
 
 ```math
  f''+q^2 f=0,\qquad
- q^2=\omega^2+3\gamma^2\operatorname{sech}^2(2\gamma\tau).          \tag{BA6}
+ q^2=\omega^2+3\gamma^2\mathop{\mathrm{sech}}\nolimits^2(2\gamma\tau).          \tag{BA6}
 ```
 
 The logarithmic norm change of $`(\sqrt q f,f'/\sqrt q)`$ in absolute derivative is bounded by $`|q'|/(2q)`$, whose integral is $`\log(q(0)/\omega)`$. This bounds both expansion and inverse expansion. In particular, for $`H=M_+^{-1}M_-`$,
 
 ```math
-          \det H>0,\qquad \operatorname{cond}_2 H
+          \det H>0,\qquad \mathop{\mathrm{cond}}\nolimits_2 H
                         \le 1+3\gamma^2/\omega^2 .                 \tag{BA7}
 ```
 
@@ -324,7 +324,7 @@ For the complex incoming variation $`y`$ about $`P_n(0)`$ write the actual path 
 In a product node use the two linear terms in the previous remainders with multipliers bounded at $`p`$. Add $`b_1 h_2+b_2 h_1+h_1h_2`$, where $`b_i`$ bounds the difference between the values of child $`i`$ at $`P_n`$ and $`p`$, and $`h_i`$ the full increment at that child due to $`z`$. If $`r_0,r_1`$ are the predictor and matrix residual bounds, the componentwise check is
 
 ```math
-     |D|_{\rm sum}Y+e^A\big(r_0+r_1Y+N(H)\big)<H .              \tag{BA11}
+     |D|_{\rm sum}Y+e^A\big(r_0+r_1Y+N(H)\big) < H .              \tag{BA11}
 ```
 
 This follows by comparison for $`u'=Df(p)u+`$ the bounded sources, to the first possible exit. In (BA11) $`|D|_{\rm sum}`$ sums absolute coefficients. The nonnegative exponential acts on the source vector by positive Taylor summation with a checked geometric tail. At order $`k`$ use ratio $`\|A\|_\infty/(k+1)<1`$ when sufficiently small. Alternatively if $`z`$ dominates the last term and $`Az/(k+1)\le z/2`$, $`z`$ itself bounds the remaining tail.

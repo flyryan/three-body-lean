@@ -4,7 +4,7 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
-The [conditional Lean result](../Measurements.md#recovering-a-state-from-close-passes) takes derivative estimates as hypotheses.
+Lean checks [all 91 choices of twelve readings](../ReadingTable.md) for the stored quadratic model. Applying the result to the physical motion still needs [derivative estimates](../ReadingTable.md#what-the-physical-problem-still-needs).
 
 Suppose the only data are the time and minimum separation of each of seven labelled pair encounters. Neither the velocities nor the masses are supplied. This section gives a local uniqueness result and a correction algorithm for the spatial example. A time and a distance count as **two** readings. They are measured in fixed units from a known clock origin. We require the slots and pair labels to be known.
 

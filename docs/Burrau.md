@@ -12,14 +12,18 @@ The panels show [sampled positions](../checks/series/burrau_plot.py) at differen
 
 ## What was already known?
 
-[Szebehely and Peters](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1) calculated this outcome in 1967. Several [earlier proof proposals](References.md#burraus-pythagorean-triangle) also address collision-free escape for the exact starting triangle. Here you can check in Lean how enclosures for a finite time lead to all three conclusions in [the question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof). The [verification instructions](#reproduce-the-calculation) separate the proof from the numerical work.
+[Szebehely and Peters](https://doi.org/10.1086/110355) calculated this outcome in 1967. Several [earlier proof proposals](References.md#burraus-pythagorean-triangle) also address collision-free escape for the exact starting triangle. Here you can check in Lean how enclosures for a finite time lead to all three conclusions in [the question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof). The [verification instructions](#reproduce-the-calculation) separate the proof from the numerical work.
 
 ## What the theorem says
 
 Take Newton’s gravitational constant $`G=1`$, masses $`3,4,5`$ and zero initial velocities. The positions at time zero are
 
 ```math
-A=(1,3,0),\qquad B=(-2,-1,0),\qquad C=(1,-1,0).
+\begin{gathered}
+A=(1,3,0),\\[5pt]
+B=(-2,-1,0),\\[5pt]
+C=(1,-1,0).
+\end{gathered}
 ```
 
 Write $`r=|C-B|`$ for the distance within the pair and $`R=|A-(4B+5C)/9|`$ for the distance from the lightest body to the pair’s center of mass.
@@ -28,8 +32,11 @@ Write $`r=|C-B|`$ for the distance within the pair and $`R=|A-(4B+5C)/9|`$ for t
 * The distance $`r`$ stays bounded for all time. Outside the central interval the bounds are explicit.
 
 ```math
+\begin{gathered}
 |t|\ge72\quad\Longrightarrow\quad
-\frac{1}{648}<r(t)<2,\qquad R(t)\ge32+\frac32(|t|-72).
+\frac{1}{648} < r(t)<2,\\[5pt]
+R(t)\ge32+\frac32(|t|-72).
+\end{gathered}
 ```
 
 The lower bound on $`R`$ grows without limit. The two distances from the lightest body to each heavier body do too, since each is at least $`R-r`$. The inner pair can keep orbiting. Its separation need not approach a constant.
@@ -101,9 +108,11 @@ The second bound gives a simple way to visualize the long-term motion. A straigh
 The [pair’s angular momentum component](../ThreeBody/SpatialBurrauTurnLimit.lean) has a nonzero limit $`J_\infty`$. Its energy in its own center-of-mass frame approaches a [strictly negative value](../ThreeBody/SpatialBurrauEnergyLimit.lean). With $`E`$ the total energy in the three-body center-of-mass frame,
 
 ```math
-|J_\infty|\ge1/5,\qquad |J(t)-J_\infty|\le\frac{24}{(28+s)^2},\qquad
+\begin{gathered}
+|J_\infty|\ge1/5,\qquad |J(t)-J_\infty|\le\frac{24}{(28+s)^2},\\[5pt]
 \frac{10}{9}|u(t)|^2-\frac{20}{r(t)}
 \longrightarrow E-\frac98|U|^2<-14.
+\end{gathered}
 ```
 
 [The full statement](../ThreeBody/SpatialBurrauPermanent.lean) and [proof index](AuditRobustEscape.md) use the same finite check as the exact release. The shorter Python check concerns the single launch from rest.

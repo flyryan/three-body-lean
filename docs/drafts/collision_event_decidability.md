@@ -4,12 +4,7 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
-<details>
-<summary>Definitions and results used below</summary>
-
-* [B · Action, straight paths and the first lineup](collision_minimizers.md)
-
-</details>
+The references to Theorems B1 and A2 use notes from the original project that are outside this repository. For the continuation rule used in Lean, see [motion through a binary collision](../Spatial.md#what-counts-as-continuing-the-motion).
 
 An isolated planar binary encounter reduces exact collision detection to one scalar equality. The scalar is an analytic coordinate transverse to the collision hypersurface, and validated integration can approximate it to arbitrary precision. For initial data supplied through increasingly accurate rational enclosures, deciding whether that coordinate is exactly zero has the same computational difficulty as deciding whether an arbitrary computable real is zero. A certified trajectory can still pass through the encounter without making this decision.
 

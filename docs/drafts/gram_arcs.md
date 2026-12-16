@@ -36,14 +36,14 @@ On the full-rank open interval the Riccati equation for $`P`$ gives
 Apply the reciprocal inequality to each scalar quadratic form in a unit vector, forward at negative values and backward at positive values. For any competitor with Gram path $`N`$, on a compact interior interval $`[a,b]`$ complete the square as in the velocity formula. The action difference is at least
 
 ```math
-        \tfrac12[\operatorname{tr}P(N-H)]_a^b ,
+        \tfrac12[\mathop{\mathrm{tr}}\nolimits P(N-H)]_a^b ,
 ```
 
 with the excess equal to the integral of a nonnegative kinetic square and the potential remainder. Near either endpoint choose a **constant** orthogonal alignment of a competitor $`Y`$ with $`X`$ at that endpoint. The alignments may differ because only the Gram boundary expression is being estimated. With $`Z=Y-X`$ and $`u`$ distance in time to the endpoint, $`\|Z\|=o(\sqrt u)`$ by finite kinetic action. Then
 
 ```math
- \operatorname{tr}P(N-H)=2\langle\dot X,Z\rangle+
-                                   \operatorname{tr}(P Z^t Z).
+ \mathop{\mathrm{tr}}\nolimits P(N-H)=2\langle\dot X,Z\rangle+
+                                   \mathop{\mathrm{tr}}\nolimits(P Z^t Z).
 ```
 
 This tends to zero along a sequence with $`\sqrt u\|\dot X\|\to0`$, which exists at each end. Taking both limits proves the comparison. This proves Theorem G. $`\square`$

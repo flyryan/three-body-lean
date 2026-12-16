@@ -4,7 +4,7 @@
 
 [Position budget](Plan.md) · [The physical time estimate](Horizon.md) · [Error after short steps](Steps.md)
 
-## Guarantee from physical inputs
+## Forecast guarantee for nonzero angular momentum
 
 * [`Space.Horizon.physical_rounding`](../ThreeBody/SpatialFiniteAnswer.lean#L28)
 * [`Space.Horizon.guaranteed`](../ThreeBody/SpatialFiniteAnswer.lean#L51)
@@ -40,7 +40,7 @@
 * [`Space.Horizon.plan`](../ThreeBody/SpatialPlan.lean#L38)
 * [`Space.Horizon.cost_le`](../ThreeBody/SpatialPlan.lean#L57)
 
-## A successful test independent of rounding
+## A successful test for every allowed rounding error
 
 * [`Space.Horizon.uniform_bracket`](../ThreeBody/SpatialDecisive.lean#L21)
 * [`Space.Horizon.Certain.accept`](../ThreeBody/SpatialDecisive.lean#L51)

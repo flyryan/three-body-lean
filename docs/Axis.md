@@ -40,8 +40,10 @@ Rotating the configuration half a turn about the first coordinate axis swaps B a
 When the pair is apart, let $`x=q_C-q_B`$. [Energy and angular momentum](../ThreeBody/SpatialAxisMinimum.lean#L54) give
 
 ```math
--\frac{13}{3}\le \lVert x'\rVert^2-\frac4r\le-3,\qquad
+\begin{gathered}
+-\frac{13}{3}\le \lVert x'\rVert^2-\frac4r\le-3,\\[5pt]
 u^2=r^2\lVert x'\rVert^2-(x\cdot x')^2.
+\end{gathered}
 ```
 
 Consequently $`u^2\le4r-3r^2`$. First use $`r\ge u^2/4`$, then substitute it in the squared term to obtain the [lower bound](../ThreeBody/SpatialAxisMinimum.lean#L83).

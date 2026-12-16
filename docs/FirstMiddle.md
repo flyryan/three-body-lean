@@ -40,8 +40,10 @@ Write $`a=r_{12}^2`$, $`b=r_{23}^2`$, $`c=r_{13}^2`$ and $`D=a-c`$. The base is 
 It [keeps the base shorter than side 1–2](../ThreeBody/NoReturn.lean#L47) while the bodies form a triangle. At the centered start the arms have equal length $`\ell`$ and the base has length $`d<\ell`$. Newton’s equations [give](../ThreeBody/SideDifference.lean#L59)
 
 ```math
-D(0)=D'(0)=0,\qquad
+\begin{gathered}
+D(0)=D'(0)=0,\\[5pt]
 D''(0)=G(m_3-m_2)d^2(\ell^{-3}-d^{-3})<0.
+\end{gathered}
 ```
 
 So at a small positive time $`r`$ the centered triangle has $`b<a<c`$. Continuity gives the same order then for a small shift to the right, which started with $`D>0`$. A later exchange could still undo that change. This is where the velocities matter.
@@ -51,8 +53,10 @@ So at a small positive time $`r`$ the centered triangle has $`b<a<c`$. Continuit
 Set $`p=m_2+m_3`$, $`M=m_1+p`$, $`k=m_2m_3M/m_1`$. Use the base vector $`x=q_3-q_2`$ and a scaled vector $`y=p(q_1-q_2)-m_3 x`$ from the base’s center of mass to the apex. The bodies start with zero angular momentum. This lets us [resolve the relative velocities](../ThreeBody/JacobiRates.lean#L49) while the triangle has positive area.
 
 ```math
-x'=Ax+By,\qquad y'=kBx+Cy,\qquad
+\begin{gathered}
+x'=Ax+By,\qquad y'=kBx+Cy,\\[5pt]
 L=\sqrt{\|x\|^2\|y\|^2-\langle x,y\rangle^2}.
+\end{gathered}
 ```
 
 Track $`J=BL`$ and $`Z=(C-A)L`$. The first measures turning of the base. The second compares the two diagonal rates in the moving basis. While $`b<a<c`$, [the first decreases and the second increases](../ThreeBody/DropStrain.lean#L61). Both started at zero for the centered release. At time $`r`$, therefore, $`J<0`$ and $`Z>0`$. [Continuous dependence](../ThreeBody/ContinuousRelease.lean#L16) and [strict inequalities](../ThreeBody/TallRelease.lean#L56) carry all three signs at $`r`$ to nearby releases.

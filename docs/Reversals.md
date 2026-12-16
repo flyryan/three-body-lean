@@ -36,9 +36,10 @@ Consider any [limiting Kepler orbit](Kepler.md) with positive minimum separation
 To see why, the rates for AB and AC approach these two periodic functions, with errors tending to zero,
 
 ```math
-\lVert W\rVert+\frac{m_C}{m_B+m_C}\langle n,Y(t)\rangle,
-\qquad
+\begin{gathered}
+\lVert W\rVert+\frac{m_C}{m_B+m_C}\langle n,Y(t)\rangle,\\[5pt]
 \lVert W\rVert-\frac{m_B}{m_B+m_C}\langle n,Y(t)\rangle .
+\end{gathered}
 ```
 
 A nonconstant repeating function keeps returning to different values. [The difference between the largest and smallest projection](../ThreeBody/SpatialSightWidth.lean#L51) in the nonconstant case is

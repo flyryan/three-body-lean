@@ -7,7 +7,7 @@
 <details>
 <summary>Definitions and results used below</summary>
 
-* [S · Isolating possible launches](launch_atlas.md)
+* [S5–S8 · Starting at a triple collision](ejection_chart.md)
 * [BJ · How much work to find a direct collapse?](polynomial_collapse.md)
 
 </details>
@@ -59,7 +59,7 @@ The matrix $`A=C^{1/2}S C^{1/2}`$ satisfies $`\dot A+A^2\preceq0`$ cell by cell 
 Its square integrates over $`t\le u\le1`$ to $`(1-t)(1+K(1-t))`$. Apply variation of constants and Cauchy–Schwarz to (BL2). This gives the first term in (BL1). Apply the bound $`1+K`$ to the integrable polynomial defect to obtain the second. To treat the omitted tail, first continue the trial by the exact linear equation from its last value. There $`R-R C R`$ is positive definite by the three positive weights. The eigenvalues of $`C^{1/2}R C^{1/2}`$ belong to $`(0,1)`$, so this continuation contracts in mass norm as $`x`$ increases. Discarding it incurs at most $`b_L`$.
 
 The direct history calculation (`direct_history.py`) uses a local variable $`z`$ from zero to one on each cell of length $`\Delta x`$. It proposes coefficients from the linear equation by rounding with a common denominator. It then recomputes the full polynomial
-$`\widehat X_z+\Delta x\,\widehat X R C`$, **including every high degree** created by the product. The sum of the absolute values of all coefficients in all entries, multiplied by $`\sqrt{\operatorname{tr} B}`$, bounds this cell's contribution to $`\rho`$. Each new starting value is the exact sum of the preceding coefficients. An upper bound for $`K`$ is $`\sqrt{\operatorname{tr}((R(0) C)^2)}`$.
+$`\widehat X_z+\Delta x\,\widehat X R C`$, **including every high degree** created by the product. The sum of the absolute values of all coefficients in all entries, multiplied by $`\sqrt{\mathop{\mathrm{tr}}\nolimits B}`$, bounds this cell's contribution to $`\rho`$. Each new starting value is the exact sum of the preceding coefficients. An upper bound for $`K`$ is $`\sqrt{\mathop{\mathrm{tr}}\nolimits((R(0) C)^2)}`$.
 
 To read a rational time fraction, range-reduce the remaining fraction $`t`$ to $`2^{-j}a`$, $`1\le a\le2`$. Use the power series for twice the inverse hyperbolic tangent at $`(a-1)/(a+1)`$ and at $`1/3`$. The remainder after $`n`$ terms is bounded by $`(9/4)3^{-2n-1}`$ in either case. Intersect the resulting interval for $`x`$ with every relevant cell and take a hull, including the constant tail if necessary. This rule also works for an interval of queries. Arithmetic errors in a readout and uncertainty in the physical center are added separately. In particular (BL1) bounds the approximation error for **each** time. It does not bound the physical distance traveled over an interval.
 

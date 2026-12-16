@@ -54,7 +54,7 @@ Let $`u=\|X\times x\|`$ be the speed of the pair across the original line, measu
 * **Everywhere else**, $`u>0`$. A stays at least 1,024 units from both B and C. At every future time $`0.24995u^2<r(t)<2`$. Every open interval $`(T,T+15)`$ with $`T\ge 0`$ contains a local minimum. [Every local minimum](../ThreeBody/SpatialShearPericenter.lean#L45) at nonnegative time satisfies
 
 ```math
-0.24995u^2<r(t)<0.25006u^2.
+0.24995u^2 < r(t)<0.25006u^2.
 ```
 
 For example, take $`p=1`$, $`Y=(0,1,0)`$ and $`x=w(X+Y)/2`$. Then $`u=1368/1403569`$. The band above puts every closest approach between $`2.374\times10^{-7}`$ and $`2.376\times10^{-7}`$. These are rounded bounds from the formula.

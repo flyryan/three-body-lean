@@ -27,7 +27,7 @@ Use normalized time $`t`$ in $`[0,1]`$, replacing gravity by $`T^2G`$. An input 
 ```math
   d(t)=\min(t,1-t),\quad
   g_{ij}=T^2G(m_i+m_j),\quad
-  \mathcal L=\sum_{i<j}g_{ij}/r_{ij}^3 .
+  \mathcal L=\sum_{i < j}g_{ij}/r_{ij}^3 .
 ```
 
 In this section $`\mathcal L`$ is a scalar. The Riccati inequalities (BH2) hold on the open interval. Their proof needs only zero spin and full rank there. In particular, on every band $`I`$ of length $`D`$ with $`d\ge D`$,

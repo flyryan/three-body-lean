@@ -51,7 +51,7 @@ These checks use rational polynomial coefficient sums and outward bounds on root
                     \sqrt{2(1+K_0)P_0}+(1+K_0)\rho.              \tag{BP3}
 ```
 
-Let $`U`$ be an upper bound on $`W`$, put $`A=\min_i\operatorname{tr}(B H_i)+5U`$ for $`i=0,1`$ and let $`\sigma(t)`$ be a positive lower bound on the smaller singular value of $`X B^{1/2}`$. For any $`0<h\le1/2`$ the error in the **physical** edge velocity when using the true edges and the test momentum satisfies
+Let $`U`$ be an upper bound on $`W`$, put $`A=\min_i\mathop{\mathrm{tr}}\nolimits(B H_i)+5U`$ for $`i=0,1`$ and let $`\sigma(t)`$ be a positive lower bound on the smaller singular value of $`X B^{1/2}`$. For any $`0<h\le1/2`$ the error in the **physical** edge velocity when using the true edges and the test momentum satisfies
 
 ```math
        \|(\dot X-X S C)/T\|_B
@@ -87,7 +87,7 @@ The singular value comparison of (BL3) gives (BP4). $`\square`$
 For a crude $`U`$ the checker (`triangle_arc.py`) uses
 
 ```math
-  U=\tfrac43\operatorname{tr}(B(H_0+H_1))
+  U=\tfrac43\mathop{\mathrm{tr}}\nolimits(B(H_0+H_1))
                          +\tfrac32(V(H_0)+V(H_1))
 ```
 
@@ -106,7 +106,7 @@ For zero gravity put $`K_i=B^{1/2}H_i B^{1/2}`$ and find the positive symmetric 
 
 ```math
              M=\frac{K_1+\sqrt{\det K_0\det K_1}\,K_0^{-1}}
-                        {\sqrt{\operatorname{tr}(K_0 K_1)
+                        {\sqrt{\mathop{\mathrm{tr}}\nolimits(K_0 K_1)
                               +2\sqrt{\det K_0\det K_1}}}.
 ```
 

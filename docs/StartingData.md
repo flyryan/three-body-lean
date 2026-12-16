@@ -48,9 +48,10 @@ The bodies are point masses with [positive masses and gravity](../ThreeBody/Mass
 Write $`M=m_1+m_2+m_3`$, $`w_{ij}=m_i m_j/M`$, $`P=\sum_{i<j}w_{ij}`$ and $`\kappa=GMP\sqrt P`$. Set $`x_{ij}=q_j-q_i`$ and $`u_{ij}=v_j-v_i`$. Define
 
 ```math
-I=\sum_{i<j} w_{ij}\|x_{ij}\|^2,\qquad
-K=\sum_{i<j} w_{ij}\|u_{ij}\|^2,\qquad
-d=-\sum_{i<j}w_{ij}\langle x_{ij},u_{ij}\rangle .
+\begin{gathered}
+I=\sum_{i < j} w_{ij}\|x_{ij}\|^2,\qquad K=\sum_{i < j} w_{ij}\|u_{ij}\|^2,\\[5pt]
+d=-\sum_{i < j}w_{ij}\langle x_{ij},u_{ij}\rangle .
+\end{gathered}
 ```
 
 Here $`I`$ measures squared size, $`K`$ is twice the kinetic energy, and $`d=-I'/2`$. Put $`U=G\sum_{i<j}m_i m_j/\|x_{ij}\|`$ and $`e=K/2-U`$. See [`Masses.relative`](../ThreeBody/PhysicalData.lean#L43), [`Masses.spread`](../ThreeBody/PhysicalData.lean#L48), [`Masses.inward`](../ThreeBody/PhysicalData.lean#L49) and [`Masses.energyOf`](../ThreeBody/PhysicalData.lean#L55).

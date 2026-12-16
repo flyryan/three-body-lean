@@ -2,7 +2,7 @@
 
 [Subject index](README.md#reading-the-motion-from-its-size) · [Reader’s guide](../SizeRecords.md) · [Lean coverage](../ProofIndex.md) · [Example check](../../checks/research/verify_binary_cutoff.py)
 
-**Research draft.** The full argument has not been verified in Lean.
+**Research draft.** Lean now proves the [sharp order of 20 for known masses and gravity](../Twenty.md). The draft below gives the original computer-assisted argument.
 
 <details>
 <summary>Definitions and results used below</summary>
@@ -107,7 +107,7 @@ All three must vanish, by eliminating the squared multiplier of this vector. If 
 
 The following is a precise certificate of inconsistency. Take the eight polynomials $`D,f_0`$, the three expressions (BU4) from row 15, then the three from row 17. In this elimination one may remove only nonzero numerical factors and powers of $`A,S-A,L,S,7S-12`$, all proved nonzero. At every reduction take the primitive integer polynomial after these removals. Compute the seven resultants in $`L`$ of the first polynomial against each other polynomial. In order, call the reduced results $`g_0,\ldots,g_6`$ in $`A,S`$. All resultants here are ordinary Sylvester resultants. A common affine root gives a necessary zero even if a leading coefficient vanishes in a specialization.
 
-Form $`h_i(S)=\operatorname{Res}_A(g_0,g_i)`$ for $`1\le i\le6`$. The exact tests in the program are as follows.
+Form $`h_i(S)=\mathop{\mathrm{Res}}\nolimits_A(g_0,g_i)`$ for $`1\le i\le6`$. The exact tests in the program are as follows.
 
 * Modulo the prime $`1\,000\,000\,007`$, their degrees are respectively $`873,864,834,873,864,834`$. The degrees in $`A`$ of the inputs are preserved. The gcd of all six reduced univariates is $`(7S-12)^6`$ up to a nonzero constant.
 * Over the integers $`g_0,g_2`$ have respective total degrees $`27,34`$, respective $`A`$ degrees $`24,34`$, and after replacing $`(A,S)`$ by $`(A+S,2S)`$ their $`S`$ degrees are $`21,25`$.
@@ -132,7 +132,7 @@ Now set $`P=Q=0`$. We give the real certificate through degree 20. Write $`F=ABW
 **Large parameter.** If $`D=A|L|\ge128`$, then
 
 ```math
-    (75/2)D^3\sqrt B/A<Z-1\le(8+1200D)/88<14 D.
+    (75/2)D^3\sqrt B/A < Z-1\le(8+1200D)/88<14 D.
 ```
 
 Thus $`\sqrt B<56/(37.5D^2)<0.0001`$. Since $`J>D^2/A`$, the second equation of (BU3) gives
@@ -201,7 +201,7 @@ Specifically, substitute this center plus $`10^{-26}\xi`$ into the two polynomia
 The same constant-dominance test on the relevant numerators and denominators gives
 
 ```math
-       0<A<1,\quad L<0,\quad 26250A-22500<0,\quad
+       0 < A<1,\quad L<0,\quad 26250A-22500<0,\quad
        Z>1,\quad t=J-AL^2>0,\quad AW>2tZ/5 .
 ```
 

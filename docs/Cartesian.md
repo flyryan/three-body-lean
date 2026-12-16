@@ -55,7 +55,7 @@ The [separate calculation](../checks/series/cartesian.py) uses the initial Newto
 Take a lower bound $`d>0`$ on the initial pair distances, an upper bound $`V`$ on the initial speeds and total mass $`M`$. Up to a first time when any distance falls to $`d/2`$, acceleration is bounded by $`A=4GM/d^2`$. For $`s=|T|`$, the check verifies
 
 ```math
-2Vs+As^2<d/2.
+2Vs+As^2 < d/2.
 ```
 
 The left side bounds how much any pair can close. That rules out such a first time. Speeds are at most $`V+As`$. The derivative of $`r/\|r\|^3`$ has operator norm at most $`4/\|r\|^3`$. Using the bound on relative speed, the rate of change of acceleration is therefore at most $`J=64GM(V+As)/d^3`$.

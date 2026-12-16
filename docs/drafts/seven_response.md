@@ -7,7 +7,7 @@
 <details>
 <summary>Definitions and results used below</summary>
 
-* [V · When the launch count stays bounded](real_passages.md)
+* [V1 · The componentwise exponential bound](global_enclosures.md#a-polynomial-certificate-for-each-step)
 
 </details>
 

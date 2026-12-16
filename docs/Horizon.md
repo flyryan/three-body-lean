@@ -38,7 +38,10 @@ j=\frac{J^2}{2(1+8\|x\|^2\|y\|^2)}.
 Set a time limit $`T\ge0`$ and define
 
 ```math
-a=\min\!\left(I_0,\frac{j}{2(1+|E|)}\right),\qquad C=|r_0|+|E|T.
+\begin{gathered}
+a=\min\!\left(I_0,\frac{j}{2(1+|E|)}\right),\\[5pt]
+C=|r_0|+|E|T.
+\end{gathered}
 ```
 
 At ordinary times $`r'=K/2+E`$. That bounds the [inward motion](../ThreeBody/SpatialRatio.lean#L42) by $`r\ge-C`$. Whenever $`I\le a`$, the ratio
@@ -66,7 +69,7 @@ The same argument works in reverse time. This controls the perimeter, the sum of
 The last step needs more than a bound on the instantaneous rate. In the regularized variables each edge length is a squared norm. If one root is tiny, [its derivative must be large enough](../ThreeBody/SpaceMeterFlow.lean#L16). Two other edges stay away from zero. A [quarter of each sufficiently short interval](../ThreeBody/SpaceMeterCubic.lean#L34) therefore has a definite minimum rate of advance. With $`s`$ the solver’s clock and $`t(s)`$ ordinary time, Lean proves
 
 ```math
-t(s+u)-t(s)\ge g\,u^3,\qquad 0<u\le \rho.
+t(s+u)-t(s)\ge g\,u^3,\qquad 0 < u\le \rho.
 ```
 
 Both [constants](../ThreeBody/SpaceMeterData.lean#L17) are explicit functions of the masses, gravitational constant, energy and $`b`$. A constant positive lower bound on the rate would fail at contact. The [cubic estimate](../ThreeBody/SpaceMeterCubic.lean#L52) works there too.

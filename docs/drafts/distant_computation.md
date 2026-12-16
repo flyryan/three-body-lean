@@ -7,7 +7,7 @@
 <details>
 <summary>Definitions and results used below</summary>
 
-* [M · Deciding eventual collapse](negative_decision.md)
+* [M1 · The action gap for two equal limiting velocities](mixed_escape.md#coordinates-and-an-inequality-valid-on-every-finite-prefix)
 * [W · Sending a target to infinity](distant_targets.md)
 * [NC · An interval with exactly two direct launches](negative_count.md)
 
@@ -31,7 +31,7 @@ The signed momentum is $`\ell=\mu\det(x,\dot x)`$ in the orientation making the 
 Let $`P`$ be the unperturbed action gap bound in (M1) for the auxiliary ray. For the **actual** $`Z=(x/t^{2/3},y/t)`$,
 
 ```math
-             \int_0^\infty \operatorname{tr}(J\mathcal C^{-1}J^t)\,ds
+             \int_0^\infty \mathop{\mathrm{tr}}\nolimits(J\mathcal C^{-1}J^t)\,ds
                   \le 2P,\qquad J=Z'-ZK\mathcal C .               \tag{W9}
 ```
 
@@ -65,7 +65,7 @@ if the denominator is positive. The derivative of $`u/|u|^3`$ has operator norm 
 
 If $`|M(c)-F(c)|\le\epsilon`$ and $`c_*`$ is the desired root, monotonicity gives $`|M(c)-M(c_*)|\le\epsilon`$ and $`|c-c_*|\le\delta`$, with $`\delta=\min(2,8\epsilon/\Lambda)`$ when $`\Lambda>0`$. Any strict sign brackets can improve $`\delta`$. At zero separation use two such brackets or just $`\delta=2`$.
 
-Return to mass-orthonormal columns for this estimate. Put $`N=\operatorname{tr} H_0`$, $`\sigma=\det H_0/N`$ at launch. Write $`P_i`$ for the true symmetric logarithmic derivatives on the two rays, using elapsed time from launch. The positive definite $`P_i`$ are decreasing. The two nonzero singular values of the placement are nondecreasing since $`(XX^t)^{\displaystyle\cdot}=2X P_i X^t`$ in the fixed plane. Consequently
+Return to mass-orthonormal columns for this estimate. Put $`N=\mathop{\mathrm{tr}}\nolimits H_0`$, $`\sigma=\det H_0/N`$ at launch. Write $`P_i`$ for the true symmetric logarithmic derivatives on the two rays, using elapsed time from launch. The positive definite $`P_i`$ are decreasing. The two nonzero singular values of the placement are nondecreasing since $`(XX^t)^{\displaystyle\cdot}=2X P_i X^t`$ in the fixed plane. Consequently
 
 ```math
  \|P_i\|\le p=\sqrt{2(U_0+h)/\sigma},\qquad

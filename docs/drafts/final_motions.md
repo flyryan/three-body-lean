@@ -145,7 +145,7 @@ For given functions $`w,\psi`$ solve the energy equation pointwise. At a fixed p
 
 In fact these are the integral of $`d(p^2/2)/dz`$ from infinity and that of $`d\theta/dz`$ from zero. They give a positive $`p`$ on the real solution. The elapsed physical time diverges at infinity.
 
-Here are bounds for contraction, including complex phases for control of a derivative. Use $`|\operatorname{Im}\phi|\le1/4`$, $`\|w\|_\infty\le100e`$ and $`\|\psi\|_\infty\le10^4 e`$. Enlarge the last two bounds separately or together to $`200e`$ and $`10^4e+1/8`$. The following estimates hold on this enlargement,
+Here are bounds for contraction, including complex phases for control of a derivative. Use $`|\mathop{\mathrm{Im}}\nolimits\phi|\le1/4`$, $`\|w\|_\infty\le100e`$ and $`\|\psi\|_\infty\le10^4 e`$. Enlarge the last two bounds separately or together to $`200e`$ and $`10^4e+1/8`$. The following estimates hold on this enlargement,
 
 ```math
  \begin{split}
@@ -184,7 +184,7 @@ Fix a sufficiently large $`Z`$ and use positive height on an excursion, now deno
 In the region $`z\ge Z`$, $`|p|\le 1`$, differentiation of (AI5) gives
 
 ```math
-    0<c<F_{pp}<C,\qquad -F_{zz}\asymp z^{-3}>0,\qquad
+    0 < c < F_{pp} < C,\qquad -F_{zz}\asymp z^{-3}>0,\qquad
                           |F_{zp}|\le C |p|/z^2.                \tag{AI9}
 ```
 

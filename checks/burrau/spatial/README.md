@@ -79,9 +79,11 @@ give $`a^2\le D(z)\le b^2`$. The minimum of the three $`a/S`$ gives $`a_*`$.
 The raw target inverse cube is $`W_*=S^4 D^{-3/2}`$, since the physical edge length is $`\sqrt D/S`$ and $`W`$ also carries one factor $`S`$. Use
 
 ```math
-W_0=\left\lfloor\sqrt{S^8/D_0^3}\right\rfloor,\qquad
- W_n=\left\lfloor-\frac{\sum_{j=1}^n(2n+j)D_jW_{n-j}}{2nD_0}\right\rfloor,
- \quad 1\le n<N.
+\begin{gathered}
+W_0=\left\lfloor\sqrt{S^8/D_0^3}\right\rfloor,\\[5pt]
+W_n=\left\lfloor-\frac{\sum_{j=1}^n(2n+j)D_jW_{n-j}}{2nD_0}\right\rfloor,\\[5pt]
+1\le n < N.
+\end{gathered}
 ```
 
 Taking the integer quotient before the integer square root preserves its floor. To bound the error of this finite polynomial, use
@@ -95,7 +97,7 @@ For the coefficient of $`z^{n-1}`$ inside the parentheses, flooring leaves an er
 ```math
 |W-W_*|\le E_W =
  \left\lceil\frac{b}{a^3}\left(
- ND_0+2\left[T_N(D_{<N},W)+\text{extra}\,|W|_1\right]\right)\right\rceil .
+ ND_0+2\left[T_N(D_{< N},W)+\text{extra}\,|W|_1\right]\right)\right\rceil .
 ```
 
 This argument uses only the residual on the real segment. It needs no assumption about a complex radius of convergence.
@@ -121,8 +123,10 @@ All bounds concern the actual finite polynomials, including rounding and discard
 **Derivative of one force.** Put $`M=17`$. For raw edge coordinates $`X_i,X_j`$ define $`B=D\delta_{ij}-3X_iX_j`$. An entry of the raw scaled derivative $`S h^2 Dg`$ is $`h^2 B W_*/D`$. In `edge_jacobian` the polynomial $`U`$ of degree $`<M`$ approximating this entry is obtained by coefficient division of $`h^2 BW`$ by $`D`$ with floor rounding. For each degree $`<M`$ the coefficient residual in $`DU-h^2 BW`$ is at most $`D_0`$ in absolute value. The code bounds the omitted absolute sums for $`D,B`$ by
 
 ```math
-e_D=\sum_{j=M}^{N-1}|D_j|+\text{extra},\qquad
- e_B=\delta_{ij} e_D+3T_M(X_i,X_j).
+\begin{gathered}
+e_D=\sum_{j=M}^{N-1}|D_j|+\text{extra},\\[5pt]
+e_B=\delta_{ij} e_D+3T_M(X_i,X_j).
+\end{gathered}
 ```
 
 It follows that the integral of the absolute derivative error in raw units is at most
@@ -130,7 +134,7 @@ It follows that the integral of the absolute derivative error in raw units is at
 ```math
 \frac{1}{a^2}\left(
  M D_0+\frac{t_{DU}+h^2 t_{BW}}{M+1}
- +h^2(|B_{<M}|_1+e_B)E_W\right),
+ +h^2(|B_{< M}|_1+e_B)E_W\right),
 ```
 
 where $`t_{DU}=T_M(D_{<M},U)+e_D|U|_1`$ and $`t_{BW}=T_M(B_{<M},W)+e_B|W|_1`$. The code uses ceilings in these sums and divisions.
@@ -159,7 +163,7 @@ The two-by-two assembly has the same signed blocks, now scalar, and the row-sum 
 Let $`Z_p=SZ`$ for one column. It starts at its incoming raw position column. Its first derivative starts with the raw incoming velocity column multiplied by $`h/\tau`$ and rounded down. For the appropriate raw derivative matrix $`J_p`$ set
 
 ```math
-(Z_p)_{n+2}=\left\lfloor\frac{[J_p Z_p]_n}{S(n+1)(n+2)}\right\rfloor,\quad 0\le n<M.
+(Z_p)_{n+2}=\left\lfloor\frac{[J_p Z_p]_n}{S(n+1)(n+2)}\right\rfloor,\quad 0\le n < M.
 ```
 
 For each column separately let $`s_k`$ be the maximum absolute entry of coefficient $`k`$ and let $`j_k`$ be the largest absolute row sum of coefficient $`k`$ in $`J_p`$. The bound on the initial derivative error plus the integral of the absolute acceleration residual, for each component in raw units, is
@@ -183,7 +187,10 @@ $`L=80h^2/b^3`$. Indeed the Euclidean length factors on the three edges are $`\s
 `Shift.apply` chooses $`\rho`$ so that
 
 ```math
-L<1,\qquad p_*+\ell+N_*+L\rho<\rho,\qquad d_i+4\rho<a_i-b_i.
+\begin{gathered}
+L<1,\qquad p_*+\ell+N_*+L\rho<\rho,\\[5pt]
+d_i+4\rho < a_i-b_i.
+\end{gathered}
 ```
 
 The last inequality puts all relevant segments above the safe radii since $`2\sqrt3<4`$. The exact position starts at $`P(0)+Z(0)\alpha`$. Until the first possible exit from the tube, integrating the acceleration residual bounds each derivative error by the middle left-hand side. Integrating once more bounds the position error by the same number since $`0\le z\le1`$. Thus no first exit is possible. All distances stay positive and accelerations stay bounded, which also rules out termination of the ordinary solution before the end of the step. The raw position remainder is bounded by `rad` and the raw velocity remainder at the scale $`8h`$ by `ev`. This last quantity includes the floor in the reset to physical velocity.
@@ -194,7 +201,7 @@ A nearby orbit can reach almost the same configuration a little earlier or later
 
 At the nominal right endpoint the scaled state has center $`(q_*,8h\,v_*)`$ and its signed linear columns are $`Z(1)`$ and $`8Z'(1)`$. The true state differs from these predictions by at most $`e_q=\texttt{rad}/S`$ and $`e_v=\texttt{ev}/S`$ per component. Choose any signed linear functional $`\sigma=\sum_i c_i\alpha_i`$ of the horizontal coefficients, with $`|\sigma|\le d=\sum_i |c_i|\,\mathrm{width}_i\le1/4`$. The code rounds this upper bound up. The physical step will end at $`t_0+h(1+\sigma)`$. All steps therefore advance in physical time.
 
-Let $`L_*=(h\,v_*,8h^2f(q_*))`$. `planar_field` constructs a tick approximation $`\widehat L`$ with errors at most $`1/S`$ in the position part and $`\delta_v=\texttt{force_error}/S`$ in the velocity part. To check the latter, a raw relative vector $`b`$ of norm in $`[r,r+1)`$ contributes the vector $`H^2 S b/\|b\|^3`$ to the raw $`h^2`$ force. Flooring after replacing $`\|b\|`$ by $`r`$ costs at most
+Let $`L_*=(h\,v_*,8h^2f(q_*))`$. `planar_field` constructs a tick approximation $`\widehat L`$ with errors at most $`1/S`$ in the position part and $`\delta_v=\texttt{force\_error}/S`$ in the velocity part. To check the latter, a raw relative vector $`b`$ of norm in $`[r,r+1)`$ contributes the vector $`H^2 S b/\|b\|^3`$ to the raw $`h^2`$ force. Flooring after replacing $`\|b\|`$ by $`r`$ costs at most
 
 ```math
 1 + H^2 S|b_i|\left(r^{-3}-(r+1)^{-3}\right)
@@ -241,8 +248,10 @@ The independent audit multiplies the full polynomials, checks all discarded term
 Write $`r=\|x\|`$, $`R=\|y\|`$, $`J=x_1u_2-x_2u_1`$ using the first two components. Put
 
 ```math
-U(R)=\frac{4/9}{R-2/3}+\frac{5/9}{R+8/15},\qquad
+\begin{gathered}
+U(R)=\frac{4/9}{R-2/3}+\frac{5/9}{R+8/15},\\[5pt]
 D=R'^2-24U(R).
+\end{gathered}
 ```
 
 The window gives $`r<6/5`$, $`R>47/10`$, $`R'>0`$, $`D\ge9/2`$ and $`|J|\ge67/200`$. The centered energy is at most $`-64/5`$ throughout the specified input box. For example, an absolute coordinate error $`e`$ permits kinetic energy at most $`18e^2`$ and increases any initial distance by at most $`4e`$.
@@ -259,8 +268,10 @@ The energy identity gives
 Indeed the outer kinetic energy is at least $`9R'^2/8`$ and its potential magnitude is at most $`27U`$. Thus $`r<9/8`$ and $`r\|u\|^2<18`$. The central force produces zero torque. In the difference of the two external forces, project the derivative of $`g`$ onto the direction in the plane perpendicular to the projected $`x`$. The determinant kills the term parallel to $`x`$. The remaining scalar product is bounded by $`3\|x\|^2/(2(R-2/3)^3)`$ since the two directions are orthogonal. With the factor 3 for the outer mass this gives
 
 ```math
-|J'|\le \frac{729/128}{(R-2/3)^3},\qquad
- |J(t)-J(T)|\le\frac{1215/896}{(47/10-2/3)^2}<17/200.
+\begin{gathered}
+|J'|\le \frac{729/128}{(R-2/3)^3},\\[5pt]
+|J(t)-J(T)|\le\frac{1215/896}{(47/10-2/3)^2}<17/200.
+\end{gathered}
 ```
 
 We have $`|J|\ge1/4`$ and $`1/16\le J^2\le r^2\|u\|^2<18r`$. This improves the lower bound to $`r>1/288`$. All three inequalities defining the region stay strict, excluding first exit and finite-time breakdown. These estimates apply in three spatial dimensions.

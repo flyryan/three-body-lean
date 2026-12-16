@@ -4,10 +4,15 @@
 
 The first experiment tracked how far the three bodies spread out. A second experiment recorded the time and distance of each close pass. In both cases, the information we can recover depends on what we already know about the bodies.
 
-* **A complete size record · Lean proof.** A [finite list of exact derivatives](AllOrders.md) at any one instant settles whether two size graphs agree everywhere. If they do, all collision times agree.
+## Comparing whole histories
+
+* **A complete size record · Lean proof.** At a collision we use the signed cube root of elapsed time as the clock. A [finite list of exact coefficients](AllOrders.md) at any shared instant settles whether two size graphs agree everywhere. If they do, all collision times agree.
 * **Three distances · Lean proof.** Keep masses and gravity fixed. [Five derivatives of each length](SideRecord.md), along with its starting value, determine whether two launches give identical distances for their whole lifetimes. The fifth derivative can be necessary in space.
 * **The actual motion · Lean proof.** At fixed masses and gravity there are [at most two motions](SameMotion.md) through the second derivative, up to a change of frame. For a triangle that ever has unequal sides the whole distance record identifies just one.
 * **Unknown masses at rest · Lean proof.** On a triangle of positive area with at least two unequal sides, [six numbers](SixReadings.md) determine the mass at each corner if gravity is known. Use the three distances and their second time derivatives.
+
+## How the masses affect the required order
+
 * **Any collision angle · Lean proof.** With the masses and gravity fixed, [order 20 always identifies the motion](Twenty.md). Two can agree through 19. [Knowing the energy](AnyContact.md) lowers the required order to 16.
 * **Time symmetry · Lean proof.** [Three coefficients](Reversal.md) test whether one change of frame and names makes the entire motion match its reverse. The test needs no mass measurements. [Two can fail](ThreeNumbers.md), no matter how high the chosen orders.
 * **How much can the masses tell us? · Lean proof and calculator.** [One polynomial](MassTest.md) determines whether order 16, 18, 19 or 20 is needed in the worst case. You can run the test for three rational masses or two rational ratios. With both lighter masses fixed, [at most three choices of the heaviest mass require more than 18](ThreeRatios.md). For rational inputs on the split 41 to 59, [two polynomial signs suffice](TwoSigns.md).
@@ -18,6 +23,9 @@ The first experiment tracked how far the three bodies spread out. A second exper
 * **Finding the endpoints · Lean proof.** [The automatic search](GridSearch.md) can classify a million lighter units in 34 tests or fewer. It counts the tests even if the interval is empty.
 * **The number of exceptions · Lean proof.** The [smaller share of the lighter pair](LightSplit.md) determines exactly how many real choices of the heaviest mass need order 19 or 20. For shares with denominator at most 100,000, rounding to nine decimal places always preserves enough information to determine that count.
 * **An error bar on the mass ratio · Lean proof and calculator.** For the split of 41 and 59 with a rational heaviest mass, [the exact measurement budget](MassPrecision.md) depends on the denominator limit for the heavy ratio. You can also ask the calculator which orders fit one reading or [which rounding precisions always decide](Rounding.md).
+
+## When the masses are unknown
+
 * **Unknown masses · Lean proof.** For [aligned collisions with a slope and energy test](SharpOrders.md#when-the-masses-are-unknown), the least guaranteed order is 12 or 14 depending on how heavy the pair is.
 * **Counting coefficients · Lean proof.** [Nine](NineNumbers.md) guarantee a finite list without the masses. With known masses and gravity and a known collision, [six suffice](SixNumbers.md). Both counts are minimal, even when you choose each question based on previous answers.
 * **A hidden direction · Lean proof.** [The test at order 15](FreeDirection.md) checks whether a continuous range of sixteenth coefficients is possible. If the answer is no, at most 240 motions fit.
@@ -26,6 +34,9 @@ The first experiment tracked how far the three bodies spread out. A second exper
 * **Counting orbits · Lean proof.** At any angle with unknown masses, [order 16 leaves at most two possibilities](TwoOrbits.md) with energy and angular momentum given. At nonzero slope the bound without either measurement is four.
 * **Separating two orbits · Lean proof.** With the same conserved quantities, [a calculation from six coefficients](AngleTest.md) predicts whether order 17 will distinguish a pair tied at order 16.
 * **Least orders · Lean proof.** [Seventeen is sharp for a changing squared cosine](SharpAngles.md), and the bound drops to 15 in part of that range. At fixed masses with equal colliding partners, the least order for energy is 12 or 14.
+
+## What an observation can distinguish
+
 * **Checking a collision record · Lean proof.** A [test in eleven variables](AllOrders.md#could-any-collision-produce-these-numbers) works to any order. With identical energy and angular momentum, [two mass triples agree through 23](LongMatch.md). The [measurement error threshold](LongMatch.md#what-if-the-instrument-has-a-small-error) includes the case of equality.
 * **Measurement error · Lean proof.** [How much error is too much?](HiddenEnergy.md) The first difference between two predictions sets the scale. In one example, two systems with opposite signs of energy agree exactly through order 25.
 * **Sampling · Lean proof.** For a fixed finite list, [two readings suffice at known accuracy](ThreeChoices.md). Choosing dates that work at every accuracy can require three.

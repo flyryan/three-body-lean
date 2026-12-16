@@ -9,7 +9,7 @@ Fix positive masses $`m_1,m_2,m_3`$, gravity $`G>0`$, and energy $`E`$. Use the 
 ```math
 I=\sum_i m_i|q_i|^2,\qquad
 T=\tfrac12\sum_i m_i|\dot q_i|^2,\qquad
-U=G\sum_{i<j}\frac{m_i m_j}{|q_i-q_j|},\qquad E=T-U.
+U=G\sum_{i < j}\frac{m_i m_j}{|q_i-q_j|},\qquad E=T-U.
 ```
 
 The comparison class is the set of collision-free Newtonian solutions whose positions remain collinear on an open interval around the observation time. Physical rotations and permutations of equal masses are allowed when comparing states. In one physical dimension, use line reflection in place of physical rotations. The result concerns a global fiber inside this class of solutions.
@@ -45,7 +45,7 @@ A_{ij}=\frac{G(m_i m_j)^{3/2}}{\sqrt{m_i+m_j}}.
 The vectors $`b_{ij}`$ lie in $`W`$. The three lines $`n_{ij}\cdot u=0`$ are distinct. The normalized potential and kinetic energy are
 
 ```math
-F(\theta)=\rho U=\sum_{i<j}\frac{A_{ij}}{|n_{ij}\cdot u(\theta)|},\qquad
+F(\theta)=\rho U=\sum_{i < j}\frac{A_{ij}}{|n_{ij}\cdot u(\theta)|},\qquad
 2T=\rho'^2+\rho^2\theta'^2.
 ```
 
@@ -89,7 +89,7 @@ The estimates show that $`f(s(t))=O(t^{N-1})`$. The key restriction is that a no
 
 The map $`u(\theta_1(0)+s)\mapsto u(\theta_2(0)+\epsilon s)`$ extends to an orthogonal transformation $`P`$ of $`W`$. Equality $`f=0`$ identifies the two signed trigonometric rational expressions on their common domain. To see this, clear denominators and apply the real analytic identity theorem to the trigonometric polynomial. Each term has a simple pole at each of the two antipodal unit directions on its collision line. The other two terms are regular there. A unit linear form on $`u(s)`$ has derivative of absolute value one at its zero. Thus the absolute value of each pole residue is the coefficient $`A_{ij}`$. It follows that $`P`$ permutes the collision lines and preserves their corresponding $`A_{ij}`$.
 
-Within the three possible pairs, any two share one mass. The function $`(m_i m_j)^{3/2}/\sqrt{m_i+m_j}`$ is strictly increasing in each mass separately, as is seen by logarithmic differentiation. Two pair coefficients therefore coincide exactly when their nonshared masses are equal. For three distinct masses the induced line permutation is the identity. With exactly two equal masses it is either the identity or the swap induced by exchanging those two labels. With all three equal masses every line permutation is induced by a label permutation. After composing with the corresponding mass-preserving label permutation, $`P`$ fixes all three distinct lines individually. An orthogonal map of a plane that fixes three distinct lines is $`+\operatorname{Id}`$ or $`-\operatorname{Id}`$. The latter reverses the physical line direction.
+Within the three possible pairs, any two share one mass. The function $`(m_i m_j)^{3/2}/\sqrt{m_i+m_j}`$ is strictly increasing in each mass separately, as is seen by logarithmic differentiation. Two pair coefficients therefore coincide exactly when their nonshared masses are equal. For three distinct masses the induced line permutation is the identity. With exactly two equal masses it is either the identity or the swap induced by exchanging those two labels. With all three equal masses every line permutation is induced by a label permutation. After composing with the corresponding mass-preserving label permutation, $`P`$ fixes all three distinct lines individually. An orthogonal map of a plane that fixes three distinct lines is $`+\mathop{\mathrm{Id}}\nolimits`$ or $`-\mathop{\mathrm{Id}}\nolimits`$. The latter reverses the physical line direction.
 
 At the observation time, $`P`$ relates the two normalized positions and their angular derivatives. Equality of $`I,I'`$ relates their scales and radial velocities. The initial states are therefore related by the claimed fixed physical symmetry and equal-mass relabeling. Uniqueness of the Newtonian equations carries this equality throughout the common collision-free interval.
 

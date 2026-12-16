@@ -43,7 +43,7 @@ Define the constants
  \begin{split}
   C_m&=\sum c_i/|b_i|=\sum_{i=1}^3\frac{m_jm_k}{W}
         \sqrt{\frac{m_jm_k}{(m_j+m_k)P_m}}\ \le 1 ,
-       \quad W=\sum_{i<j}m_i m_j,\quad P_m=W/\sum m_i,\\ V_p&=C_m\left(\frac{\mathrm B((d-p)/2,d/2)}
+       \quad W=\sum_{i < j}m_i m_j,\quad P_m=W/\sum m_i,\\ V_p&=C_m\left(\frac{\mathrm B((d-p)/2,d/2)}
                            {\mathrm B(d/2,d/2)}\right)^{1/p},\\ F(a)&=\sigma_{2d-1}\omega_{k-1}\,2^p(V_p+e_+ a)^p,\\ L(a)&=\sigma_{2d-1}\sigma_{k-1}\,2^q(V_p+e_+ a)^q/(p+3/2).
  \end{split}                                                     \tag{AT1}
 ```
@@ -55,9 +55,9 @@ Here $`\mathrm B`$ is the beta integral, $`e_+=\max(e,0)`$ and $`\mu_{jk}=|b_i|^
 **Theorem AT.** Almost surely the motion is complete in both directions. For $`H>0`$ and $`0<r\le a`$,
 
 ```math
- \Pr\{\min_{[0,H]} R<r\}
-  \ \le\ \Pr\{R(0)<r\}+ f H F(a)\,r^p,\qquad
- \Pr\{R(0)<r\}\le f L(a)\,r^{p+3/2}.                          \tag{AT2}
+ \Pr\{\min_{[0,H]} R < r\}
+  \ \le\ \Pr\{R(0) < r\}+ f H F(a)\,r^p,\qquad
+ \Pr\{R(0) < r\}\le f L(a)\,r^{p+3/2}.                          \tag{AT2}
 ```
 
 If $`e\ge0`$ and the starting radii are at most $`A`$, the same bound holds on the **entire future** with $`0<r<A`$ and $`H`$ replaced by
@@ -129,7 +129,7 @@ On the low part $`\dot D\ge 1/(2R)`$, so there is at most one minimum. If the mi
 ```math
   \int\frac{dt}{R^{3/2}}
      \le\int_m^a \frac{du}{\sqrt{u(u-m)}}
-     = 2\operatorname{arcosh}\sqrt{a/m}\le\log(4a/m).
+     = 2\mathop{\mathrm{arcosh}}\nolimits\sqrt{a/m}\le\log(4a/m).
 ```
 
 On the high part the cost is at most 4. Writing $`Z=\log^+(a/\min R)`$ on the block gives the deterministic bound $`4+2\log4+2Z`$. This proves (AT4) by using $`a=(H/4)^{2/3}`$ separately at every horizon on the **same** event of all-future clearance.

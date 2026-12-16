@@ -17,9 +17,11 @@ A failed observation leaves the question open. The theorem gives no deadline for
 Choose the escaping body A and call the pair B and C. Let $`r`$ be the distance between B and C and $`\rho`$ the distance from A to their center of mass. For a [maximal motion](Spatial.md) with time domain $`D`$, the [outcome](../ThreeBody/SpaceFlyoutHyperbolic.lean#L22) means that there exist $`T`$ and positive constants $`\ell,B_0,c_0`$ with
 
 ```math
-[T,\infty)\subseteq D,\qquad
+\begin{gathered}
+[T,\infty)\subseteq D,\\[5pt]
 \ell\le r(t)\le B_0,\qquad \rho(t)\ge c_0t
 \quad(t\ge T).
+\end{gathered}
 ```
 
 This definition only refers to positions and the time domain. It assumes no limiting velocity, limiting orbit, sign of total energy or lower bound on angular momentum.
@@ -52,30 +54,33 @@ We can prove that every observation after a known time succeeds without calculat
 Use masses $`a,b,c`$ for A, B and C. Write $`p=b+c`$, $`\kappa=Gp`$, $`g=Ga`$ and $`\Gamma=G(a+b+c)`$. Use the pair displacement and a scaled displacement of A from the pair’s center of mass,
 
 ```math
-X=q_C-q_B,\quad U=\dot X,\qquad
+\begin{gathered}
+X=q_C-q_B,\quad U=\dot X,\\[5pt]
 Y=p(q_A-q_B)-cX,\quad W=\dot Y.
+\end{gathered}
 ```
 
 Compute the following five numbers. In this section $`D_1`$ is a dot product and $`J_2`$ is the **square** of the pair’s specific angular momentum.
 
 ```math
-\begin{aligned}
-V&=Y\cdot Y,& D_1&=Y\cdot W,& J_2&=\lVert X\times U\rVert^2,\\[3pt]
-H&=4\kappa^2-\lVert X\rVert^2\lVert U\rVert^4,&
-K&=256\kappa^4\lVert X\rVert^2.
-\end{aligned}
+\begin{gathered}
+V=Y\cdot Y,\quad D_1=Y\cdot W,\\[5pt]
+J_2=\lVert X\times U\rVert^2,\\[5pt]
+H=4\kappa^2-\lVert X\rVert^2\lVert U\rVert^4,\\[5pt]
+K=256\kappa^4\lVert X\rVert^2.
+\end{gathered}
 ```
 
 The [test](../ThreeBody/SpaceFlyoutSix.lean#L23) requires **all six** strict inequalities.
 
 ```math
 \begin{aligned}
-0&<H,\\[3pt]
-0&<D_1,\\[3pt]
-4p^2K&<VH^2,\\[3pt]
+0& < H,\\[3pt]
+0& < D_1,\\[3pt]
+4p^2K& < VH^2,\\[3pt]
 256\Gamma^2p^6V&<9D_1^4,\\[3pt]
 1024g^4p^{12}K^3&<\kappa^2D_1^4V^2H^6,\\[3pt]
-36g^2p^6K^2&<J_2D_1^2VH^4.
+36g^2p^6K^2& < J_2D_1^2VH^4.
 \end{aligned}
 ```
 

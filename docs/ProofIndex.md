@@ -1,10 +1,14 @@
 # Which claims does Lean check?
 
-[Project](../README.md) · [Run the checks](Verification.md) · [Axiom audit](../Audit.lean) · [Other findings](../README.md#all-findings)
+[Project](../README.md) · [Run the checks](Verification.md) · [Complete audit by topic](#complete-axiom-audit) · [Axiom audit](../Audit.lean) · [Other findings](../README.md#all-findings)
 
 A **definition** spells out which motions or paths count. A **theorem** proves a claim about them. The first links in each section lead to the definitions, followed by the results. Each link opens the declaration itself. Its surrounding section supplies any shared variables and assumptions.
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
+
+Start with the [two right triangles](#the-two-right-triangles), [escape](#escape-and-the-remaining-pair), [near misses](#near-misses-collision-velocities-and-probability), [measurements](#long-term-motion-and-what-we-can-observe), [one collision](#how-much-a-single-collision-reveals) or [direct collapse](#1-direct-collapse).
+
+## The two right triangles
 
 The following calculations have separate axiom reports in addition to the library audit.
 
@@ -20,6 +24,8 @@ The following calculations have separate axiom reports in addition to the librar
 | Can we recover energy and the periodic separation in both right triangles? | [Four statements using the two completed calculations](../Readings.lean#L17) | [Reproduction](EnergyRecord.md#check-in-lean) |
 | Can we identify the three masses with only the total known? | [Two exact triangles and two neighborhoods](../Readings.lean#L41) with known gravity | [Assumptions](Weigh.md) and [reproduction](EnergyRecord.md#check-in-lean) |
 
+## Escape and the remaining pair
+
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
 [Searching from the launch](Detector.md) and the [estimates for every recognized orbit](PairEnergy.md) are included in the [library audit](AuditDetector.md). Run the [examples](Detector.md#what-the-kernel-checks) separately.
@@ -29,6 +35,8 @@ See the [two general tests](Escape.md) and their [library audit](AuditDeparture.
 The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md#two-measurements-without-naming-the-escaping-body) and [one optimal distance cutoff](Work.md) share [an audit](AuditWork.md). The kernel evaluates [three exact launches](../ThreeBody/SpaceFlyoutLiterals.lean#L63), one at each energy sign.
 
 [Periodic limits and the timing of close passes](Radial.md), [a collision threshold](Axis.md) and [limits on prediction from a velocity program](Names.md) share an [audit](AuditAxis.md).
+
+## Near misses, collision velocities and probability
 
 [Infinitely many near misses](NearMisses.md) and [the angle test for collision avoidance](Torque.md) share an [audit](AuditTorque.md).
 
@@ -56,6 +64,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [The 22 collision velocities](Precision.md) and [21 ties](../ThreeBody/WaveSevenResults.lean#L25) have [explicit locations with error bounds](../ThreeBody/WaveSevenResults.lean#L33). See [the rational reader](../ThreeBody/WaveSevenUse.lean#L24), [a reading that requires both candidates](../ThreeBody/SpatialNoiseResults.lean#L32) and [the sharp effect of velocity errors on the chance of collision](Risk.md). [Run these checks](../checks/moments/README.md).
 
+## Long-term motion and what we can observe
+
 [Which escaping systems keep colliding?](Recurrence.md) Start with [the symmetry test](../ThreeBody/SpaceFlyoutCoulombCheck.lean#L30) and [its physical equivalence](../ThreeBody/SpaceFlyoutCoulombInfinite.lean#L38). [The long-range argument](LongRange.md) explains why the symmetry is necessary. [The fixed-energy perturbation](../ThreeBody/SpatialKickRelease.lean#L63) preserves both momenta. [Browse the audit](AuditRecurrence.md).
 
 [Final motion from one scalar measurement](FinalMotion.md) compares [two independent definitions](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L41) and proves [their equivalence and uniqueness](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). [Nonnegative energy and repeated collisions](LateReturns.md) covers [a program that recognizes arbitrarily late collisions](../ThreeBody/SpaceFlyoutCoulombScreen.lean#L99). [Review the audit](AuditFinalMotion.md).
@@ -77,6 +87,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 [Recovering the masses and motion from the size graph](LateWeights.md) explains what one contact and repeated encounters tell us separately. [Audit](AuditLateWeights.md)
 
 [The whole orbit for any positive masses](OneGraph.md) covers a recurrent colliding pair during escape. In one example, any single future contact suffices. [Audit](AuditOneGraph.md)
+
+## How much a single collision reveals
 
 [One collision of unequal partners](AxialContact.md) explains when eight readings suffice and why the first seven can agree for two different motions. [Audit](AuditAxialContact.md)
 
@@ -116,6 +128,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Why three readings are necessary](ThreeNumbers.md). Check the [counterexamples for two odd orders](../ThreeBody/SpatialOddTestPair.lean#L67) and the [minimum against adaptive rules](../ThreeBody/SpatialSymmetryQueriesMinimum.lean#L64). For known masses see the [four motions that agree on six readings](../ThreeBody/SpatialParityDate.lean#L88) and [why a seventh coefficient can fail](../ThreeBody/SpatialParitySeventh.lean#L86). [Declaration list](AuditThreeNumbers.md).
 
+## The effect of the three masses on the required precision
+
 [The mass calculator](MassTest.md). Check [the real-root test](../ThreeBody/SpaceFlyoutCoulombImpactKnownArithmetic.lean#L83), [the four examples](../ThreeBody/SpaceFlyoutCoulombImpactKnownFour.lean#L61), [rational inputs](../ThreeBody/SpaceSturmOrder.lean#L54), [admissible ratios at a given first date](../ThreeBody/SpatialMassInputsExamples.lean#L51) and [the order-18 rectangle](../ThreeBody/SpatialMassInputsRectangle.lean#L64).
 
 [Three exceptional mass ratios](ThreeRatios.md). Check [the counts](../ThreeBody/SpaceRarityThree.lean#L49), [the sharp example](../ThreeBody/SpaceRaritySharp.lean#L63), [the realized masses](../ThreeBody/SpaceRarityActual.lean#L34), [the complete rule](../ThreeBody/SpaceRarityPhase.lean#L15) and [rational inputs](../ThreeBody/SpaceRarityPhase.lean#L25). [Declaration list](AuditThreeRatios.md).
@@ -137,6 +151,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 [Search over whole units](GridSearch.md). Check the [pivot](../ThreeBody/SpatialSplitSearchPivot.lean#L21), [binary search](../ThreeBody/SpatialSplitSearchBudget.lean#L39), [computed set](../ThreeBody/SpatialSplitSearchExact.lean#L35), [classification](../ThreeBody/SpatialSplitSearchClassify.lean#L22) and [bound of 34 tests](../ThreeBody/SpatialSplitSearchLimit.lean#L85). [Declaration list](AuditGridSearch.md).
 
 [Algebra of the cutoff](CriticalAlgebra.md). Check the [physical identification](../ThreeBody/SpaceRarityJoinContact.lean#L45), [Galois group](../ThreeBody/SpatialGaloisCandidate.lean#L15), [degree of the share](../ThreeBody/SpaceRarityPairDegree.lean#L49), [classification](../ThreeBody/SpaceRarityPairReports.lean#L41) and [combined theorem](../ThreeBody/SpatialCriticalThreshold.lean#L58).
+
+## Comparing launches and their outcomes
 
 [Six numbers at a collision](SixNumbers.md). Check [the reading schedules](../ThreeBody/SpatialWeighedPlans.lean#L58), [the lower bound against adaptive queries](../ThreeBody/SpatialWeighedMinimum.lean#L90), [all 24 alternatives](../ThreeBody/SpatialTwoDozenSharp.lean#L74), [the test for a noisy size reading](../ThreeBody/SpatialSampleReliable.lean#L59) and [the five sharp exponents](../ThreeBody/SpatialSampleFive.lean#L68). [Declaration list](AuditSixNumbers.md).
 

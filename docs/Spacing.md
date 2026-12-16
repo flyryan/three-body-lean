@@ -13,8 +13,10 @@ In [this family](Collisions.md#the-collision-sequence), A escapes while B and C 
 Count passes from zero. The unique velocity for contact on pass $`n`$ is $`k_n`$. These velocities decrease to the intended velocity $`k_{\ast}`$. The [two limits](../ThreeBody/SpatialSpacingLaws.lean#L29) use the **same** positive constant.
 
 ```math
-\lim_{n\to\infty}(n+1)^2(k_n-k_{\ast})=c,\qquad
+\begin{gathered}
+\lim_{n\to\infty}(n+1)^2(k_n-k_{\ast})=c,\\[5pt]
 \lim_{n\to\infty}(n+1)^3(k_n-k_{n+1})=2c.
+\end{gathered}
 ```
 
 For large pass numbers, doubling the number leaves about a quarter of the distance to the limit and an eighth of the space between adjacent collision velocities.

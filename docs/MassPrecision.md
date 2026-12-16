@@ -45,7 +45,7 @@ For rational $`q`$ the answer changes once, at [an irrational number](TwoSigns.m
 Fix any positive integer $`D`$. Find the last allowed fraction $`L=l/u`$ that needs 16 and the first $`R=r/v`$ that needs 18. The two satisfy the familiar Farey neighbor identities
 
 ```math
-\begin{aligned}ur-lv&=1,\quad u,v\le D<u+v,\\ R-L&=\frac{1}{uv}.\end{aligned}
+\begin{aligned}ur-lv&=1,\quad u,v\le D < u+v,\\ R-L&=\frac{1}{uv}.\end{aligned}
 ```
 
 To check there is no intervening fraction $`x/y`$, observe that $`xu-ly`$ and $`ry-xv`$ would be positive integers. Multiply the first by $`v`$ and the second by $`u`$ and add. The sum is $`y`$, so [the denominator would have to be at least](../ThreeBody/SpatialFareyGap.lean) $`u+v`$.

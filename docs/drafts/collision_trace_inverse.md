@@ -31,12 +31,12 @@ The result uses exact coefficients of a one-sided germ at the collision. The coe
 For completeness, use the Kustaanheimo–Stiefel map $`Q\colon\mathbb C^2\to\mathbb R^3`$
 
 ```math
- Q(u)=\bigl(2\operatorname{Re}(u_1\overline{u_2}),
-             2\operatorname{Im}(u_1\overline{u_2}),|u_1|^2-|u_2|^2\bigr),
+ Q(u)=\bigl(2\mathop{\mathrm{Re}}\nolimits(u_1\overline{u_2}),
+             2\mathop{\mathrm{Im}}\nolimits(u_1\overline{u_2}),|u_1|^2-|u_2|^2\bigr),
  \qquad \rho=|u|^2=|Q(u)|.
 ```
 
-With the real Euclidean inner product, $`DQ\,DQ^T=4\rho\operatorname{Id}_3`$ and $`\ker DQ=\mathbb R\,iu`$ for $`u\ne0`$. For $`x=Q(u)`$ the cotangent lifts of $`p=\mu\dot x`$ satisfy $`w=DQ^Tp`$ and $`w\cdot iu=0`$. They obey $`w\cdot du=p\cdot dx`$. Dividing the constraint by the simultaneous circle action gives the canonical noncollision variables. In these variables the analytic Hamiltonian and clock are
+With the real Euclidean inner product, $`DQ\,DQ^T=4\rho\mathop{\mathrm{Id}}\nolimits_3`$ and $`\ker DQ=\mathbb R\,iu`$ for $`u\ne0`$. For $`x=Q(u)`$ the cotangent lifts of $`p=\mu\dot x`$ satisfy $`w=DQ^Tp`$ and $`w\cdot iu=0`$. They obey $`w\cdot du=p\cdot dx`$. Dividing the constraint by the simultaneous circle action gives the canonical noncollision variables. In these variables the analytic Hamiltonian and clock are
 
 ```math
  K=\frac{|w|^2}{8\mu}-\kappa+\rho\left(\frac{|P|^2}{2\nu}+V(Q(u),y)-E\right),
@@ -157,7 +157,7 @@ Suppose $`y_c,v_c`$ are independent and $`0<|\chi|<1`$. Hold the masses, $`E,y_c
 
 ## Exact check
 
-A direct rational Taylor evaluation of the KS equations and reversion of the cubic clock were carried out for $`(m_1,m_2,m_3,G)=(1,2,4,2)`$, $`E=1/5`$, $`y_c=(3,0,4)`$, $`v_c=(1,2,0)`$, and $`u'_c=(1,1,1,0)`$ in real coordinates $`(\operatorname{Re}u_1,\operatorname{Im}u_1,\operatorname{Re}u_2,\operatorname{Im}u_2)`$. This gives $`a=3`$, $`n=(2,2,1)/3`$, $`\chi=2/3`$, and $`n\cdot(y_c\times v_c)=-2/3`$. In this check, one obtains the same nine values by composing the KS inertia with the reverted clock and by evaluating the coefficient formulas. The exact calculation is reproduced by `research/verify_collision_trace_coefficients.py`.
+A direct rational Taylor evaluation of the KS equations and reversion of the cubic clock were carried out for $`(m_1,m_2,m_3,G)=(1,2,4,2)`$, $`E=1/5`$, $`y_c=(3,0,4)`$, $`v_c=(1,2,0)`$, and $`u'_c=(1,1,1,0)`$ in real coordinates $`(\mathop{\mathrm{Re}}\nolimits u_1,\mathop{\mathrm{Im}}\nolimits u_1,\mathop{\mathrm{Re}}\nolimits u_2,\mathop{\mathrm{Im}}\nolimits u_2)`$. This gives $`a=3`$, $`n=(2,2,1)/3`$, $`\chi=2/3`$, and $`n\cdot(y_c\times v_c)=-2/3`$. In this check, one obtains the same nine values by composing the KS inertia with the reverted clock and by evaluating the coefficient formulas. The exact calculation is reproduced by `research/verify_collision_trace_coefficients.py`.
 
 | Coefficient | Exact value |
 | --- | --- |

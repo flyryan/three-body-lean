@@ -2,7 +2,7 @@
 
 [Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
 
-[The full theorem](OneGraph.md) covers arbitrary positive masses with an escaping body and a recurrent colliding pair. [The unit-mass launch](OneGraph.md#an-observation-window-you-can-predict) has an identifying collision in every eight-unit window starting at time one or later.
+[The full theorem](OneGraph.md) covers arbitrary positive masses with one body escaping at least linearly and a bounded pair colliding at arbitrarily late times. [The unit-mass launch](OneGraph.md#an-observation-window-you-can-predict) has an identifying collision in every eight-unit window starting at time one or later.
 
 ## The direction at collision and the cubic term of the tidal potential
 
@@ -74,7 +74,7 @@
 * [`Space.Tidal.LongRange.Impact.excess_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSixLimits.lean#L41)
 * [`Space.Tidal.LongRange.Impact.Sight.six`](../ThreeBody/SpaceFlyoutCoulombImpactSixLimits.lean#L48)
 
-## Full reconstruction for arbitrary partners from eight local measurements
+## Reconstructing the orbit from eight readings at each of arbitrarily late collisions
 
 * [`Space.Tidal.LongRange.Impact.Augmented.transport`](../ThreeBody/SpaceFlyoutCoulombImpactEight.lean#L52)
 * [`Space.Tidal.LongRange.Impact.Augmented.seven`](../ThreeBody/SpaceFlyoutCoulombImpactEight.lean#L58)

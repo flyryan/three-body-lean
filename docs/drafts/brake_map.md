@@ -30,7 +30,7 @@ For terminal placement $`Q`$ and duration $`T>0`$ let
 There is no initial constraint. All collision endpoints are permitted. An isometry $`O`$ with $`O^tQ`$ positive semidefinite gives the trial $`Q+(T-t)^{2/3}O`$. Each gap is at least $`(T-t)^{2/3}|b_a|`$. Thus
 
 ```math
-        0<B(T,Q)\le C T^{1/3},\qquad
+        0 < B(T,Q)\le C T^{1/3},\qquad
         C=\tfrac23\|O\|_F^2+3\sum_a c_a/|b_a| .
  \tag{D1}
 ```
@@ -40,7 +40,7 @@ The direct method applies because one endpoint is fixed. Marchal's theorem exclu
 For such a brake solution define
 
 ```math
- \mathcal Q_X(Z)=\int_0^T(\|\dot Z\|_F^2-\operatorname{tr}(Z L Z^t))\,dt
+ \mathcal Q_X(Z)=\int_0^T(\|\dot Z\|_F^2-\mathop{\mathrm{tr}}\nolimits(Z L Z^t))\,dt
  \quad\text{on } H^1,\qquad Z(T)=0 .
 ```
 
@@ -53,14 +53,14 @@ For every brake solution with this positivity, including any collinear one passi
  \tag{D2}
 ```
 
-Indeed the tangent inequality for $`U`$ in squared distances gives the first bound after polarization, since the mixed term vanishes by Newton's equation and zero initial velocity. Pass from the indicated dense tests using $`\int\operatorname{tr}(XLX^t)=\int U`$. Equality forces the same Gram path by strict convexity in all squared lengths. The initial configurations are then congruent and both have zero velocity, so the whole paths agree up to one constant orthogonal alignment. In particular all minimizers are congruent, even at a singular terminal point. For $`Q=0`$ the equilateral homothetic drop of the prescribed duration is a minimizer by (D2), hence is the only possibility up to congruence.
+Indeed the tangent inequality for $`U`$ in squared distances gives the first bound after polarization, since the mixed term vanishes by Newton's equation and zero initial velocity. Pass from the indicated dense tests using $`\int\mathop{\mathrm{tr}}\nolimits(XLX^t)=\int U`$. Equality forces the same Gram path by strict convexity in all squared lengths. The initial configurations are then congruent and both have zero velocity, so the whole paths agree up to one constant orthogonal alignment. In particular all minimizers are congruent, even at a singular terminal point. For $`Q=0`$ the equilateral homothetic drop of the prescribed duration is a minimizer by (D2), hence is the only possibility up to congruence.
 
 ## The clock and the energy are interchangeable
 
 Denote the initial potential of the minimizer by $`u(T,Q)`$. Its energy is $`-u(T,Q)`$ and $`K+U=u(T,Q)+2K`$. At any different duration $`S>0`$,
 
 ```math
-               B(S,Q)<B(T,Q)+(S-T)u(T,Q).
+               B(S,Q) < B(T,Q)+(S-T)u(T,Q).
  \tag{D3}
 ```
 
@@ -74,7 +74,7 @@ The maximum has the interpretation
 
 ```math
    \max_{T>0}\{B(T,Q)-hT\}
-       =\operatorname{dist}_{\rm JM}(\{U=h\},Q)
+       =\mathop{\mathrm{dist}}\nolimits_{\rm JM}(\{U=h\},Q)
  \tag{D4}
 ```
 
@@ -140,7 +140,7 @@ The matrix computation (`brake_map.py`) takes the initial Gram matrix of the ord
  \ell_i\in\{(1,0)^t,(0,1)^t,(1,-1)^t\}.
 ```
 
-Here $`w_i`$ are reciprocal lengths. If the initial Gram matrix has entries $`(x,y,z)`$, put $`H=\operatorname{diag}(x,z-y^2/x)`$ and start $`F`$ at the upper triangular matrix with diagonal one and upper entry $`y/x`$. This fixed left multiplication leaves the determinant unchanged. The evolving Gram matrix is $`F^t H F`$ and
+Here $`w_i`$ are reciprocal lengths. If the initial Gram matrix has entries $`(x,y,z)`$, put $`H=\mathop{\mathrm{diag}}\nolimits(x,z-y^2/x)`$ and start $`F`$ at the upper triangular matrix with diagonal one and upper entry $`y/x`$. This fixed left multiplication leaves the determinant unchanged. The evolving Gram matrix is $`F^t H F`$ and
 
 ```math
       \dot w_i=-w_i^3(F\ell_i)^t H(\dot F\ell_i).

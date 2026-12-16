@@ -255,7 +255,7 @@ The finite section transports preserve the invariant collinear subset and act to
 Opposite winding alone would give intersections. To iterate the construction with two-dimensional disks we need transverse intersections. The distortion of the central passage can be bounded explicitly. Along the Euler homothety with the time origin at maximum radius,
 
 ```math
-          r=\frac{U_*}{|h|}\operatorname{sech}^2(2\gamma\tau),
+          r=\frac{U_*}{|h|}\mathop{\mathrm{sech}}\nolimits^2(2\gamma\tau),
           \qquad v=-4\gamma\tanh(2\gamma\tau) .
 ```
 
@@ -263,7 +263,7 @@ In the linear normal variation put $`g_0=r^{1/4}\alpha`$. The exact scalar equat
 
 ```math
        g_0''+Q^2g_0=0,\qquad
-       Q^2=\omega^2+3\gamma^2\operatorname{sech}^2(2\gamma\tau).
+       Q^2=\omega^2+3\gamma^2\mathop{\mathrm{sech}}\nolimits^2(2\gamma\tau).
  \tag{P12}
 ```
 
@@ -273,7 +273,7 @@ Put $`H_0=M_+^{-1}M_-`$. Up to free rotations and scalar factors, this is precis
 
 ```math
           \det H_0>0,\qquad
-          \operatorname{cond}_2(H_0)\le1+3\gamma^2/\omega^2 .
+          \mathop{\mathrm{cond}}\nolimits_2(H_0)\le1+3\gamma^2/\omega^2 .
  \tag{P13}
 ```
 

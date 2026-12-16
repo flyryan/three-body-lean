@@ -4,13 +4,6 @@
 
 **Research draft.** The full argument has not been verified in Lean.
 
-<details>
-<summary>Definitions and results used below</summary>
-
-* [S · Isolating possible launches](launch_atlas.md)
-
-</details>
-
 An incoming orbit can pass through line-ups, or even regularized binary encounters, before its last noncollinear segment. This section gives an explicit test that excludes all such histories at once. It also gives a uniform way of finding the last segment when the test at the starting point is inconclusive.
 
 ## The cost of changing shape
@@ -63,7 +56,7 @@ For masses $`(3,4,5)`$, $`G=1`$, positions $`(1,3),(-2,-1),(1,-1)`$, $`a=1/4`$, 
 For fixed positive masses and $`G`$, choose $`\delta>0`$ so small that
 
 ```math
- \kappa+\delta<L,\qquad
+ \kappa+\delta < L,\qquad
  \sqrt{\kappa+\delta}-\sqrt{\kappa}
      < \frac a4\sqrt{L-\kappa-\delta}.
  \tag{S3}

@@ -14,7 +14,7 @@ For a shorter example, [check the 36–77–85 triangle](RightTriangle.md#reprod
 
 | Question | Declaration or source |
 |---|---|
-| Where are the three masses, signs and initial velocities fixed? | [`Planar.Newtonian` and its acceleration law](../ThreeBody/SpacePlanarLaw.lean#L17), [`Planar.start`](../ThreeBody/SpacePlanarFrame.lean#L83) |
+| Where are the three masses, signs and initial velocities fixed? | [`Planar.Newtonian`](../ThreeBody/SpacePlanarLaw.lean#L33) and its [acceleration law](../ThreeBody/SpacePlanarLaw.lean#L20), [`Planar.start`](../ThreeBody/SpacePlanarFrame.lean#L83) |
 | How do the steps cover a continuous motion? | [`Paid.response`](../ThreeBody/SpaceNewtonRadixResponse.lean) and [`Ledger.flight`](../ThreeBody/SpaceNewtonRadixOrbit.lean) |
 | Where does the calculation from time 0 to 72 enter the proof? | [`Radix.checked`](../BurrauKernel.lean#L97) joins the 82 blocks. [`Radix.exact`](../BurrauKernel.lean#L112) gives clearance and the exit conditions. |
 | What rules out a collision after time 72? | [Energy and angular momentum](../ThreeBody/SpatialBurrauSpin.lean) keep the pair apart. [Continuation](../ThreeBody/SpatialBurrauForever.lean) extends the estimates to all future times. |

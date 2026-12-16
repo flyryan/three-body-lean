@@ -6,7 +6,7 @@ Imagine watching a triangle of three moving stars. You see a graph of the length
 
 **If the sides ever differ in length, the graphs determine the whole motion up to a single change of reference frame.** This includes a fixed rotation or reflection, a shift of origin and a common constant velocity. One choice must work for every time and all three bodies, through every two-body collision.
 
-If the triangle stays equilateral, the graphs can hide the direction of rotation. In that case there are two possibilities. [An exact criterion](#when-are-there-two-motions) tells whether the second one is genuinely different.
+If the triangle stays equilateral, the graphs can hide the direction of rotation. In that case there can be two distinct motions. [An exact criterion](#when-are-there-two-motions) tells whether the second one is genuinely different.
 
 ## What has to be known?
 

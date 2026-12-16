@@ -46,7 +46,7 @@ a^2=28J_8/\Lambda.
 There are at most two choices for $`a`$. Fix one. Write $`R`$ for the distance to the third body at contact, $`M`$ for total mass and $`m`$ for that body's mass. The two unknowns we need are
 
 ```math
-\begin{aligned}g&=GM/R^3,\quad h=Gm/R^3,\\ &\qquad 0<h<g.\end{aligned}
+\begin{aligned}g&=GM/R^3,\quad h=Gm/R^3,\\ &\qquad 0 < h < g.\end{aligned}
 ```
 
 **Why these two?** Once we have $`a,g,h`$, we can [compute both conserved quantities](../ThreeBody/SpatialTurningList.lean#L97) and the ratio of the pair's mass to the third body's mass. With those fixed, [order 16 gives at most one orbit](../ThreeBody/SpatialTurningLabel.lean#L86). So it is enough to count the possible triples $`(a,g,h)`$.

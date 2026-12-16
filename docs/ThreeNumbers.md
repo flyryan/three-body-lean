@@ -39,8 +39,8 @@ The construction uses a disk of [collision data](CollisionData.md). Every point 
 Here are details for checking the construction. In the [disk](../ThreeBody/SpatialOddTestDisk.lean#L53), a complex number $`\zeta`$ with $`|\zeta|\le1`$ sets
 
 ```math
-p=\frac{\operatorname{Re}\zeta}{8},\qquad
-z=\frac{\operatorname{Im}\zeta}{8},\qquad
+p=\frac{\mathop{\mathrm{Re}}\nolimits\zeta}{8},\qquad
+z=\frac{\mathop{\mathrm{Im}}\nolimits\zeta}{8},\qquad
 w=\frac{1-|\zeta|^2}{16}.
 ```
 

@@ -2,7 +2,7 @@
 
 [Launch test and examples](Recurrence.md) · [Lean declarations](AuditRecurrence.md) · [Earlier work](#what-lévy-suggested)
 
-One body, A, escapes. The other two, B and C, stay a bounded distance apart. If B and C collide at arbitrarily late times, [Lean proves that the launch must have an exact symmetry](../ThreeBody/SpaceFlyoutCoulombInitial.lean#L56). The converse holds too. The [launch test](Recurrence.md#what-to-look-for) needs just relative positions, velocities and the two inner masses.
+One body, A, escapes at least linearly in time. The other two, B and C, stay a bounded distance apart. If B and C collide at arbitrarily late times, [Lean proves that the launch must have an exact symmetry](../ThreeBody/SpaceFlyoutCoulombInitial.lean#L56). The converse holds too. The [launch test](Recurrence.md#what-to-look-for) needs just relative positions, velocities and the two inner masses.
 
 The hard direction is necessity. The escaping body exerts a small torque on the pair. Even when that torque nearly cancels, it can leave enough angular momentum to keep the bodies apart on every late pass. The proof computes how much is left and then handles the cases where all three leading distance estimates vanish.
 
@@ -92,7 +92,7 @@ Arbitrarily late collisions require a zero limiting angular momentum and zero in
 
 ## What Lévy suggested
 
-In [chapter II of his 1943 thesis](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=35), Jacques Lévy studies close approaches at positive total energy. In [`18, printed page 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) he lists rectilinear motion, planar isosceles motion with an axis of symmetry, and isosceles motion with a plane of symmetry. He adds *et peut-être uniquement*, “and perhaps only”, about infinitely many collisions in this discussion. The last two arrangements appear together in the plane branch of the [launch test](Recurrence.md#what-to-look-for).
+In [chapter II of his 1943 thesis](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=35), Jacques Lévy studies close approaches at positive total energy. In [§18, printed page 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) he lists rectilinear motion, planar isosceles motion with an axis of symmetry, and isosceles motion with a plane of symmetry. He adds *et peut-être uniquement*, “and perhaps only”, about infinitely many collisions in this discussion. The last two arrangements appear together in the plane branch of the [launch test](Recurrence.md#what-to-look-for).
 
 The theorem here proves that these symmetries exhaust the possibilities **when a body escapes at least linearly and the remaining pair stays bounded**, with no restriction on the sign of the total energy. It does not classify all recurrent collisions in permanently bound systems. Lévy himself discusses [other settings for repeated collisions](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=34).
 

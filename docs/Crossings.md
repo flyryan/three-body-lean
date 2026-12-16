@@ -62,10 +62,10 @@ The closest visit and the longest visit occur at different times. Visit 20 lasts
 For the long run, every crossing is within $`10^{-34}`$ of its proposed time. The [time calculation](../ThreeBody/SpatialTimingShare.lean#L34) includes the possible error at all 54 ends. Writing $`D`$ for the time spent close, it gives
 
 ```math
-\begin{aligned}
-|D - 5.2359228802024249609678767298230571| &< 54 \times 10^{-34},\\[3pt]
-10.68555 &< 100D/49 < 10.68556 .
-\end{aligned}
+\begin{gathered}
+|D - 5.2359228802024249609678767298230571| < 54 \times 10^{-34},\\[3pt]
+10.68555 < 100D/49 < 10.68556 .
+\end{gathered}
 ```
 
 The long calculation also gives the [earlier crossing counts](../ThreeBody/SpatialTimingResult.lean#L31), the durations through times 12 and 24, and the two totals by pair. A separate [shorter run](../ThreeBody/SpatialTimingSeven.lean#L31) checks just the first 14 crossings with time intervals of radius $`10^{-19}`$.

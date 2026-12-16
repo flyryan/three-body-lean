@@ -53,8 +53,10 @@ These are [all the possibilities](../ThreeBody/RadialFormula.lean#L67). The sign
 This comparison also applies to a [wider class of motions](StartingData.md#which-motions-count). The starting triangle may have unequal sides. Let $`D=-I'/2`$ in forward physical time. Given any negative lower bound $`-H`$ on the centered energy, put
 
 ```math
-\kappa = G\sqrt{\frac{(m_1m_2+m_1m_3+m_2m_3)^3}{m_1+m_2+m_3}},
-\quad \lambda=\sqrt{2H},\quad a=\frac{\kappa}{\lambda^2}.
+\begin{gathered}
+\kappa = G\sqrt{\frac{(m_1m_2+m_1m_3+m_2m_3)^3}{m_1+m_2+m_3}},\\[5pt]
+\lambda=\sqrt{2H},\quad a=\frac{\kappa}{\lambda^2}.
+\end{gathered}
 ```
 
 If all three bodies meet at time $`T`$, then the [velocity bound](../ThreeBody/PhysicalClock.lean#L44) is
@@ -88,7 +90,7 @@ If the initial bound is sharp, the proposed arrival time stays constant. At the 
 
 Run the direct motion backward from the collision. In mass-orthonormal coordinates write its two columns as $`X`$, so $`I=\|X\|^2`$, $`D=\langle X,X'\rangle`$ and $`K=\|X'\|^2`$. The symmetric velocity matrix $`A`$ satisfies $`X'=XA`$, $`A'=-A^2-F`$, where $`F`$ is the gravitational force matrix. For any symmetric matrix $`B`$, write $`B[Y]=\langle YB,Y\rangle`$.
 
-Choose any fixed pair of columns $`Y`$ representing an equilateral triangle. Write $`J=\|Y\|^2`$. The [comparison quantity](../ThreeBody/ShapeDrift.lean#L15) is $`B_0=JD-I A[Y]`$. Its derivative satisfies
+Choose any fixed pair of columns $`Y`$ representing an equilateral triangle. Write $`J=\|Y\|^2`$. The [comparison quantity](../ThreeBody/ShapeDrift.lean#L16) is $`B_0=JD-I A[Y]`$. Its derivative satisfies
 
 ```math
 I B_0'=J(IK-D^2)+\|IYA-DY\|^2+I\big(I F[Y]-J U\big).
@@ -105,7 +107,7 @@ To see that the allowed launches actually exist, the [fixed-time theorem](Direct
 Every nonequilateral triangle has a [strictly bounded minimum direct energy](../ThreeBody/StrictSize.lean#L88),
 
 ```math
--U<E_{\min}<-\kappa/R.
+-U < E_{\min}<-\kappa/R.
 ```
 
 Equality on the left would require relative rest. Equality on the right would require contact with the equilateral comparison at its largest radius. [Contact forces equilateral initial positions](../ThreeBody/StrictSize.lean#L20). This also excludes both endpoints of the [forbidden time interval](../ThreeBody/StrictSize.lean#L37) for a nonequilateral start.

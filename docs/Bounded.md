@@ -54,15 +54,19 @@ For $`k\ge2/3`$, A’s distance from the pair’s midpoint is at least $`24+0.9k
 Let $`r=BC`$ and let $`R`$ be A’s distance from the center of mass of B and C. Write $`u=\dot R`$. For masses $`a,b,c`$ define
 
 ```math
-M=a+b+c,\qquad \mu=\frac{a(b+c)}{M},\qquad
+\begin{gathered}
+M=a+b+c,\qquad \mu=\frac{a(b+c)}{M},\\[5pt]
 \Gamma=GM,\qquad W=G(ab+bc+ca).
+\end{gathered}
 ```
 
 The [observation test](../ThreeBody/SpaceFlyoutReadingAny.lean#L23) is
 
 ```math
-2r<R,\qquad u>0,\qquad u^2R>4\Gamma,\qquad
+\begin{gathered}
+2r < R,\qquad u>0,\qquad u^2R>4\Gamma,\\[5pt]
 (\mu u^2-2E)R>4W.
+\end{gathered}
 ```
 
 The last comparison leaves enough energy in the outward motion to prevent the other two bodies from separating indefinitely. To see why it is separate from the speed comparison, imagine launching A very fast while also launching B and C away from each other.

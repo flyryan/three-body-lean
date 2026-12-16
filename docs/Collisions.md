@@ -71,7 +71,7 @@ The infimum is the greatest lower bound on all future separations. The bodies ne
 As the launch approaches the limiting velocity, [the bounds narrow to an exact quadratic law](Sensitivity.md). There are two further estimates.
 
 * For the [distance at a specified pass](../ThreeBody/SpatialTuneClosest.lean#L27), use the same bounds with $`d=|k-k_n|`$.
-* For the [limit of the successive closest distances](../ThreeBody/SpatialTuneCatalog.lean#L44), use $`d=|k-k_{\ast}|`$ and replace 0.246 and 0.254 by 0.2468 and 0.2532. This explains how one collision can occur even when the late passes have a positive lower bound.
+* For the [limit of the successive closest distances](../ThreeBody/SpatialTuneCatalog.lean#L45), use $`d=|k-k_{\ast}|`$ and replace 0.246 and 0.254 by 0.2468 and 0.2532. This explains how one collision can occur even when the late passes have a positive lower bound.
 
 For the rational example we only need the [checked interval](../ThreeBody/SpaceFlyoutKickBounds.lean#L66) for $`k_{\ast}`$. The entire example interval lies below it. The nearest member is therefore $`k_{\ast}`$ itself, and [simple inequalities](../ThreeBody/SpatialTuneNarrow.lean#L39) put $`d`$ between $`9.9\times10^{-10}`$ and $`1.9\times10^{-9}`$.
 

@@ -23,9 +23,11 @@ Use Newtonian gravity with $`G=1`$. The triangle has a right angle at C. The len
 [The motion](../ThreeBody/SpaceFlyoutBridge.lean#L54) is unique, follows Newton’s equations for all real times and keeps all three distances at least $`1/1000`$. Put $`r=\lVert q_C-q_B\rVert`$ and let $`\rho`$ measure the distance from A to the center of mass of B and C. Whenever $`|t|\ge67`$,
 
 ```math
-\frac1{324}<r(t)<14,\qquad
+\begin{gathered}
+\frac1{324} < r(t)<14,\\[5pt]
 \rho(t)=\left\lVert q_A(t)-\frac{77 q_B(t)+85 q_C(t)}{162}\right\rVert
 \ge57+4(|t|-67).
+\end{gathered}
 ```
 
 These bounds prove that A eventually leaves every bounded neighborhood of the other two. The pair’s separation stays bounded for all time.

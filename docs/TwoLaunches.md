@@ -5,9 +5,10 @@
 Fix positive masses, gravity $`G`$, a noncollinear triangle and its center velocity. Prescribe a negative energy $`-H`$ relative to the center. A direct launch ends at triple collision with no earlier alignment. Write $`I_0`$ for the initial moment of inertia about the center of mass, $`R=\sqrt{I_0}`$ and
 
 ```math
-\kappa=G\sqrt{\frac{(m_1m_2+m_1m_3+m_2m_3)^3}{m_1+m_2+m_3}},
-\qquad x=\frac{HR}{\kappa},\qquad
-P=\frac{\pi\kappa}{\sqrt2\,H^{3/2}}.
+\begin{gathered}
+\kappa=G\sqrt{\frac{(m_1m_2+m_1m_3+m_2m_3)^3}{m_1+m_2+m_3}},\\[5pt]
+x=\frac{HR}{\kappa},\qquad P=\frac{\pi\kappa}{\sqrt2\,H^{3/2}}.
+\end{gathered}
 ```
 
 Let $`\theta_*`$ be the unique solution of $`3\sin\theta_*=\theta_*`$ in $`(0,\pi)`$ and $`x_*=(1-\cos\theta_*)/2`$. [Lean proves](../ThreeBody/ShortAngle.lean#L50) existence, uniqueness and $`0.82<x_*<1`$.
@@ -25,8 +26,10 @@ For the proof run time backward from the collision. Use mass-orthonormal coordin
 Put $`\lambda=\sqrt{2H}`$ and $`a=\kappa/\lambda^2`$. The [reference motion](../ThreeBody/KeplerArc.lean) has radius $`r`$, time $`t`$ and radial velocity $`v`$ given by
 
 ```math
-r=a(1-\cos u),\qquad t=\frac a\lambda(u-\sin u),\qquad
-v=\frac{\lambda\sin u}{1-\cos u},\qquad 0<u<2\pi.
+\begin{gathered}
+r=a(1-\cos u),\qquad t=\frac a\lambda(u-\sin u),\\[5pt]
+v=\frac{\lambda\sin u}{1-\cos u},\qquad 0 < u<2\pi.
+\end{gathered}
 ```
 
 Its energy is $`-H`$ and it returns to zero at time $`P`$. For any total collision of energy $`e\ge-H`$ consider
@@ -76,9 +79,10 @@ For the direct trip of length $`T`$, write $`e=E(T)`$ and $`W(T)=2D(T)-3eT`$. Th
 Choose $`0<c<1`$ and $`h`$ with $`1+h\ge c`$. Multiply the positions by $`q(t)^2`$ and [change the clock](../ThreeBody/ActionClock.lean#L77) according to
 
 ```math
-q(t)=1+h(1-t/T),\qquad
-\sigma(t)=\int_0^t q(w)^3\,dw,\qquad
+\begin{gathered}
+q(t)=1+h(1-t/T),\qquad \sigma(t)=\int_0^t q(w)^3\,dw,\\[5pt]
 S=\sigma(T)=T+Th(3/2+h+h^2/4).
+\end{gathered}
 ```
 
 The transformed path has the same endpoints. The action density per unit of original time is $`2(qD)'-3eq+2(q')^2 I/q`$. Convexity of $`I(t)-et^2`$ gives the [upper bound](../ThreeBody/TrialBounds.lean#L17) $`I(t)\le m(t)=I_0t/T+et(t-T)`$. The result is the [finite comparison](../ThreeBody/TrialValue.lean#L106)
@@ -91,8 +95,10 @@ W(S)-W(T)+e(S-T)
 **Why the comparison applies.** Let $`A`$ be the symmetric velocity matrix of the actual flight of length $`S`$, and $`D_S`$ its dilation. Write $`A[X]=\langle XA,X\rangle`$. The proof [differentiates](../ThreeBody/TrialComparison.lean#L60)
 
 ```math
-4qD-6e\int_0^t q(w)\,dw+\frac{4(q')^2}{c}\int_0^t m(w)\,dw
--3D_S(\sigma)+6E(S)\sigma-q^4 A(\sigma)[X].
+\begin{split}
+&4qD-6e\int_0^t q(w)\,dw+\frac{4(q')^2}{c}\int_0^t m(w)\,dw\\[5pt]
+&\quad-3D_S(\sigma)+6E(S)\sigma-q^4 A(\sigma)[X].
+\end{split}
 ```
 
 Its derivative is nonnegative by the tangent inequality for the potential as a function of squared distances, the square $`\|q^4 XA-qX'-2q'X\|^2/q`$ and $`I/q\le m/c`$. The bound $`A(\sigma)\preceq \mathrm{Id}/\sigma`$, the estimate $`\sigma\ge c^3t`$ and $`I(t)/t\to0`$ [control the initial end](../ThreeBody/TrialValue.lean#L58). At $`T`$ the quadratic form is $`D_S(S)`$. Substitution gives the displayed comparison.

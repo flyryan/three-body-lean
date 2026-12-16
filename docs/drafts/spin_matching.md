@@ -34,7 +34,7 @@ Use centered, mass-orthonormal planar coordinates $`X`$ and $`r=|X|`$. Fix $`G>0
                                                                \tag{AU1}
 ```
 
-After rescaling lengths by $`j^2`$ and physical times by $`|j|^3`$ about that minimum, the passage converges on every fixed compact interval to the rotating parabolic homographic motion with spin $`\operatorname{sgn} j`$. In the limit the central turn accounts for a full signed revolution.
+After rescaling lengths by $`j^2`$ and physical times by $`|j|^3`$ about that minimum, the passage converges on every fixed compact interval to the rotating parabolic homographic motion with spin $`\mathop{\mathrm{sgn}}\nolimits j`$. In the limit the central turn accounts for a full signed revolution.
 
 Here $`V`$ is the potential at unit size. The clock can be based at the original initial time. For the rescaled limit take each sign separately. The approximating initial positions and velocities tend to the prescribed incoming state. For a regular incoming launch at fixed placement one can keep the **initial positions exactly fixed**. This includes every direct launch from a noncollinear triangle at $`h\ge0`$ and every direct launch with a simple duration root at negative energy. For a collinear incoming motion the corresponding regularity test is a nonzero differential of its one longitudinal matching equation on the collinear velocity circle at fixed energy. This includes the Euler homothety away from a starting rest point.
 
@@ -47,7 +47,7 @@ There is also a quantitative version. For an equilateral limit put $`d=2`$ and t
 ```math
   \begin{aligned}
        |\det D_\xi p_j(\xi)| &\sim C_\pm(\xi)|j|^\nu,\qquad
-                                      0<C_\pm(\xi)<\infty,\\ \text{equilateral:}\quad
+                                      0 < C_\pm(\xi)<\infty,\\ \text{equilateral:}\quad
          \nu&=\sqrt{1+8\lambda_1/\kappa}+\sqrt{1+8\lambda_2/\kappa},\\ \text{Euler:}\quad
          \nu&=\sqrt{9+16\lambda/U_*}.
   \end{aligned}                                                 \tag{AU2}
@@ -80,12 +80,12 @@ The shape metric is $`|dz|^2/D^2`$. With primes in $`\tau`$ the equations are
 ```math
  \begin{split}
     r'&=rv,\qquad b'=-vb/2,\qquad
-    \alpha'=b-\operatorname{Im}(\bar z w)/D,\\ v'&=(b^2+|w|^2/D^2)/2+hr,\qquad
+    \alpha'=b-\mathop{\mathrm{Im}}\nolimits(\bar z w)/D,\\ v'&=(b^2+|w|^2/D^2)/2+hr,\qquad
              v^2+b^2+|w|^2/D^2=2V(z)+2hr,\\ w'&=2\bar z w^2/D+D^2\nabla_z V-(v/2+2i b)w .
  \end{split} \tag{AU4}
 ```
 
-The real gradient is identified with a complex vector. For instance substitute the unit vector in the kinetic energy. The angular part splits into $`|\dot z|^2/D^2`$ and $`(\dot\alpha+\operatorname{Im}(\bar z\dot z)/D)^2`$. Removing the cyclic momentum gives the curvature term from $`d(\operatorname{Im}(\bar z\,dz)/D)=2\,dx\wedge dy/D^2`$ for $`z=x+iy`$. Conformal acceleration gives the $`2\bar z w^2/D`$ term. This also follows by differentiating the ratio of the two complex coordinates. In particular $`z=w=0`$ is invariant at any spin.
+The real gradient is identified with a complex vector. For instance substitute the unit vector in the kinetic energy. The angular part splits into $`|\dot z|^2/D^2`$ and $`(\dot\alpha+\mathop{\mathrm{Im}}\nolimits(\bar z\dot z)/D)^2`$. Removing the cyclic momentum gives the curvature term from $`d(\mathop{\mathrm{Im}}\nolimits(\bar z\,dz)/D)=2\,dx\wedge dy/D^2`$ for $`z=x+iy`$. Conformal acceleration gives the $`2\bar z w^2/D`$ term. This also follows by differentiating the ratio of the two complex coordinates. In particular $`z=w=0`$ is invariant at any spin.
 
 Use a small radius $`r_-`$ on the incoming arc and $`r_+`$ on the outgoing arc. Fix a small $`c_0>0`$, and for $`j\ne0`$ set $`r_c=j^2/c_0^2`$. There are three parts between those sections.
 
@@ -120,7 +120,7 @@ At an equilateral shape this is precisely the transverse parabolic calculation i
 Here is the check at Euler. Put $`\eta=\lambda/U_*-1>0`$, $`a=3+2\eta`$, $`b_0=-\eta`$, $`\Delta=a-b_0`$. Translate the anomaly to $`t=\theta+\pi\in(0,2\pi)`$, with the radial minimum at $`\pi`$. In the rotating frame, reversing the second shape axis to use the sign convention of Hu and Wu, the linear equation is
 
 ```math
-       Y''+2JY'=\frac{\operatorname{diag}(a,b_0)}{q}Y,\qquad
+       Y''+2JY'=\frac{\mathop{\mathrm{diag}}\nolimits(a,b_0)}{q}Y,\qquad
        q=1-\cos t,\qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}. \tag{AU6}
 ```
 
@@ -140,7 +140,7 @@ Take $`u''=a u/q`$ with $`u\sim t^p`$ at zero, $`p=(1+\sqrt{1+8a})/2=2\gamma`$. 
  \end{pmatrix}\binom{u}{u'} .                                    \tag{AU7}
 ```
 
-Direct differentiation, replacing $`u''`$ by $`au/q`$, gives (AU6). Its first component starts with $`(\Delta+p)(\Delta+3p+3)t^p`$, the other is $`O(t^{p+1})`$. Thus this spans the fast incoming line. The reflected solution $`\bar Y(t)=\operatorname{diag}(1,-1)Y(2\pi-t)`$ spans the fast decaying line at the other end. All three decaying modes there are annihilated by pairing with $`\bar Y`$. Indeed their components and their derivatives with respect to log radius stay bounded, while the fast column is $`O((2\pi-t)^p)`$ with derivative of order $`p-1`$. The derivative conversion costs at most a factor $`C/(2\pi-t)`$. At the middle (AU7) gives
+Direct differentiation, replacing $`u''`$ by $`au/q`$, gives (AU6). Its first component starts with $`(\Delta+p)(\Delta+3p+3)t^p`$, the other is $`O(t^{p+1})`$. Thus this spans the fast incoming line. The reflected solution $`\bar Y(t)=\mathop{\mathrm{diag}}\nolimits(1,-1)Y(2\pi-t)`$ spans the fast decaying line at the other end. All three decaying modes there are annihilated by pairing with $`\bar Y`$. Indeed their components and their derivatives with respect to log radius stay bounded, while the fast column is $`O((2\pi-t)^p)`$ with derivative of order $`p-1`$. The derivative conversion costs at most a factor $`C/(2\pi-t)`$. At the middle (AU7) gives
 
 ```math
  \mathscr W(Y,\bar Y)=-18\,\eta(1+\eta)(9\eta^2+17\eta+6)\,
@@ -172,7 +172,7 @@ For Lagrange on both pieces, and on the reversed outgoing Euler piece, the const
 For the incoming Euler passage the slow components are prescribed at the **initial** instead of the final section. We supply the estimates. Put $`l=l_-`$ and choose
 
 ```math
-       \max\operatorname{Re}\operatorname{spec} A_u<\beta<1/2,
+       \max\mathop{\mathrm{Re}}\nolimits\mathop{\mathrm{spec}}\nolimits A_u<\beta<1/2,
 ```
 
 where $`A_u`$ denotes the slow block in (AU5). Choose $`0<c<\beta`$ small compared with the fast and contracting rates. In the integral equations use weights
@@ -263,7 +263,7 @@ Within each pair the radial and rotational velocities coincide exactly. The diff
 
 ### A monotone clock for the cross-check
 
-In the passage solver (`spin_passage.py`) put $`\chi=\operatorname{arsinh}(v/b)`$ and $`P=2V-|w|^2/D^2`$. For these positive-spin, zero-energy inputs, (AU4) gives
+In the passage solver (`spin_passage.py`) put $`\chi=\mathop{\mathrm{arsinh}}\nolimits(v/b)`$ and $`P=2V-|w|^2/D^2`$. For these positive-spin, zero-energy inputs, (AU4) gives
 
 ```math
  \chi'=V/\sqrt P,\quad v=\sqrt P\tanh\chi,\quad

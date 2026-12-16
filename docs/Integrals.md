@@ -23,8 +23,10 @@ For each choice there **exist** positions and velocities with the following prop
 Let $`A`$ escape from the pair $`B,C`$. Call the initial distance between B and C $`s`$ and their distance at time $`t`$, $`r(t)`$. Pick any initial clearance $`h>0`$. [The physical statement](../ThreeBody/SpaceFlyoutSlopeApproach.lean#L34) gives some $`v>0`$ such that, for every $`t\ge0`$,
 
 ```math
-\min\{\|A(t)-B(t)\|,\|A(t)-C(t)\|\}\ge h+vt,
-\qquad 0<r(t)<2s.
+\begin{gathered}
+\min\{\|A(t)-B(t)\|,\|A(t)-C(t)\|\}\ge h+vt,\\[5pt]
+0 < r(t)<2s.
+\end{gathered}
 ```
 
 All three bodies follow Newton’s equations throughout this time. For every positive tolerance and every date, there is [a later strict local minimum](../ThreeBody/SpatialAverageDeparture.lean#L43) with the pair closer than that tolerance. The [greatest lower bound](../ThreeBody/SpatialAverageDeparture.lean#L57) on each future interval extending to infinity is zero. No pass attains it.
@@ -32,9 +34,11 @@ All three bodies follow Newton’s equations throughout this time. For every pos
 For a constant $`D>0`$, [Lean proves both limits](../ThreeBody/SpatialAverageSpatial.lean#L35) below.
 
 ```math
+\begin{gathered}
 t^4 r(t)\longrightarrow D
-\quad\text{along the local minima},\qquad
+\quad\text{along the local minima},\\[5pt]
 \liminf_{t\to\infty}t^4 r(t)=D.
+\end{gathered}
 ```
 
 The [angle and the size of the limiting orbit](Torque.md) give the value of $`D`$. The [initial gap](GapScale.md) gives upper and lower bounds. These are long-run statements. They do not predict the precision needed to aim a physical experiment.

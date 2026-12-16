@@ -16,7 +16,7 @@ The bit bound of Theorem AA also gives a count algorithm under an observable non
 For a selected pair define the common increasing parameter $`\ell`$ and the test functions
 
 ```math
- d\ell/dt=\sum_{a<b}1/r_{ab},\qquad
+ d\ell/dt=\sum_{a < b}1/r_{ab},\qquad
             g=dr_{ij}/d\ell,\qquad g_1=dg/d\ell .                \tag{AC1}
 ```
 

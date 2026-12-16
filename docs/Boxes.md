@@ -83,7 +83,7 @@ M\ge\frac65(pd)^3\quad\text{if two passes tie.}
 At speed one, [the order-five certificate](../ThreeBody/WaveFiveLaunch.lean#L20) proves
 
 ```math
--0.0000018036201<k_{\ast}<-0.0000018036154.
+-0.0000018036201 < k_{\ast}<-0.0000018036154.
 ```
 
 The interval is wider than the [order-twelve calculation](Wave.md#how-narrow-are-the-intervals). Lean’s kernel reduces the numerical tests for this order-five result, including the [direct calculation of final angular momentum](../ThreeBody/WaveFiveForward.lean#L19). The higher-order decimal examples still depend on running the evaluator.

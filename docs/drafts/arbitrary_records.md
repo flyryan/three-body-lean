@@ -135,7 +135,7 @@ For this estimate use smooth shape coordinates together with the nonnegative var
 At the Euler maximum section let $`D_+`$ and $`D_-`$ be the two tangent planes in that four-dimensional section, transported from the starting disk and from the final stable manifold. The matrix whose four columns are the two pairs of parameter derivatives, with the second pair negated, has norm and inverse norm at most $`C e^{Cj_*}`$. In fact the longitudinal block used for elimination has bounded inverse, the first derivatives of the two section maps in their parameters are bounded by (P9)–(P11), and the two-dimensional Schur complement becomes uniformly invertible after the exponential compensation of step 2. It follows that
 
 ```math
-            \operatorname{dist}(u,D_-)\ \ge\ c e^{-Cj_*}|u|
+            \mathop{\mathrm{dist}}\nolimits(u,D_-)\ \ge\ c e^{-Cj_*}|u|
                    \qquad (u\in D_+).
 ```
 
@@ -159,7 +159,7 @@ Here $`V`$ is the inverse-distance potential in the ambient coordinates. The sha
 A certificate contains a rational box of radius $`b`$ about a dyadic center $`u`$, a rational inverse approximation $`J`$, the dyadic terminal $`\tau`$, a choice of terminal patch, and precision and scaled length budgets written in unary. Use the maximum norm. With $`M`$ an upper bound for $`\|D^2 F\|`$ across the box, require
 
 ```math
-      \|JF(u)\|<b/4,\qquad
+      \|JF(u)\| < b/4,\qquad
       \|\mathrm{Id}-JDF(u)\|+\|J\|Mb<1/2 .                      \tag{AS6}
 ```
 

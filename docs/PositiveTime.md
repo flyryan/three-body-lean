@@ -34,9 +34,9 @@ Work in the frame of the center of mass. Write $`q_i`$ and $`v_i`$ for the initi
 
 ```math
 \begin{aligned}
-I&=\sum_i m_i\|q_i\|^2, &
-d&=-\sum_i m_i\langle q_i,v_i\rangle,\\[3pt]
-e&=\frac12\sum_i m_i\|v_i\|^2-G\sum_{i<j}\frac{m_i m_j}{\|q_i-q_j\|}, &
+I&=\sum_i m_i\|q_i\|^2,\\[5pt]
+d&=-\sum_i m_i\langle q_i,v_i\rangle,\\[5pt]
+e&=\frac12\sum_i m_i\|v_i\|^2-G\sum_{i < j}\frac{m_i m_j}{\|q_i-q_j\|},\\[5pt]
 \kappa&=G\sqrt{\frac{(m_1m_2+m_2m_3+m_3m_1)^3}{m_1+m_2+m_3}} .
 \end{aligned}
 ```
@@ -50,16 +50,19 @@ k_0=\frac{d^2-2eI}{2\sqrt I}\ \ge\ \kappa.
 For either choice of $`k`$, compute the three numbers below.
 
 ```math
-w=\sqrt{2eI+2k\sqrt I}, \qquad S=\frac Iw, \qquad
-\beta=\frac{2eI}{w^2}\in[0,1).
+\begin{gathered}
+w=\sqrt{2eI+2k\sqrt I},\\[5pt]
+S=\frac Iw,\qquad \beta=\frac{2eI}{w^2}\in[0,1).
+\end{gathered}
 ```
 
 The [time function](../ThreeBody/RadialSeriesTime.lean#L20) uses a convergent series of nonnegative terms. The left side uses the actual inward speed, since $`w=d`$ when $`k=k_0`$. The right side needs only the energy, size, masses and gravity.
 
 ```math
-D(e,k,I)=S\sum_{j=0}^{\infty}\frac{2\beta^j}{(2j+1)(2j+3)},
-\qquad
+\begin{gathered}
+D(e,k,I)=S\sum_{j=0}^{\infty}\frac{2\beta^j}{(2j+1)(2j+3)},\\[5pt]
 \boxed{D(e,k_0,I)\ \le\ T\ \le\ D(e,\kappa,I)} .
+\end{gathered}
 ```
 
 After $`n`$ terms, the [remaining error](../ThreeBody/RadialSeriesInput.lean#L30) is at most $`S\beta^n/(2n+1)`$. The estimate follows by replacing every remaining power by $`\beta^n`$ and summing the differences $`1/(2j+1)-1/(2j+3)`$. When $`\beta`$ is close to one, the interval may narrow slowly.

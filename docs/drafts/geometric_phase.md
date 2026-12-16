@@ -31,7 +31,7 @@ Use a plus and a minus to label the two orientations of the equilateral point. R
 We describe carefully what is transported. Use complex planar mass-normalized Jacobi columns $`(X_1,X_2)`$ on the unit sphere of $`\mathbb C^2`$, with $`X_1`$ along the labeled base gap. Zero angular momentum gives the horizontal lift
 
 ```math
-                 \operatorname{Im}\sum\overline X_i\,dX_i=0.
+                 \mathop{\mathrm{Im}}\nolimits\sum\overline X_i\,dX_i=0.
 ```
 
 An Euler homothety has a constant lift on its positive-radius arc. Between two such arcs the limiting shape path is the loop at the Euler shape consisting of the reverse of $`Q_s\to A`$, followed by $`R_s\to A`$. At the common equilateral shape only the sign of the radial velocity differs. The relevant angle is the rotation of the horizontal lift around this loop. For a single incoming collapse define its prospective Euler direction by lifting the actual path to its terminal equilateral shape and then the chosen $`R_s\to A`$. The finite tail integral at a hyperbolic endpoint converges by exponential convergence of the shape.
@@ -68,7 +68,7 @@ $`8t^2Y_1\,dt/(1+t^4)^2`$ with $`Y_1=\sqrt{17}\,\partial_\delta y`$.
 The real-ball verifier (`verify_geometric_phase.py`) proves
 
 ```math
-             -.94<I_R<-.88,\qquad -1.13<I_Q<-1.08,
+             -.94 < I_R<-.88,\qquad -1.13 < I_Q<-1.08,
 ```
 
 and checks (AR1) directly with the unrounded intervals. We give the details because a forward integration of a guessed unstable variation can grow rapidly on these connections.

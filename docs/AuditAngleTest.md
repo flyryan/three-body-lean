@@ -2,7 +2,7 @@
 
 [Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
 
-[When order 17 separates two histories](AngleTest.md). Six coefficients and two conserved quantities tell us whether a tie through order 16 will break. In one angular range order 15 already identifies the motion.
+[When order 17 separates two histories](AngleTest.md). Six coefficients, the energy and the magnitude of angular momentum tell us whether a tie through order 16 will break. If the squared cosine of the angle is changing and is at least one third, order 15 already identifies the motion.
 
 ## A regular clock and analytic Cartesian motion at collision
 

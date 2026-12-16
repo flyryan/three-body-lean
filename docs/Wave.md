@@ -12,7 +12,7 @@ At speed one, the order-12 run puts the target between **−0.000001803617831666
 
 ## What Lean proves
 
-The [input](../ThreeBody/SpaceFlyoutWaveQueries.lean#L22) is a rational speed $`p\ge1`$ or total energy $`E\ge-2/3`$. The question at fixed energy allows A’s speed to change with $`k`$ so that the energy stays fixed.
+The [input](../ThreeBody/SpaceFlyoutWaveQueries.lean#L23) is a rational speed $`p\ge1`$ or total energy $`E\ge-2/3`$. The question at fixed energy allows A’s speed to change with $`k`$ so that the energy stays fixed.
 
 [`Query.run_ok`](../ThreeBody/SpaceFlyoutWaveRun.lean#L43) proves that **whenever the algorithm returns an interval**, a unique physical launch meets the specification and its velocity lies in that interval. This covers all choices of order, arithmetic precision and number of refinements that succeed. It gives no promise that increasing the order will always help, or that a useful interval will be returned at any particular settings. A [separate method](Tuning.md) gives arbitrary accuracy by calculating trial orbits.
 

@@ -2,7 +2,9 @@
 
 [The proof and the historical question](LongRange.md) · [Check the Lean results](AuditRecurrence.md) · [All findings](../README.md#all-findings)
 
-Suppose one body flies away and the other two stay together. Even after the third body is very far away, its gravity still nudges the pair. The pair can pass closer and closer forever. **Will the two actually collide again and again?**
+Suppose one body flies away while the other two stay a bounded distance apart. Assume that from some time on, the escaping body’s distance from each of the others is at least a positive constant times the elapsed time.
+
+Even from very far away, the third body’s gravity still nudges the pair. Their passes can get closer and closer forever. **Will the two actually collide again and again?**
 
 [Lean proves an exact test](../ThreeBody/SpaceFlyoutCoulombInitial.lean#L56) from a single observation, once we know this is how the system escapes. It works in three dimensions for any three positive masses, at any energy. The model uses Newtonian point masses and [continues through a binary collision](Spatial.md) with the same limiting direction on both sides. Real stars can merge or break up.
 

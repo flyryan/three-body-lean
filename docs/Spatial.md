@@ -27,7 +27,7 @@ For a collision of bodies $`i,j`$ at time $`T`$, write $`r`$ for their separatio
 
 ## What counts as continuing the motion
 
-Newton’s force law involves division by the square of the separation. At zero separation it cannot tell us what to do. A continuation needs a rule at that instant. Here are the conditions in [`Physical` and `Flight`](../ThreeBody/SpatialFlight.lean#L18).
+Newton’s force law involves division by the square of the separation. At zero separation it cannot tell us what to do. A continuation needs a rule at that instant. Here are the conditions in [`Physical`](../ThreeBody/SpatialFlight.lean#L26) and [`Flight`](../ThreeBody/SpatialFlight.lean#L40).
 
 * Positions are continuous on an open time interval containing the start. All three bodies never occupy one point **inside** that interval.
 * Wherever all three positions are distinct, Newton’s equations hold. The [energy in the center-of-mass frame](../ThreeBody/PhysicalData.lean#L55) has one value throughout, including on the ordinary stretches before and after a collision.

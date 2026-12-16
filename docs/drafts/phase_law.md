@@ -83,7 +83,7 @@ Select a single prefix, including its continuous data, by real elimination. Here
 Otherwise denote the predicted switching time by $`t_0`$. For integer $`j\ge1`$ use the polynomials of BW to read absolute physical time $`t_j`$ at angle $`2\pi j`$, assigning shared block endpoints to just one block. For the same selected prefix these readings approximate **one true sequence** uniformly to $`2^{-q}`$ with suitable guard places, using the matched true lift and its time. Its successive increments exceed $`2^{-C(1+p)}`$ by (BW2) and the scale at the switch. Choose the last integer $`Q\le2^{C'(1+p)}`$ large enough for $`t_Q>H`$ even with slack. The readings are strictly ordered. Thus imposing
 
 ```math
-                          t_j\le H<t_{j+1}                      \tag{CH4}
+                          t_j\le H < t_{j+1}                      \tag{CH4}
 ```
 
 selects exactly one nonnegative integer. Use the partial period description for this integer. A time residual of a suitable fixed multiple of $`2^{-q}`$ suffices. Indeed the true time function is continuous, and its two endpoints are within $`2^{-q}`$ of the bracket values. A closest time, including an endpoint, has an admissible approximation. Select a single partial solution by the real rule with $`j`$ treated as a parameter. The construction uses no other integer. In (CH4) the next index is the expression $`j+1`$.

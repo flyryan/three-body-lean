@@ -86,37 +86,44 @@ Allow about half an hour for all three runs on a machine similar to the one used
 Identify the plane with the complex numbers. A bar denotes conjugation and a dot denotes the ordinary time derivative. Put
 
 ```math
-\begin{aligned}
-x&=C-B,\quad y=A-(B+C)/2,\quad r=|x|,\quad R=|y|,\quad n=y/R,
-\\ j&=\operatorname{Im}(\bar x\dot x),\quad H=\operatorname{Im}(\bar y\dot y),\quad h=|\dot x|^2/2-2/r.
-\end{aligned}
+\begin{gathered}
+x=C-B,\quad y=A-(B+C)/2,\\[5pt]
+r=|x|,\quad R=|y|,\quad n=y/R,\\[5pt]
+j=\mathop{\mathrm{Im}}\nolimits(\bar x\dot x),\quad H=\mathop{\mathrm{Im}}\nolimits(\bar y\dot y),\\[5pt]
+h=|\dot x|^2/2-2/r.
+\end{gathered}
 ```
 
 Angular momentum conservation gives $`H=3(k-j)/4`$. Write $`dt/ds=r`$ and $`x=\xi^2`$ with the continuous branch $`\xi(0)=1`$. On the unique target trajectory $`r>0`$, so this square root exists along every finite interval. Write $`F_{\rm phys}`$ for the perturbing acceleration of the pair. The equations are
 
 ```math
-|\xi_s|^2=1+hr/2,\quad
-\xi_{ss}=h\xi/2+r\bar\xi F_{\rm phys}/2,\quad
-h_s=2\operatorname{Re}(\overline{\xi\xi_s}F_{\rm phys}).
+\begin{gathered}
+|\xi_s|^2=1+hr/2,\\[5pt]
+\xi_{ss}=h\xi/2+r\bar\xi F_{\rm phys}/2,\\[5pt]
+h_s=2\mathop{\mathrm{Re}}\nolimits(\overline{\xi\xi_s}F_{\rm phys}).
+\end{gathered}
 ```
 
 These identities follow by differentiating $`x=\xi^2`$ and using $`\ddot x=-2x/r^3+F_{\rm phys}`$. Use the half-angle rotation $`q^2=\bar n`$ with $`q(0)=(2-i)/\sqrt5`$. Introduce
 
 ```math
-L=\sqrt{-h/2},\quad \ell=1/L,\quad d\tau/ds=L,\quad
-u=Lq\xi,\quad v=q\xi_s,\quad \rho=|u|^2,\quad
+\begin{gathered}
+L=\sqrt{-h/2},\quad \ell=1/L,\quad d\tau/ds=L,\\[5pt]
+u=Lq\xi,\quad v=q\xi_s,\quad \rho=|u|^2,\\[5pt]
 Z=\ell^2/R,\quad S=\ell\dot R,\quad K=3k/(4\ell).
+\end{gathered}
 ```
 
-Then $`|u|^2+|v|^2=1`$ and $`j=2\ell\operatorname{Im}(\bar u v)`$. Put $`\Theta=H/\ell=K-\tfrac32\operatorname{Im}(\bar u v)`$. For $`w=Zu^2/2`$ define
+Then $`|u|^2+|v|^2=1`$ and $`j=2\ell\mathop{\mathrm{Im}}\nolimits(\bar u v)`$. Put $`\Theta=H/\ell=K-\tfrac32\mathop{\mathrm{Im}}\nolimits(\bar u v)`$. For $`w=Zu^2/2`$ define
 
 ```math
-P(w)=\frac{1-w}{|1-w|^3},\quad
-F=Z^2(P(w)-P(-w)),\quad
-G=-\tfrac32 Z^2\operatorname{Re}(P(w)+P(-w)).
+\begin{gathered}
+P(w)=\frac{1-w}{|1-w|^3},\quad F=Z^2(P(w)-P(-w)),\\[5pt]
+G=-\tfrac32 Z^2\mathop{\mathrm{Re}}\nolimits(P(w)+P(-w)).
+\end{gathered}
 ```
 
-In particular $`F=\ell^4\bar nF_{\rm phys}`$. A attracts C along $`y-x/2`$ and B along $`y+x/2`$, which fixes the sign of the difference. Let $`\chi=\operatorname{Re}(\overline{uv}F)/2`$ and let $`\psi`$ be the exterior angle. A prime now denotes a derivative in $`\tau`$. The subscript on $`j_s`$ still denotes the derivative in $`s`$. Direct differentiation gives
+In particular $`F=\ell^4\bar nF_{\rm phys}`$. A attracts C along $`y-x/2`$ and B along $`y+x/2`$, which fixes the sign of the difference. Let $`\chi=\mathop{\mathrm{Re}}\nolimits(\overline{uv}F)/2`$ and let $`\psi`$ be the exterior angle. A prime now denotes a derivative in $`\tau`$. The subscript on $`j_s`$ still denotes the derivative in $`s`$. Direct differentiation gives
 
 ```math
 \begin{aligned}
@@ -125,7 +132,7 @@ In particular $`F=\ell^4\bar nF_{\rm phys}`$. A attracts C along $`y-x/2`$ and B
 v'&=-u+\rho\bar u F/2-i\psi'v/2,
 \\ Z'&=2\chi Z-\rho S Z^2, &
 S'&=\chi S+\rho(G+\Theta^2Z^3),
-\\ K'&=-\chi K,& j_s&=\rho\operatorname{Im}(\bar u^2 F).
+\\ K'&=-\chi K,& j_s&=\rho\mathop{\mathrm{Im}}\nolimits(\bar u^2 F).
 \end{aligned}
 ```
 
@@ -156,14 +163,20 @@ For the force use $`P(w)=(1-w)^{-1/2}(1-\bar w)^{-3/2}`$ in the unit disk. The s
 The [bounds on the chosen orbit](../../docs/AuditWave.md) use `Chosen.tiny_spin`, `tiny_k`, `near_energy`, `out_close`, `fast_pace` and `Slow.Trial.forward`. In particular
 
 ```math
- |j|,|k|\le 1/200000,\quad |h+2|\le 1/200000,\quad
- |\dot R-p|\le 61/10000,\quad R\ge500+0.99pt,\quad t\ge s/4.
+ \begin{gathered}
+|j|,|k|\le 1/200000,\quad |h+2|\le 1/200000,\\[5pt]
+|\dot R-p|\le 61/10000,\\[5pt]
+R\ge500+0.99pt,\quad t\ge s/4.
+\end{gathered}
 ```
 
 Thus $`\ell^2\le1.0001`$. The identities $`|A|^2,|B|^2=1\mp j/\ell`$ bound each oscillator variable by 1.00001 in modulus. We also have $`|K|,|\Theta|\le10^{-5}`$. Use a speed interval $`[p_-,p_+]`$, the bounds $`S\in[0.98p_-,1.02p_+]`$ and
 
 ```math
- Z\le Z_* \,b(s),\qquad Z_* = 1.0001/500,\quad b(s)=500/(500+0.24 p_-s).
+ \begin{gathered}
+Z\le Z_* \,b(s),\\[5pt]
+Z_* = 1.0001/500,\quad b(s)=500/(500+0.24 p_-s).
+\end{gathered}
 ```
 
 For terms starting at degree $`d`$ in $`Z`$, take the first $`m\ge\max(0,d-2)`$ of the matching parity, odd for $`F`$ and even for $`G`$. For $`z=Z_*/2`$ the sum from $`m`$ upward is bounded by

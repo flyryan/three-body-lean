@@ -40,7 +40,7 @@ Alexei Tsygvintsev already gave an energy-only estimate in [Theorem 2.1, equatio
 
 ```math
 L_{\rm T}=\frac{\sqrt 2\,\pi G}{h\sqrt h}
-\sum_{i<j}m_i m_j\sqrt{\frac{m_i m_j}{m_i+m_j}}.
+\sum_{i < j}m_i m_j\sqrt{\frac{m_i m_j}{m_i+m_j}}.
 ```
 
 [Lean checks the two formulas](../ThreeBody/TimeComparison.lean#L18) and their [exact equality condition](../ThreeBody/TimeComparison.lean#L22). For positive masses,
@@ -57,9 +57,9 @@ Tsygvintsev’s [later Theorem 2.2](https://arxiv.org/pdf/2407.09800#page=3) use
 
 Use the [same two columns](BrakeMap.md#the-comparison) as in the recovery theorem. They record the triangle after translation has been removed and the masses have been absorbed into the coordinates. Write $`X`$ for the moving pair, and $`R`$ for the symmetric matrix such that $`X'=XR`$. From zero angular momentum and Newton’s equations one gets $`R'=-R^2-L_X`$, with $`X''=-X L_X`$.
 
-Choose **a fixed equilateral triangle** $`Y`$ scaled so that its positive gravitational potential is $`U(Y)=h`$. This reference has moment of inertia $`i=(\kappa/h)^2`$, the smallest possible at that potential. The proof tracks one number $`f=-\operatorname{tr}(R Y^\top Y)`$.
+Choose **a fixed equilateral triangle** $`Y`$ scaled so that its positive gravitational potential is $`U(Y)=h`$. This reference has moment of inertia $`i=(\kappa/h)^2`$, the smallest possible at that potential. The proof tracks one number $`f=-\mathop{\mathrm{tr}}\nolimits(R Y^\top Y)`$.
 
-1. Conservation of energy gives $`U(X)=h+K\ge h`$. The same convexity inequality as in the [comparison of two falls](BrakeMap.md#the-comparison) gives $`\operatorname{tr}(L_X Y^\top Y)\ge 3U(X)-2U(Y)\ge h`$.
+1. Conservation of energy gives $`U(X)=h+K\ge h`$. The same convexity inequality as in the [comparison of two falls](BrakeMap.md#the-comparison) gives $`\mathop{\mathrm{tr}}\nolimits(L_X Y^\top Y)\ge 3U(X)-2U(Y)\ge h`$.
 2. Differentiation and Cauchy–Schwarz give $`f'\ge f^2/i+h`$. [Lean derivation](../ThreeBody/FreeTrial.lean)
 3. Set $`d=\sqrt{ih}`$. The angle $`\arctan(f/d)`$ increases at least as fast as $`d/i=h\sqrt h/\kappa`$. It has less than $`\pi`$ radians left to travel. [A tighter bound uses the initial value](../ThreeBody/FreeTimer.lean#L51).
 4. Starting from rest sets the angle to zero. Only $`\pi/2`$ radians remain. The kinetic energy becomes [strictly positive](../ThreeBody/BrakeShrink.lean#L59) before contact, so the time inequality is [strict](../ThreeBody/BrakeTimer.lean).

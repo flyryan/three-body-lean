@@ -11,7 +11,8 @@ The three displayed rows are rounded. [Lean rules out an exact collision for eac
 
 * [J · Counting launches at nonnegative energy](all_collapses.md)
 * [K · How the number of launches changes](collapse_count.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
+* [S5–S8 · Starting at a triple collision](ejection_chart.md)
 
 </details>
 
@@ -59,7 +60,7 @@ For the first line-up estimate use an auxiliary unit-mass metric on the same tri
 
 ```math
  D=\sum_i w_i u_i/W_*,\qquad
- \delta^2=\tfrac12\sum_{i<j}(w_i-w_j)^2,\qquad
+ \delta^2=\tfrac12\sum_{i < j}(w_i-w_j)^2,\qquad
  \psi(x)=x^{-1/2}-1+(x-1)/2.
 ```
 

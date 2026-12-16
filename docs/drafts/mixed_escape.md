@@ -9,7 +9,6 @@
 
 * [G · Motion between two prescribed shapes and sizes](gram_arcs.md)
 * [H · Positive energy without a lineup](escape_rays.md)
-* [M · Deciding eventual collapse](negative_decision.md)
 
 </details>
 
@@ -17,12 +16,12 @@ We give a certificate with an infinite analytic tail for the mixed case of Theor
 
 ## Coordinates and an inequality valid on every finite prefix
 
-Use Jacobi columns $`X=(q_1-q_0,q_2-(m_0q_0+m_1q_1)/p_m)`$ with $`p_m=m_0+m_1`$, $`a=m_1/p_m`$, $`b=m_0/p_m`$. Write $`\mu=m_0m_1/p_m`$, $`\nu=p_m m_2/(p_m+m_2)`$ and $`B=\operatorname{diag}(\mu,\nu)`$, $`C=B^{-1}=\operatorname{diag}(A,B_2)`$. Pair coefficients $`c_0,c_1,c_2`$ are $`G`$ times the mass products in order $`01,02,12`$. Write $`\beta^3=9G p_m/2`$, $`v>0`$ for the outer limiting speed, and $`\gamma`$ for the cosine. The rational implementation uses rational $`\beta,v,\gamma`$, $`|\gamma|<1`$, fixing the corresponding value of $`G`$.
+Use Jacobi columns $`X=(q_1-q_0,q_2-(m_0q_0+m_1q_1)/p_m)`$ with $`p_m=m_0+m_1`$, $`a=m_1/p_m`$, $`b=m_0/p_m`$. Write $`\mu=m_0m_1/p_m`$, $`\nu=p_m m_2/(p_m+m_2)`$ and $`B=\mathop{\mathrm{diag}}\nolimits(\mu,\nu)`$, $`C=B^{-1}=\mathop{\mathrm{diag}}\nolimits(A,B_2)`$. Pair coefficients $`c_0,c_1,c_2`$ are $`G`$ times the mass products in order $`01,02,12`$. Write $`\beta^3=9G p_m/2`$, $`v>0`$ for the outer limiting speed, and $`\gamma`$ for the cosine. The rational implementation uses rational $`\beta,v,\gamma`$, $`|\gamma|<1`$, fixing the corresponding value of $`G`$.
 
 Set the initial time to 1 and put
 
 ```math
- s=\log t,\quad z=t^{-1/3},\quad D=\operatorname{diag}(t^{2/3},t),
+ s=\log t,\quad z=t^{-1/3},\quad D=\mathop{\mathrm{diag}}\nolimits(t^{2/3},t),
  \quad F=D^{-1}X^tXD^{-1},\quad
  F_*=\begin{pmatrix}\beta^2&\beta v\gamma\\\beta v\gamma&v^2\end{pmatrix}.
 ```
@@ -30,16 +29,16 @@ Set the initial time to 1 and put
 Take a continuous positive definite trial $`F`$ with the prescribed initial Gram, equal to $`F_*`$ from a cutoff $`T`$ onward. Take a symmetric test momentum
 
 ```math
- S=t^{-1}B\operatorname{diag}(2/3,1)+D^{-1} K D^{-1},
+ S=t^{-1}B\mathop{\mathrm{diag}}\nolimits(2/3,1)+D^{-1} K D^{-1},
  \qquad K=\begin{pmatrix}p&q\\q&r\end{pmatrix}.
 ```
 
 Here $`K`$ is a matrix, unrelated to the kinetic-energy notation elsewhere. Use primes for $`s`$ derivatives and set
 
 ```math
- \mathcal C=tD^{-1}CD^{-1}=\operatorname{diag}(Az,B_2z^3),\qquad
+ \mathcal C=tD^{-1}CD^{-1}=\mathop{\mathrm{diag}}\nolimits(Az,B_2z^3),\qquad
  \mathcal L=tD(-\dot S-SCS)D
-   =\operatorname{diag}(2\mu/(9z),0)-K'-K\mathcal C K.
+   =\mathop{\mathrm{diag}}\nolimits(2\mu/(9z),0)-K'-K\mathcal C K.
 ```
 
 Decompose $`\mathcal L`$ uniquely as
@@ -52,11 +51,11 @@ Decompose $`\mathcal L`$ uniquely as
 
 The positive potential times $`t`$ is $`\sum_i w_i c_i/\sqrt{d_i}`$ with $`d_i=l_i^t F l_i`$. Require each $`\beta_i>0`$.
 
-For every end time $`T'\ge T`$ make the actual terminal constraint $`X^tX=D F_*D`$ at that end. Completing the kinetic square for $`S`$ leaves the boundary contribution $`[\operatorname{tr}(S X^tX)/2]_1^{T'}`$ and, apart from the square, the three functions $`w_i(c_i/\sqrt{d_i}+\beta_i d_i/2)`$ integrated in $`s`$. Minimize each scalar expression independently. This gives an affine lower bound on the minimum action with starting slope $`-S(1)/2`$. For a trial path lifting $`F`$ the cost above that bound is at most
+For every end time $`T'\ge T`$ make the actual terminal constraint $`X^tX=D F_*D`$ at that end. Completing the kinetic square for $`S`$ leaves the boundary contribution $`[\mathop{\mathrm{tr}}\nolimits(S X^tX)/2]_1^{T'}`$ and, apart from the square, the three functions $`w_i(c_i/\sqrt{d_i}+\beta_i d_i/2)`$ integrated in $`s`$. Minimize each scalar expression independently. This gives an affine lower bound on the minimum action with starting slope $`-S(1)/2`$. For a trial path lifting $`F`$ the cost above that bound is at most
 
 ```math
  \int_0^{\log T'}\left\{
- \tfrac12\operatorname{tr}(J\mathcal C^{-1}J^t)
+ \tfrac12\mathop{\mathrm{tr}}\nolimits(J\mathcal C^{-1}J^t)
  +\sum_i\frac{w_i c_i}{\sqrt{d_i}}
                   \left(\frac{\beta_i^2 d_i^3}{c_i^2}-1\right)^2
                        \right\}\,ds,
@@ -98,7 +97,7 @@ $`\partial_s=-(z/3)\partial_z`$ and the length in $`s`$ is at most $`3(z_l-z_r)/
 
 These are polynomials. Bound suprema by sums of absolute coefficients, including in the numerators after clearing $`z`$ in (M1).
 
-Use $`\lambda=\det(F)_{\rm low}/\operatorname{tr}(F)_{\rm high}`$ and $`\epsilon\le\min(\lambda/2,\min_i d_{i,\rm low}/4)`$ on the support of the perturbation. Then both lower bounds may be halved. Each component of $`E_F`$ changes by at most $`\epsilon(2/3+2\|\mathcal C K\|_F)`$. The squared gaps change by at most $`2\epsilon`$, so if the unperturbed absolute scalar error in parentheses in (M1) is at most $`e_i`$, the perturbed one is bounded by $`e_i+10(1+e_i)\epsilon/d_{i,\rm low}`$. Applying $`(u+v)^2\le2u^2+2v^2`$ gives the checked $`P,Q`$.
+Use $`\lambda=\det(F)_{\rm low}/\mathop{\mathrm{tr}}\nolimits(F)_{\rm high}`$ and $`\epsilon\le\min(\lambda/2,\min_i d_{i,\rm low}/4)`$ on the support of the perturbation. Then both lower bounds may be halved. Each component of $`E_F`$ changes by at most $`\epsilon(2/3+2\|\mathcal C K\|_F)`$. The squared gaps change by at most $`2\epsilon`$, so if the unperturbed absolute scalar error in parentheses in (M1) is at most $`e_i`$, the perturbed one is bounded by $`e_i+10(1+e_i)\epsilon/d_{i,\rm low}`$. Applying $`(u+v)^2\le2u^2+2v^2`$ gives the checked $`P,Q`$.
 
 ## Infinite tail without a time mesh
 

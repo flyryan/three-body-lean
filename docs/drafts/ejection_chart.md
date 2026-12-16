@@ -8,7 +8,6 @@
 <summary>Definitions and results used below</summary>
 
 * [R · Nearly straight triangles](near_euler.md)
-* [S · Isolating possible launches](launch_atlas.md)
 
 </details>
 
@@ -102,7 +101,7 @@ Fix $`0<r_*<R`$, $`q=r_*/R`$, $`m=(n+1)\min_i\lambda_i`$. Assume $`m>L`$. Put
 ```math
      \Delta=\frac{B q^{n+1}}{(1-q)(m-L)},\qquad
      \max_j\sum_{1\le|\alpha|\le n}|(P_\alpha)_j|r_*^{|\alpha|}
-             +\Delta<b_0.                                      \tag{S7}
+             +\Delta < b_0.                                      \tag{S7}
 ```
 
 For $`s\le0`$ evaluate the polynomial at $`z_i e^{\lambda_i s}`$ with $`|z_i|\le r_*`$. Its differential defect has no terms of degree $`\le n`$ by (S6). Apply the ordinary one-variable Cauchy estimate by scaling **all three** inputs together on a complex disk. Since each argument is at most $`r_*e^{s\min\lambda_i}`$, the defect is bounded by $`B q^{n+1}e^{ms}/(1-q)`$. There is no extra multi-index factor in this estimate.

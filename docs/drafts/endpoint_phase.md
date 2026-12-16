@@ -140,7 +140,7 @@ with $`U_*`$ a Hermitian unit vector perpendicular to $`Y_*`$. Choose real princ
          =\int_{-\infty}^0 (z_1 z_2'-z_2 z_1')\,dx .          \tag{BX6}
 ```
 
-Here the constant accounts for the chosen side. This follows by imposing $`\operatorname{Im}(Y^*Y')=0`$. It is the local area formula for the [geometric phase](https://arxiv.org/abs/dg-ga/9510005). The induced horizontal metric at zero is Euclidean with no linear term, as follows by projecting the derivative of the displayed section orthogonally off $`iY`$. The stable construction, or its reversal, gives expansions analytic in $`\epsilon,z(0)`$ with all nonconstant shape terms exponentially decaying as $`x\to-\infty`$. In particular one may integrate their derivatives. To see the uniformity, solve the stable integral equations in an exponentially weighted sup norm with rate smaller than the minimum of the shape decay rates and one, and use small complex neighborhoods.
+Here the constant accounts for the chosen side. This follows by imposing $`\mathop{\mathrm{Im}}\nolimits(Y^*Y')=0`$. It is the local area formula for the [geometric phase](https://arxiv.org/abs/dg-ga/9510005). The induced horizontal metric at zero is Euclidean with no linear term, as follows by projecting the derivative of the displayed section orthogonally off $`iY`$. The stable construction, or its reversal, gives expansions analytic in $`\epsilon,z(0)`$ with all nonconstant shape terms exponentially decaying as $`x\to-\infty`$. In particular one may integrate their derivatives. To see the uniformity, solve the stable integral equations in an exponentially weighted sup norm with rate smaller than the minimum of the shape decay rates and one, and use small complex neighborhoods.
 
 Write $`A_i=z_i(0)`$, $`b_i=\gamma_i-1/2>0`$, $`L(b)=b(b+1/2)`$ and
 
@@ -170,10 +170,10 @@ For unequal shape eigenvalues take $`b_1<b_2`$. Differentiating (BX6) at $`\epsi
 
 The coefficient is positive because $`d(b)/b`$ increases strictly. The eigenvalues coincide only for equal masses.
 
-For equal masses choose the phase of $`U_*`$ so that the squared gaps divided by their common equilateral value at unit radius are $`1+2\sqrt{1-|z|^2}\operatorname{Re}(\omega z)`$, with $`\omega`$ running over the cube roots of unity. Indeed in two equal-mass orthonormal Jacobi columns one can use $`(1,i)/\sqrt2`$ and its conjugate, and the three real pair directions are spaced by $`120`$ degrees up to signs. Hence
+For equal masses choose the phase of $`U_*`$ so that the squared gaps divided by their common equilateral value at unit radius are $`1+2\sqrt{1-|z|^2}\mathop{\mathrm{Re}}\nolimits(\omega z)`$, with $`\omega`$ running over the cube roots of unity. Indeed in two equal-mass orthonormal Jacobi columns one can use $`(1,i)/\sqrt2`$ and its conjugate, and the three real pair directions are spaced by $`120`$ degrees up to signs. Hence
 
 ```math
-         V/\kappa=1+3|z|^2/4-5\operatorname{Re}(z^3)/8+O(|z|^4).
+         V/\kappa=1+3|z|^2/4-5\mathop{\mathrm{Re}}\nolimits(z^3)/8+O(|z|^4).
 ```
 
 Put $`b=b_1=b_2`$, $`d=d(b)`$ and $`\Delta_l=L(l)-L(b)`$. Through degree two in the initial complex $`A`$ the shape equation has the same left side as the linear equation with right side $`-15\bar z^2/16`$. Metric corrections are cubic, as is the effect of the quadratic correction to $`v^2`$ multiplying a shape derivative. Thus $`z=A f+\bar A^2 g+O(|A|^3)`$, where, to first order in $`\epsilon`$,
@@ -191,7 +191,7 @@ These follow by substitution and the zero boundary value of $`g`$ at $`x=0`$. Th
 ```math
  \begin{split}
  \left.\partial_\epsilon\Phi\right|_0
-   &=C\,\frac{(b+1)(c-2d)}{3b+1}\operatorname{Im}(\bar A^3)
+   &=C\,\frac{(b+1)(c-2d)}{3b+1}\mathop{\mathrm{Im}}\nolimits(\bar A^3)
                                                    +O(|A|^4),\\ c-2d&=\frac{b^2}{(2b+3/2)\Delta_{2b+1}}>0 .
  \end{split}  \tag{BX8}
 ```

@@ -24,19 +24,20 @@ Choose an upper radius $`L>0`$. Take $`w=1`$ for simplicity, or any $`w\ge\max(b
 [Check the following inequalities](../ThreeBody/SpatialTidalBounds.lean#L63) at the observation time. Dots denote derivatives in physical time.
 
 ```math
-\begin{aligned}
-d&>0,& \dot\rho&>0,& v^2&\le\dot\rho^2-\frac{2\Gamma}{d},\\[3pt]
-e+\frac{Ga\sqrt{\kappa L/2}}{v d^2}&<-\frac{\kappa}{L},&
-j+\frac{3GaL^2}{4v d^2}&\le J.
-\end{aligned}
+\begin{gathered}
+d>0,\quad \dot\rho>0,\quad v^2\le\dot\rho^2-\frac{2\Gamma}{d},\\[5pt]
+e+\frac{Ga\sqrt{\kappa L/2}}{v d^2}<-\frac{\kappa}{L},\\[5pt]
+j+\frac{3GaL^2}{4v d^2}\le J.
+\end{gathered}
 ```
 
 [The conclusion](../ThreeBody/SpatialTidalEscape.lean) holds at every elapsed time $`\tau\ge0`$. All three bodies continue to follow Newton’s equations. In particular, the distances obey
 
 ```math
-\frac{j^2}{2\kappa}< r(\tau)<L,\qquad
-\dot\rho(\tau)>v,\qquad
+\begin{gathered}
+\frac{j^2}{2\kappa}< r(\tau) < L,\qquad \dot\rho(\tau)>v,\\[5pt]
 \rho(\tau)\ge\rho(0)+v\tau .
+\end{gathered}
 ```
 
 Both distances from A grow without bound. All three distances have a common positive lower bound $`\min(d(0),j^2/(2\kappa))`$. One can use the test [at launch](../ThreeBody/SpatialTidalEscape.lean#L90) or [after any verified interval](../ThreeBody/SpatialTidalEscape.lean#L60).
@@ -68,9 +69,10 @@ Take unit masses, $`G=1`$, and place B and C at $`(-1/2,0,0)`$ and $`(1/2,0,0)`$
 The [total-energy test](../ThreeBody/SpaceFlyoutCriterion.lean) uses the center-of-mass energy $`E`$, the outer reduced mass $`\mu=a(b+c)/(a+b+c)`$ and the component $`J_z=x_1\dot x_2-x_2\dot x_1`$ in the supplied coordinates. Write $`C=\dot\rho^2-13\Gamma/(6\rho)`$. Check
 
 ```math
-4r<\rho,\quad \dot\rho>0,\quad C>0,\quad
-4Gbc<\rho(\mu C/2-E),\quad
-(Ga)^2<144 C J_z^2 .
+\begin{gathered}
+4r<\rho,\quad \dot\rho>0,\quad C>0,\\[5pt]
+4Gbc<\rho(\mu C/2-E),\quad (Ga)^2<144 C J_z^2 .
+\end{gathered}
 ```
 
 [Lean chooses the radius and proves escape](../ThreeBody/SpaceFlyoutClassical.lean#L25) with speed at least $`\sqrt C`$ and angular reserve $`|J_z|-Ga/(12\sqrt C)`$. The factor $`13/6`$ comes from bounding the [mass-weighted attraction](../ThreeBody/SpaceFlyoutMean.lean) on the third body. The first-order offsets of B and C cancel at their center of mass. This test needs the initial ratio $`\rho/r>4`$. The [first example above](../ThreeBody/SpatialTidalWitness.lean#L59) has ratio 3.

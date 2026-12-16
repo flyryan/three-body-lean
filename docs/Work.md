@@ -49,13 +49,13 @@ Choose a proposed upper bound $`L`$ for the pair distance. Put
 **Sufficient conditions for permanent escape** [in Lean](../ThreeBody/SpatialEscapeBorder.lean#L27)
 
 ```math
-\begin{gathered}r<L,\quad\beta L<R,\quad u>0,\\ K\ge0,\quad E+\frac{J}{L}\le\frac{\mu K}{2}.\end{gathered}
+\begin{gathered}r < L,\quad\beta L < R,\quad u>0,\\ K\ge0,\quad E+\frac{J}{L}\le\frac{\mu K}{2}.\end{gathered}
 ```
 
 Then the [regularized motion](Spatial.md) exists at every future time. There is a speed $`v_0>\sqrt K`$ such that for all $`t\ge T`$,
 
 ```math
-\begin{gathered}r(t)<L,\quad \dot R(t)>v_0,\\ R(t)\ge R+v_0(t-T),\\ \min(AB(t),AC(t))\\ \ge R-\beta L+v_0(t-T).\end{gathered}
+\begin{gathered}r(t) < L,\quad \dot R(t)>v_0,\\ R(t)\ge R+v_0(t-T),\\ \min(AB(t),AC(t))\\ \ge R-\beta L+v_0(t-T).\end{gathered}
 ```
 
 Here $`AB(t)`$ and $`AC(t)`$ denote distances. The [positive gain](../ThreeBody/SpatialEscapeGain.lean#L37) matters when $`K=0`$. If both energy comparisons are strict, [the explicit choice](../ThreeBody/SpatialEscapeLaunch.lean#L33) $`\sqrt K`$ already gives positive lower bounds without computing the gain.

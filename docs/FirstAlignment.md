@@ -92,13 +92,13 @@ is $`-\lVert q-(t-a)Rq\rVert^2-(t-a)^2q^\top L_Xq`$. Moving $`a`$ to either endp
 Now compare two motions $`X,Y`$ over the same time interval. Define
 
 ```math
-G=4D_Y-3D_X-\operatorname{tr}(R\,Y^\top Y).
+G=4D_Y-3D_X-\mathop{\mathrm{tr}}\nolimits(R\,Y^\top Y).
 ```
 
 The [derivative calculation](../ThreeBody/Comparison.lean) gives
 
 ```math
-G'=\lVert Y'-YR\rVert^2+2V(Y)-3V(X)+\operatorname{tr}(L_XY^\top Y).
+G'=\lVert Y'-YR\rVert^2+2V(Y)-3V(X)+\mathop{\mathrm{tr}}\nolimits(L_XY^\top Y).
 ```
 
 The last three terms are a sum of $`c_i(b-a)^2(b+2a)/(ba^3)`$ where $`a=\lVert Xb_i\rVert`$ and $`b=\lVert Yb_i\rVert`$. Thus $`G`$ is nondecreasing. Its lower bound at the initial end is zero by the upper matrix bound and the chord estimate.
@@ -115,19 +115,22 @@ At an interior meeting the velocity identities pass to the meeting time by conti
 
 ## Why alignment must occur
 
-For equal masses set $`Z=2D_X-I\operatorname{tr}R`$. Direct differentiation gives
+For equal masses set $`Z=2D_X-I\mathop{\mathrm{tr}}\nolimits R`$. Direct differentiation gives
 
 ```math
-\zeta'=-2\zeta Z/I,\quad
-Z'= Z^2/I+ I\operatorname{tr}L_X-2V +4(2V-D_X^2/I).
+\begin{gathered}
+\zeta'=-2\zeta Z/I,\\[5pt]
+Z'= Z^2/I+ I\mathop{\mathrm{tr}}\nolimits L_X-2V +4(2V-D_X^2/I).
+\end{gathered}
 ```
 
 The final bracket is nonnegative by Cauchy–Schwarz. Two [elementary side-length estimates](../ThreeBody/EqualBounds.lean) give
 
 ```math
-I\operatorname{tr}L_X-2V\ge(1-\zeta)V/5,
-\qquad
-I\operatorname{tr}L_X-2V\ge5V/4\quad\text{when }\zeta\le1/20 .
+\begin{gathered}
+I\mathop{\mathrm{tr}}\nolimits L_X-2V\ge(1-\zeta)V/5,\\[5pt]
+I\mathop{\mathrm{tr}}\nolimits L_X-2V\ge5V/4\quad\text{when }\zeta\le1/20 .
+\end{gathered}
 ```
 
 In particular $`Z`$ increases weakly. The matrix bounds imply $`-2D_X\le Z\le D_X+I/(T-t)`$, so $`Z\ge0`$ and the latitude falls. If the limiting $`\zeta`$ at the initial collision were less than one, we would have $`Z\ge kD_X`$ for some constant $`k>0`$. Then $`(\log\zeta)'\le-k/t`$ by $`I\le2tD_X`$, which is inconsistent with $`\zeta\le1`$ near zero. [Pole](../ThreeBody/Pole.lean) checks this argument.

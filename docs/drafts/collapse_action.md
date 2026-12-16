@@ -20,7 +20,7 @@ Reverse time, placing the collision at $`t=0`$ and the prescribed configuration 
  \quad C=B^{-1}.
 ```
 
-Then $`I=\operatorname{tr}(BH)`$ and $`2K=\operatorname{tr}(\dot X B\dot X^t)`$. In edge order $`01,02,12`$, let $`\ell_i`$ be $`(1,0)^t,(0,1)^t,(1,-1)^t`$, respectively, and $`c_i`$ be $`G`$ times the corresponding product of masses. The positive potential is
+Then $`I=\mathop{\mathrm{tr}}\nolimits(BH)`$ and $`2K=\mathop{\mathrm{tr}}\nolimits(\dot X B\dot X^t)`$. In edge order $`01,02,12`$, let $`\ell_i`$ be $`(1,0)^t,(0,1)^t,(1,-1)^t`$, respectively, and $`c_i`$ be $`G`$ times the corresponding product of masses. The positive potential is
 
 ```math
  V(H)=\sum_i c_i(\ell_i^tH\ell_i)^{-1/2},\qquad
@@ -37,7 +37,7 @@ A total collision has zero angular momentum. At full rank the condition says tha
  \tag{1}
 ```
 
-Here the last identity follows from Newton's equation. The kinetic term on full-rank Gram paths is the supremum over symmetric $`P`$ of $`\operatorname{tr}(P\dot H-H P C P)/2`$. This is a jointly convex function of $`H,\dot H`$. Its maximizer is $`S`$. The related positive matrix metric is discussed by [Bhatia, Jain and Lim](https://arxiv.org/abs/1712.01504).
+Here the last identity follows from Newton's equation. The kinetic term on full-rank Gram paths is the supremum over symmetric $`P`$ of $`\mathop{\mathrm{tr}}\nolimits(P\dot H-H P C P)/2`$. This is a jointly convex function of $`H,\dot H`$. Its maximizer is $`S`$. The related positive matrix metric is discussed by [Bhatia, Jain and Lim](https://arxiv.org/abs/1712.01504).
 
 ## Existence and the singular boundary term
 
@@ -53,7 +53,7 @@ For every finite-action competitor $`Y`$ with $`Y(0)=0`$, Cauchy–Schwarz gives
 
 ## A supporting plane and the exact velocity
 
-Write $`N=Y^tY`$, $`\langle A,B\rangle=\operatorname{tr}(A^t B)`$ and $`\|Z\|_B^2=\operatorname{tr}(Z B Z^t)`$. Complete the square using (1) and integrate by parts. For every such competitor, allowing a different terminal matrix, the exact identity is
+Write $`N=Y^tY`$, $`\langle A,B\rangle=\mathop{\mathrm{tr}}\nolimits(A^t B)`$ and $`\|Z\|_B^2=\mathop{\mathrm{tr}}\nolimits(Z B Z^t)`$. Complete the square using (1) and integrate by parts. For every such competitor, allowing a different terminal matrix, the exact identity is
 
 ```math
 \begin{split}
@@ -69,7 +69,7 @@ Let $`W_T(H)`$ denote the minimum. It depends only on the terminal Gram matrix b
 
 ## Specifying energy or dilation
 
-Fix $`H`$ and put $`z=T^{-4/3}`$, $`w(z)=W_1(zH)`$. Newtonian scaling gives $`W_T(H)=T^{1/3}w(z)`$. The forward ejection has endpoint dilation $`D=\operatorname{tr}(S(T)H)`$. Integrating $`I''=2K+2E`$ gives $`W_T=2D-3ET`$, since $`I'(0+)=0`$ by finite kinetic action. Therefore
+Fix $`H`$ and put $`z=T^{-4/3}`$, $`w(z)=W_1(zH)`$. Newtonian scaling gives $`W_T(H)=T^{1/3}w(z)`$. The forward ejection has endpoint dilation $`D=\mathop{\mathrm{tr}}\nolimits(S(T)H)`$. Integrating $`I''=2K+2E`$ gives $`W_T=2D-3ET`$, since $`I'(0+)=0`$ by finite kinetic action. Therefore
 
 ```math
  D(T)=2 z^{3/4}w'(z),\qquad
@@ -79,7 +79,7 @@ Fix $`H`$ and put $`z=T^{-4/3}`$, $`w(z)=W_1(zH)`$. Newtonian scaling gives $`W_
 
 The positive strictly convex function $`w`$ is continuously differentiable. It is bounded near zero by the explicit trial $`([t(1-t)]^{2/3}+t\sqrt z)X_T`$ on $`[0,1]`$. It has a strictly positive lower bound there. Indeed a path that reaches mass radius one costs at least $`1/2`$ in kinetic action and one inside that radius costs at least $`\kappa`$ in potential action. Here $`\kappa=G(\sum_{i<j}m_i m_j)^{3/2}/\sqrt M`$. Convexity gives $`z w'(z)\to0`$ as $`z\downarrow0`$ by the secants at $`z/2`$ and $`2z`$.
 
-For large $`z`$, $`w(z)\ge z\operatorname{tr}(BH)/2`$ by kinetic action. Thus $`w'`$ is eventually bounded below by a positive constant. Wherever $`4zw'-w\ge0`$ we have $`w'>0`$. On that whole positive-derivative interval the bracket is strictly increasing by convexity, since
+For large $`z`$, $`w(z)\ge z\mathop{\mathrm{tr}}\nolimits(BH)/2`$ by kinetic action. Thus $`w'`$ is eventually bounded below by a positive constant. Wherever $`4zw'-w\ge0`$ we have $`w'>0`$. On that whole positive-derivative interval the bracket is strictly increasing by convexity, since
 
 ```math
  4z_2w'_2-4z_1w'_1-(w_2-w_1)
@@ -88,7 +88,7 @@ For large $`z`$, $`w(z)\ge z\operatorname{tr}(BH)/2`$ by kinetic action. Thus $`
 
 for $`z_2>z_1`$ and $`w'_i=w'(z_i)`$. It tends to infinity. Formula (3) now proves existence and uniqueness at every $`E\ge0`$. It also gives $`E(T)\to0`$ from below as $`T\to\infty`$. By continuity every energy strictly between the minimum and zero occurs at least twice. Two different times give distinct velocities by ordinary uniqueness up to the first endpoint.
 
-For the dilation statement, suppose $`D(T)\ge0`$ along a sequence $`T\to\infty`$. The upper bound $`S(T)\preceq B/T`$ and $`\operatorname{tr}(S(T)H)\ge0`$ force $`\|S(T)\|=O_H(1/T)`$ since $`H`$ is fixed and positive definite. The endpoint kinetic energy tends to zero, forcing $`E(T)\to -V(H)<0`$, a contradiction. Thus $`w'`$ is negative near zero. Strict convexity gives exactly one zero, and $`2z^{3/4}w'(z)`$ increases strictly from zero to infinity on the remaining ray. This proves the third assertion. For each nonnegative prescribed energy or dilation the scalar inverse can be bracketed by strict comparisons at rational times on either side. Computability of the fixed-time velocity is established by the polynomial certificates below.
+For the dilation statement, suppose $`D(T)\ge0`$ along a sequence $`T\to\infty`$. The upper bound $`S(T)\preceq B/T`$ and $`\mathop{\mathrm{tr}}\nolimits(S(T)H)\ge0`$ force $`\|S(T)\|=O_H(1/T)`$ since $`H`$ is fixed and positive definite. The endpoint kinetic energy tends to zero, forcing $`E(T)\to -V(H)<0`$, a contradiction. Thus $`w'`$ is negative near zero. Strict convexity gives exactly one zero, and $`2z^{3/4}w'(z)`$ increases strictly from zero to infinity on the remaining ray. This proves the third assertion. For each nonnegative prescribed energy or dilation the scalar inverse can be bracketed by strict comparisons at rational times on either side. Computability of the fixed-time velocity is established by the polynomial certificates below.
 
 ## Why direct arcs cover the terminal part of every noncollinear collapse
 
@@ -115,7 +115,7 @@ Every accumulation shape satisfies $`YL=\mathcal U Y`$, hence is a central confi
 For completeness, an Euler limit here forces motion on a line. A noncollinear state with zero angular momentum moves in a fixed plane, by (1) and uniqueness, also across regularized binaries. Use planar coordinates and let $`a=\det Y`$. Zero spin and unit norm imply $`wY^t`$ symmetric and traceless. Hence $`\det w=-a\|w\|_F^2`$, by multiplying by $`Y^{-t}`$ at full rank and using continuity. Differentiating twice gives
 
 ```math
- a''+\tfrac12 va'+(\operatorname{tr}L-2\mathcal U+4\|w\|_F^2)a=0 .
+ a''+\tfrac12 va'+(\mathop{\mathrm{tr}}\nolimits L-2\mathcal U+4\|w\|_F^2)a=0 .
 ```
 
 At an Euler limit the occupied eigenvalue of $`L`$ is $`\mathcal U`$ and the other is strictly larger. Indeed in the trace-one Gram disk, the derivative of the potential from that boundary point toward the interior equilateral minimizer is strictly negative by convexity, and its gradient is $`-L/2`$. The limiting first-order matrix for $`(a,a')`$ consequently has both eigenvalues in the open right half-plane. For that matrix $`A`$ take $`P=\int_0^\infty e^{-A^t u}e^{-A u}\,du`$. Then $`A^tP+PA=\mathrm{Id}`$, so on a late tail the squared $`P`$-norm grows at least exponentially unless zero. Since $`a,a'`$ are bounded it must be zero. Collinearity on this tail persists on the entire incoming solution by uniqueness and analytic regularization, which contradicts a noncollinear state.
@@ -185,7 +185,7 @@ To bound the endpoint velocity, keep the same $`R`$ and replace $`F`$ by $`F\pm\
 
 Indeed subtract the dual lower bound at the original endpoint from each trial upper bound at the perturbed endpoint. The only linear term remaining on the right is the dual slope. The two signs give the stated two-sided error.
 
-The [rational checker](../../checks/src/collapse_action.py) takes $`l_F=\det(F)_{\rm low}/\operatorname{tr}(F)_{\rm high}`$, and similarly for $`C`$. It uses $`\delta\le l_F/2`$ and $`\delta\le d_{i,\rm low}/4`$ on the first unit of $`x`$. Then $`D_F`$ changes in norm by at most $`\delta(7/3+2\|C R\|_F)`$ and $`d_i`$ by at most $`2\delta`$. If the unperturbed absolute polynomial residual in the edge term is bounded by $`b_i`$, its perturbed bound is $`b_i+10(1+b_i)\delta/d_{i,\rm low}`$ by expanding the cube. Using $`(a+b)^2\le2a^2+2b^2`$ gives the two nonnegative coefficients $`P,Q`$. Absolute coefficient sums on each local interval $`[-1,1]`$ bound suprema. At left endpoint $`x_0`$ the weight is bounded by $`2^{-\lfloor10x_0/21\rfloor}`$ since $`\exp(7/10)>2`$. The infinite tail uses three times that bound. All rounding in these inequalities is outward.
+The [rational checker](../../checks/src/collapse_action.py) takes $`l_F=\det(F)_{\rm low}/\mathop{\mathrm{tr}}\nolimits(F)_{\rm high}`$, and similarly for $`C`$. It uses $`\delta\le l_F/2`$ and $`\delta\le d_{i,\rm low}/4`$ on the first unit of $`x`$. Then $`D_F`$ changes in norm by at most $`\delta(7/3+2\|C R\|_F)`$ and $`d_i`$ by at most $`2\delta`$. If the unperturbed absolute polynomial residual in the edge term is bounded by $`b_i`$, its perturbed bound is $`b_i+10(1+b_i)\delta/d_{i,\rm low}`$ by expanding the cube. Using $`(a+b)^2\le2a^2+2b^2`$ gives the two nonnegative coefficients $`P,Q`$. Absolute coefficient sums on each local interval $`[-1,1]`$ bound suprema. At left endpoint $`x_0`$ the weight is bounded by $`2^{-\lfloor10x_0/21\rfloor}`$ since $`\exp(7/10)>2`$. The infinite tail uses three times that bound. All rounding in these inequalities is outward.
 
 ## Computability and the scope of a comparison
 

@@ -2,7 +2,7 @@
 
 [Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
 
-[Sharp orders at one binary collision](SharpAngles.md). A changing squared cosine has uniform order 17, or 15 in the upper angular range. At fixed masses with equal colliding partners, energy needs 12 or 14 depending on the third mass, and the orbit needs 16.
+[Sharp orders at one binary collision](SharpAngles.md). With energy and angular momentum magnitude known, a changing squared cosine requires order 17 in general. Order 15 suffices if the squared cosine is at least one third. At fixed masses with equal colliding partners, energy needs 12 or 14 depending on the third mass, and the orbit needs 16.
 
 ## Measuring total energy when the two colliding masses are equal
 

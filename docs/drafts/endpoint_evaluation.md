@@ -23,8 +23,8 @@ For the upper bound use the one semidecision $`T>S`$, tested by a finite regular
 Use the isosceles boundary equation (M4) at $`a=1`$. Start at $`\theta=-L`$ on the incoming Lagrange equilibrium, $`v=-\ell=-\sqrt6`$. Choose the unstable branch decreasing toward the negative base binary. In the unfolded coordinate this means beginning at $`-m`$ rather than $`-p`$. After the bounce the angle increases through $`-L`$ at $`m`$ and $`L`$ at $`p`$. The strict barrier calculation (`verify_spiral_return.py`) with 4096 intervals per piece $`[-m,0],[0,m],[m,p],[p,707/500]`$ proves
 
 ```math
- -1.639<v(0)<-1.633,\qquad
- -0.343<v(m)<-0.335,\qquad 1.543<v(p)<1.549 .
+ -1.639 < v(0)<-1.633,\qquad
+ -0.343 < v(m)<-0.335,\qquad 1.543 < v(p)<1.549 .
 ```
 
 Thus $`v<\ell`$ up to $`p`$, justifying the angular chart. By the 3977th interval on the last piece the lower barrier exceeds $`2.44969>\ell`$, with $`z<\sqrt2`$. A second mesh with 2048 cells per piece also passes. The threshold is crossed strictly in the **outer** sector $`L<\theta<\pi/2`$. If a turn occurred earlier on this final piece, then $`v^2=2V(\theta)>2V(L)`$ would already prove strict crossing.

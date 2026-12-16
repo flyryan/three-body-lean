@@ -174,7 +174,7 @@ On the selected mesh take a scalar continuous basis of vertex hats and cell bubb
 
 ```math
     J(R)=\int_0^1\left[
-      \tfrac12\operatorname{tr}(B\dot L^t R\dot L)
+      \tfrac12\mathop{\mathrm{tr}}\nolimits(B\dot L^t R\dot L)
       +\sum_i\frac{c_i^0}{\sqrt{\ell_i^t L^t R L\ell_i}}
                          \right]dt,\qquad
                c_i^0=T^2Gm_jm_k\quad (i=jk).                    \tag{BO8}
@@ -204,18 +204,18 @@ with controlled $`C_3`$. Indeed all lengths are bounded by the kinetic and initi
 Write $`M=B^{1/2} F B^{1/2}`$. In the correct orientation take the representative with mass columns
 
 ```math
-       \sqrt{\operatorname{tr} M}\,O Z,\qquad
-       Z=\frac{\sqrt M}{\sqrt{\operatorname{tr} M}},\qquad
+       \sqrt{\mathop{\mathrm{tr}}\nolimits M}\,O Z,\qquad
+       Z=\frac{\sqrt M}{\sqrt{\mathop{\mathrm{tr}}\nolimits M}},\qquad
        \theta(t)=-\int_0^t\langle J_0 Z,\dot Z\rangle\,dt
 ```
 
 where $`O`$ is rotation by $`\theta`$, and $`J_0`$ rotation by a right angle. Take these formulas first at the exact Gram path. They give the correct horizontal lift anchored at the positive square root at time zero. The angle formula and the variation comparison in Theorem BK apply on the entire interval by (BO1). At the trial Gram the normalized square root has controlled variation as well. For example factor $`R`$ conceptually and use the kinetic bound to bound the length of $`F`$, then use the separated lower eigenvalue from (BO1) and (BO9) in the two-dimensional square-root formula. The uniform root and angle errors are bounded by controlled multiples of $`e^{1/8}`$. For an anchor at the opposite end, use the same integral starting there.
 
-For precision about the computation, on a cell both $`\operatorname{tr} M`$ and $`\det M`$ are rational polynomials, obtained as $`\operatorname{tr}(B F)`$ and $`\det(B)\det(F)`$. One may use
+For precision about the computation, on a cell both $`\mathop{\mathrm{tr}}\nolimits M`$ and $`\det M`$ are rational polynomials, obtained as $`\mathop{\mathrm{tr}}\nolimits(B F)`$ and $`\det(B)\det(F)`$. One may use
 
 ```math
        \sqrt M=\frac{M+\sqrt{\det M}\,\mathrm{Id}}
-                         {\sqrt{\operatorname{tr} M+2\sqrt{\det M}}}.
+                         {\sqrt{\mathop{\mathrm{tr}}\nolimits M+2\sqrt{\det M}}}.
 ```
 
 Use the dyadic range partition from the proof of (BO8) on both scalar polynomials. On a joint interval in this partition they have known factor-two ranges. Binomial expansions centered on these ranges give uniform polynomial approximations to their square roots and reciprocal square roots. The sum in the denominator has a factor-two range as well. For this last composition use slightly enlarged bounds for the inner approximation, still with the ratio of deviation to midpoint strictly less than one by an absolute margin. On omitted root neighborhoods one may instead use the range at their midpoint with a factor-two allowance, by a polynomial coefficient derivative bound and choosing the neighborhoods correspondingly short. Constant matrix square roots from $`B`$ and final isometries in fixed dimension require only ordinary algebraic arithmetic. Join the approximants continuously by linear endpoint corrections within their error allowances.

@@ -8,7 +8,7 @@
 <summary>Definitions and results used below</summary>
 
 * [K · How the number of launches changes](collapse_count.md)
-* [S · Isolating possible launches](launch_atlas.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 
 </details>
 
@@ -64,7 +64,7 @@ Choose disjoint small neighborhoods of the incoming Euler rest points away from 
 Let $`g`$ be the oriented planar determinant of the first two perimeter-normalized edge vectors $`Q(U_0),Q(U_1)`$. It is polynomial in the core coordinates. It is the signed normalized mass area times a smooth factor bounded above and below by positive constants, up to a constant sign. Its zeros are precisely line-ups. With $`\partial`$ the Lie derivative in $`s`$ of the bounded polynomial system, including the parameters as constant variables, choose a finite $`N\ge2`$ with
 
 ```math
-       \partial^N g=\sum_{j<N} c_j\partial^j g
+       \partial^N g=\sum_{j < N} c_j\partial^j g
 ```
 
 for polynomials $`c_j`$. This follows by stabilization of the increasing polynomial ideals, or one can differentiate a relation of smaller order. The vector $`J=(g,\partial g,\ldots,\partial^{N-1}g)`$ solves a linear homogeneous system with bounded coefficients on the compact set. Thus passage through the leftover intervals changes $`\log|J|`$ by at most a bounded amount in total. The norm is nonzero since $`g`$ starts nonzero. Also only boundedly many zeros lie in these intervals. In fact, on an interval of length $`\Delta<1`$ with $`N`$ distinct zeros, successive applications of Rolle and integration give $`\sup|\partial^jg|\le\Delta^{N-j}\sup|\partial^Ng|`$. Choosing $`\Delta(1+\sum\sup|c_j|)<1`$ gives a contradiction. This argument applies through a zero of the physical clock derivative. It also proves the binary count, since the Euler neighborhoods contain no binary. For background on polynomial differential ideals and zero counts see [Novikov and Yakovenko](https://www.wisdom.weizmann.ac.il/~yakov/lleida.pdf).
@@ -73,7 +73,7 @@ Inside an Euler neighborhood let $`\alpha=\det Y`$ be signed area, with prime de
 
 ```math
    \alpha''+\tfrac v2\alpha'
-         +(\operatorname{tr}L(Y)-2\mathcal U+4\|w\|^2)\alpha=0.
+         +(\mathop{\mathrm{tr}}\nolimits L(Y)-2\mathcal U+4\|w\|^2)\alpha=0.
  \tag{L3}
 ```
 

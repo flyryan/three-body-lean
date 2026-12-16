@@ -4,7 +4,7 @@
 
 ## Burrau’s Pythagorean triangle
 
-Victor Szebehely and C. Frederick Peters, [*Complete Solution of a General Problem of Three Bodies*](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1), *The Astronomical Journal* 72 (1967), 876. They computed the escape of mass 3 and the permanent binary formed by masses 4 and 5 for the release from rest.
+Victor Szebehely and C. Frederick Peters, [*Complete Solution of a General Problem of Three Bodies*](https://adsabs.harvard.edu/pdf/1967AJ.....72..876S#page=1), *The Astronomical Journal* 72 (1967), [876](https://doi.org/10.1086/110355). They computed the escape of mass 3 and the permanent binary formed by masses 4 and 5 for the release from rest.
 
 The [verification question](https://lefttosolve.com/physics/p/pythagorean-three-body-problem-escape-proof) specifies the same initial data. Two earlier sources matter when assessing what has already been proved or proposed.
 
@@ -37,7 +37,7 @@ For the [arbitrary-mass families](Integrals.md), compare the spatial existence a
 
 [Heggie and Rasio (1996)](https://arxiv.org/pdf/astro-ph/9506082#page=3) and [Hamers and Samsing (2019)](https://arxiv.org/pdf/1906.08666#page=2) provide context for the use of tidal forces and orbit averages in distant encounters. The [proof here](Torque.md) takes a limit in the exact equations along an escaping orbit and evaluates the minimum distances even when the limiting eccentricity is one.
 
-[Chazy’s 1929 account](https://archive.numdam.org/item/JMPA_1929_9_8__353_0.pdf#page=2) describes motion with one body escaping and limiting orbital elements for the bound pair. The [ellipse estimate](Ellipse.md) gives explicit bounds for the two directions of approximation on every late two-unit interval for the specified 3–4–5 launches.
+[Chazy’s 1929 account](https://www.numdam.org/item/JMPA_1929_9_8__353_0.pdf#page=2) describes motion with one body escaping and limiting orbital elements for the bound pair. The [ellipse estimate](Ellipse.md) gives explicit bounds for the two directions of approximation on every late two-unit interval for the specified 3–4–5 launches.
 
 For [escape with subsequent binary contacts](Ejection.md), compare [Hietarinta and Mikkola on one-dimensional motion](https://arxiv.org/pdf/chao-dyn/9304001#page=11). The exponent $`2/3`$ already occurs in [Marchal and Saari’s 1976 theorem](https://doi.org/10.1016/0022-0396(76)90101-7), [restated as theorem 1.3 here](https://link.springer.com/content/pdf/10.1007/s00222-024-01289-7.pdf#page=3). Our [interval bound](Ejection.md#a-check-using-positions-at-two-times) concerns a specified body at negative energy, includes binary collisions and gives an explicit coefficient and shift.
 
@@ -58,6 +58,8 @@ For the classical circle traced by a Kepler velocity vector, see [Gibbons on Ham
 [Gerbet and Röbenack, pp. 3–4](https://d-nb.info/1308694458/34#page=3) explain the ascending chain of polynomial ideals used to compare two output histories. The [finite comparison in Lean](FiniteRecord.md) also handles the change of time at binary collisions and determines the maximal interval. [Binyamini, Corollary 1](https://arxiv.org/pdf/1406.1858#page=4) supplies the multiplicity estimate for a [separate upper bound](FiniteRecord.md#an-explicit-upper-bound-outside-lean).
 
 Two related inverse problems use different information. [Moeckel’s proof of Saari’s conjecture](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631) characterizes motions with constant moment of inertia. [Hsiang and Straume](https://arxiv.org/abs/1803.06866) study how the geometry of a changing triangle shape and the shape potential can determine the timed planar motion. [The finite count here](FiniteOrbits.md) uses only local coefficients of the moment of inertia at a binary collision in space. The three masses, energy and angular momentum can all be unknown.
+
+[Mitra and Cao](https://arxiv.org/abs/2612.01111) study four equal masses moving in a plane without collisions. Their question is whether constant moment of inertia forces rigid rotation. For arbitrary positive masses their [separate four-body project](https://saariproject.web.illinois.edu/#derivative-cutoff) describes a bound on how many vanishing derivatives would force constancy. Here the [sharp order of 20](Twenty.md) concerns a changing size graph at a binary collision of three bodies in space, with the masses and gravity known.
 
 ## Three separate distance histories
 
@@ -137,6 +139,8 @@ The [moving-start argument](MovingLineup.md) uses the Riccati equation for the v
 
 The [starting-data proof](StartingData.md) uses those classical ideas. It derives its estimates in physical time and states exactly what has to extend continuously across an earlier two-body contact. Its inclusion here records the scope of the formal verification. No priority claim is made for these tests.
 
+[Barutello, Canneori and Terracini, pp. 2–4](https://arxiv.org/pdf/2001.05368#page=3) study a local uniqueness question for collision paths that minimize Jacobi length. They take starting points close to collision and directions near a nondegenerate central configuration that minimizes the potential on the sphere. The [direct collapse problem here](DirectCollapse.md) asks which launches reach total collision before the bodies first line up.
+
 ## Continuing through two-body collisions
 
 The [spatial theorem](Spatial.md) combines a system of equations for all three pairs with a comparison against every physical curve satisfying the stated contact rules. Several parts of this question have a long history.
@@ -154,7 +158,7 @@ For comparison, [`Physical`](../ThreeBody/SpatialFlight.lean#L26) gives the exac
 
 [The discussion of binary collisions in Féjoz’s survey, PDF p. 25](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz_2014_nbp.pdf#page=25) describes the classical change of time that makes a pair collision regular. [Moeckel, Theorem 1](https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf#page=2) characterizes three-body motions with constant moment of inertia. [The inverse question here](OneGraph.md) compares two varying size records, with no masses supplied for the second solution. A useful comparison would be a reconstruction theorem for this same class of escaping systems.
 
-[Chazy, 1922, pp. 85–86](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=58) discusses small relative angular momentum and a fourth-power estimate for the instantaneous orbit. [Lévy, *Les approches dans le problème des trois corps*, 1943, `18, p. 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) asks in passing whether the listed symmetries exhaust the motions with infinitely many collisions in that setting. [Compare the hypotheses](LongRange.md#what-lévy-suggested) and [the theorem at launch](Recurrence.md#what-to-look-for).
+[Chazy, 1922, pp. 85–86](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=58) discusses small relative angular momentum and a fourth-power estimate for the instantaneous orbit. [Lévy, *Les approches dans le problème des trois corps*, 1943, §18, p. 44, footnote 1](https://www.numdam.org/item/THESE_1943__252__1_0.pdf#page=49) asks in passing whether the listed symmetries exhaust the motions with infinitely many collisions in that setting. [Compare the hypotheses](LongRange.md#what-lévy-suggested) and [the theorem at launch](Recurrence.md#what-to-look-for).
 
 ## The cost of prediction
 

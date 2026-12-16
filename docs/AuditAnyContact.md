@@ -2,7 +2,7 @@
 
 [Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
 
-[Known masses, gravity and energy](AnyContact.md) let a single binary collision identify the starting positions and velocities. The proof works for every direction and every colliding pair.
+With [known masses, gravity and energy](AnyContact.md), the size record through order 16 at one binary collision determines the starting positions and velocities up to a change of reference frame and exchanges of equal masses. The proof works for every direction and every colliding pair.
 
 ## The first signed term due to the changing tidal field
 

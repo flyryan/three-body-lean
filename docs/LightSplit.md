@@ -36,7 +36,7 @@ For example, 417 and 583 give the second row. Taking $`B=y`$ and $`C=1-y`$ gives
 Lean bounds both cutoffs as follows.
 
 ```math
-\begin{aligned} 0.41668172271&<x<0.41668172272,\\ 0.41873980355&<y<0.41873980358. \end{aligned}
+\begin{aligned} 0.41668172271& < x<0.41668172272,\\ 0.41873980355& < y<0.41873980358. \end{aligned}
 ```
 
 At $`x`$ the order-19 exception is already gone. At $`y`$ the single order-20 exception still occurs. [The counts determine both cutoffs uniquely](../ThreeBody/SpaceRaritySplitCount.lean#L56). Each exceptional ratio gives [a real mass system at the specified gravity](../ThreeBody/SpaceRaritySplitData.lean#L33) by taking $`A=q(B+C)`$.

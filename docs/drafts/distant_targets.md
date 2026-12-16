@@ -22,7 +22,7 @@ Use the closed cone $`\mathcal C`$ of two by two positive semidefinite mass Gram
           d_h(A,B)=\inf_{T>0}\big(W_T(A,B)+hT\big).
 ```
 
-The value at equal arguments is zero. The subscript on the distance is an energy. Write $`r(A)=\sqrt{\operatorname{tr} A}`$. A **horofunction** is a locally uniform limit of
+The value at equal arguments is zero. The subscript on the distance is an energy. Write $`r(A)=\sqrt{\mathop{\mathrm{tr}}\nolimits A}`$. A **horofunction** is a locally uniform limit of
 
 ```math
        F_B(A)=d_h(A,B)-d_h(0,B),\qquad r(B)\longrightarrow\infty.
@@ -46,7 +46,7 @@ Every horofunction $`F`$ is convex in the three Gram entries. Indeed $`d_h(A,B)^
 
 ```math
           F(H_X(u))-F(H_X(v))
-             =\int_u^v(K_X+U_X+h)\,dt\qquad(0\le u<v).             \tag{W1}
+             =\int_u^v(K_X+U_X+h)\,dt\qquad(0\le u < v).             \tag{W1}
 ```
 
 There is such a ray from every $`A`$. Indeed choose the finite minimizing arcs to the sequence defining $`F`$. Their physical durations tend to infinity. To see this, (G2) and $`K=h+U`$ imply
@@ -63,7 +63,7 @@ Every $`F`$ is continuously differentiable on the positive definite cone, and th
               \dot X(0)=X_0 P_0,\qquad P_0=-2\nabla F(A),         \tag{W2}
 ```
 
-using the trace pairing. To see this, vary a short ordinary prefix of a calibrating ray at its start while keeping its other end fixed. Local smooth lifts of the varying initial Gram are available. By the Lipschitz bound the varied action plus the value of $`F`$ at the other end is an upper test for $`F`$ at $`A`$. Its first derivative is $`-\operatorname{tr}(P_0\,dA)/2`$ by first variation and symmetry of $`P_0`$. A convex function with such an upper test is differentiable there. Continuity of the gradient also follows by prefix compactness and uniqueness. In particular the finite launching velocities converge locally uniformly in noncollinear starts, on choosing continuous local representatives for the initial placement. Equal launch rules on the positive cone give equal normalized functions by integration and continuity.
+using the trace pairing. To see this, vary a short ordinary prefix of a calibrating ray at its start while keeping its other end fixed. Local smooth lifts of the varying initial Gram are available. By the Lipschitz bound the varied action plus the value of $`F`$ at the other end is an upper test for $`F`$ at $`A`$. Its first derivative is $`-\mathop{\mathrm{tr}}\nolimits(P_0\,dA)/2`$ by first variation and symmetry of $`P_0`$. A convex function with such an upper test is differentiable there. Continuity of the gradient also follows by prefix compactness and uniqueness. In particular the finite launching velocities converge locally uniformly in noncollinear starts, on choosing continuous local representatives for the initial placement. Equal launch rules on the positive cone give equal normalized functions by integration and continuity.
 
 Here are two useful restrictions on rays calibrating the same function. For any two of them write $`\overline H=(H_X+H_Y)/2`$, and write $`V(H)=U(X)`$ when $`H=X^tX`$. Stacking the lifts as in Theorem G gives
 
@@ -80,9 +80,9 @@ For two full-rank rays from the **same initial Gram**, write $`P_X=X^{-1}\dot X`
 
 ```math
  \begin{aligned}
-  \mathcal B &= \operatorname{tr}\big((P_X-P_Y)(H_X-H_Y)\big),\\ \dot{\mathcal B}
-    &=\operatorname{tr}\big((P_X-P_Y)^2(H_X+H_Y)\big)
-     -\operatorname{tr}\big((L_X-L_Y)(H_X-H_Y)\big)\ \ge0.
+  \mathcal B &= \mathop{\mathrm{tr}}\nolimits\big((P_X-P_Y)(H_X-H_Y)\big),\\ \dot{\mathcal B}
+    &=\mathop{\mathrm{tr}}\nolimits\big((P_X-P_Y)^2(H_X+H_Y)\big)
+     -\mathop{\mathrm{tr}}\nolimits\big((L_X-L_Y)(H_X-H_Y)\big)\ \ge0.
  \end{aligned} \tag{W4}
 ```
 

@@ -46,10 +46,13 @@ Imagine running two proposed films of the fall side by side. In each frame one c
 
 ### The comparison
 
-Remove translation and use [mass coordinates](../ThreeBody/BrakeContact.lean#L54) with two vector columns $`X=(x,y)`$. Then $`I=\|X\|^2=\|x\|^2+\|y\|^2`$ and $`K=\|X'\|^2/2`$. Write $`A[Z]=\operatorname{tr}(A Z^\top Z)`$ for the value of a symmetric two-by-two matrix on a pair of columns. Before alignment, zero angular momentum gives a symmetric matrix $`R_X`$ satisfying
+Remove translation and use [mass coordinates](../ThreeBody/BrakeContact.lean#L54) with two vector columns $`X=(x,y)`$. Then $`I=\|X\|^2=\|x\|^2+\|y\|^2`$ and $`K=\|X'\|^2/2`$. Write $`A[Z]=\mathop{\mathrm{tr}}\nolimits(A Z^\top Z)`$ for the value of a symmetric two-by-two matrix on a pair of columns. Before alignment, zero angular momentum gives a symmetric matrix $`R_X`$ satisfying
 
 ```math
-X'=X R_X,\qquad X''=-X L_X,\qquad R_X'=-R_X^2-L_X,\qquad j_X=I'/2=R_X[X].
+\begin{gathered}
+X'=X R_X,\qquad X''=-X L_X,\\[5pt]
+R_X'=-R_X^2-L_X,\qquad j_X=I'/2=R_X[X].
+\end{gathered}
 ```
 
 The force matrix $`L_X`$ is positive definite. Starting at $`R_X=0`$, every fixed direction acquires a [negative rate](../ThreeBody/BrakeShrink.lean#L43). For two falls compared over the same interval, form
@@ -61,7 +64,10 @@ J=R_X[X]-R_X[Y]+R_Y[Y]-R_Y[X].
 The [derivative identity](../ThreeBody/BrakeComparison.lean#L48) reads
 
 ```math
-J'=D_X(Y)+D_Y(X),\qquad D_X(Y)=\|Y'-Y R_X\|^2+2U(Y)-3U(X)+L_X[Y].
+\begin{gathered}
+J'=D_X(Y)+D_Y(X),\\[5pt]
+D_X(Y)=\|Y'-Y R_X\|^2+2U(Y)-3U(X)+L_X[Y].
+\end{gathered}
 ```
 
 The final three terms of $`D_X(Y)`$ together are nonnegative. Apply the tangent inequality for the strictly convex function $`s\mapsto s^{-1/2}`$ to each squared separation. [Equality forces matching lengths](../ThreeBody/BrakeComparison.lean#L33). This is the reason that a constant $`J`$ determines the whole history.

@@ -121,7 +121,7 @@ Since $`|x|\le2d`$ and $`\Re r\ge.998`$, the bound is $`2d^2`$. Thus $`|F-1|\le3
 
 For a letter $`i`$ between two consecutive minima give the left and right halves three parameters each, two amplitudes $`\alpha_i`$ and $`\rho_i`$ respectively and their two lengths in $`\tau`$. In the following formulas the index $`i`$ means site in the word, and $`l_i\in\{1,2,3\}`$ its letter. Both triples are centered at the same stored vector $`c_{s_i l_i}`$ with width $`\omega`$ in every coordinate. Write their six **normalized deviations** as $`\xi_i`$, so that an actual triple is its center plus $`\omega`$ times its deviations. All amplitude moduli are strictly below four for $`|\xi_i|_\infty\le1`$.
 
-There are two rational four-by-two matrices $`H_s`$. Put $`F_0=\operatorname{diag}(1,1,-1,-1)`$. The left and right initial data (AW3) for letter $`i`$ are
+There are two rational four-by-two matrices $`H_s`$. Put $`F_0=\mathop{\mathrm{diag}}\nolimits(1,1,-1,-1)`$. The left and right initial data (AW3) for letter $`i`$ are
 
 ```math
   z_L=H_{s_i}\alpha_i+F_0 H_{-s_i}\rho_{i-1},\qquad

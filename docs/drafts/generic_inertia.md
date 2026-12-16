@@ -126,7 +126,7 @@ In particular when all non-skew entries in these expressions are $`O(R)`$, the d
 
 ## Excluding a single shrinking length
 
-Suppose exactly one length shrinks. Relabel so $`r_1`$ has positive order $`\alpha`$. The other two lengths either stay units or both diverge with the same order, by the equation for $`I`$. Let $`R`$ have order $`\min(0,\operatorname{ord} b,\operatorname{ord} d)`$. Then $`b,c,d=O(R)`$. If $`R`$ diverges, $`b,d,c`$ all have its order, since $`mp\, b+np\, d`$ has no divergent part and $`2c=a+b-d`$. We have $`g,h=O(\varepsilon R^{-3/2})`$.
+Suppose exactly one length shrinks. Relabel so $`r_1`$ has positive order $`\alpha`$. The other two lengths either stay units or both diverge with the same order, by the equation for $`I`$. Let $`R`$ have order $`\min(0,\mathop{\mathrm{ord}}\nolimits b,\mathop{\mathrm{ord}}\nolimits d)`$. Then $`b,c,d=O(R)`$. If $`R`$ diverges, $`b,d,c`$ all have its order, since $`mp\, b+np\, d`$ has no divergent part and $`2c=a+b-d`$. We have $`g,h=O(\varepsilon R^{-3/2})`$.
 
 By (GI2) the leading term of $`C`$ is $`k\varepsilon^{-\alpha}`$ for a nonzero free constant $`k`$. Put $`W=U-mp/r_2-np/r_3`$ with $`U`$ the reference potential. Then
 
@@ -275,8 +275,8 @@ has no algebraic solution. Indeed $`(\sqrt Q)''`$ is a nonzero constant times $`
 Write $`\Delta`$ for the difference between the aligned candidate and the original reference, now in the same field. Set
 
 ```math
- k=\min\{\operatorname{ord}\Delta a,\operatorname{ord}\Delta b,
-         \operatorname{ord}\Delta c,\ 1+\operatorname{ord}\Delta\lambda\}.
+ k=\min\{\mathop{\mathrm{ord}}\nolimits\Delta a,\mathop{\mathrm{ord}}\nolimits\Delta b,
+         \mathop{\mathrm{ord}}\nolimits\Delta c,\ 1+\mathop{\mathrm{ord}}\nolimits\Delta\lambda\}.
 ```
 
 Zero has order $`+\infty`$. If $`k`$ is finite it is positive. Let $`a_*,b_*,c_*`$ be the respective coefficients of the differences at order $`k`$, and $`\ell_*`$ the coefficient of $`\Delta\lambda`$ at order $`k-1`$. The force coefficient differences have order at least $`1+k`$, since the signed lengths already agree at leading order. By (GI4) the derivative of the skew difference also has order at least $`1+k`$, so $`\ell_*`$ is constant in free time. In the difference of the two $`a'''`$ equations, at degree $`k`$ only the skew term can contribute on the right:

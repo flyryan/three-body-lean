@@ -8,6 +8,7 @@
 <summary>Definitions and results used below</summary>
 
 * [J · Counting launches at nonnegative energy](all_collapses.md)
+* [S1–S4 · Excluding an earlier lineup](shape_barrier.md)
 * [S · Isolating possible launches](launch_atlas.md)
 
 </details>

@@ -48,7 +48,7 @@ At a collision the [statement](../ThreeBody/DatedLine.lean#L27) includes positio
 For fixed noncollinear positions $`Q`$, let $`U(Q)=G\sum_{i<j} m_i m_j/r_{ij}`$. At release the kinetic energy is zero. At the picture it is strictly positive. The total energy $`E`$ satisfies
 
 ```math
--U(Q)<E<0.
+-U(Q) < E<0.
 ```
 
 [Lean checks both directions](../ThreeBody/TimeEnergy.lean#L24). Every energy in that interval occurs exactly once as the elapsed time runs from zero to infinity. The correspondence is strictly increasing and continuous in both directions. A longer fall to the same triangle has more kinetic energy there. For a fixed collision the [corresponding interval](../ThreeBody/TimeEnergy.lean#L56) is every negative energy. Energy in that statement is evaluated before impact. For three separate bodies in a line, the [lower energy limit](ArrivalTimes.md#where-the-limits-come-from) lies strictly between $`-U(Q)`$ and 0. A [single Lean theorem](../ThreeBody/LineSchedule.lean#L85) gives the complete time and energy correspondence for all three cases.

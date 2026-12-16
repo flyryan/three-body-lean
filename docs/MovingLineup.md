@@ -17,7 +17,7 @@ Take the gravitational constant to be 1. Positions and velocities have horizonta
 [Lean proves](../ThreeBody/GrowingMotion.lean#L66) that these starting data give a first lineup with **body 1 in the middle**, all three bodies still distinct, at a time
 
 ```math
-\frac{1199}{1200}<T<1 .
+\frac{1199}{1200} < T<1 .
 ```
 
 The sides start at [20, 51 and 37](../ThreeBody/GrowingExample.lean#L27) for pairs 1–2, 2–3 and 1–3. [Each distance increases strictly on the entire closed interval](../ThreeBody/GrowingMotion.lean#L42). The [initial rate of change of the area](../ThreeBody/GrowingLineup.lean#L59) is positive. The proof uses six times the ordinary area, which starts at 1,836 and has initial derivative 1,836.

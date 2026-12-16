@@ -18,7 +18,7 @@ Fix the labelled noncollinear starting triangle, positive masses, $`G`$ and cent
 
 ## The count and two geometric tests
 
-Write $`X`$ for the two mass-orthonormal columns in the plane, $`I=\operatorname{tr}(X^tX)`$ and
+Write $`X`$ for the two mass-orthonormal columns in the plane, $`I=\mathop{\mathrm{tr}}\nolimits(X^tX)`$ and
 
 ```math
   r(X)=\sqrt{1-4\det(X^tX)/I^2}.
@@ -38,7 +38,7 @@ Here $`r`$ denotes the radius in the normalized **shape disk**. The mass radius 
 The functions $`E_*,T_*`$ are computable on this domain and locally analytic in the data. For a nonequilateral placement,
 
 ```math
-                 -U_0<E_*<-\kappa/R_0 .
+                 -U_0 < E_*<-\kappa/R_0 .
 ```
 
 For an equilateral placement the two extremes agree with $`E_*`$. These are exact statements about real energies. A finite-precision measurement straddling $`E_*`$ need not select a row.
@@ -91,16 +91,16 @@ The endpoint is fixed. By the fixed-time theorem and the analytic direct chart, 
 Use $`H=X^tX`$ and the symmetric $`S`$ with $`X'=XS`$. The kinetic functional of $`H`$ is
 
 ```math
- K(H)=\frac12\int\operatorname{tr}(H S^2)\,dt,\qquad H'=SH+HS.
+ K(H)=\frac12\int\mathop{\mathrm{tr}}\nolimits(H S^2)\,dt,\qquad H'=SH+HS.
 ```
 
-Every nearby positive path of the indicated regularity lifts with the prescribed terminal factor by this equation. The possible singularity at zero causes no boundary contribution, since $`H=O(t^{4/3})`$, $`S=O(t^{-1})`$ and the same bounds hold for their parameter variations. Equivalently the integrand is the maximum over symmetric $`D`$ of $`\operatorname{tr}(H'D-HD^2)/2`$. In direction $`R`$ let $`P`$ solve
+Every nearby positive path of the indicated regularity lifts with the prescribed terminal factor by this equation. The possible singularity at zero causes no boundary contribution, since $`H=O(t^{4/3})`$, $`S=O(t^{-1})`$ and the same bounds hold for their parameter variations. Equivalently the integrand is the maximum over symmetric $`D`$ of $`\mathop{\mathrm{tr}}\nolimits(H'D-HD^2)/2`$. In direction $`R`$ let $`P`$ solve
 
 ```math
                HP+PH=R'-SR-RS .
 ```
 
-The second and third directional derivatives of $`K`$ are $`\int\operatorname{tr}(H P^2)`$ and $`-3\int\operatorname{tr}(R P^2)`$. In the maximum formula substitution of $`S+\epsilon P`$ has error of order four for $`H+\epsilon R`$, because the maximizing argument differs by order two. For the derivatives used here the estimates after factoring $`t^{4/3}`$ out of $`H,R`$ and $`t^{-1}`$ out of $`S,P`$ are uniform down to zero.
+The second and third directional derivatives of $`K`$ are $`\int\mathop{\mathrm{tr}}\nolimits(H P^2)`$ and $`-3\int\mathop{\mathrm{tr}}\nolimits(R P^2)`$. In the maximum formula substitution of $`S+\epsilon P`$ has error of order four for $`H+\epsilon R`$, because the maximizing argument differs by order two. For the derivatives used here the estimates after factoring $`t^{4/3}`$ out of $`H,R`$ and $`t^{-1}`$ out of $`S,P`$ are uniform down to zero.
 
 Take $`R=-u\partial_u H`$, $`U_i=c_i/|X b_i|`$ and
 
@@ -113,7 +113,7 @@ where $`\mathcal H`$ is the path Hessian of $`uK+V`$. Stationarity gives $`\math
 
 ```math
       Q=\int\sum_i U_i\delta_i
-       =u\int\operatorname{tr}(HP^2)+3\int\sum_i U_i\delta_i^2. \tag{AO3}
+       =u\int\mathop{\mathrm{tr}}\nolimits(HP^2)+3\int\sum_i U_i\delta_i^2. \tag{AO3}
 ```
 
 Differentiating the stationary value a third time gives
@@ -121,7 +121,7 @@ $`u^3 a'''=3u K''[R,R]-(uK+V)'''[R,R,R]`$. Terms with the second path derivative
 
 ```math
  u^2\mathcal E''=
-     6u\int\operatorname{tr}(R P^2)
+     6u\int\mathop{\mathrm{tr}}\nolimits(R P^2)
        +3\int\sum_i U_i\delta_i(1-6\delta_i+10\delta_i^2).       \tag{AO4}
 ```
 
@@ -142,7 +142,7 @@ The numerator estimate uses $`U\ge\kappa/\sqrt I`$ and $`\int_0^1(1-t)t^{-1/2}dt
 Keep $`u`$ fixed and vary the placement by multiplying the endpoint by a positive scalar. The derivative $`J`$ at scalar one satisfies $`J=X+3u\partial_u X`$ by homogeneity. Define matrices on the **physical** two-plane by
 
 ```math
- A=J X^{-1},\qquad M=\operatorname{sym} A,\qquad
+ A=J X^{-1},\qquad M=\mathop{\mathrm{sym}}\nolimits A,\qquad
  G_x=XX^t,\qquad B_x=u A'G_x,\qquad n_i=X b_i/|X b_i|.
 ```
 
@@ -157,7 +157,7 @@ Here $`1`$ in a matrix formula denotes the identity. The following system holds 
 ```math
  \begin{aligned}
    u M'&=\mathcal D_t B_x,&
-   \mathcal D_t C&=\operatorname{sym}(C G_x^{-1}),\\ B_x'&=3\mathcal C_t M,&
+   \mathcal D_t C&=\mathop{\mathrm{sym}}\nolimits(C G_x^{-1}),\\ B_x'&=3\mathcal C_t M,&
    \mathcal C_t N&=\sum_i U_i(n_i^t N n_i)n_i n_i^t .
  \end{aligned}                                                   \tag{AO7}
 ```
@@ -183,7 +183,7 @@ First the entire direct arc stays inside the prescribed disk. Write $`z_i`$ for 
 
 Their gradients have norm one and are obtained by doubling the arguments of $`b_i`$. Also $`\sum c_i |b_i|^2 z_i=0`$. At disk radius $`s`$ one has $`\max z_i\ge s/(1+L)`$ and $`\min z_i\le-s/(1+L)`$. Indeed orient the three gap vectors cyclically. Their positive dependence makes the three directions surround zero, and the pairwise angles are obtuse with absolute cosine at least $`1/(1+L)`$. The three gaps on the circle of doubled arguments are the three supplementary angles doubled, all at most $`2\arccos(1/(1+L))`$.
 
-At $`s>(B-1)(1+L)`$ one has $`\operatorname{tr}L(Y)-2U(Y)>0`$ for $`Y=X/\sqrt I`$, with $`L(Y)`$ the Newton force matrix. The sign is that of
+At $`s>(B-1)(1+L)`$ one has $`\mathop{\mathrm{tr}}\nolimits L(Y)-2U(Y)>0`$ for $`Y=X/\sqrt I`$, with $`L(Y)`$ the Newton force matrix. The sign is that of
 
 ```math
                  -\sum_i c_i |b_i|^2 z_i
@@ -231,8 +231,8 @@ In Jacobi axes adapted to the label interchange the motion is diagonal with posi
 For the two diagonal entries of $`M`$, (AO7) gives
 
 ```math
- -u(\operatorname{diag}(x^2,y^2) Z')'+3C Z=0,\qquad
- C=\operatorname{diag}(U_b,0)+
+ -u(\mathop{\mathrm{diag}}\nolimits(x^2,y^2) Z')'+3C Z=0,\qquad
+ C=\mathop{\mathrm{diag}}\nolimits(U_b,0)+
        U_s\binom{\theta}{1-\theta}(\theta,1-\theta),
 ```
 
@@ -256,8 +256,8 @@ The diagonal forces $`L_i=u\lambda_i`$ are
 Put $`N(t)`$ equal to the restriction of $`\mathcal R_t`$ to diagonal matrices, in the diagonal basis. This restriction is invariant by the reflection symmetry. Then
 
 ```math
- u\,\operatorname{diag}(g_1,g_2) Z'=N Z,\qquad
- N'=3C-N\operatorname{diag}(1/(u g_1),1/(u g_2))N .
+ u\,\mathop{\mathrm{diag}}\nolimits(g_1,g_2) Z'=N Z,\qquad
+ N'=3C-N\mathop{\mathrm{diag}}\nolimits(1/(u g_1),1/(u g_2))N .
 ```
 
 For the differential equation, take two regular variations whose diagonal endpoint columns are independent at time $`t`$. They remain independent nearby and solve the same equations on every prefix. Differentiating the first identity on that neighborhood gives the second. Also $`N(t)=O(t^{1/3})`$ at zero by using the linear trial $`\tau N_0/t`$ in (AO8) for a unit terminal value $`N_0`$. Indeed $`g_i(\tau)=O(\tau^{4/3})`$ and $`C(\tau)=O(\tau^{-2/3})`$. Thus $`N_{12}>0`$. Its equation has the form $`K'=3C_{12}-bK`$ with $`b>0`$, so the initial contribution from any cutoff tends to zero and the forcing is positive.
@@ -337,13 +337,13 @@ Take the following placements in three-space.
 For S the time $`T_*`$ is within $`10^{-9}`$ of $`1.0058523280625`$. Its energy satisfies
 
 ```math
-     -9.579469011004478425<E_*<-9.579469011004478418 .
+     -9.579469011004478425 < E_*<-9.579469011004478418 .
 ```
 
 For I the time is within $`10^{-9}`$ of $`0.7402393916875`$ and
 
 ```math
-     -1.316935585733430508<E_*<-1.316935585733430505 .
+     -1.316935585733430508 < E_*<-1.316935585733430505 .
 ```
 
 The two durations on each row have separate enclosures of width $`2\cdot10^{-12}`$. The printed centers are within $`2\cdot10^{-12}`$ of the roots. Signs describe the initial rate of change of size in the **incoming** problem.

@@ -54,7 +54,7 @@ First scale all continuous coordinates into $`[0,1]`$, and remove quantifiers. I
 Construct projection polynomials successively, from the last coordinate down to the first. At a particular level multiply the polynomials of positive degree in that coordinate into a single polynomial $`P(x,z)`$, including $`z(z-1)`$, where $`x`$ denotes the earlier coordinates. Keep all earlier-only tests for projection. Include leading coefficients of the positive-degree factors. Form an auxiliary polynomial $`B(x,z)`$ with roots, generically, all the distinct half sums of roots of $`P`$, allowing the two roots to agree. Take the square-free part in $`z`$ of
 
 ```math
-               \operatorname{Res}_u(P(x,u),P(x,2z-u))
+               \mathop{\mathrm{Res}}\nolimits_u(P(x,u),P(x,2z-u))
 ```
 
 over the rational function field in $`x`$, and clear denominators. Project its leading coefficient, its nonzero discriminant, and the denominators needed to guarantee the same root set after specialization. For example retain those in the two divisibilities of the resultant by $`B`$ and of a sufficiently high power of $`B`$ by the resultant. Discard zero polynomials, recording any constant truth values separately. By determinant formulas for resultants and subresultants, degrees and bit lengths at this step are polynomial in the preceding ones. To spell out the size point, gcd and square-free division can be done using the first nonzero subresultant and ordinary exact univariate division after clearing powers of the leading coefficient. A determinant of polynomial order multiplies degrees by at most that order and adds at most polynomially many bits per coefficient by the product expansion. The number of variables and the number of successive levels are fixed. Thus the complete lists have polynomial size and cost. On the complement of the projected zeros the roots of $`B`$ are simple and include all roots of $`P`$.
@@ -62,7 +62,7 @@ over the rational function field in $`x`$, and clear denominators. Project its l
 Form open cells upwards on the real cube. At each level use consecutive **real** roots $`\alpha<\beta`$ of $`B`$ between and including 0 and 1. Put
 
 ```math
-                z=\alpha(x)+u(\beta(x)-\alpha(x)),\qquad 0<u<1 .
+                z=\alpha(x)+u(\beta(x)-\alpha(x)),\qquad 0 < u<1 .
                                                                    \tag{CG2}
 ```
 

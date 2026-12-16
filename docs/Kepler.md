@@ -30,9 +30,10 @@ For rational data these are also equivalent to [success at some finite stage](..
 Write $`x=q_C-q_B`$, $`y=x'`$ and $`z=q_A-(m_B q_B+m_C q_C)/(m_B+m_C)`$. Put $`\mu=G(m_B+m_C)`$. There are a vector $`U\ne0`$, a number $`K>0`$ and a periodic function $`X`$ with
 
 ```math
-X''=-\mu\,\frac{X}{\lVert X\rVert^3},
-\qquad \lVert X(t)\rVert>0,
-\qquad X(t+2\pi\mu/K^3)=X(t).
+\begin{gathered}
+X''=-\mu\,\frac{X}{\lVert X\rVert^3},\\[5pt]
+\lVert X(t)\rVert>0,\qquad X(t+2\pi\mu/K^3)=X(t).
+\end{gathered}
 ```
 
 | Quantity | Approximation | Bound on the error |
@@ -86,8 +87,10 @@ The left side has derivative $`D(u)`$ bounded below by a positive constant. It [
 The exact motion is
 
 ```math
-X(t)=\frac{\mu}{K^2}\bigl(D(u)F(u)+P(u)H(u)\bigr),
-\qquad X'(t)=\frac{K}{D(u)}H(u).
+\begin{gathered}
+X(t)=\frac{\mu}{K^2}\bigl(D(u)F(u)+P(u)H(u)\bigr),\\[5pt]
+X'(t)=\frac{K}{D(u)}H(u).
+\end{gathered}
 ```
 
 Lean checks [the two-body equation and periodicity](../ThreeBody/SpatialKeplerLaw.lean#L49) directly, then [both errors at the same time](../ThreeBody/SpatialKeplerTracking.lean#L22).

@@ -103,7 +103,7 @@ First (AV1) implies $`-I_2/(T-t)\preceq P(t)\preceq I_2/t`$ by testing a unit ve
 Reverse the long arc so it starts at unit size. Its radius on the first unit of time is uniformly bounded. In fact on each subinterval of length $`s`$ the action is at most the kinetic action of the chord plus $`Cs^{1/3}`$ by (G2). Its kinetic action is at most the potential integral because $`e<0`$. The latter is at most $`Cs^{1/3}`$ by subtracting the chord bound on kinetic action. Hence the displacement is at most $`C's^{2/3}`$. The reversed logarithmic derivative in (AV1) consequently satisfies $`L\succeq c I_2`$ on $`(0,1)`$ since the gap covectors span. Integrating (AV1) back from 1 gives
 
 ```math
-             P(s)\succeq -I_2/(T-1)+c(1-s) I_2 ,\quad 0<s<1 .
+             P(s)\succeq -I_2/(T-1)+c(1-s) I_2 ,\quad 0 < s<1 .
 ```
 
 Taking the limit of the reversed dilation at zero gives the second estimate of (AV4).

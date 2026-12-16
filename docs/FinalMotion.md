@@ -9,7 +9,7 @@ Imagine seeing one number on a screen. It measures how far the three bodies have
 The measurement is the [moment of inertia about the center of mass](../ThreeBody/PhysicalData.lean#L48). If $`M=m_1+m_2+m_3`$ and $`r_{ij}`$ is the distance between two bodies, then
 
 ```math
-I(t)=\frac{1}{M}\sum_{i<j}m_i m_j r_{ij}(t)^2.
+I(t)=\frac{1}{M}\sum_{i < j}m_i m_j r_{ij}(t)^2.
 ```
 
 Positions and velocities may be three-dimensional. The bodies are Newtonian point masses with positive masses and $`G>0`$. The motion starts at three distinct positions and exists for every future time. [Two-body collisions](Spatial.md) are allowed. A motion ending in triple collapse falls outside that last assumption.
@@ -61,7 +61,7 @@ b=\lim_{t\to\infty}\frac{I(t)-at^2}{2t\log t}.
 Cubing the residual makes the fractional power easier to handle. The factor of two in the last formula matters. To read off a mass, let $`i`$ be a candidate for the isolated body and $`j,k`$ the other two. Calculate
 
 ```math
-\begin{gathered} K^2=\frac{G^2}{M}\left(\sum_{i<j}m_i m_j\right)^3,\\ P_i=\frac{G^2}{M}\big(m_i(m_j+m_k)\big)^3,\\ S_i=\frac{81G^2}{4}\frac{(m_jm_k)^3}{m_j+m_k}. \end{gathered}
+\begin{gathered} K^2=\frac{G^2}{M}\left(\sum_{i < j}m_i m_j\right)^3,\\ P_i=\frac{G^2}{M}\big(m_i(m_j+m_k)\big)^3,\\ S_i=\frac{81G^2}{4}\frac{(m_jm_k)^3}{m_j+m_k}. \end{gathered}
 ```
 
 | Reading | Final motion |
