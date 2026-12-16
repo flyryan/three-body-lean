@@ -130,6 +130,7 @@ reports="$(awk 'BEGIN {
   smaller["Space.Sides.map_eq_iff"] = "propext"
   smaller["Space.Sides.equal_map"] = "propext"
   smaller["Space.Sides.compare_map"] = "propext"
+  smaller["Space.Tidal.LongRange.Impact.QuotientTest.all_names"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -183,6 +184,8 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.Shooting.Reduce.Five.ordered"] = "propext, Quot.sound"
   smaller["Space.Tidal.Shooting.Precise.district_of"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.relabel_valid"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.QuotientTest.Example.triangle_valid"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.QuotientTest.Example.turn_valid"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

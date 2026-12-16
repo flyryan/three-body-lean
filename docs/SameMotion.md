@@ -102,6 +102,8 @@ More generally [any positive length factor](../ThreeBody/SpatialCongruenceScaleF
 
 For a [linearly escaping spectator and a bounded pair that collide arbitrarily late](OneGraph.md), one size graph alone fixes the motion up to this scale, a permutation and a single change of frame. The partners can have unequal masses.
 
+[Compare rational starting data in Lean](OrbitTest.md#run-the-examples) to decide equivalence with these freedoms. The examples include a relabelled and rescaled launch, a perturbed velocity and two different motions with identical distance graphs.
+
 ## Count the possibilities in Lean
 
 Run `lake build ThreeBody.SpatialCongruenceCount`. Save this as `Inspect.lean` in the repository root and run `lake env lean Inspect.lean`.

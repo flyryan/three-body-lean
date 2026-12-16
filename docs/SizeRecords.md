@@ -73,6 +73,8 @@ The record cannot locate the center of mass or detect a common velocity, a rotat
 
 **Lean proof.** With a linearly escaping body and a bounded pair that collide arbitrarily late, [the size graph identifies the whole orbit](OneGraph.md). At known gravity it gives all three masses, positions and velocities up to a fixed choice of frame and labels. With gravity free there is an additional scale.
 
+For a [countable list of proposed motions](OrbitTest.md#what-changes-for-an-infinite-list), a single exact reading distinguishes all distinct size histories outside a countable set of times, whenever both candidates are alive.
+
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.

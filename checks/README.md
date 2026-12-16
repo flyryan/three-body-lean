@@ -412,6 +412,8 @@ For [seven exact quantities at a collision and the inverse problem for a recurre
 
 For [the full inverse theorem](../docs/OneGraph.md#check-in-lean), build `ThreeBody.SpatialImprintFull`. Run `python3.12 -B checks/research/first_record.py` with [python-flint](requirements.txt) for the [first collision](../docs/OneGraph.md#check-the-first-collision-numerically). The script checks two integration meshes, recovers masses from seven quantities and checks the sign of the eighth quantity’s directional term in two unequal-mass encounters.
 
+For the [rational orbit comparison](../docs/OrbitTest.md#run-the-examples), build `ThreeBody.SpatialScaleObservation`. The examples evaluate five expressions. The [theorem audit](../docs/AuditOrbitTest.md) covers correctness, finite observation lists and a counterexample to unrestricted recovery.
+
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.
 
 From the repository root run `python3.12 -I -S -B -O checks/burrau/run.py`. The [integer calculation](burrau/README.md) follows the exact release from rest through time 72 in 3,895 steps. It requires no third-party packages. For the full [proof inside Lean’s kernel](../docs/Kernel.md#reproduction), use the separate 3,896-step build. The [spatial test](burrau/spatial/README.md) covers a wider range of launches with a calculation outside the kernel.

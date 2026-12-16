@@ -130,3 +130,5 @@ open ThreeBody.Space.Tidal.LongRange.Impact
 The theorem says when a record has just one physical explanation, allowing for the stated freedoms. The [recurrence condition](Recurrence.md) is restrictive. A bounded pair with arbitrarily close flybys may never collide. Burrau’s [collision-free escape](Burrau.md) is outside the class.
 
 The local quantities are exact limits of a singular signal. Eight quantities at a collision cannot be replaced by eight ordinary samples in this argument. A stability bound for noisy data, an efficient inversion procedure and a classification for general launches remain open. See [related work](References.md#repeated-collisions-during-escape) for the distinction between collision regularization, recurrence and inverse recovery.
+
+With a [fixed finite list of candidates](OrbitTest.md), a single ordinary measurement has a positive error margin for separating different size histories. One may also [test two rational launches directly](OrbitTest.md#run-the-examples).

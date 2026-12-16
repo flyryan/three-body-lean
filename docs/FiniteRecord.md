@@ -43,6 +43,8 @@ There are cases where the graph identifies unknown parameters. For [both verifie
 
 For an escaping body and a bounded pair that collide arbitrarily late, [one finite order identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses. See [the allowed changes of labels, scale and frame](OneGraph.md#what-the-theorem-says).
 
+For two rational starts, [the orbit test](OrbitTest.md) uses ten quadratic terms per ordering to decide equivalence under changes of frame, scale and labels. Different orbits can still have identical size records.
+
 The whole graph can also hide differences in the physical state. For instance, reflecting the system or adding a common velocity leaves $`I`$ unchanged. Separate [research drafts](SizeRecords.md#how-many-derivatives-might-be-enough-more-generally) ask when a shorter list can recover a state up to symmetries.
 
 For [three separate distance graphs](SideRecord.md) at fixed masses and gravity, a different argument gives the sharp order of five. This leaves the least sufficient order for the single size graph open.
