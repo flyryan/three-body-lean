@@ -57,6 +57,8 @@ d=U\cdot\dot V-\dot U\cdot V.
 
 In the example $`d=-6`$ and $`d=6`$. The rows match between launches, but the row for BC differs from the two others.
 
+A related [mass-recovery test](SixReadings.md) asks what we can learn when the masses are unknown. At rest the lengths and their second derivatives determine the labelled masses for a triangle of positive area with at least two unequal sides and known gravity.
+
 There is no mass in this computation. If two launches agree for one set of masses and gravity, [the same two launches will agree](../ThreeBody/SpatialSideIsolated.lean#L60) for every other common choice. Changing the masses can, of course, change the graph both launches follow.
 
 ## Where the three extra derivatives enter

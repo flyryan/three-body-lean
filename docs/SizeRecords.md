@@ -12,6 +12,8 @@ How much of the motion does that number reveal? The answer depends on the qualit
 
 There is a sharper answer when we measure the distances separately and keep the masses and gravity fixed. [Five derivatives of each distance](SideRecord.md) plus the lengths themselves suffice. If any two sides have different lengths at the start, three derivatives suffice.
 
+If the masses are unknown, measuring each side separately also allows a [six-reading mass test at release from rest](SixReadings.md). It requires a triangle with positive area and at least two different side lengths.
+
 ## The seven types of final motion
 
 If the motion lasts forever and the masses are known, [the growth of this one number](FinalMotion.md) distinguishes all seven long-term outcomes. It can reveal the mass of an escaping body even if the other pair also separates. [Lean checks the full equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). This uses limits of the record and leaves open the detailed history of the triangle.

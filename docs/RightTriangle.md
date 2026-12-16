@@ -36,6 +36,8 @@ The escaping body also [repeatedly gets closer to a fixed companion](Reversals.m
 
 If we knew the total mass of 198 and the gravitational constant, [the size record would identify 36 as the escaping mass and 77 and 85 as the other two](Weigh.md). The [exact release](../Readings.lean#L61) and [spatial neighborhood](../Readings.lean#L54) both meet the requirements.
 
+The [lengths and their second derivatives at release](../ThreeBody/SpatialWeighRelease.lean#L51) also [identify all three masses](SixReadings.md#run-the-solver-in-lean) with gravity fixed at one. This uses six numbers and no total mass.
+
 ## How the calculation ends
 
 * **Through time 67**, the [first and last boxes](../ThreeBody/SpaceFlyoutTriple.lean#L30) and every intermediate step are part of the proof. The [join rule](../ThreeBody/SpaceFlyoutTriple.lean) requires matching boxes. Error bounds cover the continuous motion between the endpoints.
