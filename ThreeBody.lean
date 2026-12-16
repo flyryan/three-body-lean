@@ -167,3 +167,4 @@ public import ThreeBody.SpaceRarityPhysicalTests
 public import ThreeBody.SpatialFareyWitness
 public import ThreeBody.SpatialShareNoise
 public import ThreeBody.SpatialRoundingHistory
+public import ThreeBody.SpatialTransferBoundary

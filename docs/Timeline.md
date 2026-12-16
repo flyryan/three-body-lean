@@ -229,6 +229,8 @@ When I changed the two lighter masses from 41 and 59 to 42 and 58, the three exc
 
 I went back to the split of 41 and 59 and tried rounding the heaviest body’s ratio. With the denominator capped at two million, I could use 34 binary places or 41, but any of the six in between could fail. [The calculator now lists every precision that works](Rounding.md) for any denominator limit.
 
+I wanted to know where order 16 stops working for any choice of masses. [The answer depends on how the two lighter bodies divide their combined mass](Thresholds.md). On a total of 1,000, moving from 495 and 505 to 496 and 504 changes the answer for a heaviest mass of 15,000. Lean proves this kind of one-unit change occurs for every sufficiently large total at the same ratio.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -304,3 +306,4 @@ I went back to the split of 41 and 59 and tried rounding the heaviest body’s r
 * [The degree-29 threshold and the two-sign test](https://github.com/flyryan/three-body-lean/tree/6ae5f73da9940d99f606b4f19049d8762ddc6be8)
 * [The measurement limit and a calculator for readings with error bars](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec)
 * [How the lighter masses determine the number of exceptions](https://github.com/flyryan/three-body-lean/tree/1b20a6d1fb6957389f9b48180d6ce90b0ed6c668)
+* [Every successful rounding precision](https://github.com/flyryan/three-body-lean/tree/80fa19d946f665d22408c461209c2dde6343bc71)

@@ -6,6 +6,8 @@ Fix two masses. Give the third body any mass at least as large as either of them
 
 **At most three choices of the heaviest mass require going past order 18.** At most one requires order 19. At most two require order 20. If the two lighter masses are 41 and 59, all three exceptions occur. Every one of those three masses is irrational.
 
+[The full rule](Thresholds.md) separates 16 from 18 and shows how these exceptions fit into the classification for every mass triple.
+
 ## Which masses?
 
 Suppose we know the three masses and the strength of gravity. At a binary collision, we measure the moment of inertia about the center of mass. The collision happens at time $`\tau`$. We record the graph in a time coordinate that makes it analytic at the collision.

@@ -12,6 +12,8 @@ I(\tau+u^3)=J_0+J_1u+J_2u^2+\cdots.
 
 [Order 18](Twenty.md) means reading all the exact coefficients up through $`J_{18}`$. We want the least order that identifies the motion in **every case with those masses**. The energy and the identity of the colliding pair are unknown. A fixed change of frame or an exchange of equal masses gives the same motion for this purpose.
 
+To decide [the least order for one particular triple](Thresholds.md#all-positive-masses), we also need to know where order 16 stops working. The count below addresses only the choices that need 19 or 20.
+
 ## The count
 
 Fix the two lighter masses $`B,C>0`$. Vary the third mass $`A\ge\max(B,C)`$ over **all real values**. Let $`s`$ be the smaller body’s share of the combined lighter mass.

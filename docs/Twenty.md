@@ -25,6 +25,8 @@ Order 20 means knowing the coefficients from $`J_0`$ to $`J_{20}`$ exactly. Each
 
 The order-20 proof can [skip order 19](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L44). The inputs through order 16 and the three numbers $`J_{17},J_{18},J_{20}`$ suffice.
 
+**Exactly when does 16 work?** [A threshold for each unequal split](Thresholds.md#all-positive-masses) separates 16 from the longer records. With equal lighter masses, 16 always works.
+
 **How often is the full order needed?** Hold the two lighter masses fixed. [At most two choices for the heaviest mass require 20](ThreeRatios.md) and at most one needs 19. There are exactly two and one, respectively, when the two lighter masses are 41 and 59. [Two cutoffs](LightSplit.md#the-count) give the exact count for every pair.
 
 When does the extra order matter? [Only orbits symmetric about the collision](Reversal.md) can still be ambiguous at order 19. Three coefficients decide that symmetry. A separate [example with an increasing size graph](Reversal.md#why-order-19-matters) first becomes unique at 19.

@@ -128,6 +128,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Direct rounding](Rounding.md). Check [two successful precisions](../ThreeBody/SpatialRoundingResolution.lean#L42), [the exact decision rule](../ThreeBody/SpatialRoundingProfile.lean#L55), [keeping previous readings](../ThreeBody/SpatialRoundingHistory.lean#L19), [the relative limit](../ThreeBody/SpatialRoundingGuarantee.lean#L50) and [arbitrarily long gaps](../ThreeBody/SpatialRoundingLong.lean#L40). [Declaration list](AuditRounding.md).
 
+[All positive masses](Thresholds.md). Check the [first transition](../ThreeBody/SpaceRarityOnset.lean#L47), [all four orders](../ThreeBody/SpaceRarityFull.lean#L49), [one cutoff for all splits](../ThreeBody/SpaceRarityUniform.lean#L77), [integer transfers](../ThreeBody/SpatialTransferInteger.lean#L42), [precision](../ThreeBody/SpatialTransferPrecision.lean#L30) and [finite readings](../ThreeBody/SpatialTransferBoundary.lean#L41). [Declaration list](AuditThresholds.md).
+
 [Six numbers at a collision](SixNumbers.md). Check [the reading schedules](../ThreeBody/SpatialWeighedPlans.lean#L58), [the lower bound against adaptive queries](../ThreeBody/SpatialWeighedMinimum.lean#L90), [all 24 alternatives](../ThreeBody/SpatialTwoDozenSharp.lean#L74), [the test for a noisy size reading](../ThreeBody/SpatialSampleReliable.lean#L59) and [the five sharp exponents](../ThreeBody/SpatialSampleFive.lean#L68). [Declaration list](AuditSixNumbers.md).
 
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
@@ -843,7 +845,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 21007 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 21214 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -962,3 +964,4 @@ These 21007 declarations are grouped by their role in the proofs. The [verificat
 * [How accurately must the mass ratio be measured?](AuditMassPrecision.md)
 * [The number of exceptional masses for any pair and the accuracy needed to predict it](AuditLightSplit.md)
 * [Which rounded readings identify the required order?](AuditRounding.md)
+* [Which collision order suffices for any three positive masses](AuditThresholds.md)
