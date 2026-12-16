@@ -4,7 +4,7 @@
 
 I work in AI and use this problem to [test successive models](#why-im-sharing-this). I’m looking for mathematicians to check the physics behind the formal statements and tell me which results are already known.
 
-[What remains open](#how-close-are-we-to-a-general-solution) · [All findings](#all-findings) · [Check the proofs](#how-to-check-the-proofs) · [Research drafts](#research-drafts) · [Timeline](#timeline)
+[What remains open](#how-close-are-we-to-a-general-solution) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [Research drafts](#research-drafts) · [Timeline](#timeline)
 
 ## Key findings
 
@@ -85,7 +85,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 21912 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -334,6 +334,8 @@ The first pass takes place at time 1.8793464531 to ten decimal places for two la
 If the other inputs stay fixed, [any two exact readings](docs/Secants.md) uniquely identify the multiplier. With rounded readings the [program](RunMeasurements.lean) gives an interval. Up to six of fourteen entries can be wrong, even if we do not know which six. If we lose four readings and know which four, we can still tolerate three mistakes among the remaining ten. The [full rule](docs/Secants.md#missing-readings-and-mistakes) is sharp.
 
 An [adaptive calculation](docs/Refine.md) distinguished launches whose multipliers differ by about $`8\times10^{-28}`$. The first estimates overlapped. After two more calculations, the possible ranges were disjoint even with six measurements replaced by arbitrary numbers. The other eight measurements were unusually precise, each within $`2^{-168}`$.
+
+**What if twelve starting quantities can change together?** In the [stored quadratic model](docs/ReadingTable.md), any twelve of the fourteen exact readings identify at most one nearby state. Lean checked all 91 choices, including the loss of an entire encounter. Applying this result to the actual motion still requires bounds on how the readings change across the whole region.
 
 </details>
 
@@ -675,7 +677,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **4559 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21912 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **4588 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -704,17 +706,23 @@ The Euler criterion is the first result from that experiment that I felt was wor
 * **July 2026.** I designed the test in Codex with `gpt-5.6-sol`, then tried it in ChatGPT. I started with a known figure-eight orbit and asked how much of the motion I could reconstruct from changes in the system’s overall size.
 * **September.** I extended the ChatGPT calculations to unknown masses. In Codex, `gpt-6-astra` checked the work and developed a way to follow two bodies through a collision in a plane.
 * **November.** With `gpt-6.2-sol` I tested collisions in three dimensions. With `gpt-6.2-astra` I studied seven close passes and the collapse of three unequal masses whose triangle changes shape.
-* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), [a series for that motion](docs/Series.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times. I used [two right triangles](docs/RightTriangle.md) to study escape and compared the results with the [September report](docs/Escape.md#comparison-with-lemma-6). I then checked [when a single observation can confirm escape](docs/Detection.md). I turned that test into [a search from the starting data](docs/Detector.md). I checked [which periodic orbit the pair approaches](docs/Kepler.md) and [how to confirm escape when the pair keeps colliding](docs/Ejection.md). I tested [escape at all three energy signs](docs/Bounded.md) and checked an example where [the closest pair splits up](docs/Work.md). I compared [three ways to measure escape](docs/Speeds.md#three-measurements) and checked how much the speeds can vary for both triangles.
+* **December.** I asked `gpt-6.3-astra` to revisit the problem, challenge the proofs and translate them into Lean. I used Lean to check arguments about [motion through collisions in space](docs/Spatial.md), [a series for that motion](docs/Series.md), direct collapse, starting velocities, first alignments, straight paths and selected measurement and encounter results. I also checked [which falls a single picture can identify](docs/Snapshots.md), [which first lineups are impossible](docs/MissingLineups.md) and [how soon a lineup must happen](docs/LineupTime.md). The [research drafts](docs/drafts/README.md) explore longer forecasts, prescribed lineups and what we can learn from measurements at fixed times.
+
+  I used [two right triangles](docs/RightTriangle.md) to study escape and compared the results with the [September report](docs/Escape.md#comparison-with-lemma-6). I then checked [when a single observation can confirm escape](docs/Detection.md). I turned that test into [a search from the starting data](docs/Detector.md).
+
+  I checked [which periodic orbit the pair approaches](docs/Kepler.md) and [how to confirm escape when the pair keeps colliding](docs/Ejection.md). I tested [escape at all three energy signs](docs/Bounded.md) and checked an example where [the closest pair splits up](docs/Work.md). I compared [three ways to measure escape](docs/Speeds.md#three-measurements) and checked how much the speeds can vary for both triangles.
+
+  I returned to my original question about measuring the system’s size. Lean checked [how much of the record identifies a motion at a binary collision](docs/Twenty.md) and [the exact mass ratio where we first need more information](docs/CriticalAlgebra.md). For the seven close passes, I checked [all 91 ways to retain twelve readings](docs/ReadingTable.md) in the quadratic model.
 
 I chose the questions and asked for checks. The models developed the arguments and wrote the code. The [detailed timeline](docs/Timeline.md) lists the results by date and model.
 
 ## What Lean checks in the research drafts
 
-| Question | What Lean proves | What needs independent review |
+| Question | What Lean proves | What needs review |
 | --- | --- | --- |
 | [Why do three ways to collapse become one?](docs/CollisionCounts.md) | [The count and a narrow interval for the transition](./ThreeBody/LowTriangle.lean#L78) follow from explicit bounds and a description of the indirect paths. | Do the numerical bounds hold over the full window, and does the graph include every indirect path exactly once? |
 | [Which orbits repeat at zero angular momentum?](docs/PeriodicMotion.md) | [Extra crossings cancel in pairs](./ThreeBody/PassageWords.lean#L31) for arbitrary repetitions. [Passages fit together](./ThreeBody/PassageBalls.lean#L58) if their endpoint maps satisfy the stated derivative and range bounds. | Can Newtonian trajectories supply the required local passages with the same bounds for every pattern? |
-| [What can 36 observations reveal?](docs/Uncertainty.md#a-worked-example) | [Nine ranges of starting speeds pass the arithmetic test](ThreeBody/ProbeSeparation.lean#L79). With bounds on the measurement errors, [56 fractional bits suffice](ThreeBody/ProbeProbability.lean#L89) to recover nine from the probability. | Do the physical trajectories stay within the error bounds for the full experiment? |
+| [What can 36 readings reveal?](docs/Uncertainty.md#a-worked-example) | [Nine ranges of starting speeds pass the arithmetic test](ThreeBody/ProbeSeparation.lean#L79). With bounds on the measurement errors, [56 fractional bits suffice](ThreeBody/ProbeProbability.lean#L89) to recover nine from the probability. | Do the physical trajectories stay within the error bounds for the full experiment? |
 
 The complete physical claims in this table remain drafts. Each proof identifies the assumptions it needs.
 
@@ -1014,7 +1022,7 @@ The findings are grouped by question. Expand a topic for the claims and their li
 * **Lean proof and program run.** Given two trusted readings or eight good ones among fourteen, the [calculator](docs/Recovery.md) bounds the error in the reconstructed multiplier. Any single measurement can agree exactly at two launches more than one unit apart. [`Record.recover`](ThreeBody/SpatialRibbonRecovery.lean) · [`one_ambiguous`](ThreeBody/SpatialRibbonResult.lean)
 * **Lean checked.** When each velocity component has an unknown error of at most $`\varepsilon`$, two nominal multipliers can describe the same physical start exactly when they differ by at most $`1000\varepsilon`$. [`overlap`](ThreeBody/SpatialRibbonOverlap.lean)
 * **Conditional Lean proof.** The [work estimate](docs/EncounterBudget.md) uses 864 steps in a changed clock. At 40 bits of accuracy, the plan calls for 828,364,320 coefficient products and at most 1,194 state evaluations. Lean checks the formulas, the search and both stopping rules. The bounds for the actual trajectories remain to be verified. [`Seven.Plan.Scan.forty_bits`](ThreeBody/SevenOutput.lean#L64)
-* **Lean and exact arithmetic.** A [second table](docs/Seven.md#reproducing-the-coefficient-checks) describes independent changes to all 22 inputs. The reported coefficient sums and error bounds imply a gap of more than 0.75 time units between successive passes, and the fifth pass is still the closest. A separate Python check compares the 14 formulas with the Lean inputs. [`Seven.Cube.table`](ThreeBody/SevenCube.lean#L139)
+* **Lean checked for the supplied table.** The [22-input model](docs/Seven.md#reproducing-the-coefficient-checks) has 3,850 linear and quadratic coefficients. Lean checks [all fourteen summaries](ThreeBody/ReadingProjection.lean#L16). Given the stated error allowances, [successive times differ by more than 0.75](ThreeBody/ReadingForward.lean#L38) and the fifth pass is closest. The error allowances for the full range of physical inputs still need verification.
 * **Reported calculation.** The [longer runs](docs/ResearchMap.md#4-what-happens-after-repeated-close-encounters) report 13 qualifying passes in 24 time units and 27 in 49. The closest distance in the ninth pass is below 0.000415.
 * **Reported calculation.** A different system with a distant third body allows a prediction of seven encounters from initial bounds. This guarantee applies to that family only.
 * **Draft.** The [work estimates](docs/drafts/global_budget.md) account for rejected steps, changes of coordinates and the precision needed through repeated encounters. Some guarantees from initial conditions alone are much too large to use.
@@ -1123,10 +1131,10 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 </details>
 
 <details>
-<summary><strong>Recovering the initial state from close passes</strong> · Conditional Lean proof and exact arithmetic</summary>
+<summary><strong>Recovering the initial state from close passes</strong> · Lean proof for the table and a conditional result for physical motion</summary>
 
-* **Conditional Lean proof.** The seven encounters give 14 readings, one time and one distance per pass. If all 91 selections of twelve readings meet the required derivative bounds, the local reconstruction tolerates two missing readings or one unknown bad reading. This includes losing an entire encounter. [`Recovery.Certificate`](ThreeBody/ReadingInverse.lean#L30) · [`Recovery.AllSelections.two_missing`](ThreeBody/ReadingErrors.lean#L61) · [`Recovery.AllSelections.one_bad`](ThreeBody/ReadingErrors.lean#L67)
-* **Reproduced calculation.** A [reproducible calculation](docs/Measurements.md#checking-the-numerical-bounds) checks the bounds for all 91 selections using the recorded coefficients. The proposed application estimates the masses and relative starting state near one example. The physical derivative estimates are still under review.
+* **Lean checked for the quadratic model.** Each of seven encounters gives a time and a distance. The [same coefficient table](ThreeBody/ReadingForward.lean#L47) gives [all 91 inverse bounds](docs/ReadingTable.md) for twelve inputs. Two readings may be missing, or [one can be wrong](ThreeBody/ReadingPolynomial.lean#L49) without our knowing which one.
+* **Conditional Lean proof for physical motion.** The [transfer theorem](ThreeBody/ReadingTransfer.lean#L52) uses [derivative estimates](ThreeBody/ReadingTransfer.lean#L15) for the actual time and distance of each pass. [Python reproduces the arithmetic](docs/Measurements.md#checking-the-numerical-bounds). Verifying the physical estimates remains open.
 
 </details>
 

@@ -237,6 +237,8 @@ For three heavy masses, I got counts of 6, 78 and 214. [Lean checks those counts
 
 I also wanted an exact description of the threshold. [Lean connects it to a degree-401 polynomial](CriticalAlgebra.md). The share of the lighter mass has degree 802. Neither number has a formula using rational numbers, arithmetic and roots.
 
+I went back to the seven close encounters and checked the arithmetic behind all [91 ways to keep twelve of the fourteen readings](ReadingTable.md). Lean proves the recovery result for the quadratic model. The real motion still needs separate bounds on the derivatives.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -317,3 +319,4 @@ I also wanted an exact description of the threshold. [Lean connects it to a degr
 * [The critical mass ratio and the interval that opens there](https://github.com/flyryan/three-body-lean/tree/322fb9bd85b992fb5efd748cc557930e79aabf4d)
 * [Exact counts for three heavy masses and a million lighter units](https://github.com/flyryan/three-body-lean/tree/b28287d63c4fe89489a6db449d361681a5a3bdf0)
 * [A verified search over the integer splits](https://github.com/flyryan/three-body-lean/tree/79c4511a4d0d9946789f8466ed92034b187c9df9)
+* [The algebraic degrees of the two critical ratios and the obstruction to radicals](https://github.com/flyryan/three-body-lean/tree/09949cfc45baab73c40d85863a1af9a263f62d3d)

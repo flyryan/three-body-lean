@@ -38,7 +38,7 @@ The first experiment tracked how far the three bodies spread out. A second exper
 * **Long-term motion · Lean proof.** [One whole number per unit of time](SizeSamples.md) identifies the kind of final motion when the masses and gravity are known and the readings continue forever. In some cases [more precise observations](EnergyRecord.md) reveal the energy and the repeating separation of the pair with a mass factor.
 * **Direct collapse · Lean proof.** Given the masses, starting triangle and motion of the center of mass, two exact measurements of how the system’s size changes can identify at most one direct launch and collision time.
 * **General motion · drafts and calculations.** A [record of the system’s size](ResearchMap.md#5-how-much-can-one-measurement-reveal) can help distinguish nearby starting conditions in some cases. Symmetries and measurement errors complicate the reconstruction.
-* **Seven close passes · conditional Lean proof.** Each pass gives two numbers, its time and the distance between the bodies. Any twelve of the fourteen exact readings identify at most one nearby state if the required derivative bounds hold.
+* **Seven close passes · Lean proof for the model.** [Any twelve of the fourteen readings](ReadingTable.md) identify at most one nearby state in the quadratic model. Applying this to the physical motion needs derivative bounds.
 
 ## Two derivatives at the start of a direct collapse
 
@@ -96,7 +96,7 @@ A straight segment between any two states stays in the box. Integrating the deri
 
 ### What the numerical work still has to establish
 
-There are [91 choices](../ThreeBody/ReadingErrors.lean#L17) of twelve readings. The draft proposes $`L=71000`$ on a box of radius $`2^{-25}`$ in the chosen coordinates. If all 91 certificates hold for the actual encounter map there, Lean gives the [bound](../ThreeBody/ReadingErrors.lean#L83) $`142000\epsilon`$ on the diameter of compatible states with one bad reading.
+Lean checks [all 91 choices](ReadingTable.md) of twelve readings and proves $`L=71000`$ suffices in a box of radius $`2^{-25}`$ for the stored polynomial map. The [bound for one bad reading](../ThreeBody/ReadingPolynomial.lean#L49) is $`142000\epsilon`$. For the actual encounter map the [transfer theorem](../ThreeBody/ReadingTransfer.lean#L52) requires [derivative estimates](../ThreeBody/ReadingTransfer.lean#L15) throughout the box.
 
 The Lean proof does not supply those physical derivative estimates, check the coordinate frame, or prove existence of a state fitting an arbitrary report. It does not guarantee recovery far from the benchmark. The separate [work estimate](EncounterBudget.md) concerns computing the readings in the forward direction.
 
@@ -127,4 +127,4 @@ Here $`e_{1j}`$ and $`e_{2j}`$ are the stored bounds on linear and quadratic coe
 
 The script rounds the contribution of $`H_i`$ upward and takes the maximum of $`C_i+L_i r+H_i r^2`$ over the rows. It checks $`\|B\|/(1-q)`$ **for each selection separately**. The largest matrix norm and largest derivative bound may come from different selections.
 
-The calculations verify the arithmetic given the supplied data. They do not establish the complex remainder estimates, the association of each row with a true Newtonian encounter, or the assumptions on the derivative in [`Recovery.Certificate`](../ThreeBody/ReadingInverse.lean#L30). Those are the parts still needed for a physical recovery theorem.
+Both calculations verify arithmetic with supplied data. The [Lean proof for the stored polynomials](../ThreeBody/ReadingForward.lean#L47) has no derivative assumption. Applying the result to actual motions would require verifying that the rows describe those encounters and establishing the [directional error estimates](../ThreeBody/ReadingResidual.lean#L23), for example by proving the complex remainder bounds used in the calculation.

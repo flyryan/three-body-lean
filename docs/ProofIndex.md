@@ -250,12 +250,14 @@ The [work estimate](EncounterBudget.md) is conditional on [`Seven.Plan.Scan`](..
 
 ## 7. Measurements and reconstruction
 
-The [measurement guide](Measurements.md) separates the exact derivatives along a direct fall from the conditional inverse problem for a seven-pass record.
+The [measurement guide](Measurements.md) covers exact derivatives along a direct fall. The [seven-pass guide](ReadingTable.md) separates the verified polynomial model from the derivative estimates required for the physical encounter map.
 
 | What is checked? | Lean |
 | --- | --- |
 | What is measured at the initial instant? | [`Trace.inertia`](../ThreeBody/MomentTrace.lean#L19), [`Trace.slope`](../ThreeBody/MomentTrace.lean#L20), [`Trace.curvature`](../ThreeBody/MomentTrace.lean#L22), [`Trace.first`](../ThreeBody/MomentTrace.lean#L25), [`Trace.second`](../ThreeBody/MomentTrace.lean#L31) |
 | Can one or both derivatives identify a direct launch? | [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L74), [`Trace.by_slope`](../ThreeBody/TraceLaunch.lean#L51), [`Trace.by_curvature`](../ThreeBody/TraceLaunch.lean#L56), [`Trace.below_threshold`](../ThreeBody/TraceLaunch.lean#L64) |
+| How does the 22-input table give 91 inverse tests? | [Summaries and projection](../ThreeBody/ReadingProjection.lean#L16), [all pairs of omissions](../ThreeBody/ReadingCatalogue.lean#L26), [recovery for the stored model](../ThreeBody/ReadingForward.lean#L47) |
+| What extra estimates would transfer the result to physical motion? | [Derivative bounds](../ThreeBody/ReadingTransfer.lean#L15), [transfer](../ThreeBody/ReadingTransfer.lean#L52), [one bad reading](../ThreeBody/ReadingCatalogue.lean#L75) |
 | Which estimates would make twelve measurements sufficient? | [`Recovery.Certificate`](../ThreeBody/ReadingInverse.lean#L30), [`Recovery.Certificate.inverse`](../ThreeBody/ReadingInverse.lean#L49), [`Recovery.AllSelections`](../ThreeBody/ReadingErrors.lean#L14) |
 | What if a pair of readings is missing or one reading is bad? | [`Recovery.AllSelections.two_missing`](../ThreeBody/ReadingErrors.lean#L61), [`Recovery.AllSelections.one_bad`](../ThreeBody/ReadingErrors.lean#L67), [`Recovery.small_box`](../ThreeBody/ReadingErrors.lean#L83) |
 | When would two errors allow multiple explanations? | [`Recovery.ambiguous`](../ThreeBody/ReadingErrors.lean#L94) |
@@ -853,7 +855,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 21912 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -977,3 +979,4 @@ These 21912 declarations are grouped by their role in the proofs. The [verificat
 * [Exact counts for all 500,000 splits of one million mass units](AuditMillionSplits.md)
 * [How to classify 500,000 splits in at most 34 tests](AuditGridSearch.md)
 * [Why the first mass threshold has no formula in radicals](AuditCriticalAlgebra.md)
+* [What twelve readings can recover](AuditReadingTable.md)

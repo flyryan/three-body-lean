@@ -15,6 +15,23 @@
 * For [the numerical and symbolic checks](../checks/README.md), use Python in a separate environment. The [lineup](../checks/README.md#checking-prescribed-lineups) and [flyby](../checks/README.md#checking-the-almost-symmetric-flyby) calculations also need C++17 and GMP. Each check lists the part of a draft it tests. These scripts run independently of Lean.
 * The [seven-pass coefficient check](#checking-the-seven-pass-calculation) uses only the Python standard library. The [full speed calculation](../checks/README.md#checking-the-full-speed-range) tests the trajectories against Newton’s equations using a Lean program and a generated integer file.
 
+## Where the proofs stop
+
+The [proof index](ProofIndex.md) lists the exact statements. A Lean proof establishes its conclusion from its stated hypotheses. A proof about an approximation or a theorem with numerical assumptions can leave a substantial part of the physical problem open.
+
+| What Lean checks | What still needs checking |
+| --- | --- |
+| **Euler motions** · [Which straight motions minimize action](Euler.md) for the stated paths, masses and energies | How the formal statement compares with earlier results and path conventions |
+| **Conjecture 50** · [Existence, uniqueness and continuity through the first alignment](FirstAlignment.md), including binary endpoints, in the equal-mass formulation | [Agreement with the authors’ formulation](FirstAlignment.md#review-boundary) and the scope of extensions to unequal masses |
+| **Triple collapse** · [Direct launches](DirectCollapse.md) for specified time or energy, plus [tests on starting velocities](StartingData.md) | A general decision for exact rational inputs. Some proposed counts with earlier alignments still rely on [unverified exclusions](drafts/first_lobe.md) |
+| **Near symmetry and first alignments** · [Unbounded flybys](AlmostSymmetric.md) and [unequal-mass counterexamples](FirstMiddle.md) | The flybys leave the bounded-motion version open. Compare each question’s hypotheses to the formal statement |
+| **Escape** · [Burrau’s exact release](Kernel.md), changes up to $`2^{-1200}`$ per component and the [36–77–85 triangle](RightTriangle.md) | The [wider Burrau calculation](Early.md) at $`2^{-55}`$ uses an external enclosure. Its conclusion in Lean depends on that enclosure |
+| **Close encounters** · [Seven passes for the benchmark](Encounters.md) and [nearby starts](Transport.md) in the stated range | The [864-step budget](EncounterBudget.md#what-remains-outside-lean) for changes up to $`2^{-16}`$ in all 22 inputs still needs trajectory bounds. The [longer runs](LongRun.md) are numerical |
+| **Recovery from seven passes** · [All 91 selections](ReadingTable.md) for the stored quadratic map, with a transfer theorem for other maps | The physical map needs [derivative estimates](ReadingTable.md#what-the-physical-problem-still-needs) throughout the input box |
+| **Recovery from a size record** · [The sharp order at a binary collision](Twenty.md), [the first threshold](CriticalAlgebra.md) and [a finite comparison from an ordinary start](FiniteRecord.md) | The [explicit ordinary-start upper bound](FiniteRecord.md#an-explicit-upper-bound-outside-lean) is a written argument. Exact coefficients and noisy measurements are different inputs |
+
+The [research map](ResearchMap.md) distinguishes the remaining scientific questions from the missing proof steps. The [drafts](drafts/README.md) also cover broader claims about periodic orbits, probabilities, earlier alignments and possible continuations after triple collapse. Their presence in the repository does not certify them. Axiom checks cannot establish historical priority or substitute for a specialist checking that a definition captures the intended physics.
+
 ## Run from source
 
 The project pins [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The [Lake manifest](../lake-manifest.json) records exact dependency commits.
@@ -468,6 +485,8 @@ Read [the calculation and its limits](Seven.md). The following modules check the
 | Signed intervals and the two stopping conditions | [SevenBisect](../ThreeBody/SevenBisect.lean), [SevenRefine](../ThreeBody/SevenRefine.lean) |
 | Physical clock, scan and conditional 40-bit budget | [SevenGrid](../ThreeBody/SevenGrid.lean), [SevenScan](../ThreeBody/SevenScan.lean), [SevenOutput](../ThreeBody/SevenOutput.lean) |
 | Coefficient sums for the independent changes to the inputs | [SevenCube](../ThreeBody/SevenCube.lean) |
+| All 3,850 coefficients and the twelve-coordinate projection | [ReadingSource](../ThreeBody/ReadingSource.lean), [ReadingProjection](../ThreeBody/ReadingProjection.lean) |
+| All 91 bounds and recovery for the polynomial model | [ReadingCatalogue](../ThreeBody/ReadingCatalogue.lean), [ReadingPolynomial](../ThreeBody/ReadingPolynomial.lean), [ReadingForward](../ThreeBody/ReadingForward.lean) |
 
 The [budget proof](EncounterBudget.md) lists all required conditions. The [response table](data/response_cube.json) is separate from the common-multiplier calculation. Python 3.10 or later can verify its arithmetic with no external packages.
 
@@ -476,6 +495,8 @@ python3 -B docs/data/check_readings.py
 ```
 
 This [check](data/check_readings.py) compares the raw data to the Lean inputs and reproduces the [91 matrix estimates](Measurements.md#checking-the-numerical-bounds). It uses exact fractions for the comparisons. It does not validate the differential equations or numerical integration.
+
+For [the Lean proof and negative tests](ReadingTable.md#check-in-lean), build `ThreeBody.ReadingForward`. Run `python3 -B checks/research/encounter_witnesses.py` to regenerate and compare the data in the repository. The physical interpretation requires [derivative estimates](ReadingTable.md#what-the-physical-problem-still-needs).
 
 ## Checking adaptive recovery
 

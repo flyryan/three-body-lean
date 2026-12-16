@@ -346,6 +346,10 @@ lake env lean --run RunTwelve.lean .local/precise.wtn > .local/precise.txt
 python checks/series/newton_disks.py .local/precise.wtn .local/precise.txt --bits 768
 ```
 
+## Rebuilding the encounter matrices
+
+Run `python3 -B checks/research/encounter_witnesses.py` from the repository root. The [generator](research/encounter_witnesses.py) reads the [response table](../docs/data/response_cube.json) and checks the complete and restricted tables and all 91 proposed inverses against the Lean source. With an empty directory as its argument it writes the 15 generated Lean files there. The [verification guide](../docs/ReadingTable.md#check-in-lean) includes tests that should fail after changing an input.
+
 ## Counting all seven encounters
 
 Use the two files generated [above](#following-the-orbit-to-time-12). The first test below checks all seven minima and their separation into distinct visits. The second uses narrower bounds for the [comparison with fourteen predictions](../docs/Encounters.md). Allow several minutes for each Lean run.

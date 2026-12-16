@@ -45,6 +45,8 @@ python3 -B docs/data/check_readings.py
 
 The script checks the file digest, the reference state and pair labels. It adds up the absolute values of 22 linear and 253 quadratic coefficients for each of 14 outputs, and compares every total, constant and real error allowance to the numbers supplied to Lean. For the [inverse problem](Measurements.md#checking-the-numerical-bounds), it computes the 91 inverses by exact rational elimination and checks the reported error multipliers. All comparisons use exact arithmetic. Decimal output is for display.
 
+[Lean checks the sums and the projection onto twelve coordinates](../ThreeBody/ReadingProjection.lean#L16) from the 3,850 integer coefficients. It proves the [forward comparison](../ThreeBody/ReadingForward.lean#L38) given the stated real error estimates, and verifies [all 91 inverse bounds](ReadingTable.md) for the stored quadratic model. The comparison of the JSON file to the Lean integers runs separately.
+
 ### How to read the file
 
 The first nine input values are the three positions in body order, with coordinates $`x,y,z`$ for each body. The next nine are the velocities in the same order. The last four are the three masses and gravity. Subtract the listed center to get a displacement vector $`x`$. Each component must have absolute value at most $`2^{-16}`$. The pair indices start at 0.

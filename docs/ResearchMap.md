@@ -254,7 +254,7 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 
 **Lean proof and program run.** In the one-parameter experiment [any two exact readings](Secants.md) determine the speed multiplier if the other inputs stay fixed. Even a perfect single reading can be ambiguous. With [rounded readings](Recovery.md), at least $`2k+2`$ entries suffice if up to $`k`$ can be wrong. The estimate includes an error bound.
 
-**Conditional Lean result.** Recovering more unknowns from [the same fourteen kinds of measurements](Measurements.md#recovering-a-state-from-close-passes) requires stronger assumptions. Given derivative bounds for all 91 ways to select twelve, two measurements can be missing or one can be wrong. The exact arithmetic check covers the stored numbers. Verifying those derivative bounds on the actual motions is a separate task.
+**Lean proof for a quadratic model.** Allow twelve inputs to vary. [Any twelve of the fourteen times and distances](ReadingTable.md) identify at most one nearby input in the model. Lean checks all 91 choices and the effect of one unknown error. Applying this to the corresponding Newtonian paths needs [estimates on the derivatives](ReadingTable.md#what-the-physical-problem-still-needs) throughout the box.
 
 **Written arguments and exact arithmetic.** The scalar observable is the moment of inertia about the center of mass, a mass-weighted measure of the system's spread. Its rate of change tells us whether the triangle is getting larger or smaller. Higher derivatives can carry information about shape and velocity.
 
