@@ -43,6 +43,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [Which order works for any three masses?](Thresholds.md) A continuous threshold and two finite lists give the exact answer. With real masses, [a finite string of digits may never settle the question](Thresholds.md#arbitrary-real-masses).
 * [Where does order 16 first fail?](CriticalMass.md) At the exact heavy ratio, a single split requires 18. Just beyond it the splits form one interval. The proof bounds the motion of its endpoints.
 * [How fast can the count change?](MillionSplits.md) For a million units, four certificates per heavy mass determine all 500,000 possible splits.
+* [How do we find the boundaries?](GridSearch.md) For the same total, at most 34 tests suffice throughout the range near the first transition.
 * [How many heaviest masses need orders 19 or 20 for any pair of lighter masses?](LightSplit.md) The smaller share of the lighter pair gives the exact count. It passes from three to two, then one at a single share, then zero.
 * [Can a more precise rounded measurement lose the answer?](Rounding.md) Yes. For the 41-to-59 family the first two working precisions determine all the others. There is a sharp bound on the length of a gap over changes of unit.
 * [How many motions can fit the same numbers?](MoreOrbits.md) Five through order 17 and three through 19. If masses and gravity are known, at most two through 16 and sometimes still two through 19.

@@ -251,6 +251,9 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Arc.Slice.northwest_sign"] = "propext"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Arc.Slice.northeast_test"] = "propext"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Arc.Slice.northeast_sign"] = "propext"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.SplitSearch.bits_bound"] = "propext"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.SplitSearch.limit_at"] = "propext"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.SplitSearch.million_limit"] = "propext"
   smaller["Crossings.Erases.parity"] = "propext, Quot.sound"
   smaller["Crossings.Passage.same_hemisphere"] = "propext, Quot.sound"
   smaller["Matching.fixed_iff"] = "propext, Quot.sound"
@@ -354,6 +357,9 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Place.Strip.eval_axis"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Reading.Grid.refine_scale"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Reading.Grid.odd"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.SplitSearch.done"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.SplitSearch.half_bound"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.SplitSearch.trace_total"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

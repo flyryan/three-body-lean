@@ -233,7 +233,7 @@ I wanted to know where order 16 stops working for any choice of masses. [The ans
 
 The [first split that needs a longer record](CriticalMass.md) turned out to be unique. The smaller body gets about 48.62% of the lighter pair’s total mass. I tried dividing a million units between them to see how quickly the number of splits needing 18 grows as the third body gets heavier.
 
-For three heavy masses, I got counts of 6, 78 and 214. [Lean checks those counts](MillionSplits.md) from just four boundary cases per mass.
+For three heavy masses, I got counts of 6, 78 and 214. [Lean checks those counts](MillionSplits.md) from just four boundary cases per mass. I then added a [search](GridSearch.md) that finds those boundaries in at most 34 tests without any starting guesses.
 
 ## Lean proofs
 
@@ -313,3 +313,4 @@ For three heavy masses, I got counts of 6, 78 and 214. [Lean checks those counts
 * [Every successful rounding precision](https://github.com/flyryan/three-body-lean/tree/80fa19d946f665d22408c461209c2dde6343bc71)
 * [All positive masses and the limits of reading the split](https://github.com/flyryan/three-body-lean/tree/3902f2aedce2213f89218687250f028daf0e3ead)
 * [The critical mass ratio and the interval that opens there](https://github.com/flyryan/three-body-lean/tree/322fb9bd85b992fb5efd748cc557930e79aabf4d)
+* [Exact counts for three heavy masses and a million lighter units](https://github.com/flyryan/three-body-lean/tree/b28287d63c4fe89489a6db449d361681a5a3bdf0)

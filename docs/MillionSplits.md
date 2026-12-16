@@ -31,7 +31,7 @@ At these heavy masses, the [interval theorem](CriticalMass.md#just-above-the-cut
 
 The middle two points belong to the interval, so every integer between them belongs too. The two outside points exclude every remaining possibility. The same [four-point argument](../ThreeBody/SpatialMassProbeFence.lean#L35) works for the other rows. Lean also [proves that every counted split gives actual positive masses](../ThreeBody/SpatialMassProbeCount.lean#L28).
 
-Finding the four points and certifying them are separate steps. The proof starts with proposed boundaries. The [search](../checks/research/impact_band.py) can be rerun independently.
+The proof above starts with proposed boundaries. To find them from the masses, use the [Lean search](GridSearch.md). At this scale 34 tests suffice. A separate [Python calculation](../checks/research/impact_band.py) locates the same boundaries.
 
 ## What Lean verifies
 

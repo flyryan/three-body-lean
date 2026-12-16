@@ -134,6 +134,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [One million units](MillionSplits.md). Check the [quadratic bound](../ThreeBody/SpatialMassProbeSupport.lean#L23), [rational certificates](../ThreeBody/SpatialMassProbeSix.lean), [four-point test](../ThreeBody/SpatialMassProbeFence.lean#L35), [the exact interval](../ThreeBody/SpatialMassProbePhysical.lean#L49) and [all three counts](../ThreeBody/SpatialMassProbeMillion.lean#L54). [Declaration list](AuditMillionSplits.md).
 
+[Search over whole units](GridSearch.md). Check the [pivot](../ThreeBody/SpatialSplitSearchPivot.lean#L21), [binary search](../ThreeBody/SpatialSplitSearchBudget.lean#L39), [computed set](../ThreeBody/SpatialSplitSearchExact.lean#L35), [classification](../ThreeBody/SpatialSplitSearchClassify.lean#L22) and [bound of 34 tests](../ThreeBody/SpatialSplitSearchLimit.lean#L85). [Declaration list](AuditGridSearch.md).
+
 [Six numbers at a collision](SixNumbers.md). Check [the reading schedules](../ThreeBody/SpatialWeighedPlans.lean#L58), [the lower bound against adaptive queries](../ThreeBody/SpatialWeighedMinimum.lean#L90), [all 24 alternatives](../ThreeBody/SpatialTwoDozenSharp.lean#L74), [the test for a noisy size reading](../ThreeBody/SpatialSampleReliable.lean#L59) and [the five sharp exponents](../ThreeBody/SpatialSampleFive.lean#L68). [Declaration list](AuditSixNumbers.md).
 
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
@@ -849,7 +851,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 21441 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 21486 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -971,3 +973,4 @@ These 21441 declarations are grouped by their role in the proofs. The [verificat
 * [Which collision order suffices for any three positive masses](AuditThresholds.md)
 * [The sharp universal cutoff and the interval of splits that first need order 18](AuditCriticalMass.md)
 * [Exact counts for all 500,000 splits of one million mass units](AuditMillionSplits.md)
+* [How to classify 500,000 splits in at most 34 tests](AuditGridSearch.md)

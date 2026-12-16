@@ -170,3 +170,4 @@ public import ThreeBody.SpatialRoundingHistory
 public import ThreeBody.SpatialTransferBoundary
 public import ThreeBody.SpatialMassBandRule
 public import ThreeBody.SpatialMassProbeMillion
+public import ThreeBody.SpatialSplitSearchLimit

@@ -1180,6 +1180,8 @@ python3 -B checks/research/impact_band.py --run
 
 [The count proof](../docs/MillionSplits.md) uses twelve sets of trial numbers. Run `python3 -B checks/research/impact_band_points.py` to generate them. Each line gives the heavy mass, the smaller lighter mass, then two or three numerators with common denominator 10 to the 30th power. [The generator](research/impact_band_points.py) uses decimal arithmetic. Lean independently checks the rational numbers and the resulting counts.
 
+For the [automatic search](../docs/GridSearch.md), run `python3 -B checks/research/impact_grid.py --run`. [This check](research/impact_grid.py) compares the executable with exhaustive tests for eight small totals and separate endpoint searches for the three examples. It also checks the upper limit on the lighter total and nine rejected inputs.
+
 ## Checking direct rounding
 
 [The rounding test](../docs/Rounding.md) assumes masses 41, 59 and a rational heaviest mass. Run the [independent arithmetic checks](research/impact_rounding.py) from the repository root with Python 3.10 or later. The script uses the standard library and shares the polynomial and the Python fraction search in `impact_farey.py`.

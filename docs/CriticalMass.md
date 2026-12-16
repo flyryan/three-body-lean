@@ -76,7 +76,7 @@ Divide a million units between the two lighter bodies in positive integers. Ther
 
 For the first row, the two splits just outside the interval have smaller masses 486,175 and 486,182. Each requires 16. Moving one unit inward at either end changes the answer to 18. The interval theorem settles the points between and beyond those four.
 
-[Lean proves all three counts](MillionSplits.md) from [twelve rational certificates](MillionSplits.md#what-lean-verifies). A separate [interval calculation](../checks/research/impact_band.py) locates the two edges in each example. The [Lean calculator](MassTest.md#try-the-calculator) gives the same orders at all twelve points.
+[Lean proves all three counts](MillionSplits.md) from [twelve rational certificates](MillionSplits.md#what-lean-verifies). A separate [interval calculation](../checks/research/impact_band.py) locates the two edges in each example. The [Lean calculator](MassTest.md#try-the-calculator) gives the same orders at all twelve points. The [automatic search](GridSearch.md) also covers other totals up to 10 to the 60th power.
 
 ## How the proof works
 
