@@ -165,6 +165,8 @@ I found a [finite comparison for whole size records](FiniteRecord.md). For the t
 
 Recording the three distances separately led to a [way to weigh the bodies at release](SixReadings.md). I tested the formula on both right triangles and on readings that no positive masses could produce.
 
+I also checked what the single size graph reveals during a collision. In a [32, 8, 1 example](ImpactRecord.md), two local records suffice to recover the masses without a known total. A separate calculation gives the two contact times to high precision.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -208,3 +210,4 @@ Recording the three distances separately led to a [way to weigh the bodies at re
 * [A finite comparison of size records, lifetimes and binary collision dates](https://github.com/flyryan/three-body-lean/tree/1ff74014cdcae28622c6a9e8f105c6e9060622ba)
 * [Recovering three masses and predicting a pair during slow escape](https://github.com/flyryan/three-body-lean/tree/9190f5d5c00133c7a66fa36fea68940cc54b8d97)
 * [A sharp fifth-derivative test for all three distance graphs](https://github.com/flyryan/three-body-lean/tree/f2ab5cf3a26169446382b120836a5f3cb050478e)
+* [Finding the mass at each corner from six measurements at release](https://github.com/flyryan/three-body-lean/tree/c2a7afa84bac52b92af0f122c43170c5203f491c)

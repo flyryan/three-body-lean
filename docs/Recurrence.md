@@ -21,6 +21,8 @@ In all four cases the motion exists for every future time, A escapes, and B and 
 
 [The input list](../ThreeBody/SpaceFlyoutCoulombExamples.lean#L42) uses exact fractions. [The physical theorem](../ThreeBody/SpaceFlyoutCoulombVerdict.lean#L70) links the calculations to the trajectories. “Finitely many” includes zero. This test alone gives no count or last collision date.
 
+The [size graph near one late contact](ImpactRecord.md#what-one-late-contact-can-tell-us) also gives the energy and angular momentum magnitude in the example with three unit masses. This inference uses the shape of the graph near that instant.
+
 ## What to look for
 
 Draw a line through B and C. Work with velocities relative to one another, so adding the same velocity to all three makes no difference.

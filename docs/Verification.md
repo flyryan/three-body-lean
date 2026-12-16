@@ -316,6 +316,8 @@ For [the sharp derivative count for three distances](SideRecord.md#run-the-test-
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.
 
+Run `lake build ThreeBody.SpatialSignalImpact` for [the collision measurements and examples](ImpactRecord.md#check-in-lean). [The independent interval calculation](ImpactRecord.md#independent-numerical-check) gives decimal estimates of the two collision times.
+
 For the [finite test comparing complete size records](FiniteRecord.md#check-in-lean), run `lake build ThreeBody.SpatialSignalLaunch`. The [audit](AuditFiniteRecord.md) covers the uniform existence theorem. The numerical upper bound is outside Lean.
 
 For [the two colliding velocities](VelocitySphere.md#check-in-lean) and [the limit on deciding contact](FixedData.md#check-in-lean), run `lake build ThreeBody.SpatialShearExplicit`. Check that [the level](../ThreeBody/SpatialShearShell.lean#L42) includes the expansion rate at launch, that the [same level holds at every precision](../ThreeBody/SpatialShearDecode.lean#L64), and that [an exact packet suffices](../ThreeBody/SpatialShearExplicit.lean#L42).

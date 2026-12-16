@@ -62,6 +62,8 @@ A [finite comparison at one ordinary time](FiniteRecord.md) determines whether t
 
 If we know the masses and gravity and record each pair’s distance separately, [five derivatives and the initial lengths](SideRecord.md) determine all three graphs. In space four can fail.
 
+When the masses are unknown, [the size graph near two contacts](ImpactRecord.md#what-the-general-theorem-requires) can identify them without a known total. The two outside masses must differ and at least one of the two slopes must be nonzero.
+
 The [direct-collapse theorem](DirectCollapse.md) asks a different inverse question. For a given starting triangle, masses, center-of-mass velocity and positive meeting time, exactly one set of velocities gives a triple collision with no earlier alignment. The [energy count](NegativeEnergy.md) explains how the answer changes if energy is specified instead of time.
 
 The [spatial solution](Spatial.md) and [convergent series](Series.md) build on classical work on regularization and prediction. The [seven-visit calculation](Ribbon.md) tests the error estimates on a family of trajectories. These results address different parts of the [general problem](ResearchMap.md).

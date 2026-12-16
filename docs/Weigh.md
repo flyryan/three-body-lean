@@ -10,6 +10,8 @@ The result also holds throughout two families of spatial launches. Each launch s
 
 If instead each pair’s distance is available separately at release from rest, [six readings suffice](SixReadings.md) in any noncollinear triangle with at least two different lengths. The three masses are then assigned to the individual bodies without a known total.
 
+The same moment of inertia can sometimes identify the masses without a prescribed total. [Two binary contacts](ImpactRecord.md#two-different-pairs) give an example of that kind.
+
 ## Two ways to provide the measurements
 
 | Data about $`I`$ | What the comparison requires |

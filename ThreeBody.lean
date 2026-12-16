@@ -135,3 +135,4 @@ public import ThreeBody.SpatialSignalLaunch
 public import ThreeBody.SpatialSignalWeigh
 public import ThreeBody.SpatialSideIsolated
 public import ThreeBody.SpatialWeighRelease
+public import ThreeBody.SpatialSignalImpact

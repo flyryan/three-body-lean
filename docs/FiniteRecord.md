@@ -39,6 +39,8 @@ Comparing two proposed solutions is easier than forecasting one. From a single l
 
 There are cases where the graph identifies unknown parameters. For [both verified right triangles](Weigh.md#three-tests) and their spatial neighborhoods, total mass and gravity together with this finite list determine all three masses up to interchanging the members of the final pair.
 
+[Two collisions in one example](ImpactRecord.md#measurements-away-from-contact) allow mass recovery from this finite comparison with gravity known and no prescribed total. Matching the size graph also identifies the energy and forces zero angular momentum in that example.
+
 The whole graph can also hide differences in the physical state. For instance, reflecting the system or adding a common velocity leaves $`I`$ unchanged. Separate [research drafts](SizeRecords.md#how-many-derivatives-might-be-enough-more-generally) ask when a shorter list can recover a state up to symmetries.
 
 For [three separate distance graphs](SideRecord.md) at fixed masses and gravity, a different argument gives the sharp order of five. This leaves the least sufficient order for the single size graph open.
