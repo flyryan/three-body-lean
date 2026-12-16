@@ -25,6 +25,8 @@ For [Burrau’s triangle](Burrau.md) these are the inputs.
 
 The answer, with gravity set to one, is **3 at A, 4 at B and 5 at C**. Those numbers happen to be the opposite side lengths. The solver makes no assumption that this is so. [Lean derives the readings](../ThreeBody/SpatialWeighRelease.lean#L46) from the actual initial conditions and [proves the converse](../ThreeBody/SpatialWeighExamples.lean#L39) for every compatible motion.
 
+[Those same six numbers identify the whole motion](SameMotion.md#if-the-masses-are-unknown) up to a fixed change of reference frame. This includes the fate of the three bodies, although the cost of calculating that fate is a separate question.
+
 The [second right triangle](RightTriangle.md) gives 36, 77 and 85 in body order. The [forward](../ThreeBody/SpatialWeighRelease.lean#L51) and [inverse](../ThreeBody/SpatialWeighExamples.lean#L45) calculations are also checked.
 
 ## What is unique?

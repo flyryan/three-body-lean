@@ -61,6 +61,8 @@ For the classical circle traced by a Kepler velocity vector, see [Gibbons on Ham
 
 [Albouy, pp. 3–4](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf#page=3) and [Moeckel, Section 2](https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf#page=4) explain the classical reduction to ten scalar quantities. [The distance comparison](SideRecord.md) uses those equations to find the first derivative that separates two launches, including a case in which the first difference occurs at order five.
 
+[Chenciner, Section 2.2](https://arxiv.org/pdf/1111.1334#page=7) describes the reduction by the Gram matrix of relative positions and velocities. The [two-motion bound](SameMotion.md#why-two-is-the-most-we-can-get) uses the special dimension and the rank of the coefficient of the fourth, antisymmetric block in the three-body case.
+
 ## Euler’s straight-line action problem
 
 Rick Moeckel, Richard Montgomery and Héctor Sánchez Morgado, [*Free time minimizers for the planar three-body problem*](https://arxiv.org/abs/1705.00723). See [page 2](https://arxiv.org/pdf/1705.00723#page=2) for the question about Euler parabolic homotheties and [page 3](https://arxiv.org/pdf/1705.00723#page=3) for the spiraling condition. The authors' results on the spiraling side and the relation to second variation are important context. The aim here is to check the global comparison for finite segments against arbitrary admissible competitors, as well as the converse.

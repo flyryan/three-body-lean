@@ -402,6 +402,8 @@ For [energy and periodic separation](../docs/EnergyRecord.md#check-in-lean) and 
 
 For [three separate distance records](../docs/SideRecord.md#run-the-test-in-lean), build `ThreeBody.SpatialSideIsolated`. The note includes five exact calls to the rational comparison program.
 
+For [the number of motions sharing a record](../docs/SameMotion.md#count-the-possibilities-in-lean), build `ThreeBody.SpatialCongruenceCount`. Run `python3.12 -B checks/research/distance_derivatives.py` with the pinned SymPy to check all three sharp examples directly in Cartesian coordinates.
+
 For [masses from lengths and accelerations at release](../docs/SixReadings.md#run-the-solver-in-lean), build `ThreeBody.SpatialWeighRelease` and run the four calls in the note.
 
 For [the size graph near one or more contacts](../docs/ImpactRecord.md#check-in-lean), build `ThreeBody.SpatialSignalImpact`. For the independent decimal times run `python3.12 -B checks/research/collision_readout.py` with the packages in [requirements.txt](requirements.txt). It uses two different step grids and polynomial orders for each contact, checks conserved quantities and compares nearby samples with the predicted limits.

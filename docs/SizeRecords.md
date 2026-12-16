@@ -14,6 +14,8 @@ There is a sharper answer when we measure the distances separately and keep the 
 
 If the masses are unknown, measuring each side separately also allows a [six-reading mass test at release from rest](SixReadings.md). It requires a triangle with positive area and at least two different side lengths.
 
+[The identification theorem](SameMotion.md) distinguishes the actual motions behind the three graphs. For the single size graph, if gravity is unknown a [continuous scaling](SameMotion.md#a-different-ambiguity-for-a-single-size-graph) preserves even the complete record.
+
 ## The seven types of final motion
 
 If the motion lasts forever and the masses are known, [the growth of this one number](FinalMotion.md) distinguishes all seven long-term outcomes. It can reveal the mass of an escaping body even if the other pair also separates. [Lean checks the full equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). This uses limits of the record and leaves open the detailed history of the triangle.

@@ -1,0 +1,131 @@
+# How much of the actual motion do three distances determine?
+
+[Proof index](ProofIndex.md#complete-axiom-audit) · [Lean audit](../Audit.lean) · [Verification](Verification.md)
+
+[The identification theorem](SameMotion.md) counts possible motions up to a single change of frame. [The planar order](SameMotion.md#why-the-plane-is-different) is sharp. The audit also covers recovery with unknown masses and a change of physical scales.
+
+## A single undetermined scalar and the two possible Gram matrices
+
+* [`Space.Congruence.finite_alignment`](../ThreeBody/SpatialCongruenceGram.lean#L23)
+* [`Space.Congruence.alignment`](../ThreeBody/SpatialCongruenceGram.lean#L45)
+* [`Space.Congruence.last`](../ThreeBody/SpatialCongruenceDots.lean#L29)
+* [`Space.Congruence.difference`](../ThreeBody/SpatialCongruenceDots.lean#L34)
+* [`Space.Congruence.gram`](../ThreeBody/SpatialCongruenceDots.lean#L61)
+* [`Space.Congruence.relation`](../ThreeBody/SpatialCongruenceRank.lean#L24)
+* [`Space.Congruence.factor`](../ThreeBody/SpatialCongruenceRank.lean#L36)
+* [`Space.Congruence.one_difference`](../ThreeBody/SpatialCongruenceRank.lean#L40)
+* [`Space.Congruence.square_difference`](../ThreeBody/SpatialCongruenceRank.lean#L51)
+* [`Space.Congruence.trivial`](../ThreeBody/SpatialCongruenceRank.lean#L62)
+* [`Space.Congruence.unique_relation`](../ThreeBody/SpatialCongruenceRank.lean#L68)
+* [`Space.Congruence.no_middle`](../ThreeBody/SpatialCongruenceTwo.lean#L23)
+* [`Space.Congruence.two`](../ThreeBody/SpatialCongruenceTwo.lean#L44)
+
+## One change of inertial frame for the whole motion
+
+* [`Space.Congruence.moved_deriv`](../ThreeBody/SpatialCongruenceBoost.lean#L22)
+* [`Space.Congruence.regular`](../ThreeBody/SpatialCongruenceBoost.lean#L26)
+* [`Space.Congruence.moved_contact`](../ThreeBody/SpatialCongruenceBoost.lean#L41)
+* [`Space.Congruence.flight`](../ThreeBody/SpatialCongruenceBoost.lean#L46)
+* [`Space.Congruence.a_shift`](../ThreeBody/SpatialCongruenceRigid.lean#L27)
+* [`Space.Congruence.b_shift`](../ThreeBody/SpatialCongruenceRigid.lean#L31)
+* [`Space.Congruence.c_shift`](../ThreeBody/SpatialCongruenceRigid.lean#L35)
+* [`Space.Congruence.translated`](../ThreeBody/SpatialCongruenceRigid.lean#L39)
+* [`Space.Congruence.criterion`](../ThreeBody/SpatialCongruenceRigid.lean#L58)
+* [`Space.Congruence.together_iff`](../ThreeBody/SpatialCongruenceOrbit.lean#L29)
+* [`Space.Congruence.observations_iff`](../ThreeBody/SpatialCongruenceOrbit.lean#L45)
+* [`Space.Congruence.classify`](../ThreeBody/SpatialCongruenceOrbit.lean#L55)
+* [`Space.Congruence.fifth`](../ThreeBody/SpatialCongruenceOrbit.lean#L62)
+* [`Space.Congruence.at_most_two`](../ThreeBody/SpatialCongruenceOrbit.lean#L72)
+
+## The sharp order in the plane
+
+* [`Space.Congruence.annihilate`](../ThreeBody/SpatialCongruencePlane.lean#L28)
+* [`Space.Congruence.dependent`](../ThreeBody/SpatialCongruencePlane.lean#L38)
+* [`Space.Congruence.sum_edges`](../ThreeBody/SpatialCongruenceEqual.lean#L25)
+* [`Space.Congruence.planar_formula`](../ThreeBody/SpatialCongruenceEqual.lean#L33)
+* [`Space.Congruence.shift_d`](../ThreeBody/SpatialCongruenceEqual.lean#L51)
+* [`Space.Congruence.shift_e`](../ThreeBody/SpatialCongruenceEqual.lean#L56)
+* [`Space.Congruence.regular_iff`](../ThreeBody/SpatialCongruenceEqual.lean#L61)
+* [`Space.Congruence.identity`](../ThreeBody/SpatialCongruenceEqual.lean#L65)
+* [`Space.Congruence.symmetric`](../ThreeBody/SpatialCongruenceThird.lean#L20)
+* [`Space.Congruence.triangular`](../ThreeBody/SpatialCongruenceThird.lean#L38)
+* [`Space.Congruence.ambiguous`](../ThreeBody/SpatialCongruenceThird.lean#L46)
+* [`Space.Congruence.planar_three`](../ThreeBody/SpatialCongruenceThird.lean#L67)
+* [`Space.Congruence.xy`](../ThreeBody/SpatialCongruencePlanar.lean#L22)
+* [`Space.Congruence.reverse_spin`](../ThreeBody/SpatialCongruencePlanar.lean#L38)
+* [`Space.Congruence.planar_sharp`](../ThreeBody/SpatialCongruencePlanar.lean#L41)
+
+## The second equilateral motion and the exact exceptional set
+
+* [`Space.Congruence.edge_a`](../ThreeBody/SpatialCongruenceMirror.lean#L25)
+* [`Space.Congruence.edge_b`](../ThreeBody/SpatialCongruenceMirror.lean#L30)
+* [`Space.Congruence.edge_c`](../ThreeBody/SpatialCongruenceMirror.lean#L35)
+* [`Space.Congruence.skew_flipped`](../ThreeBody/SpatialCongruenceMirror.lean#L40)
+* [`Space.Congruence.same_data`](../ThreeBody/SpatialCongruenceMirror.lean#L45)
+* [`Space.Congruence.rows_flipped`](../ThreeBody/SpatialCongruenceMirror.lean#L56)
+* [`Space.Congruence.alternatives`](../ThreeBody/SpatialCongruenceMirror.lean#L71)
+* [`Space.Congruence.resolution`](../ThreeBody/SpatialCongruenceException.lean#L22)
+* [`Space.Congruence.partner`](../ThreeBody/SpatialCongruenceException.lean#L38)
+* [`Space.Congruence.ambiguous_iff`](../ThreeBody/SpatialCongruenceException.lean#L52)
+
+## Weighing a triangle and identifying the motion at once
+
+* [`Space.Congruence.rest_shape`](../ThreeBody/SpatialCongruenceRelease.lean#L26)
+* [`Space.Congruence.six_identify`](../ThreeBody/SpatialCongruenceRelease.lean#L37)
+* [`Space.Congruence.moving_identify`](../ThreeBody/SpatialCongruenceRelease.lean#L47)
+* [`Space.Congruence.lengths_of`](../ThreeBody/SpatialCongruenceFifteen.lean#L22)
+* [`Space.Congruence.convert_unfixed`](../ThreeBody/SpatialCongruenceFifteen.lean#L28)
+* [`Space.Congruence.bend_entry`](../ThreeBody/SpatialCongruenceFifteen.lean#L41)
+* [`Space.Congruence.bends_of`](../ThreeBody/SpatialCongruenceFifteen.lean#L45)
+* [`Space.Congruence.fifteen`](../ThreeBody/SpatialCongruenceFifteen.lean#L54)
+
+## The scale ambiguity and a permutation of the bodies
+
+* [`Space.Congruence.Scale.exists_at`](../ThreeBody/SpatialCongruenceScale.lean#L36)
+* [`Space.Congruence.Scale.prescribe`](../ThreeBody/SpatialCongruenceScale.lean#L39)
+* [`Space.Congruence.Scale.total`](../ThreeBody/SpatialCongruenceScale.lean#L53)
+* [`Space.Congruence.Scale.symm`](../ThreeBody/SpatialCongruenceScale.lean#L57)
+* [`Space.Congruence.Scale.trans`](../ThreeBody/SpatialCongruenceScale.lean#L65)
+* [`Space.Congruence.Scale.equal`](../ThreeBody/SpatialCongruenceScale.lean#L78)
+* [`Space.Congruence.Scale.triple`](../ThreeBody/SpatialCongruenceWeights.lean#L23)
+* [`Space.Congruence.Scale.mul_spread`](../ThreeBody/SpatialCongruenceWeights.lean#L26)
+* [`Space.Congruence.Scale.mul_binding`](../ThreeBody/SpatialCongruenceWeights.lean#L32)
+* [`Space.Congruence.Scale.force`](../ThreeBody/SpatialCongruenceWeights.lean#L38)
+* [`Space.Congruence.Scale.spread`](../ThreeBody/SpatialCongruenceWeights.lean#L47)
+* [`Space.Congruence.Scale.binding`](../ThreeBody/SpatialCongruenceWeights.lean#L51)
+* [`Space.Congruence.Scale.energy`](../ThreeBody/SpatialCongruenceWeights.lean#L54)
+* [`Space.Congruence.Scale.center`](../ThreeBody/SpatialCongruenceWeights.lean#L57)
+* [`Space.Congruence.Scale.acceleration`](../ThreeBody/SpatialCongruenceWeights.lean#L66)
+* [`Space.Congruence.Scale.scale_deriv`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L23)
+* [`Space.Congruence.Scale.regular_iff`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L26)
+* [`Space.Congruence.Scale.unit`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L30)
+* [`Space.Congruence.Scale.contact`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L34)
+* [`Space.Congruence.Scale.regular`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L42)
+* [`Space.Congruence.Scale.flight`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L59)
+* [`Space.Congruence.Scale.maximal`](../ThreeBody/SpatialCongruenceScaleFlight.lean#L73)
+* [`Space.Congruence.Scale.readings`](../ThreeBody/SpatialCongruenceSignal.lean#L24)
+* [`Space.Congruence.Scale.ambiguity`](../ThreeBody/SpatialCongruenceSignal.lean#L32)
+* [`Space.Congruence.Scale.unequal_total`](../ThreeBody/SpatialCongruenceSignal.lean#L40)
+* [`Space.Congruence.Scale.compatible`](../ThreeBody/SpatialCongruenceSignal.lean#L50)
+* [`Space.Congruence.Transpose.total`](../ThreeBody/SpatialCongruenceTranspose.lean#L24)
+* [`Space.Congruence.Transpose.center`](../ThreeBody/SpatialCongruenceTranspose.lean#L29)
+* [`Space.Congruence.Transpose.spread`](../ThreeBody/SpatialCongruenceTranspose.lean#L34)
+* [`Space.Congruence.Transpose.energy`](../ThreeBody/SpatialCongruenceTranspose.lean#L40)
+* [`Space.Congruence.Transpose.ordinary`](../ThreeBody/SpatialCongruenceTranspose.lean#L48)
+* [`Space.Congruence.Transpose.rate`](../ThreeBody/SpatialCongruenceTranspose.lean#L52)
+* [`Space.Congruence.Transpose.reverse_edge`](../ThreeBody/SpatialCongruenceTranspose.lean#L55)
+* [`Space.Congruence.Transpose.regular`](../ThreeBody/SpatialCongruenceTranspose.lean#L61)
+* [`Space.Congruence.Transpose.flight`](../ThreeBody/SpatialCongruenceTranspose.lean#L75)
+* [`Space.Congruence.Transpose.cont`](../ThreeBody/SpatialCongruenceTranspose.lean#L90)
+* [`Space.Congruence.Transpose.momentum`](../ThreeBody/SpatialCongruenceTranspose.lean#L93)
+* [`Space.Congruence.Transpose.centered_flip`](../ThreeBody/SpatialCongruenceTranspose.lean#L100)
+* [`Space.Congruence.Transpose.lengths`](../ThreeBody/SpatialCongruenceTranspose.lean#L105)
+* [`Space.Congruence.Transpose.maximal`](../ThreeBody/SpatialCongruenceTranspose.lean#L112)
+
+## Counting the possible motions for a rational input
+
+* [`Space.Congruence.Count.real_test`](../ThreeBody/SpatialCongruenceCount.lean#L35)
+* [`Space.Congruence.Count.transfer`](../ThreeBody/SpatialCongruenceCount.lean#L40)
+* [`Space.Congruence.Count.invalid`](../ThreeBody/SpatialCongruenceCount.lean#L49)
+* [`Space.Congruence.Count.checked`](../ThreeBody/SpatialCongruenceCount.lean#L53)
+* [`Space.Congruence.Count.examples`](../ThreeBody/SpatialCongruenceCount.lean#L63)

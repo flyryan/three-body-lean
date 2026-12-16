@@ -8,6 +8,8 @@ Two triangles start with identical side lengths. Every side is changing at exact
 
 Often it takes fewer measurements. An exact example shows why the fifth derivative matters in space. The two launches agree through the fourth derivative of every side, yet their distances start to differ immediately.
 
+In a plane [three derivatives always suffice](SameMotion.md#why-the-plane-is-different). In space, the three distance graphs [determine the actual motion up to a change of frame](SameMotion.md), except for the sense of rotation of a triangle that stays equilateral.
+
 ## The precise result
 
 Use three labelled positive masses in three-dimensional space, with the same mass at each label and the same positive gravitational constant in the two experiments. Positions and velocities may differ. The three bodies start apart. Each motion solves Newton’s equations with the [same continuation rule](Spatial.md) at binary collisions. Stop at any triple collision.
@@ -35,6 +37,8 @@ Take the following [exact starting data](../ThreeBody/SpatialSideExample.lean#L2
 At launch all three sides have length $`\sqrt 2`$ and zero initial rate of change. In each launch the squared relative speeds are 9, 6 and 9, in the order AB, BC, CA.
 
 The motion initially combines a turn with a velocity perpendicular to the triangle at A. Reverse the turn and leave that extra velocity alone. The first four derivatives of every distance stay the same. [Lean proves a difference at order five](../ThreeBody/SpatialSideSharp.lean#L35) and [rules out agreement at arbitrarily close times](../ThreeBody/SpatialSideIsolated.lean#L52).
+
+A [separate symbolic calculation](SameMotion.md#independent-symbolic-check) gives the exact fifth-derivative difference for each side.
 
 ## How to compare two launches without simulating them
 

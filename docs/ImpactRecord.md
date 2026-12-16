@@ -40,6 +40,8 @@ Use three positive point masses in space. The time and size units are fixed. A b
 
 A [test on the graph itself](../ThreeBody/SpaceFlyoutCoulombImpactMixed.lean#L75) characterizes the two-contact hypothesis. The two size records need only agree locally around each specified contact. The competing motion must exist at both times.
 
+For a [physical example of the scaling](SameMotion.md#a-different-ambiguity-for-a-single-size-graph), doubling every length and velocity, dividing each mass by four and multiplying gravity by 32 preserves the entire size graph.
+
 ## Why contact is informative
 
 Write $`I(t)`$ for the moment of inertia and $`S(t)=I''(t)/2`$ away from contact. The positions and $`I`$ have finite limits. The second derivative grows without bound as the separation of the colliding pair goes to zero. This divergence has a measurable coefficient.
