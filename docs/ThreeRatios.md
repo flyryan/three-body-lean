@@ -49,7 +49,7 @@ For example, with 41 and 59 fixed, a third mass of 5,600 needs order 16 and a th
 
 [Lean proves that all three exceptions are irrational](../ThreeBody/SpaceRaritySharp.lean#L56). Any **rational** $`q`$ for this split therefore needs only 16 or 18. These conclusions concern exact coefficients and exact masses. They give no bound on the precision needed to tell nearly identical records apart.
 
-The boundary $`d`$ is [algebraic of degree 29](TwoSigns.md#why-degree-29). It too is irrational. For rational $`q`$, [two polynomial signs distinguish 16 from 18](TwoSigns.md).
+The boundary $`d`$ is [algebraic of degree 29](TwoSigns.md#why-degree-29). It too is irrational. For rational $`q`$, [two polynomial signs distinguish 16 from 18](TwoSigns.md). [Two neighboring fractions](MassPrecision.md) determine the exact accuracy needed to distinguish them under a denominator bound.
 
 ### Try four rational inputs
 

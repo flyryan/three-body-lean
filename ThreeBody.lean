@@ -164,3 +164,4 @@ public import ThreeBody.SpatialParityComparison
 public import ThreeBody.SpatialTripleLimitExample
 public import ThreeBody.SpaceRarityPhase
 public import ThreeBody.SpaceRarityPhysicalTests
+public import ThreeBody.SpatialFareyWitness

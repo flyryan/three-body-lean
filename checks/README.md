@@ -1143,6 +1143,17 @@ python3 -B checks/research/impact_discriminant.py
 
 Run again with `--emit` and compare its output with the lines between the two certificate markers in [SpaceRarityDiscData](../ThreeBody/SpaceRarityDiscData.lean#L16). For `--orbit` compare with [SpaceRarityDiscField](../ThreeBody/SpaceRarityDiscField.lean#L16). We reproduced both blocks byte for byte. Lean checks the identities without running Python.
 
+## Checking the measurement limit
+
+For [the ratio measurement problem](../docs/MassPrecision.md), [this check](research/impact_farey.py) uses Python 3.10 or later and the standard library. It shares the polynomial with Lean. It finds neighboring fractions by inserting one mediant at a time. For the eight smallest caps it also scans all denominators. It checks all 16 bit counts and rejects 48 altered certificates.
+
+```sh
+lake build ThreeBody.SpatialFareyWitness
+python3 -B checks/research/impact_farey.py --run
+```
+
+With `--run` the script compares all 16 pairs and bit counts to the Lean program. It searches 227 intervals directly and checks the validity and minimum denominator of each returned witness. All four outcomes occur. Omit `--run` to run just the Python checks on the global limits.
+
 ## The order-20 cutoff
 
 [Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.

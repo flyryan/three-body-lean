@@ -223,6 +223,8 @@ I wanted to know why I could find examples needing orders 16 and 18 with a calcu
 
 I then looked at the point where the answer changes from 16 to 18 for those rational inputs. [That number has algebraic degree 29](TwoSigns.md). I can tell which side a fraction lies on with the signs of two polynomials. A single sign fails somewhere on the full range, no matter how high the degree.
 
+I tried giving the calculator a measurement with an error bar. [How accurate does the measurement have to be?](MassPrecision.md) For a fixed denominator limit the answer comes down to two fractions. They lie on opposite sides of the threshold and no other allowed fraction fits between them. A reading halfway between them can fit either one.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -295,3 +297,4 @@ I then looked at the point where the answer changes from 16 to 18 for those rati
 * [The minimum test for time symmetry](https://github.com/flyryan/three-body-lean/tree/44ea5ecaaf7c6cab7019e560690b1bb7be02b517)
 * [Near triple collapse and the limits of velocity programs](https://github.com/flyryan/three-body-lean/tree/28f407c0d0923876e30309431c07bd7f863ad84b)
 * [At most three exceptions for any lighter pair](https://github.com/flyryan/three-body-lean/tree/7e865083371900574e8bdb0ed9fdb6f766081ef3)
+* [The degree-29 threshold and the two-sign test](https://github.com/flyryan/three-body-lean/tree/6ae5f73da9940d99f606b4f19049d8762ddc6be8)

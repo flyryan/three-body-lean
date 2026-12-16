@@ -360,6 +360,8 @@ For [the sharp count of exceptional mass ratios](ThreeRatios.md#check-the-proofs
 
 For [the degree and number of polynomial signs](TwoSigns.md#check-the-proofs), build `ThreeBody.SpaceRarityPhysicalTests`. Check `Diagram.degree`, `Diagram.irrational`, `Cut.precision`, `Cut.Input.correct` and `Cut.optimal`. [The optional generator](../checks/README.md#checking-the-transition-polynomial) reproduces the elimination and finite field data.
 
+For [the sharp error limit on measuring this ratio](MassPrecision.md#check-the-proofs), build `ThreeBody.SpatialFareyWitness`. Check `sharp`, `work`, `scale`, `all_replies`, `refine_until`, `witnessed` and `all_orders` in the `Farey` namespace. [The direct search](../checks/README.md#checking-the-measurement-limit) tests the executable functions.
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.

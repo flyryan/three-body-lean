@@ -16,6 +16,8 @@ There are only two possible answers. Below a certain threshold $`d`$ the least s
 
 [Lean checks this exact tradeoff](../ThreeBody/SpaceRarityPhysicalTests.lean#L86) for every fixed positive strength of gravity. The test must work on the whole range $`q\ge0.59`$. The result measures the number and degree of these sign tests. It places no lower bound on running time for an unrestricted algorithm.
 
+If you have an approximate reading, [the measurement calculator](MassPrecision.md) checks which orders are consistent with the error bar.
+
 ## The test
 
 Let $`P`$ be the [polynomial with these 30 integer coefficients](../ThreeBody/SpaceRarityDiscData.lean#L806), listed in increasing powers starting with the constant. [The polynomial in the mass ratio](../ThreeBody/SpaceRarityRatioPoly.lean#L16) is
