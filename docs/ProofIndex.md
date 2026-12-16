@@ -118,6 +118,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [The mass calculator](MassTest.md). Check [the real-root test](../ThreeBody/SpaceFlyoutCoulombImpactKnownArithmetic.lean#L83), [the four examples](../ThreeBody/SpaceFlyoutCoulombImpactKnownFour.lean#L61), [rational inputs](../ThreeBody/SpaceSturmOrder.lean#L54), [admissible ratios at a given first date](../ThreeBody/SpatialMassInputsExamples.lean#L51) and [the order-18 rectangle](../ThreeBody/SpatialMassInputsRectangle.lean#L64).
 
+[Three exceptional mass ratios](ThreeRatios.md). Check [the counts](../ThreeBody/SpaceRarityThree.lean#L49), [the sharp example](../ThreeBody/SpaceRaritySharp.lean#L63), [the realized masses](../ThreeBody/SpaceRarityActual.lean#L34), [the complete rule](../ThreeBody/SpaceRarityPhase.lean#L15) and [rational inputs](../ThreeBody/SpaceRarityPhase.lean#L25). [Declaration list](AuditThreeRatios.md).
+
 [Six numbers at a collision](SixNumbers.md). Check [the reading schedules](../ThreeBody/SpatialWeighedPlans.lean#L58), [the lower bound against adaptive queries](../ThreeBody/SpatialWeighedMinimum.lean#L90), [all 24 alternatives](../ThreeBody/SpatialTwoDozenSharp.lean#L74), [the test for a noisy size reading](../ThreeBody/SpatialSampleReliable.lean#L59) and [the five sharp exponents](../ThreeBody/SpatialSampleFive.lean#L68). [Declaration list](AuditSixNumbers.md).
 
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
@@ -833,7 +835,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 19764 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 20315 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -947,3 +949,4 @@ These 19764 declarations are grouped by their role in the proofs. The [verificat
 * [The minimum number of coefficients with known masses](AuditSixNumbers.md)
 * [Three exact coefficients are necessary and sufficient to detect time symmetry](AuditThreeNumbers.md)
 * [Triple collapse, near misses and how the velocities are supplied](AuditNearCollapse.md)
+* [Which masses require the longest records?](AuditThreeRatios.md)

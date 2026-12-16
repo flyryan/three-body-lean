@@ -356,6 +356,8 @@ For [time symmetry](Reversal.md#check-the-proofs), build `ThreeBody.SpatialTimeM
 
 For [the least order for a mass list](MassTest.md#check-the-proofs), build `ThreeBody.SpatialMassInputsExamples`. Check `Resolution.Locator.rational_test`, `Resolution.all_cutoffs`, `ThreeBody.Space.RootSigns.Classify.order_ok` and `Lift.Prescribed.solver`. [The calculator](../MassOrder.lean) uses the Lean interpreter. [Separate tests](../checks/README.md#the-mass-calculator) exercise the runtime and the input parser.
 
+For [the sharp count of exceptional mass ratios](ThreeRatios.md#check-the-proofs), build `ThreeBody.SpaceRarityPhase`. Check `Rarity.catalogue`, `Rarity.at_most_three`, `Rarity.sharp`, `Rarity.diagram` and `Diagram.read`. [Two separate calculations](../checks/README.md#the-three-exceptions) reproduce the modular data and give tighter numerical enclosures.
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.

@@ -44,7 +44,7 @@ Use positive integers, fractions such as `41/100` or decimals such as `0.41`. Ea
 | 19 | A heavy third body and two in the ratio 41 to 59 | [Existence and matching upper bound](../ThreeBody/SpaceFlyoutCoulombImpactKnownNineteen.lean#L95) |
 | 20 | A different third mass and the same pair ratio | [Two motions still agree at 19](MoreOrbits.md#two-motions-with-the-same-three-masses) and [20 always works](Twenty.md) |
 
-**Keep the exact masses.** In the last two rows the [proof specifies roots inside intervals](Reversal.md#why-order-19-matters). A decimal approximation can change the answer. With the lighter masses set to 0.41 and 0.59, the calculator returned 18 at **all four** endpoints 59.269, 59.270, 81.040 and 81.041. These are runtime checks. The examples requiring 19 and 20 lie strictly inside the respective intervals. The proof of all four outcomes for real masses makes no claim that all four occur on rational triples.
+**Keep the exact masses.** For the split 41 to 59, [exactly three values of the heaviest mass give these last two answers](ThreeRatios.md#the-split-41-to-59). All three are irrational. If you enter a nearby decimal, the calculator correctly returns 18 for that decimal. For any split, [at most three choices of the heaviest mass](ThreeRatios.md#which-masses) can require order 19 or 20.
 
 ## Two ratios are enough
 

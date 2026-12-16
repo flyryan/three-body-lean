@@ -71,6 +71,8 @@ The possibilities are [16, 18, 19 and 20](../ThreeBody/SpaceFlyoutCoulombImpactK
 
 [All four possibilities occur](MassTest.md). For any three positive rational masses, the [calculator](MassTest.md#try-the-calculator) evaluates the test with exact arithmetic.
 
+The table gives two examples. [A second mass near 95.4551843 times the lighter pair combined also needs order 20](ThreeRatios.md#the-split-41-to-59). For the split 41 to 59 these are the only three choices requiring order 19 or 20.
+
 ## Check the proofs
 
 Save the following as `Review.lean` in the project root.

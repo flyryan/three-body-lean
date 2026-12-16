@@ -1120,6 +1120,19 @@ python3 -B checks/research/impact_ratios.py
 
 [The interface check](research/impact_ratios.py) covers 21 triples, 31 pairs of ratios and 8 rejected inputs. It includes permutations, common changes of units, exact decimals, fractions and boundary values.
 
+## The three exceptions
+
+With the lighter masses 41 and 59, [one threshold and three isolated points](../docs/ThreeRatios.md#the-split-41-to-59) determine the required order. Both scripts use the Python standard library. The optional runtime comparison needs a built checkout.
+
+```sh
+python3 -B checks/research/impact_places.py
+python3 -B checks/research/impact_exceptions.py --run
+```
+
+[The modular check](research/impact_places.py) reconstructs the two tables from the reduced equations. It checks 19 and 107 witnesses respectively and rejects the corresponding 126 alterations. [The root check](research/impact_exceptions.py) encloses four roots with contractions and rational subdivision, rejects 16 shifted boxes and reproduces the eight endpoint orders using `MassOrder.lean`. The endpoints around the transition have orders 16 and 18. All six endpoints around the isolated exceptions have order 18.
+
+The [Lean proof](../docs/ThreeRatios.md#check-the-proofs) verifies the global counts and physical implications. It uses wider enclosures for the four values.
+
 ## The order-20 cutoff
 
 [Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.

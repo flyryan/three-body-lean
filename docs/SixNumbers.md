@@ -73,8 +73,8 @@ For the six orders in the first row, [all five thresholds below are sharp](../Th
 | All equal | 13/3 | 1, 1, 1 |
 | At least two masses differ, order 16 | 5 | 3, 4, 5 |
 | Order 18 | 6 | 7000, 41, 59 |
-| Order 19 | 19/3 | [Exact existence proof](MassTest.md) |
-| Order 20 | 20/3 | [Exact existence proof](MassTest.md) |
+| Order 19 | 19/3 | [One exceptional ratio for the split 41 to 59](ThreeRatios.md#the-split-41-to-59) |
+| Order 20 | 20/3 | [Two exceptional ratios for that split](ThreeRatios.md#the-split-41-to-59) |
 
 For masses 3, 4 and 5, moving ten times closer to the collision reduces the worst-case error allowance by a factor of $`10^5=100{,}000`$. That is a reason to be cautious about measuring too close to impact.
 

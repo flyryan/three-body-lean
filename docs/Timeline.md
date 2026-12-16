@@ -219,6 +219,8 @@ I tried replacing that last size measurement with one more coefficient. [Four mo
 
 I went back to the question of deciding triple collapse from the starting velocities. I got an [example where all three come within five millionths of each other](NearCollapse.md) and never collapse. I also found a limit on what I can decide if I get the velocities one approximation at a time, even when those approximations eventually become exact.
 
+I wanted to know why I could find examples needing orders 16 and 18 with a calculator but never the other two orders. With the lighter masses fixed at 41 and 59, [exactly three choices of the third mass require more than 18](ThreeRatios.md) when it is the heaviest. Each is irrational. No split of the two lighter masses gives more than three.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -289,3 +291,4 @@ I went back to the question of deciding triple collapse from the starting veloci
 * [The mass calculator](https://github.com/flyryan/three-body-lean/tree/af1ea3f57a06eda5a48ed5b5043409787e039232)
 * [Six readings for known masses](https://github.com/flyryan/three-body-lean/tree/96f275c39c89fcab960667141f8670201a7d1844)
 * [The minimum test for time symmetry](https://github.com/flyryan/three-body-lean/tree/44ea5ecaaf7c6cab7019e560690b1bb7be02b517)
+* [Near triple collapse and the limits of velocity programs](https://github.com/flyryan/three-body-lean/tree/28f407c0d0923876e30309431c07bd7f863ad84b)

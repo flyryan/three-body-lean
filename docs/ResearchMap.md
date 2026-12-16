@@ -37,6 +37,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [How many coefficients do we need for a finite list?](NineNumbers.md) Nine without the masses. With known masses and a known collision, [six are enough](SixNumbers.md) and five can fail.
 * [Does the entire orbit look the same in reverse?](Reversal.md) Three coefficients of the size graph answer this at any binary collision. With unknown masses, [three is the minimum](ThreeNumbers.md).
 * [Which order does a particular mass list need?](MassTest.md) Try the calculator with three masses or two ratios. The proof covers every positive value of gravity.
+* [How often is order 18 insufficient?](ThreeRatios.md) With two lighter masses fixed, at most three choices of the heaviest mass. With 41 and 59 all three occur.
 * [How many motions can fit the same numbers?](MoreOrbits.md) Five through order 17 and three through 19. If masses and gravity are known, at most two through 16 and sometimes still two through 19.
 * [How many readings are enough?](ThreeChoices.md) For any finite list of predictions, two dates suffice if the error bound is known. Three dates cover all accuracies. Both counts are sharp.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.
