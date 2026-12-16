@@ -1044,6 +1044,23 @@ The [first script](research/impact_ledger.py) checks 2,016 coefficients through 
 
 The [second script](research/impact_program.py) compares 2,604 exact fractions across 100 rows from the [Lean program](research/ImpactRows.lean). Twelve original cases go through order 32 and the rest through 24. Four more rows reverse time. The theorem proves the recurrence for all orders. These runs check the output independently on particular inputs.
 
+## Two orbits through order 23
+
+[The result and Lean commands](../docs/LongMatch.md#check-the-proofs) cover the physical orbits, their exact first difference and the accuracy needed to distinguish them. Run these independent checks from the repository root with Python 3.12. They require only the standard library.
+
+```sh
+cd checks/research
+python3 -B impact_root.py
+python3 -B impact_certificates.py
+python3 -B impact_resolution.py
+```
+
+* [Root checks](research/impact_root.py) bound the residual and contraction for each system with integer intervals and reject six damaged inputs.
+* [Source checks](research/impact_certificates.py) reproduce both Lean certificates byte for byte. To write a separate copy, use `--out` with a new directory.
+* [Measurement checks](research/impact_resolution.py) verify both gaps at orders 24 and 26 and reject twelve incorrect intervals. At the critical error one pair still has a common possible record. A single sample distinguishes the other.
+
+The [eight negative controls in Lean](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxControls.lean#L66) change the width, center, one matrix column or the proposed output interval. Each change affects both examples. Lean checks these failures independently of Python.
+
 ## Negative energy
 
 Run `python checks/run.py collapse`.

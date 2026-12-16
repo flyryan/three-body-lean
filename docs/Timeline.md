@@ -193,6 +193,8 @@ We found [a family of collisions](SharpAngles.md#why-order-16-can-miss-a-differe
 
 We showed that [one finite comparison](AllOrders.md) works at any time, even at the instant two bodies collide. We also proved that if every finite beginning of a proposed collision record can occur, one actual motion can produce the entire record.
 
+We found that [a pair of nearly equal masses and a pair with a ratio above 100,000 to 1](LongMatch.md) could leave identical measurements through order 23. We worked out how accurate a measurement would have to be to tell the two predictions apart, including what happens exactly at the limit.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -250,3 +252,4 @@ We showed that [one finite comparison](AllOrders.md) works at any time, even at 
 * [The six-coefficient angle test](https://github.com/flyryan/three-body-lean/tree/0ff820772395e26cea5c9eea4271d4508a66d0f3)
 * [Collision data and two histories through order 19](https://github.com/flyryan/three-body-lean/tree/f9ca9f76bde29e5526d0bc82f38122778c6c5207)
 * [Sharp orders for angular change and equal partners](https://github.com/flyryan/three-body-lean/tree/16e88729e81a8281334508b2fad731e02dd8a64f)
+* [The finite comparison at any time and a test for collision data at every order](https://github.com/flyryan/three-body-lean/tree/e2306e712a11d2c62a51a4e584a0f034d057cd0f)

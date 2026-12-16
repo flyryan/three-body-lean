@@ -83,6 +83,8 @@ For two orbits matching through 16 with the same energy and angular momentum mag
 
 [Lean checks which collision records are possible at every order](AllOrders.md#could-any-collision-produce-these-numbers). In [one example](CollisionData.md), two global motions with different masses have the same energy and angular momentum vector. Both match through order 19. Order 20 identifies each uniquely given those conserved quantities.
 
+[Two more examples](LongMatch.md) agree through 23. The first difference is of order eight in ordinary time. These are examples with different masses and fixed conserved quantities.
+
 **Computer-assisted draft.** Near an isolated two-body collision, ordinary time derivatives can diverge. Instead write the record as a series in the signed cube root of time from the collision. Each degree adds another coefficient to compare.
 
 * [Without known masses](drafts/binary_identification.md), degree 14 is proposed to suffice in a generic case. Degree 16 would leave a finite list in every case.

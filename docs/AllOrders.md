@@ -30,7 +30,7 @@ J_n=\left.\frac{1}{n!}\frac{d^n}{du^n}I(\tau+u^3)\right|_{u=0}.
 
 This compares **graphs**. Two different motions can draw the same graph. See [what extra information can identify an orbit](OneGraph.md). The result assumes exact numbers. It gives no tolerance for errors in real observations.
 
-There are [least orders](../ThreeBody/SpatialAllRowsLeast.lean#L66) for the comparison at a known binary collision and for the comparison at an arbitrary instant. Both must be at least 20 since [two physical examples agree through 19 and then separate](CollisionData.md#two-orbits-through-order-19). The first order could be smaller than the second. The [explicit upper estimate for ordinary time](FiniteRecord.md#an-explicit-upper-bound-outside-lean) uses a different clock and covers ordinary observations only.
+There are [least orders](../ThreeBody/SpatialLongMatchBound.lean#L51) for the comparison at a known binary collision and for the comparison at an arbitrary instant. Both must be at least 24 since [two orbits agree through 23 and then separate](LongMatch.md). The first order could be smaller than the second. The [explicit upper estimate for ordinary time](FiniteRecord.md#an-explicit-upper-bound-outside-lean) uses a different clock and covers ordinary observations only.
 
 ## Could any collision produce these numbers?
 

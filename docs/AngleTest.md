@@ -24,6 +24,8 @@ A change in the overall size and a change in this angle are different measuremen
 
 [Two more orbits](CollisionData.md) agree through order 19 with the same nonzero angular momentum vector. Their squared cosine is stationary at the collision. The first difference is at order 20.
 
+In [two examples with a larger mass contrast](LongMatch.md) the first difference comes at order 24. The error needed to tell the two predictions apart scales as the eighth power of the time from contact.
+
 ### What counts as one orbit?
 
 The result covers ordinary launches of three positive point masses in three dimensions. Each rival must exist at the same date. Its masses, gravity constant, labels and even the identity of the colliding pair can be unknown. Matching the graph [forces a collision on the rival](../ThreeBody/SpatialDoubleTrial.lean#L97).

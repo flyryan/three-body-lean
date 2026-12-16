@@ -336,6 +336,8 @@ For [the sharp orders for angular change and equal colliding partners](SharpAngl
 
 For [the comparison at any instant and the test for a proposed list](AllOrders.md#check-the-proofs), build `ThreeBody.SpatialAllRowsExample`. In `ContactSeries.Lift` check `universal`, `least`, `common_motion`, `false_extension` and `Example.exact_record`. [Independent calculations](../checks/README.md#collision-coefficients-at-any-order) compare exact rational coefficients.
 
+For [two orbits matching through order 23](LongMatch.md#check-the-proofs), build `ThreeBody.SpatialLongMatchExamples`. In `ContactSeries` check `Program.ProofBox.twenty_three`, `Program.ProofBox.ambiguity`, `Lift.least_orders` and `Lift.Resolution.sharp_examples`. The [independent checks](../checks/README.md#two-orbits-through-order-23) use Python’s standard library.
+
 To compare two launches directly, build `ThreeBody.SpatialScaleObservation` and [run the five evaluations](OrbitTest.md#run-the-examples). Check `whole` for the exact program, `simultaneous` for countably many rational starts, `early` for positive margins before a deadline, and `limitation` for two different motions that give the same readings.
 
 Run `lake build ThreeBody.SpatialWeighRelease` for [the six-reading mass solver](SixReadings.md#run-the-solver-in-lean), the two right triangles and the uniqueness theorem for moving triangles.

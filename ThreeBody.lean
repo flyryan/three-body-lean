@@ -149,3 +149,4 @@ public import ThreeBody.SpatialSweepTest
 public import ThreeBody.SpatialLiftCount
 public import ThreeBody.SpatialSplitEqual
 public import ThreeBody.SpatialAllRowsExample
+public import ThreeBody.SpatialLongMatchExamples

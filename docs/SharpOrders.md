@@ -76,6 +76,8 @@ Within those ranges, [14 suffices](../ThreeBody/SpatialFourthResolution.lean#L38
 
 When the angle lies between the two ranges, [different masses can agree through 19](CollisionData.md). With energy and angular momentum magnitude known, [at most two orbits fit](TwoOrbits.md#how-many-orbits-fit) at order 16 at any angle. When the squared cosine is changing, [order 17 identifies the whole orbit](AngleTest.md) and in part of that range order 15 suffices. [These last two bounds are sharp](SharpAngles.md) for the corresponding ranges of squared cosine.
 
+[Two orbits with matching energy and angular momentum](LongMatch.md) can still fit through 23 when the squared cosine is stationary.
+
 ## Check the proofs
 
 Build `ThreeBody.SpatialFourthUniversal` using the [pinned Lean toolchain](Verification.md). Save this block as `Orders.lean` and run `lake env lean Orders.lean`.

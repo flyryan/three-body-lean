@@ -58,7 +58,7 @@ The [two motions agree through order 14](../ThreeBody/SpatialSplitCross.lean#L80
 
 The [physical sign condition](../ThreeBody/SpatialDoubleFree.lean#L41) requires nonzero size slope and either the specified energy test or zero limiting internal energy for the pair. For actual collisions satisfying it, competitors need only match the size graph. They can have arbitrary positive masses, gravity and conserved quantities. The least uniform orders remain [17](../ThreeBody/SpatialSplitSharp.lean#L69) and [15 in the upper range](../ThreeBody/SpatialSplitFifteen.lean#L95).
 
-A stationary squared cosine is a different case. Even with both conserved quantities given, [two motions can agree through order 19](CollisionData.md).
+When the squared cosine is stationary, [two motions can agree through order 23](LongMatch.md) even with both conserved quantities given.
 
 ## When the colliding bodies have equal mass
 
