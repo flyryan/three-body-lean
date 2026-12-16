@@ -16,6 +16,8 @@ If the motion lasts forever and the masses are known, [the growth of this one nu
 
 The same classification follows from [one whole number at each integer time](SizeSamples.md). A different test uses [two intervals](EnergyRecord.md) to identify the energy and, in certain escaping systems, the repeating pattern of the separation multiplied by the square root of the reduced mass. It allows drift in the measurement.
 
+**Lean proof.** In [both right triangles](Weigh.md#three-tests), knowing the total mass and gravity lets us identify the three masses up to a swap within the pair. This also gives the actual limiting distance pattern in physical units. The [general comparison](Weigh.md#what-makes-the-late-record-informative) allows an unknown linear drift and an offset.
+
 ## Identifying a launch that ends in direct collapse
 
 Suppose we know the starting triangle, masses and center motion, and that all three bodies will meet without first lining up. In this class of motions, [the first two derivatives of size squared](Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) pick out **at most one** set of starting velocities and one collision time. The first derivative gives the rate of shrinkage and the second determines the energy.

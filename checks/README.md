@@ -398,7 +398,7 @@ lake env lean --run RunEscape.lean --bounded examples
 
 For [the limiting orbit of each pair](../docs/Kepler.md#reproduction) in the two right-triangle examples, the optional `--orbits` check reuses the two numerical proof builds.
 
-For [energy and the periodic separation from size readings](../docs/EnergyRecord.md#check-in-lean), build `ThreeBody.SpaceFlyoutCoulombEchoCases` and pass `--readings` to `checks/series/observations.py` with both triangle proof directories and a fresh output path. This adds [four proofs](../Readings.lean). It also works together with `--orbits`.
+For [energy and periodic separation](../docs/EnergyRecord.md#check-in-lean) and [mass recovery](../docs/Weigh.md), build `ThreeBody.SpatialSignalWeigh` and pass `--readings` to `checks/series/observations.py` with both triangle proof directories and a fresh output path. This adds [eight proofs](../Readings.lean). It also works together with `--orbits`.
 
 For the full Lean proofs, [run the 36–77–85 example](../docs/RightTriangle.md#reproduction) or [Burrau’s 3–4–5 triangle](../docs/Kernel.md#reproduction). They require separate generated modules. [A second verification](../docs/Kernel.md#the-escape-speed-and-two-unit-windows) uses Burrau’s completed build to check the stronger escape and timing estimates. With both builds in place, [check the observation times](../docs/Detection.md#check-the-observation-times) on both examples.
 

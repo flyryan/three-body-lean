@@ -6,6 +6,8 @@ Suppose one body escapes while the other two orbit each other. The distance to t
 
 **In the cases below, the record determines the total energy in the center of mass frame and the whole repeating pattern of the pair’s separation, including its timing.** The distance comes with a mass factor. The energy test needs no list of masses. Neither result reconstructs the direction of the orbit in space.
 
+With the total mass and gravity known, [a further test](Weigh.md) gives the individual masses up to swapping the two in the pair, and the actual limiting separation. It applies to all [three examples](#three-checked-examples) here.
+
 ## What to observe
 
 Let $`I(t)`$ be the [moment of inertia about the center of mass](FinalMotion.md). Choose any time interval $`h>0`$. Compare two successive changes in the observed quantity $`p`$,
@@ -78,7 +80,7 @@ open Echo
 This checks the recurrent collision example and the [two statements conditional on the finite calculations](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L75). To include those calculations, complete the [Burrau build](Kernel.md#reproduction) and the [second triangle build](RightTriangle.md#reproduction). Keep both output directories. Run the following from the repository root using a new output directory.
 
 ```sh
-lake build ThreeBody.SpaceFlyoutCoulombEchoCases
+lake build ThreeBody.SpatialSignalWeigh
 lake env .local/proof-env/bin/python -B \
   checks/series/observations.py --readings \
   .local/burrau-proof .local/right-proof \
@@ -92,4 +94,4 @@ lake env sh -c '
 '
 ```
 
-[The driver](../checks/series/observations.py) checks four observation results and [four declarations using the completed proofs](../Readings.lean). The final command replays the combined proof and its dependencies from scratch.
+[The driver](../checks/series/observations.py) checks four observation results and [eight declarations using the completed proofs](../Readings.lean). The first four establish energy and the weighted distance pattern. The last four establish [the masses and actual limiting distances](Weigh.md). The final command replays the combined proof and its dependencies from scratch.

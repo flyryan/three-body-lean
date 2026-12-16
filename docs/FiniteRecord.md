@@ -37,6 +37,8 @@ For example, the two graphs cannot agree up to one binary collision and then div
 
 Comparing two proposed solutions is easier than forecasting one. From a single list we get no algorithm here for printing the first collision date, deciding whether it exists or computing a long-time limit. Exact derivatives carry much more information than a finite set of rounded size readings. The theorem gives no error tolerance.
 
+There are cases where the graph identifies unknown parameters. For [both verified right triangles](Weigh.md#three-tests) and their spatial neighborhoods, total mass and gravity together with this finite list determine all three masses up to interchanging the members of the final pair.
+
 The whole graph can also hide differences in the physical state. For instance, reflecting the system or adding a common velocity leaves $`I`$ unchanged. Separate [research drafts](SizeRecords.md#how-many-derivatives-might-be-enough-more-generally) ask when a shorter list can recover a state up to symmetries.
 
 ## Why finitely many derivatives suffice

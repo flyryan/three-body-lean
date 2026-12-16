@@ -18,6 +18,8 @@ Positions and velocities may be three-dimensional. The bodies are Newtonian poin
 
 If instead we can compare exact derivatives at launch, [a finite list](FiniteRecord.md) determines whether two size records match at every time. Under common masses and gravity, matching records imply the same outcome here.
 
+In both outcomes with a bounded pair and one departing body, [a single periodic relative motion](SlowPair.md) predicts where the pair will be in its cycle. When its distance keeps varying, [a mass test](Weigh.md) uses both long-term growth and this variation.
+
 ## The seven outcomes
 
 The first two rows use the largest distance between any two bodies. In the other five, each pair has one of three behaviors. **Bounded** means it stays within a fixed distance. **Fast** means at least linear growth at late times. **Slow** means the distance tends to infinity while the distance divided by time tends to zero. In these slow cases the characteristic growth is $`t^{2/3}`$.

@@ -50,6 +50,8 @@ A [second argument](../BurrauTiming.lean#L16) improves the coefficient 3/2 in th
 
 The [closed proof](Kernel.md) has no hypothesis about a program’s output. There is also a [conditional theorem](../ThreeBody/SpatialBurrauClassical.lean) that uses `Newton.Burrau.test gs = true`. For that route the compiled and interpreted [Lean reader](../RunBurrau.lean) both accepted all 3,896 proposed steps and printed identical results. You can compare the two verification methods below.
 
+With the total mass and gravity known, [the size record identifies the masses](Weigh.md). The [proof for the exact release](../Readings.lean#L48) and [the proof for the surrounding box](../Readings.lean#L41) each use the completed calculation. A finite list of exact derivatives also suffices, though its shortest length is unknown.
+
 ## Why time 72 is enough
 
 At that time the lightest body is already far away. Even if the pair keeps pulling it back forever, the total pull left is too small to reverse its motion. There is a second danger. A bound pair can still hit head-on. We bound how much the escaping body can change the pair’s angular momentum, which measures its sideways motion.

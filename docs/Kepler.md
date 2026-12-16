@@ -6,7 +6,7 @@ Imagine taking a picture of the two remaining bodies at noon every day. Knowing 
 
 **When the pair stays between two positive distances and the third body escapes at least linearly, there is exactly one periodic two-body motion that the pair approaches, with the clocks synchronized.** The error in both relative position and relative velocity eventually stays below a constant times $`1/t^2`$. Doubling the time divides that upper bound by four. The actual error can rise and fall between observations.
 
-If the lower distance bound is absent, the [full classification](Radial.md) includes a straight-line limit. The actual pair can collide repeatedly or [miss every time](NearMisses.md). The [torque formula](Torque.md) applies to both kinds of limiting motion.
+If the lower distance bound is absent, the [full classification](Radial.md) includes a straight-line limit. The actual pair can collide repeatedly or [miss every time](NearMisses.md). The [torque formula](Torque.md) applies to both kinds of limiting motion. A [separate estimate](SlowPair.md) covers the case where the departing body’s speed relative to the pair tends to zero.
 
 [Lean proves this for both right triangles](../Orbits.lean), including all the starting positions and velocities in their verified ranges. Each launch can have its own limiting orbit and its own error constants. The proof establishes existence and uniqueness. Calculating a certified numerical phase and error constant for a particular launch is a separate task.
 

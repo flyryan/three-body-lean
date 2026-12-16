@@ -46,7 +46,7 @@ Replay runs once per proof module. On the original macOS machine, Lean 4.36.0's 
 
 ## What these checks mean
 
-The library audit covers `ThreeBody/`. The following builds check 37 additional named results and the generated arithmetic.
+The library audit covers `ThreeBody/`. The following builds check 41 additional named results and the generated arithmetic.
 
 | Build | Named results | What it checks |
 | --- | ---: | --- |
@@ -55,7 +55,7 @@ The library audit covers `ThreeBody/`. The following builds check 37 additional 
 | [36–77–85](RightTriangle.md#reproduction) | [4](../RightTriangle.lean) | Nine blocks and the second permanent escape proof |
 | [Observations](../Observations.lean) | 4 | The six comparisons on both triangles |
 | [Orbits](Kepler.md#reproduction) | [12](../Orbits.lean) | Convergence to periodic motion, [repeated speed intervals](Speeds.md) and [changes of direction](Reversals.md) for both exact releases and both spatial boxes |
-| [Size readings](EnergyRecord.md#check-in-lean) | [4](../Readings.lean) | Energy and the periodic separation with its mass factor, for both exact releases and both spatial boxes |
+| [Size readings](EnergyRecord.md#check-in-lean) | [8](../Readings.lean) | [Energy and periodic separation](EnergyRecord.md), then [the masses and actual separation](Weigh.md), for both exact releases and both spatial boxes |
 
 Lean checks the source. The separate replay step uses Lean's own kernel to recheck the declarations of each local proof module against its imports. The imported toolchain and libraries are trusted. The standard mathematical axioms reported by this project are propositional extensionality (`propext`), classical choice (`Classical.choice`) and the soundness of quotient types (`Quot.sound`). Some statements use fewer. For example, `Crossings.normal_reached` needs none of the three, and `Seven.Cube.separation` uses only `propext`. The script checks the full axiom report for each named declaration. It also compares three lists, the public lemmas and theorems in `ThreeBody/`, the entries in `Audit.lean` and the [complete index](ProofIndex.md#complete-axiom-audit). A missing or duplicate entry fails the run.
 
@@ -310,7 +310,7 @@ For [repeated collisions during escape](Recurrence.md#how-to-reproduce-the-check
 
 For [the seven types of final motion](FinalMotion.md#reproduce-the-proof) run `lake build ThreeBody.SpaceFlyoutCoulombReadout` and `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombReadout`. Check [the physical and scalar definitions](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L41), [the five ways to diverge](../ThreeBody/SpaceFlyoutCoulombSignatures.lean#L61) and [the equivalence](../ThreeBody/SpaceFlyoutCoulombReadout.lean#L105). The same replay covers [the exact examples of recurrence and its exclusion](LateReturns.md#try-the-examples).
 
-For [one integer at each integer time](SizeSamples.md#check-in-lean), run `lake build ThreeBody.SpaceFlyoutCoulombCadence`. For [the energy and the repeating separation](EnergyRecord.md#check-in-lean), run `lake build ThreeBody.SpaceFlyoutCoulombEchoCases`. This includes [the example with collisions](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60). The separate `--readings` option for [the two completed triangle calculations](../checks/series/observations.py) checks [four additional statements](../Readings.lean).
+For [one integer at each integer time](SizeSamples.md#check-in-lean), run `lake build ThreeBody.SpaceFlyoutCoulombCadence`. For [the energy and the repeating separation](EnergyRecord.md#check-in-lean) and [mass recovery](Weigh.md#check-in-lean), run `lake build ThreeBody.SpatialSignalWeigh`. This includes the [recurrent collision example](../ThreeBody/SpaceFlyoutCoulombOrbitCases.lean#L75) and the [limiting orbit for slow escape](SlowPair.md). The separate `--readings` option for [the two completed triangle calculations](../checks/series/observations.py) checks [eight additional statements](../Readings.lean).
 
 For the [finite test comparing complete size records](FiniteRecord.md#check-in-lean), run `lake build ThreeBody.SpatialSignalLaunch`. The [audit](AuditFiniteRecord.md) covers the uniform existence theorem. The numerical upper bound is outside Lean.
 

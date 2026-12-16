@@ -6,6 +6,8 @@ Imagine watching the last two bodies after the third has gone far away. Could yo
 
 **Yes, provided the third body escapes at least linearly and the pair stays within some finite distance of each other.** The motion that works is unique. It can even be a straight trip to zero separation and back, repeated on a fixed schedule. In that case the theorem locates every sufficiently late close approach of the real pair.
 
+If the departing body’s speed tends to zero, [a related theorem](SlowPair.md) gives a unique timed orbit in that case too. The estimates below use the stronger escape assumption.
+
 ## Exact statement
 
 Use Newtonian gravity in three dimensions with positive masses. Start from three distinct positions. Allow the [prescribed continuation through binary collision](Spatial.md). Let $`x=q_C-q_B`$, $`r=\lVert x\rVert`$, and let $`y`$ point from the center of mass of B and C to A.

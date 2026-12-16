@@ -21,6 +21,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [When can a pair keep returning?](LateReturns.md) At zero or positive energy, repeated returns below a fixed distance force the third body to escape.
 * [How does the system end up?](FinalMotion.md) The long-term behavior of the moment of inertia distinguishes all seven types of final motion and identifies the mass of a body separating from a pair. [One integer per unit of time](SizeSamples.md) still suffices when the entire list is available.
 * [Do two launches have the same size graph?](FiniteRecord.md) A uniform finite list of exact derivatives suffices for this comparison, even when either launch has binary collisions.
+* [Which three masses fit the record?](Weigh.md) In both right triangles, total mass and gravity are enough extra information to recover the escaping mass and the two other masses up to interchange.
 * [A different family](NearMisses.md) has infinitely many shrinking near misses with no collision at any time. The [escape direction and the limiting line](Torque.md) determine the leading distance at closest approach.
 * [Which sideways velocity works?](Tuning.md) For one equal-mass geometry Lean proves uniqueness and gives a way to calculate the answer. [Fourteen examples](Tuning.md#run-the-examples) need no trajectory calculation.
 * [How many digits can we get from the starting data?](Wave.md) The calculation bounds all the future swings of the pair. Lean checks the algorithm. The [saved intervals](../checks/shooting/README.md) depend on the program runs.
@@ -210,6 +211,8 @@ At the wider limit of $`2^{-16}`$ per input, [Lean rules out triple collision](S
 **Lean checked.** If the solution lasts forever, [the growth of the moment of inertia](FinalMotion.md) determines its type of final motion. This requires limits of a scalar record. The tests for recovering a state from a short record below address a different question.
 
 **Lean checked.** The classification tolerates [timing and measurement errors](SizeSamples.md). Comparing [two intervals of different lengths](EnergyRecord.md) in a more precise record can also identify the energy and the limiting separation of an escaping pair up to a mass factor. Both right triangles and an example with repeated collisions satisfy the hypotheses.
+
+**Lean checked.** For a bounded pair, the [periodic prediction](SlowPair.md) even covers a departing body whose speed tends to zero. [The inverse theorem](Weigh.md) identifies all three masses in the two right triangles and a repeated-collision example, given the total and gravity. It leaves the two members of the pair interchangeable.
 
 **Lean.** Fix the initial triangle, masses and center motion. When we know the bodies will collapse without lining up earlier, [two exact derivatives of squared size](Measurements.md) identify at most one initial velocity triple and time. A single derivative can suffice under additional conditions.
 

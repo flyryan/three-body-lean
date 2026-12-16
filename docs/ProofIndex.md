@@ -18,6 +18,7 @@ The following calculations have separate axiom reports in addition to the librar
 | What do observers on the three bodies measure? | [Four statements on speed intervals](../Orbits.lean#L47) | [Definitions and proof](Speeds.md) |
 | Can a distance decrease during a permanent escape? | [Four statements on reversals](../Orbits.lean#L66) | [Proof](Reversals.md) and [audit](AuditReversals.md) |
 | Can we recover energy and the periodic separation in both right triangles? | [Four statements using the two completed calculations](../Readings.lean#L17) | [Reproduction](EnergyRecord.md#check-in-lean) |
+| Can we identify the three masses with only the total known? | [Two exact triangles and two neighborhoods](../Readings.lean#L41) with known gravity | [Assumptions](Weigh.md) and [reproduction](EnergyRecord.md#check-in-lean) |
 
 See the [two general tests](Escape.md) and their [library audit](AuditDeparture.md). The [converse and the six comparisons](Detection.md) have a [separate audit](AuditRecognition.md). See [the time bounds](AuditObservation.md) for the two examples.
 
@@ -62,6 +63,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 [Whole-number readings](SizeSamples.md) and [energy and separation from two intervals](EnergyRecord.md) share an [audit](AuditSizeSamples.md). See the [rounding theorem](../ThreeBody/SpaceFlyoutCoulombCadence.lean#L78), the [energy criterion](../ThreeBody/SpaceFlyoutCoulombScalarRead.lean#L91) and the [recurrent collision example](../ThreeBody/SpaceFlyoutCoulombEchoCases.lean#L60).
 
 [One finite list of derivatives](FiniteRecord.md) determines the whole size record and all collision dates. Inspect [the theorem at launch](../ThreeBody/SpatialSignalLaunch.lean#L28), [its version in terms of starting data](../ThreeBody/SpatialSignalLaunch.lean#L43), [the conclusions](../ThreeBody/SpatialSignalOutcomes.lean#L25) and [the audit](AuditFiniteRecord.md).
+
+[A limiting orbit for slow escape](SlowPair.md) and [mass recovery](Weigh.md) share an [audit](AuditSlowPair.md). See [the periodic limit](../ThreeBody/SpaceFlyoutCoulombOrbitPrediction.lean#L79), [the competing systems](../ThreeBody/SpaceFlyoutCoulombOrbitIdentify.lean#L45) and [the finite derivative test](../ThreeBody/SpatialSignalWeigh.lean#L36).
 
 [The velocity sphere](VelocitySphere.md) and [rational velocities supplied by a program](FixedData.md) share [one audit](AuditVelocitySphere.md). Check [both directions of the sphere equation](../ThreeBody/SpatialShearSphere.lean#L77), the [two exceptional launches](../ThreeBody/SpatialShearPoles.lean#L85) and [the fixed-window decision problem](../ThreeBody/SpatialShearHalting.lean#L76).
 
@@ -772,7 +775,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 14783 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 14959 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -856,3 +859,4 @@ These 14783 declarations are grouped by their role in the proofs. The [verificat
 * [Which velocities collide at fixed energy and momenta?](AuditVelocitySphere.md)
 * [What can partial readings of the system’s size reveal?](AuditSizeSamples.md)
 * [How much does the size at launch determine?](AuditFiniteRecord.md)
+* [Can we recover the orbit of the pair and all three masses?](AuditSlowPair.md)
