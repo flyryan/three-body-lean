@@ -4,6 +4,8 @@
 
 [The first mass threshold](CriticalAlgebra.md). The cutoff has algebraic degree 401 and the lighter mass share has degree 802. Neither can be built from rational numbers by arithmetic and roots, even with complex intermediate values.
 
+Two files are too large for GitHub’s preview. For `SpaceRarityPack71.lean` and `SpaceRarityPack1733.lean`, choose **View raw** and use the line number in the link. For example, `#L418` refers to `lemma prepared` on line 418 of the first file.
+
 ## Finite field calculations from integer lists
 
 * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Pack.base_pos`](../ThreeBody/SpaceRarityPackMask.lean#L25)

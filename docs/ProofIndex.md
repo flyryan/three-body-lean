@@ -2,7 +2,9 @@
 
 [Project](../README.md) · [Run the checks](Verification.md) · [Complete audit by topic](#complete-axiom-audit) · [Axiom audit](../Audit.lean) · [Other findings](../README.md#all-findings)
 
-A **definition** spells out which motions or paths count. A **theorem** proves a claim about them. The first links in each section lead to the definitions, followed by the results. Each link opens the declaration itself. Its surrounding section supplies any shared variables and assumptions.
+A **definition** spells out which motions or paths count. A **theorem** proves a claim about them. The first links in each section lead to the definitions, followed by the results. Check the section around each declaration for shared variables and assumptions.
+
+The audit links give the source file and line number. If GitHub offers **View raw** for a large file, open it in a text editor. A link ending in `#L418` points to line 418.
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
