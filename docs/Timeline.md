@@ -231,6 +231,8 @@ I went back to the split of 41 and 59 and tried rounding the heaviest body’s r
 
 I wanted to know where order 16 stops working for any choice of masses. [The answer depends on how the two lighter bodies divide their combined mass](Thresholds.md). On a total of 1,000, moving from 495 and 505 to 496 and 504 changes the answer for a heaviest mass of 15,000. Lean proves this kind of one-unit change occurs for every sufficiently large total at the same ratio.
 
+The [first split that needs a longer record](CriticalMass.md) turned out to be unique. The smaller body gets about 48.62% of the lighter pair’s total mass. I tried dividing a million units between them to see how quickly the number of splits needing 18 grows as the third body gets heavier.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -307,3 +309,4 @@ I wanted to know where order 16 stops working for any choice of masses. [The ans
 * [The measurement limit and a calculator for readings with error bars](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec)
 * [How the lighter masses determine the number of exceptions](https://github.com/flyryan/three-body-lean/tree/1b20a6d1fb6957389f9b48180d6ce90b0ed6c668)
 * [Every successful rounding precision](https://github.com/flyryan/three-body-lean/tree/80fa19d946f665d22408c461209c2dde6343bc71)
+* [All positive masses and the limits of reading the split](https://github.com/flyryan/three-body-lean/tree/3902f2aedce2213f89218687250f028daf0e3ead)

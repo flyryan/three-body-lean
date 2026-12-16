@@ -368,6 +368,8 @@ For [the complete rounding rule](Rounding.md#check-the-proofs), build `ThreeBody
 
 For [the full mass diagram](Thresholds.md#check-the-proofs), build `ThreeBody.SpatialTransferBoundary`. Check `order_sixteen`, `full_diagram`, `Arc.best` and `Arc.Best.uniform`. For the effect of one mass unit and of reading a finite number of digits, check `Transfer.transfer`, `Transfer.precision`, `Transfer.boundary` and `Transfer.finite_iff`.
 
+For [the sharp threshold](CriticalMass.md#check-the-proofs), build `ThreeBody.SpatialMassBandRule`. Check `optimum`, `Optimal.unique`, `Optimal.bounds`, `MassBand.diagram` and `MassBand.Window.motion`. The [two Python scripts](../checks/README.md#checking-the-critical-mass-ratio) check the digits and selected examples separately.
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.

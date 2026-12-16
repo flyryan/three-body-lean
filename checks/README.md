@@ -1164,6 +1164,20 @@ python3 -B checks/research/impact_splits.py
 
 [This calculation](research/impact_splits.py) uses only the standard library and adjacent scripts. It shares the reduced equations with Lean and uses a different method to check the two transition points. It encloses the solutions of two systems of three equations with rational intervals and rejects twelve shifted boxes. The extra digits come from this calculation. [The proof in Lean](../docs/LightSplit.md#check-the-proofs) gives the global count, endpoint rules and its own bounds for both cutoffs.
 
+## Checking the critical mass ratio
+
+[The cutoff and its unique split](../docs/CriticalMass.md) have separate Lean proofs. These two scripts use the Python standard library and the other files in this directory’s `research` subdirectory.
+
+```sh
+python3 -B checks/research/impact_optimum.py
+lake build ThreeBody.SpatialMassInputsExamples
+python3 -B checks/research/impact_band.py --run
+```
+
+[The first script](research/impact_optimum.py) uses rational intervals around a stationary point to check 120 places of the ratio and 60 of the lighter share. It excludes six shifted boxes and tests four pairs of heavy ratios. The global argument that this is the unique optimum is in [Lean](../ThreeBody/SpaceRarityOptimal.lean#L38).
+
+[The second script](research/impact_band.py) searches for the ends of the interval on an integer grid. It finds 6, 78 and 214 splits in the three examples. Add `--run` to compare the two inside and two outside cases per example with the mass calculator. The search relies on the [single interval theorem](../ThreeBody/SpatialMassBandRule.lean#L30) for the chosen ratios.
+
 ## Checking direct rounding
 
 [The rounding test](../docs/Rounding.md) assumes masses 41, 59 and a rational heaviest mass. Run the [independent arithmetic checks](research/impact_rounding.py) from the repository root with Python 3.10 or later. The script uses the standard library and shares the polynomial and the Python fraction search in `impact_farey.py`.

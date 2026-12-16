@@ -64,16 +64,17 @@ Increasing the heaviest mass makes $`r`$ smaller. For each $`k>1`$, [there is a 
 
 ## One cutoff for all splits
 
-Let $`D`$ be the smallest value of $`d(s)`$ over all unequal splits. [The minimum is attained](../ThreeBody/SpaceRarityBest.lean#L50) and [Lean proves](../ThreeBody/SpaceRarityBest.lean#L76)
+Let $`D`$ be the smallest value of $`d(s)`$ over all unequal splits. [The minimum is attained](../ThreeBody/SpaceRarityBest.lean#L50). The [sharp decimal bounds](CriticalMass.md#the-cutoff) give
 
 ```math
-11<D\le14.
+11.7012879378312<D<11.7012879378313.
 ```
 
 * **Below $`D`$**, every split gives 16.
-* **At and above $`D`$**, [one fixed unequal split](../ThreeBody/SpaceRarityUniform.lean#L54) gives 18 for every such ratio. Other splits still give 16.
+* **At $`D`$**, exactly one split gives 18. The smaller share is about 48.617872%. Every other split gives 16.
+* **Above $`D`$**, [that same split](../ThreeBody/SpaceRarityOptimal.lean#L16) always gives 18. [An interval around it](CriticalMass.md#just-above-the-cutoff) gives 18 for ratios just above the threshold.
 
-This is [the unique sharp cutoff](../ThreeBody/SpaceRarityUniform.lean#L77) when all we know about the masses is $`q`$. These bounds do not specify its decimal value.
+This is [the unique sharp cutoff](../ThreeBody/SpaceRarityUniform.lean#L77) when all we know about the masses is $`q`$.
 
 ## How accurate must the masses be?
 
