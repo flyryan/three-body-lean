@@ -8,6 +8,8 @@ A pair of bodies collides. We want to know how much of the [size graph at that i
 
 This tells us **how much information to collect**. Order 16 means keeping the exact coefficients through $`J_{16}`$ in the expansion of the moment of inertia at time $`t=\tau+u^3`$, where $`\tau`$ is the collision time. Order 18 goes two places further. We want the least order that works for **every** motion with those masses when the energy is unknown. Identifying the actual trajectory still calls for the exact masses, gravity and coefficients, with the [usual symmetries](Twenty.md). The error bound here concerns only the ratio $`q`$.
 
+There is a separate [rounding test for the two lighter masses](LightSplit.md#what-rounding-changes). It predicts how many real choices for the third mass would require going beyond order 18.
+
 ## Try a reading
 
 Let $`D`$ bound the reduced denominator. Report $`p`$ with an error at most $`e`$ in either direction. The calculator considers every allowed ratio in the closed interval $`[p-e,p+e]`$. It returns a fraction with the smallest denominator for each possible answer.

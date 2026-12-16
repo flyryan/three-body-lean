@@ -124,6 +124,8 @@ The [search at all energy signs](Bounded.md), [two diameter readings](Bounded.md
 
 [Mass precision](MassPrecision.md). Check the [exact error threshold](../ThreeBody/SpatialFareyRadius.lean#L72), [terminating search](../ThreeBody/SpatialFareySolver.lean#L23), [growth with denominator size](../ThreeBody/SpatialFareyGrowth.lean#L61), [all lower precisions](../ThreeBody/SpatialFareyReports.lean#L76) and [smallest-denominator witnesses](../ThreeBody/SpatialFareyWitness.lean#L24). [Declaration list](AuditMassPrecision.md).
 
+[The lighter mass split](LightSplit.md). Start with [the four cases](../ThreeBody/SpaceRaritySplits.lean#L13), [exact counts](../ThreeBody/SpaceRaritySplitCount.lean#L18), [uniqueness](../ThreeBody/SpaceRaritySplitCount.lean#L56), [which masses occur](../ThreeBody/SpaceRaritySplitData.lean#L33) and [the effect of rounding](../ThreeBody/SpatialShareBinary.lean#L30). [Declaration list](AuditLightSplit.md).
+
 [Six numbers at a collision](SixNumbers.md). Check [the reading schedules](../ThreeBody/SpatialWeighedPlans.lean#L58), [the lower bound against adaptive queries](../ThreeBody/SpatialWeighedMinimum.lean#L90), [all 24 alternatives](../ThreeBody/SpatialTwoDozenSharp.lean#L74), [the test for a noisy size reading](../ThreeBody/SpatialSampleReliable.lean#L59) and [the five sharp exponents](../ThreeBody/SpatialSampleFive.lean#L68). [Declaration list](AuditSixNumbers.md).
 
 [Comparing launches](OrbitTest.md) includes the rational test for motion equivalence and a single observation with error margins for a finite list of different size histories. [Audit](AuditOrbitTest.md)
@@ -839,7 +841,7 @@ See [the inverse problem at a collision](BinaryLineups.md). The target keeps all
 
 ## Complete axiom audit
 
-These 20519 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+These 20941 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
 
 * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
 * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
@@ -956,3 +958,4 @@ These 20519 declarations are grouped by their role in the proofs. The [verificat
 * [Which masses require the longest records?](AuditThreeRatios.md)
 * [The exact transition and the minimum cost in polynomial signs](AuditTwoSigns.md)
 * [How accurately must the mass ratio be measured?](AuditMassPrecision.md)
+* [The number of exceptional masses for any pair and the accuracy needed to predict it](AuditLightSplit.md)

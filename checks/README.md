@@ -1154,6 +1154,16 @@ python3 -B checks/research/impact_farey.py --run
 
 With `--run` the script compares all 16 pairs and bit counts to the Lean program. It searches 227 intervals directly and checks the validity and minimum denominator of each returned witness. All four outcomes occur. Omit `--run` to run just the Python checks on the global limits.
 
+## Checking the two changes in the count
+
+[The smaller share of the lighter pair](../docs/LightSplit.md) determines exactly how many choices of the heaviest mass require orders 19 or 20. For a separate check of where that number changes, run
+
+```sh
+python3 -B checks/research/impact_splits.py
+```
+
+[This calculation](research/impact_splits.py) uses only the standard library and adjacent scripts. It shares the reduced equations with Lean and uses a different method to check the two transition points. It encloses the solutions of two systems of three equations with rational intervals and rejects twelve shifted boxes. The extra digits come from this calculation. [The proof in Lean](../docs/LightSplit.md#check-the-proofs) gives the global count, endpoint rules and its own bounds for both cutoffs.
+
 ## The order-20 cutoff
 
 [Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.

@@ -26,6 +26,8 @@ By “order 18” we mean that the exact coefficients $`J_0`$ through $`J_{18}`$
 
 The [same exceptional ratios](../ThreeBody/SpaceRarityThree.lean#L49) work at every positive strength of gravity. They depend only on the split of the two lighter masses. This counts the cases requiring the most coefficients. The [number of separate measurements](SixNumbers.md) is a different question.
 
+[Two cutoffs give the exact count for every split](LightSplit.md). The smaller body’s share of the two lighter masses determines whether all three, just two, only one or no exceptional choices occur.
+
 ## The split 41 to 59
 
 Take masses $`100q,41,59`$ with $`q\ge0.59`$. Equivalently, $`q`$ is the heaviest mass divided by the sum of the other two. There are [four distinguished values](../ThreeBody/SpaceRarityTransition.lean#L37) in increasing order $`d<a<b<c`$. These are strict bounds on their locations.

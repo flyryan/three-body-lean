@@ -46,6 +46,8 @@ Use positive integers, fractions such as `41/100` or decimals such as `0.41`. Ea
 
 **Keep the exact masses.** For the split 41 to 59, [exactly three values of the heaviest mass give these last two answers](ThreeRatios.md#the-split-41-to-59). All three are irrational. If you enter a nearby decimal, the calculator correctly returns 18 for that decimal. For any split, [at most three choices of the heaviest mass](ThreeRatios.md#which-masses) can require order 19 or 20.
 
+[The number of exceptional choices](LightSplit.md#the-count) is known for every split. With the two lighter masses 42 and 58, for example, there are none.
+
 For rational inputs with this split there is a [shorter test with two polynomial signs](TwoSigns.md). It decides on which side of the degree-29 boundary the mass ratio lies. For a measurement with an error bar, [a separate calculator](MassPrecision.md#try-a-reading) reports which orders fit and gives examples.
 
 ## Two ratios are enough

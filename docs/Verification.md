@@ -362,6 +362,8 @@ For [the degree and number of polynomial signs](TwoSigns.md#check-the-proofs), b
 
 For [the sharp error limit on measuring this ratio](MassPrecision.md#check-the-proofs), build `ThreeBody.SpatialFareyWitness`. Check `sharp`, `work`, `scale`, `all_replies`, `refine_until`, `witnessed` and `all_orders` in the `Farey` namespace. [The direct search](../checks/README.md#checking-the-measurement-limit) tests the executable functions.
 
+For [the exact number of exceptional masses](LightSplit.md#check-the-proofs), build `ThreeBody.SpatialShareNoise`. Check `splits`, `Splits.count`, `Splits.unique`, `ListAt.read` and `ListAt.realize`. For the effect of rounding check `Reading.binary`, `Reading.decimal` and `Reading.sharp`. [The interval calculation](../checks/README.md#checking-the-two-changes-in-the-count) checks the locations separately.
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.
