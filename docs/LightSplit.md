@@ -82,7 +82,7 @@ Why do two particular fractions matter? They are the closest allowed fractions o
 | [Any error](../ThreeBody/SpatialShareNoise.lean#L55) of size at most $`\varepsilon`$ | $`\varepsilon<1/3124762110`$ |
 | Absolute error at most $`2^{-n}`$ | [At least 32 places](../ThreeBody/SpatialShareNoise.lean#L60) |
 
-These limits refer to the share $`s`$. For the separate question of [choosing 16 or 18 for a specific rational heaviest mass](MassPrecision.md), the measured quantity is $`q`$ and the lighter masses are fixed at 41 and 59.
+These limits refer to the share $`s`$. For the separate question of [choosing 16 or 18 for a specific rational heaviest mass](MassPrecision.md), the measured quantity is $`q`$ and the lighter masses are fixed at 41 and 59. [The direct rounding rule for that ratio](Rounding.md) also explains why one extra binary place can lose information.
 
 ## Check the proofs
 

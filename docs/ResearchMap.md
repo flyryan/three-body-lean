@@ -41,6 +41,7 @@ Throughout, each body is a point and gravity follows Newton’s law. Real stars 
 * [How simple can the decision be for masses 41, 59 and a rational heaviest mass?](TwoSigns.md) Two rational polynomial signs suffice. One fails, and at least one polynomial must have degree 29 or more.
 * [How accurate a measurement will choose the right order?](MassPrecision.md) For each bound on the denominator of that rational ratio, two neighboring fractions give the sharp limit. The calculator also tests individual readings.
 * [How many heaviest masses need orders 19 or 20 for any pair of lighter masses?](LightSplit.md) The smaller share of the lighter pair gives the exact count. It passes from three to two, then one at a single share, then zero.
+* [Can a more precise rounded measurement lose the answer?](Rounding.md) Yes. For the 41-to-59 family the first two working precisions determine all the others. There is a sharp bound on the length of a gap over changes of unit.
 * [How many motions can fit the same numbers?](MoreOrbits.md) Five through order 17 and three through 19. If masses and gravity are known, at most two through 16 and sometimes still two through 19.
 * [How many readings are enough?](ThreeChoices.md) For any finite list of predictions, two dates suffice if the error bound is known. Three dates cover all accuracies. Both counts are sharp.
 * [What does the size graph tell us near a collision?](ImpactRecord.md) In a two-contact example it gives the three masses, the participating pairs, the energy and the angular momentum magnitude.

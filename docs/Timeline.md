@@ -227,6 +227,8 @@ I tried giving the calculator a measurement with an error bar. [How accurate doe
 
 When I changed the two lighter masses from 41 and 59 to 42 and 58, the three exceptions disappeared. [Two cutoffs explain exactly when the count changes](LightSplit.md). While checking how accurately I needed to measure the smaller share, I found an example where rounding to one more binary place made two different answers look identical.
 
+I went back to the split of 41 and 59 and tried rounding the heaviest body’s ratio. With the denominator capped at two million, I could use 34 binary places or 41, but any of the six in between could fail. [The calculator now lists every precision that works](Rounding.md) for any denominator limit.
+
 ## Lean proofs
 
 * [Euler action criterion](https://github.com/flyryan/three-body-lean/tree/0e5b0986aa28c19a9b3ab7ec6e1da8f7b009f248)
@@ -301,3 +303,4 @@ When I changed the two lighter masses from 41 and 59 to 42 and 58, the three exc
 * [At most three exceptions for any lighter pair](https://github.com/flyryan/three-body-lean/tree/7e865083371900574e8bdb0ed9fdb6f766081ef3)
 * [The degree-29 threshold and the two-sign test](https://github.com/flyryan/three-body-lean/tree/6ae5f73da9940d99f606b4f19049d8762ddc6be8)
 * [The measurement limit and a calculator for readings with error bars](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec)
+* [How the lighter masses determine the number of exceptions](https://github.com/flyryan/three-body-lean/tree/1b20a6d1fb6957389f9b48180d6ce90b0ed6c668)

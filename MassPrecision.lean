@@ -1,4 +1,4 @@
-import ThreeBody.SpatialFareyWitness
+import ThreeBody.SpatialRoundingHistory
 
 /-! # How accurately must we measure the ratio q?
 
@@ -9,6 +9,8 @@ output formatting and execution of this command are outside the proof.
 -/
 
 open ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Cut.Farey
+open ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Reading
+open ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Reading.Grid
 
 private def rational? (s : String) : Option ℚ := do
   match s.splitOn "/" with
@@ -45,9 +47,12 @@ private def reading (x r : String) : IO (ℚ × ℚ) := do
 
 private def usage : String :=
   "MassPrecision.lean --cap D [D ...]\n" ++
+  "MassPrecision.lean --rounded D [D ...]\n" ++
+  "MassPrecision.lean --grid D n\n" ++
   "MassPrecision.lean --bounded D p e\n" ++
   "MassPrecision.lean --interval p e\n" ++
   "For masses 100q, 41, 59 with rational q >= 0.59. D bounds the reduced denominator of q.\n" ++
+  "n counts binary places after the point. Round q directly, nearest with halves up.\n" ++
   "p is the reported ratio, e the absolute error. Use integers, fractions or decimals."
 
 def main (args : List String) : IO Unit := do
@@ -58,6 +63,22 @@ def main (args : List String) : IO Unit := do
       let D ← capValue d
       let b := (solve D).1
       IO.println s!"D={D}  q16={b.left}  q18={b.right}  bits={b.bits}"
+  | "--rounded" :: a :: xs =>
+    for d in a :: xs do
+      let D ← capValue d
+      let b := (solve D).1
+      let (i,j) := profile b
+      IO.println s!"D={D}  n={i} or n>={j}  relative error < 1/{factor b}"
+  | ["--grid",d,t] =>
+    let D ← capValue d
+    let some n := t.toNat? | throw <| IO.userError "expected a nonnegative place count"
+    let b := (solve D).1
+    let l := nearest (2^n) b.left
+    let r := nearest (2^n) b.right
+    if l < r then
+      IO.println s!"For a valid code z, use 16 if z <= {l}, else 18"
+    else
+      IO.println s!"Code {l} fits both q16={b.left} and q18={b.right}"
   | ["--bounded",d,x,r] =>
     let D ← capValue d
     let (p,e) ← reading x r

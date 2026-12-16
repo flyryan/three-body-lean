@@ -85,7 +85,7 @@ How far apart can they be when they first line up? Pick the middle body, put it 
 
 What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
 
-The [proof index](docs/ProofIndex.md) links all 20941 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+The [proof index](docs/ProofIndex.md) links all 21007 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
 
 </details>
 
@@ -601,6 +601,8 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 
 **What if the mass measurement has an error bar?** Divide the heaviest mass by 100. Suppose the resulting fraction has a denominator of at most a million in lowest terms. An absolute error of at most $`2^{-38}`$ in this ratio [always lets us choose the right order](docs/MassPrecision.md). Twice that absolute error can leave both answers possible. [Try a measurement](docs/MassPrecision.md#try-a-reading) to see which fractions fit.
 
+**What if the instrument rounds the ratio directly?** [The first two precisions that work tell us every precision that works](docs/Rounding.md). With a denominator limit of two million, 34 binary places suffice, 35 through 40 can each fail, and 41 or more always suffice. Keeping the earlier readings preserves the answer.
+
 **Would the motion look the same in reverse?** [Three numbers in the size graph tell us](docs/Reversal.md#three-numbers). If the coefficients at 3, 13 and 15 all vanish, one change of frame and a possible exchange of equal masses make the whole motion match its reverse about the collision. If any one is nonzero, [order 19 already identifies the orbit](docs/Reversal.md#why-order-19-matters) when we know the masses and gravity.
 
 **Could we test that with fewer numbers?** With unknown masses, [two coefficients can fail](docs/ThreeNumbers.md#why-two-can-fail). This holds for any choice of orders, even if we choose the second after seeing the first answer.
@@ -665,7 +667,7 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **4350 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **20941 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the library and replays all **4369 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21007 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
@@ -1068,6 +1070,7 @@ Here “size” means [the moment of inertia](docs/ResearchMap.md#5-how-much-can
 * **Lean checked.** The [exact count for every pair of lighter masses](docs/LightSplit.md) takes the values 3, 2, 1 and 0. See the [two cutoffs](ThreeBody/SpaceRaritySplits.lean#L13), [realization at any gravity](ThreeBody/SpaceRaritySplitData.lean#L33) and [rounding thresholds](ThreeBody/SpatialShareBinary.lean#L30).
 * **Lean checked.** For [the rational 41-to-59 family](docs/TwoSigns.md), the transition has [degree 29](ThreeBody/SpaceRarityExactDegree.lean#L45). A fixed list of rational polynomial signs must contain [at least two tests, one of degree 29 or more](ThreeBody/SpaceRarityPhysicalTests.lean#L86). Two tests of degrees 1 and 29 attain both bounds.
 * **Lean checked.** For that same family, [the exact measurement limit](docs/MassPrecision.md#the-exact-limit) follows from the two closest fractions with different answers. Given a denominator bound and a reading with an error bar, [the calculator](MassPrecision.lean) finds [every compatible order and a simplest example for each](ThreeBody/SpatialFareyWitness.lean#L24).
+* **Lean checked.** [Direct rounding](docs/Rounding.md) gives the same answer for two different orders at [six consecutive precisions](ThreeBody/SpatialRoundingExample.lean#L29). Changing the denominator limit and reporting unit allows [arbitrarily long runs](ThreeBody/SpatialRoundingLong.lean#L40). The [sharp bound over reporting units](ThreeBody/SpatialRoundingGuarantee.lean#L50) also gives the relative error limit.
 * **Lean checked.** With the masses known, [six coefficients are necessary and sufficient for a finite list](ThreeBody/SpatialWeighedMinimum.lean#L90). The proposed six admit [exactly 24 orbits in the worst case](ThreeBody/SpatialTwoDozenSharp.lean#L74) for distinct masses. [One size measurement](ThreeBody/SpatialSampleReliable.lean#L82) can resolve the list. [All five sharp error exponents occur](ThreeBody/SpatialSampleFive.lean#L68).
 * **Lean checked.** [Sharp orders at a changing angle](docs/SharpAngles.md) are 17 in general and 15 when the squared cosine is at least one third, assuming its rate is nonzero and the two conserved quantities are given. For [known masses with equal colliding partners](ThreeBody/SpatialSplitEqual.lean#L67) the least order for the orbit is 16 without supplying energy.
 * **Lean checked.** [One collision on the axis](ThreeBody/SpatialAxialEvent.lean#L57) suffices even for unequal masses under [slope, energy sign and mass conditions](docs/AxialContact.md#what-the-eight-readings-determine). An [explicit example](ThreeBody/SpatialAxialWindow.lean#L63) guarantees a collision within 4/3 time units. The [first-contact calculation](checks/research/axial_record.py) is separate.

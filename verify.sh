@@ -349,6 +349,8 @@ reports="$(awk 'BEGIN {
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Place.Strip.liftPower_ok"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Place.Strip.scaleTable_ok"] = "propext, Quot.sound"
   smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Place.Strip.eval_axis"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Reading.Grid.refine_scale"] = "propext, Quot.sound"
+  smaller["Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Rarity.Reading.Grid.odd"] = "propext, Quot.sound"
 }
 /^#print axioms / {
   deps = ($3 in smaller) ? smaller[$3] : "propext, Classical.choice, Quot.sound"

@@ -1164,6 +1164,17 @@ python3 -B checks/research/impact_splits.py
 
 [This calculation](research/impact_splits.py) uses only the standard library and adjacent scripts. It shares the reduced equations with Lean and uses a different method to check the two transition points. It encloses the solutions of two systems of three equations with rational intervals and rejects twelve shifted boxes. The extra digits come from this calculation. [The proof in Lean](../docs/LightSplit.md#check-the-proofs) gives the global count, endpoint rules and its own bounds for both cutoffs.
 
+## Checking direct rounding
+
+[The rounding test](../docs/Rounding.md) assumes masses 41, 59 and a rational heaviest mass. Run the [independent arithmetic checks](research/impact_rounding.py) from the repository root with Python 3.10 or later. The script uses the standard library and shares the polynomial and the Python fraction search in `impact_farey.py`.
+
+```sh
+lake build ThreeBody.SpatialRoundingHistory
+python3 -B checks/research/impact_rounding.py --run
+```
+
+For the first 48 caps the script tries every allowed fraction between 56 and 57, including the endpoints, across a finite range of grids. It checks 186 changes of unit. With `--run` it compares 62 rows against Lean, including the two working precisions, the absolute error budget and the divisor for relative error. Lean proves the complete set of working precisions without running this script.
+
 ## The order-20 cutoff
 
 [Lean proves the identification result for every positive mass triple](../docs/Twenty.md#check-the-proofs). To cross-check the last part of the proof, run this from the repository root with Python 3.12.

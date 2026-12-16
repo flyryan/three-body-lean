@@ -364,6 +364,8 @@ For [the sharp error limit on measuring this ratio](MassPrecision.md#check-the-p
 
 For [the exact number of exceptional masses](LightSplit.md#check-the-proofs), build `ThreeBody.SpatialShareNoise`. Check `splits`, `Splits.count`, `Splits.unique`, `ListAt.read` and `ListAt.realize`. For the effect of rounding check `Reading.binary`, `Reading.decimal` and `Reading.sharp`. [The interval calculation](../checks/README.md#checking-the-two-changes-in-the-count) checks the locations separately.
 
+For [the complete rounding rule](Rounding.md#check-the-proofs), build `ThreeBody.SpatialRoundingHistory`. Check `Grid.valid`, `Grid.history`, `Grid.bridge`, `Grid.six`, `Grid.same_limit` and `Grid.blocks` under `Rarity.Reading`. [The comparison script](../checks/README.md#checking-direct-rounding) checks 62 examples against the program.
+
 For [six known-mass readings and one nearby size measurement](SixNumbers.md#check-the-proofs), build `ThreeBody.SpatialSampleFive`. Check `Weighed.Prior.six` for the minimum question count, `Many.sharp` for 24 alternatives, `Sample.Sharp.iff` for the noise model and `Sample.all_five` for the five possible exponents.
 
 For [the minimum number of symmetry readings](ThreeNumbers.md#check-the-proofs), build `ThreeBody.SpatialParityComparison`. Check `SymmetryQueries.minimum` for any two adaptive queries with unknown masses. For a fixed mass list with at least two different masses, `Parity.seventh` compares an ordinary observation with an extra coefficient after the six prescribed orders.
