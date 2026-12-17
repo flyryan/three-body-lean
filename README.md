@@ -4,7 +4,23 @@
 
 I work in AI and use this problem to [test successive models](#why-im-sharing-this). I’m looking for mathematicians to check the physics behind the formal statements and tell me which results are already known.
 
-[What remains open](#how-close-are-we-to-a-general-solution) · [Proof index](docs/ProofIndex.md) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [Research drafts](#research-drafts) · [Timeline](#timeline)
+[Read the papers](#read-the-papers) · [What remains open](#how-close-are-we-to-a-general-solution) · [Proof index](docs/ProofIndex.md) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [More drafts](#research-drafts) · [Timeline](#timeline)
+
+## Read the papers
+
+Each PDF explains the question, gives the argument and links to the relevant Lean proofs. These research drafts have not been peer reviewed.
+
+| Paper (PDF) | What it shows | Pages |
+| --- | --- | ---: |
+| [Escape without a later binary collision](papers/reading/Escape.pdf) | In the 3–4–5 and 36–77–85 triangles, set each mass equal to the length of the opposite side. Release all three from rest. The lightest escapes, the other two stay together and no pair ever collides. | 8 |
+| [Which body is in the middle at the first alignment?](papers/reading/FirstMiddle.pdf) | Start at rest with three unequal side lengths. For equal masses, the body opposite the longest side ends up in the middle. For every other choice of masses, the rule can fail. | 5 |
+| [Reconstructing a fall from its first syzygy](papers/reading/FirstSyzygy.pdf) | When three bodies released from rest first line up, measure the distance between each pair. With the masses and energy known, those distances reveal the starting triangle and the duration of the fall. | 13 |
+| [The first alignment after triple ejection](papers/reading/FirstAlignment.pdf) | For three equal masses leaving one point at zero energy, the relative spacing of the labeled bodies at the first lineup determines all earlier triangle shapes, up to reflection. | 9 |
+| [Almost isosceles for all time](papers/reading/NearIsosceles.pdf) | Three equal masses can start with three unequal sides and stay arbitrarily close to an isosceles shape forever. This unbounded flyby leaves the question open for bounded motion. | 8 |
+| [A sharp free-time criterion for Euler ejections](papers/reading/EulerEjections-reading.pdf) | As three bodies expand from one point along a line, can a detour lower the action? At any nonnegative energy, the masses and their order decide, even if the travel time can vary. | 4 |
+| [Recovering three-body motion from inertia at a binary collision](papers/reading/Inertia.pdf) | With known masses and gravity, the exact series for inertia in cube-root time identifies the motion up to a change of frame and exchanges of equal masses. Order 20 always suffices. Order 19 can leave two answers. | 17 |
+
+The **Euler paper** is the corrected reading edition. It restores a missing square in the balance equation on page 2 of [version 1](https://github.com/flyryan/three-body-lean/blob/00abdc9e562e88338ad99d4ce6254f8f7d09ad11/papers/EulerEjections/v1/EulerEjections-v1.pdf). The theorem and its Lean proof are unchanged.
 
 ## Key findings
 
