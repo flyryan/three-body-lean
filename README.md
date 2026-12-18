@@ -18,7 +18,7 @@ Each PDF explains the question, gives the argument and links to the relevant Lea
 | [The first alignment after triple ejection](papers/reading/FirstAlignment.pdf) | For three equal masses leaving one point at zero energy, the relative spacing of the labeled bodies at the first lineup determines all earlier triangle shapes, up to reflection. | 9 |
 | [Almost isosceles for all time](papers/reading/NearIsosceles.pdf) | Three equal masses can start with three unequal sides and stay arbitrarily close to an isosceles shape forever. This unbounded flyby leaves the question open for bounded motion. | 8 |
 | [A sharp free-time criterion for Euler ejections](papers/reading/EulerEjections-reading.pdf) | As three bodies expand from one point along a line, can a detour lower the action? At any nonnegative energy, the masses and their order decide, even if the travel time can vary. | 4 |
-| [Recovering three-body motion from inertia at a binary collision](papers/reading/Inertia.pdf) | With known masses and gravity, the exact series for inertia in cube-root time identifies the motion up to a change of frame and exchanges of equal masses. Order 20 always suffices. Order 19 can leave two answers. | 17 |
+| [Sharp reconstruction thresholds for three-body motion at a binary collision](papers/reading/Inertia.pdf) | How far must we expand the moment of inertia to recover the motion? Given the masses and gravity, **order 16** is the minimum for every fixed total energy. Without the energy, **order 20** is the smallest order that works for all mass lists. | 19 |
 
 The **Euler paper** is the corrected reading edition. It restores a missing square in the balance equation on page 2 of [version 1](https://github.com/flyryan/three-body-lean/blob/00abdc9e562e88338ad99d4ce6254f8f7d09ad11/papers/EulerEjections/v1/EulerEjections-v1.pdf). The theorem and its Lean proof are unchanged.
 
@@ -28,8 +28,9 @@ How spread out are the three bodies? Measure each body’s distance from their c
 
 * **A prediction for all future time.** Release [Burrau’s three bodies](docs/Burrau.md) from rest. Their masses and the lengths of the opposite sides of the triangle are 3, 4 and 5. The lightest escapes. The heavier two stay together, and no pair ever collides. [Lean checks the calculation and the entire remaining future](docs/Kernel.md). A [second triangle](docs/RightTriangle.md#reproduction) offers a shorter test.
 * **One whole number per unit of time.** Take the square root of the moment of inertia at each whole unit of time and round down. If the motion continues forever, [the infinite list](docs/SizeSamples.md) distinguishes [all seven kinds of final motion](docs/FinalMotion.md). The observer needs the masses and gravity. A [more precise record](docs/EnergyRecord.md) can also reveal the energy and the repeating separation of a pair, even when the observer has no list of masses.
-* **A finite test for an entire history.** At any one time, [a finite list of exact measurements](docs/AllOrders.md) of how spread out the bodies are tells whether two size graphs will ever differ. Even the dates of collisions agree if the list matches. The same rule works if the measurement is made during a collision. The shortest list is unknown.
-* **What one collision reveals.** With known masses and gravity, [six exact coefficients](docs/SixNumbers.md) of the size graph at a binary collision leave at most 24 motions, allowing for changes of reference frame and exchanges of equal masses. All 24 are possible for any three distinct masses. [One sufficiently accurate size reading nearby](docs/SixNumbers.md#one-more-measurement) selects the whole trajectory. We still need a practical way to calculate that tolerance.
+* **A finite test for an entire history.** At any one time, [a finite list of exact measurements](docs/AllOrders.md) of how spread out the bodies are tells whether two size graphs will ever differ. Even the dates of collisions agree if the list matches. The rule covers ordinary times and collisions. The shortest list that works at every observation time is unknown.
+* **What one collision reveals.** If two bodies collide, how much of the size graph identifies the whole motion? With the masses and gravity known, Lean proves two [exact thresholds](papers/reading/Inertia.pdf). The minimum order is [16 at every fixed total energy](ThreeBody/SpatialFourthUniversal.lean#L65) and [20 across all mass lists when the energy is unknown](ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L65).
+* **One more reading near the collision.** With known masses and gravity, [six exact coefficients](docs/SixNumbers.md) of the size graph at a binary collision leave at most 24 motions, allowing for changes of reference frame and exchanges of equal masses. All 24 are possible for any three distinct masses. [One sufficiently accurate size reading nearby](docs/SixNumbers.md#one-more-measurement) selects the whole trajectory. We still need a practical way to calculate that tolerance.
 * **When to measure.** To choose between a fixed finite list of predictions, [two size readings can be as informative as watching continuously](docs/ThreeChoices.md) on a short interval. If the same dates have to work at every accuracy, the worst case takes three.
 * **Weighing the bodies.** With gravity and a total mass of 12, [Burrau’s size record](docs/Weigh.md) tells us the escaping mass is 3 and the other two are 4 and 5. If we can observe the three distances separately at release from rest, [six exact readings](docs/SixReadings.md) give the mass at each corner of a triangle with positive area and at least two unequal sides.
 * **The motion from three distances.** Keep masses and gravity fixed. The distances and their [first five derivatives at launch](docs/SideRecord.md) determine all three distance graphs. In a plane three derivatives suffice. [The graphs also fix the actual motion](docs/SameMotion.md) up to a change of reference frame, with one exception. A triangle that stays equilateral can hide which way it turns.
@@ -620,13 +621,22 @@ Suppose one body recedes at least linearly while the other two stay within a bou
 
 ### 57. Can we identify the orbit from just one collision?
 
-**Yes, if we know the three masses and gravity.** Two bodies collide while the third stays separate. We can identify the whole motion from the way a single number changes near that instant. The number is the moment of inertia, a measure of how spread out the bodies are. We don’t need to know which pair collided or supply the energy or angular momentum.
+**Yes, if we know the three masses and gravity.** Two bodies meet while the third stays separate. A single graph of the moment of inertia tells us how widely the masses are spread. Its shape near the collision determines the full motion up to a change of frame and exchanges of equal masses. We don’t have to know which bodies met.
 
-Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$, where $`\tau`$ is the collision date. [The value and derivatives through order 20](docs/Twenty.md#how-much-do-we-have-to-measure) at $`u=0`$ identify the initial positions and velocities, up to a change of frame and swaps of equal masses. These are exact derivatives. Measuring the size at 21 separate times gives different information.
+Ordinary time derivatives can blow up at the collision. Write $`t=\tau+u^3`$, where $`\tau`$ is the collision time. Expand $`I(\tau+u^3)`$ in powers of $`u`$. A record through order 16 gives the exact coefficients from the constant term through $`u^{16}`$. Some terms always vanish. Each coefficient describes the graph at the same instant.
 
 #### Known masses and gravity
 
-**When can we stop at 16?** [Knowing the energy](docs/AnyContact.md#what-to-measure) is enough. Without it, divide the heaviest mass by the sum of the other two. Order 16 works exactly when this ratio is below [the threshold for that split](docs/Thresholds.md#all-positive-masses) or the two lighter masses are equal.
+The [19-page paper](papers/reading/Inertia.pdf) gives both theorems on page 2. Lean checks the minimum in each case.
+
+| What else do we know? | Minimum guaranteed order | Why the preceding order can fail |
+| --- | --- | --- |
+| Total energy in the center-of-mass frame | [16 for every mass list and every energy](ThreeBody/SpatialFourthUniversal.lean#L51-L67) | For each choice, [two motions agree through 15](docs/SharpOrders.md#when-the-masses-are-known) even with the same pair and time of first collision. See page 9. |
+| No separate energy measurement | [20 to cover all mass lists](ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L47-L66) | For one fixed list of unequal masses, [two motions with different energies agree through 19](docs/MoreOrbits.md#two-motions-with-the-same-three-masses). See pages 10–12. |
+
+**What breaks the tie at 20?** The size graph adds two contributions. One comes from the distance between the colliding bodies and the other from the distance between their center of mass and the third body. In the example on page 10 their differences cancel through order 19. At order 20 they cancel only partly. With [the total energy known](docs/AnyContact.md#what-to-measure), the two motions are already distinguishable.
+
+**When does 16 work without the energy?** Some mass lists need [fewer than 20 orders](docs/Twenty.md#how-much-do-we-have-to-measure). Divide the heaviest mass by the sum of the other two. Order 16 works exactly when this ratio is below [the threshold for that split](docs/Thresholds.md#all-positive-masses) or the two lighter masses are equal.
 
 **Where does 16 first fail?** [The lowest threshold](docs/CriticalMass.md#the-cutoff) is about 11.70128794. At that exact threshold, only one split needs 18. The smaller body has about 48.617872% of the combined lighter mass. Just above it, [one interval of splits needs 18](docs/CriticalMass.md#just-above-the-cutoff) and every other split still gives 16. Lean gives rigorous bounds to 120 decimal places for the heavy ratio and 60 for the split.
 
@@ -655,8 +665,6 @@ Ordinary derivatives can blow up at the collision. Write time as $`t=\tau+u^3`$,
 **Could we test that with fewer numbers?** With unknown masses, [two coefficients can fail](docs/ThreeNumbers.md#why-two-can-fail). This holds for any choice of orders, even if we choose the second after seeing the first answer.
 
 #### How many readings and how many possible motions?
-
-**Why go all the way to 16?** For every choice of masses and energy, [two different launches can agree through 15](docs/SharpOrders.md#when-the-masses-are-known). Their first collisions happen at the same time. The difference appears at 16.
 
 **How many different motions could explain the same measurements?** When the two colliding bodies weigh the same, [as many motions as there are real numbers](docs/FiniteOrbits.md#infinitely-many-motions-through-order-15) can agree through order 15. They can even share the same energy, angular momentum vector and collision date. At 16, [the list always drops to 120 or fewer](docs/FiniteOrbits.md), even if we don’t know the masses, gravity or any conserved quantities.
 
