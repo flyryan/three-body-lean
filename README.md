@@ -8,18 +8,39 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 ## Read the papers
 
-Each paper explains the question and the argument. The links below lead to the papers and the Lean proofs. These research drafts have not been peer reviewed.
+Each PDF explains the question and the argument. These research drafts have not been peer reviewed.
 
-| Paper (PDF) | What it shows | Pages |
-| --- | --- | ---: |
-| [Can a Newtonian triangle keep a fixed tilt?](papers/reading/Inclination.pdf) | Only at 0° or 90° to the plane perpendicular to angular momentum. At 90° two equal masses must stay equally far from the third. [Statement and proof](albouy/Inclination/README.md) | 8 |
-| [Escape without a later binary collision](papers/reading/Escape.pdf) | In the 3–4–5 and 36–77–85 triangles, set each mass equal to the length of the opposite side. Release all three from rest. The lightest escapes, the other two stay together and no pair ever collides. | 8 |
-| [Which body is in the middle at the first alignment?](papers/reading/FirstMiddle.pdf) | Start at rest with three unequal side lengths. For equal masses, the body opposite the longest side ends up in the middle. For every other choice of masses, the rule can fail. | 5 |
-| [Reconstructing a fall from its first syzygy](papers/reading/FirstSyzygy.pdf) | When three bodies released from rest first line up, measure the distance between each pair. With the masses and energy known, those distances reveal the starting triangle and the duration of the fall. | 13 |
-| [The first alignment after triple ejection](papers/reading/FirstAlignment.pdf) | For three equal masses leaving one point at zero energy, the relative spacing of the labeled bodies at the first lineup determines all earlier triangle shapes, up to reflection. | 9 |
-| [Almost isosceles for all time](papers/reading/NearIsosceles.pdf) | Three equal masses can start with three unequal sides and stay arbitrarily close to an isosceles shape forever. This unbounded flyby leaves the question open for bounded motion. | 8 |
-| [A sharp free-time criterion for Euler ejections](papers/reading/EulerEjections-reading.pdf) | As three bodies expand from one point along a line, can a detour lower the action? At any nonnegative energy, the masses and their order decide, even if the travel time can vary. | 4 |
-| [Sharp reconstruction thresholds for three-body motion at a binary collision](papers/reading/Inertia.pdf) | How far must we expand the moment of inertia to recover the motion? Given the masses and gravity, **order 16** is the minimum for every fixed total energy. Without the energy, **order 20** is the smallest order that works for all mass lists. | 19 |
+* **[Can a Newtonian triangle keep a fixed tilt?](papers/reading/Inclination.pdf)** (8 pages)
+
+  Only at 0° or 90° to the plane perpendicular to angular momentum. At 90° two equal masses must stay equally far from the third. [Statement and proof](albouy/Inclination/README.md)
+
+* **[Escape without a later binary collision](papers/reading/Escape.pdf)** (8 pages)
+
+  In the 3–4–5 and 36–77–85 triangles, set each mass equal to the length of the opposite side. Release all three from rest. The lightest escapes, the other two stay together and no pair ever collides.
+
+* **[Which body is in the middle at the first alignment?](papers/reading/FirstMiddle.pdf)** (5 pages)
+
+  Start at rest with three unequal side lengths. For equal masses, the body opposite the longest side ends up in the middle. For every other choice of masses, the rule can fail.
+
+* **[Reconstructing a fall from its first syzygy](papers/reading/FirstSyzygy.pdf)** (13 pages)
+
+  When three bodies released from rest first line up, measure the distance between each pair. With the masses and energy known, those distances reveal the starting triangle and the duration of the fall.
+
+* **[The first alignment after triple ejection](papers/reading/FirstAlignment.pdf)** (9 pages)
+
+  For three equal masses leaving one point at zero energy, the relative spacing of the labeled bodies at the first lineup determines all earlier triangle shapes, up to reflection.
+
+* **[Almost isosceles for all time](papers/reading/NearIsosceles.pdf)** (8 pages)
+
+  Three equal masses can start with three unequal sides and stay arbitrarily close to an isosceles shape forever. This unbounded flyby leaves the question open for bounded motion.
+
+* **[A sharp free-time criterion for Euler ejections](papers/reading/EulerEjections-reading.pdf)** (4 pages)
+
+  As three bodies expand from one point along a line, can a detour lower the action? At any nonnegative energy, the masses and their order decide, even if the travel time can vary.
+
+* **[Sharp reconstruction thresholds for three-body motion at a binary collision](papers/reading/Inertia.pdf)** (19 pages)
+
+  How far must we expand the moment of inertia to recover the motion? Given the masses and gravity, **order 16** is the minimum for every fixed total energy. Without the energy, **order 20** is the smallest order that works for all mass lists.
 
 The **Euler paper** is the corrected reading edition. It restores a missing square in the balance equation on page 2 of [version 1](https://github.com/flyryan/three-body-lean/blob/00abdc9e562e88338ad99d4ce6254f8f7d09ad11/papers/EulerEjections/v1/EulerEjections-v1.pdf). The theorem and its Lean proof are unchanged.
 

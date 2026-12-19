@@ -27,7 +27,7 @@ For example, take masses 1, 1 and 2 and set the gravitational constant to 1. Sta
 
 ## Scope and sources
 
-This answers the constant-inclination example following [Problem 3 of Albouy, Cabral and Santos](https://arxiv.org/pdf/1305.3191#page=4). The broader question asks about invariant algebraic sets. [Cabral](https://doi.org/10.1016/0022-0396(90)90076-2) studied constant inclination and [Khajeh Salehani](https://doi.org/10.1007/s10569-011-9381-z) stated the classification. [Sydnes, $5.2.4, p. 219](https://hdl.handle.net/11250/258996) questioned a step of the earlier argument. The paper here gives an independent proof.
+This answers the constant-inclination example following [Problem 3 of Albouy, Cabral and Santos](https://arxiv.org/pdf/1305.3191#page=4). The broader question asks about invariant algebraic sets. [Cabral](https://doi.org/10.1016/0022-0396(90)90076-2) studied constant inclination and [Khajeh Salehani](https://doi.org/10.1007/s10569-011-9381-z) stated the classification. [Sydnes, Section 5.2.4, p. 219](https://hdl.handle.net/11250/258996) questioned a step of the earlier argument. The paper here gives an independent proof.
 
 Ryan Duff directed this research. OpenAI Codex developed the argument, formalized it and wrote the draft. A second AI-assisted session independently rebuilt the sources, replayed the proofs and checked the statement against the question. Human peer review is pending.
 
