@@ -1,0 +1,7 @@
+/build/
+/.lake/
+*.log
+*.aux
+*.out
+/Inclination.pdf
+/verification.log

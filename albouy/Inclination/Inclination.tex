@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{navy}{HTML}{123C56}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Three bodies at constant inclination}\fancyhead[R]{\small Research draft}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\hypersetup{pdftitle={Can a Newtonian triangle keep a fixed tilt?},pdfsubject={An independent proof of the constant-inclination classification},pdfauthor={Ryan Duff, research direction. OpenAI Codex, argument and formalization.}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Can a Newtonian triangle keep a fixed tilt?}\\[5pt]
+{\large A moving frame and an algebraic test at a vanishing edge}\\[7pt]
+{\small Research draft for review \quad$\cdot$\quad 18 December 2026}
+\end{center}
+
+A triangle of gravitating bodies has a moving plane. Can it precess about the conserved angular momentum while keeping a fixed tilt? There are two possibilities. The triangle stays in a fixed plane, or its plane contains the angular momentum axis and its two equal sides accompany two equal masses. No intermediate angle works.
+
+\medskip
+Let $m_i>0$, $G>0$, and consider three bodies in $\R^3$ satisfying
+\[
+   \ddot p_i=G\sum_{j\ne i}m_j\frac{p_j-p_i}{|p_j-p_i|^3}
+\]
+on a nonempty open interval $I$, with all positions distinct. Use centered positions $q_i=p_i-\sum_jm_jp_j/\sum_jm_j$ and set
+\[
+ L=\sum_i m_i q_i\times\dot q_i,\qquad N=(q_1-q_3)\times(q_2-q_3).
+\]
+Internal forces cancel in pairs along their lines of action. The center of mass has constant velocity and $L$ is constant. Wherever $L,N\ne0$ the inclination is the angle between the triangle plane and $L^\perp$,
+\[
+ \iota=\arccos\frac{|L\cdot N|}{|L|\,|N|}\in[0,\pi/2].
+\]
+
+\begin{thm}\label{thm:main}
+Assume $L\ne0$ and $N\ne0$ at some instant. If $\iota$ is constant wherever defined in $I$, then exactly one of the following holds.
+\begin{enumerate}
+\item $\iota=0$. All centered positions and velocities lie in the fixed plane $L^\perp$.
+\item $\iota=\pi/2$. There is a fixed pair of equal masses. One of the following fixed transformations exchanges them and fixes the third body in centered positions and velocities throughout $I$: reflection across $L^\perp$, or a half-turn about $L$. The distances from the third body to the pair are equal throughout $I$.
+\end{enumerate}
+It suffices to assume constancy on an open subinterval containing a noncollinear instant. If the angle is nowhere defined, the centered motion is planar.
+\end{thm}
+
+This is the third example after Problem 3 in \cite{acs}. Cabral \cite{cabral} studied constant inclination, including the perpendicular case. Khajeh Salehani \cite{salehani} stated the classification. Sydnes \cite[Sec.~5.2.4]{sydnes} questioned a step of that argument. A difficulty with one proof does not determine the truth of the conclusion. Here we give a separate proof. The general classification of invariant algebraic subvarieties remains a different question.
+
+\paragraph{Proof strategy.} We first assume $0<\iota<\pi/2$. In a frame fixed by $L$ and the instantaneous normal, the three normalized edge lengths obey a small system of differential equations. We show that one edge must vanish at an auxiliary algebraic point. Each possible order of vanishing contradicts the equations. At the endpoints a separate real argument identifies the symmetry.
+
+\section{Equations in a moving frame}
+
+Use the mass metric $\ip{x}{y}=\sum m_i x_i y_i$ on the two-dimensional label space $\mathcal H=\{x\in\R^3:\sum m_i x_i=0\}$. A dot denotes physical time differentiation. For an intermediate angle orient the unit normal $n$ so that $m=L\cdot n>0$. Let $\ell=|L-mn|>0$ and
+\[
+ e_1=(L-mn)/\ell,\qquad e_2=n\times e_1,\qquad q_i=x_i e_1+y_i e_2 .
+\]
+Both $m$ and $\ell$ are constant. Differentiating the frame and taking components of $L=\sum m_i q_i\times\dot q_i$ gives
+\begin{align*}
+ \dot n&=-\kappa e_2,& \dot e_1&=\omega e_2,&
+ \dot e_2&=-\omega e_1+\kappa n,\\
+ \ell&=\kappa Y^2,& 0&=-\kappa\ip{x}{y},&
+ \omega&=m/Y^2,\qquad Y=\|y\|.
+\end{align*}
+Here $\ell\omega=m\kappa$. In particular $x\perp y$. Projecting Newton's equation on $n$ gives $2\kappa\dot y+\dot\kappa y+\kappa\omega x=0$. Put
+\[
+ x=YrA,\qquad y=YB,\qquad r=\|x\|/Y>0,\qquad R=r^2 .
+\]
+The orthonormal basis $A,B$ of $\mathcal H$ rotates by an angle $\theta$ in label space, with orientation chosen so that
+\[
+ A'=B,\qquad B'=-A,\qquad \dot\theta=\tfrac12\omega r ,
+\]
+where a prime denotes $\dd/\dd\theta$. In particular this angle is strictly increasing.
+
+For the three cyclic edges $e=12,23,31$ put $A_e=A_i-A_j$, $B_e=B_i-B_j$, $\mu_e=Gm_i m_j$ and
+\[
+ d_e^2=R A_e^2+B_e^2,\qquad
+ (a,b,c)=-\sum_e\frac{\mu_e}{d_e^3}(A_e^2,B_e^2,A_e B_e).
+\]
+The covectors $x\mapsto x_i-x_j$ have squared lengths $l_e^2=1/m_i+1/m_j$, so $A_e^2+B_e^2=l_e^2$. They sum to zero, and no two are parallel or perpendicular. Indeed their pairwise scalar products are $-1/m_j$ at their shared vertex $j$.
+
+The component of the acceleration along $e_1$ is $\ddot x$ because the other terms cancel by the normal equation. The component along $e_2$ is $\ddot y+2\omega\dot x+\dot\omega x-(\omega^2+\kappa^2)y$. Taking the $A$ component of the first and both components of the second yields, with $X=Yr$ and $K=1+\ell^2/m^2=1/\cos^2\iota>1$,
+\[
+ \ddot X=X\dot\theta^2+ra/Y^2,\quad
+ \ddot Y=Y\omega^2(K-3R/4)+b/Y^2,\quad
+ \tfrac32\omega Y\dot r=c/Y^2 .
+\]
+Use $\dd s/\dd t=m/Y^2$ and $w=m^2/Y$. These give $r_s=2c/(3w)$, $r_{ss}=r(R-K+(a-b)/w)$ and $w_{ss}+w(K-3R/4)=-b$. Since $\theta_s=r/2$, the resulting three equations are
+\begin{align}
+ w R'&=8c/3,\label{eq:f}\\
+ R''&=8(R-K)+8(a-b)/w,\label{eq:r}\\
+ 2R w''+R'w'+(8K-6R)w+8b&=0.\label{eq:w}
+\end{align}
+The derivation is local. It requires only differentiation, orthonormality and the Newton equations. Smoothness follows by induction since the acceleration is smooth away from collisions.
+
+\section{Why a normalized edge must vanish somewhere}
+
+It is important here to distinguish a physical collision from a zero of a function at an auxiliary algebraic place. All physical edge lengths in the proof are strictly positive. We use a valuation only to compare the possible orders of terms in the differential equations.
+
+Write $D$ for the prime derivative in \eqref{eq:f}--\eqref{eq:w}. We use a real ordered differential field in which all the equations hold and the lengths are positive. One can use meromorphic germs at an ordinary instant, ordered on the right, by analytic ODE regularity. Here is the alternative we verified, to avoid depending on analyticity.
+
+Fix a noncollinear instant $t_0$ and an ultrafilter containing all its neighborhoods and the complements of all countable sets. Such a filter exists since every neighborhood is uncountable. Identify two real functions if they agree on a set belonging to this filter. The classes of functions smooth at filter-almost every point form an ordered field. For instance, a nonzero class is nonzero almost everywhere in this sense, and can be inverted there. Positive classes have positive square roots. Differentiation is well defined. The set of agreement has at most countably many isolated points, so at almost every point of agreement the derivatives agree by taking difference quotients along that set. Equalities between continuous representatives can be read back at $t_0$ by continuity. In particular the time derivative divided by $\dot\theta$ acts as $D$. An element with derivative zero need not be identified with a real constant in this construction.
+
+We claim $R\ne K$ in this field. In fact if $DR=0$, then $c=0$ by \eqref{eq:f}, and differentiation gives
+\[
+ 0=c'=b-a+3(R-1)\sum_i \frac{\mu_i A_i^2B_i^2}{d_i^5}.
+\]
+The sum is strictly positive because at most two edge covectors can lie on the axes. For $R=K$, \eqref{eq:r} says $a=b$, a contradiction. For $R=1$ we obtain the same contradiction to \eqref{eq:r}. At least one $d_i$ varies. Otherwise $\sum_{j<k}m_jm_k d_{jk}^2=(\sum_j m_j)(R+1)$ gives $DR=0$, and differentiating $d_i^2$ gives $2(R-1)A_i B_i=0$ for every edge. Fix an edge $i$ with $D d_i\ne0$.
+
+Write $F$ for the field generated over $\R$ by the nine $A_j,B_j,d_j$ and $R,w$. It is closed under $D$. Indeed $DR$ is given by \eqref{eq:f}, and all $D d_j$ follow from the squared lengths. When $DR\ne0$, differentiating \eqref{eq:f} gives $Dw$ using \eqref{eq:r}. Otherwise $w=(a-b)/(K-R)$, and differentiating this expression suffices.
+
+\begin{lem}\label{alg}
+There exists a differential subfield $B\subset F$ containing the real constants such that $d_i$ is transcendental over $B$ and $F$ is finite over $B(d_i)$.
+\end{lem}
+\begin{proof}
+First $d_i$ is transcendental over $\R$ by separability and its nonzero derivative. Since $DA_i=B_i$ and $l_i^2>0$, we have $A_i\ne0$ in $F$. Write $h=B_i/A_i$, so $Dh=-1-h^2$. If $h$ is algebraic over $\R(d_i)$, use $B=\R$. Otherwise $h,d_i$ are algebraically independent, and use $B=\R(h)$. Thus in either case $h$ is algebraic over $L=B(d_i)$. Write $H$ for the elements of $F$ algebraic over $L$. It contains $A_i,B_i$ by $A_i^2(1+h^2)=l_i^2$, then the other coordinates by their constant scalar products and determinants with edge $i$. The identity $R=(d_i^2-B_i^2)/A_i^2$ puts $R$, all $d_j$ and $a,b,c$ in $H$ as well.
+
+We show $w\in H$. If $v=DR=0$, use $w=(a-b)/(K-R)$. Otherwise put
+\[
+ g=8c/3,\quad a_0=8(R-K),\quad a_1=3(a-b)/c,\qquad
+ wv=g,\qquad Dv=a_0+a_1v .
+\]
+Here $g,a_0$ are nonzero. The ring $H[v]$ is closed under $D$. Indeed $D d_i\in H[v]$ by the squared length equation, so $D L\subset H[v]$. Differentiating a minimal polynomial for any element of $H$ divides only by a nonzero element of $H$. This gives $D H\subset H[v]$, and $Dv\in H[v]$ finishes the claim. Now
+\begin{align*}
+ v^2Dw&=vDg-gDv,\\
+ v^3D^2w&=v^2D^2g-2(vDg-gDv)Dv-vgD^2v .
+\end{align*}
+Multiply \eqref{eq:w} by $v^3$ and substitute. Modulo $vH[v]$ all terms vanish except $4Rg a_0^2$, a nonzero element of $H$. Thus $v^{-1}\in H[v]$, so $v$ is algebraic over $H$. This also gives $w=g/v\in H$. All the generators of $F$ are algebraic over $L$, as required.
+\end{proof}
+
+\begin{lem}\label{place}
+There is a discrete valuation of $F$, trivial on $B$, at which $d_i$ has positive order. Let $\mathcal O$ denote its valuation ring, $\mathcal M$ its maximal ideal, $\pi$ a uniformizer and an overbar reduction to its residue field. Either $D$ preserves both $\mathcal O$ and $\mathcal M$, or there are $e>0$ integral and $\gamma\ne0$ in the residue field such that
+\[
+ f=\pi^n u,\quad u\in\mathcal O\quad\Longrightarrow\quad
+ Df=\pi^{n-e}v,\quad v\in\mathcal O,\quad \bar v=n\gamma\bar u .
+\]
+\end{lem}
+\begin{proof}
+Take the integral closure of $B[d_i]$ in $F$ and localize at a prime above $(d_i)$. This is a discrete valuation ring by the standard integral-closure and localization theorems for Dedekind domains. The residue field is algebraic over $B$. There is a common lower bound $m\le0$ for the orders of derivatives of elements of $\mathcal O$. Indeed the integral closure is a finite $B[d_i]$-module. Bound the orders of the derivatives of its generators and of $d_i$, then use the quotient rule for denominators that are units.
+
+If $\ord D\pi=m$, put $e=1-m$ and $\gamma=\overline{\pi^{-m}D\pi}$. The product rule for $\pi^n u$ proves the formula. If $\ord D\pi>m$, then $D(\mathcal M)\subset\pi^{m+1}\mathcal O$. When $m=0$ this is the first alternative. Otherwise for $u\in\mathcal O$ apply the last inclusion to $p(u)$, where $p$ is the minimal polynomial of $\bar u$ over $B$. The derivatives of coefficients lie in $B$. Since $p'(u)$ is a unit, $\ord Du\ge m+1$. Increase $m$ and repeat.
+\end{proof}
+
+\section{The local contradictions}
+
+At the place in Lemma~\ref{place}, $d_i$ vanishes. We will use
+\begin{equation}
+ c\big(R''-8(R-K)\big)=3R'(a-b),\label{eq:ratio}
+\end{equation}
+which follows without dividing by $c$. For each edge put $h_j=B_j/A_j$. We have
+$d_j^2=A_j^2(R+h_j^2)$ and $h_j'=-1-h_j^2$.
+
+If $A_i$ has a pole, $B_i$ has the same order by $A_i^2+B_i^2=l_i^2$. The order rule with $e>0$ is impossible since $DA_i=B_i$. Hence $D$ preserves the maximal ideal. The leading ratio $B_i/A_i$ squares to $-1$, and $R$ reduces to $1$. For $j\ne i$, both $A_j,B_j$ have the same pole order as $A_i,B_i$ since the constant real change of edge coordinates is a nonzero rotation and dilation. The identity
+\[
+ A_i^2 d_j^2=A_j^2 d_i^2+
+ (A_iB_j-B_iA_j)(A_iB_j+B_iA_j)
+\]
+then shows that $d_j$ is a unit. Indeed the first parenthesis is a nonzero constant and the leading terms in the second add, since their difference is constant. The $i$ term dominates $c$, so $(a-b)/c$ is regular. Both $R',R''$ reduce to zero, contrary to \eqref{eq:ratio} and $K>1$.
+
+Thus $A_i,B_i$ and all the other label coordinates are regular. Suppose $D$ preserves the maximal ideal. Neither $A_i$ nor $B_i$ vanishes there, by their derivative identities and constant norm. Put $\eta=\bar h_i$. Then $\bar R=-\eta^2$, and a second vanishing edge could only have opposite slope, by the nonzero determinant. But the sum of these two slopes would have residue zero and derivative of residue $-2(1+\eta^2)\ne0$. Hence only edge $i$ vanishes. Reducing the first two derivatives of $R+h_i^2$ gives
+\[
+ \overline{R'}=2\eta(1+\eta^2),\qquad
+ \overline{R''}=-2(1+\eta^2)(1+3\eta^2).
+\]
+As $(a-b)/c$ reduces to $(1-\eta^2)/\eta$, equation \eqref{eq:ratio} now gives $K=1$.
+
+We are left with the positive order loss $e$ of Lemma~\ref{place}. In what follows divide orders by $e$, so differentiation lowers every nonzero order by one. We use the notation $f\sim c_0 t^\alpha$ for the leading coefficient after choosing the leading monomial $t=\pi^e/(e\gamma)$ formally in the graded field, taking roots of the scale in an algebraic extension if necessary. Thus $Df$ has coefficient $\alpha c_0$ at order $\alpha-1$. No infinite series expansion is used. A vanishing element with regular derivative has order at least one. If $A_i$ vanishes then $R$ has a pole. Otherwise $R$ is regular and reduces to $-\bar h_i^2$.
+
+
+\subsection{Finite nonzero shape ratio}
+
+Write $u_j=-\mu_j A_j^2/d_j^3$. A vanishing edge then contributes $u_j,h_j^2u_j,h_j u_j$ to $a,b,c$, with $A_j,B_j$ units. There can be at most two such edges, since the slopes must be distinct solutions of $\bar h_j^2=-\bar R$. If $c$ has the full pole order of the most singular term, $(a-b)/c$ and $b/c$ are regular. Equation \eqref{eq:ratio} forces $R'$ to be regular, since a pole of $R'$ would gain one order on differentiation. Thus $w$ has a pole by \eqref{eq:f} and $b/w$ is regular. In \eqref{eq:w} the term $2Rw''$ alone has lowest order, impossible.
+
+This leaves cancellation between two vanishing edges, say $i,j$. Their slopes reduce to $\eta,-\eta$, and $u_i,u_j$ have identical leading terms. Also $1-\eta^2\ne0$ by the nonzero scalar product, and $1+\eta^2\ne0$ by the nonzero norm. Write $V_j=R+h_j^2$. The two $V$'s have the same positive order $\alpha$ and
+\[
+ V_i-V_j\sim -4\eta(1+\eta^2)t .
+\]
+Thus $\alpha\le1$. If $\alpha=1$, then $R''$ has order at least $-1$ by $R=V_i-h_i^2$, while $a-b$ has order $-3/2$. Equation \eqref{eq:r} forces $w$ to have a pole, and \eqref{eq:w} again has $2Rw''$ alone at lowest order.
+
+Suppose $0<\alpha<1$. Then $V_i,V_j$ have the same leading term $d t^\alpha$. The identity $u_i^2 A_i^2 V_i^3=\mu_i^2$ and the corresponding one for $j$ imply $\mu_i^2/l_i^2=\mu_j^2/l_j^2$. The function $(xy)^2/(1/x+1/y)$ strictly increases in either positive argument, so the two unshared masses are equal. Thus $\mu_i=\mu_j$, $\bar A_i^2=\bar A_j^2$ and $\bar A_k\bar B_k=0$ for the third edge $k$. In particular $A_j^2-A_i^2$ and $A_k B_k$ have order at least one by regular differentiation of the label coordinates.
+
+We need the first term that survives in $c$. Subtract squares using
+\[
+ (u_i-u_j)(u_i+u_j) A_i^2 V_i^3
+ = u_j^2\big[(A_j^2-A_i^2)V_j^3-A_i^2(V_i^3-V_j^3)\big].
+\]
+The cube difference has nonzero leading coefficient at order $1+2\alpha$, earlier than the first term in the brackets. Since $u_i+u_j$ has order $-3\alpha/2$, the difference $u_i-u_j$ has order $1-5\alpha/2$. It follows from
+\[
+ c=(u_i-u_j)h_i+u_j(h_i+h_j)+u_k h_k
+\]
+that $c$ has exactly this order. Here $u_k h_k=-\mu_k A_k B_k/d_k^3$ has order at least one. Finally $R'$ and $R''$ have orders $\alpha-1$ and $\alpha-2$, respectively, by $R=V_i-h_i^2$. The two sides of \eqref{eq:ratio} have orders
+\[
+ -1-3\alpha/2 \qquad\text{and}\qquad -1-\alpha/2 ,
+\]
+a strict mismatch. This is why one must keep the first correction when leading terms cancel.
+
+\subsection{A zero of the shape ratio}
+
+Here $h_i\sim-t$, $A_i$ is a unit and no other edge vanishes. Put $R\sim d t^\alpha$ and $\nu=\ord d_i>0$. Then $a-b$ has order $-3\nu$. If $3\nu>1$, the $i$ term also dominates $c$ and $(a-b)/c\sim-1/t$. In \eqref{eq:ratio} the range $0<\alpha<2$ would require $\alpha(\alpha-1)=-3\alpha$, even allowing a zero coefficient at $\alpha=1$. The range $\alpha>2$ would require $K=0$. If $\alpha=2$, we get $2d=-8K-6d$, so $d=-K\ne-1$. Now $\nu=1$, $w$ has order $-3$ by \eqref{eq:f}, and $b$ has order at least $-1$. The coefficient in \eqref{eq:w} at order $-3$, divided by the leading coefficient of $w$, is $18d+8K=-10K\ne0$.
+
+If $3\nu\le1$, then $\alpha=2\nu$ by $R=d_i^2/A_i^2-h_i^2$. Equation \eqref{eq:r} gives $\ord w=p=2-5\nu$. At order $-3\nu$ in \eqref{eq:w} we get $p(2p-2+2\nu)=0$, hence $\nu=1/4$. Equation \eqref{eq:f} forces $\ord c=1/4$. The other two contributions to $c$ therefore sum to an element with zero residue. Their derivatives have order at least $-1/2$, by the derivative of $R$ and the regular nonzero denominators. Hence their sum has order at least $1/2$. The $i$ term again dominates, giving the previous contradiction.
+
+\subsection{A pole of the shape ratio}
+
+Here $A_i$ vanishes and $B_i$ is a unit. Thus $h_i\sim1/t$ and, since $d_i$ vanishes, $R\sim-t^{-2}$. Both other $A_j$ are units by independence of the edge covectors. Their contributions to the tensor are of order at least three. With $\nu=\ord d_i>0$ we have $b\sim b_* t^{-3\nu}$ and $a-b\sim-b$. Equation \eqref{eq:r} forces $w\sim w_*t^p$ with $p=4-3\nu$ and $6w_*=8b_*$. At order $-3\nu$ equation \eqref{eq:w} gives $p(2p-4)=6$, so $\nu=1/3$ or $5/3$.
+
+Write $V=R+h_i^2$, of order $s=2\nu-2$ with leading coefficient $d\ne0$, and $E=R''-8(R-K)$. Put $a_o,b_o,c_o$ for the entries from the two other edges. Using $h_i'=-1-h_i^2$, \eqref{eq:ratio} becomes
+\[
+ u_i \{h_i[V''-8(V-K+1)]-3V'(1-h_i^2)\}
+  =3R'(a_o-b_o)-c_o E .
+\]
+The braces have coefficient $d\,s(s+2)\ne0$ at order $s-3$ since $s=\pm4/3$. The factor $u_i$ has order $2-3\nu$. Hence the left side has order $(2-3\nu)+(s-3)=-3-\nu$, while the right has order at least $-1$. This final contradiction excludes the entire intermediate range.
+
+
+\section{The two endpoint angles}
+
+At zero angle the triangle plane is just $L^\perp$. At a right angle take $e_1=L/|L|$, so $\omega=0$, $\kappa=\ell/Y^2$ and $\ip{x}{y}=0$. The normal equation now makes $B$ constant, and so $A$ is constant locally. We have $c=0$, $\ddot X=ra/Y^2$ and $\ddot Y=b/Y^2+\ell^2/Y^3$. If $r$ were constant then $a-b=\ell^2/Y$ would force constant $Y$ and $a=0$, impossible.
+
+As $R$ varies, the identity $c=0$ is a linear relation between functions $(R+h_e^2)^{-3/2}$ for edges with $A_e B_e\ne0$, with coefficients $-\mu_e h_e/|A_e|$. Different squared slopes give independent functions, by differentiating at a single interior value of $R$ up to order one less than the number of distinct squared slopes. After scaling the rows and columns the matrix is Vandermonde in the distinct reciprocals $1/(R+h_e^2)$. Thus every nonzero finite slope has an opposite partner. Among three distinct directions there must be exactly one such pair and one coordinate direction. As before the opposite pair forces equality of the two unshared masses. Their interchange preserves the distances, and the edge joining them lies along one of the axes. The symmetry in space is reflection in $e_1^\perp$ if that edge lies along $e_1$, or a half-turn about $e_1$ if it lies along $e_2$. These transformations are fixed. This also recovers the perpendicular case associated with \cite{cabral}. To see the exchange directly, suppose $A_i-A_j=A_j-A_k$ and $B_i-B_j=-(B_j-B_k)$ for equally massive $i,k$. Then $B_i=B_k$ and centering gives $A_j=0$, $A_i=-A_k$. This is reflection. Interchanging $A,B$ gives the half-turn.
+
+\paragraph{From one instant to the whole interval.}
+In the ordered field the equalities concern a single pair of labels and a single transformation. Differentiation gives the same exchange for the velocities because $L$ is constant. By the readout at $t_0$, both hold in ordinary time at that instant. Transform the centered solution by this orthogonal map and interchange the two labels. The result is again a solution, since forces commute with orthogonal maps and the two masses agree. Both solutions have the same data at $t_0$. Local uniqueness for the smooth force field extends equality to the whole connected interval, including any collinear instants. At angle zero one uses reflection fixing all labels. Conversely each exchange forces a right angle at noncollinear times. Indeed, from the third vertex the two edge vectors have the form $a,Sa$, where $S$ is either transformation. Thus $L\cdot(a\times Sa)=0$.
+
+\paragraph{When no angle is defined.}
+If there is a noncollinear instant and $L=0$, use its normal $N$. Then
+\[
+ 0=N\times L=\sum_i m_i (N\cdot\dot q_i)q_i,
+ \qquad \sum_i m_i (N\cdot\dot q_i)=0 .
+\]
+Affine independence gives $N\cdot\dot q_i=0$ for each $i$. Reflection and uniqueness apply again. If the bodies stay collinear, write $a=q_1-q_3$, $b=q_2-q_3=\lambda a$ at one instant. Differentiating $a\times b=0$ gives $a\times(\dot b-\lambda\dot a)=0$. Any plane through $a,\dot a$ contains both relative positions and velocities. Centering and the same uniqueness argument give planarity. This completes the proof.\hfill$\square$
+
+\section{A test at one instant}
+
+Given any noncollinear snapshot with $L\ne0$, test centered positions \emph{and} velocities. If they all lie in $L^\perp$, the angle stays zero. Otherwise try the three possible equal-mass exchanges and the two transformations of Theorem~\ref{thm:main}. One success is necessary and sufficient for constant right inclination. If all fail, the inclination cannot be constant on any open arc containing the snapshot.
+
+Here are two examples with $m_1=m_2=1$, $m_3=2$, $G=1$. Each row lists initial data for the three bodies in order.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\hline
+& Reflection & Half-turn\\
+\hline
+Positions & $(1,1,0),(-1,1,0),(0,-1,0)$ & $(1,1,0),(1,-1,0),(-1,0,0)$\\
+Velocities & $(0,0,1),(0,0,1),(0,0,-1)$ & $(0,0,1),(0,0,-1),(0,0,0)$\\
+$L$ & $(4,0,0)$ & $(2,0,0)$\\
+\hline
+\end{tabular}
+\end{center}
+For a planar example keep the reflection positions and use velocities $(0,1,0),(0,-1,0),(0,0,0)$. This gives $L=(0,0,2)$. All three examples have genuine local solutions by smooth local existence. The examples make no assertion of global collision avoidance.
+
+\clearpage
+\section*{Verification guide}
+
+The accompanying Lean proof uses Cartesian coordinates in $\R^3$. The three labels are numbered $0,1,2$ there. The positions and velocities are functions on the real line, with the equations and all conclusions restricted to $I$. No numerical integration or restriction to a sampled set of times enters the proof.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.42\linewidth}@{\hspace{.025\linewidth}}p{.55\linewidth}@{}}
+\hline
+\textbf{Statement} & \textbf{Lean declaration}\\
+\hline
+Newton acceleration, no self term & \texttt{Tilt.System.acceleration\_formula}\\
+Smoothness from the equations & \texttt{Tilt.Physical.smooth}\\
+No intermediate inclination & \texttt{Tilt.Projected.right}\\
+Algebraic exclusion in Sections 2--3 & \texttt{Tilt.Motion.exclusion}\\
+Theorem 1 in radians & \texttt{Tilt.Physical.angle}\\
+Local-to-global assertion & \texttt{Tilt.Physical.from\_local}\\
+Undefined-angle cases included & \texttt{Tilt.constant\_inclination}\\
+Necessary and sufficient initial test & \texttt{Tilt.Physical.iff\_test}\\
+Local examples & \texttt{Tilt.Examples.right}, \texttt{Tilt.Examples.planar}\\
+\hline
+\end{tabular}
+
+\medskip
+In the physical theorem, \texttt{Physical} means the open, connected, collision-free Newtonian interval. The hypothesis \texttt{fixed} applies only at nonzero area. The disjunction identifies the angle and provides either one fixed plane or one fixed pair and transformation. In particular, the theorem does not choose a different pair at each time.
+
+The package includes an ordered source list, build script and \texttt{AuditAll.lean}. The latter prints the exact assumptions, conclusions and axiom dependencies. The Newtonian implication is formalized independently of the examples. Its use of an ultrafilter in Section 2 is nonconstructive.
+
+\begin{thebibliography}{9}
+\bibitem{acs} A. Albouy, H. E. Cabral and A. A. Santos,
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Some problems on the classical $n$-body problem}, Celest. Mech. Dyn. Astron. \textbf{113} (2012), 369--375. Problem 3 and comments, preprint pp.~3--4.
+\bibitem{cabral} H. E. Cabral, \href{https://doi.org/10.1016/0022-0396(90)90076-2}{Constant inclination solutions in the three-body problem}, J. Differential Equations \textbf{84} (1990), 215--227.
+\bibitem{salehani} M. Khajeh Salehani, \href{https://doi.org/10.1007/s10569-011-9381-z}{Global geometry of non-planar 3-body motions}, Celest. Mech. Dyn. Astron. \textbf{111} (2011), 465--479.
+\bibitem{sydnes} L. Sydnes, \href{https://hdl.handle.net/11250/258996}{Geometric reduction and the three body problem}, doctoral dissertation, NTNU (2012), Sec.~5.2.4, printed p.~219.
+\end{thebibliography}
+\medskip\noindent{\small Research provenance. Ryan Duff directed this investigation. OpenAI Codex developed the argument, wrote this draft and formalized the proofs in Lean. This is a private draft for review.}
+\end{document}

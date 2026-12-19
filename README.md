@@ -8,10 +8,11 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 ## Read the papers
 
-Each PDF explains the question, gives the argument and links to the relevant Lean proofs. These research drafts have not been peer reviewed.
+Each paper explains the question and the argument. The links below lead to the papers and the Lean proofs. These research drafts have not been peer reviewed.
 
 | Paper (PDF) | What it shows | Pages |
 | --- | --- | ---: |
+| [Can a Newtonian triangle keep a fixed tilt?](papers/reading/Inclination.pdf) | Only at 0° or 90° to the plane perpendicular to angular momentum. At 90° two equal masses must stay equally far from the third. [Statement and proof](albouy/Inclination/README.md) | 8 |
 | [Escape without a later binary collision](papers/reading/Escape.pdf) | In the 3–4–5 and 36–77–85 triangles, set each mass equal to the length of the opposite side. Release all three from rest. The lightest escapes, the other two stay together and no pair ever collides. | 8 |
 | [Which body is in the middle at the first alignment?](papers/reading/FirstMiddle.pdf) | Start at rest with three unequal side lengths. For equal masses, the body opposite the longest side ends up in the middle. For every other choice of masses, the rule can fail. | 5 |
 | [Reconstructing a fall from its first syzygy](papers/reading/FirstSyzygy.pdf) | When three bodies released from rest first line up, measure the distance between each pair. With the masses and energy known, those distances reveal the starting triangle and the duration of the fall. | 13 |
@@ -728,7 +729,9 @@ cd three-body-lean
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the library and replays all **4588 local proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+
+**The [constant-inclination proof](albouy/Inclination/README.md#check-the-proof) has a separate build.** Its 78 modules start from the Newton equations in three dimensions. The package includes the proof, the statement audit and the paper source.
 
 **The two escape calculations need additional builds.** [Start with the 36–77–85 triangle](docs/RightTriangle.md#reproduction) for a short, complete run. [Burrau’s triangle](docs/Kernel.md#reproduction) takes longer. The full run generates 82 proof blocks and checks eleven [final declarations](BurrauKernel.lean#L97). [Two additional statements](docs/Kernel.md#the-escape-speed-and-two-unit-windows) use that run to sharpen the escape and orbit estimates. [Another command](docs/Kepler.md#reproduction) uses the completed builds to check both the observation times and the limiting orbits for the two triangles.
 
