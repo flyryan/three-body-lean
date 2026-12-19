@@ -10,6 +10,10 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 Each PDF explains the question and the argument. These research drafts have not been peer reviewed.
 
+* **[Must a turning plane have a symmetry?](papers/reading/Wintner.pdf)** (21 pages)
+
+  Four or more bodies escape with distinct, noncentral limiting velocities. If they stay in a plane that changes orientation, two masses must agree and one symmetry acts throughout the motion. Every list with a repeated mass allows examples. [Scope of the answer to Wintner’s question](albouy/Wintner/README.md)
+
 * **[Which conditions stay true as three bodies move?](albouy/problem3/papers/Fifth.pdf)** (21 pages)
 
   Fix energy and the full angular momentum vector. Can a polynomial rule cut the eight-dimensional set of starting states down to seven dimensions and still hold throughout the motion? Only at zero angular momentum. When every component has dimension seven, the rule selects planes of motion, with a separate test when the bodies line up. [Exact scope and examples](albouy/problem3/README.md)
@@ -757,6 +761,8 @@ cd three-body-lean
 ```
 
 The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+
+**The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 

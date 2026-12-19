@@ -7,6 +7,7 @@
 [Limits of the proofs](#where-the-proofs-stop) · [Build from source](#run-from-source) · [Find a proof by topic](ProofIndex.md) · [Two escape calculations](#the-two-right-triangles) · [Seven close passes](#checking-the-seven-pass-calculation)
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
+* For the [turning-plane theorem](../albouy/Wintner/README.md#check-the-proof), use its standalone package. Its 781 modules include 75 also used by the constant-inclination proof. Both builds are separate from the main library totals.
 * For the [three papers on preserved algebraic conditions](../albouy/problem3/README.md), follow the [standalone build and review guide](../albouy/problem3/Verification.md). The 848 mathematical modules in the full package are separate from the main library totals. The two smaller packages overlap with it.
 * For the [constant-inclination theorem](../albouy/Inclination/README.md#check-the-proof), use the standalone package. Its 78 proof modules and their axiom reports are separate from the main library totals.
 * For a short executable example, [try the escape search](Detector.md#try-two-starting-triangles). The [launch proof](../ThreeBody/SpatialKeplerExample.lean#L49) and [long-term velocity and energy estimates](PairEnergy.md) are part of the library.

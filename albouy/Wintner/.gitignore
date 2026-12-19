@@ -1,0 +1,7 @@
+/build/
+/.lake/
+*.log
+*.aux
+*.out
+/Wintner.pdf
+/verification.log

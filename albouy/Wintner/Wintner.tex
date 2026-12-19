@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\linespread{1.03}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor,graphicx}
+\definecolor{navy}{HTML}{123C56}
+\definecolor{accent}{HTML}{98411D}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Symmetry in a turning plane}\fancyhead[R]{\small Wintner's question}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\head}{\mathsf h}\renewcommand{\labelitemi}{$\bullet$}\newcommand{\U}{\mathcal U}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ep}{\epsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\dist}{d_{ij}}
+\newcommand{\var}{\vartheta}
+\newcommand{\M}[1]{M_{#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\fontsize{12}{14.6}\selectfont
+
+\hypersetup{pdftitle={Symmetry in a turning plane},pdfsubject={Wintner's question for separated noncentral escape}}
+
+{\noindent\color{navy}\LARGE\bfseries Symmetry in a turning plane\par}
+\medskip
+{\noindent\large Wintner's question for four or more bodies with distinct,\\ noncentral limiting velocities\par}
+\medskip
+
+If the plane containing the bodies keeps turning, must the motion have a symmetry? Wintner asked this for Newtonian gravity~[1]. We answer yes when the bodies escape with distinct limiting velocities that do not form a central configuration. Two masses must be equal. Conversely, any repeated mass permits examples in this class.
+
+\section{The statement}
+Fix $n>3$, positive masses $m_i$ and $G>0$. Let $I$ be an open interval containing a future ray. Consider a collision-free solution in $\R^3$ of
+\[
+ q_i''=F_i(q),\qquad F_i(W)=\sum_{j\ne i}\mu_j
+ \frac{W_j-W_i}{|W_j-W_i|^3},\qquad \mu_i=Gm_i.
+\]
+Suppose $q_i(t)/t\to V_i$, where the $V_i$ are distinct. Assume that $V$ is \emph{noncentral}, meaning that no $a\in\R$ satisfies $F_j(V)-F_i(V)=a(V_j-V_i)$ for all pairs.
+
+\begin{thm}\label{main}
+If the bodies are coplanar for all sufficiently large $t$, at least one of the following holds in the center-of-mass frame.
+\begin{enumerate}
+\item A single plane contains every position throughout $I$.
+\item There are a nonidentity involution $\tau$ of the labels and one fixed orthogonal map $P$, a reflection, half-turn or central inversion, such that for every $i$ and $t\in I$,
+\[
+ m_{\tau i}=m_i,\qquad q_{\tau i}(t)=Pq_i(t),\qquad
+ q'_{\tau i}(t)=Pq'_i(t).
+\]
+\end{enumerate}
+For a given list of masses, motions satisfying the hypotheses and failing the first alternative exist exactly when the list has a repeated entry.
+\end{thm}
+
+A fixed plane means that one nonzero vector is perpendicular to every difference $q_i(t)-q_j(t)$ throughout $I$. This definition still works when all the bodies line up. In the second alternative, the same symmetry acts at every time, including times before the assumed coplanarity.
+
+We assume no rate of convergence. The argument leaves open the case of a central limiting configuration and does not address bounded motion or escape in clusters.
+
+\newpage
+\section{How the proof works}
+We give the argument for $n\ge5$. For $n=4$ we use the separately proved four-label case~[3] (\code{Keel.moving\_plane}). Its proof and the input for Section~3 start from the Newton equations in the same Lean package. Section~20 gives examples for all $n>3$.
+
+\paragraph{A fixed point of view.}
+Always subtract the center of mass, which moves at constant velocity. Write a \emph{column} for the list of one coordinate of all bodies. Pair columns by $\ip{A}{B}=\sum_i\mu_i A_i B_i$. We will use
+\[
+ q(t)=tV-F(V)\log t+b+O(t^{-1}\log t).
+\]
+Indeed $q''=t^{-2}F(q/t)$ gives convergence of $q'$ to $V$ and then $q=tV+O(\log t)$. Reinserting this gives the expansion by integration. The constant list $b$ and $V$ determine the entire motion. To see this, for two motions with the same data their difference tends to zero along with its derivative. On a late ray starting at $T$ its supremum $B$ is finite, and its acceleration is bounded by $CBt^{-3}$ by separation. Two integrations give $B\le CB/(2T)$. Take $T$ large and use ordinary uniqueness on $I$.
+
+\paragraph{The difficulty.}
+The velocity picture might have a perfect reflection, yet the two reflected bodies might carry different offsets $b_i$. There are also force cancellations between edges with the same slope. We have to rule out both effects.
+
+\begin{enumerate}
+\item The previous reduction groups edges by absolute slope. We show that the same force test continues to hold after splitting such a group by a new scalar attached to each edge. It is here that we use arbitrarily high orders of the expansion.
+\item When some group force is nonaffine on the velocity picture, use it for the new scalar. A finite geometric argument gives the reflection. A second application with signed weights forces the offsets to respect it.
+\item When all group forces are affine, use the nonaffine part of the offset itself. Two extra orders of the plane identity show that the offset is aligned well enough for this choice to work.
+\end{enumerate}
+
+\newpage
+\section{The input at infinity}
+Suppose neither alternative in Theorem~\ref{main} holds. The chord reduction of~[3], in particular \code{Wake.moving\_plane}, gives the following conditions. The noncentral collinear case has already been excluded. Choose orthonormal axes in the limiting plane, write $X,Y$ for the two columns of $V$, and choose a nonzero normal $\nu$ scaled so that
+\[
+ b\cdot\nu=Y,\qquad F(V)=(aX,kY,0),\qquad a\ne k .
+\]
+For a column $T$ put $\Delta T=T_j-T_i$ on edge $ij$, and write $d=|V_j-V_i|$ where the edge is understood. Group the edges by $\lambda=(\Delta X)^2/d^2$. If $g$ is such a group, put
+\[
+ (M_gT)_i=\sum_{j:\,ij\in g}\mu_j\,d^{-3}\Delta T,\qquad
+ \U=\operatorname{span}\{\mathbf 1,X,Y\}.
+\]
+Then $M_gY\in\R Y$ for every group, including the horizontal and vertical ones. We call $0<\lambda<1$ oblique. There is an oblique edge since the diagram spans a plane. For symmetric edge factors $w_{ij}$ use $M_{g,w}$ for the same sum with that extra weight. Thus
+\[
+ \ip{A}{M_{g,w} B}=-\sum_{ij\in g,\ i<j}\mu_i\mu_j\,d^{-3}w_{ij}
+                          \Delta A\Delta B .
+\]
+These operators are self-adjoint and kill constants. In particular $X\perp Y$ by the distinct eigenvalues of $\sum_g M_g$. A column is called affine when it lies in $\U$.
+
+\paragraph{One easy offset.}
+Write $z=q\cdot\nu$. Its limit is $Y$, and $z''=t^{-3}M(q/t)z$, where $M(Q)$ uses all edges with distances in $Q$. Hence $z=Y+ kY/(2t)+o(t^{-1})$. The determinant of the three position columns and $\mathbf1$ vanishes on every four labels. Use the columns $q_x/t,q_y/t,z$. At order $1/t$ the only possibly nonzero term is the one containing $b_y$ between $X$ and $Y$. Thus $b_y\in\U$. We use brackets $[A,B,C]$ for any of these determinants, taking $\mathbf1$ first.
+
+\newpage
+\section{An identity at every order}
+Set $Q=q/t,\ W=q',\ w=tz'$. Use $\ep=1/t,\ \xi=(\log t)/t$ and treat them as formal variables. We have
+\begin{align*}
+ \D &=-\ep\dd_\ep+(\ep-\xi)\dd_\xi,\\
+ \D Q&=W-Q,& \D W&=\ep M(Q)Q,\\
+ \D z&=w,&\D w&=w+\ep M(Q)z .
+\end{align*}
+Here $\D$ represents $t\,d/dt$. These identities can be read from the convergent Chazy expansion~[2]. The Lean proof uses only finite orders. At any prescribed order Taylor expand the forces at the separated diagram and integrate from infinity. Integration of $t^{-j-2}p(\log t)$ twice for $j>0$ does not increase the polynomial degree. The first logarithm is supplied explicitly at $j=0$. Thus $t^{-j}(\log t)^i$ has $0\le i\le j$ in our scaled variables, and equals $\ep^{j-i}\xi^i$. The distinct powers and logarithms give unique coefficients. The equations follow by comparing integrated coefficients, without differentiating remainder estimates.
+
+Let subscripts denote coefficients of $\ep$, each a series in $\xi$. Put
+\[
+ r=1-a\xi,\quad s=1-k\xi,\quad
+ P_g=\lambda r^2+(1-\lambda)s^2,\quad T_g=\lambda r+(1-\lambda)s .
+\]
+Then $Q_0=(rX,sY,0), W_0=V,z_0=Y,w_0=0$, and $Q_1(0)=b$. In particular
+$M(Q)_0=\sum_g P_g^{-3/2} M_g$ with roots initially one.
+
+\paragraph{The fourth derivative.}
+Write $x=q_x,\ y=q_y$. Twice differentiating $[x,y,z]=0$ gives
+\[
+ C=[x',y',z]+[x',y,z']+[x,y',z']=0 .
+\]
+Indeed the three terms with one acceleration sum to zero. The same linear operator on the rows gives each acceleration from its position column and kills $\mathbf1$, so perturbing all three columns by the same scalar times their accelerations preserves the linear dependence. We will read $t^3 C''=0$ near a simple root of a single $P_g$. The real solution remains at large positive time throughout the argument.
+
+\newpage
+\section{A free constant in one group}
+Let $\delta=\xi\dd_\xi$. For each oblique group $g$, the polynomial $P_g$ has two simple nonreal roots, shared with no other group. Indeed $P_g$ is a positive weighted sum of two squares of distinct real linear factors. A common zero for different weights would require $r=s=0$. Choose such a root $\alpha$. We want to approach $\xi=\alpha$ while retaining a free additive constant in part of $Q_1$.
+
+Let $K\subset\R((\xi))$ be generated over $\R(\xi)$ by all $\sqrt{P_j}$. It is a differential field. Products of distinct oblique radicals form a basis. Each new radical doubles the degree, since a square root in the preceding field would be an eigenvector for all earlier sign changes, hence a rational multiple of one earlier basis product. The order at the new simple root excludes this.
+
+Fix an oblique group $h$, possibly $g$. On any Laurent series $f$ with $f'\in K$ define $R_h(f)$ as the constant coefficient in the single-radical component of $\delta f$ belonging to $h$. Here primes mean $\xi$ derivatives. Each component is preserved by differentiation. Thus $R_h$ is real linear and vanishes on $K$.
+
+\paragraph{What this detects.}
+The degree-one equations in $\ep$ are
+\[
+ (1+\delta)W_1=-M(Q)_0 Q_0,\qquad
+ \delta Q_1=-W_1-F(V).
+\]
+The first has $W_1\in K$, componentwise. For example,
+\[
+ \int_0^\xi rP_h^{-3/2}\,d\xi
+   =\frac{s/\sqrt{P_h}-1}{(a-k)\lambda_h}.
+\]
+For $s$ exchange $a,k$ and $\lambda_h,1-\lambda_h$. The pure groups integrate rationally since one of the edge increments is zero. In the $x$ coordinate the single-radical part of $-W_1$ is
+\[
+ \frac{s}{\xi(a-k)\lambda_h\sqrt{P_h}}\,M_hX.
+\]
+Its constant coefficient is $M_hX$. Similarly the second coordinate gives $M_hY$. Consequently
+\[
+ R_h(Q_1)=(M_hX,M_hY,0).
+\]
+
+\newpage
+\section{Making the substitution legitimate}
+We need identities among \emph{all} higher coefficients to survive a change of the constant. We give the argument since analytically continuing the real trajectory to a singular configuration would require justification.
+
+\begin{lem}\label{sub}
+There is a simultaneous substitution in the coefficient equations, for all real $c$, with $\xi=\alpha+u^2$ and $u\downarrow0$. It sends coefficients to smooth complex-valued germs on $u>0$, respects sums, products and $\dd_\xi=(2u)^{-1}d/du$, is independent of $c$ on $K$, and changes the image of $Q_1$ by $cR_h(Q_1)$ from its value at $c=0$.
+\end{lem}
+
+For $K$, choose roots along the ray. At the singular factor use $u\sqrt{P'_g(\alpha)+O(u^2)}$. Other radicals have nonzero limits. Such choices give a field substitution by the basis just described, with values in meromorphic germs. Next take a differential subring $A$ of $\R((\xi))$ containing $K$, with a substitution already defined. We maintain that $A$ is \emph{differentially simple}, meaning that any nonzero ideal stable under differentiation contains $1$. This is true initially for the field $K$.
+
+\paragraph{Adding a missing primitive.}
+If $f\notin A$ but $f'\in A$, then $f$ is transcendental over $A$ and $A[f]$ remains differentially simple. Indeed take a polynomial $p$ with leading terms $aT^j+bT^{j-1}$ for $j>0$, differentiating by $T'=f'$. The polynomial
+\[
+ a\,p'-a'p
+\]
+has degree exactly $j-1$. Its coefficient there is $ab'-a'b+ja^2 f'$. If it were zero then $b/a+jf$ would be a real constant, giving $af\in A$. The nonzero ideal $\{d\in A:df\in A\}$ is stable under differentiation since $f'\in A$, so $f\in A$, a contradiction. The degree reduction rules out any polynomial relation by minimality. Applied to a nonzero member of a differential ideal it gives a nonzero element of $A$, proving simplicity. We can therefore send $f$ to any primitive of the substituted derivative, using ordinary integration on a short positive interval.
+
+\newpage
+\section{Choosing the constants and bounding growth}
+First adjoin the entries of $Q_1$ one by one. Whenever one is missing, take a primitive independent of $c$ plus $cR_h(f)$. The rule also holds for an entry already present. Indeed any primitive of an element of $K$ in the resulting polynomial ring is a real linear combination of the added primitives, plus an element of $K$. To check the last adjunction, write it as a polynomial in $T=f$. A positive degree forces the leading coefficient to be constant by differentiation. A degree $j>1$ would force the next coefficient to have derivative $-ja f'$, giving $f$ in the preceding ring. For $j=1$ subtract the constant multiple and continue.
+
+Now any further primitive can be adjoined with no new prescription. The coefficient equations require only such steps and multiplication by elements of $K$. For example $(j+\delta)f=B$ uses $(\xi^jf)'=\xi^{j-1}B$. Inverse distances use the identity $K_{ij}^2|\Delta Q|^2=1$ and the invertible leading coefficient in $K$. This proves Lemma~\ref{sub}. The formal proof works inside power series, clearing powers of $\xi$ when needed.
+
+\paragraph{Orders on the ray.}
+Fix $c$. For $n\ge1$, with constants allowed to depend on $n,c$,
+\[
+ W_n,w_n=O(u^{1-2n}),\qquad Q_n,z_n=O(1+u^{3-2n}).
+\]
+In particular $Q_1$ has a limit $J_c=J+c(M_hX,M_hY,0)$. To verify the bounds, for either pair $(A,B)=(Q,W),(z,w)$ put $b_0=0,1$ respectively. Then
+\begin{align*}
+ (n+b_0+\delta) B_n&=B_{n-1}'-(M(Q)A)_{n-1},\\
+ (n-1+b_0+\delta) A_n&=A_{n-1}'-B_n .
+\end{align*}
+At degree $j$ an inverse cubed distance is $O(u^{-3-2j})$. Indeed after $\ep=\eta u^2$ every coefficient of $|\Delta Q|^2$ of positive degree in $\eta$ is $O(u^2)$, the worst leading denominator. Thus the two right sides are successively $O(u^{-1-2n})$ and $O(u^{1-2n})$. Use the same equations to bound the preceding derivatives in this induction. Integrating with $d\xi=2u\,du$ gives the stated orders, since $\alpha\ne0$. For $A_1$ the integrand in $u$ is bounded.
+
+\newpage
+\section{Extracting all the moments}
+Use $\ep=\eta u^2$ and pass to the limit coefficient by coefficient in $\eta$, with the bilinear extension of the dot product. For $ij\in g$ put
+\[
+ \theta_{ij}(c)=\frac{\Delta Q_0(\alpha)\cdot\Delta J_c}{d^2}.
+\]
+Then the limits of $Q,W,z,w$ are $Q_0(\alpha),V,Y,0$. All coefficients of $Q-Q_0$ above the first are $o(u^2)$. In particular
+\[
+ \frac{\Delta Q\cdot\Delta Q}{d^2 u^2}
+ \longrightarrow P'_g(\alpha)+2\eta\theta_{ij}(c)
+ \qquad(ij\in g).
+\]
+This determines the corresponding limit of $u^5|\Delta Q|^{-5}$ with the branch chosen in Section~6. Every edge in $g$ uses the same branch after division by $d$. Other groups make zero contribution at that scale.
+
+Write $M=M(Q)$, and let $E$ denote its derivative in the direction $W$. Each weight of $E$ has the extra factor $-3(\Delta Q\cdot\Delta W)/|\Delta Q|^2$ relative to $M$. The scaled accelerations and jerks are
+\[
+ t^2 q''=MQ,\quad t^3q'''=MW+EQ,\qquad
+ t^3z''=Mz,\quad t^4z'''=Mw+Ez.
+\]
+In $u^5 t^3 C''$ the terms with two accelerations are $O(u^5\ep u^{-6})$ and vanish. Those with just one acceleration also vanish. The surviving jerk terms, suppressing the common scale and evaluating $r,s$ at $\alpha$, give
+\[
+ [ErX,Y,Y]+[X,EsY,Y]+[X,sY,EY]+[rX,Y,EY]
+   = r[X,Y,EY].
+\]
+The $u^5 E$ weights on $g$ have common nonzero numerator factor $-3T_g(\alpha)$, because $T_g=P_g-\xi P'_g/2$. Also $r(\alpha)\ne0$. Taking every coefficient in the binomial series of exponent $-5/2$ therefore gives
+\begin{equation}\label{mom}
+ M_{g,\theta(c)^j}Y\in\U_{\C}\qquad(j\ge0,\ c\in\R).
+\end{equation}
+Here the coefficient of $\eta^j$ is a common nonzero factor times $\theta(c)^j$ times the original edge weight. We used the determinant test on every four labels.
+
+\newpage
+\section{Which edges can now be separated?}
+On a fixed oblique group write $R=\Delta X,\ S=\Delta Y$ temporarily. Both are nonzero. Since $M_hY$ is proportional to $Y$, the change in $\theta_{ij}(c)$ per unit $c$ is
+\[
+ r(\alpha)\lambda_g\,\frac{\Delta(M_hX)}{R}
+      +\text{a constant depending on the groups}.
+\]
+Choose one real $c$ outside the finite set where two nonidentical affine functions of $c$ coincide. Polynomial interpolation on the finite list of complex values in~\eqref{mom} then gives the following rule.
+
+\begin{lem}\label{split}
+Within $g$ split the edges simultaneously by
+\[
+ \frac{\Delta(M_hX)}{\Delta X},\qquad
+ \theta_{ij}(0)=r(\alpha)\lambda_g\frac{\Delta J_x}{\Delta X}
+              +s(\alpha)(1-\lambda_g)\frac{\Delta J_y}{\Delta Y}.
+\]
+Using only the edges of any resulting class, its force on $Y$ belongs to $\U$. The same holds for real weights constant on each such class.
+\end{lem}
+Indeed the class indicators are polynomials over $\C$ in the chosen value. For a real column in $\U_{\C}$ simply take real parts. One may also combine any of the classes by addition.
+
+\paragraph{What is known about $J$?}
+The first-order equations in Section~5 show that the column $J_x-b_x$ obeys every homogeneous real linear relation obeyed simultaneously by all the columns $M_jX$. In fact such a linear functional kills the derivative of $(Q_1)_x$ and the value of $(Q_1)_x-b_x$ at zero. The resulting zero identity survives substitution and taking the limit. The same statement in $y$ gives $J_y-b_y\in\C Y$. These assertions hold for whichever substitution Lemma~\ref{sub} produces. In particular, no freedom to prescribe $J$ arbitrarily is assumed.
+
+We next describe the real geometry behind the result. The split of Lemma~\ref{split} will be used first with its first entry alone, and later with both entries.
+
+\newpage
+\section{From edge classes to a reflection}
+Call $Z$ a separating column if $Z\notin\U$ and for every oblique group $g$ each nonempty subclass
+\[
+ B=\{ij\in g:\Delta Z/\Delta X=\rho\}
+\]
+has $M_BY\in\R Y$. Write $M_B$ for the restriction of the edge operator to that subclass. We first give a finite argument, valid when $n\ge5$.
+
+\begin{lem}\label{match}
+A separating column gives an involution $\tau$ preserving $X,Z,\mu$ and reversing $Y$. There is a label at height $Y=0$. Moreover, if $T_{\tau i}=-T_i$ and for every such subclass
+\[
+ M_{B,\Delta T/\Delta X}Y\in\R Y ,
+\]
+then $T=0$.
+\end{lem}
+
+\paragraph{Choosing extreme slopes.}
+Each $M_BY$ is a strictly negative multiple of $Y$ by the quadratic form in Section~3. So every label at positive height has a neighbor at a lower height in that subclass, and every negative one a higher neighbor. This also applies to the whole vertical class $\Delta X=0$ if present.
+
+Choose an oblique edge maximizing $\sigma=|\Delta X/\Delta Y|$, breaking ties by maximizing $\rho=\Delta Z/\Delta X$. Call its subclass extreme. Put $K=Z-\rho X$. At least two values of $K$ occur. Every pair at distinct heights satisfies
+\[
+ |\Delta X|\le\sigma|\Delta Y|,\qquad
+ \Delta X=\sigma|\Delta Y|\ \Longrightarrow\ K_j\le K_i.
+\]
+An extreme edge has constant $K$. If it straddles another height, every point at that intermediate height has the very same $K$. Indeed the two bounds for the increments of $X$ add to equality, and the two ordered inequalities for $K$ then have equal outer terms.
+
+\paragraph{Suppose there is no zero height.}
+At each value of $K$, repeated extreme steps going up from negative height or down from positive height eventually cross zero. Two crossing edges at different values of $K$ must have identical lower heights and identical upper heights, by the intermediate-height property. Their increments in $X$ from bottom to top must have opposite signs. Otherwise both diagonally crossed increments also attain the same signed extremum by addition, forcing both orders between the two values of $K$.
+
+\newpage
+\section{Why the diagram has a zero height}
+Under that supposition, exactly two values of $K$ occur. Call them left and right. On each side fix one extreme crossing edge. We show that every left-to-right pair at distinct heights has the same increment in $X$.
+
+If any such pair is oblique, its subclass has slope $\rho'\ne\rho$. Every edge of that subclass crosses sides, and the increment from left to right is
+\[
+ \Delta X=(K_{\rm right}-K_{\rm left})/(\rho'-\rho).
+\]
+Every vertex has a neighbor in this subclass, so the set of right-hand $X$ values is the translate of the left-hand set by that increment. Comparing minima shows that the increment is independent of the subclass.
+
+The nonzero translation leaves some left-hand $X$ value absent from the right. If the vertical class also occurs, a point with this value must have a vertical neighbor at a different height on the left. Each right-hand point differs in height from at least one of the two and in $X$ from both. The preceding conclusion makes $X$ constant on the right, impossible for its crossing edge. This proves the assertion when an oblique pair crosses sides. Otherwise it holds with zero increment.
+
+Only the two crossing heights can occur on the left. A third height would require the same $X$ increment to both ends of the right crossing edge. At either of the two heights $X$ is determined by the right end at the other height. Since $(X,Y)$ distinguishes labels, this leaves just two points on the left. The same argument on the right gives $n=4$, a contradiction.
+
+\paragraph{Return to the zero-height case.}
+Call a value of $K$ active if some point there has nonzero height. On each active value, choose a point with smallest nonzero $|Y|$. An extreme step from it toward zero either reaches or crosses zero. In the latter case the intermediate-height argument makes every zero a neighbor in the extreme subclass. Thus an extreme edge reaches a zero on each active value.
+
+This zero must maximize or minimize $(X,K)$ in lexicographic order among the zeros. For instance, if $X$ increases from the nonzero endpoint, the extremum bounds all other zeros first by $X$ and then by $K$. Hence at most two values of $K$ are active.
+
+\newpage
+\section{The same argument works with signed weights}
+Give the points real weights $w_i$. A point is \emph{matched} if another point, possibly itself, has the same $X,Z,w$ and opposite $Y$. For each oblique subclass let
+\[
+ L_B(i)=\sum_{ij\in B}w_j\,\phi(\Delta X,\Delta Y),
+\]
+where $\phi$ is odd in its second argument and nonzero on oblique increments. Suppose zero-weight points are matched and $L_B(i)+L_B(i^*)=0$ at each matched pair. Matched contributors cancel in this sum. We show that all points are matched.
+
+For each active value $K_*$ choose a zero $a$ at another value such that every active value except possibly $K_a$ is $K_*$. With two active values choose a zero at the other one. With just one, use that $K$ is not constant. A point $i$ of nonzero height at $K_*$ with $X_i\ne X_a$ must be matched. The subclass of $ai$ has $\rho'\ne\rho$, so all neighbors of $a$ in it have $K=K_*$, hence the same $X,Z,|Y|$ as $i$. The sum at $a$ forces both signs to occur with the same weight. Thus all unmatched points at any fixed $K$ have identical $X,Z$.
+
+Choose an unmatched $i$ of largest $|Y_i|$. Its extreme neighbor $b$ differs in $X$ at the same $K$, so is matched. Choose $b$ or its mate to have $Y_bY_i\le0$. In the subclass of this pair, the sum at $b,b^*$ sees unmatched points only at the same $K,X,Z$ as $i$. Their heights must satisfy
+\[
+ |Y_b|+|Y_i|=|Y_b\pm Y_j|\le|Y_b|+|Y_j|\le|Y_b|+|Y_i|.
+\]
+Thus the only possibilities are $i$ and its reflection. The coefficient of $i$ is nonzero, doubled when $b=b^*$. Cancellation requires a match, a contradiction.
+
+First use $w_i=\mu_i$ and $\phi=\Delta Y/d^3$. The hypothesis holds since $M_BY$ is proportional to $Y$. This gives the unique geometric reflection $\tau$. Next use $w_i=\mu_i T_i$ and $\phi=\Delta Y/(d^3\Delta X)$. Now a point is matched exactly when $T_i=0$, by the first matching and oddness of $T$. At such points $L_B$ equals $M_{B,\Delta T/\Delta X}Y$. The argument gives $T=0$, proving Lemma~\ref{match}.
+
+\newpage
+\section{When a force column is nonaffine}
+First suppose $Z=M_hX\notin\U$ for some oblique $h$. It is centered and orthogonal to $Y$ since $M_hY\in\R Y$. Write
+\[
+ p=\ip{X}{Z}/\norm{X}^2,\qquad \norm X^2=\ip XX .
+\]
+On each subclass $B$ of Section~10, Lemma~\ref{split} gives $M_BY=bX+cY$. On every edge of $B$ we have $\Delta Z=\rho\Delta X$. Therefore
+\[
+ 0=\ip{Z-\rho X}{M_B Y}=b(p-\rho)\norm X^2 .
+\]
+Only $\rho=p$ could contribute an $X$ component. Summing the subclasses of a fixed $g$ gives $M_gY\in\R Y$, so it too contributes zero. Thus $Z$ separates and we have the reflection $\tau$. The same calculation works with any symmetric weights for which the weighted column is affine, provided $\rho\ne p$.
+
+\paragraph{Detecting offset errors.}
+Write $A^\tau_i=A_{\tau i}$ and put
+\[
+ T=b_x-b_x^\tau,\qquad U=b_y+b_y^\tau.
+\]
+Since $b_y$ is centered and affine, $U$ is proportional to $X$. Every $M_j$ commutes with the permutation, and $X,Y$ are respectively even and odd. Section~9 therefore gives
+\[
+ J_x-J_x^\tau=T,\qquad J_y+J_y^\tau=U .
+\]
+On $B$ subtract the reflected value of $\theta(0)$ from its original value. The difference is
+\[
+ r(\alpha)\lambda_g\,\frac{\Delta T}{\Delta X}
+   +s(\alpha)(1-\lambda_g)\,\frac{\Delta U}{\Delta Y}.
+\]
+The weighted column on $Y$ for this difference is affine by Lemma~\ref{split} and reflection invariance of the subclass and $\U$. Since $B$ is preserved, the column with reflected weights is the negative of the reflected column. The two complex multipliers are real-linearly independent since $a\ne k$ and $\alpha$ is nonreal. Therefore both real weights separately give affine columns.
+
+\newpage
+\section{A force difference fixes the offsets}
+In the particular group $h$ some nonempty subclass has $\rho\ne p$. Otherwise $M_h(Z-pX)=0$, so
+\[
+ 0=\ip{Z-pX}{M_hX}=\norm{Z-pX}^2 ,
+\]
+which would make $Z$ affine. Fix such a subclass. Section~13 shows that the columns for both real weights have zero inner product with $X$ there. Pairing the edges gives
+\[
+ 0=\ip{X}{M_{B,\Delta T/\Delta X}Y}=\ip{T}{M_B Y},
+ \qquad 0=\ip{X}{M_{B,\Delta U/\Delta Y}Y}=\ip{X}{M_B U}.
+\]
+As $M_B Y$ is a strictly negative multiple of $Y$, the first equality gives $T\perp Y$. Since $U$ is proportional to $X$ and $\ip{X}{M_BX}<0$, the second gives $U=0$.
+
+For any oblique $g$ the sum of the first inner products over all its subclasses is $\ip{T}{M_g Y}=0$. All terms except possibly the one at $\rho=p$ already vanish. Hence every weighted column $M_{B,\Delta T/\Delta X}Y$ is proportional to $Y$. Lemma~\ref{match} now gives $T=0$.
+
+\paragraph{Returning to the trajectory.}
+The half-turn about the $x$ axis therefore intertwines the limiting velocities and the offsets with the permutation $\tau$. This includes the normal coordinate because $b\cdot\nu=Y$. By uniqueness from infinity the same half-turn and permutation preserve the entire motion. This contradicts the supposition in Section~3.
+
+\paragraph{What remains.}
+Henceforth $M_gX\in\U$ for all oblique groups. Such a column is orthogonal to $Y$, so it is proportional to $X$. A vertical group kills $X$, and subtracting the oblique groups from the total gives the same conclusion for a horizontal group. We have arrived at
+\[
+ M_gX\in\R X,\qquad M_gY\in\R Y \qquad\text{for all }g .
+\]
+It remains to find a separating column without a nonaffine force.
+
+\newpage
+\section{When every force column is affine}
+For each group introduce the operator
+\[
+ N_g=M_{g,\Delta X\Delta Y/d^2}.
+\]
+We have $N_gX=\lambda_g M_gY$ and $N_gY=(1-\lambda_g)M_gX$. In particular both $M_g$ and $N_g$ preserve $\U$. Decompose
+\[
+ b_x=\rho X+\beta Y+Z,\qquad b_y=\gamma X+\omega Y,
+ \qquad Z\perp\U .
+\]
+
+\paragraph{Why $Z\ne0$.}
+Every configuration close to $V$ with all three columns in $\U$ has acceleration columns in $\U$. Indeed its squared distances divided by $d^2$ are, within a fixed group, functions of the sign of $\Delta X\Delta Y$ alone. Thus the new force matrix on that group is a linear combination of $M_g,N_g$, since the signed factor has constant magnitude. If $Z=0$, all components orthogonal to $\U$ of $q$ and $q'$ tend to zero. Their accelerations are bounded by $Ct^{-3}$ times the size of those components of $q$, by comparison with the projected configuration. The two-integral estimate of Section~2 forces the components to vanish on a late ray. This is an affine motion there. The affine theorem of~[3] (\code{Chords.local\_iff}) gives central inversion symmetry on $I$, contrary to assumption.
+
+\paragraph{A cancellation.}
+For each oblique $g$, the weighted column $M_{g,\theta(0)}Y$ is affine by Lemma~\ref{split}. Section~9 gives $J_x-b_x\in\C X$ and $J_y-b_y\in\C Y$. Hence, apart from a constant on the group,
+\[
+ \theta(0)=r(\alpha)\lambda_g
+ \left(\beta\frac{\Delta Y}{\Delta X}+\frac{\Delta Z}{\Delta X}\right)
+   +s(\alpha)(1-\lambda_g)\gamma\frac{\Delta X}{\Delta Y}.
+\]
+The two terms involving $\beta,\gamma$ give affine columns since the first gives a multiple of $N_gY$ and the last a multiple of $M_gX$. The $Z$ term gives $r(\alpha)N_g Z$. But $N_g$ is self-adjoint and preserves $\U$. Thus
+\begin{equation}\label{kill}
+ N_gZ=0\qquad\text{for every group},
+\end{equation}
+including the two pure directions where it is automatic.
+
+\newpage
+\section{Two offset coefficients to remove}
+Write $A=Q_x,\ B=Q_y,\ C=z$. All three are series in $\ep$ with coefficients in $\R[[\xi]]$. Put $T=Z+\beta Y$. Section~5 and the normal equation show, for suitable scalar series $f,l,c$,
+\[
+ \begin{array}{c|ccc}
+  & A&B&C\\ \hline
+ \ep^0&rX&sY&Y\\
+ \ep^1&fX+T&\gamma X+lY&cY .
+ \end{array}
+\]
+For example $(1+\delta)(2+\delta) C_1=M(Q)_0Y$. Write $M_j$ in this section as $[M]_j$ when we mean the $\ep^j$ coefficient of $M(Q)$, to distinguish it from a group.
+
+Put $R=\Delta X,\ S=\Delta Y,\ w_g=P_g^{-1/2}$. The linear perturbation of the squared distance divided by two is
+\[
+ U=rR(fR+\Delta T)+sS(\gamma R+lS).
+\]
+Thus $[M]_1$ uses weights $-3U w_g^5/d^5$ in place of $d^{-3}$ on group $g$. The terms in $R^2,S^2,RS$ act on $Y$ by multiples of $M_gY,N_gY$. The remaining term gives a multiple of $N_gZ$, zero by~\eqref{kill}. Hence $[M]_1Y$ is affine. Because $[M]_0$ preserves $\U$, the equations in Section~7 now give
+\[
+ B_2,C_2\in\U[[\xi]].
+\]
+
+Project the three columns onto $X,Y,Z$, using subscripts in parentheses for scalar projections, for example $A_{(X)}=\ip X A/\norm X^2$. The projected determinant vanishes, since these projections kill constants and coplanarity holds for the actual columns. At degree two only the product of the first-degree $Z$ component of $A$ and the first-degree $X$ component of $B$ with the initial $Y$ component of $C$ survives. It gives $\gamma=0$.
+
+At degree three put $R_2=(B_2)_{(X)},\ A_2^*=(C_2)_{(X)}$ and $R_3=(B_3)_{(Z)},\ A_3^*=(C_3)_{(Z)}$. Expansion along the $Z$ row gives
+\begin{equation}\label{third}
+ r(R_3-sA_3^*)=R_2-sA_2^* .
+\end{equation}
+
+\newpage
+\section{How the force enters the plane equation}
+Define $G_1=([M]_1Y)_{(X)}, H_1=([M]_2Y)_{(Z)}$ and $D_i=i+\delta$. The equations become
+\begin{align*}
+ D_1D_2R_2&=sG_1,& D_2D_3 A_2^*&=G_1,\\
+ D_2D_3R_3&=sH_1,& D_3D_4 A_3^*&=H_1.
+\end{align*}
+Indeed in the first line every preceding $B,C$ and velocity term has zero $X$ projection since $\gamma=0$. In the second line all preceding terms have zero $Z$ projection. In particular $[M]_0 B_2$ and $[M]_1 B_1$ are affine, and likewise for $C$. Thus the derivatives of the preceding coefficients in Section~7 drop out after projection.
+
+Writing $R^*=R_2-s A_2^*,\ T^*=R_3-s A_3^*$ and using $D_i(\xi f)=\xi D_{i+1}f$ gives
+\[
+ D_1D_2D_3 R^*=2G_1,\qquad D_2D_3D_4 T^*=2H_1 .
+\]
+For the first identity, $D_3(s G_1)-D_1G_1+k\xi D_4 G_1=2G_1$. The second shifts the indices by one. Apply the four commuting operators to $r T^*=R^*$ in~\eqref{third}. It follows that
+\begin{equation}\label{pole-eq}
+ D_4G_1=D_1 H_1-a\xi D_5 H_1.
+\end{equation}
+
+\paragraph{The first entry.}
+Pair the weights from Section~16 with $X,Y$. Pure diagonal terms drop out as $M_gY\perp X$ and the $Z$ term vanishes by~\eqref{kill}. This gives
+\[
+ G_1=\beta\,r\sum_g p_g w_g^5,\qquad
+ p_g=\frac{3}{\norm X^2}\sum_{ij\in g,\ i<j}\mu_i\mu_j
+               \frac{R^2 S^2}{d^5}.
+\]
+In particular $p_g>0$ for each oblique group. We will use no sign assumption for the corresponding second entry.
+
+\newpage
+\section{The second entry}
+Let $L$ denote the $\ep^2$ coefficient of the squared distance and keep $U$ from Section~16 with $\gamma=0$. Pairing once more, the contribution to $H_1$ of group $g$ is
+\[
+ \frac{3}{2\norm Z^2}\sum_{ij\in g,\ i<j}
+ \mu_i\mu_j\,\Delta Z\, S
+ \left(\frac{L w_g^5}{d^5}-5\frac{U^2 w_g^7}{d^7}\right).
+\]
+The following two expressions are exact, with $A_2,B_2$ the actual second columns and $c_g=r f\lambda_g+s l(1-\lambda_g)$,
+\begin{align*}
+ U&=d^2 c_g+rR\,\Delta T,\\
+ L&=(fR+\Delta T)^2+l^2S^2+S^2/|\nu|^2
+               +2rR\,\Delta A_2+2sS\,\Delta B_2 .
+\end{align*}
+The normal contribution uses $Q\cdot\nu=\ep C$. There are three cancellations.
+\begin{enumerate}
+\item Any multiple of $d^2$ common to the group in $L$ or $U^2/d^2$ drops out by $\ip{Z}{M_gY}=0$.
+\item Every term of the form $R\Delta H$ there vanishes by $\ip{N_g Z}{H}=0$. This works even for the unknown $A_2$.
+\item The term $S\Delta B_2$ vanishes because $S^2/d^2=1-\lambda_g$ and $M_gB_2$ is affine.
+\end{enumerate}
+Only $(\Delta T)^2$ in $L$ and $r^2\lambda_g(\Delta T)^2$ in $U^2/d^2$ survive. Thus
+\[
+ H_1=\sum_g h_g(w_g^5-5\lambda_g r^2 w_g^7),\qquad
+ h_g=\frac{3}{2\norm Z^2}\sum_{ij\in g,\ i<j}
+  \mu_i\mu_j\,\frac{\Delta Z\,S(\Delta T)^2}{d^5}.
+\]
+The seventh power in this formula is what detects the remaining offset. The calculation does not require a classification of the diagrams for which all group forces are affine.
+
+\newpage
+\section{The remaining offset and the conclusion}
+Each oblique radical can be separated in~\eqref{pole-eq} by changing the sign of just its square root. Fix one such $g$ and put $P=P_g,\ w=P^{-1/2},\ Q^*=\delta P/2$. Its equation is
+\[
+ \beta p_g D_4(rw^5)
+   =(r\delta+1-5a\xi)\,h_g(w^5-5\lambda_g r^2 w^7).
+\]
+Since $\delta w=-Q^*w^3$, multiplication by $P^{9/2}$ makes this a polynomial identity. At a nonreal root of $P$ the only surviving term is $35h_g\lambda_g r^3 Q^*$. Simplicity and $r\ne0$ at the root give $h_g=0$. Evaluation at zero now gives $4\beta p_g=0$, hence $\beta=0$.
+
+Return to the markers in Section~15. With $\beta=\gamma=0$ the equality of two markers within $g$ implies equality of $\Delta Z/\Delta X$. Lemma~\ref{split} gives $M_BY\in\U$ for each subclass determined by this quotient. As $Z\perp\U$,
+\[
+ 0=\ip{Z-\rho'X}{M_B Y}=-\rho'\ip{X}{M_B Y}
+\]
+for a subclass of slope $\rho'$. The term of zero slope also has zero inner product with $X$ by summing over subclasses. Thus $Z$ separates.
+
+Lemma~\ref{match} gives a mass-preserving $\tau$ fixing $X,Z$ and reversing $Y$. It is nontrivial since $Y$ is not the zero column. The offset satisfies
+\[
+ b_x=\rho X+Z,\qquad b_y=\omega Y,\qquad b\cdot\nu=Y.
+\]
+The same half-turn that matches $V$ now matches $b$. Section~2 proves the symmetry throughout $I$ and supplies the last contradiction.
+
+\paragraph{Existence for a repeated mass.}
+The converse in the last sentence of Theorem~\ref{main} is the existence construction of~[3] (\code{Oar.mass\_test}). Its examples have a four-label test that excludes centrality. The necessity follows at once by choosing a moved label of $\tau$. In particular the theorem is nonvacuous for each finite $n>3$. \hfill$\square$
+
+\newpage
+\section{Seeing the plane turn}
+Here are the examples explicitly. Take two bodies of the same mass with opposite limiting velocities $(0,\pm1,0)$ and respective offsets $(0,0,\pm1)$. Place one velocity at zero and the rest at distinct positive points of the first axis. Use zero offsets for all these other bodies. This is an inertial frame, before subtracting the center of mass.
+
+No central configuration of velocities is possible. At either off-axis velocity the first component of $F$ is strictly smaller than at zero. Indeed the contribution from any velocity $(x,0,0)$ with $x>0$, divided by the corresponding $\mu_i$, is $x/(x^2+1)^{3/2}$ instead of $1/x^2$. The other terms vanish. But zero is the midpoint of the two off-axis velocities, a relation a central force diagram would preserve.
+
+\paragraph{Realizing these velocities and offsets.}
+For clarity, the construction in~[3] works for arbitrary distinct velocities and arbitrary offsets. Set $s=t^{-1/2},\ A=F(V)$. On the unit ball of continuous functions on $[0,d]$, define
+\begin{align*}
+ U_h(s)&=V+s^2(b+2A\log s)+\int_0^s 2r h(r)\,dr,\\
+ (\mathcal T h)(s)&=\int_0^s\frac{2}{r}\bigl(F(U_h(r))-A\bigr)\,dr .
+\end{align*}
+The integrand extends continuously to zero. For small $d$ the map sends the ball into itself since $U_h(s)-V=O(s^2(1+|\log s|))$ uniformly. With a common local Lipschitz bound $K$ on $F$, the contraction factor is at most $Kd^2$. For its fixed point write $U=U_h$ and $B=b+(1+2\log s)A+h$. Then $U'=2sB,\ B'=2F(U)/s$. Hence $q=tU$ has $\dot q=U-s^2B,\ \ddot q=s^4F(U)=F(q)$ and the stated data at infinity.
+
+\paragraph{Geometry.}
+The half-turn about the first axis preserves the data while exchanging only the equal pair. By uniqueness it preserves the solution. All fixed labels lie on the axis, and the two exchanged points lie on opposite sides of it in one plane. A fixed normal would have to annihilate all velocity differences and then all offset differences. Together these span three dimensions. No single plane contains this motion.
+
+\newpage
+\section{Scope and verification}
+\fontsize{11}{13.45}\selectfont
+\code{Bank.moving\_plane} in \code{Bank/Answer.lean} states the conclusion from the two derivative conditions in physical time. For translations and velocity boosts it uses relative positions and velocities. For a mass-preserving permutation, taking mass averages gives exactly the formulation in Theorem~\ref{main}. \code{Bank.mass\_test} gives the equivalence for repeated masses. The logical dependencies can be read as follows.
+\begin{itemize}
+\item \code{Bank.four} transfers \code{Keel.moving\_plane} to any set of four labels. For more labels \code{Bank.above} uses \code{Sill.failure} to reduce to the affine group-force case.
+\item \code{Reef.route}, \code{Inlet.moments} and \code{Shoal.layered} prove the substitution, all moment identities and their use for the edge split. The formal proof builds a relation to families of germs with a real parameter. Its identities include the zero relation, so a formal equality always remains an equality after substitution.
+\item \code{Sill.reflect}, \code{Sill.clean} and \code{Sill.symmetry} use the finite argument and the offset comparison. The implementation shears $Z$ by adding a generic multiple of $X$ to ensure the projected coordinates needed for a general finite lemma are distinct. This only translates the subclass slopes.
+\item \code{Bank.cancel} proves~\eqref{kill} via the earlier first variation. \code{Bank.pressure}, \code{Bank.responds} and \code{Pier.limit} give~\eqref{pole-eq}, its second entry and the pole contradiction. \code{Bank.alignment} and \code{Bank.pattern} finish the argument.
+\end{itemize}
+To reproduce the check, open the \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner}{proof package}~[3]. With Lean 4.36.0, run \code{lake exe cache get} and then \code{lake env bash verify.sh}. The script checks the source hashes, compiles the proof and replays its dependencies. No numerical trajectory samples enter the proof.
+
+\begingroup\fontsize{10}{12}\selectfont
+\begin{enumerate}
+\item A. Albouy, H. E. Cabral and A. A. Santos, \emph{Some Problems on the Classical N-Body Problem}, \href{https://arxiv.org/pdf/1305.3191#page=3}{Problem 2, p.~3} (2013). This is the formulation attributed to Wintner.
+\item N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \emph{Chazy-Type Asymptotics and Hyperbolic Scattering for the $n$-Body Problem}, \href{https://arxiv.org/pdf/1910.05871#page=12}{Theorem 4.1} (2020 version). The classical expansion has a stronger convergence statement than we need.
+\item \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner}{\emph{Symmetry in a turning plane}, Lean sources}. For four bodies see \code{Keel/Newton.lean}. The reduction is in \code{Wake/Answer.lean}, the affine case in \code{Chords/History.lean} and existence in \code{Oar/Answer.lean}.
+\end{enumerate}
+
+\paragraph{Attribution.}
+Ryan Duff directed the investigation. OpenAI Codex developed the argument, prepared the manuscript and wrote and tested the Lean proofs. This draft has not had human peer review. No claim of priority is made.
+\endgroup
+\end{document}
