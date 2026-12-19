@@ -1,0 +1,447 @@
+\def\fulltitle{Invariant hypersurfaces for three Newtonian bodies}
+\def\shorttitle{Three-body motion\enspace/\enspace Invariant hypersurfaces}
+\input{style}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\ringA}{\mathcal A}
+\newcommand{\gen}{\mathcal C}
+\newcommand{\vv}{\mathcal W}
+\newcommand{\mvec}{\boldsymbol}
+\newcommand{\topform}{\operatorname{in}}
+\newcommand{\Li}{\operatorname{Lie}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\begin{document}
+\opening{Invariant hypersurfaces for\\three Newtonian bodies}
+
+Which conditions on the starting positions and velocities of three
+gravitating bodies will remain true as the bodies move?
+
+Energy gives one example. If it starts at a prescribed value, it keeps
+that value. A different kind of example seems possible. A quantity
+might stay zero whenever it starts at zero, yet vary along other
+motions. Could that give a new invariant surface?
+
+\result{Answer for one independent condition}{For any three positive
+masses, every invariant irreducible algebraic hypersurface in the
+center-of-mass frame is a component of an equation in total energy
+and the three components of angular momentum. Conversely, each such
+component is invariant in the algebraic sense.}
+
+\lead{What counts as one condition?}
+Consider an entire set of possible starting states. Take all the
+algebraic equations satisfied by that set. The result applies when
+these form a prime ideal of height one. A single written equation can
+impose several constraints. For example, $a^2+b^2=0$ forces both real
+numbers to vanish. \go{scope}{Page 2} spells out the condition for
+ordinary trajectories.
+
+\lead{Why the distinction matters.}
+A theorem about conserved quantities alone does not classify surfaces
+that trap a motion. We first turn a preserved surface into a factor of
+a conserved quantity. A separate argument then detects that factor
+using energy and angular momentum.
+
+\lead{Scope.}
+Albouy, Cabral and Santos ask about invariant algebraic
+sets of every dimension in Problem~3~\lit{1}. Our result covers
+hypersurfaces in the full centered space. Once energy and angular
+momentum are fixed, one extra constraint is a separate question.
+The companion classification treats that case. Determining the
+general orbit remains a different problem.
+
+\readnote{Research draft for specialist review. The statements for both
+algebraic ideals and real trajectories have formal proofs in Lean.
+\go{review}{Page 9} gives the verification details and provenance.}
+
+\turn{scope}{The two precise statements}
+Let $m_1,m_2,m_3,G>0$. Use labelled bodies in $\R^3$ and impose
+$\sum m_i r_i=\sum m_i\dot r_i=0$. Rotations remain distinct.
+Set $x=r_2-r_1$, $y=r_3-r_2$, $u=\dot x$, $w=\dot y$. Write $Q=(x,y)$,
+$V=(u,w)$. The three columns $e$ are $(1,0)^\up,(0,1)^\up,(1,1)^\up$.
+Write $x_e=Qe$, $v_e=Ve$ and $x_e^2=x_e\cdot x_e$.
+
+\lead{Phase ring.}
+With one length $\rho_e$ per pair, take
+\[
+ B=\R[Q,(\rho_e^{\pm1})_e]\big/(\rho_e^2-x_e^2)_e,\qquad
+ \ringA=B[V].
+\]
+Each $x_e^2$ is a rank-three irreducible quadratic in the position
+variables. They are pairwise nonassociate. Unique factorization makes
+their square classes independent over $\R(Q)$. Thus the eight
+square-free products of the roots are linearly independent there.
+This gives a domain, since before inverting the roots the same products
+span freely by the monic equations. Set $K=\Frac B$. The positive
+lengths at real, collision-free positions give a faithful evaluation
+of this algebra, as explained on \go{proofstart}{page 3}.
+
+\lead{Terminology.}
+A prime ideal collects the equations of an irreducible algebraic set.
+If a product belongs to it, one factor must belong to it. A prime
+minimal over $(P)$ describes one irreducible component of $P=0$,
+which can have several components. These are algebraic components,
+irrespective of how the real points connect.
+
+Let $D$ be Newtonian differentiation. Write $H$ for total energy,
+$L$ for intrinsic angular momentum, and $\gen=\R[H,L_1,L_2,L_3]$.
+
+\result{Algebraic theorem}{For every nonzero prime $\pp$ of $\ringA$
+minimal among nonzero primes, $D\pp\subseteq\pp$ if and only if $\pp$
+is minimal over $(P)$ for some $0\ne P\in\gen$.}
+
+\lead{Physical theorem.}
+Let $S$ be any set of regular centered states with positive lengths.
+Let $I(S)$ consist of \emph{all} elements of $\ringA$ vanishing on $S$.
+Suppose $I(S)$ is a prime of height one. If membership in $S$ persists
+in both time directions along every solution on each connected open
+collision-free interval, then $I(S)$ is minimal over such a $(P)$.
+The equation $P=0$ fails at some other regular centered state.
+
+The converse holds if $S$ contains exactly the regular physical zeros
+of $I(S)$. This proviso matters. Removing a point from a surface can
+leave its equations unchanged while a trajectory passes through the
+missing point. No smoothness of the surface is assumed.
+
+\turn{proofstart}{Newton's law and real trajectories}
+The relative coordinates recover the three positions by
+\[
+ r_1=-\frac{(m_2+m_3)x+m_3 y}{m_1+m_2+m_3},\qquad
+ r_2=r_1+x,\qquad r_3=r_2+y.
+\]
+Use the same formulas for velocities. Put
+\[
+ M=\begin{pmatrix}m_1^{-1}+m_2^{-1}&-m_2^{-1}\\
+ -m_2^{-1}&m_2^{-1}+m_3^{-1}\end{pmatrix},
+ \qquad (p_1,p_2)=VM^{-1}.
+\]
+Here $p_1=-m_1\dot r_1$ and $p_2=m_3\dot r_3$. Substitution into
+the Cartesian kinetic energy, total energy and angular momentum gives,
+with $\kappa_e=Gm_i m_j$ for pair $ij$,
+\[
+ T=\tfrac12(u\cdot p_1+w\cdot p_2),\quad H=T-\sum_e\kappa_e/\rho_e,
+ \quad L=x\times p_1+y\times p_2.
+\]
+For a spatial vector $a$, write $P_e(a)$ and $V_e(a)$ for changes
+$a(Me)^\up$ in $Q$ and $V$, respectively, with the other matrix fixed.
+Extend position changes to the roots by differentiating their squares.
+Subtracting the individual Newton accelerations gives
+\[
+ D=D_0-\sum_e \kappa_e\rho_e^{-3} V_e(x_e),\qquad
+ D_0 Q=V,\quad D_0 V=0,\quad D_0\rho_e=x_e\cdot v_e/\rho_e.
+\]
+Thus $D$ maps $\ringA$ to itself and $DH=DL=0$. Indeed
+$V_e(x_e)T=x_e\cdot v_e$ cancels the corresponding potential term,
+and $V_e(x_e)L=x_e\times x_e=0$.
+
+\lead{Faithfulness.}
+Use any small open ball of collision-free positions. Cartesian
+polynomials inject into the ring of analytic germs there. The
+independent square classes on \go{scope}{page 2} allow each successive
+quadratic extension to embed in the fraction field of germs using
+the positive root. Thus $-1$ is not a square in $K$, and an identity
+at every physical point is an identity in $\ringA$. Lean obtains
+the same conclusion with a generic real evaluation by ultrafilter.
+
+\lead{Passage between ideals and solutions.}
+The field is smooth away from collisions. Local existence and the
+chain rule imply $DI(S)\subseteq I(S)$ for every preserved $S$.
+Conversely, choose finitely many generators $f$ of a stable ideal.
+Along a motion they obey $\dot f=A(t)f$ with continuous coefficients.
+Uniqueness propagates their common zero throughout the interval.
+This proves the physical statement from the algebraic one.
+
+\turn{localize}{From a preserved surface to a conserved quantity}
+Let $\pp$ be a stable height-one prime. It contains no nonzero element
+of $B$. Otherwise $(\pp\cap B)[V]$ would be a nonzero prime inside
+$\pp$, hence all of $\pp$ by minimality. Multiplying a
+nonzero coefficient by all its sign conjugates and clearing position
+denominators gives a nonzero Cartesian polynomial in $\pp$. Choose one
+of least degree. Its free derivative is in $\pp$, so all six position
+partials are in $\pp\cap B$. They must vanish, which would put a
+nonzero constant in $\pp$.
+
+\lead{One equation over the position field.}
+Localize at $B\setminus\{0\}$. In the factorial ring $K[V]$, the
+extended prime has height one and is generated by an irreducible $f$.
+Its contraction is $\pp$. Since $D$ raises velocity degree by at most one,
+\[
+ Df=(a+b)f,\qquad D_0 g=ag,\qquad g=\topform f,
+\]
+where $a$ is homogeneous linear in $V$, $b\in K$, and $\topform$ means
+the highest velocity degree part. Either cofactor may vanish.
+
+\lead{Removing the linear term.}
+On \go{sign}{pages 5--6} we show that dividing $g$ by a nonzero coefficient
+puts all its coefficients in $\R(Q)$. Clear denominators and common position
+factors to write $p=cg\in\R[Q,V]$, primitive in the velocities, with
+$c\in K^\times$. Then $p$ divides $D_0p$ in $K[V]$. Average the quotient over
+all eight sign changes. Since these fix $p,D_0p$, this gives divisibility
+in $\R(Q)[V]$. Gauss' lemma and primitivity then give divisibility
+in $\R[Q,V]$. The free derivative
+lowers position degree. Hence $D_0p=0$, so $D_0c=-ac$.
+
+\lead{Time reversal.}
+Now $F=cf$ satisfies $DF=bF$. Reversing $V$ changes the sign of
+the derivative, since the acceleration is independent of velocity.
+Consequently
+\[
+ J=F(Q,V)F(Q,-V)\ne0,\qquad DJ=0,\qquad f\mid J.
+\]
+Here $J$ can have position denominators. This is the point where
+a preserved zero becomes a factor of a first integral. Compare the
+time-reversal construction for polynomial Hamiltonians in \lit{3}.
+
+We still have to show that $f$ divides some nonzero element of
+$\gen$. The argument on \go{obstruction}{pages 6--8} does this
+directly, without assuming a classification of first integrals.
+
+\turn{sign}{Why changing a distance sign cannot move a factor}
+Take a prime factor $p$ of $g$. The product rule applied at its exact
+multiplicity gives $p\mid D_0p$ in characteristic zero. Suppose one of
+the eight sign choices $\sigma$ moves $(p)$. In the algebraic closure
+of $\Frac(K[V]/(p))$, the value of $p$ vanishes and that of $\sigma p$
+does not. Use the same letters for coordinates there.
+
+\lead{Each free squared length has two simple finite zeros.}
+For each pair, neither $v_e^2$ nor
+$\Delta_e=x_e^2v_e^2-(x_e\cdot v_e)^2$ can lie in $(p)$. Both are
+sign-fixed quadratics. Divisibility by $p$ would force divisibility by
+the distinct factor $\sigma p$, hence a split into linear forms.
+Restrict $v_e$ to the span of $\rho_e A$ and $x_e\times A$, with
+$A\perp x_e$, $A^2\ne0$. Each quadratic becomes a nonzero multiple
+of $s^2+t^2$, impossible over $K$. Such an $A$ exists since the three
+squared lengths of $x_e\times e_i$ sum to $2x_e^2$. Thus
+$(x_e+t v_e)^2$ has degree two with discriminant $-4\Delta_e\ne0$.
+
+\lead{A square requires two shared zeros.}
+Let $k$ be the subfield generated by $Q,V$ over $\R$ at this generic
+point. The descended $D_0$ preserves $k$. If a nonempty product of
+squared lengths were a square in $k$, substituting $Q+tV$ would give
+a rational square in $t$. Indeed the Taylor map of $D_0$ sends
+$Q\mapsto Q+tV$ and fixes $V$. Each zero of a selected length must
+therefore be shared with another selected length.
+
+\lead{The two meetings contradict tangency.}
+Take one selected pair as $x,u$ and another as $y,w$, relabelling as
+needed. The other edges are $y+bx$ up to sign. At the two distinct
+nonzero roots $t,s$ of $(x+tu)^2$, the shared zeros give vectors of
+square zero
+\[
+ N_t=w+bu+(y+bx)/t,\qquad N_s=w+cu+(y+cx)/s
+\]
+with possibly equal constants $b,c$. Write $h=\partial_w p$. Vary $w$ by
+any $d\perp h$ at fixed $Q,u$. This defines a derivation at the generic
+point since it kills $p$, and extends to the algebraic closure. Both
+roots stay fixed and both vectors vary by $d$. Thus both lie in the
+span of $h$. Their difference $E$ has zero variation. Differentiating
+$E\times N_t=0$ gives $E\times d=0$ for a plane of $d$, so $E=0$.
+
+If $h=0$, $N_t=0$ would have arbitrary variation. Thus $h\ne0$.
+Equal slopes force $t=s$. Otherwise $u$ lies in the span of $x,y$.
+Since $h\ne0$, any variation of $u$ admits a compensating
+variation of $w$ killing $dp$. Differentiating $(x\times y)\cdot u=0$ forces
+$x\times y=0$, impossible over the position field.
+
+\turn{obstruction}{How Newton's force constrains the leading term}
+The contradiction on \go{sign}{page 5} shows that the three squared
+lengths still have independent square classes in $k$. Every sign
+change therefore acts over $k$ on the field they generate with their
+roots. It cannot turn $p=0$ into $\sigma p\ne0$. Each prime factor of
+$g$ is thus fixed up to a unit. Dividing $g$ by any one of its nonzero
+coefficients removes that unit, leaving coefficients in $\R(Q)$.
+
+\lead{Use any nonzero integral $J\in K[V]$.}
+Its top part is killed by $D_0$. As on \go{localize}{page 4}, rescale
+it by $c\in K^\times$ to get a polynomial $U=c\,\topform J$ in $Q,V$
+with $D_0 U=0$. Thus $D_0c=0$. Independence of the velocities makes
+all six position partials of $c$ zero. Every derivation over $\R$ kills
+$c$, since the lengths are separable algebraic over the positions.
+
+Write a prime for $D_0$. Two degrees below the top free equation for
+$cJ$ we have, with missing terms taken as zero,
+\[
+ B_0'=\sum_e\kappa_e\rho_e^{-3}W_e,\qquad W_e=V_e(x_e)U .
+\]
+Fix $e$ and put $q=x_e^2,\ \alpha=x_e\cdot v_e,\ \beta=v_e^2$ and
+$\Delta=q\beta-\alpha^2$. Subtract the equation with $\rho_e$ negated.
+Multiply the difference of the two $B_0$'s by $\rho_e/(2\kappa_e)$ and
+average over all signs. The result $p\in\R(Q)[V]$ satisfies
+\[
+ q p'-\alpha p=W_e .
+\]
+Commuting free motion with the variations gives, for $S_e=P_e(v_e)$,
+\[
+ W_e'=V_e(v_e)U-P_e(x_e)U,\quad W_e''=-2S_eU,\quad W_e'''=0.
+\]
+On the free line $Q+tV$, $(p/\sqrt q)'=W_e/q^{3/2}$. The derivative
+of a Laurent series at infinity has zero $t^{-1}$ coefficient.
+Choose either square root of $\beta$ in an algebraic extension.
+Since $q=\beta t^2+O(t)$ and $W_e$ is at most quadratic, the
+$t^{-1}$ coefficient on the right is $W_e''/(2\beta^{3/2})$.
+Thus $W_e''=0$.
+
+Twice differentiating the equation for $p$ gives $qp'''+3\alpha p''=0$.
+Thus $q^3(p'')^2$ is constant on the line. Simple roots of $q$ force
+$p''=0$. Both $p'$ and $p$ are polynomials in $Q,V$. Indeed a reduced
+position denominator of a function with polynomial free derivative
+divides its own free derivative. Degree drop forces that derivative
+to vanish, hence the denominator is constant. Apply this twice.
+Eliminating $p'$ now gives $\Delta p=\alpha W_e-qW_e'$.
+
+\turn{shear}{Only four differentials survive}
+Choose different edges $e,r$ and write $a=v_e,\ b=v_r$ and
+$M_{re}=r^\up M e$. All these matrix entries are nonzero. Expanding
+$S_e U=0$ for the three edges gives $P_r(a)U+P_e(b)U=0$. The product
+rule, using $S_r x_e=M_{re} b$ and $S_r V=0$, gives
+\[
+ S_r W_e=M_{re}\big(V_e(b)U-P_r(x_e)U\big),\qquad
+ S_rW_e'=S_r^2W_e=0 .
+\]
+For $r=e$ the first formula reads $S_eW_e=M_{ee}W_e'$.
+Now move the positions along the shear
+\[
+ S=M_{ee}\beta S_r-M_{re}(a\cdot b) S_e.
+\]
+This moves $x_e$ perpendicular to $a$, fixing $\alpha,\beta,W_e'$.
+The shears commute, so $S^2W_e=0$. Rewrite the last identity on
+\go{obstruction}{page 6} as
+\[
+ \Delta(\beta p+W_e')=\alpha(\beta W_e-\alpha W_e').
+\]
+Along this shear the right side is at most linear. The left has a
+quadratic factor $\Delta$ with nonzero leading coefficient, since
+$\beta b-(a\cdot b)a$ has nonzero square for independent real velocities.
+Both sides vanish. Cancel $\alpha$ and apply $S_r$ to get
+\[
+ \beta W_e=\alpha W_e',\qquad
+ \beta\big(V_e(b)U-P_r(x_e)U\big)=(a\cdot b)W_e'.
+\]
+
+\lead{Read off the gradients.}
+Write $V_e(d)U=d\cdot A_e$ and $P_e(d)U=d\cdot C_e$.
+Number the edges in the order on page 2. The three conditions
+$v_e\cdot C_e=0$ give $C_e=v_e\times\Lambda$
+for a common $\Lambda$. Indeed the three constraints on $C_1,C_2$ are
+independent and the indicated linear map from $\Lambda$ is injective.
+
+Put $N_e=A_e-\Lambda\times x_e$. Then $W_e=x_e\cdot N_e$ and
+$W_e'=a\cdot N_e$. The two identities show that
+$N_e-a(a\cdot N_e)/\beta$ is perpendicular to $a,b,x_e$. They span
+over the function field, as seen by assigning the two velocities and
+$x_e$ to the three coordinate axes. Hence $N_e=\lambda_e a$. Addition of edges
+forces all three multipliers to agree. Under $P_e(d)$ the changes
+in $(T,L)$ are $(0,d\times v_e)$. Under $V_e(d)$ they are
+$(d\cdot v_e,x_e\times d)$. As $M$ is invertible these variations
+span. They give
+\[
+ dU=\Lambda\cdot dL+\lambda\, dT .
+\]
+So every derivation over $\R$ killing $L,T$ kills $\topform J$.
+These tests in the ambient field exclude no special physical states.
+
+\turn{filtered}{Returning to the original surface}
+Let $\mathcal I$ be the ring of first integrals in $K[V]$. Suppose
+$f$ divides no nonzero element of $\gen=\R[H,L_1,L_2,L_3]$.
+The particular $J$ on \go{localize}{page 4} is transcendental over
+$\gen$. In a nontrivial relation, cancel the smallest power of $J$.
+The nonzero constant coefficient would be divisible by $f$.
+
+\lead{A derivation that detects $J$.}
+Differentiate with respect to $J$ over $\gen$ and extend to the
+fraction field of $K[V]$. This uses a transcendence basis followed by
+separable algebraic extension. Clear a common denominator on the
+twelve Cartesian generators. Differentiating the length equations
+then gives a derivation $Z$ of $K[V]$ with bounded increase in velocity
+degree. Indeed $Z$ is a sum of the twelve partial derivatives with
+polynomial coefficients in $V$. Multiply by a velocity monomial to
+arrange $\deg ZJ\ge\deg J$ with $ZJ\ne0$.
+
+Take the smallest $s\ge0$ such that $\deg Zp\le\deg p+s$ for
+$p\in\mathcal I$. Equality holds with nonzero derivative for some $p$,
+by minimality or by $J$ if $s=0$. Crucially the bound is taken on
+$\mathcal I$.
+
+\lead{Differentiate the highest terms.}
+For $p\in\mathcal I$ of degree at most $n$, use the rule
+\[
+ p_n\longmapsto (Zp)_{n+s}
+\]
+on homogeneous components. A vanishing $p_n$ gives zero by the degree
+bound. Thus the rule respects sums at each index, and distinct indices
+cannot interfere. Products obey the derivation law by taking the
+component at the sum of the indices plus $s$. This gives a derivation
+on the ring of finite sums of these components with values in $K[V]$.
+
+Extend it to the fraction field as above. It kills $\R,T,L$ since $Z$
+kills $\gen$. Yet it detects the top term where equality held. This
+contradicts \go{shear}{page 7}. Thus $f$ divides some nonzero
+$P\in\gen$. Contraction gives $P\in\pp$ and height one gives minimality.
+
+\lead{Converse.}
+Let $\pp$ be minimal over $(P)$ with $DP=0$. For $z\in\pp$,
+localization at $\pp$ gives $rz^n\in(P)$ with $r\notin\pp$ and $n$
+least. Then $n>0$. Differentiate, multiply by $r$ and subtract
+$(Dr)rz^n$. If $Dz\notin\pp$, the resulting $nr^2(Dz)z^{n-1}$
+contradicts minimality of $n$. Hence $D\pp\subseteq\pp$.\markdone
+
+\turn{review}{What to check and how to reproduce it}
+\lead{Relation to the question.}
+Problem 3 in \lit{1} asks about invariant algebraic subvarieties. Our
+answer concerns codimension one in the centered ring on
+\go{scope}{page 2}. Bruns' theorem \lit{2} concerns algebraic first
+integrals. The proof here handles a single invariant component directly.
+It uses no assumption about independent integrals on a special level.
+
+\lead{Three points to challenge.}
+Do the distance signs still act after passing to the generic point
+of a moving factor (\go{sign}{p.~5})? Does Newton's force give
+separate tests for all three pairs (\go{obstruction}{pp.~6--7})?
+Does the degree argument detect the given factor even if the ring of
+integrals is not finitely generated (\go{filtered}{p.~8})?
+
+\lead{Formal statements.}
+The accompanying source bundle \lean{Proof07.zip} pins Lean and
+Mathlib to version 4.36.0. In the namespace \lean{Three.RealPhase.Data},
+read \lean{cartesian\_result}, \lean{cartesian\_iff} and
+\lean{local\_existence} in \lean{PhysicalResult.lean}, then
+\lean{hypersurface} in \lean{Components.lean}. For the core argument see
+\lean{Three.System.classification}. The factor step uses
+\lean{Three.divisor\_integral} and the degree argument uses
+\lean{Three.filter\_reduce}. The audit \lean{OrbitAudit.lean}
+prints definitions, types and axiom dependencies.
+
+\lead{Reproduction.}
+In the extracted folder, with Lean's toolchain manager installed,
+run these commands in order.
+\begin{center}
+\lean{lake exe cache get}\qquad\qquad\lean{lake env bash verify.sh}
+\end{center}
+The script builds from source, scans dependencies and replays the
+proof in a fresh Lean kernel. The 83 mathematical modules contain
+1,325 theorem declarations. The axiom scan found only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+Two separate builds and fresh replays passed for these sources.
+The prose gives a mathematical route through the argument. For example,
+the formal proof replaces the Laurent series on \go{obstruction}{page 6}
+with polynomial degree comparison.
+
+\topic{References}
+\refitem{1}{A. Albouy, H. E. Cabral and A. A. Santos,
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Some problems on the classical
+$n$-body problem}, \emph{Celest. Mech. Dyn. Astron.} 113 (2012), 369--375.
+Problem 3 and comments, preprint pp.~3--4.}
+\refitem{2}{E. Julliard-Tosel,
+\href{https://link.springer.com/article/10.1023/A:1008346516349}{Bruns' theorem:
+the proof and some generalizations}, \emph{Celest. Mech. Dyn. Astron.}
+76 (2000), 241--281.}
+\refitem{3}{A. J. Maciejewski and M. Przybylska,
+\href{https://arxiv.org/pdf/math/0404366}{Darboux polynomials and first
+integrals of natural polynomial Hamiltonian systems} (2004).
+See the proof of Theorem 2.}
+
+\smallskip\ruleline\smallskip
+{\small\textbf{Provenance.} Ryan Duff directed the research. OpenAI Codex
+developed the argument, formalized it, ran the checks and wrote this note.
+A second AI-assisted review repeated the checks and examined the scope.
+Human specialist review is pending. No priority claim is made.\par}
+\label{endpaper}
+\end{document}

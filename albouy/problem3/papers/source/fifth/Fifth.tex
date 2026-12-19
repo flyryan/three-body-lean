@@ -1,0 +1,857 @@
+\def\fulltitle{The fifth constraint in three-body motion}
+\def\shorttitle{Three-body motion\enspace/\enspace The fifth constraint}
+\input{style}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\mL}{\mathcal L}
+\newcommand{\lie}{\mathfrak l}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\pagego}[2]{\go{#1}{#2\enspace\pageref*{p:#1}}}
+\newcommand{\noteat}[2]{\turn{#1}{#2}\label{p:#1}}
+\newcommand{\sources}[1]{\par\vfill{\color{ink}\small\raggedright #1\par}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\body}{\mathcal B}
+\begin{document}
+\opening{The fifth constraint in\\three-body motion}
+
+Imagine collecting starting states for three bodies under gravity.
+Fix the total energy and all three components of angular momentum.
+Can one more independent polynomial condition stay true as the
+bodies move? We require the family to contain every regular state
+on that level satisfying its equations.
+
+\result{Answer}{Yes, only at zero angular momentum. The extra
+condition selects the possible orientations of the plane of motion.
+There is an exact test even when the three positions lie on a line.}
+
+\topic{What the answer rules out}
+One might expect gravity to preserve a special rule for choosing
+velocities, while leaving the six relative position coordinates
+algebraically free. The proof excludes every such rule that imposes
+just one additional independent constraint. There is no bound on
+the degree of the polynomial in this statement.
+
+\topic{An example}
+Choose a vertical axis through the center of mass. Allow each
+triangle to move in any fixed plane containing that axis, with zero
+angular momentum. Different starting triangles can use different
+planes. That choice leaves seven independent coordinates in the
+family, one fewer than on the full joint level.
+
+More complicated choices of planes are possible. Some include
+straight-line motions that cannot be approached by triangles in the
+family. \go{example}{Page~3} gives an example with three equal masses.
+
+\readnote{This is a partial answer to Problem~3 of Albouy, Cabral and Santos~\lit{1}.
+It classifies families whose components each impose five independent
+conditions. Smaller families and the general prediction of an orbit
+remain outside the theorem.}
+
+\noteat{statement}{The classification}
+Let $m_1,m_2,m_3,G>0$. Work in three real dimensions with labeled
+bodies in the center-of-mass frame. Exclude all collisions. Write
+\[
+ x=q_2-q_1,\quad y=q_3-q_2,\quad u=v_2-v_1,\quad w=v_3-v_2.
+\]
+The twelve scalar entries determine the state. Use the energy
+$H=K-\U$, where $K=\frac12\sum m_i|v_i|^2$ and
+$\U=\sum_{i<j}Gm_i m_j/|q_i-q_j|$. Fix $H=h$ and the entire vector
+$L=\sum m_i q_i\times v_i=\ell$.
+
+\lead{Which families count?}
+A subset $S$ of this joint level is algebraic on energy if, among
+regular centered states with $H=h$, finitely many real Cartesian
+polynomial equations define it exactly. Preservation means membership
+at one instant implies membership throughout the connected open
+interval of every collision-free Newtonian solution.
+
+Use the ideal of \emph{all} real polynomials vanishing on $S$.
+Height is its Krull height. A prime ideal has height $12$ minus the
+transcendence degree of its coordinate field. We call $S$ pure of
+height five if it is nonempty and every minimal prime has height five.
+
+\result{Theorem}{The family is algebraic on energy, preserved and pure
+of height five if and only if $\ell=0$ and it consists of every state on
+the joint level satisfying
+\[
+ F(x\times y)=F(x\times u)=F(x\times w)=0,
+\]
+where $F$ is a nonempty finite product of irreducible homogeneous
+real polynomials in three variables, each taking both signs.}
+
+The factors are unique up to multiplication by nonzero real
+constants and removal of repetitions. A single distinct factor
+gives exactly the case of a prime vanishing ideal.
+
+\sources{Lean statements\quad\lean{Three.Closure.classify},
+\lean{Three.Closure.compare} and \lean{Three.Curve.two\_values}.
+The formal test also includes $F(x\times x)=F(0)=0$.}
+
+\noteat{example}{What a lineup can hide}
+Take $F(n)=n_1^2+n_2^2-n_3^2$. The allowed unit normals make
+an angle of $45^\circ$ with the vertical axis, up to sign. At a triangle,
+$x\times y$ determines the normal direction. At a lineup that vector
+is zero. A transverse velocity reveals the plane.
+
+\lead{Two states with identical positions.}
+Set all masses and $G$ to one. Start at $(-a,0,a)$ with velocities
+$(b,-2b,b)$, where $a=(1,0,0)$. The angular momentum is zero.
+Both choices below have $K=6$, $\U=5/2$ and $h=7/2$.
+\[
+\begin{array}{c|c|r|c}
+ b & a\times b & F(a\times b)&\text{Member}\\ \hline
+ (0,1,-1)&(0,1,1)&0&\text{yes}\\
+ (1,1,0)&(0,0,1)&-1&\text{no}
+\end{array}
+\]
+Indeed, $x\times u=-3a\times b$ and $x\times w=3a\times b$.
+These are ordinary collision-free initial states. The initial
+velocities decide which motion belongs.
+
+\lead{A state outside the triangle limit.}
+Keep the same formulas for the positions and velocities but set
+$a=(0,0,5/17)$ and $b=(0,0,2)$. The energy is again $7/2$, since
+$K=12$ and $\U=17/2$. All three cross products vanish. The
+motion belongs to the family, yet no allowed plane contains the
+vertical line. Any normal perpendicular to this line has $n_3=0$,
+so $F(n)>0$ for each nonzero candidate.
+
+\result{Consequence}{Even a prime family can contain a regular state
+outside the ordinary closure of its triangles. Polynomial identities
+and approximation of real states give different tests.}
+
+\sources{The general limit criterion is on \pagego{limit}{page}.
+The quadratic case is \lean{Three.Closure.quadratic}.}
+
+\noteat{proofstart}{Where an extra constraint could enter}
+The proof has two parts. First we show that the positions must
+satisfy a polynomial relation. Then we identify the exact family
+determined by that relation. The following is a guide to the proof,
+with the algebraic results on which it depends identified explicitly.
+
+\lead{Fixed-level inputs.}
+We use three facts proved in the accompanying dimension-gap paper~\lit{2}
+and the supplied Lean development.
+\begin{enumerate}
+\item The joint level has height four. At nonzero angular momentum
+a proper preserved family algebraic on energy has height at least six.
+\item On a fixed energy surface one may adjoin the three positive
+distances and their reciprocals and work with the phase ideal.
+The heights agree with the Cartesian counts. A preserved family's
+minimal prime components are individually preserved. Their real
+parts recover the given family.
+\item At height five a preserved prime family has a triangle. If
+there is a position equation, the position identities are closed
+under mixing the two position columns by real linear combinations,
+and there is a nonzero homogeneous relation on the normal.
+\end{enumerate}
+
+\lead{Dimension count.}
+For a prime family of height five let $d$ be the height of the
+position ideal in six variables. The velocities contribute
+$7-(6-d)=1+d$ independent parameters over the positions.
+At a generic triangle the three angular equations are independent.
+Energy imposes a further quadratic equation. Thus $d\le1$.
+
+The possibility $d=0$ is the main difficulty. It would leave exactly
+one free velocity parameter. We exclude it on
+\pagego{frame}{pages}--\pageref*{p:barrier}. For $d=1$, the argument
+from \pagego{positions}{page} onward gives the list on page~2.
+
+\sources{See \lean{FrameSharp}, \lean{PlaneClassification}, \lean{FibrePure},
+\lean{FibreResult} and \lean{ShearMotion} in the proof directory.}
+
+\noteat{frame}{Free positions give a fixed frame}
+Assume $d=0$. Work at a generic point of the prime family, extending
+derivations into an algebraic closure of its function field. Characteristic
+zero makes the algebraic extensions separable. Every argument here
+is about a polynomial identity on the family. A denominator that is
+nonzero at the generic point can vanish at individual real states.
+
+\lead{The plane.}
+The normal $x\times y$ has nonzero squared length since the six
+position coordinates are free. Normalize it to $n$. Choose a unit
+vector $e$ by normalizing $n\times e_i$ for a suitable coordinate axis.
+The three squared lengths are $1-n_i^2$, whose sum is two. Put
+$f=n\times e$. All products in the extension are bilinear.
+
+Any variation that keeps the derivatives of $x,y$ in their plane fixes
+$n$. To see this, differentiate $n\cdot x=n\cdot y=0$ and $n\cdot n=1$.
+Such a variation fixes $e,f$ as well. This applies to the time derivative. Indeed, writing the
+angular momentum as $x\times p+y\times q$ with conjugate momenta
+$p,q$, its vanishing places both momenta in the plane by dotting
+with $x$ and $y$. The velocities are fixed linear combinations of them.
+
+\lead{Mass coordinates.}
+Write $i_j=1/m_j$. Define
+\[
+ a=\sqrt{i_1+i_2},\qquad c=-i_2/a,\qquad
+ b=\sqrt{(i_1i_2+i_1i_3+i_2i_3)/(i_1+i_2)}.
+\]
+Set $x=aP$ and $y=cP+bR$. Then $2K=|\dot P|^2+|\dot R|^2$ and
+$L=P\times\dot P+R\times\dot R$. The three edge rows are
+\[
+ (a,0),\qquad(c,b),\qquad(a+c,b).
+\]
+Each pair has nonzero determinant and nonzero dot product.
+The three off-diagonal products are $-i_2,i_1,i_3$. This will prevent
+cancellation between different forces.
+
+\sources{The matrix with rows $(a,0),(c,b)$ times its transpose is
+the inverse relative mass matrix. See \lean{FibreAxes}, \lean{FibreForce}
+and \lean{FibreMotion}.}
+
+\noteat{split}{Four planar coordinates and two velocities}
+Adjoin $j^2=-1$ and write $z^\pm=e\cdot z\pm j f\cdot z$.
+For planar vectors, $z^+v^-=z\cdot v-j\,n\cdot(z\times v)$.
+Use the columns
+\[
+ \begin{aligned}
+ X&=(P^+,R^+)=(c,r), & Y&=(P^-,R^-)=(y,d),\\
+ U&=\dot X=(u,v), & W&=\dot Y=(p,q).
+ \end{aligned}
+\]
+Here and through \pagego{barrier}{page}, lower-case letters denote
+scalars in this chart. In particular $c$ now denotes the first entry
+of $X$. The two signs are algebraic coordinates.
+
+\lead{The position field.}
+Let $k$ be generated over the reals by $n,e,f,j$. It is constant
+under time differentiation. The four planar positions are independent
+over $k$. Indeed, arbitrary in-plane derivatives of $P,R$ extend from
+the six independent spatial entries to the field by extending a
+transcendence basis. These derivatives fix the frame and can assign
+all four split entries arbitrarily. Differentiating a relation of
+least degree would contradict this.
+
+For each edge row $E=(a,b)$ put $\xi_E=E\cdot X$, $\eta_E=E\cdot Y$,
+$\rho_E^2=\xi_E\eta_E$, and let $\kappa_E$ be $G$ times the associated
+mass product. Put $K_0=k(X,Y,\rho_1,\rho_2,\rho_3)$. The three
+roots can be changed in sign independently over $k(X,Y)$, since
+each nonempty product of their squares has a simple linear factor.
+The sign changes are field operations. Physical lengths stay positive.
+
+\lead{The equations.}
+Direct substitution gives
+\[
+ X\cdot W=Y\cdot U=A,\quad U\cdot W=B=2(h+\U),\quad
+ \dot U=-F=-\sum_E\kappa_E E\,\xi_E/\rho_E^3 .
+\]
+The field $K_0$ differs from the spatial position field only by
+algebraic extensions. Given $U$, the two scalar constraints
+determine $W$ whenever $X,U$ are independent.
+
+\sources{See \lean{PlaneBase} for the exact field hypotheses and
+\lean{FibreRates} for the return to spatial velocities.}
+
+\noteat{chart}{A polynomial that divides its derivative}
+Put $L_0=ru-cv$. The derivative of this determinant is
+$T=cF_r-rF_c$. It is nonzero in the position field. Flipping one
+distance sign isolates a nonzero summand, since $\xi_E$ and
+$cb-ra$ are nonzero for $E=(a,b)$. Thus a family with free positions
+cannot have $L_0=0$ identically.
+
+The constraints give
+\[
+ L_0p=rB-vA,\qquad L_0q=uA-cB.
+\]
+It follows that $U$ contributes exactly one independent entry over
+$K_0$ in the proposed case $d=0$. The kernel of evaluation from
+$K_0[u,v]$ at the generic velocity is then a height-one prime.
+It has an irreducible generator $P$ of positive degree with
+$L_0\nmid P$.
+
+Multiply the time derivative by $L_0$. The resulting operator
+$\D$ acts polynomially on $K_0[u,v]$ by
+\[
+ \D(c,r,y,d)=(L_0u,L_0v,rB-vA,uA-cB),\qquad
+ \D(u,v)=-L_0 F.
+\]
+Differentiating each $\rho_E^2$ determines its derivative. Preservation
+implies $\D P=fP$, where $f$ has degree at most two in $u,v$.
+
+\result{Velocity obstruction}{For this position field the only
+polynomials dividing their own derivative under $\D$ are
+$bL_0^m$, with $b\in K_0$ and $m$ a nonnegative integer.}
+
+This contradicts the choice of $P$. For the general obstruction,
+first remove all powers of $L_0$ using $\D L_0=T L_0$. Suppose the
+remaining polynomial still has positive degree. We give the
+contradiction on the following pages. The argument works for all $h$.
+
+\sources{See \lean{Three.ZPlane.Body.Scaled.polynomials} in
+\lean{VelocityPolynomial.lean}. The field-level alternative is
+\lean{Body.Solution.gap}.}
+
+\noteat{degree}{The leading term}
+Introduce indeterminates $z,\lambda$. Use
+\[
+ t=r-zc,\qquad s=y+zd,\qquad (u,v)=t\lambda(1,z).
+\]
+Then $L_0=t^2\lambda$. Substitution is injective and total velocity
+degree becomes degree in $\lambda$. Write
+$\omega=F_r-zF_c$ and $\nu=tF_c+c\omega$. Direct differentiation gives
+\[
+ \D=t^2\lambda^2\Delta+\mL-\nu\lambda\partial_\lambda,
+ \qquad \Delta=t\partial_c+s\partial_d,
+\]
+where the independent coordinates for partials are $(c,d,t,s,z)$ and
+\[
+ \mL(c,d,t,s,z)=(0,-Bc,ct\omega,t(B-d\omega),-t\omega).
+\]
+In particular $\Delta$ fixes $t,s,z$. If $P$ has degree $n$ with top
+coefficient $g\in K_0[z]$, comparison at $\lambda^{n+2}$ gives
+$g\mid\Delta g$. Indeed the quadratic part of $f$ contributes a
+multiple of $t^2$.
+
+\lead{Normalization lemma.}
+If $g\ne0$ and $g\mid\Delta g$, one can multiply $g$ by a nonzero
+scalar in $K_0$ to make $\Delta g=0$. The argument on the next page
+explains why adjoining the lengths does not spoil this lemma.
+
+Rescale $P$ by that scalar. The quadratic part of the new $f$
+vanishes. Simultaneous reversal of both velocities commutes with
+$\D$, so multiplying $P$ by its reversal cancels the linear part of
+the cofactor. For this new $P$, still indivisible by $L_0$, we have
+\[
+ \D P=C P,\qquad C\in K_0,\qquad \Delta g=0 .
+\]
+Here $n$ and $g$ refer to the new degree and top coefficient. In
+particular $n>0$.
+
+\sources{The formal calculation uses \lean{PlaneDrift}, \lean{VelocityChart}
+and \lean{VelocityCorrection}.}
+
+\noteat{signs}{Why the distance signs descend}
+Take an irreducible factor of $g$ in $K_0[z]$. It divides its own
+$\Delta$ derivative, by the product rule with its multiplicity.
+Suppose a distance sign moves its monic representative. At a root
+$\zeta$, the derivative therefore descends with $\Delta\zeta=0$.
+No nonzero affine polynomial over $k(X,Y)$ can vanish there, since
+otherwise the monic factor would be fixed.
+
+Put $l_E=a+bz$ and $m_E=b-az$ for $E=(a,b)$. Along the straight
+line of the derivation, with parameter $\tau$, the six linear factors
+of the three squared distances become
+\[
+ \xi_E+\tau l_Et,\qquad \eta_E+\tau m_Es .
+\]
+All slopes are nonzero at $\zeta$. Two first factors cannot meet,
+by independence of the rows and $t\ne0$. For two second factors
+use $s\ne0$. A meeting between opposite kinds for rows $E,H$
+would require $l_Et\eta_H-m_Hs\xi_E=0$. Its discriminant in $z$ is
+\[
+ -4(E\cdot X)(H\cdot Y)(JH\cdot X)(JE\cdot Y),
+ \qquad J(a,b)=(-b,a).
+\]
+The last factor occurs once and is proportional to no edge factor.
+This remains nonsquare after multiplying by any product of the
+three distance squares. The quadratic stays irreducible over $K_0$,
+so the monic factor would again be fixed under all signs.
+
+Consequently all six roots on the line are distinct. A square in
+$k(X,Y,\zeta)$ would give a rational square on this line by formal
+Taylor expansion. No nonempty product of squared lengths can do
+so. All sign changes therefore extend fixing $\zeta$, a contradiction.
+
+Normalize the resulting sign-invariant polynomial by clearing
+denominators and taking its primitive part in $k[X,Y,z]$. Gauss's
+lemma retains divisibility. Here $\Delta$ is locally nilpotent, so a
+nonzero polynomial dividing its derivative has derivative zero,
+by comparing degrees along the free line.
+
+\sources{See \lean{PlaneAvoid}, \lean{PlanePrimitive} and
+\lean{Body.Flow.normalize} in \lean{PlaneDrift.lean}.}
+
+\noteat{radial}{The determinant line fixes the cofactor}
+The chart in $\lambda,z$ omitted $L_0=0$. That line now supplies the
+coefficient $C$. Write $I=X\cdot Y$ and $w_0=B/I$. Substitute
+$(u,v)=\alpha(c,r)$ in $P$. The resulting $p\in K_0[\alpha]$ is
+nonzero because $P$ has no factor $L_0$.
+
+On the line, the scaled velocity derivative is zero and the derivative
+on positions is $(\alpha^2-w_0)J$, where
+\[
+ JX=0,\qquad JY=I(-r,c),\qquad J\alpha=0 .
+\]
+These formulas follow by substituting in the scaled field on
+\pagego{chart}{page}. Since $J(I)=0$ and $J(B)=-IT$, put
+$\beta=\alpha^2-w_0$ to get
+\[
+ \beta Jp=Cp,\qquad J\beta=T.
+\]
+Take the largest $m$ for which $\beta^m\mid p$ and write
+$p=\beta^m p_0$. Cancellation gives
+$\beta Jp_0=(C-mT)p_0$. Unless $C=mT$, the right side forces
+$\beta\mid p_0$. Therefore $C=mT$ and $2m\le n$. This step also
+works when the quadratic splits or has a repeated root.
+
+\lead{Return to the two highest relevant coefficients.}
+Let $g$ be the coefficient of $\lambda^n$ and $k_2$ the coefficient
+of $\lambda^{n-2}$. Comparison at degree $n$ gives
+\[
+ t^2\Delta k_2=n\nu g-\mL g+mTg .
+\]
+Use $\mL t=ct\omega$ and $T=2c\omega-\nu$. With
+$G_0=g/t^{2m}$, $H_0=k_2/t^{2m}$ and $N=n-m$ this becomes
+\[
+ \Delta G_0=0,\qquad t^2\Delta H_0=N\nu G_0-\mL G_0 .
+\]
+Both functions lie in $K_0[z,1/t]$. The leading term $G_0$ is
+nonzero and $N>0$. We now derive a contradiction.
+
+\sources{See \lean{VelocityMultiplier} and \lean{VelocityCorrection}.
+Only integer powers of the linear chart denominator have been allowed.}
+
+\noteat{forces}{Separating the three forces}
+Denote the five partial derivatives of $G_0$ in $(c,d,t,s,z)$ by
+$C_1,D_1,T_1,S_1,Z_1$. The free equation gives $tC_1+sD_1=0$.
+On the line $c\mapsto c+t\tau$, $d\mapsto d+s\tau$, the values of
+$G_0,C_1,D_1,Z_1$ stay constant. Differentiating the free equation
+shows that $T_1,S_1$ change by $-\tau C_1,-\tau D_1$.
+
+For a fixed row $E=(a,b)$ abbreviate
+\[
+ l=a+bz,\quad m'=b-az,\quad
+ \xi=lc+bt,\quad \eta=m'd+as,\quad U_0=lt,\quad V_0=m's.
+\]
+Along this line the square of the edge length is
+\[
+ q(\tau)=(\xi+U_0\tau)(\eta+V_0\tau)
+        =q_0+2A_0\tau+B_0\tau^2 .
+\]
+Its two roots are distinct. Define
+$\chi=U_0\eta-V_0\xi$ so $B_0q_0-A_0^2=-\chi^2/4$.
+
+\lead{A necessary rational equation.}
+The coefficients of $G_0$ are rational in the split positions by the sign descent
+on \pagego{signs}{page}. Thus $N\nu G_0-\mL G_0$ splits into a
+sign-invariant term and three terms $\kappa_E W_E/\rho_E^3$.
+For this row the numerator is
+\[
+\begin{split}
+ W_E=\xi\big[&N(at+m'c)G_0+tm'Z_1-cm'tT_1\\
+              &-t(2as+m'd)S_1+2\eta cD_1\big].
+\end{split}
+\]
+Evaluate this expression along the line. Project $t^2H_0$ onto
+the part odd in this root and even in the other two, by averaging
+over the signs with that character. Multiply the projection by
+$\rho_E/\kappa_E$ to obtain a rational function $Y_0$.
+Differentiating the root gives
+\[
+ q(\tau)Y_0'(\tau)-(A_0+B_0\tau)Y_0(\tau)=W_E(\tau).
+\]
+
+\sources{The signs commute with the free derivation. Each term is
+isolated by a different character. No restriction on the energy
+enters this step.}
+
+\noteat{barrier}{The incompatible coefficients}
+Write $W_E=\sum_{i=0}^3 w_i\tau^i$. The rational $Y_0$ has no finite
+pole. At a simple root of $q$, a pole of order $k$ would retain a
+nonzero leading factor $-(k+1/2)q'$. Away from the roots differentiation
+raises the pole order. Comparing degrees at infinity now forces
+$\deg Y_0\le2$, hence $B_0w_2=3A_0w_3$.
+
+Expansion, using $tC_1+sD_1=0$, gives
+\[
+ 0=\frac{B_0w_2-3A_0w_3}{B_0t^2}
+ =sD_1(al-bm')+lm'(NG_0-tT_1-sS_1).
+\]
+The three rows give three distinct projective points. A binary
+quadratic vanishing at all three is zero. The quadratics $al-bm'$
+and $lm'$ are independent over the function field. Thus $D_1=C_1=0$
+and $NG_0=tT_1+sS_1$.
+
+Now $W_E$ is affine, so $Y_0$ has degree at most one. Comparing
+its two coefficients and expanding gives
+\[
+ -\tfrac14\chi^2\Delta Y_0=B_0w_0-A_0w_1
+   =\tfrac12 t\chi(S_1\chi+tR_E),
+ \qquad
+ R_E=bm'sS_1-lm'Z_1-altT_1 .
+\]
+At $\tau=0$ the terms are regular in $z$ away from $t=0$. The
+meeting quadratic $\chi$ is irreducible over $K_0$, by the same
+discriminant as on \pagego{signs}{page}. Since $\Delta Y_0$ has no pole there, $\chi$ must divide $R_E$.
+But $\partial_cR_E=0$ at fixed $d,t,s,z$, whereas
+$\partial_c\chi=-lm's$ is coprime to $\chi$. Differentiating a
+nonzero multiple of $\chi$ of exact positive order drops that order.
+Consequently $R_E=0$ for each row.
+
+Comparing the coefficients of $a^2,ab,b^2$ gives $tT_1=sS_1=Z_1=0$.
+Hence $NG_0=0$, the required contradiction. The positions must
+satisfy a nontrivial polynomial equation.
+
+\sources{See \lean{Body.PlanarChart.obstruction} in
+\lean{PlaneObstruction.lean} and the spatial conclusion in
+\lean{FibreResult.lean}.}
+
+\noteat{positions}{From position identities to actual states}
+Return to the real relative vectors $x,y,u,w$ of page~2. For the
+prime family $S$ of height five we now have $\ell=0$ and a position
+ideal $I$ of height one. We use the following comparison theorem
+from the formal proof.
+
+\result{Position comparison}{If $C$ is any preserved subset of the
+same joint level, then $C\subseteq S$ exactly when every position
+polynomial of $S$ vanishes on $C$.}
+
+Here are the important points of the argument. Over the generic
+position, the three homogeneous angular equations cut velocity
+space down to three dimensions. The kinetic equation gives a
+quadric of dimension two. It has full rank and is irreducible.
+Both free velocity parameters are present, so every velocity on
+this generic quadric satisfies the equations of $S$.
+
+\lead{Lengths at a proposed position.}
+Even if the Cartesian identities hold, specializing the positive
+lengths requires care. Use the change $x\mapsto x+\tau y$,
+permitted by column closure. The three squared lengths become
+\[
+ p(\tau)=|x+\tau y|^2,\qquad |y|^2,\qquad p(\tau+1).
+\]
+The two quadratics have simple roots at the generic triangle, and
+each has a root missing from the other. A rational square cannot
+have a simple zero. Interchanging $x,y$ handles the product
+containing just $|y|^2$. Thus all seven nonempty products are
+nonsquares in the Cartesian position field.
+
+The three roots can now be adjoined one by one. Any relation
+$a+b\rho=0$ over the preceding field implies $a=b=0$. Polynomial
+identities therefore specialize to the proposed positive lengths,
+even at a lineup. Inverses of lengths are harmless since collisions
+were excluded.
+
+\sources{The precise theorem is \lean{Three.Shear.compare} in
+\lean{ShearProjection.lean}. See also \lean{ShearClasses},
+\lean{ShearAdjoin} and \lean{ShearDistance}.}
+
+\noteat{velocity}{Recovering velocities without a rank assumption}
+\lead{Actual positions.}
+For a permitted position $Q=(x,y)$ with $h+\U(Q)\ge0$, try a
+radial velocity $aQ$. It gives zero angular momentum. The square of
+$a$ is fixed by $a^2 K(Q)=h+\U(Q)$, using the kinetic form on
+relative vectors. At the generic point both signs satisfy the full
+equations. Reducing any polynomial identity modulo this quadratic
+and taking its even and odd parts gives the identity at the proposed
+position. The same argument includes $a=0$.
+
+\lead{All velocities at a triangle.}
+If the positions are independent, every velocity of zero angular
+momentum is of the form
+\[
+ (a x+b y,c x+d y),\qquad
+ m_1m_2b-m_2m_3c+m_1m_3(b+d-a-c)=0 .
+\]
+The relation follows by expanding angular momentum. A desired
+nonzero velocity therefore lifts to a vector in the generic angular
+kernel using the same coefficients. As above, scale it to the
+required energy and use both signs. Its kinetic norm at the target
+is positive, so this procedure introduces no zero denominator.
+At rest the radial argument suffices.
+
+\lead{Why the comparison set must persist.}
+At collinear positions, the angular equations can lose rank. If a
+solution through the proposed state has triangles arbitrarily
+nearby in time, apply the triangle argument to those states and
+pass to the limit. Otherwise the positions stay collinear on a
+neighborhood. Zero angular momentum then fixes the line. Indeed
+the angular momentum of a turning line is a positive moment of
+inertia times its angular velocity perpendicular to the line.
+The velocities are longitudinal. The same coefficient formula
+holds for these velocities, since at a line one can adjust the
+coefficients without changing the represented vectors.
+
+This proves the comparison used on the next pages. Testing just
+one collinear photograph would miss possible transverse velocities.
+
+\sources{See \lean{SphereTriangle}, \lean{SphereVelocity},
+\lean{ReachLink} and \lean{ShearProjection}.}
+
+\noteat{normal}{One equation for the plane}
+Let $J$ be the ideal of polynomials $P$ in three variables for which
+$P(x\times y)\in I$. It is prime by contraction. We know that
+$J$ contains a polynomial $P$ whose area substitution is nonzero
+as a polynomial. We show that $J$ is principal.
+
+Choose a prime $\mathfrak p\subseteq J$ minimal over $(P)$. In the
+normal coordinate ring modulo $\mathfrak p$ let $n$ denote the
+generic normal. Adjoin independent triples $A,B$ and pass to the
+fraction field. Form
+\[
+ X=A\times n,\qquad \lambda=-(A\times n)\cdot B,\qquad
+ Y=(B\times n)/\lambda .
+\]
+The vector triple product gives $X\times Y=n$.
+
+\lead{The denominator survives.}
+At each actual triangle with $N=x\times y$ we may set
+\[
+ n=N,\qquad A=(N\times x)/|N|^2,\qquad
+ B=(N\times y)/|N|^2 .
+\]
+These assignments respect $\mathfrak p\subseteq J$ and give
+$X=x$, $Y=y$, $\lambda=1$.
+
+The kernel of $(x,y)\mapsto(X,Y)$ is therefore prime and contained
+in $I$. An identity that holds at every triangle holds throughout
+the prime family, by multiplying by a nonvanishing component of
+the area and using primality. The kernel contains the nonzero
+$P(x\times y)$. As $I$ has height one, equality follows. Contracting
+back gives $\mathfrak p=J$. The principal ideal theorem gives height
+one, and unique factorization gives $J=(F)$ for an irreducible $F$.
+
+Scaling the area by any real scalar preserves the identities by
+column closure. Each homogeneous part of $F$ is consequently
+divisible by $F$. Only its top degree survives.
+
+\sources{See \lean{IncidenceArea}, \lean{IncidenceSection},
+\lean{IncidencePrincipal} and \lean{IncidenceGenerator}.}
+
+\noteat{lines}{Why every longitudinal state is included}
+Let $n\ne0$ be a real zero of $F$. Given a position identity
+$f\in I$ and constant vectors $a,b$, the polynomial
+$f(a\times n,b\times n)$ in the variable $n$ belongs to $J$.
+Indeed substituting $n=x\times y$ produces two linear combinations
+of $x,y$. Column closure allows this pointwise substitution.
+Every pair in $n^\perp$ has that form. The family of motions
+contained in this plane satisfies $I$, so position comparison
+places it in $S$.
+
+\lead{A line in no such plane.}
+In fact every collinear position satisfies $I$. Otherwise some
+$f\in I$ is nonzero at $(az,bz)$ for a vector $z$ and real $a,b$.
+Then $g(x,y)=f(ax,bx)$ belongs to $I$, is nonzero and depends only
+on $x$. The prime $I$ of height one is generated by an irreducible
+factor of $g$, which must also depend only on $x$.
+All pairs $(0,y)$ therefore satisfy $I$, since $(0,0)$ does by
+column closure. Applying column closure again gives every
+$(az,bz)$, a contradiction. The zero pair here is only a polynomial
+evaluation, never a physical initial state.
+
+Every state with all four columns parallel stays on its line by
+uniqueness. Position comparison therefore includes it.
+
+\lead{The exact test.}
+For a triangle at zero angular momentum all four columns lie in
+its plane, so $F$ vanishes on all three cross products. Primality
+extends the identities to every state of $S$. Conversely if a tested
+product is nonzero it determines an allowed plane. The all-zero
+case has just been proved. We have recovered exactly the family
+$S_F$ described on page~2.
+
+\sources{See \lean{Three.Incidence.canonical}. In \lean{IncidenceFold}
+the independence of the second column is obtained by a prime
+ideal stable under translations.}
+
+\noteat{sign}{Which irreducible forms work?}
+A nonconstant irreducible homogeneous real polynomial $F$ can
+have few real zeros. For instance $n_1^2+n_2^2+n_3^2$ has no
+nonzero real zero. We must show exactly when $S_F$ is a prime
+family of height five.
+
+\lead{Necessity of both signs.}
+For a prime family in the classification, $J=(F)$ by
+\pagego{normal}{page}. If all first partial derivatives vanished on
+its nonzero area vectors, they would belong to $J$ by polynomial
+density. Their degrees are smaller than that of $F$, so they
+would all be identically zero. This is impossible in characteristic
+zero. At a real zero having nonzero gradient, restriction to a
+suitable coordinate line gives both signs.
+
+\lead{Both signs give infinitely many planes.}
+Take points of opposite signs and any finite list of lines through
+the origin. For each endpoint and each forbidden line choose a
+plane containing them. A third point outside the finitely many
+planes joins the endpoints by two segments avoiding the lines
+except possibly at the endpoints. A zero on this path gives a
+new direction. Include a spare line if the list was empty.
+
+\lead{Why infinitely many planes suffice.}
+Every such plane contributes all motions in that plane at the fixed
+energy and zero angular momentum. Each plane contains a
+six-dimensional family. To see the count, vary the four planar
+position coordinates in an open region of triangles with $h+\U>0$,
+available by shrinking any triangle. The planar angular equation
+cuts the four velocities to three dimensions. Positive kinetic
+energy then gives a two-dimensional ellipsoid.
+
+A fixed-plane family thus has at least one component of dimension
+six. The detailed formal proof obtains the same lower bound by
+transport of all pairwise scalar products into that plane and the
+dimension criterion for those products.
+
+\sources{See \lean{CurveRegular}, \lean{CurveMany}, \lean{CurveSix}
+and \lean{CurveCover}. The next page explains why the contribution
+from different planes cannot be absorbed by finitely many such components.}
+
+\noteat{components}{All components and uniqueness}
+The set $S_F$ is a preserved algebraic family. At zero angular
+momentum all four columns span at most a plane. For a lineup this
+follows by writing $y=b x$ in the angular equation, which then
+forces a nontrivial linear combination of $u,w$ to be parallel to
+$x$. A plane containing the columns continues to contain them by
+uniqueness. The three products remain multiples of its normal.
+If all four columns are on a line, the motion stays on that line.
+
+This family is proper. Rotate a triangle on the level to a direction
+where $F$ is nonzero. Suppose every component has dimension at most
+six. Each allowed plane then supplies an entire six-dimensional
+component of $S_F$, by equality of dimension in an inclusion of
+irreducible closed sets. Such a component contains a triangle,
+since a fixed plane's collinear positions have only three parameters
+and the planar velocities contribute at most two more. The
+triangle identifies the plane. Finitely many components cannot
+account for infinitely many planes.
+
+By the height gap, a component of height five therefore occurs.
+Its canonical polynomial divides $F$, since $F$ vanishes on its
+area vectors. Irreducibility makes the two polynomials associates,
+so this component is already the whole $S_F$. This proves the
+prime case.
+
+\lead{A finite list.}
+An arbitrary pure family is the union of its finitely many prime
+components. Each has the description just proved. Conversely,
+for a product of valid factors the three cross products at a state
+are all multiples of a single vector, or all zero. Thus the product
+test describes precisely the union of the factor families.
+
+The ideal of the union is the intersection of the component
+ideals. A prime containing this intersection contains a component
+ideal. Since the latter primes all have height five, none strictly
+contains another. They are exactly the minimal primes. The
+canonical generator on each gives uniqueness on page~2.
+
+\sources{See \lean{Three.Curve.two\_values}, \lean{Three.Closure.union},
+\lean{Three.Closure.components} and \lean{Three.Closure.compare}.}
+
+\noteat{limit}{Which states are limits of triangles?}
+A regular member of $S_F$ is a limit of triangular states in $S_F$
+if and only if some nonzero normal with $F(n)=0$ is perpendicular
+to all four columns. For necessity take a convergent subsequence of the unit
+normals of the triangles. For sufficiency we open a lineup while
+keeping exactly the energy and angular momentum.
+
+Let $n$ be a unit normal to an allowed plane containing the
+columns. Set $Q=(x,y)$ and $V=(u,w)$ with $y=b x$. Write
+$M=\sum m_i$. For pairs $P,R$ define $A(P,R)$ and $B(P,R)$ by
+\[
+ \sum_{i<j}m_i m_j\, P_{ij}\mathbin{*} R_{ij},
+\]
+using dots for $A$, crosses for $B$, and edge columns
+$P_{12}=P_1,\ P_{23}=P_2,\ P_{13}=P_1+P_2$. Thus
+$B(Q,V)=ML$ and $A(Q,Q)>0$.
+
+Set $Z=(0,n\times x)$ and $W=(n\times x,n\times y)$. Then
+$B(Q,W)=A(Q,Q)n$ and $B(Z,W)=0$. Write $B(Z,V)=a n$ and
+put $Y=-aW/A(Q,Q)$. It follows that
+\[
+ B(Q+tZ,V+tY)=0,\qquad x\times(y+t\,n\times x)=t|x|^2 n .
+\]
+For small nonzero $t$ the triangle is regular. Multiply its
+positions by
+\[
+ \lambda(t)=\frac{\U(Q+tZ)}{K(V+tY)-h}.
+\]
+The denominator tends to $\U(Q)>0$. The factor tends to one,
+preserves zero angular momentum, and restores energy $h$ by
+homogeneity of $\U$. This works even at rest.
+
+The limit concerns a sequence of initial states. It requires no
+single orbit to pass through the approximating triangles.
+
+\sources{See \lean{Three.Closure.criterion} in \lean{ClosureExact.lean}
+and the construction in \lean{ClosureCorrection} and \lean{ClosureEnergy}.}
+
+\noteat{band}{The real boundary in one inequality}
+For a member of a classified family it suffices to ask whether the
+second edge $y$ is perpendicular to an allowed normal. If any
+tested cross product is nonzero, we already have such a normal
+perpendicular to all four columns. Otherwise $y$ spans the line
+of all four columns. This proves the reduction to a single edge.
+
+\lead{The example on \go{example}{page 3}.}
+For $F(n)=n_1^2+n_2^2-n_3^2$ and $y=(a,b,c)$, a member is
+a limit of triangles precisely when
+\[
+                     c^2\le a^2+b^2.
+\]
+Indeed, perpendicularity and the equation on $n$ imply
+$c^2n_3^2=(an_1+bn_2)^2\le(a^2+b^2)n_3^2$ with $n_3\ne0$.
+Conversely set $R=a^2+b^2$ and $t=\sqrt{R-c^2}$. A normal is
+\[
+                  n=(-ca-bt,-cb+at,R).
+\]
+Here $R>0$, since $y\ne0$. The formula includes equality.
+
+\lead{Odd degree.}
+Any homogeneous form of odd degree vanishes at a nonzero vector
+in every two-dimensional subspace. Follow a semicircle between antipodal
+points and use the sign reversal. If the list contains an odd-degree
+factor, every member is therefore a limit of triangles.
+
+\topic{Scope of the classification}
+One further independent relation on a fixed joint level is now
+accounted for. A lower-dimensional component in a mixed family can
+have other restrictions. The theorem does not classify all families
+with two or more additional constraints, families varying over
+many levels, or continuations through a collision.
+
+\sources{See \lean{Three.Closure.edge}, \lean{Three.Closure.quadratic},
+\lean{Three.Closure.odd\_dense} and \lean{Three.Closure.approximable}.
+The sign test applies to individual irreducible factors. For example,
+squaring an equation keeps its zeros while losing the change of sign.}
+
+\noteat{review}{How to check the result}
+The theorem and limit criterion have machine-checked proofs in Lean
+4.36.0. This note explains the main argument and uses the fixed-level
+and position comparison results as lemmas. Some dimension arguments
+in the exposition are shorter versions of arguments in the proof files.
+
+\lead{Where to read.}
+These files are in the companion \lean{lean/proof} directory.
+\par\begingroup\small\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}ll@{}}
+\lean{ClosureFinal.lean} & Classification and uniqueness\\
+\lean{CurveTwoValues.lean} & Single irreducible factor\\
+\lean{ClosureExact.lean} & Approximation by triangles\\
+\lean{Measurements.lean} & Energy and angular momentum\\
+\lean{PhysicalResult.lean} & Preservation under Newton's equations\\
+\lean{VelocityPolynomial.lean} & Two-variable obstruction\\
+\lean{FibreResult.lean} & Consequence for spatial motions
+\end{tabular}\par\endgroup
+
+\lead{Reproduce.}
+From the supplied \lean{lean} directory with Git, Bash, elan and a
+SHA-256 utility available, run
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+lake env bash verify.sh > verification.log 2>\&1
+\end{quote}
+The first step fetches the pinned library cache. The driver checks
+source hashes, compiles in an empty directory, audits axiom use and
+runs a fresh kernel replay. Two separate builds and replays passed.
+The audit of 848 mathematical modules found only propositional
+extensionality, classical choice and the quotient axiom. A separate
+Rust checker verified selected exported declarations and dependencies.
+The accompanying verification guide gives the scope of each check.
+
+\topic{References and provenance}
+\refitem{1}{A. Albouy, H. E. Cabral and A. A. Santos,
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Some problems on the
+classical $n$-body problem}, Problem~3, pp.~3--4.}
+\refitem{2}{\emph{A gap in the possible dimensions of invariant
+three-body families}, companion research draft, particularly the joint
+level, height estimates and position criterion. See also its accompanying
+Lean sources.}
+\smallskip
+\readnote{Ryan Duff directed the research. OpenAI Codex developed the mathematical
+argument, wrote the Lean proofs and prepared this note. A separate
+AI-assisted check examined the formal statements and replayed the
+proofs. Human specialist review is pending. No priority claim is made.}
+\label{endpaper}
+\end{document}

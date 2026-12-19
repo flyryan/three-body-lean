@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+out="${1:-build}"
+mkdir -p "$out"
+export SOURCE_DATE_EPOCH=1797638400 TZ=UTC
+tectonic -Z deterministic-mode --keep-logs --outdir "$out" Gap.tex
+if grep -En 'Undefined control sequence|undefined references|Missing character|Overfull |Underfull |LaTeX Warning:|LaTeX Font Warning:|Package hyperref Warning:' "$out/Gap.log"; then
+    printf '%s\n' 'Please review the typesetting log.' >&2
+    exit 1
+fi
+pdfinfo "$out/Gap.pdf" | grep -E 'Pages:|Page size:|File size:'

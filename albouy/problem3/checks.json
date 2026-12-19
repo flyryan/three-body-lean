@@ -1,0 +1,46 @@
+{
+  "scope": "Checks on the mathematical sources and audit inputs, using the same Lean version in separate AI-assisted runs. No human review implied.",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "packages": [
+    {
+      "package": "papers/Proof07.zip",
+      "sha256": "68668b2dcae0409f625aa32c237dad88cdecdb4dedc096e5ee408efc9d882c64",
+      "checked_lean_files": 91,
+      "mathematical_modules": 83,
+      "audited_declarations": 1797,
+      "theorem_declarations": 1325,
+      "fresh_replay_target": "OrbitAudit",
+      "separate_builds_scans_and_replays": 2
+    },
+    {
+      "package": "papers/Proof19.zip",
+      "sha256": "d52a31e1be3f490f3bf0bf8d1ba405646af196ee8fb3b43c4c2f17a7b0860d6f",
+      "checked_lean_files": 275,
+      "mathematical_modules": 255,
+      "audited_declarations": 4149,
+      "theorem_declarations": 3105,
+      "fresh_replay_target": "OrientationAudit",
+      "separate_builds_scans_and_replays": 2,
+      "nanoda_roots": 32,
+      "nanoda_declarations_including_dependencies": 58505
+    },
+    {
+      "package": "lean/Sources.sha256",
+      "sha256": "f76eacb24abf5d5a3d4438b4da225c5f5bf9e41bd0af65a75180df45d96f9808",
+      "checked_lean_files": 892,
+      "mathematical_modules": 848,
+      "audited_declarations": 8670,
+      "theorem_declarations": 6426,
+      "fresh_replay_target": "ClosureAudit",
+      "separate_builds_scans_and_replays": 2,
+      "nanoda_roots": 1287,
+      "nanoda_declarations_including_dependencies": 65401
+    }
+  ]
+}

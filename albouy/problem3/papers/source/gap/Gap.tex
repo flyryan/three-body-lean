@@ -1,0 +1,1352 @@
+\def\fulltitle{A gap in the possible dimensions of invariant three-body families}
+\def\shorttitle{Three-body motion\enspace/\enspace Fixed energy and angular momentum}
+\input{style}
+\newcommand{\ringA}{\mathcal A}
+\newcommand{\ringB}{\mathcal B}
+\newcommand{\ideal}{\mathcal I}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\der}{\partial}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\leadg}{\operatorname{in}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\pagego}[2]{\go{#1}{#2\enspace\pageref*{p:#1}}}
+\newcommand{\noteat}[2]{\turn{#1}{#2}\label{p:#1}}
+\begin{document}
+\opening{Can three bodies obey\\just one more equation?}
+Three bodies attract one another by Newton's law of gravity. Fix the
+total energy and the three components of angular momentum. Can we
+impose one more independent algebraic condition on the starting states
+and have it stay true as the bodies move?
+
+\result{Answer}{With nonzero angular momentum, any new polynomial
+relation that persists costs \textbf{at least two} dimensions. With
+zero angular momentum, \textbf{one} dimension is possible. For any positive masses and any energy, examples attain both bounds.}
+
+\topic{What the difference looks like}
+A centered state has twelve coordinates. The four conserved quantities
+leave eight independent coordinates, in the algebraic sense made precise
+on the next page. The largest proper invariant algebraic families have
+the following dimensions.
+
+\smallskip
+{\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cl@{}}
+\toprule
+Angular momentum & Dimension & Example\\
+\midrule
+Nonzero & 6 & Motion in the perpendicular plane\\
+Zero & 7 & Motion in any plane through one axis\\
+\bottomrule
+\end{tabular*}}
+
+Each motion in the second example keeps its own plane. Different
+motions can choose different planes through the same axis. This extra
+choice explains how the seven-dimensional example works.
+
+\lead{A further restriction.}
+At either value of angular momentum, a nonzero polynomial in the
+three mutual distances can vanish throughout a preserved family only
+at a cost of two or more dimensions.
+For instance, if one side must always equal another, at most six
+algebraically independent coordinates can remain.
+
+\readnote{This partial result addresses Problem 3 of Albouy, Cabral and
+Santos \lit{1}. The mathematical claims have Lean proofs. The argument and
+its interpretation are offered for specialist review.}
+
+\noteat{statement}{1\quad The precise question}
+Take three labelled bodies in $\R^3$, with $m_1,m_2,m_3,G>0$.
+The center of mass and its velocity are zero. Exclude collisions. Keep
+the spatial axes fixed. Write $x,y$ for the consecutive position
+differences and $u,w$ for their velocities. These twelve entries determine
+the centered state. Fix any $h\in\R$ and $\ell\in\R^3$. Write
+\[
+ M=M(h,\ell)=\{H=h,\ L=\ell\}
+\]
+for the set of such states, using physical energy and angular momentum.
+
+A family $E\subseteq M$ is \emph{preserved} if every classical motion
+meeting it stays in it throughout its connected open interval of regular
+motion, in both time directions. It is \emph{algebraic on the energy
+surface} if, among valid states with physical energy $h$, membership
+is given by finitely many real polynomial equations in $x,y,u,w$.
+The three angular equations can be included.
+Prescribing the physical energy fixes the signs of the distance roots,
+an issue we address explicitly on \pagego{bridge}{p.}.
+
+\lead{Counting conditions.}
+Let $I(E)$ be the ideal of \emph{all} real polynomials in these twelve
+variables vanishing on $E$. Write $d(E)=\hgt I(E)$ for its Krull
+height, the least height of a prime containing it. Prime height counts
+the longest strict chain of primes ending there. For nonempty $E$,
+$12-d(E)$ is the algebraic dimension of its closure. One written
+equation can hide many conditions. Over the reals, $a^2+b^2=0$ forces
+both $a$ and $b$ to vanish.
+
+\result{Theorem 1. The sharp gap}{The level $M$ is nonempty and $I(M)$
+is prime of height four. Among nonempty proper preserved subsets of $M$
+algebraic on the energy surface, the least $d(E)$ is six if
+$\ell\ne0$ and five if $\ell=0$.}
+
+In fact, for $\ell\ne0$ and \emph{any} preserved $E\subseteq M$,
+\[
+ d(E)<6\quad\Longrightarrow\quad I(E)=I(M).
+\]
+This is polynomial density. It says nothing about whether a single
+trajectory visits every open region of $M$. When $\ell=0$, one can achieve height five with a family whose full
+Cartesian ideal is prime.
+
+\noteat{scope}{2\quad What the fifth condition can describe}
+Let $n=x\times y$. For a noncollinear triangle, the line through $n$
+records the direction perpendicular to its plane. Multiplying $n$ by
+a nonzero scalar leaves that plane unchanged.
+
+\result{Theorem 2. Distances}{Let $E\subseteq M$ be preserved.
+If a nonzero real polynomial in $|x|,|y|,|x+y|$ vanishes on $E$, then
+$d(E)\ge6$, including when $\ell=0$. No algebraicity or primeness
+assumption on $E$ is needed.}
+
+\result{Theorem 3. Positions}{Suppose $E\subseteq M$ is algebraic on
+the energy surface and $I(E)$ is prime of height five. The following
+two assertions are equivalent.
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\parskip{1pt}
+\item $E$ is preserved and some nonzero polynomial in the six position
+coordinates alone vanishes throughout $E$.
+\item $\ell=0$, at least one state of $E$ has $n\ne0$, and there
+is a polynomial $f$ on $\R^3$ with $f(a\times b)\ne0$ for some $a,b$,
+such that $f(tn)=0$ for every state of $E$ and every $t\in\R$.
+\end{enumerate}}
+The quantifier over $t$ discards area. It amounts to imposing the
+homogeneous parts of $f$ separately. The theorem tests a given prime
+family, including its collinear states. It does not prescribe arbitrary
+additions at collinearity or imply that every choice of $f$ gives a prime.
+
+\lead{The case left by this argument.}
+Could a fifth constraint at $\ell=0$ involve velocities while leaving
+the positions algebraically free? The companion classification rules
+this out. Smaller families remain to be classified. The examples here
+belong to the familiar class of motions in lower dimension in \lit{1}.
+
+\partline{Reading guide}
+\pagego{proofstart}{Equations and levels, p.}\qquad
+\pagego{examples}{Examples, p.}\qquad
+\pagego{tilt}{Positions, p.}\\
+\pagego{strategy}{Nonzero angular momentum, p.}\qquad
+\pagego{review}{Verification, p.}
+
+\noteat{proofstart}{3\quad Equations in the centered frame}
+Write the positions and velocities as $r_i,\dot r_i$. For $x=r_2-r_1$,
+$y=r_3-r_2$, put $Q=[x\ y]$, $V=\dot Q=[u\ w]$. The conjugate momenta are $p=-m_1\dot r_1$, $q=m_3\dot r_3$. Thus
+\[
+ B=\begin{pmatrix}a&-b\\-b&d\end{pmatrix},\qquad
+ a=\frac1{m_1}+\frac1{m_2},\quad b=\frac1{m_2},\quad
+ d=\frac1{m_2}+\frac1{m_3},\qquad V=[p\ q]B .
+\]
+Indeed $m_2\dot r_2=p-q$. Centering recovers $r_1$ from
+$(\sum m_i)r_1=-(m_2+m_3)x-m_3y$. Since $ad>b^2$, $B$ is positive
+definite. Write $z^2=z\cdot z$, also over extension fields.
+
+The edge indices $e=(1,0)^\up,(0,1)^\up,(1,1)^\up$ correspond to
+the pairs $12,23,13$. Set $x_e=Qe$, $v_e=Ve$, $\rho_e=|x_e|$ and
+$\kappa_e=Gm_i m_j$ for the pair $ij$. Our conventions give
+\[
+ T=\tfrac12(u\cdot p+w\cdot q),\qquad
+ U=\sum_e\frac{\kappa_e}{\rho_e},\qquad H=T-U,\qquad
+ L=x\times p+y\times q .
+\]
+For a spatial vector $z$, let $P_e(z)$ vary $Q$ by $z(Be)^\up$, fixing
+$V$, and $V_e(z)$ vary $V$ by the same matrix, fixing $Q$.
+The derivative along the motion is
+\[
+ D=D_0+A,\qquad D_0=V\cdot\partial_Q,\qquad
+ A=-\sum_e\kappa_e\rho_e^{-3}V_e(x_e).
+\]
+Here the middle dot contracts all six entries. Differentiating a
+length means using $2\rho_e\,d\rho_e=2x_e\cdot dx_e$.
+
+For each pair this formula gives the difference of the two
+accelerations from Newton's law. In particular $V_e(z)T=z\cdot v_e$,
+so $AT=D_0U$. The torques of the pair forces cancel. Hence
+$DH=DL_i=0$, and centering persists by cancellation of the total force.
+The vector field is smooth off collisions. Local existence through
+\emph{every} valid state will be essential in passing to equations.
+
+\noteat{algebra}{4\quad A ring that remembers the distances}
+Use the Cartesian ring $C=\R[Q,V]$ and the auxiliary rings
+\[
+ \ringB=\R[Q,(\rho_e^{\pm1})_e]/(\rho_e^2-x_e^2)_e,\qquad
+ K=\Frac\ringB,\qquad \ringA=\ringB[V].
+\]
+In these formulas the lengths are indeterminates subject to the three
+displayed relations. Physical evaluations always use positive lengths.
+
+\lead{No hidden polynomial relation.}
+Each $x_e^2$ is an irreducible rank-three quadratic in $\R[Q]$.
+They are pairwise nonassociate, so no nonempty product is a square
+in $\R(Q)$. Successive quadratic extensions give degree eight, with
+the square-free products of the roots as basis. To see the induction,
+if an element of the base becomes a square after adjoining $\sqrt c$,
+squaring $r+s\sqrt c$ forces $rs=0$. Thus only the square class of
+$c$ is lost at each step. The monic relations give the same free basis
+before localization. In particular $\ringA$ is a domain. Each of the
+eight independent sign choices gives an automorphism over $\R(Q)$.
+
+$K$ admits an ordering. Order the rational function field, then
+take the positive roots of the three nonzero sums of squares in a real
+closure. Alternatively embed it into an ultrapower of $\R$ at
+independent real positions away from collisions. A nonzero element
+of $\ringB$ cannot vanish on a real open set of positions. The product
+of its sign transforms is nonzero and rational in $Q$, with denominators
+that can be cleared by the squared distances.
+
+\lead{Counting in either ring.}
+For a set $E$ of valid states let $\ideal(E)$ denote its vanishing ideal
+in $\ringA$. Its contraction is $I(E)$. In fact for every ideal $W$
+of $\ringA$,
+\[
+                 \hgt W=\hgt(W\cap C).
+\]
+The ring before inverting the lengths is integral over $C$. For each
+prime, incomparability and going down over the integrally closed
+domain $C$ give equality of heights. Localization preserves all primes
+below an unremoved prime. For ideals compare containing primes in the
+integral extension by lying over in the quotient. Under localization,
+contract the ideal first. Its minimal primes avoid the denominators
+by saturation. Taking the minimum proves the formula.
+
+\noteat{bridge}{5\quad From real motions to invariant primes}
+\lead{The physical energy selects the signs.}
+Suppose $W\subset\ringA$ contains $H-h$ and a valid state $r$ of energy
+$h$ annihilates $W\cap C$. Lift its Cartesian evaluation kernel to a
+prime of $\ringA$ containing $W$. Indeed, lift first before localization
+by lying over modulo the contracted ideal. All three squared lengths
+are nonzero at $r$, so the lift avoids the denominators.
+
+In the quotient domain all Cartesian coordinates have their real
+values at $r$, and each length is one of the two signs of its physical
+value. The kinetic energy is fixed. Changing any nonempty set of
+signs strictly decreases the sum of the three positive real terms in
+$U$. Equal energies force identical signs. Thus $r$ annihilates $W$.
+
+This proves that on a given energy surface the Cartesian and auxiliary
+equations of a family give the same real zero locus. Noetherianity
+makes the list finite. Primeness also agrees. If $I(E)$ is prime,
+lift it to a prime above $\ideal(E)$ with precisely that contraction.
+Apply the sign argument to this lifted ideal at each point of $E$.
+It lies inside $\ideal(E)$, so equality holds. The converse follows
+by contraction.
+
+\lead{Differentiation and propagation.}
+If $E$ is preserved, differentiate each equation along a local solution
+through each of its points. Thus $D\ideal(E)\subseteq\ideal(E)$.
+Conversely the regular real zero locus of any $D$-stable ideal persists.
+A finite generating list evaluated on a solution satisfies a homogeneous
+linear system with continuous coefficients. Uniqueness propagates its
+zero value throughout the interval.
+
+Every prime minimal over a $D$-stable ideal $I$ is $D$-stable.
+Localize at that prime $P$, so $\sqrt{I_P}=P_P$. For $f\in P_P$ choose
+$m\ge1$ with $f^m\in I_P$. In $D^m(f^m)$ all terms except $m!(Df)^m$
+contain $f$. Reduction modulo $P_P$ gives $Df\in P_P$ in characteristic
+zero. Contract to conclude.
+
+\noteat{rank}{6\quad Four independent conserved quantities}
+Put $J=(H-h,L-\ell)\subset\ringA$, with three angular generators.
+A useful operation takes a prime $P$ and a derivation $X$ to
+\[
+ P^{X}=\{f:X^j f\in P\ \text{for every }j\ge0\}.
+\]
+This is prime, being the kernel of the Taylor map with coefficients
+$X^jf/j!\bmod P$ into $(\ringA/P)[[t]]$. It retains every $X$-constant
+in $P$. The inclusion $P^X\subset P$ is strict whenever a derivative of
+some element escapes $P$. Each strict step down costs at least one unit
+of height.
+
+\lead{First keep just the angular equations.}
+Let $P$ have height at most three and contain the components of
+$E_L=L-\ell$. We claim that some coordinate of $n=x\times y$ escapes
+$P$. Otherwise choose distinct $i,j$ with $(x\times e_i)_j\notin P$,
+possible since $x^2$ is a unit. Here $e_i$ are spatial basis vectors.
+Apply the operation four times, in order.
+
+\smallskip
+{\renewcommand{\arraystretch}{1.18}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Variable shifted & Direction & Equation that escapes\\
+\midrule
+$p$ & $e_i$ & $(E_L)_j$\\
+$p$ & $e_j$ & $(E_L)_i$\\
+$y$ & $e_i$ & $n_j$\\
+$y$ & $e_j$ & $n_i$\\
+\bottomrule
+\end{tabular*}}\smallskip
+
+Each shift keeps the later equations fixed. All four derivatives are
+the chosen nonzero element up to sign. The four strict drops contradict
+the height bound.
+
+Now pick $i$ with $n_i\notin P$. Shift $q$ by $e_i$, then $p$ by
+$e_i$, then $p$ by $y$. The successive equations
+$E_L\cdot x,E_L\cdot y,(E_L)_i$ have derivatives $n_i,-n_i,n_i$,
+and again later equations survive. The bottom prime is zero. Hence
+$\hgt P=3$ and $P$ contains no nonzero element of $\ringB$.
+
+\lead{Restore energy.}
+For a prime of height at most four containing $J$, first shift $p$
+by $x$. This fixes $L$ and the second derivative of $H$ is $ax^2$,
+a unit. The drop is strict and retains all position equations. The
+previous paragraph gives height four and zero contraction to $\ringB$.
+
+\noteat{level}{7\quad One component, realized by real states}
+Every minimal prime of $J$ has height at most four by the height
+theorem. By the preceding argument all survive passage to $K[V]$.
+Over $K$, $x,y$ are independent and the linear map
+$(p,q)\mapsto x\times p+y\times q$ has rank three. Its kernel has
+dimension three. On the affine fiber $L=\ell$, the leading part of
+$H-h$ is the restriction of $T$ to this kernel. It has rank three
+by positivity over the ordered field $K$. A product of two linear
+forms has rank at most two. The restricted quadratic is therefore
+irreducible and the localized joint ideal prime. Thus $J$ has a
+unique minimal prime $P_0$.
+
+\lead{An open set of actual states.}
+Set $\Delta=n^2$ and prescribe noncollinear $x,y$ and real numbers
+$A_1=x\cdot p$, $A_2=y\cdot p$. Solve the angular equation by
+\[
+\begin{aligned}
+ p&=\frac{(A_1 y^2-A_2 x\cdot y)x+(A_2 x^2-A_1 x\cdot y)y
+             -(\ell\cdot y)n}{\Delta},\\
+ q_*&=\frac{(\ell-x\times p)\times y}{y^2},\qquad q=q_*+t y .
+\end{aligned}
+\]
+Indeed $n\cdot p=-\ell\cdot y$, so $\ell-x\times p$ is perpendicular
+to $y$. Require the open inequality
+\[
+             T(p,q_*)<h+Gm_1m_2/|x|.
+\]
+Take orthogonal unit vectors $i,j$ perpendicular to $\ell$. At
+$x=s i$, $y=j$, $A_1=A_2=0$, we have $p=0$, with $q_*$ independent of
+$s$. All sufficiently small $s>0$ work. As a function of $t$, kinetic
+energy is strictly convex quadratic, starting below $h+U$. Its positive
+crossing gives a valid state with $w\cdot y>0$.
+
+Hence eight polynomial parameters range over an open subset of
+$\R^8$. Their independence gives $d(M)\le4$ by the dimension theorem
+for affine domains, applied to a component on which they remain
+independent. Such a component exists since there are finitely many.
+Every evaluation on $M$ kills $P_0$. A prime properly above $P_0$ has
+height at least five, so $\ideal(M)=P_0$. This proves the first part of
+Theorem~1 and shows that $M$ has no position equation.
+
+\noteat{examples}{8\quad One plane or a choice of planes}
+If $x,y,u,w$ all lie in a given plane through the origin, they remain
+there. Both accelerations are linear combinations of $x,y$ with
+continuous scalar coefficients along a regular motion. The four
+components normal to the plane consequently solve a homogeneous linear
+system. This works even when the triangle flattens. At a lineup, a position test alone would miss the normal velocities.
+
+\lead{Nonzero angular momentum.}
+Take all states of $M$ whose four columns are perpendicular to $\ell$.
+These equations cut out a proper family because $x\cdot\ell$ is a
+nonzero position polynomial. In the chart on the previous page keep
+$x,y$ in this plane. Then $p,q$ are also in the plane. The four planar
+position coordinates and $A_1,A_2$ range over an open set of $\R^6$.
+Thus the family has height at most six. The exclusion proof starting on
+\pagego{strategy}{p.} will force equality.
+
+\lead{Zero angular momentum.}
+Prescribe the first coordinate axis. Take all states for which a plane
+containing that axis contains all four columns. Equivalently, the
+matrix of their projections onto the last two coordinates has all
+$2\times2$ minors zero. Each initial plane persists. The family is
+proper by the equation $x_1y_2-x_2y_1=0$, numbering entries $0,1,2$.
+
+Here are seven free parameters. Take $x_0,x_1,x_2,y_0,y_1,p_0,p_1$
+with $x_1,y_1>0$ and $x_0y_1-x_1y_0\ne0$. Put
+\[
+ y_2=\frac{x_2y_1}{x_1},\quad p_2=\frac{x_2p_1}{x_1},\quad
+ q_*=\left(\frac{x_0p_1-x_1p_0}{y_1},0,0\right),\quad q=q_*+ty.
+\]
+All columns belong to the indicated plane and direct substitution
+gives $L=0$. The same strict kinetic inequality holds near
+$x=(0,s,0)$, $y=(1,1,0)$, $p=0$ for small $s>0$. Solve for $t$ as
+before. This open projection gives height at most five. Since
+$I(M)$ is prime of height four, every proper algebraic subset costs at
+least one more condition. This proves the exact minimum at $\ell=0$.
+
+\noteat{axial}{9\quad An irreducible example at zero}
+\includegraphics[width=\linewidth]{planes.pdf}
+{\small\color{ink}\begin{minipage}[t]{.475\linewidth}\raggedright
+\textbf{Nonzero angular momentum.}\\
+The vector fixes the perpendicular plane in this example.
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}\raggedright
+\textbf{Zero angular momentum.}\\
+Two planes through a fixed axis can support distinct motions.
+\end{minipage}\par}
+\medskip
+The seven-dimensional example also yields a prime family. The
+following observation will let us work with one algebraic component
+at a time without losing contact with actual real motions.
+
+\lead{Real points on a minimal component.}
+For a prime $P$ minimal over $\ideal(E)$, set
+\[
+ E_P=\{r\in E:\text{every element of }P\text{ vanishes at }r\}.
+\]
+Then $\ideal(E_P)=P$. Indeed for each of a finite set of generators
+$f_i$ of $P$, localization at $P$ gives $a_i\notin P$ and $k_i\ge1$
+such that $a_i f_i^{k_i}\in\ideal(E)$. At each state of $E$ where
+$a=\prod_i a_i\ne0$, every $f_i$ vanishes. Thus any equation $g$ of
+$E_P$ satisfies $ag\in\ideal(E)\subseteq P$. Since $a\notin P$, $g\in P$.
+Real evaluations on $E_P$ thus detect every element outside $P$.
+
+Apply this to the full axial family $E$ from the preceding page.
+Choose a minimal prime of height five. Its regular real zero locus
+lies inside $E$, since $E$ is algebraic on the energy surface. This
+locus is exactly $E_P$. It is nonempty, has full ideal $P$ and is
+preserved by minimal-prime stability and propagation. Contraction
+gives a prime Cartesian example of height five at every $h$.
+
+\readnote{This argument only needs one minimal component. It makes no
+claim about the primeness of the entire axial family. The formal proof
+also constructs a prime component directly from the open chart.}
+
+\noteat{tilt}{10\quad Which position equations can persist?}
+Let $E\subset M$ be preserved and let $P$ be a minimal prime of
+$\ideal(E)$ of height at most five. Suppose a nonzero polynomial
+$f(Q)$ lies in $P$. Since $P$ is $D$-stable, $b_f=Df$ lies in $P$.
+It is linear in the momenta.
+
+\result{Momentum variations}{If $X$ shifts $(p,q)$ by two vectors
+depending only on the positions and $XL_i\in P$ for every $i$, then
+$Xb_f\in P$.}
+
+First take $X$ to shift $p$ by $x$ and $Y$ to shift $q$ by $y$.
+Both fix $L$. Suppose $d_1=Xb_f\notin P$. Put $d_2=Yb_f$ and
+$Z=d_1Y-d_2X$. These coefficients are position functions, so
+$Zb_f=0$, and
+\[
+                  Z^2H=2T(-d_2x,d_1y)
+\]
+in momentum coordinates. This is positive at a real point of $E_P$
+with $d_1\ne0$, which exists by the preceding page. Therefore
+$P^Z\subsetneq P$. It keeps $b_f$, the angular equations and $f$.
+Next take $(P^Z)^X$. The drop is strict because $Xb_f=d_1\notin P$.
+The new prime has height at most three and retains the angular
+equations and $f$, contradicting \pagego{rank}{the rank test on p.}.
+
+Now take any $X$ as in the claim, and take $Y$ to be the first
+radial shift just treated, of $p$ by $x$. Thus $d_2\in P$.
+If $d_1\notin P$, then $Z^2H\equiv a d_1^2 x^2\bmod P$ is again
+outside $P$. Both drops still keep the angular equations. Indeed
+$ZL_i$ and $XL_i$ are position functions in $P$ and all further
+or mixed momentum derivatives vanish. The claim follows.\markdone
+
+\lead{Why use two variations?}
+One removes the energy condition while keeping the linear velocity
+equation. The second removes that equation, leaving too little room
+for a nontrivial restriction on the positions.
+
+\noteat{columns}{11\quad Changing the triangle in its plane}
+Apply the momentum-variation result to $(\delta p,\delta q)$ equal to
+$(x,0),(0,y),(y,x)$. The resulting changes of $(x,y)$ that preserve
+$P\cap\R[Q]$ infinitesimally are
+\[
+ (ax,-bx),\qquad(-by,dy),\qquad(ay-bx,dx-by).
+\]
+The three matrices acting on $Q$ from the right are $S B$, where $S$
+ranges over a basis of symmetric $2\times2$ matrices. The commutator
+of the first two gives, up to sign, $b\left(\begin{smallmatrix}0&1\\
+-1&0\end{smallmatrix}\right)B$. As $b\ne0$ and $B$ is invertible, all variations $\delta Q=Q C$ preserve the ideal.
+
+\lead{From infinitesimal to finite changes.}
+Fix a state in $E_P$ and any real $2\times2$ matrix $C$.
+Set $R(t)=1+tC$ with $1$ the identity. For each $f\in P\cap\R[Q]$,
+multiply the derivative of $f(QR(t))$ by $\det R(t)$. The result is
+a polynomial combination of the four infinitesimal variations of $f$
+evaluated at $QR(t)$, by $R\,\mathrm{adj}(R)C=(\det R)C$.
+
+All these substituted ideal elements vanish at zero. If all vanish
+to order at least $k$, their derivatives do too because $\det R(0)=1$.
+Thus they vanish to order at least $k+1$. They are polynomials and
+therefore identically zero. Taking $t=1$ permits every linear
+combination of the two columns, even singular changes. The conclusion
+concerns the position equations. The transformed columns need not
+describe states of $E_P$ at the old velocities.
+
+\lead{A component cannot consist only of lineups.}
+Otherwise every component of $n$ belongs to $P$. For a constant
+vector $z$, shift $(p,q)$ by $((x\cdot y)z,-x^2z)$. At lineups this
+preserves $L$ to first order. At $y=sx$ the variation of $Dn$ is
+\[
+ -x^2\left(\frac{s^2}{m_1}+\frac{(s+1)^2}{m_2}+\frac1{m_3}\right)x\times z .
+\]
+At any regular real point choose $z$ with $x\times z\ne0$.
+This contradicts the momentum-variation result applied to $n$.
+
+\noteat{directions}{12\quad Distance and plane restrictions}
+\lead{Proof of Theorem 2.}
+Assume $d(E)\le5$. Choose a minimal prime $P$ of $\ideal(E)$ of
+height at most five. There is a noncollinear state in $E_P$ by
+\pagego{columns}{p.}. If a nonzero polynomial in the three lengths
+vanished on $E$, the product of that polynomial over all eight sign
+choices would be a nonzero polynomial in the three squared lengths
+vanishing on $E$. The product here is taken in three independent
+indeterminates, so it is nonzero before evaluation.
+
+Substitution gives a position equation in $P$. The finite changes on
+the preceding page preserve that equation on \emph{all} pairs in the
+chosen plane. Every triple of lengths $a_1,a_2,a_3\in(1,2)$ satisfies
+the strict triangle inequalities. In an orthonormal basis of the plane
+take
+\[
+ x'=(a_1,0),\quad y'=(t,\sqrt{a_2^2-t^2}),\qquad
+ t=\frac{a_3^2-a_1^2-a_2^2}{2a_1}.
+\]
+The squared-length polynomial vanishes on the open box $(1,4)^3$,
+a contradiction.\markdone
+
+\lead{Necessity in Theorem 3.}
+Set $P=\ideal(E)$, prime by the sign argument. Suppose $E$ persists
+and $g(Q)\ne0$ is a position polynomial vanishing on $E$. By the
+nonzero case of Theorem 1, proved below, $\ell=0$. Some state has $n\ne0$ by \pagego{columns}{p.}.
+
+Pick a noncollinear pair $x_*,y_*$ where $g\ne0$, and put
+$n_*=x_*\times y_*$. Choose constants $a_*,b_*$ with
+$a_*\times n_*=x_*$ and $b_*\times n_*=y_*$. Then
+\[
+ f(N)=g(a_*\times N,b_*\times N)
+\]
+is nonzero at $n_*$. For $N=tn$ both arguments are combinations of
+$x,y$, by the vector triple product. The finite changes therefore
+give $f(tn)=0$ on $E$ for every $t$. In particular $P$ is minimal over
+$J+(f(n))$, since no prime over $J$ of height at most four contains
+this nonzero position polynomial.
+
+\noteat{converse}{13\quad Why the plane condition suffices}
+Suppose the second assertion of Theorem 3 holds. The nonzero
+polynomial $f(x\times y)$ is a position equation on $E$. It remains
+to prove persistence. The issue is the boundary where $n=0$. Every
+polynomial condition on $n$ that holds on an entire line through the
+origin automatically holds at that point, whatever the velocities.
+
+\lead{Use the velocities at a lineup.}
+Let $E'$ consist of the states in $M(h,0)$ for which there exists a
+nonzero $N$ perpendicular to all four columns $x,y,u,w$, with
+$f(tN)=0$ for all real $t$. This family persists by the fixed-plane
+argument. Every one of its states satisfies $f(n)=0$, including when
+$n=0$.
+
+At a noncollinear state of $E$, dotting $L=0$ with $x$ and $y$ gives
+$n\cdot q=n\cdot p=0$. Thus both velocities are in the position
+plane, and the state belongs to $E'$. Choose a component $n_i$
+nonzero somewhere on $E$, using the noncollinear witness. If $g$ vanishes
+on $E'$, then $n_i g$ vanishes on all of $E$. By primeness
+$g\in\ideal(E)$. Consequently
+\[
+      J+(f(n))\ \subseteq\ \ideal(E')\ \subseteq\ \ideal(E).
+\]
+The last prime has height five. Any smaller prime over $J$ has
+height at most four and hence contains no nonzero position equation.
+So $\ideal(E)$ is minimal over the invariant ideal $\ideal(E')$.
+
+Minimal-prime stability and propagation on \pagego{bridge}{p.}
+now apply. Because $E$ is algebraic on the physical energy surface,
+its equations recover exactly $E$ on the regular real states.
+This proves persistence and completes the converse.\markdone
+
+\lead{What controls the exception.}
+A position equation can select directions of planes. Once a direction
+occurs at a noncollinear state, every pair of vectors in that plane
+satisfies the same position equations. This statement about polynomial
+identities does not guarantee a choice of velocities at prescribed
+energy for each such pair.
+
+\noteat{strategy}{14\quad The proof at nonzero angular momentum}
+Assume $\ell\ne0$. It remains to show that no $D$-stable prime $P$
+of height five can contain $J$. We have to allow an equation that mixes
+positions and velocities. The preceding argument would miss a family with six
+algebraically free position coordinates.
+
+\lead{The distinction from a first integral.}
+A polynomial quantity might vanish forever whenever it vanishes once,
+without being constant on other motions. Even after turning such an
+equation into a first integral, the resulting conservation law may be
+valid only on a single level. A theorem classifying algebraic integrals
+on the entire phase space, such as Bruns' theorem \lit{2}, leaves this
+step to be proved.
+
+\topic{The argument in four steps}
+\lead{1. Free three angular parameters.}
+Two rotations and a dilation reduce a putative prime of height five
+to one of height two in $K[V]$, with no polynomial restriction on $L$.
+Set $S=L\cdot L$, $c=h\,\ell^2$ and
+\[
+       B_*=\begin{cases}1&c=0,\\ S&c\ne0,\end{cases}
+       \qquad F=H B_*-c .
+\]
+One of the two remaining conditions is $F=0$. In particular at zero
+energy we keep the equation $H=0$ itself.
+
+\lead{2. Produce a first integral on this level.}
+On $F=0$ take a polynomial defining a divisor, normalize its highest
+velocity term and multiply by its velocity reversal. This yields a
+nonzero first integral independent of $L$ there.
+
+\lead{3. Test the highest velocity terms.}
+The leading form of $F$ is $TB_*$. We study the branch $T=0$ in a
+polynomial quotient. We isolate each pair force in turn. Together they imply that every
+conserved leading term is stationary under variations fixing $T$
+and $L$ on this cone.
+
+\lead{4. Detect a lower-order change.}
+A derivation that detects the new integral on $F=0$ would give one
+of those forbidden variations on $T=0$. This last step must allow
+changes of representative by multiples of $F$.
+
+\noteat{symmetry}{15\quad Freeing the angular parameters}
+Suppose $P$ is a $D$-stable prime of height five above $J$. Then
+$P_0\subsetneq P$. For each of the following changes $X$, replace both
+primes by their Taylor kernels from \pagego{rank}{p.}. Use the current
+pair at each step. Rotations commute with $D$. Dilation gives
+$[X,D]=-3D$ on the generators. In either case $D$-stability survives
+because $X^jD=D(X+\lambda)^j$ for the corresponding constant $\lambda$.
+
+Choose $j$ with $\ell_j\ne0$ and let $i,k$ be the two other indices.
+\begin{enumerate}\setlength\itemsep{3pt}\setlength\parskip{1pt}
+\item Rotate in the $i,j$ plane with $XL_i=L_j$. The equation
+$L_i-\ell_i$ escapes. The changes keep $H,S,L_k$ fixed.
+\item Rotate in the $k,j$ plane. The equation $L_k-\ell_k$ escapes
+since $L_j$ was outside even the original larger prime. Both $H$ and
+$S$ remain fixed.
+\item Give positions and lengths weight $2$, velocities weight $-1$.
+This gives $XH=-2H$, $XL=L$, $XS=2S$. The equation $S-\ell^2$
+escapes because $\ell^2>0$. The product $HS$ is fixed. When $h=0$,
+the equation $H=0$ itself survives all iterates.
+\end{enumerate}
+At each step the indicated equation was in both primes and its
+derivative escaped both. Each chain descends strictly. The same
+witnesses show three strict drops on contraction to $\R[L]$, a ring
+of dimension at most three. Thus the last larger prime $P_*$ has
+height at most two, contains $F$, and satisfies no nonzero polynomial
+relation on $L$. More explicitly the preimages in $\R[z_1,z_2,z_3]$
+under $z_i\mapsto L_i$ form a strict descending chain of length three
+ending in zero.
+
+\lead{A remaining point.}
+We must prove the two primes stay distinct throughout. Without this,
+the single equation $F=0$ could already give the entire reduced family.
+
+\noteat{separate}{16\quad Why two components stay distinct}
+At one of the three steps write $P_1\subsetneq P_2$ for the current
+pair, and $\phi$ for the map to $\Frac(\ringA/P_1)$. An $X$-constant in
+$P_2\setminus P_1$ would separate their Taylor kernels. Suppose none
+exists. For $a'\in P_2\setminus P_1$, $\phi(a')$ is transcendental over
+the field generated by the images of the $X$-constants. Otherwise clear
+denominators in a relation and cancel the smallest power of $\phi(a')$.
+The remaining constant coefficient would belong to $P_2$ and lie
+outside $P_1$, contrary to the supposition.
+
+In characteristic zero a derivation of the quotient field can then
+kill this subfield and send $\phi(a')$ to one. Extend a transcendence
+basis containing $\phi(a')$ and differentiate the algebraic extension
+by separability. Compose with $\phi$ to get a variation $\delta$ that
+kills $P_1$ and all $X$-constants. We show it must be zero. In the next
+two paragraphs all coefficients are evaluated by $\phi$.
+
+\lead{At either rotation.}
+Let $r=i$ or $k$ as appropriate. We have $\delta L_r=0$ from the
+equation still in $P_1$. The invariant $L_r^2+L_j^2$ then forces
+$\delta L_j=0$. Here $L_j$ and $L_r^2+L_j^2$ are nonzero because they
+were nonzero at the original real angular vector. For every rotating
+coordinate pair its dot product and determinant with $(L_r,L_j)$
+are fixed. Differentiating both determines the two variations as zero.
+The other coordinates and the distances are rotation constants.
+
+\lead{At dilation.}
+Now $\delta S=0$ and $S=\ell^2\ne0$. For any distance $\rho$, the
+invariant $S/\rho$ gives $\delta\rho=0$. Each position component divided
+by $\rho$ and each squared velocity component multiplied by $\rho$ is
+invariant. These force all variations to vanish. A velocity coordinate
+zero in the field is already killed as an element of $P_1$.
+
+In each case this contradicts $\delta a'=1$. The final lower prime
+contains the nonzero $F$, so the final larger prime has height exactly
+two.
+
+\noteat{localize}{17\quad Why all positions can be treated as free}
+The next step is to pass from $\ringB$ to its fraction field $K$.
+We need $P_*\cap\ringB=0$. The reduced prime need not come from a
+real family, so this argument cannot use positivity at a point of
+that component.
+
+Suppose the contraction is nonzero. It contains a nonzero ordinary
+position polynomial by multiplication over the distance signs and
+clearing denominators. Choose $f$ of least degree. Some partial derivative is nonzero, hence outside $P_*$. Thus
+\[
+              b_f=Df=\sum_{\mu}V_\mu\,\partial_{Q_\mu} f
+\]
+belongs to $P_*$ and is linear with at least one coefficient
+outside $P_*$. Here $\mu$ runs over the six entries.
+
+Let $k_*$ be the fraction field of the image of $\ringB$ modulo
+$P_*$. First kill the contraction in $\ringB[V]$, then impose
+$b_f=0$ over $k_*$. This gives two strict increases of primes from
+zero, both inside $P_*$. Indeed, after extending to $k_*[V]$, the
+nonzero linear form generates a prime, which we contract back.
+
+The equation $F$ gives a third strict step. For $c\ne0$, its value at
+$V=0$ is $-c$, so it cannot vanish identically on the hyperplane
+$b_f=0$. For $c=0$, the leading quadratic of $H$ has rank six even
+over $k_*$. Restricting to a hyperplane lowers rank by at most two,
+so again $F$ does not vanish identically. This contradicts height two.
+
+\result{The reduced problem}{Localization gives a $D$-stable prime
+$\mathfrak p\subset K[V]$ of height two containing $F$ and no nonzero
+polynomial in $L$ over $\R$.}
+
+All primes below $P_*$ avoid the same denominators, so its height
+is unchanged. The derivative extends by the quotient rule. The next step is to find a single equation whose derivative is a
+multiple of it on the level $F=0$.
+
+\noteat{factor}{18\quad Factorization on the single level}
+Write $R=K[V]/(F)$ and $\mathrm i^2=-1$. We will use unique
+factorization in $R[\mathrm i]$. The same proof will give it for
+$K[\mathrm i][V]/(T)$ on setting the potential and $c$ to zero.
+
+\lead{Irreducibility.}
+$T$ and $S$ have ranks six and three over both fields, so are
+nonassociate prime quadratics. For $c=0$ the leading form proves $F$
+irreducible. For $c\ne0$ each factor of $F$ is a unit modulo $S$.
+The quotient by $S$ is a graded domain and has only scalar units.
+Thus the leading term of any nonconstant factor is divisible by $S$.
+Two such factors would give $S^2\mid TS$, impossible.
+
+\lead{A direction making the equation linear.}
+Set
+\[
+ \lambda=(b+\mathrm i\sqrt{ad-b^2})/d,\quad Z=x+\lambda y .
+\]
+Take the velocity $e_0$ with momenta $(Z,\lambda Z)$. Then
+$L(e_0)=0$ and $T(e_0)=0$. Define $\alpha$ by
+$T(V+s e_0)=T(V)+s\alpha(V)$. At momenta $(x,0)$ it equals
+$(a-b\lambda)(x^2+\lambda x\cdot y)\ne0$. Thus $\alpha$ is
+nonzero on the angular kernel. Restricting to $\alpha=0$ leaves
+$L$ surjective and $T$ of rank at least four. The irreducibility
+argument applies again, proving $\alpha$ prime in $R[\mathrm i]$.
+
+\lead{Localize at that prime.}
+$B_*$ is a unit in $R$ since either $B_*=1$ or $HB_*=c\ne0$.
+Substituting $V\mapsto[V]+s e_0$ sends $F$ to $s\alpha B_*$
+and fixes $\alpha,B_*$. After inverting $\alpha B_*$ the inverse sends
+\[
+             s\longmapsto F/(\alpha B_*),\qquad
+       [V]\longmapsto V-e_0 F/(\alpha B_*).
+\]
+Hence the polynomial ring in $s$ over $R[\mathrm i]_\alpha$
+is isomorphic to a localization of a polynomial ring over a field.
+Unique factorization descends to the coefficient ring and then to
+$R[\mathrm i]$ by the one-prime localization criterion.
+
+\noteat{divisor}{19\quad An equation that divides its derivative}
+The image $\bar{\mathfrak p}$ in $R$ is a nonzero prime of height
+one. We seek a nonzero element $\bar q\in\bar{\mathfrak p}$ satisfying
+$D\bar q=\bar b\bar q$. Bars indicate classes modulo $F$. The derivative
+is well defined because $DF=0$.
+
+\lead{Descend a factor by its norm.}
+Factor a nonzero element of $\bar{\mathfrak p}$ in $R[\mathrm i]$.
+Conjugation $\sigma$ fixes $R$. The product of the factor norms, up to
+a unit, is the square of that element. Thus some prime factor $z$
+has $z\sigma z\in\bar{\mathfrak p}$. The contraction of $(z)$ equals
+$\bar{\mathfrak p}$. Indeed it contains this nonzero norm. For any
+real element divisible by $z$ upstairs, its square is divisible by
+$z\sigma z$ downstairs, so it belongs to $\bar{\mathfrak p}$. Use
+height one.
+
+Extend $D$ by $D\mathrm i=0$. If $z\nmid \sigma z$, differentiate
+$z\sigma z$ in the contracted ideal to get $z\mid Dz$. Otherwise
+$z$ divides both the real and imaginary parts of $z$. Their derivatives
+also lie in the contraction, again giving $z\mid Dz$. Thus
+$\bar q=z\sigma z$ divides $D\bar q$ in $R$. The quotient is fixed by
+conjugation.
+
+\lead{Why the top terms need care.}
+Choose a lift of $\bar b$ with least velocity degree. We need that
+degree to be at most one. Although $D$ raises degree by at most one,
+a product of two lifts may shorten after subtracting a multiple of
+$F$. If $c=0$, the leading equation is the prime $T$. Both least-degree
+lifts survive modulo $T$ in their top terms, so their product has
+additive degree in the quotient.
+
+If $c\ne0$, the leading equation $TS=0$ has two different factors.
+A least-degree lift need only survive on one of them. To compare
+degrees we must first arrange that the two top terms survive on
+the same factor.
+
+\noteat{expose}{20\quad Making a chosen leading term visible}
+For $c\ne0$ write $F=AB'-c$, with $(A,B')$ equal to $(H,S)$ or
+$(S,H)$ on this page. Their leading quadratic forms $A_2,B'_2$ are
+distinct primes. We claim that for any $\bar u\ne0$ there is $k\ge0$
+such that $(B')^k\bar u$ has a lift whose top term survives modulo $A_2$.
+
+Suppose all lifts of all these shifts fail. For a lift $r$ of degree
+$n$, write $r=Ay+r'$ with $\deg r'<n$ by cancelling the leading term.
+The next shift is represented by $B'r'+cy$. If $\deg r'=n-1$ then
+its top term is $B'_2 r'_{n-1}$, so $A_2\mid r'_{n-1}$. Cancel once
+more in $r$ itself, now taking $\deg r'\le n-2$. The next shift has
+a lift of degree at most $n$.
+
+Induction bounds all shifts in a single finite-dimensional $K$-space.
+Yet the shifts are independent. A relation would give a nonzero
+polynomial in $B'$ divisible by $F$, after cancelling $\bar u$ in
+the domain. Its top term lacks the factor $A_2$. This proves the claim.
+
+\lead{The cofactor is at most linear.}
+If $\bar b\ne0$, its least-degree lift survives at the top on at
+least one factor of $TB_*$. Shift $\bar q$ to survive on that same
+factor. Multiplication by powers of $H$ or $S$ keeps $\bar q$ in
+$\bar{\mathfrak p}$ and keeps the same cofactor because both quantities
+are conserved. The product of the two lifts now cannot shorten.
+Comparison with $Dq$ gives $\deg b\le1$.
+
+Finally shift $\bar q$ so its highest part $g$ survives on $T$,
+also if $\bar b=0$. Compare the top-degree terms of $Dq-bq$ modulo
+$F$. Splitting $b=b_0+b_1$ gives
+\[
+          g\not\equiv0\pmod T,\qquad D_0g\equiv b_1g\pmod T .
+\]
+The remaining task in constructing the integral is to remove $b_1$.
+
+\noteat{signs}{21\quad Free motion and changes of distance signs}
+On the kinetic cone let $A_0=K[V]/(T)$. We prove the following fact
+for use twice. If a nonzero $g\in A_0$ divides $D_0g$, then a scalar
+multiple by some $a_0\in K^\times$ is represented by a Cartesian
+polynomial and is killed by $D_0$.
+
+\lead{Real factorization.}
+The argument on \pagego{factor}{p.} gives unique factorization after
+adjoining $\mathrm i$. All units there are scalars, by grading.
+For a prime factor $z$ above a real irreducible, if $z$ and $\sigma z$
+are nonassociate, the contraction of $(z)$ is generated by $z\sigma z$.
+If associated, $\sigma z$ is a scalar multiple of $z$, so a nonzero
+real or imaginary part is associated to $z$ and generates the
+contraction. This real generator divides the given irreducible and
+is therefore associated to it. Every real irreducible is prime.
+The ring is Noetherian, so it has unique factorization.
+
+\lead{Suppose a prime factor moves.}
+For each prime factor $z$ of $g$, the product rule with multiplicities
+gives $z\mid D_0z$ in characteristic zero. Suppose some change of
+distance signs moves the prime ideal $(z)$. Work in an algebraic closure
+of $\Frac(A_0/(z))$. For any one edge with data $x,u$, both
+\[
+                  u^2,\qquad x^2 u^2-(x\cdot u)^2
+\]
+are nonzero there. Here and on the next page the two edges can be
+relabelled, with the third their sum.
+
+Indeed each displayed quadratic is prime in $A_0$. Any factorization
+into nonunits would yield two affine factors of that quadratic minus
+$\lambda T$ in $K[V]$ by grading. For $\lambda\ne0$ set $u=0$ and
+vary two entries of the complementary velocity. The result is a
+nonzero multiple of a sum of two squares. For $\lambda=0$ vary $u$
+in the plane perpendicular to $x$, using orthogonal vectors of equal
+nonzero square, $r$ and $x\times r/\rho_e$. The same test applies.
+Such a binary quadratic cannot split over the ordered field $K$.
+Both primes are sign-invariant, so neither can be divisible by $z$.
+
+\noteat{meet}{22\quad Why a sign change cannot move the prime}
+Take the subfield generated over $\R$ by the images of $Q,V$ on this
+prime divisor. Free motion $Q\mapsto Q+tV$ gives a homomorphism
+from that subfield to rational functions in $t$. Indeed every
+polynomial relation has all free derivatives zero there since $D_0$
+descends. Its Taylor expansion is exact. Denominators are nonzero
+at $t=0$.
+
+Each squared length along the line has two distinct finite roots
+by the two nonvanishing tests. If any nonempty product of the squared
+lengths were a square in the subfield, it would stay a square on the
+line. At both roots $t,s$ of a selected edge, another selected edge
+would have to vanish to give even multiplicity. Thus for some
+$b_1,b_2\in\{0,1\}$ both vectors
+\[
+  N_t=y+b_1x+t(w+b_1u),\qquad N_s=y+b_2x+s(w+b_2u)
+\]
+would have square zero. Here $t,s$ denote root values.
+
+\lead{Vary the positions.}
+With $u,w$ fixed, the relation $T=0$ contributes no restriction.
+Varying $x,y$ subject to the one linear equation $\delta z=0$ gives
+derivations to the algebraic closure. The defining ideal is $(T,z)$
+in $K[V]$. Differentiate its generators, extend by fractions and use
+separability. For $\delta x=0$, the simple roots stay fixed and
+$\delta y$ ranges over at least a plane. Both $N_t,N_s$ annihilate this
+plane, so are collinear. Their difference is fixed under the variation.
+Differentiate $(N_t-N_s)\times N_t=0$. A vector parallel to every
+allowed $\delta y$ must be zero. Hence $N_t=N_s$.
+
+The coefficient of $\delta y$ in $\delta z$ cannot vanish. Otherwise
+$N_t$ annihilates every vector, yet has arbitrary variation. Thus
+$\delta x$ can be arbitrary by adjusting $\delta y$. If $b_1=b_2$,
+equality contradicts $s\ne t$ and $(w+b_1u)^2\ne0$. Otherwise
+$x\in\lin(u,w)$. For independent $u,w$, differentiate
+$(u\times w)\cdot x=0$ to contradict arbitrary $\delta x$.
+Dependence would force $x$ parallel to $u$, also excluded.
+
+\noteat{free}{23\quad From free motion to a first integral}
+Thus all three squared lengths are independent modulo squares in the
+Cartesian subfield of the divisor. Its extension by the three roots
+admits all eight sign choices. Each acts on the evaluated coefficients
+as its original sign change and fixes the velocity variables.
+An element evaluating to zero still evaluates to zero after the change.
+This contradicts movement of $(z)$. All prime factors of $g$ are
+therefore fixed as ideals. Each sign transform of $g$ differs from it
+by a nonzero scalar.
+
+\lead{Remove the scalar and denominators.}
+Division by $T$ gives a unique representative of degree at most one
+in the first velocity coordinate. The leading coefficient of $T$ in
+that coordinate is a nonzero real constant. Normalize one nonzero
+coefficient of the representative to one. All coefficients are now
+fixed by the signs and lie in $\R(Q)$.
+
+Clear denominators, choosing $r=a_0g$ of least position degree in
+$B_0=(\R[V]/(T))[Q]$, where $a_0\in K^\times$. This ring embeds in
+$A_0$ by the same division. Every prime of $\R[Q]$ generated by an
+irreducible stays prime in $B_0$, since $T$ retains rank six over
+the residue fraction field and division still works. Minimality excludes these factors of $r$.
+
+We know $r\mid D_0r$ in $A_0$. The quotient is fixed by the signs,
+so has a Cartesian position denominator. Clear it and cancel all its
+prime factors. Thus $r\mid D_0r$ in $B_0$. The strict decrease in
+position degree forces $D_0r=0$, proving the assertion on
+\pagego{signs}{p.}.
+
+\lead{Use velocity reversal.}
+For the $g$ on \pagego{expose}{p.}, this gives $D_0a_0=-a_0 b_1$
+even before reduction modulo $T$, by degree. Hence
+$D(a_0q)=b_0(a_0q)\bmod F$. Velocity reversal fixes $F,b_0$ and
+anticommutes with $D$. Consequently
+\[
+               p_*=(a_0q)(V)\,(a_0q)(-V)
+\]
+has $D\bar p_*=0$ in $R$, with $0\ne\bar p_*\in\bar{\mathfrak p}$.
+Compare the reversal argument in \lit{3}.
+
+\noteat{highest}{24\quad A test on the kinetic cone}
+Let $p$ be any polynomial of velocity degree at most $n$ such that
+$Dp=Fr$. Denote its degree-$n$ term by $G_0$, allowing zero. For
+the rest of this section a congruence means reduction modulo $T$.
+
+\result{Leading-term test}{For every $\R$-derivation $Y$ of $K[V]$,
+\[
+ YT\equiv YL_1\equiv YL_2\equiv YL_3\equiv0
+                      \quad\Longrightarrow\quad YG_0\equiv0 .
+\]
+Here $T=0$ is an auxiliary polynomial equation. We never assign a
+nonzero real velocity zero kinetic energy.}
+
+\lead{Keep two orders of the equation.}
+Free streaming raises velocity degree by one and acceleration
+lowers it by one. If $r\ne0$, $\deg(B_*r)\le n-1$. Also $cr=0$
+or $\deg(cr)\le n-3$. Comparing degrees $n+1$ and $n-1$ gives
+\[
+        D_0G_0=T b,\qquad D_0k+AG_0+U b\equiv0,
+\]
+with $b=(B_*r)_{n-1}$, $k=p_{n-2}$. Missing terms are zero.
+
+The result follows immediately when $T\mid G_0$. Otherwise the free
+motion argument on \pagego{signs}{pp.}--\pageref*{p:free} gives
+$a_0\in K^\times$ such that $a_0G_0$ is Cartesian on the cone and is
+killed there by $D_0$. Thus $T\mid D_0a_0$. Since $D_0a_0$ is linear
+in velocities, it vanishes identically. All position derivatives of
+$a_0$ vanish by comparing coefficients. All derivations over $\R$
+therefore kill $a_0$, since the distance extension is separable.
+
+Scale $(G_0,b,k)$ by $a_0$. We may also replace this triple by
+\[
+           (G_0+Ty,\ b+D_0y,\ k-Uy)
+\]
+because $AT=D_0U$. These operations preserve both equations and
+the test. We may now assume $G_0$ Cartesian, so that $b$ is fixed
+under each change of distance signs by $D_0G_0=T b$.
+
+\noteat{isolate}{25\quad Isolating a single pair force}
+Fix an edge, abbreviating $x=x_e$, $v=v_e$, and set
+\[
+ q=x^2,\qquad \alpha=x\cdot v,\qquad \beta=v^2,\qquad
+ \Delta=q\beta-\alpha^2 .
+\]
+Write $S_e=P_e(v)$ for the position shear along that pair's
+velocity, using the operators defined on \pagego{proofstart}{p.}.
+Introduce the two variations
+\[
+       W=V_e(x)G_0,\qquad J_e=V_e(v)G_0-P_e(x)G_0 .
+\]
+We use $q$ and $J_e$ here only as local notation.
+
+Let $\sigma_e$ change the sign of $\rho_e$ alone. Subtract the
+transformed lower-order equation from the original. Only the chosen
+pair force and its potential change sign, in addition to the unknown
+$k$. As $D_0\rho_e=\alpha/\rho_e$, setting
+$u_*=\rho_e(k-\sigma_e k)/(2\kappa_e)$ gives
+\[
+                    qD_0u_*-\alpha u_*\equiv W-qb.
+\]
+All three pair couplings must be nonzero here. The term $-qb$ matters
+because conservation holds only modulo $F$.
+
+The commutators with $D_0$ give
+\[
+  D_0W\equiv J_e+\alpha b,\quad
+  D_0J_e\equiv-2S_eG_0+\beta b,\quad D_0(S_eG_0)\equiv0 .
+\]
+Indeed $[D_0,V_e(x)]=V_e(v)-P_e(x)$ and
+$[D_0,V_e(v)-P_e(x)]=-2P_e(v)$. Apply these to $G_0$ using the full
+identity $D_0G_0=Tb$ before reducing.
+
+Set $C_e=\beta W-\alpha J_e$, $Z=C_e-2qS_eG_0$ and
+$Y_0=\beta u_*+J_e$. Cancelling $b$ gives
+\[
+ \begin{aligned}
+   qD_0Y_0-\alpha Y_0&\equiv Z,& D_0 Z&\equiv-2\alpha S_eG_0,\\
+   D_0^2 Z&\equiv-2\beta S_eG_0,&D_0^3 Z&\equiv0 .
+ \end{aligned}
+\]
+Average $Y_0$ over all signs. Since $Z$ is fixed, the resulting $Y_1$
+obeys the same equation and has only Cartesian position denominators.
+
+\noteat{line}{26\quad A rational function on each free line}
+Work over the fraction field of $B_0=(\R[V]/(T))[Q]$. Along
+$Q+tV$, the quantity $Y_1$ is rational in $t$ and
+\[
+ q(t)=q+2\alpha t+\beta t^2,\qquad
+ q(t)Y_1'(t)-\tfrac12 q'(t)Y_1(t)=Z(t).
+\]
+The two quadratic tests on \pagego{signs}{p.} ensure $\beta\ne0$
+and two distinct roots of $q(t)$. The right side has degree at most
+two by $D_0^3Z\equiv0$.
+
+For nonzero $Y_1$ write its leading term at infinity as $a't^d$.
+The coefficient at degree $d+1$ on the left is $\beta a'(d-1)$.
+For $d>1$ the degree exceeds two, and for $d=1$ the would-be term
+of degree two cancels. For $d<1$ the degree is already smaller.
+Therefore $Z$ cannot be quadratic, also when $Y_1=0$. We conclude
+\[
+                    S_e G_0\equiv0,\qquad Z\equiv C_e .
+\]
+Now $Z$ is constant along free motion. Differentiating the displayed
+equation twice gives $qY_1'''+3q'Y_1''/2=0$. Thus $q^3(Y_1'')^2$
+is constant. If $Y_1''\ne0$, the order at either simple root of $q$
+is odd, which is impossible. Hence $D_0^2Y_1\equiv0$.
+
+\lead{Why the primitive is polynomial.}
+Suppose $D_0(N/d)\in B_0$ for a Cartesian position denominator $d$ of
+least degree and $N\in B_0$. Then $d\mid N D_0d$. Every irreducible
+factor of $d$ stays prime in $B_0$, as on \pagego{free}{p.}. No such
+factor divides $N$, so $d\mid D_0d$. The strict position degree drop
+forces $D_0d=0$. By velocity degree this equality holds before reducing
+modulo $T$, forcing $d$ constant. Apply this first to $D_0Y_1$, then
+to $Y_1$, to obtain a polynomial representative $Y_2$.
+
+Eliminate $D_0Y_1$ from the equation and its derivative, using
+$D_0C_e\equiv0$. This gives the second identity we need,
+\[
+                          \Delta Y_2\equiv\alpha C_e .
+\]
+
+\noteat{shear}{27\quad The transverse shear}
+For another edge $r$ let $\gamma=v_e\cdot v_r$,
+$B_{re}=r^\up B e$ and $S_r=P_r(v_r)$. The three identities
+$S_rG_0\equiv0$, one for each pair, imply by polarization
+\[
+                    P_e(v_r)G_0+P_r(v_e)G_0\equiv0 .
+\]
+Indeed the third edge is the sum of the first two. Write
+$S_rG_0=T\nu_r$ in the full ring. With
+$J_{er}=V_e(v_r)G_0-P_r(x_e)G_0$, the product rule gives
+\[
+  S_rW\equiv B_{re}J_{er}+\alpha\nu_r,\qquad
+  S_rJ_e\equiv\beta\nu_r,\qquad S_rJ_{er}\equiv\gamma\nu_r .
+\]
+For example $[S_r,V_e(x_e)]=B_{re}(V_e(v_r)-P_r(x_e))$.
+For $J_e$ the commutator contributes the polarized expression above.
+It follows that
+\[
+ S_r C_e\equiv B_{re}(\beta J_{er}-\gamma J_e),\qquad
+ S_e C_e\equiv S_r^2 C_e\equiv0 .
+\]
+
+Choose $r\ne e$. The commuting shears give a variation
+$N=B_{ee}\beta S_r-B_{re}\gamma S_e$ that fixes $\alpha,\beta$
+and satisfies $N^2 C_e\equiv0$. But
+\[
+    N^2\Delta=2(B_{ee}B_{re})^2\beta^2
+                          (\beta v_r^2-\gamma^2)\not\equiv0 .
+\]
+All $B_{re}$ are nonzero. For the Gram determinant, specialize the
+two consecutive velocities to $(1,0,0),(0,t,0)$ with $t^2=-d/a$
+in an extension field. Then $T=0$ and every two-edge Gram determinant
+equals $t^2\ne0$.
+
+On a line of this shear $\Delta$ is quadratic and $\alpha C_e$ is
+at most affine. The identity $\Delta Y_2\equiv\alpha C_e$ with
+$Y_2$ polynomial forces $C_e\equiv0$, since $\alpha$ is nonzero
+on the generic cone. Differentiating gives
+$\beta J_{er}\equiv\gamma J_e$ for all $r$.
+
+\noteat{covector}{28\quad The only surviving differentials}
+Work in the fraction field of $K[V]/(T)$ and write
+\[
+       P_e(z)G_0=z\cdot A_e,\qquad V_e(z)G_0=z\cdot C'_e.
+\]
+The derivatives are taken before passing to the quotient. Each vector
+is linear in the edge index $e$. The three shear conditions say
+$v_e\cdot A_e=0$ for each edge. For the first two edges the cross
+condition is $v_r\cdot A_e+v_e\cdot A_r=0$.
+
+\lead{Position variations.}
+There is a common $\Lambda$ with $A_e=v_e\times\Lambda$. Indeed,
+on a pair of independent velocities the map
+$\Lambda\mapsto(v_e\times\Lambda,v_r\times\Lambda)$ is injective.
+The three displayed scalar conditions on the two vectors are
+independent by the independence of the velocities. They cut out a
+three-dimensional space containing the image. Add the two vectors to
+obtain the third edge.
+
+\lead{Velocity variations.}
+Write $R_e=C'_e-\Lambda\times x_e$. Then $W=x_e\cdot R_e$,
+$J_e=v_e\cdot R_e$ and $J_{er}=v_r\cdot R_e$.
+Thus $C_e\equiv0$ and the last shear identities say that
+$R_e-(J_e/\beta)v_e$ annihilates $x_e,v_e,v_r$.
+These form a basis at the generic point. Indeed the nonzero quadratic
+$x_e\cdot(v_e\times v_r)$ cannot be a multiple of $T$. Such a
+multiple would be scalar, and setting $v_e=0$ rules it out.
+Consequently $R_e=k_e v_e$. Adding the two consecutive edges and
+using their independence shows that all three $k_e$ are the same $k_0$.
+
+For a variation $P_e(z)$ we have $\delta L=z\times v_e$ and
+$\delta T=0$. For $V_e(z)$ we have $\delta L=x_e\times z$ and
+$\delta T=z\cdot v_e$. These variations span all changes of the
+twelve coordinates because $B$ is invertible. Length derivatives
+are determined by their squares. We have proved
+\[
+             YG_0\equiv\Lambda\cdot YL+k_0 YT
+\]
+for every derivation in the test, with equality in the fraction field.
+This finishes the leading-term test.\markdone
+
+\noteat{detect}{29\quad Detecting a change below the leading term}
+Return to $R=K[V]/(F)$, with $B_*=1$ or $S$ as before.
+The integral $\bar p_*$ constructed on \pagego{free}{p.} is
+transcendental over $\R(L)$. In fact if a polynomial in $\bar p_*$
+with coefficients in $\R[L]$ vanishes, its constant term lies in
+$\bar{\mathfrak p}\cap\R[L]=0$. Cancel $\bar p_*\ne0$ in the domain
+and repeat.
+
+As on \pagego{separate}{p.}, choose a derivation of $\Frac R$
+killing $\R(L)$ and sending $\bar p_*$ to one. Clear denominators
+on its values on the twelve coordinates by a common nonzero multiplier.
+This gives a derivation $Z$ to $R$, since $K$ is a field of coefficients
+and derivatives of the roots are determined by their squares. Thus
+$ZL=0$ and $Z\bar p_*\ne0$. Choosing polynomial lifts of the twelve
+images gives a uniform bound on the increase of velocity degree.
+For an element of $K$, the derivative is a linear combination over $K$
+of the six position derivatives.
+
+Multiply $Z$ by a power of $B_*$ so that $Z\bar p_*$ has a lift
+whose top term survives modulo $T$, using \pagego{expose}{p.}.
+Then multiply by a high power of one velocity coordinate to obtain
+$Z\bar p_*=\bar q$ with the same property and $\deg q>\deg p_*$.
+No coordinate is divisible by $T$.
+
+\lead{Two rules for changing representatives.}
+Let $d=\deg B_*$ and suppose $\deg r\le n$. Write $r_n$ for its
+homogeneous part of degree $n$, possibly zero.
+\begin{enumerate}\setlength\itemsep{3pt}\setlength\parskip{1pt}
+\item If $T\mid r_n$, $B_*\bar r$ has a lift of degree less than
+$d+n$. Subtract a multiple of $F$ to cancel the degree-$d+n$ part.
+Use degree $-\infty$ for zero.
+\item If $T\nmid r_n$, every lift of $B_*^j\bar r$ has degree at
+least $dj+n$. A shorter lift would force $T B_*\mid B_*^j r_n$,
+impossible since $T$ is prime and $T\nmid B_*$.
+\end{enumerate}
+Both rules use the top form $T B_*$ of the defining equation.
+
+\noteat{graph}{30\quad A derivation on the leading terms}
+Choose the least integer $s\ge0$ such that for every $r$ with
+$D\bar r=0$ there exist $j\ge0$ and $w$ with
+\[
+       \bar w=B_*^j Z\bar r,\qquad \deg w\le dj+\deg r+s .
+\]
+The uniform degree bound guarantees existence with $j=0$ for some
+$s$. The second rule applied to $Z\bar p_*=\bar q$ gives $s>0$.
+
+Consider all pairs of homogeneous terms
+\[
+ (r_n,w_{n+s}),\quad D\bar r=0,\quad \bar w=Z\bar r,\quad
+                 \deg r\le n,\quad\deg w\le n+s .
+\]
+These pairs omit the factor $B_*^j$ in the bound. It can always be
+absorbed into the input since $D B_*=Z B_*=0$ on the level.
+
+\lead{Vanishing of the input forces vanishing of the output.}
+Suppose $T\mid r_n$. If $\bar r=0$ then $F\mid w$ suffices.
+Otherwise shorten a lift of $B_*\bar r$ by the first rule. The bound
+applied to it gives a lift of $B_*^{j+1}\bar w$ of degree strictly
+below $d(j+1)+n+s$. The second rule implies $T\mid w_{n+s}$.
+
+\lead{At least one output survives.}
+If every output were zero modulo $T$, take any lift $w$ in the
+defining bound. Pair it with $B_*^jr$ at degree $n=dj+\deg r$.
+Shorten $B_*\bar w$ by the first rule. This gives the bound with
+$j+1$ and $s-1$, contradicting minimality. Zero inputs or outputs
+require only the zero lift.
+
+\lead{The product rule.}
+Reduce the pairs modulo $T$. They add at each degree. Multiplying
+two inputs and using $Z$ on the product gives the Leibniz rule for
+the paired outputs. In finite sums a zero first entry forces its
+homogeneous parts separately to vanish since $T$ is homogeneous.
+Thus each second part vanishes too. We obtain a well-defined
+derivation from the subring of first entries and their sums into the
+fraction field of $K[V]/(T)$, with some nonzero value.
+
+\noteat{finish}{31\quad The contradiction and the dimension gap}
+The derivation just constructed kills the real constants and each
+$L_i$ on the cone. These are homogeneous conserved quantities with
+zero output from $Z$. Extend the derivation to the whole fraction
+field of $K[V]/(T)$ by the quotient rule, a transcendence basis and
+separability.
+
+Clear denominators in the twelve generator images by one nonzero
+element of the cone ring. Lift those images to $K[V]$ and define the
+corresponding derivation $Y$ there by the coordinate rule. Reduction
+modulo $T$ agrees with the scaled derivation on all polynomials,
+since agreement on the twelve coordinates forces agreement on $K$
+as well. Consequently
+\[
+                  YT\equiv0,\qquad YL_i\equiv0\pmod T .
+\]
+But one pair $(r_n,w_{n+s})$ had a nonzero second entry. Multiplication
+by the common denominator preserves this fact in the domain.
+We get $Yr_n\not\equiv0\pmod T$ for a conserved $\bar r$. This
+contradicts the leading-term test on \pagego{highest}{p.}.
+
+We have therefore excluded every $D$-stable prime of height five
+containing the four joint equations when $\ell\ne0$.
+
+\topic{Return to arbitrary sets of real motions}
+For any preserved $E\subseteq M$ with $d(E)<6$, choose a minimal
+prime $P$ over $\ideal(E)$ of height at most five. It is $D$-stable
+and contains $J$. Since it contains $P_0$ of height four, the
+exclusion implies $P=P_0$. Thus
+\[
+              P_0=\ideal(M)\subseteq\ideal(E)\subseteq P_0 .
+\]
+Contracting gives $I(E)=I(M)$. A proper subset cut out on the
+energy surface has a defining polynomial failing somewhere on $M$.
+It must therefore have height at least six if preserved. The
+perpendicular-plane example has exactly that height.
+
+Together with the zero-angular-momentum example this proves Theorem 1
+and supplies the nonzero exclusion used in Theorem 3.\markdone
+
+\noteat{audit}{32\quad How the paper corresponds to Lean}
+The three theorems are statements about sets of actual Newtonian
+states. To compare them with the formal claims, start in the namespace
+\lean{Three.RealPhase.Data}. The file \lean{OrientationAudit.lean}
+prints the relevant definitions, statements and axiom reports.
+The companion archive includes each source below.
+
+\lead{The underlying question.}
+In \lean{PhysicalResult.lean}, \lean{Persists} compares any two
+times on every regular solution interval. The theorem
+\lean{local\_existence} supplies a motion through each valid state.
+In the parent namespace, \lean{cartEquations} collects all polynomial
+identities. The predicate \lean{algebraicOnEnergy} tests a finite list on the physical
+energy surface. The declarations \lean{cartesian\_count},
+\lean{same\_prime} and \lean{same\_locus} justify passage between
+the two rings. No assumption of irreducibility of the given family
+occurs in Theorems 1 or 2.
+
+\lead{Theorem 1.}
+Read \lean{sharp\_gap} in \lean{FrameSharp.lean}. The stronger
+form for arbitrary sets is \lean{cartesian\_density} in
+\lean{LevelDensity.lean}. The declarations \lean{Frame.planar\_real},
+\lean{Frame.axial\_real} and \lean{axis\_branch} supply the examples.
+The proof of \lean{fifth\_excluded} is the algebraic obstruction.
+Theorem 1 also uses uniqueness of the joint component and its
+realization by the full real level.
+
+\lead{Theorems 2 and 3.}
+Theorem 2 is \lean{distance\_cost} in \lean{AllDistances.lean}.
+For Theorem 3 see the last result in \lean{PlaneClassification.lean},
+named \lean{position\_classification}. Inspect the quantifiers in
+\lean{planeRelation}. They require the equation to hold at every scalar
+multiple of the area vector.
+
+\lead{Differences of presentation.}
+The paper uses the affine dimension theorem for open parameter
+projections. The formal proof takes a generic evaluation on actual
+real states and controls infinitesimal variations at primes below it.
+For the prime axial example it constructs one such evaluation directly.
+The free-line argument is written here with a subfield generated by
+Cartesian coordinates. Lean uses a field of rational Taylor expansions
+and paired evaluations. The conclusions are the same.
+
+\noteat{review}{33\quad Verification and sources}
+\lead{Reproduction.}
+Extract \lean{Proof19.zip}. In \lean{Proof19}, use a shell with Bash, Git and elan.
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+lake env bash verify.sh > verification.log 2>\&1
+\end{quote}
+The archive pins Lean and Mathlib 4.36.0. Its README includes a
+smaller cache option and an optional Rust check. The first command
+depends on network access. The local package test uses a copy of
+the pinned dependency cache.
+
+\lead{What has been checked.}
+The build checks 275 Lean inputs, including the audit code.
+The axiom scan covers 4,149 declarations in 255 mathematical modules,
+including 3,105 theorem declarations. The only axioms found were
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+A separate clean build, axiom scan and fresh Lean kernel replay also
+passed. A second implementation,
+\href{https://github.com/ammkrn/nanoda_lib}{Nanoda}, checked
+58,505 declarations covering 32 selected statements and their dependencies, including those for all three theorems. The second
+check depends on faithful export. Neither check certifies the
+interpretation of a definition or the prose of this paper.
+
+\lead{Questions for review.}
+Does algebraicity on the physical energy surface capture the intended
+fixed-level case of Problem 3? Does the proof account for exceptional
+components at collinearity and for both leading factors of $F$? Is this fixed-level exclusion already known?
+
+\topic{Sources}
+\refitem{1}{A. Albouy, H. E. Cabral and A. A. Santos,
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Some problems on the classical
+$n$-body problem}, \emph{Celest. Mech. Dyn. Astron.} 113 (2012), 369--375.
+Problem 3 and comments, preprint pp.~3--4.}
+\refitem{2}{E. Julliard-Tosel,
+\href{https://link.springer.com/article/10.1023/A:1008346516349}{Bruns' theorem:
+the proof and some generalizations}, \emph{Celest. Mech. Dyn. Astron.}
+76 (2000), 241--281.}
+\refitem{3}{A. J. Maciejewski and M. Przybylska,
+\href{https://arxiv.org/pdf/math/0404366}{Darboux polynomials and first
+integrals of natural polynomial Hamiltonian systems} (2004).
+See the proof of Theorem 2, preprint p.~13.}
+
+\smallskip\ruleline\smallskip
+{\small\textbf{Provenance.} Ryan Duff directed the research. OpenAI Codex
+developed the argument, formalized it in Lean, ran the checks and wrote
+this draft. A separate AI-assisted review repeated the build and examined
+the formal statements. Human specialist review is pending.
+No priority claim is made.\par}
+\label{endpaper}
+\end{document}
