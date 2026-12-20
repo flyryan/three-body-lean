@@ -1,6 +1,6 @@
 # When two of four bodies share a limiting velocity
 
-[Eight-page paper](TurningPair.pdf) · [How the proof starts](Derivation.md) · [Symmetry theorem](Tern/Answer.lean#L34) · [Axis](ProbeEndpoint.lean#L41) · [Check the proof](#reproduction) · [Project](../../../README.md)
+[Eight-page paper](TurningPair.pdf) · [How the proof starts](Derivation.md) · [Symmetry theorem](Tern/Answer.lean#L34) · [Axis](ProbeEndpoint.lean#L41) · [Existence](arrival/README.md) · [Check the proof](#reproduction) · [Project](../../../README.md)
 
 **The other two bodies must have equal masses.** This holds for four escaping bodies under the assumptions below. More is true. One fixed symmetry exchanges those two bodies for the whole motion, even if we only know the four positions are coplanar at late times.
 
@@ -29,7 +29,9 @@ At least one description applies. In both, $`m_j=m_k`$. For example, if the two 
 
 The [Lean theorem](Tern/Answer.lean#L34) uses **differences** of positions and velocities. This makes the claim independent of a shared translation or constant drift. To get centered coordinates, take a mass-weighted average over the second label in each difference. The permutation preserves the mass of every label. The [axis statement](ProbeEndpoint.lean#L41) also identifies $`d`$ with the limit of the unit vector from $`o`$ to $`i`$ and proves that their relative position and velocity are parallel to $`d`$ throughout. There is a [distance-only consequence](Tern/Answer.lean#L54).
 
-This is a necessary condition. It does not classify motions with bounded size, collinear limiting velocities or two double vertices. The proof does not continue Newton’s equations through a collision or give a general answer for arbitrary motions in a turning plane.
+**The mass condition is also sufficient for existence.** Choose the pair in advance. If the other two bodies have equal masses, [a companion proof](arrival/README.md) constructs a motion with a turning plane on a future interval. It chooses the triangle of limiting velocities.
+
+These results do not classify motions with bounded size, collinear limiting velocities or two double vertices. Neither proof continues Newton’s equations through a collision or gives a general answer for arbitrary motions in a turning plane.
 
 ## Reading the proof
 
@@ -56,6 +58,8 @@ lake env bash paired/axis.sh build/paired.ABCDEFGH
 ```
 
 [This check](axis.sh) compares the sources in that build, compiles the [additional theorem](ProbeEndpoint.lean), prints its axiom dependencies and runs another fresh transitive replay. The [extra hashes](Endpoint.sha256) cover the statement and script.
+
+To check existence, pass the same build directory to the [construction script](arrival/README.md#reproduction).
 
 Run `python3 -IB paired/tern_check.py` for optional exact rational tests. They exercise the offset formulas, exceptional case and final estimates including deliberately changed signs. Lean does not use their outputs. To rebuild the paper with Tectonic 0.17.0 and its cached bundle, use `cd paired` then `SOURCE_DATE_EPOCH=1797724800 tectonic --only-cached --untrusted TurningPair.tex`.
 

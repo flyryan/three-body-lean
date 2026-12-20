@@ -28,7 +28,7 @@ Each PDF explains the question and the argument. These research drafts have not 
 
 * **[What if two of four bodies have the same limiting velocity?](albouy/Wintner/paired/TurningPair.pdf)** (8 pages)
 
-  Suppose the three distinct limiting velocities form a triangle, and the bodies stay coplanar at late times. If the plane changes orientation, the *other* two bodies must have equal masses. A fixed half-turn or reflection exchanges them throughout the motion. [Precise assumptions and proof guide](albouy/Wintner/paired/README.md)
+  Suppose the three distinct limiting velocities form a triangle, and the bodies stay coplanar at late times. If the plane changes orientation, the *other* two bodies must have equal masses. A fixed half-turn or reflection exchanges them throughout the motion. [Precise assumptions and proof guide](albouy/Wintner/paired/README.md) · [Constructing a motion for every such mass list](albouy/Wintner/paired/arrival/README.md)
 
 * **[Which conditions stay true as three bodies move?](albouy/problem3/papers/Fifth.pdf)** (21 pages)
 
@@ -783,7 +783,7 @@ The [verification script](verify.sh) builds the main library and replays its **4
 
 **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). All three proofs have had separate AI-assisted checks and fresh Lean kernel replays.
 
-**The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof. The [four-body result with a repeated limiting velocity](albouy/Wintner/paired/README.md#reproduction) has a separate check using the same environment.
+**The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof. The [four-body result with a repeated limiting velocity](albouy/Wintner/paired/README.md#reproduction) has a separate check using the same environment. The [construction](albouy/Wintner/paired/arrival/README.md#reproduction) adds 33 modules to that build.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 
