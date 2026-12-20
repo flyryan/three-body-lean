@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Four masses and three gaps},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={Which collinear escape velocities can come from a turning plane?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four masses and three gaps}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{bridge}{Proof}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}Four-body motion\quad$\cdot$\quad Research note}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.03}
+\newtheorem{thm}{Theorem}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\drawline}[3]{\begin{picture}(360,47)
+\color{ruleink}\linethickness{.9pt}\put(15,21){\line(1,0){330}}
+\color{ink}\put(30,21){\circle*{9}}\put(105,21){\circle*{9}}\put(255,21){\circle*{9}}\put(330,21){\circle*{9}}
+\put(30,38){\makebox(0,0){$A$}}\put(105,38){\makebox(0,0){$B$}}\put(255,38){\makebox(0,0){$B$}}\put(330,38){\makebox(0,0){$A$}}
+\put(30,4){\makebox(0,0){$0$}}\put(105,4){\makebox(0,0){$1$}}\put(255,4){\makebox(0,0){$3$}}\put(330,4){\makebox(0,0){$4$}}
+\color{accent}
+\put(67.5,30){\makebox(0,0){\small $#1$}}\put(180,30){\makebox(0,0){\small $#2$}}\put(292.5,30){\makebox(0,0){\small $#3$}}
+\end{picture}}
+\begin{document}
+\fontsize{12}{17.35}\selectfont
+\hypertarget{answer}{}\pdfbookmark[0]{Four masses and three gaps}{start}
+{\noindent\color{accent}\bfseries WINTNER'S QUESTION\quad$\cdot$\quad FOUR BODIES\par}
+\par\vspace{.95em}
+{\noindent\color{ink}\LARGE\bfseries Four masses and three gaps\par}
+\medskip
+{\noindent\large Which escape velocities can come from a turning plane?\par}
+\bigskip
+
+Imagine four bodies flying apart under gravity. At each sufficiently late instant they lie in a plane. Draw the four limiting velocities from a common origin. Suppose their tips are distinct points on one line. Can the plane of the \emph{bodies} change orientation?
+
+\topic{One order gives an exact answer}
+Read the masses along the velocity line. If the order is $A,B,B,A$, a turn is possible \emph{exactly} when the two outside gaps agree. This holds for all positive $A,B$, including $A=B$, and every positive gravitational constant.
+\begin{center}
+\drawline{1}{2}{1}\\[.55em]
+{\small\color{ink}Masses above the line, velocity coordinates below. The gaps are $1,2,1$.}
+\end{center}
+This example admits both a turning plane and a plane with fixed orientation. The input data alone cannot distinguish those two motions.
+
+\topic{What if the masses have a different order?}
+There is at most one possible triple of gaps up to a common factor. This leaves a short list of candidates. Whether an asymmetric candidate can actually give a turn remains open here.
+
+\topic{A converse by counting}
+Fix the three gaps instead. Choose each mass from the same list of $H$ distinct positive numbers, allowing repetition. At least $H^2$ ordered assignments permit a turn if and only if the outer gaps agree. The test even works with one choice.
+
+\gap This is a special case of the setting in Wintner's question \lit{1}. It requires four distinct velocity limits on a line. It gives no classification of bounded motions or of the general $n$-body problem.
+
+\step{bridge}{1}{From motion to a line of points}
+Let $G,m_i>0$ for $0\le i\le3$. On an open interval containing all sufficiently large positive times, take a classical collision-free solution in $\R^3$ of
+\[
+ \ddot q_i=G\sum_{j\ne i}m_j\,\frac{q_j-q_i}{\norm{q_j-q_i}^3},
+ \qquad \frac{q_i(t)}{t}\longrightarrow u_i .
+\]
+The $u_i$ are distinct and collinear. Thus the accelerations are $O(t^{-2})$, and integration shows that $\dot q_i\to u_i$. Assume that for all sufficiently large $t$ the positions are coplanar. A \emph{turn} means that no fixed nonzero vector is perpendicular to every $q_i(t)-q_j(t)$ throughout the interval. This permits translation of the plane and does not require a unique plane at every time.
+
+\gap Project the velocities on a unit vector along their line and read the coordinates in increasing order. Relabeling when necessary, write
+\[
+ X_0<X_1<X_2<X_3,\qquad
+ (a,b,c)=(X_1-X_0,X_2-X_1,X_3-X_2).
+\]
+The diagram is \emph{central} if for some constants $\kappa,w$,
+\begin{equation}\label{central}
+ F_i(X)+\kappa X_i=w,\quad
+ F_i(X)=\sum_{j\ne i}m_j\frac{X_j-X_i}{|X_j-X_i|^3}.
+\end{equation}
+These are the accelerations at the velocity points regarded as sites with $G=1$. Multiplying all forces by $G$ does not change centrality.
+
+\topic{The two dynamical facts used below}
+We use the four-body velocity criterion \lit{2}, including its existence direction.
+\begin{itemize}\setlength{\itemsep}{.2em}
+\item For a noncentral diagram, a turn requires a nonidentity permutation preserving the masses and every distance between the velocity points.
+\item Such a permutation suffices, even for a central diagram. There is a turning solution on a future ray with precisely the prescribed limits.
+\end{itemize}
+The necessary direction uses the symmetry forced by the Newton equations. For sufficiency, one chooses the next asymptotic offsets with that symmetry and solves the equations from infinity. The criterion, including the construction, is part of the checked proof. The arguments that follow explain all additional steps using~\eqref{central} and these two implications.
+
+\step{one}{2}{One shape in each order}
+A distance-preserving permutation of finitely many sites on a line preserves the pair of farthest sites. If it fixes the endpoints individually, distances from the first fix every point. Otherwise it reverses the line. Thus a nonidentity permutation as in Section~1 exists precisely when
+\begin{equation}\label{reflection}
+ m_0=m_3,\qquad m_1=m_2,\qquad a=c.
+\end{equation}
+We call the mass order \emph{palindromic} when the first two equalities hold.
+
+\topic{Centrality and comparison}
+We need only the uniqueness part of Moulton's classical theorem \lit{3}. Here is a proof that also gives an error estimate. It works for any finite number of sites, at least two. The leftmost acceleration is positive and the rightmost negative, so~\eqref{central} forces $\kappa>0$. For two diagrams $X,Y$ with the same ordering of the same masses, set $D_i(X)=F_i(X)+\kappa X_i$, with the same $\kappa$ on both sides. Then
+\begin{equation}\label{compare}
+ \max_i |X_i-Y_i|
+ \ \le\ \kappa^{-1}\max_i|D_i(X)-D_i(Y)|.
+\end{equation}
+Indeed, choose $i$ maximizing $X_i-Y_i$. For every $j\ne i$,
+\[
+  X_j-X_i\le Y_j-Y_i .
+\]
+These two differences have the same sign. The function $s/|s|^3$ decreases on each open half-line. Hence $F_i(X)\ge F_i(Y)$ by positivity of the masses, and
+\[
+ \kappa\max_j(X_j-Y_j)\le D_i(X)-D_i(Y).
+\]
+Interchange $X,Y$ to get~\eqref{compare}.
+
+\gap On scaling $X$ by $s>0$, the force scales by $s^{-2}$, so the multiplier changes from $\kappa$ to $\kappa/s^3$. Normalize it to one. Translating the diagram then makes the constant $w$ zero. Now~\eqref{compare} gives equality of any two normalized central diagrams with the same order.
+
+\gap In particular, if the order is palindromic, $Y_i=-X_{3-i}$ gives another central diagram whenever $X$ is central. Their spans agree, so their three gaps agree in order. This proves $a=c$ in the central case too.
+
+\step{orders}{3}{What is left when the masses are fixed?}
+\begin{thm}\label{orders}
+Fix the ordered positive masses. In a palindromic order, a turn is possible exactly for $(a,b,a)$ with $a,b>0$. In any other order, all triples permitting a turn are proportional, even if $G$ is allowed to vary.
+\end{thm}
+\begin{proof}
+For a palindrome, the necessity of equal outer gaps follows from~\eqref{reflection} off the central locus and from Section~2 on it. Sufficiency follows from reflection. In a different order every turn must be central, so the uniqueness just proved applies.
+\end{proof}
+
+\topic{A list independent of ordering and gravity}
+Suppose the four labels are fixed but we can assign them to the sites in any order. Record all six velocity distances, indexed by the original labels, divided by the distance between labels 0 and 1. For each order up to reversal, omit the palindromic orders and take the normalized distances of the central diagram in that order. This yields at most
+\[
+ 4!/2=12
+\]
+candidate tables. Outside this list the existence question has the exact answer~\eqref{reflection}, read in the actual order. A listed table is only a necessary condition for a turn without a reflection.
+
+\topic{The first two gaps suffice for uniqueness}
+If a turn is possible and we know the mass order and the first two gaps, the last is determined. It is the first gap in a palindromic order. Otherwise even one gap fixes the scale of the unique possible central diagram. This deduction allows different positive values of $G$ in the two motions compared.
+
+\topic{Sampling the gaps}
+Take a finite set of $K$ distinct positive numbers and choose each gap from it, independently with repetition. For a palindrome exactly $K^2$ triples permit a turn, one for each choice of $a,b$. For any other order at most $K$ do, since $a$ determines both other gaps. Thus for $K\ge2$ the two counts distinguish the two types of order. For $K=1$ the comparison $K<K^2$ fails.
+
+\gap Each successful input list counts once, even if many motions realize it.
+
+\step{pairs}{4}{Counting masses when the order is free}
+There is an exact answer if we ask for at least one turning example with a \emph{noncentral} line of velocity points and let the order and gaps vary.
+
+\begin{thm}\label{noncentral}
+For every fixed $G>0$, a list of four positive masses admits such an example if and only if the labels can be split into two pairs of equal masses. Among $H^4$ labelled assignments from $H$ distinct positive choices, the exact number is
+\[
+ 3H^2-2H.
+\]
+\end{thm}
+
+\begin{proof}
+Necessity is~\eqref{reflection}. Given two equal pairs, place the masses as on the first page at the sites $0,1,3,4$. By reflection, a turn is possible. To verify noncentrality, the first two attractions in~\eqref{central} are
+\[
+ F_0=\frac{10B}{9}+\frac{A}{16},
+ \qquad F_1=\frac{B}{4}-\frac{8A}{9}.
+\]
+Reflection makes $F_3=-F_0$ and $F_2=-F_1$. An affine dependence on position would require $F_0=2F_1$. Instead
+\[
+ F_0-2F_1=\frac{11B}{18}+\frac{265A}{144}>0 .
+\]
+For the count, each of the three ways to pair the labels gives $H^2$ assignments. An assignment in two pairings has all four masses equal and belongs to all three. Each of those $H$ assignments was counted twice too often.
+\end{proof}
+
+\topic{Why the same limits can give two answers}
+The existence statement selects offsets that produce a turning plane. One can instead select offsets in a fixed plane through the velocity line after a common boost. Take their transverse coordinates proportional to $X_i^2$. No three of the points $(X_i,X_i^2)$ are collinear. The corresponding planar construction from infinity \lit{2}, \lit{4} gives an ordinary motion with all four triangles open sufficiently late. Its limiting velocities are unchanged. The Lean statement \code{Paired.both} records the two choices.
+
+\gap For example, two mass choices give six lists out of sixteen. This number treats the order as free. It says nothing about the number of lists admitting a turn \emph{only} at central limits.
+
+\step{inverse}{5}{Now hold the gaps fixed}
+Keep the order $0,1,2,3$ and prescribe the three positive gaps $a,b,c$. We ask which positive masses can allow a turn in that order. The inverse problem for central configurations has a long history \lit{5}, \lit{6}. We need a sign property that is particularly transparent for four points.
+
+\topic{An alternating vector}
+Write $p,q,r,s,t,u$ for the inverse squared distances of pairs 01, 02, 03, 12, 13 and 23, respectively. With the sites fixed, equation~\eqref{central} is linear in the masses, the multiplier and the constant term. The matrix of $m\mapsto F$ is
+\[
+ W=\begin{pmatrix}
+ 0&p&q&r\\ -p&0&s&t\\ -q&-s&0&u\\ -r&-t&-u&0
+ \end{pmatrix},
+ \qquad \Delta=pu-qt+rs>0 .
+\]
+Indeed $p>q>r>0$ and $u>t>r>0$. For any \emph{signed} mass vector $z$ with $Wz=w\mathbf 1$, elimination gives
+\begin{equation}\label{sign}
+ \Delta z=w\,(-u+t-s,\ u-r+q,\ -t+r-p,\ s-q+p).
+\end{equation}
+For example, take $-u$ times row 1, $t$ times row 2 and $-s$ times row 3, numbering from 0. The three other unknowns cancel, giving the first component. The other components follow in the same way. Each entry in the displayed vector has a strict sign. Thus $z=0$ or its signs alternate.
+
+\topic{A two-mass test}
+Let $m,n$ be positive central lists on these same four sites with respective multipliers $\kappa,\rho>0$. Then $z=\rho m-\kappa n$ has constant attraction. If the lists agree at one even and one odd index, $z$ there is $\rho-\kappa$ times a positive weight. Strict alternation is impossible. Hence $z=0$ and agreement at even one index now gives $m=n$.
+
+\gap When $a\ne c$, every possible turn is central by Section~1. So at such gaps the first two masses determine the other two if a turn is possible. The test is conditional on a solution existing. It applies at the same sites even when the two gravitational constants differ.
+
+\step{outer}{6}{Detecting equal outer gaps by counting}
+Let $S$ be any nonempty finite set of positive reals, $H=|S|$. Let $N(a,b,c)$ count the lists in $S^4$ that permit a turn with the given gaps and the given order, allowing any positive gravity.
+
+\begin{thm}\label{cutoff}
+For all positive $a,b,c$,
+\[
+ N(a,b,c)\ \ge H^2 \quad\Longleftrightarrow\quad a=c .
+\]
+\end{thm}
+
+\begin{proof}
+At $a=c$, all $H^2$ palindromes work by Theorem~\ref{orders}. For $a\ne c$ the map from a successful list to its first two masses is injective by Section~5, giving $N\le H^2$.
+
+Suppose equality holds. Then every ordered pair from $S$ occurs in the first two slots. Write $d=\min S$ and $D=\max S$. There are central lists
+\[
+ m=(d,d,m_2,m_3),\qquad n=(D,D,n_2,n_3).
+\]
+The first two entries of $\rho m-\kappa n$ agree. Again~\eqref{sign} makes this vector zero. Thus $m_i/d=n_i/D$ at every site. The left side is at least one, the right side at most one, so all entries of $m$ equal $d$. A central palindrome must have symmetric gaps by Section~2. This contradicts $a\ne c$.
+\end{proof}
+
+\topic{Why the converse needs both ends of the list}
+Mere injectivity gives $H^2$ as an upper bound. It is the simultaneous occurrence of the two extremal pairs in a saturated table that gives a strict inequality. No lower bound on the spacing between distinct mass options is used. In fact, for unequal outer gaps at least one of $(d,d)$ and $(D,D)$ already fails in the first two slots.
+
+\gap For $H=1$, the argument says that the single equal-mass assignment works exactly for equal outer gaps. For $H=2$, at most three lists can work at unequal outer gaps. We will see that exactly four work at equal outer gaps.
+
+\gap The equivalence also holds with a common $G>0$ fixed beforehand. Restricting $G$ cannot increase the asymmetric count, and the palindromic constructions use any $G$.
+
+\step{mirrored}{7}{What can happen at equal outer gaps?}
+Set $c=a$ and use the notation of Section~5. Now $u=p$ and $t=q$. In every successful mass list,
+\begin{equation}\label{difference}
+  (p+q-r)(m_0-m_3)=(p-q+s)(m_2-m_1).
+\end{equation}
+The claim holds trivially for a palindrome. Otherwise the list must be central. The reversed masses give another central list with the same multiplier by reflecting the sites. The difference of the two lists has constant attraction. Equate its entries of attraction at sites 0 and 1 to get~\eqref{difference}.
+
+\gap The two coefficients satisfy
+\[
+ 0<p+q-r<p-q+s.
+\]
+The first inequality is immediate. The second is $2q<s+r$, which follows from strict convexity of $x^{-2}$ at $b,b+a,b+2a$. Thus either both pairs agree, or
+\begin{equation}\label{strict}
+  |m_0-m_3|>|m_2-m_1|>0.
+\end{equation}
+The two signed differences in~\eqref{difference} have the same sign.
+
+\topic{Consequences for the count}
+If two or fewer masses are available, all nonzero absolute differences are equal, so~\eqref{strict} is impossible. The successful lists are precisely the palindromes. For arbitrary $H$, the two middle masses of a nonpalindromic successful list are distinct. By Section~5 they determine the other two. Hence
+\[
+ H^2\le N(a,b,a)\le H^2+H(H-1).
+\]
+This upper bound counts possible additional central candidates, without asserting that one can produce a turn. At three equal gaps a further dynamical argument \lit{7} rules out all such additions.
+
+\topic{A missing mass}
+In all three-gap diagrams any three specified masses determine the fourth whenever there is a successful completion. At unequal outer gaps use two specified sites of opposite parity. At equal outer gaps a specified pair of reflected sites is always available. If its masses differ, both completions would be central and Section~5 applies. If they agree,~\eqref{difference} forces both completions to be palindromes, determining the last mass directly.
+
+\step{all}{8}{Choosing all seven inputs}
+Choose each mass from $H$ allowed values and each gap from $K$ allowed values. Both sets consist of positive reals. Keep the labels in order along the velocity line. Let $J$ be the number of the $H^4 K^3$ ordered inputs for which a turn is possible.
+
+\begin{thm}\label{total}
+There is a constant $C$ independent of the two finite sets such that
+\[
+ H^2 K^2\le J\le H^2 K^2+C H^3K.
+\]
+Consequently when $K=H\ge1$, the count has order $H^4$ and the fraction of successful inputs has order $H^{-3}$.
+\end{thm}
+
+\begin{proof}
+The palindromic orders give exactly $H^2 K^2$ inputs by Theorem~\ref{orders}. Each other order gives at most $K$. We need an upper bound on the number of mass lists that contribute any of these other inputs.
+
+Use the mass restriction \lit{8}. There is a single nonzero polynomial $P$ in three variables with rational coefficients such that every turn under our hypotheses forces
+\[
+ P(m_1/m_0,m_2/m_0,m_3/m_0)=0.
+\]
+Write $C=\deg P$. Hold $m_0$ fixed. Each of the three ratios ranges independently over the same set of $H$ distinct numbers. At most $CH^2$ triples are zeros, by the finite-grid polynomial bound. Indeed, induct on the number of variables, separating the leading coefficient of degree at most $C-d$ when the degree in the last variable is $d$. At its zeros allow all $H$ last entries, and elsewhere at most $d$. The one-variable case is the root bound.
+
+There are $H$ choices for $m_0$, giving at most $CH^3$ lists to consider. Multiplying by $K$ and adding the reflected contribution proves the bounds.
+\end{proof}
+
+\gap The constant in this argument is unspecified. A complementary explicit upper bound from Sections~6 and~7 is
+\[
+ J\le K^2(2H^2-H)+K^2(K-1)(H^2-1)
+\]
+for $H,K\ge1$. It is obtained by counting the $K^2$ triples with $a=c$ separately from the others. Neither bound assumes that the remaining central cases can be realized.
+
+\step{checks}{9}{Verification and sources}
+\begingroup\fontsize{10.8}{14.6}\selectfont
+\label{last}In the \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/uneven/masses/spacing}{proof folder}, the reader script compiles the extension on top of the earlier mass and velocity proofs, audits the declarations and replays the combined proof in Lean. The two dynamical inputs in Section~1 are \code{Compass.required} and \code{Compass.sufficient}. The latter uses \code{Pass.realize}. The mass restriction in Section~8 is \code{LineOpen.polynomial}. These inputs are proved from the equations, with no trajectory samples.
+
+\gap \labeltext{LineCensus.} For Sections~2--4 see \code{enclosure}, \code{unique\_line}, \code{paired\_order}, \code{bound}, \code{outside}, \code{last\_gap}, \code{exact\_grid}, \code{Paired.both} and \code{census}. The normalized tables keep the original labels. Label order along the line is stipulated in the gap counts but is free in Theorem~\ref{noncentral}.
+
+\gap \labeltext{LineBalance.} For Sections~5--8 see \code{alternating}, \code{pin}, \code{threshold}, \code{wider}, \code{two\_values}, \code{upper}, \code{fourth}, \code{combined} and \code{seven}. The explicit comparison after Theorem~\ref{total} is the direct sum of the individual bounds, given here in prose.
+
+\topic{References}
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, Some problems on the classical $n$-body problem, \emph{Celest. Mech. Dyn. Astron.} 113 (2012), 369--375. \href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 2}, after Wintner.}
+\citeitem{2}{\href{https://github.com/flyryan/three-body-lean/blob/b61c25ca1cbb9e9de2df608c433608f548ba997c/albouy/Wintner/diagram/VelocityDiagram.pdf}{\emph{Four escape velocities and a turning plane}}, Sections~1--4. Existence and necessity with prescribed velocities.}
+\citeitem{3}{F. R. Moulton, \href{https://doi.org/10.2307/2007159}{The straight line solutions of the problem of $N$ bodies}, \emph{Ann. of Math.} (2) 12 (1910), 1--17.}
+\citeitem{4}{\href{https://github.com/flyryan/three-body-lean/blob/b61c25ca1cbb9e9de2df608c433608f548ba997c/albouy/Wintner/uneven/VelocityLine.pdf}{\emph{Four escape velocities on a line}}, Section~3 on a planar comparison and Appendix~A on the noncentral case.}
+\citeitem{5}{T. Ouyang and Z. Xie, \href{https://doi.org/10.1007/s10569-005-6596-x}{Collinear central configuration in four-body problem}, \emph{Celest. Mech. Dyn. Astron.} 93 (2005), 147--166.}
+\citeitem{6}{D. L. Ferrario, \href{https://arxiv.org/pdf/2006.13049\#page=14}{Pfaffians and the inverse problem for collinear central configurations}, Example~3.11.}
+\citeitem{7}{\href{https://github.com/flyryan/three-body-lean/blob/b61c25ca1cbb9e9de2df608c433608f548ba997c/albouy/Wintner/steps/EqualSteps.pdf}{\emph{Four equally spaced escape velocities}}, the exact three-equal-gap test.}
+\citeitem{8}{\href{https://github.com/flyryan/three-body-lean/blob/b61c25ca1cbb9e9de2df608c433608f548ba997c/albouy/Wintner/uneven/masses/MassGrid.pdf}{\emph{One equation for four masses}}, Sections~1--2 on the mass restriction and the finite-grid polynomial bound.}
+
+\gap Ryan Duff directed this research. OpenAI Codex developed the arguments, wrote the Lean proofs and prepared this note. The check record distinguishes AI-assisted cross-checks and kernel replay. No human peer review or priority is claimed.
+\endgroup
+\end{document}

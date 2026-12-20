@@ -12,6 +12,8 @@ $$
 
 The proof gives no coefficients for $`P`$. The equation is necessary. A zero of the polynomial might still force a fixed plane. For particular exact inputs the [earlier calculator](../README.md#run-the-calculator) can sometimes decide the question.
 
+What if we also know the gaps? [Four masses and three gaps](spacing/Spacings.pdf) gives an exact answer for the mass order A, B, B, A and [counts possible choices](spacing/README.md) when both the gaps and masses vary.
+
 ## How many assignments allow a turn?
 
 Choose a set of $`H`$ distinct positive masses. Give each of the four labelled bodies any one of them, allowing repetition. Count a list once if **some** choice of velocities and initial states gives a turning motion under these hypotheses. The count $`N`$ satisfies

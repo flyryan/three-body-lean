@@ -8,6 +8,8 @@ For almost every choice of positive masses, **no**. The precise hypothesis is th
 
 **Can one restriction cover every spacing?** [A further result](masses/README.md) puts every turning example on the zero set of a single nonzero polynomial in the three mass ratios. This gives open neighborhoods of rational masses where every spacing forces a fixed plane. [Read the 11-page paper](masses/MassGrid.pdf).
 
+For a fixed order, [four masses and three gaps](masses/spacing/README.md) gives an exact test when the masses read the same in both directions. It leaves at most one possible spacing pattern up to scale in other orders.
+
 There is a second way to answer the question for some exact rational inputs. Here the velocity points are at **0, 2, 3 and 6**, with masses in that order. All three rows are central configurations of velocity points.
 
 | Masses | Can the plane turn? |
