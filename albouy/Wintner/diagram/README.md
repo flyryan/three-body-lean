@@ -28,6 +28,8 @@ $$
 
 The masses $`(63,148,107,126)`$ give a central diagram with no symmetry. The test is inconclusive here. [Change just the last mass](Survey/Examples.lean#L17) to any other positive rational value, however close, and the test excludes a turning plane. This is a change in what the test can decide.
 
+For a given motion, the [constant offsets](../shear/README.md#what-to-measure) carry more information. Any turning-plane solution in the asymmetric central example above would need a shear in a finite exceptional set.
+
 ## What existence means
 
 Fix any positive gravitational constant. The [solution](Compass/Tail.lean#L19) has distinct positions, satisfies the ordinary Newton equations in space, and exists for every $`t>T`$ for some $`T>0`$. Both $`q_i(t)/t`$ and $`\dot q_i(t)`$ tend to the prescribed velocity $`u_i`$. At every time at least one nonzero vector is perpendicular to all position differences. No single vector of that kind works for the whole interval.

@@ -1,0 +1,310 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,pict2e}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={A line at infinity},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={A symmetry test for escaping bodies with collinear limiting velocities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A line at infinity}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{frame}{Shear}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}A turning plane\quad$\cdot$\quad Research draft}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.03}
+\newtheorem{thm}{Theorem}
+\newcommand{\U}{\mathcal U}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\fontsize{12.1}{16.2}\selectfont
+\hypertarget{answer}{}\pdfbookmark[0]{A line at infinity}{sec:answer}
+\noindent{\color{accent}\small WINTNER'S QUESTION \enspace / \enspace ESCAPE ALONG A LINE}
+\par\vspace{1em}
+{\noindent\color{ink}\LARGE\bfseries A line at infinity\par}
+\medskip
+{\noindent\large A finite test for symmetry from the offsets of escaping bodies\par}
+\bigskip
+
+Suppose that several bodies move under gravity. At every sufficiently late instant a plane contains them all, yet the relative motion does not stay in any fixed plane. Wintner asked whether this requires symmetry \lit{1}. Here we study a special case. All pairs separate linearly in time, and the limiting velocities lie on one straight line.
+
+The central case is delicate. When gravity evaluated on the limiting velocities simply points back to their common center, the first gravitational correction gives no new direction. The transverse offsets do. They define a real shear $\beta$, and a finite list of polynomials in this one number gives a symmetry test.
+
+\begin{thm}\label{main}
+Assume the Newtonian hypotheses in Section~1 and central limiting velocities. In the frame of Section~2 put
+\[
+ K_j(\beta)=[h^j]\big((1+\beta h)^2+h^2\big)^{-3/2}.
+\]
+If $K_j(\beta)\ne0$ for $0\le j<\binom n2$, one fixed nonidentity permutation preserves all masses and acts as central inversion on all positions and velocities relative to the center of mass, throughout the interval.
+\end{thm}
+
+Only four, five or seven bodies are possible under this test. Sections~5 and~6 list the masses and prove that \emph{each} list occurs at \emph{every} shear. A zero of a test polynomial leaves the general question undecided by this argument. If the line is noncentral, the same symmetry follows without testing the shear \lit{4}.
+
+\step{data}{1}{Data at the end of the motion}
+
+Let $n>3$, $G>0$ and $m_i>0$. On a connected open interval $I$ containing a future ray, let all $q_i(t)\in\R^3$ be pairwise distinct and satisfy
+\[
+ \ddot q_i=F_i(q),\qquad
+ F_i(Q)=G\sum_{j\ne i}m_j\frac{Q_j-Q_i}{\norm{Q_j-Q_i}^3}.
+\]
+Assume $q(t)/t\to u$, where the $u_i$ are distinct and collinear. Assume the positions are coplanar for all sufficiently large $t$. No fixed vector plane is to contain every $q_j(t)-q_i(t)$ for all $t\in I$.
+
+We call $u$ \emph{central} when, for some $\mu$,
+\[
+ F_j(u)-F_i(u)=\mu(u_j-u_i)\quad\text{for every }i,j.
+\]
+Here $\mu<0$ by looking at the two ends of the line. The force is smooth near $u$. From $q''=t^{-2}F(q/t)$ we get $q'=u+O(1/t)$, since the velocity has a limit and that limit must be $u$. Thus $q=tu+O(\log t)$, and inserting this estimate into the same equation gives
+\begin{equation}\label{offset}
+ q=tu-F(u)\log t+b+O(t^{-1}\log t).
+\end{equation}
+Indeed after the displayed lead terms are removed, the second derivative is $O(t^{-3}\log t)$ and the residual velocity tends to zero. We call $b$ the offset.
+
+\paragraph{Uniqueness from these data.}
+For two solutions with the same $u,b$ the difference $D$ tends to zero and $\norm{D''}\le Ct^{-3}\norm D$ on a tail. Two integrations from infinity bound $\sup_{s\ge t}\norm{D(s)}$ by itself times $C/(2t)$. Thus the two solutions agree there, and ordinary uniqueness continues the agreement on the common interval. The argument applies equally to relative coordinates.
+
+\step{frame}{2}{Extracting the shear}
+
+Take the first axis along the line of velocities. In this section subtract the entries of one reference body from all columns. Denote the limiting axial velocity by $X$ and the three position columns by $tP,B,D$. For now let $B\to Y_0$ and $D\to Z_0$. In calculations before reference subtraction we use the same equalities modulo constant columns.
+
+The columns $Y_0,Z_0$ are independent. If they were dependent, reflection across a plane containing the first axis would preserve both limiting velocities and offsets in relative coordinates. Uniqueness from Section~1 would force the motion into a fixed plane.
+
+For any four bodies write $[U,V,W]$ for the determinant of the three columns of differences from one of the four. Coplanarity gives $[P,B,D]=0$ for every such choice. Its limit gives $[X,Y_0,Z_0]=0$, so $X$ is a combination of $Y_0,Z_0$. Rotate the last two axes so that
+\[
+ B\longrightarrow Y,\qquad D\longrightarrow\gamma X,\qquad
+ \gamma>0.
+\]
+Now $X,Y$ are independent. The third component of the equation gives $t^3D''\to\gamma\mu X$. Integration gives
+\[
+ D=\gamma X+\gamma\mu X/(2t)+o(1/t).
+\]
+If $A$ denotes the axial offset, we also have
+$P=X+(A-\mu X\log t)/t+o(1/t)$. Multiply the determinant by $t$ after subtracting $\gamma P$ from the last column. The logarithmic term along $X$ makes a vanishing contribution since $P-X=O(t^{-1}\log t)$. Hence $[X,Y,A]=0$. In summary, the relative velocities and offsets have the form
+\begin{equation}\label{frame}
+ u=(X,0,0),\qquad b=(\alpha X+\beta Y,Y,\gamma X).
+\end{equation}
+The test uses the dimensionless shear $\beta$. Its sign is immaterial because $K_j(-\beta)=(-1)^jK_j(\beta)$.
+
+\step{moment}{3}{The first force outside the affine relations}
+
+Set $\U=\operatorname{span}\{1,X,Y\}$. We write $\equiv$ for equality modulo $\U$. For $d_{ij}=X_j-X_i\ne0$ define
+\[
+ p_{ij}=\frac{Y_j-Y_i}{d_{ij}},\qquad
+ H_k(i)=G\sum_{j\ne i}m_j\frac{d_{ij}}{|d_{ij}|^3}p_{ij}^{\,k}.
+\]
+Centrality gives $H_0\equiv0$. We will prove $H_k\equiv0$ successively. The polynomials in the test start with $K_0=1,\ K_1=-3\beta$. Differentiating the generating function gives
+\[
+ (j+1)K_{j+1}=-(2j+3)\beta K_j-(j+2)(1+\beta^2)K_{j-1}.
+\]
+The leading coefficient at degree $j$ is $(-1)^j\binom{j+2}{2}$ by induction, so only finitely many real values are excluded.
+
+Use expansions in $h=1/t$ with polynomial coefficients in $z=\log t$. These exist to every finite order. Starting with~\eqref{offset}, expand the smooth force on the scaled configuration $(P,hB,hD)$. A term $t^{-j-2}a(\log t)$ in acceleration with $j\ge1$ integrates twice to $t^{-j}$ times a polynomial. The integrated error of $o(t^{-j-2})$ is $o(t^{-j})$. For $B,D$ factor one extra $h$ out of the respective force components before expanding. This gives the same induction. No convergence is required here. For convergent expansions see \lit{2}.
+
+Suppose $H_i\equiv0$ for $i<k$ with $k\ge1$. Suppose also the coefficients of $P,B,D$ lie in $\U$ through orders $k,k-1,k$ respectively. The base $k=1$ follows from Section~2. We keep all logarithmic coefficients in these assumptions.
+
+\step{step}{4}{Why a single polynomial is enough at each step}
+
+For one pair divide the difference of $(P,hB,hD)$ by $d_{ij}$. Its constant term is $(1,0,0)$. Each coefficient through order $k$ is linear in $p=p_{ij}$ plus a constant. The order-one coefficient is
+\[
+ (\alpha-\mu z+\beta p,\ p,\ \gamma).
+\]
+Thus the inverse cube of its norm has coefficient at order $j\le k$ of degree at most $j$ in $p$. For degree exactly $j$ only products of first-order terms contribute, giving $K_j$. In the third component, divide the numerator by $h$ to use $D$ directly. Its constant term after taking differences is $\gamma$. Its first-order coefficient has no $p$ term by Section~2.
+
+Multiplying by the numerators and summing kills all lower moments modulo $\U$. In the three acceleration columns multiplied by $t^2,t^2,t^3$ respectively, the first possible residuals occur at order $k$ with coefficients
+\[
+ (K_k+\beta K_{k-1})H_k,\qquad K_{k-1}H_k,\qquad \gamma K_k H_k.
+\]
+No logarithms remain in these terms. Write $P_j,B_j,D_j$ for the respective position coefficients. Integration now gives
+\begin{align*}
+ k(k+1)P_{k+1}&\equiv(K_k+\beta K_{k-1})H_k,\\
+ k(k+1)B_k&\equiv K_{k-1}H_k,\\
+ (k+1)(k+2)D_{k+1}&\equiv\gamma K_k H_k.
+\end{align*}
+At order $k+1$ in $[P,B,D-\gamma P]=0$ the first-order term in the last column has $Y$ coefficient $-\gamma\beta$. The determinant therefore forces
+\[
+ 0\equiv D_{k+1}-\gamma P_{k+1}+\gamma\beta B_k
+ \equiv -\frac{2\gamma K_k}{k(k+1)(k+2)}H_k .
+\]
+If $K_k\ne0$, this proves the required moment relation and advances all three coefficient bounds.
+
+\step{slope}{5}{From slopes to symmetry at all times}
+
+Let $s$ be the number of distinct $p_{ij}$, at most $\binom n2$. We have proved that $H_0,\ldots,H_{s-1}$ lie in $\U$. For each slope $p$ interpolate the indicator of $p$ on these $s$ values by a polynomial of degree $<s$. Hence
+\[
+ (T_p)_i=G\sum_{j\ne i,\ p_{ij}=p}m_j\frac{d_{ij}}{|d_{ij}|^3}
+ \quad\text{belongs to }\U.
+\]
+For any collision-free list $Q_i=O+X_i A+Y_i B_*$ the force is
+\[
+ F_i(Q)=\sum_p(T_p)_i\frac{A+p B_*}{\norm{A+p B_*}^3}.
+\]
+Its coordinate columns also lie in $\U$.
+
+Project onto $\U$ in each coordinate and write $E$ for the complementary projection of $q$. By~\eqref{offset} and~\eqref{frame}, $E\to0$. The projected positions still have distinct limiting velocities. The force on them has zero complementary projection, so the same Lipschitz bound as in Section~1 yields $\norm{E''}\le Ct^{-3}\norm E$. Thus $E=0$ throughout a tail. Ordinary uniqueness for the equation restricted to $\U$ and continuation give the same on $I$.
+
+The affine classification in \hyperlink{corner}{Appendix A} applies \lit{3}. Up to an invertible affine change of the reference picture, the only lists are
+\begin{itemize}
+\item a parallelogram with equal masses at opposite corners,
+\item the same with an arbitrary fifth mass at its center, or
+\item a regular hexagon with equal vertex masses $m$ and a seventh mass $7m/4$ at its center.
+\end{itemize}
+The opposite permutation negates centered positions, even in a degenerate image, and hence centered velocities. This proves Theorem~\ref{main}.
+
+\step{build}{6}{Making the limiting line central}
+
+Here is a construction for every mass list in Section~5. For the parallelogram use the unit square with its optional center. For the affine hexagon and its center take
+\[
+ (1,0),(0,0),(0,1),(2,1),(1,2),(2,2),(1,1).
+\]
+Write these planar coordinates as $(U_i,V_i)$, and put $X=U+sV$. For $0<s<1$ all entries of $X$ are distinct. The first three displayed labels, present also in the square, are called $a,o,c$ respectively. Their projections are $1,0,s$.
+
+Let $F_i$ now mean the one-dimensional force on $X$. Consider
+\[
+ s^2(1-s)^2\big(F_c-F_o-s(F_a-F_o)\big).
+\]
+This extends continuously to both ends since each gap is affine in $s$. At $0$ only $c,o$ meet at their projected point, giving $-G(m_c+m_o)$. At $1$ the labels $c,a$ meet. In the five-body square the extra body of mass $m_*$ at $(1/2,1/2)$ projects halfway between them. At distance $(1-s)/2$ from each, it contributes $4Gm_*$ twice. Thus the value at $1$ is $G(m_c+m_a+8m_*)$, with $m_*=0$ in the four- and seven-body cases.
+
+There is an interior zero. As the force preserves the affine relations of the template (\hyperlink{construction}{Appendix B}), its value at every label is determined by the three values at $a,o,c$. At this zero those values are affine in $X$, so the entire velocity list is central.
+
+Choose any real $\beta$ and prescribe
+\[
+ u=(0,0,X),\qquad b=(V,X,\beta V).
+\]
+The cyclic choice of axes gives~\eqref{frame} with $\gamma=1$. The inverse construction at infinity (\hyperlink{construction}{Appendix B}) gives an ordinary solution on a ray with precisely these data. The projection argument in Section~5 keeps it in the affine family. If a fixed plane contained the relative positions, its normal would annihilate first the limiting differences of $u$ and then the differences of $b$. Independence of $X,V$ modulo constants rules this out.
+
+\step{checks}{7}{Checks and limits of the test}
+
+\begingroup\fontsize{11.5}{14.6}
+
+\paragraph{Exceptional shears.}
+Even for four bodies, $K_1(0)=0$ and $K_2(1/2)=0$. To see the issue with drawing conclusions at these values, take
+\[
+ G=1,\quad m=(63,85,85,63),\quad X=(-3,-1,1,3).
+\]
+The force on $X$ is $-\lambda X$ with $\lambda=151/16$. A useful independent calculation takes $\rho''=-\lambda/\rho^2$ with $\rho'\to1$, and $s=\int_t^\infty \rho^{-2}\,dt$. Then $1/\rho=s+\lambda s^2/2$ and $W=q/\rho$ satisfies
+\[
+ (s+\lambda s^2/2)W''(s)=F(W)+\lambda W.
+\]
+Take $W(0)=(X,0,0)$ and $W'(0)=(\beta Y,Y,2X/5)$ in the formal recursion. For $\beta=0$ and $Y=(2,-3,8,1)$ the volume determinant vanishes through degree four but has a nonzero term of degree five. For $\beta=1/2$ and $Y=(1,-1,-1,1)$ the analogous degrees are five and six. These are exact rational checks in \code{firth\_check.py}, separate from Lean. They illustrate delayed obstructions. They do not eliminate the exceptional set.
+
+\paragraph{Verification.}
+In the accompanying Lean package, see \code{Firth.moving\_plane} for the physical theorem, \code{Firth.obstruction} for the exceptional case and \code{Firth.mass\_test} and \code{Firth.all\_shears} for existence. The proof uses the logarithmic expansions directly. No trajectory data enter it.
+
+\topic{Reading guide}
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \emph{Some Problems on the Classical N-Body Problem}, \href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 2, p.~3} (2013).}
+\citeitem{2}{N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \emph{Chazy-Type Asymptotics and Hyperbolic Scattering for the $n$-Body Problem}, \href{https://arxiv.org/pdf/1910.05871\#page=12}{Theorem 4.1}, for convergent expansions.}
+\citeitem{3}{The affine classification uses \code{Chords.symmetry} and \code{Chords.Design.propagate}. See also \hyperlink{corner}{Appendix A}.}
+\citeitem{4}{See \code{Outbound.prescribe} for the inverse construction. The noncentral case uses \code{Beam.affinity} and \code{Beam.moving\_plane}.}
+
+\gap Ryan Duff directed the investigation. OpenAI Codex developed the argument, wrote the paper and prepared the Lean proofs. A separate AI-assisted review checked the results. Human peer review remains open.
+\endgroup
+\step{corner}{A.1}{Why only three patterns remain}
+\begingroup\fontsize{11.5}{14.6}\selectfont
+Plot the points $P_i=(X_i,Y_i)$. For a chord direction $u$, sum
+$m_j s_{ij}/|s_{ij}|^3$ over $P_j-P_i=s_{ij}u$, $j\ne i$.
+This defines an affine function $f^u_i$ of $P_i$ by Section~5, up to a fixed scalar factor depending on the chosen $u$. This property survives every invertible affine change of coordinates.
+\medskip
+
+
+At any vertex $B$ of the convex hull, there is at most one chord direction missing at $B$, meaning that no other point lies on the parallel through $B$. Indeed, for a missing direction the affine function $f^u$ vanishes at $B$ and at the mass center, the second assertion by cancellation of the two forces of each pair. The center and $B$ are distinct. All such functions are proportional. Yet
+\[
+ \sum_i m_i f_i^u P_i
+  =-u\sum_{\substack{i<j\\P_j-P_i=s_{ij}u}}
+               \frac{m_i m_j}{|s_{ij}|}
+\]
+is nonzero and parallel to $u$. This proves the missing direction rule.
+
+Take the two hull neighbors $A,C$ of $B$. Choose coordinates
+$A=(1,0),\,B=(0,0),\,C=(0,1)$. All points are in the closed first quadrant. Every chord whose coordinate increments have opposite signs misses $B$, as does $AC$. Hence its endpoints have equal coordinate sum. Applying this to chords from $A$ or $C$ proves the following rule.
+\begin{equation}\label{box}
+ P=(x,y)\ne B\quad\Longrightarrow\quad
+    x+y=1\quad\text{or}\quad x\ge1,\ y\ge1 .
+\end{equation}
+In particular each axis contains exactly two points. The same holds at every corner, so no side of the hull contains a third point.
+
+\paragraph{The next corner.}
+There must be a point with both coordinates at least one. Otherwise the list would lie in $\{B\}\cup AC$, with an extra point on a hull side. Set
+\[
+ u=\max_{y>0}(x-1)/y\ge0 .
+\]
+The maximizing point $D=(x_D,y_D)$ is the neighbor of $A$ other than $B$, since $1-x+uy=0$ supports the hull there. At $A$ use coordinates $(1-x+uy,y/y_D)$, with neighbors $B,D$. The point $C$ has coordinates $(1+u,1/y_D)$. By \eqref{box} it has second coordinate at least one. Also $x_D\ge1$ and $y_D>0$, so the original rule gives $y_D\ge1$. We conclude $D=(t,1)$ for $t\ge1$. Similarly the next neighbor of $C$ is $E=(1,t')$. If either parameter equals one, both points coincide by strictness of support. Otherwise $DE$ misses $B$, giving $t=t'$. Write $t$ for their common value.
+
+A point strictly inside $AC$ has coordinates $(ty,y)$ at $A$, and $(tx,x)$ at $C$. Applying \eqref{box} in both frames gives $(t+1)y=(t+1)x=1$. This requires $t=1$ and $x=y=1/2$. Across any side the new corner has the same parameter $t$, since in the new coordinates the old opposite neighbor is $(t,1)$.
+
+\step{count}{A.2}{Counting vertices by masses}
+
+For two parallel lines each carrying just two points, let the directed differences be $u$ and $su$ with $s>0$. Subtract the values of $f^u$ at the two ends of each chord and use its common affine slope. The mass sums obey
+\[
+    m_3+m_4=s^3(m_1+m_2).
+\]
+Indeed on a chord of length parameter $s$, the two accelerations are $m_4/s^2$ and $-m_3/s^2$. Divide their difference by $s$.
+
+Choose the starting side $AB$ to maximize the sum of endpoint masses among hull sides, and retain the preceding coordinates. For $t=1$ the supporting inequalities become $x,y\le1$. Only the square and its possible center remain. The opposite sides have equal mass sums in each direction. Solving gives $m_A=m_C$ and $m_B=m_D$.
+
+Now take $t>1$. If $CD$ were the only chord on its horizontal line, the parallel-line identity would give
+\[
+ m_C+m_D=t^3(m_A+m_B).
+\]
+But $BC$ and $AD$ are hull sides, so $m_C\le m_A$ and $m_D\le m_B$. Hence there is another point $P=(x,1)$ on the line. Applying \eqref{box} at $B$ and $A$ gives $x\ge1$ and $t-x\ge1$. If $x>1$, the chord from $P$ to $E=(1,t)$ misses $B$, so $x+1=1+t$, impossible. Thus $x=1$. Reversing the argument at $A$ gives $t-x=1$. We have proved $t=2$ and located $O=(1,1)$.
+
+\paragraph{Closing the hexagon.}
+The new corner coordinates from $B$ to $A$, exchanging the roles of the two neighbors, are $(y,1-x+y)$. Three successive changes give $(2-x,2-y)$. Applying the same neighbor rule yields the ordered vertices
+\[
+ B=(0,0),\ A=(1,0),\ D=(2,1),\
+ F=(2,2),\ E=(1,2),\ C=(0,1).
+\]
+At both $B$ and $F$ the possibility of an extra point on the segment joining their neighbors has already been excluded. Every point other than these six must have both coordinates at least one and both at most one. This leaves exactly $O$.
+
+\paragraph{Weights.}
+On $C,O,D$ the horizontal accelerations are respectively
+\[
+ m_O+m_D/4,\quad m_D-m_C,\quad -m_O-m_C/4.
+\]
+They are in arithmetic progression, so $m_C=m_D$. The slope along $AB$ then gives $m_A+m_B=m_O+m_C/4$. After two successive corner changes we have equal masses at each opposite pair of vertices. If their three values are $a,b,c$, the three equations are $a+b=m_O+c/4$ and its cyclic analogues. Thus $a=b=c$ and $m_O=7a/4$.
+
+
+\endgroup
+\step{construction}{B}{Building the examples}
+\topic{Why the force respects the template}
+
+For a parallelogram the two opposite pairs cancel at the center, even with an arbitrary central mass. At opposite vertices the accelerations are opposite. These statements follow by replacing every displacement by its negative. Thus the acceleration list obeys the same affine relations as the positions.
+
+For the hexagon take the center as origin and write the six positions as $\pm u,\pm v,\pm(u+v)$. Again opposite accelerations cancel. Divide by $Gm$ and put $g(z)=z/|z|^3$ for $z\ne0$. At $u$ the normalized acceleration is
+\[
+ A(u)=g(v)+g(v-u)-g(u+v)-2g(u)-g(2u+v).
+\]
+The coefficient $2$ combines the center's $7/4$ and the opposite vertex's $1/4$. Adding the formula with $u,v$ exchanged gives
+\[
+ A(u)+A(v)=-g(u)-g(v)-2g(u+v)-g(2u+v)-g(u+2v)
+           =A(u+v).
+\]
+This is the one additional relation required. The identities continue to hold at distinct collinear configurations.
+
+
+\topic{Prescribing the offsets}
+For distinct $u_i$ set $Q(t)=tu-F(u)\log t+b$ and look for $q=Q+w$.
+On bounded continuous lists $w$ on $[T,\infty)$ with supremum norm at most one, put
+\[
+ \mathcal T(w)(t)=\int_t^\infty(s-t)
+ \left[F(Q(s)+w(s))-\frac{F(u)}{s^2}\right]ds .
+\]
+For large $T$ the normalized lists $(Q+w)/s$ stay in a common collision-free ball about $u$. There $F$ is Lipschitz. Homogeneity bounds the bracket by $O(s^{-3}\log s)$, uniformly in $w$. Hence $\|\mathcal T(w)(t)\|=O(t^{-1}\log t)$, so the map takes the ball to itself. For two inputs the bracket difference is at most $Cs^{-3}\|w_1-w_2\|_\infty$. The contraction factor is at most $C/(2T)$.
+
+The fixed point satisfies the original differential equation after two differentiations and has the required offsets. Starting the iteration with zero preserves the template because each acceleration column belongs to the same affine space of lists. The limit inherits these relations on the entire ray.
+\label{last}
+\end{document}

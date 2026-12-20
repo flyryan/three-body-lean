@@ -18,6 +18,8 @@ Take any finite number of bodies greater than three, with positive masses and po
 
 This theorem leaves out bounded motions, clusters whose members have the same limiting velocity, and central configurations of limiting velocities.
 
+**What if the distinct central velocities lie on a line?** The [offset test](shear/README.md) proves central inversion except at finitely many values of a shear. Only three mass patterns can work for every shear. The [paper](shear/LineAtInfinity.pdf) constructs examples for all three.
+
 **What if two bodies share a limiting velocity?** A [separate four-body result](paired/README.md) covers the case where the three distinct velocity limits form a triangle. The masses at the two single vertices must agree, even for an equilateral triangle. Conversely, if those two masses agree, [a motion of this kind exists](paired/arrival/README.md). That proof chooses the triangle. With all four velocities prescribed, [the two sides from the shared vertex must also be equal](paired/triangles/README.md). That extra condition suffices. [Read the paper on necessity](paired/TurningPair.pdf) or [check the proof](paired/README.md#reproduction). The [angular momentum criterion](paired/rotor/README.md) also gives the rate at which the plane turns.
 
 ## What the symmetry does

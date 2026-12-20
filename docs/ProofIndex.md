@@ -16,6 +16,8 @@ The [angular momentum criterion](../albouy/Wintner/paired/rotor/Rotor/Answer.lea
 
 For four prescribed limiting velocities the [existence criterion](../albouy/Wintner/diagram/Compass/Criterion.lean#L44) uses one symmetry test. The [rational calculator](../albouy/Wintner/diagram/Survey/Verdict.lean#L65) distinguishes impossibility from the two cases it cannot decide. See [how to run it](../albouy/Wintner/diagram/README.md#run-the-test).
 
+For distinct velocities on a line, the [offset criterion](../albouy/Wintner/shear/Firth/Answer.lean#L58) forces central inversion outside a finite set of shears. The [classification for all shears](../albouy/Wintner/shear/Firth/Realize.lean#L95) lists exactly which masses admit examples for every shear.
+
 The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
 For three bodies that stay on a line, see [the single-arc result](../albouy/problem3/line/lean/proof/LineCompleteFinal.lean#L21) and [the complete classification at fixed energy and angular momentum](../albouy/problem3/line/lean/proof/LineCatalogDescription.lean#L13). The [guide](../albouy/problem3/line/Verification.md) explains the conditions when those quantities vary.
