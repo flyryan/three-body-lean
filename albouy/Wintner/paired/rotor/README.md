@@ -16,21 +16,27 @@ These are symmetries of the centered positions and velocities throughout the int
 ## The turning law
 
 Let $`d`$ be the unit vector along the indicated sum or difference, with that sign. Write $`P=ad+wf`$ with $`a,w>0`$ and $`f`$ a perpendicular unit vector. Put $`n=d\times f`$. If $`y=q_2-q_0`$, the normal
+
 $$
 N=\frac{d\times y}{|d\times y|}
 $$
+
 exists at every time. Its derivative is $`\dot N=\omega\, d\times N`$. For a constant $`J=(d\times y)\cdot\dot y\ne0`$,
+
 $$
 \omega=\frac{J}{|d\times y|^2},
 \qquad t^2\omega\to\frac{J}{w^2}.
 $$
+
 The angular momentum is $`\mu Jd`$, with $`\mu=2m_2`$ for a half-turn and $`\mu=2m_0m_2/(m_0+m_2)`$ for a reflection. [Every nonzero signed limit](Rotor/Answer.lean#L49) occurs in each eligible case while fixing the masses, gravity and all four velocities.
 
 The plane never stops turning at any finite time in the interval. Its orientation tends to a limit. More precisely,
+
 $$
 t(N-n)\to\frac{J}{w^2}f,\qquad
 y\cdot n\to-\frac{J}{w}.
 $$
+
 So the height of body 2 relative to body 0 in the limiting normal direction tends to a **nonzero** constant. The [construction](Rotor/Law.lean#L33) uses that height to prescribe the angular momentum.
 
 ## An example
