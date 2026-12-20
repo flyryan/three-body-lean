@@ -1,0 +1,513 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,pict2e}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Four escape velocities on a line},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={A restriction on the turning of a plane for four escaping bodies}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four escape velocities on a line}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{frame}{Geometry}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}Four-body motion\quad$\cdot$\quad Research note}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.03}
+\newtheorem{thm}{Theorem}
+\newcommand{\U}{\mathcal U}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\coef}[2]{[#1^{#2}]}
+\newcommand{\Fp}{\mathbb F_{67}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\fontsize{12}{17.35}\selectfont
+\hypertarget{answer}{}\pdfbookmark[0]{Four escape velocities on a line}{start}
+{\noindent\color{accent}\bfseries WINTNER'S QUESTION\quad$\cdot$\quad FOUR BODIES\par}
+\par\vspace{.95em}
+{\noindent\color{ink}\LARGE\bfseries Four escape velocities on a line\par}
+\medskip
+{\noindent\large When does coplanarity force a fixed orientation?\par}
+\bigskip
+
+Four bodies drift apart under gravity. From some time on, a plane contains all four at each instant. Draw the four limiting velocities as points in space. Suppose they are distinct but lie on one line. Can the plane of the positions keep turning?
+
+\gap\labeltext{For almost every choice of masses, no.} Any turning plane in this setting would force an exact nontrivial polynomial relation, with rational coefficients, between the three ratios of masses to the first mass. This restriction holds for \emph{every} spacing of the four velocities, even if the velocities are chosen after the masses.
+
+\gap\labeltext{A test beyond the generic case.} The same fixed orientation is forced in this particular rational example. The numbers above the line are masses. Those below it locate velocities, in units chosen along the line.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(356,65)
+\color{ruleink}\linethickness{1pt}\put(12,30){\line(1,0){330}}
+\color{axis}
+\multiput(23,25)(51,0){7}{\line(0,1){10}}
+\put(23,30){\circle*{8}}\put(125,30){\circle*{8}}\put(176,30){\circle*{8}}\put(329,30){\circle*{8}}
+\color{ink}\bfseries
+\put(23,48){\makebox(0,0){195}}\put(125,48){\makebox(0,0){52}}\put(176,48){\makebox(0,0){21}}\put(329,48){\makebox(0,0){780}}
+\mdseries
+\put(23,10){\makebox(0,0){0}}\put(125,10){\makebox(0,0){2}}\put(176,10){\makebox(0,0){3}}\put(329,10){\makebox(0,0){6}}
+\end{picture}
+\end{center}
+The positions themselves can form genuine triangles throughout a future interval. A line of limiting velocities describes what happens to the motion after division by time. It does not determine the orientation of the plane at any finite time.
+
+\topic{Why this particular example matters}
+Use the velocity points as positions. Their gravitational accelerations are a reversed, scaled copy of the same four points, up to translation. This blocks the simplest geometric test. We use a volume calculation through order nine. The same five contradictions handle both the example and the general case.
+
+\topic{What the restriction leaves open}
+This is a case of Wintner's question about the symmetries of flat motions~\lit{1}. Some special masses allow a turning plane. The argument does not classify all exceptional masses or address bounded motions. It gives no lower bound on how accurately a plane orientation can be recovered from measurements.
+
+\step{hyp}{1}{What is fixed, and for how long?}
+
+Take positive masses $m_0,\ldots,m_3$ and $G>0$. On a connected open interval $I$ containing a future ray, suppose the positions $q_i\in\R^3$ are pairwise distinct and satisfy
+\[
+ \ddot q_i=F_i(q),\qquad
+ F_i(Q)=G\sum_{j\ne i}m_j\frac{Q_j-Q_i}{\norm{Q_j-Q_i}^3}.
+\]
+Suppose $q_i(t)/t\to u_i$ as $t\to+\infty$, where the $u_i$ are distinct points on a line. For every sufficiently large $t$ assume that $q_0(t),\ldots,q_3(t)$ lie in some plane, allowed to depend on $t$.
+
+\begin{thm}\label{main}
+A single nonzero $n\in\R^3$ satisfies
+\begin{equation}\label{fixed}
+ (q_i(t)-q_j(t))\cdot n=0\qquad(i,j=0,\ldots,3,\ t\in I)
+\end{equation}
+in either of the following cases.
+\begin{enumerate}
+\item The three numbers $m_1/m_0,m_2/m_0,m_3/m_0$ are algebraically independent over $\Q$.
+\item The masses are $195,52,21,780$ in that order and
+\[
+ u_i=u_0+X_i V,\qquad X=(0,2,3,6),\quad V\ne0.
+\]
+\end{enumerate}
+\end{thm}
+The second case allows relabeling and a common mass factor, since $G$ is free. In either case the plane may translate with the center of mass. There is no prescribed energy or initial choice of normal.
+
+\topic{Why the first case has full measure}
+Algebraic independence means that no nonzero polynomial in three variables with rational coefficients vanishes at the three ratios. Each such equation defines a set of measure zero, by induction on the number of variables and Fubini's theorem. There are only countably many. Clearing powers of $m_0$ gives the same conclusion in the positive mass space. Relabeling does not affect independence, since both changes of ratios are rational inverses.
+
+\gap This statement alone gives no test on rational masses. Case 2 is a separate conclusion proved in the same calculation.
+
+\step{data}{2}{The offsets that survive escape}
+
+For scalar lists $L=(L_0,\ldots,L_3)$ write
+\[
+ (M(Q)L)_i=G\sum_{j\ne i}m_j\frac{L_j-L_i}{\norm{Q_j-Q_i}^3}.
+\]
+It kills constant lists and acts on each coordinate column of $Q$ to give the force. Both $M$ and $F$ are smooth near the distinct list $u$.
+
+\topic{The constant term}
+The acceleration is $t^{-2}F(q/t)=O(t^{-2})$. Thus $\dot q$ tends to a limit, identified by averaging with $u$. One integration gives $\dot q=u+O(t^{-1})$, so $q=tu+O(\log t)$. Expanding the force again gives
+\[
+ \ddot q=t^{-2}F(u)+O(t^{-3}\log t).
+\]
+The derivative of $q-tu+F(u)\log t$ is now $O(t^{-2}\log t)$, which is integrable. Hence for some constant list $B$ of vectors,
+\begin{equation}\label{offset}
+ q=tu-F(u)\log t+B+O(t^{-1}\log t).
+\end{equation}
+These are the classical leading terms of hyperbolic escape~\lit{2}. We use only finite expansions, obtained by integration below.
+
+\topic{Uniqueness from the two lists}
+If two solutions have the same $u,B$, their difference $D$ and its derivative tend to zero. On a late ray, in the maximum norm over the bodies,
+\[
+ \norm{D''(t)}\le Ct^{-3}\norm{D(t)}.
+\]
+Twice integrating from infinity bounds $\sup_{s\ge t}\norm{D(s)}$ by itself times $C\int_t^\infty(s-t)s^{-3}\,ds=C/(2t)$. Thus $D=0$ on a tail. Ordinary uniqueness extends this agreement over the common interval.
+
+The argument also applies directly to differences from one reference body. Their right sides are differences of the forces evaluated on a translated configuration. In particular, if the relative velocities and offsets lie in a fixed plane, reflection in that plane gives the same relative solution. This would already prove \eqref{fixed}.
+
+\step{witness}{3}{Are the hypotheses attainable?}
+
+Yes. Given any four distinct collinear velocities and any positive masses, we can arrange that \emph{no three bodies are collinear} at any time on a future ray. These examples have a fixed plane.
+
+\topic{Constructing a solution}
+Prescribe arbitrary offsets $B$. Put $Q(t)=tu-F(u)\log t+B$. On the unit ball of bounded continuous lists on $[T,\infty)$ in the supremum norm use
+\[
+ \mathcal T w(t)=\int_t^\infty(s-t)
+ \big(F(Q(s)+w(s))-s^{-2}F(u)\big)\,ds .
+\]
+For large $T$, each $(Q+w)/s$ stays in a small closed ball about $u$, disjoint from collisions. The integrand inside parentheses is uniformly $O(s^{-3}\log s)$, with Lipschitz constant $Cs^{-3}$ in $w$. Thus $\mathcal T$ maps the ball into itself with contraction factor at most $C/(2T)$. The fixed point $w$ is $O(t^{-1}\log t)$. Differentiating the integral twice gives Newton's equation for $q=Q+w$ and the required asymptotic data. No claim about the past of this solution is needed.
+
+\topic{Offsets on a parabola}
+Remove common drift and choose axes with $u_i=(0,0,X_i)$. Choose $B_i=(X_i^2,0,0)$. Reflection in the second coordinate preserves both lists. By uniqueness all bodies remain in its fixed plane. For distinct $i,j,k$, the determinant of the first and third coordinates of the two displacements from $k$, divided by $t$, tends to
+\[
+ (X_i-X_k)(X_j-X_k)(X_i-X_j)\ne0.
+\]
+Indeed $F(u)$ points along the third axis. Increase $T$ to make all four determinants nonzero throughout $(T,\infty)$.
+
+\topic{Contrast with a turning example}
+For the equally spaced list $X=(0,1,2,3)$ and masses $(a,b,b,a)$ take instead $B_i=(Y_i,X_i,0)$ with $Y=(0,0,1,1)$. Opposite pair sums agree in the two lists. Point reflection of each pair about the mass center preserves the equations and data. Hence the positions form a parallelogram. No fixed normal annihilates both the relative velocities and the independent transverse offsets.
+
+\step{frame}{4}{The geometry of a possible turn}
+
+Assume for contradiction that \eqref{fixed} fails. Order the velocities, and choose coordinates and units so that after a common drift they are $(X,0,0)$ in columns, where
+\[
+ X=(0,2,x,y),\qquad 2<x<y .
+\]
+A change of length unit replaces $G$ by a positive multiple. Write the resulting effective masses as $a\mu_i$, with $a>0$ and $\mu_i=195m_i/m_0$. Put $M=M(u)/a$, $A=MX$.
+
+Work modulo constant lists, using the three differences from label zero as coordinates. Let $[L,H,K]$ denote the determinant of three such columns. In the new axes write $q=(f,g,h)$ and $B=(D,Y_0,Z_0)$. Then
+\[
+ f=tX-aA\log t+D+o(1),\qquad g\to Y_0,\quad h\to Z_0.
+\]
+The transverse equation $g''=t^{-3}M(q/t)g$ gives
+$g=Y_0+aMY_0/(2t)+o(1/t)$ and likewise for $h$. Here $M(q/t)$ includes $a$.
+
+\topic{The two transverse offsets must be independent}
+A dependence modulo constants would give a fixed plane by Section~2. But coplanarity gives
+\[
+ 0=[f,g,h]=t[X,Y_0,Z_0]-a(\log t)[A,Y_0,Z_0]+O(1).
+\]
+Thus $X,A$ belong to the span of $Y_0,Z_0$ in the quotient. If $X,A$ are independent, Appendix~A forces two equal mass pairs. Both cases of Theorem~1 have distinct masses. It remains to handle a \emph{central} velocity diagram,
+\begin{equation}\label{central}
+ MX=-\lambda X\qquad\text{modulo constants}.
+\end{equation}
+Here $\lambda>0$ by comparing the end accelerations.
+
+Rotate the transverse axes so $Y_0=Y$ and $Z_0=\gamma X$ with $\gamma\ne0$. Subtract $\gamma f/t$ from $h$ in the determinant. The new column is $-\gamma D/t$ plus a multiple of $X$ of order $O(t^{-1}\log t)$ and $o(t^{-1})$. The multiple contributes $O(t^{-1}\log^2t)$. Hence $[X,Y,D]=0$. In particular
+\[
+ B=(\alpha X+\beta Y,\ Y,\ \gamma X),\qquad [X,Y,\,\cdot\,]\ne0 .
+\]
+By reversing the $Y$ axis we may take $\beta\ge0$.
+
+\step{clock}{5}{Removing the logarithm}
+
+We need several more orders than \eqref{offset} supplies. A change of the time and length variables makes them ordinary power coefficients. Put $\ell=a\lambda$ and for large $r$ define
+\[
+ H=1+\frac{\ell}{2r},\qquad
+ \tau=r-\ell\log(r+\ell/2)+\frac{\ell}{2H}+C,\qquad Q(r)=Hq(\tau).
+\]
+Continue to use relative positions. Since $\tau'=H^{-2}$, the velocity terms in $Q''$ cancel. With $H''=\ell/r^3$ and $F$ on relative lists denoting the difference of forces, we get
+\[
+ Q''=\frac{F(Q/r)+\ell Q/r}{r^2H},\qquad
+ Q=r u+B+(\ell+C)u+o(1).
+\]
+Centrality makes the numerator tend to zero.
+
+\topic{The initial columns}
+Write $Y=pX+T$, where $p=Y_1/2$ after subtracting entry zero and
+\[
+ T=(0,0,\delta,\eta),\qquad (\delta,\eta)\ne(0,0).
+\]
+Choose $C=-\ell-\alpha-\beta p$. Set $s=1/r$ and write $Q/r=(U,W,\gamma N)$. Use weight $w=\gamma^2$ in squared distances. The columns at orders zero and one are
+\[
+ (U_0,W_0,N_0)=(X,0,0),\qquad (U_1,W_1,N_1)=(\beta T,Y,X).
+\]
+Denote by $M_s$ the gravity matrix with masses $\mu$ at $(U,W,\gamma N)$. Each column $L$ solves, now with derivatives in $s$,
+\begin{equation}\label{new}
+ s(1+a\lambda s/2)L''=a(M_s+\lambda\,\mathrm{Id})L .
+\end{equation}
+
+\topic{Justifying the expansion}
+Knowing $Q/r$ with error $o(r^{-n})$ gives $Q''$ with error $o(r^{-n-2})$ by Taylor expansion at the collision-free list $u$. For $n\ge1$, integration twice from infinity with the linear and constant terms fixed gives $Q$ with error $o(r^{-n})$. Thus $Q/r$ is known one order further. This argument justifies coefficient matching without differentiating remainders.
+
+\step{low}{6}{The first determinant equations}
+
+Write $M_s=M+sM_1+s^2 M_2+\cdots$. Subscripts give coefficients, without factorials. For $n\ge1$, \eqref{new} gives
+\begin{equation}\label{rec}
+ L_{n+1}=\frac{a}{n(n+1)}\left(\sum_{j=0}^n M_j L_{n-j}
+ +\lambda\Big(1-\frac{n(n-1)}2\Big)L_n\right).
+\end{equation}
+The signed volume coefficients $V_n=[s^n][U,W,N]$ must all vanish. Define
+\[
+ \mathcal H(B,C)_i=\sum_{j\ne i}
+ \frac{\mu_j(B_j-B_i)(C_j-C_i)}{(X_j-X_i)|X_j-X_i|^3},\qquad
+ \mathcal L=M+\lambda\,\mathrm{Id}.
+\]
+Thus $\mathcal H(B,X)=MB$. Put
+\[
+ P=[X,T,MT],\quad J=[X,T,\mathcal H(T,T)]/8,\quad
+ \theta=\tr M+\lambda.
+\]
+Compute $\tr M$ on lists modulo constants. Thus $\theta$ is the trace on the further two-dimensional quotient by $X$, so $[X,T,M^2T]=\theta P$.
+
+\topic{Orders four and five}
+The useful equalities are
+\begin{align}
+ V_4/a&=\beta P,\label{four}\\
+ V_5/a&=(1-4\beta^2)J+\tfrac14 pP
+              +\tfrac1{24}a\beta(17\lambda-\theta)P.\label{five}
+\end{align}
+For a check, set $B^*=W-pN$, $A^*=U-\beta B^*$ and $D^*=N/s-A^*$. Then the determinant divided by $s^2$ is $[A^*,B^*/s,D^*]$. Formula \eqref{rec} gives $D^*_0=D^*_1=0$ and
+\[
+ D^*_2=-aM_1X/3,\qquad
+ D^*_3=-aM_2X/12-a^2(5M+2\lambda\,\mathrm{Id})M_1X/72.
+\]
+Use $M_1 B=-3\beta\mathcal H(T,B)$, $U_2=a\beta(-MT+\lambda T/2)$ and
+\[
+ M_2X=-3MU_2-3pMT+(6\beta^2-\tfrac32)\mathcal H(T,T)
+                     -\tfrac32(p^2+w)MX .
+\]
+Substitution with $A^*_1=0$ and $[s^2]B^*=a\mathcal L T/2$ gives \eqref{four}--\eqref{five}.
+
+\step{shear}{7}{The case of zero shear}
+
+When $\beta\ne0$, \eqref{four} gives $P=0$ and \eqref{five} gives $(1-4\beta^2)J=0$. When $\beta=0$, \eqref{four} says nothing, so we need one additional coefficient. In that case set
+\[
+ Z_0^*=\mathcal H(Y,Y),\qquad k=\frac{7\theta+37\lambda}{60}.
+\]
+Here $Z_0^*$ denotes a scalar list, unrelated to the transverse offset $Z_0$ of Section~4. The same recurrence gives
+\begin{align*}
+ V_6/a^2={}&-[X,Y,\mathcal L Z_0^*]/96\\
+ &+[X,Y,\mathcal H(Y,\mathcal L Y)]/20+[X,\mathcal L Y,Z_0^*]/16 .
+\end{align*}
+
+\topic{Derivation}
+Now $M_1=0$ and $M_2X=-3(Z_0^*+wMX)/2$. Moreover
+\[
+ M_3X=-aMM_2X/2-3a\mathcal H(Y,\mathcal L Y)/2 .
+\]
+Indeed the third coefficient of $U$ is $aM_2X/6$ and $W_2=a\mathcal L Y/2$. Consequently
+\[
+ D^*_4=a^2\big(\mathcal L M_2X/144+\mathcal H(Y,\mathcal L Y)/20\big).
+\]
+The expression for $V_6$ follows by inserting this and $D^*_3$ in the determinant of Section~6. Terms in $MX=-\lambda X$ disappear.
+
+\topic{Eliminating the pitch}
+Replace $Y$ by $T+pX$. Terms of degree two and higher in $p$ vanish because $\mathcal L X=0$ and $\mathcal H(T,X)=MT$. In the linear term the first two determinants contribute $(7/240)(\theta+\lambda)P$, the last $\lambda P/8$. Thus
+\[
+ \mathcal G(T)=V_6/a^2-kV_5/a
+\]
+is independent of $p$. It is homogeneous of degree three in $(\delta,\eta)$, as can be seen by taking $p=0$. We have reduced this branch to
+\[
+ \mathcal G(T)=0,\qquad J+pP/4=0.
+\]
+Both branches now have a direction equation involving just the central diagram and the ratio of the two components of $T$.
+
+\step{reduction}{8}{One arithmetic test for many masses}
+
+We explain why a calculation in characteristic 67 can apply even to masses that are transcendental. Use the scalar acceleration $A=MX$ before subtracting a reference entry. Centrality says $A_i=h-\lambda X_i$. Write $p_1,\ldots,p_6$ for the six reciprocal squared gaps in order $01,02,03,12,13,23$. The acceleration is the product of the skew matrix with these entries above its diagonal and the mass vector $\mu$. Its determinant is $\Delta^2$, where
+\[
+ \Delta=p_1p_6-p_2p_5+p_3p_4>0
+\]
+since $p_1>p_2$ and $p_6>p_5$. Combining the last three rows with coefficients $p_6,-p_5,p_4$ gives
+\[
+ (p_6-p_5+p_4)h
+       =(2p_6-xp_5+yp_4)\lambda-195\Delta.
+\]
+The coefficient on the left is positive. Hence $h$ and all masses $\mu_i$ are rational functions of $x,y,\lambda$. In case 1 of Theorem~1 these three parameters must be algebraically independent. Otherwise the field they generate would have transcendence degree at most two, yet contain the three independent mass ratios.
+
+\topic{A place at the rational example}
+In case 1, send $(x,y,\lambda)$ to $(3,6,8)$ in $\Fp$ on the ring $\mathbb Z[x,y,\lambda]$. In case 2, the accelerations with the displayed masses are
+\[
+ (37,21,13,-11)=37-8(0,2,3,6),
+\]
+so we may simply reduce $\mathbb Z$ modulo 67. Localize at the kernel of the indicated map. A valuation ring $\OO\subset\R$ dominates this local ring~\lit{3}. Thus it contains the local ring, and reduction in its residue field $K$ agrees with the indicated map. The field $K$ may be larger than $\Fp$.
+
+In both cases all six gaps remain nonzero in $K$. The values of $\Delta$ and $p_6-p_5+p_4$ reduce to $-6,-5$. The linear system therefore still determines $\mu$ uniquely, giving
+\begin{equation}\label{point}
+ \overline X=(0,2,3,6),\quad
+ \overline\mu=(195,52,21,780),\quad \overline\lambda=8 .
+\end{equation}
+The bar denotes reduction of an element of $\OO$. There is no reduction map on all of $\R$.
+
+\step{directions}{9}{Five possible directions}
+
+Call a number \emph{integral} here if it belongs to $\OO$, and a \emph{unit} if it and its inverse both belong to $\OO$. For any two nonzero real numbers one of their ratios belongs to $\OO$. Thus a finite nonzero tuple can be scaled into $\OO$ with one entry a unit. This has no relation to the ordinary order of the real numbers.
+
+Here we may scale $(\delta,\eta)$ together. Replacing $s$ by $c s$ in the series and dividing $N$ by $c$ preserves the form of the recurrence and the zero volume constraints, with
+\[
+ (a,\delta,\eta,p,\gamma)\longmapsto c(a,\delta,\eta,p,\gamma),
+ \qquad \beta\longmapsto\beta \quad(c\ne0).
+\]
+This is a formal substitution, valid even for $c<0$. Choose it first to make $\delta,\eta$ integral with at least one a unit.
+
+\topic{Reducing the low coefficients}
+At \eqref{point} the expressions in Sections~6--7 reduce to the following binary forms. For readability the bars on the arguments are suppressed.
+\begin{align*}
+ \overline P&=11(\eta-14\delta)(\eta-52\delta),\\
+ \overline J&=32\eta^3+50\eta^2\delta+8\eta\delta^2+60\delta^3,\\
+ \overline{\mathcal G}&=64(\eta-10\delta)(\eta-38\delta)(\eta-56\delta).
+\end{align*}
+If $\beta\ne0$, then $P=0$ over the reals. If $\beta=0$, then $\mathcal G=0$. Either way $\delta$ is a unit. Rescale to $\delta=1$ and call the remaining coordinate $\eta$.
+
+\gap\labeltext{Nonzero shear.} The only residues of $\eta$ are $14$ and $52$. In each case $\overline J\ne0$. Thus $J\ne0$ over the reals and \eqref{five} forces $\beta=1/2$, since we chose $\beta\ge0$. The residue of this shear is 34. We did not assume at the outset that $\beta$ was integral.
+
+\gap\labeltext{Zero shear.} The possible residues of $\eta$ are $10,38,56$. Now $P$ is a unit, so $p=-4J/P$ belongs to $\OO$ with respective residues $51,26,40$.
+
+\gap No assumption that the remaining real parameters have finite residues is justified yet. This is the point at which direct reduction of the next equations could lose a solution.
+
+\step{scale}{10}{Keeping every limiting choice of scale}
+
+Take $e\ne0$ so that $e,ea,ep,e\gamma$ belong to $\OO$ with at least one a unit. Write
+\[
+ A_*=ea,\qquad U_*=ep,\qquad Z_*=(e\gamma)^2 .
+\]
+After reduction denote $(A_*,e,U_*,Z_*)$ by $(a_1,e_1,u_1,z_1)$. These four entries cannot all vanish. We must allow either or both of the first two to vanish.
+
+\topic{The factors to remove}
+Use \eqref{rec} with mass scale $A_*$, shear $\beta$, initial first-order columns
+\[
+ (e\beta T,\ eT+U_*X,\ X)
+\]
+and last weight $Z_*$. For zero shear always substitute $U_*=ep$. Regard $A_*,e$ first as indeterminates. For $4\le n\le9$ the new volume coefficient is divisible over $\OO$ by
+\begin{equation}\label{cancel}
+ e^3 A_*^{h_n},\qquad
+ h_n=\begin{cases}2&\beta=0,\ n\text{ even},\\1&\text{otherwise}.\end{cases}
+\end{equation}
+Indeed the coefficients are polynomials. Only inverses of the original gaps and small integers are used. At $A_*=0$ the columns are linear in $s$, so the coefficient vanishes. At zero shear, negating $s,A_*$ together and reversing both transverse columns preserves the data and volume. Even orders are then even in $A_*$.
+
+At $e=0$ every column is a multiple of $X$ modulo constants by centrality. For nonzero shear, $P=0$ makes $\lin\{X,T\}$ invariant under $M$. Each first variation in $e$ belongs to this span by induction in \eqref{rec}. Indeed at a list of multiples of $X$ the squared distances are a common series times each squared gap. Differentiating the force therefore gives scalar series times $M$ on the variations. The term of order two in $e$ with two first variations and one zeroth column vanishes. Terms with two zeroth columns vanish as well. The calculation can first be made over the real coefficient field. The zero coefficients remain zero in the valuation ring because it embeds in that field.
+
+For zero shear, changing the sign of $e$ just changes the middle column's sign. The other two have zero first variation. Thus divisibility by $e^3$ holds in both cases. The factors in the two indeterminates cancel together, as can be seen on individual monomials.
+
+\step{half}{11}{Eliminating nonzero shear}
+
+At the actual real values the quotient by \eqref{cancel} vanishes, since $e$ and $a$ were nonzero. It therefore reduces to zero. For the next two pages write $(a_1,e_1,u_1,z_1)=(A,E,U,Z)$ in $K$. Use ordinary polynomial arithmetic over this field.
+
+\topic{How to reproduce the coefficients}
+For each pair form the squared distance divided by the original squared gap. In this calculation the columns have weights $1,1,Z$. If the resulting series is $h=1+\sum h_j s^j$, the inverse-cube multiplier $c=h^{-3/2}$ satisfies $2hc'+3h'c=0$. Hence
+\[
+ c_0=1,\qquad c_n=-\frac1{2n}\sum_{j=1}^n(2n+j)h_jc_{n-j}.
+\]
+Multiply each original inverse-cube weight by this series and use \eqref{rec}. Take the determinant, remove the factors \eqref{cancel} and substitute only the values already determined. These operations also work on the boundary $AE=0$.
+
+\topic{Two linear eliminations}
+For $\beta=1/2$ the quotient at order six is $bU+cA+dE$. After solving it, order seven gives $b'Z+c'A^2+d'AE+f'E^2$. The coefficients, listed in precisely those orders, are
+\begin{center}
+\begin{tabular}{rcc}
+$\overline\eta$ & $(b,c,d)$ & $(b',c',d',f')$\\ \hline
+14 & $(13,61,25)$ & $(57,9,46,54)$\\
+52 & $(57,50,25)$ & $(18,29,45,6)$
+\end{tabular}
+\end{center}
+Thus $U$ and $Z$ are forced, with no division by either scale.
+\begin{center}
+\begin{tabular}{rll}
+$\overline\eta$ & $U$ & $Z$\\ \hline
+14 & $52A+29E$ & $21A^2+18AE+59E^2$\\
+52 & $5A+36E$ & $17A^2+31AE+22E^2$
+\end{tabular}
+\end{center}
+
+In particular, the scale $E$ could vanish. In the formal proof each replacement polynomial over $K$ can be lifted coefficient by coefficient to $\OO$. Add to its constant term the difference from the actual parameter at the real point. This correction has zero residue, and ensures exact agreement before reduction.
+
+\step{lastcalc}{12}{The final contradictions}
+
+\labeltext{Half shear.} Write $(c_0,\ldots,c_n)$ for $\sum_{j=0}^n c_j A^{n-j}E^j$. The remaining quotients at orders eight and nine must vanish. They are the cubic $R$ and quartic $S$ shown here.
+\begin{center}
+\begin{tabular}{rcc}
+$\overline\eta$ & $R$ & $S$\\ \hline
+14 & $(33,66,12,33)$ & $(43,64,49,13,54)$\\
+52 & $(27,15,49,20)$ & $(11,3,61,8,37)$
+\end{tabular}
+\end{center}
+For a short check multiply the polynomials by the following forms. In each row $CR+DS=E^6$ modulo 67.
+\begin{center}
+\begin{tabular}{rcc}
+$\overline\eta$ & $C$ & $D$\\ \hline
+14 & $(-32,-2,-2,-25)$ & $(23,32,-12)$\\
+52 & $(-3,-13,-6,3)$ & $(-17,-2,31)$
+\end{tabular}
+\end{center}
+Thus $E=0$. The leading coefficient of $R$ forces $A=0$, so $U=Z=0$ as well. This contradicts the choice of scale in Section~10.
+
+\topic{Zero shear}
+Substitute the known pitch, so $U=\overline p E$. The first two triples below are coefficients on $(A^2,Z,E^2)$ at orders seven and eight. Solve these two equations for $A^2$ and $Z$. In the order-nine quotient substitute $Z$ only. The last triple gives its coefficients on $(A^4,A^2E^2,E^4)$.
+\begin{center}
+\begin{tabular}{rccc}
+$\overline\eta$ & 7 & 8 & 9\\ \hline
+10 & $(58,0,24)$ & $(3,37,12)$ & $(44,19,3)$\\
+38 & $(21,0,66)$ & $(46,27,27)$ & $(6,59,29)$\\
+56 & $(6,0,6)$ & $(9,47,57)$ & $(51,9,44)$
+\end{tabular}
+\end{center}
+The pairs $(A^2,Z)$ are $(25,23)E^2$, $(16,4)E^2$ and $(66,56)E^2$. The last equation now requires respectively
+\[
+ 39E^4=0,\qquad 30E^4=0,\qquad 19E^4=0.
+\]
+Again all four reduced quantities vanish. This last contradiction completes the central case. Appendix~A supplies the remaining argument, finishing Theorem~1.
+
+\step{leading}{A.1}{The noncentral case}
+
+In this appendix only, write $x,y,z$ for the position columns and $A$ for the full axial force $aMX$. Suppose $X,A$ are independent modulo constants. We know
+\[
+ \U=\lin\{1,X,A\}=\lin\{1,Y_0,Z_0\}.
+\]
+Use $M(Q)$ of Section~2, including $G$. The four points $P_i=(X_i,A_i)$ span a plane. We show that the forces along the separate chord directions are affine functions of these points.
+
+\topic{Differentiate the coplanarity constraint}
+
+The acceleration terms in the second derivative of $[x,y,z]$ sum to zero. They are the derivative at zero of the determinant after applying $1+\epsilon M(q)$ to all columns. This preserves any linear relation modulo constants. Therefore
+\[
+ C=[x',y',z]+[x',y,z']+[x,y',z']=0.
+\]
+In $t^3C'=0$ only the following terms lack an explicit factor $1/t$:
+\[
+ [x',M(q/t)y,z]+[x',y,M(q/t)z].
+\]
+Indeed use the bounded quantities $x/t,x',t^2x''$ and $y,t^2y',t^3y''$ and their counterparts for $z$. For example $t^3[x,y'',z']=t^{-1}[x/t,t^3y'',t^2z']$.
+
+\topic{Keep only the highest logarithms}
+
+Each of these bounded quantities has expansions through any finite order $N$ of the form $\sum_{j=0}^N t^{-j}p_j(\log t)+o(t^{-N})$ with $\deg p_j\le j$. Start with \eqref{offset} and expand $t^2 q''=F(q/t)$. A term $t^{-j-2}p_j$ in $q''$ for $j\ge1$ integrates twice to order $t^{-j}$ in $q$ with no increase in log degree, and $o(t^{-j-2})$ gives $o(t^{-j})$. For $y,z$ use their transverse equations. A term $t^{-j}p_j$ in $M(q/t)y$ gives order $t^{-j-1}$ in $y-Y_0$, again without raising the degree.
+
+Keep only the coefficient of $(\log t)^j$ at each $t^{-j}$ and use a formal variable $\xi$ for $(\log t)/t$. Uniqueness follows from the first differing order. This operation respects sums and products and kills $1/t$. It sends $q/t$ to $u-\xi F(u)$, and $x',y,z$ to $X,Y_0,Z_0$ respectively.
+
+\step{chords}{A.2}{Why there must be two opposite pairs}
+
+Write $\mathcal M=M(u-\xi F(u))$. The two surviving terms give
+\[
+ 0=[X,\mathcal M Y_0,Z_0]+[X,Y_0,\mathcal M Z_0]=-[\mathcal M X,Y_0,Z_0],
+\]
+since $X$ is a linear combination of $Y_0,Z_0$ modulo constants. For a slope $k$ let $M_k$ retain only the chords of slope $k$ between the points $P_i$ in the sum for $M(u)$. Their lengths along the velocity line scale by $1-\xi k$. Thus
+\[
+ \mathcal M X=\sum_k(1-\xi k)^{-3} M_k X .
+\]
+Project modulo $\U$, clear denominators and evaluate at $\xi=1/k$ for each nonzero slope. We get $M_k X\in\U$, also for the remaining zero slope by subtraction. Since $M_k A=kM_k X$, each $M_k$ preserves $\U$.
+
+\topic{A four-point argument}
+
+For each slope $k$, $f=M_k X$ is affine on the points and vanishes at the mass center by force cancellation. At a hull vertex at most one slope can be missing, meaning no chord there has that slope. Indeed for a missing slope $f$ vanishes there too, so all such affine functions are proportional. But
+\[
+ \sum_i m_i f_i P_i=-G\sum_{\substack{i<j\\\text{slope }k}}
+             \frac{m_i m_j}{|X_j-X_i|}(1,k)
+\]
+is nonzero and has the specified slope. Three collinear points are impossible, since an endpoint would miss the two other slopes to the fourth point. There are at most four slopes, and each occurs at most twice. Hence two different pairings give parallel sides of a parallelogram. To see the parallelogram, label a vertex $O$ and its two paired neighbors $P,Q$. The fourth lies on the parallel to $OQ$ through $P$ and the parallel to $OP$ through $Q$. The diagonals each have their own slope. For each diagonal $f$ vanishes on the other, so the mass center lies on both. Opposite masses agree. This contradicts the distinct masses in each case of Theorem~1.
+
+
+\step{checks}{B}{How to check the argument}
+\label{last}
+
+\begingroup
+\fontsize{11.5}{16.2}\selectfont
+The \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/uneven}{proof and arithmetic checks} are organized around the two cases of Theorem~1. The main Lean declarations are \code{LinePack.fixed\_plane} and \code{LinePack.unequal\_gaps}. The command
+\begin{center}
+\code{lake env bash uneven/verify.sh}
+\end{center}
+in \code{albouy/Wintner} checks the source list, compiles the modules, audits dependencies and replays the proofs with Lean's kernel. The directory guide gives the prerequisite cache command and the pinned toolchain.
+
+\topic{Reading the formal calculation}
+For the specialization, start at \code{LineGuard.Centrality.chart}. For the two polynomial factors see \code{LineSeries.five}. Lean compares polynomials by encoding monomials at distinct integer addresses under degree bounds. An absolute coefficient bound prevents carries. The checker is justified by \code{LinePack.Plan.correct}. The kernel checks the 17 rows in Sections~11 and 12. The theorem \code{LinePack.ruled\_out} excludes all five directions over every field of characteristic~67.
+
+\gap A separate script, \code{checks/residues.py}, starts with the rational forces, generates series for all four bodies before subtracting the reference body and compares them with the tables. The proof does not assume these outputs.
+
+\gap The controls in \code{LineControl.falsifications} check that changing one coefficient of each row causes rejection. The examples with nondegenerate triangles in Section~3 are covered by \code{LineControl.realizable} and \code{LineControl.central\_case}.
+
+\topic{References and credit}
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \emph{Some Problems on the Classical N-Body Problem}, \href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 2, p.~3} (2013), referring to Wintner, \S389bis.}
+\citeitem{2}{N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \emph{Chazy-Type Asymptotics and Hyperbolic Scattering for the $n$-Body Problem}, \href{https://arxiv.org/pdf/1910.05871\#page=12}{Theorem 4.1}, on convergent expansions.}
+\citeitem{3}{The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/00IA}{Tag 00IA}, domination by a valuation ring.}
+
+\gap Ryan Duff directed the research. AI systems developed the arguments, wrote the Lean proofs and this paper, and made separate checks. No claim of human peer review or priority is made.
+\endgroup
+\end{document}

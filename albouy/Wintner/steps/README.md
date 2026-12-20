@@ -63,10 +63,10 @@ lean --run steps/StepsRun.lean --stdin <<'END'
 END
 ```
 
-Expect `yes`, `no`, `no`, `centralGap`. The middle two rows differ only by relabeling. The last row comes from the [unequally spaced points](StepTest/Examples.lean#L29) at 0, 2, 3, 6.
+Expect `yes`, `no`, `no`, `centralGap`. The middle two rows differ only by relabeling. The last row comes from the [unequally spaced points](StepTest/Examples.lean#L29) at 0, 2, 3, 6. The [uneven-spacing extension](../uneven/README.md#run-the-calculator) settles that last example. Its answer is `no`.
 
 * `yes` means a motion with those limiting data exists. `no` rules one out.
-* `centralGap` and `repeatedLine` leave the question open. The former concerns a central asymmetric diagram outside the equally spaced case. The latter concerns a line with repeated velocities.
+* `centralGap` and `repeatedLine` are inconclusive for this version. The former concerns a central asymmetric diagram outside the equally spaced case. The latter concerns a line with repeated velocities.
 * `badMass` flags a nonpositive mass. `noFlatDiagram` means that the six squares cannot come from four coplanar velocity points.
 
 ## How the result was checked

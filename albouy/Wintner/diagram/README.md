@@ -28,7 +28,7 @@ $$
 
 The masses $`(63,148,107,126)`$ give a central diagram with no symmetry. The test is inconclusive here. [Change just the last mass](Survey/Examples.lean#L17) to any other positive rational value, however close, and the test excludes a turning plane. This is a change in what the test can decide.
 
-The [extended calculator](../steps/README.md#run-the-calculator) answers `no` even at the central value 126. Under equal spacing the two interior masses must match. For other central lines the [constant offsets](../shear/README.md#what-to-measure) can give further restrictions.
+The [extended calculator](../steps/README.md#run-the-calculator) answers `no` even at the central value 126. Under equal spacing the two interior masses must match. For other central lines the [constant offsets](../shear/README.md#what-to-measure) can give further restrictions. The [uneven-spacing test](../uneven/README.md) also excludes some central diagrams using just masses and squared relative speeds.
 
 ## What existence means
 
