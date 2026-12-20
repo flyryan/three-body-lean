@@ -14,7 +14,9 @@ Take any finite number of bodies greater than three, with positive masses and po
 * **The velocity configuration is noncentral.** Imagine using the limiting velocities as positions and computing the Newtonian accelerations there. These accelerations, relative to the center of mass, must not all be the same scalar multiple of the centered positions.
 * **The bodies are coplanar at every sufficiently late time.** No single plane contains all the centered positions throughout the interval. Equivalently, no fixed nonzero vector is perpendicular to all pair differences at all times. This formulation also handles instants when all the bodies line up.
 
-The result leaves out bounded motions, clusters whose members have the same limiting velocity, and central configurations of limiting velocities.
+This theorem leaves out bounded motions, clusters whose members have the same limiting velocity, and central configurations of limiting velocities.
+
+**What if two bodies share a limiting velocity?** A [separate four-body result](paired/README.md) covers the case where the three distinct velocity limits form a triangle. The masses at the two single vertices must agree, even for an equilateral triangle. [Read the paper](paired/TurningPair.pdf) or [check the proof](paired/README.md#reproduction).
 
 ## What the symmetry does
 

@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\linespread{1.03}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor,graphicx}
+\definecolor{navy}{HTML}{123C56}
+\definecolor{accent}{HTML}{98411D}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}A repeated limiting velocity}\fancyhead[R]{\small Four-body escape}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\head}{\mathsf h}\renewcommand{\labelitemi}{$\bullet$}\newcommand{\U}{\mathcal U}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ep}{\epsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\dist}{d_{ij}}
+\newcommand{\var}{\vartheta}
+\newcommand{\M}[1]{M_{#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ce}{\mathsf{C}}
+\newcommand{\ut}{\mathbf u}
+\newcommand{\dir}{\mathrm{d}}
+\newcommand{\wh}{\mathrm{w}}
+\newcommand{\rt}{\mathbf r}
+\newcommand{\fp}{\mathrm{F}}
+\newcommand{\ddt}{\mathcal D}
+\newcommand{\varp}{\varpi}
+\newcommand{\prj}[1]{\left[#1\right]}
+\hypersetup{pdftitle={A turning plane with a repeated limiting velocity},
+pdfsubject={Symmetry in four-body escape}}
+\begin{document}
+\fontsize{12.1}{15.75}\selectfont
+\noindent{\color{accent}\small MOVING PLANES \enspace / \enspace FOUR BODIES}
+\par\vspace{.8em}
+{\noindent\color{navy}\LARGE\bfseries A turning plane with a repeated limiting velocity\par}
+\medskip
+
+Suppose two bodies have the same limiting velocity and the other two have different ones. The three velocities form a triangle. If the four bodies stay coplanar while their plane turns, must there be a symmetry? We prove there must. In particular, the two bodies at the single vertices of the triangle must have equal masses.
+
+\section*{1. The result}
+
+Let $m_o,m_i,m_j,m_k>0$ and $G>0$. Throughout an open interval $I$ containing a future ray, assume a collision-free solution in $\R^3$ of
+\[
+ \ddot q_\ell=\sum_{r\ne\ell}G m_r
+ \frac{q_r-q_\ell}{|q_r-q_\ell|^3}.
+\]
+Suppose $u_\ell=\lim_{t\to\infty}q_\ell(t)/t$ exists for every label, with
+\[
+ u_i=u_o,\qquad X=u_j-u_o,\qquad Y=u_k-u_o,\qquad X\times Y\ne0 .
+\]
+Assume the four positions are coplanar at every sufficiently late time. There is no one nonzero vector normal to all relative positions on $I$.
+
+\begin{thm}\label{main}
+Then $m_j=m_k$. There are a fixed orthogonal map $S$ and a permutation $\sigma$ such that for every $\ell,r$ and every $t\in I$,
+\[
+ q_\ell(t)-q_r(t)=S\big(q_{\sigma\ell}(t)-q_{\sigma r}(t)\big).
+\]
+The same holds for the velocities. The map and permutation can be chosen in one of the following forms, with $d=\lim(q_i-q_o)/|q_i-q_o|$.
+\begin{itemize}
+\item Half-turn about $d$, with $\sigma=(j\,k)$.
+\item Reflection in $d^\perp$, with $\sigma=(j\,k)(o\,i)$ and $m_o=m_i$.
+\end{itemize}
+\end{thm}
+
+The use of differences allows any common translation and drift. This is one case of Wintner's question [1]. The theorem gives a necessary symmetry. It does not presume the existence of either type for a specified launch.
+
+\newpage
+\section*{2. What remains after taking the limit}
+
+The geometry of the three limiting velocities alone cannot see a constant displacement of one path. We must first remove the possible displacements, then rule out discrepancies that decay to zero. We explain these two steps here. We use the earlier results on the pair, the moving plane and the limiting masses [2] in the following precise form.
+
+Absorb $G$ into the masses. Set
+\[
+ M=m_o+m_i,\quad a=m_o/M,\quad b=m_i/M,\quad m=m_j=m_k,
+\]
+\[
+ B=aq_o+bq_i,\qquad z=q_i-q_o,\qquad E_\ell=(q_\ell-B)/t
+ \quad(\ell=j,k).
+\]
+The pair obeys
+\begin{equation}\label{asym}
+ \frac{|z|^{3/2}}t\longrightarrow\frac32\sqrt{2M},\qquad
+ \frac{z}{|z|}=d+o(t^{-1}).
+\end{equation}
+Use orthonormal axes $d,w$ in the plane of $X,Y$ and unit normal $N$. Write $c=1$ for the half-turn and $c=-1$ for reflection, so
+$S=\operatorname{diag}(c,-c,-c)$. The previous mass and velocity result gives such a $c$ with $Y=SX$ and $a=b$ if $c=-1$. Write $X=(x,y,0)$. Both $x$ and $y$ are nonzero by independence.
+
+Use $s=t^{1/3}$, $\varepsilon=1/s$ and $\xi=s^{-3}\log s$. In the expansion in powers of $\varepsilon$ and $\log s$, denote by $[f]_n$ the formal series in $\xi$ collecting the coefficients of $\varepsilon^{n+3l}(\log s)^l$ for $l\ge0$. These expansions hold through every finite order with a little-oh remainder at that order. No convergence of the series is assumed. Products use convolution. For the known equations with $\D=t\,d/dt$,
+\[
+ [\D f]_n=(\delta-n/3)[f]_n+\tfrac13\partial_\xi[f]_{n-3},
+ \qquad\delta=-\xi\partial_\xi .
+\]
+The last term is zero when $n<3$. This rule follows by integrating the known derivative, without differentiating an unspecified error.
+
+The leading terms are
+\[
+ [E_j]_0=(p,q,0),\quad [E_k]_0=(cp,-cq,0),\qquad
+ p=x(1+J\xi),\quad q=y(1+U\xi).
+\]
+The next two rows of both columns vanish. The two real rates $J,U$ agree exactly when the velocity triangle is equilateral.
+
+\newpage
+\section*{3. The first possible displacement}
+
+Write $L_\ell=t^2(\ddot q_\ell-\ddot B)$ and $V_\ell=\dot q_\ell-\dot B$. On taking the differences $j$ minus the $S$ image of $k$, the leading terms of $E,V,L$ cancel by the limiting symmetry and equality of the masses. From
+\[
+ \D V=t^{-1}L,\qquad \D E=V-E
+\]
+for these differences, the third rows satisfy $(\delta-1)[V]_3=0$ and $\delta[E]_3=[V]_3$. Thus $[V]_3=0$ and $[E]_3$ is constant. In particular the two horizontal components
+\[
+ P=[(E_j)_d-c(E_k)_d]_3,\qquad Q=[(E_j)_w+c(E_k)_w]_3
+\]
+are real numbers. This does not require the third row of each separate leg to be constant.
+
+Define $\theta=z_w/z_d$. Let $F_z$ be the difference in acceleration of $i$ and $o$ due to the two other bodies. Write $\mathcal A$ for the linear map in the horizontal plane taking the two horizontal position columns $E_j,E_k$ to the corresponding columns $L_j,L_k$. Put
+\[
+ T=t^3\frac{(F_z)_w-\theta(F_z)_d}{z_d},
+ \qquad H=(-\theta,1)\mathcal A(1,\theta)^\top .
+\]
+The first measures the transverse forcing of the pair by the other bodies. The second tests the acceleration of the whole moving plane. The symmetry of the leading columns, including the two pair weights, cancels orders zero through two of $T,H$. The equation for the slope gives $[\theta]_3=0$ as well. Indeed the forcing $[T]_0$ of the leading equation for $t\D\theta$ vanishes, so its leading row is zero, and $(\delta-1)[\theta]_3=0$.
+
+Write $\beta=(p^2+q^2)^{-1/2}$. Let $\beta_b$ be the reciprocal length of the difference of the leading columns, with positive constant term. Put $K=M+(1+c)m$ and $D=pP+qQ$. The two first responses are
+\begin{align}
+ T_3&=3m\beta^5(qP+pQ-5pq\beta^2D),\label{tide}\\
+ H_3&=\frac{3Kq\beta^5D+2cm(\beta_b^3-\beta^3)Q}{2p}.
+ \label{plane}
+\end{align}
+Here $T_3=[T]_3$ and $H_3=[H]_3$. The different powers of $\beta$ in these formulas will distinguish the displacements.
+
+\newpage
+\section*{4. Deriving the responses}
+
+Let $f(v)=v/|v|^3$ and $Z=z/s^2$, so $z/t=\varepsilon Z$. Relative to $B$, the pair positions divided by time are $-b\varepsilon Z$ and $a\varepsilon Z$. For $\ell=j,k$ put
+\[
+ F_\ell=b f(E_\ell-a\varepsilon Z)+a f(E_\ell+b\varepsilon Z),
+ \qquad W=f(E_k-E_j).
+\]
+Subtracting the centroid acceleration gives
+\[
+ L_j=-(M+m)F_j-mF_k+mW,\quad
+ L_k=-(M+m)F_k-mF_j-mW.
+\]
+The angular forcing uses the difference in the two endpoint forces. Their contribution from $\ell$, divided by $m$, is
+\[
+ \frac{(-\theta,1,0)\cdot
+ \big(f(E_\ell-a\varepsilon Z)-f(E_\ell+b\varepsilon Z)\big)}
+ {\varepsilon Z_d}.
+\]
+The constant expression in the endpoint shift at $(p,q,0)$ is
+$-\partial_p(q\beta^3)=3pq\beta^5$. The two legs contribute with opposite signs. To compare all terms through row three, replace $E_k$ by $SE_k$. Reflection interchanges the endpoints if $c=-1$, when $a=b$. The pair direction has no horizontal transverse term through row three. Any normal term of that order meets a zero leading height. Thus both legs have the same endpoint corrections through row two, and at row three only the differential of $3pq\beta^5$ on $(P,Q)$ remains. This gives~\eqref{tide}. Equivalently one can expand through row four before dividing by $\varepsilon$.
+
+For the plane response use
+\begin{align*}
+ [(F_j)_w+c(F_k)_w]_3&=\beta^3 Q-3q\beta^5 D,\\
+ (1-c)[W_w]_3&=-(1-c)\beta_b^3 Q .
+\end{align*}
+The second line vanishes for a half-turn. For a reflection the leading cross edge is parallel to $d$, giving the displayed derivative. The leading transverse diagonal entry of $\mathcal A$ is
+\[
+ \lambda=-\big(M+(1-c)m\big)\beta^3-(1+c)m\beta_b^3 .
+\]
+The combined column $E_j+cE_k$ has leading part $(2p,0,0)$. Hence $2pH_3=[(L_j)_w+c(L_k)_w]_3-\lambda Q$. Substitution gives~\eqref{plane}.
+
+\newpage
+\section*{5. Why both offsets must vanish}
+
+The moving-plane compatibility equations of [2], at row three, give formal series $\pi,\nu$ satisfying
+\begin{align*}
+ \delta\pi&=(3-2A)\pi+T_3, &
+ \delta\nu&=(2+2(C-A))\nu-\pi,\\
+ F\pi&=L\nu+2(T_3-H_3),&
+ F&=6(A-B_1),\quad L=F(C-A)-A^2 ,
+\end{align*}
+where $A=(2/3)/(1+h\xi)$, $B_1=1/(1+J\xi)$ and $C=1/(1+U\xi)$. Here $h$ is the pair's radial logarithmic rate. To identify the unknowns, graph the plane through $B$ as a height above $d,w$, and let $f_1,f_2$ be the $\D$ derivatives of its two slopes. The moving-plane argument gives $f_2\ne0$ eventually. Then $\pi=[t\D\theta]_3$ and $\nu=[t(f_1/f_2+\theta)]_3$. Differentiating the graph relation twice yields the compatibility condition since Newtonian accelerations lie in the plane. The derivative correction from row zero vanishes by the lower equations.
+
+\paragraph{Distinct rates.}
+If $J\ne U$, the polynomial $p^2+q^2$ has a simple nonreal zero $\zeta$. Near it, use $\sqrt{\xi-\zeta}$ as local parameter. Each of $p,q,\beta_b$ is finite and nonzero there. Both $F$ and
+\[
+ \Lambda=2A^2(7A^2-21AB_1+12B_1^2)
+\]
+are units. Indeed $A/B_1$ is nonreal unless $h=J$, when it equals $2/3$. Neither case gives a root of the displayed quadratic or a ratio of one.
+
+Set $R=2(T_3-H_3)$. Differentiate $F\pi=L\nu+R$ and eliminate $\pi$ using the other equations. Direct simplification gives
+\[
+ \Lambda\nu=F^2T_3+\big(\delta F+F(3-2A)+L\big)R-F\delta R.
+\]
+This also justifies examining the equations at $\zeta$. The right side uses only rational functions and the indicated square root. It determines $\nu$, then $\pi$, in that field. Their differential identities hold there by the injective expansion at zero. No convergence of the physical expansion at $\zeta$ is required.
+
+If $D(\zeta)\ne0$, then $T_3$ has pole order seven, while $H_3$ has order at most five. As $\delta$ raises a positive pole order by two, the last term forces order nine for $\nu$. The balance gives order at most nine for $\pi$. But the equation for $\delta\nu$ then has order eleven on the left and at most nine on the right. Thus $D(\zeta)=0$. Since $D$ is real affine and $p,q$ are independent, $P=Q=0$.
+
+\newpage
+\section*{6. The equilateral exception and the height}
+
+\paragraph{Equal rates.}
+Now $J=U$ and $r=|X|=|Y|=|X-Y|$. The earlier radial calculation gives
+\[
+ J=3(M+2m)/r^3,\qquad h\le\frac{27(2m)}{10r^3}<J .
+\]
+The two reciprocal lengths agree. In~\eqref{tide} and~\eqref{plane} each response is a constant times $(1+J\xi)^{-4}$. Put $\tau=T_3(0)$. The constant terms of the three compatibility equations yield
+\[
+ \pi(0)=-\tfrac35\tau,\qquad
+ \nu(0)=-\tfrac9{40}\tau,\qquad
+ H_3(0)=\tfrac{21}{40}\tau.
+\]
+For clarity, the next coefficients in the first two equations are
+\[
+ \pi'(0)=\Big(\tfrac3{10}h+\tfrac32J\Big)\tau,\qquad
+ \nu'(0)=\Big(\tfrac9{55}h+\tfrac{63}{220}J\Big)\tau.
+\]
+Substitution into the last equation gives $\tfrac{87}{55}(h-J)\tau=0$. Thus both responses vanish at zero. Since $K>0$ and $xy\ne0$, we obtain $xP+yQ=0$ and $yP+xQ=0$. One of $2|x|,2|y|$ equals $r$ and $x^2+y^2=r^2$, so $x^2\ne y^2$. Again $P=Q=0$.
+
+\paragraph{Normal component.}
+Write $h_j,h_k$ for the limits of $t(E_j)_N$ and $t(E_k)_N$. They exist because the leading rows have zero height and the expansions are valid through order three. Coplanarity gives
+\[
+ \det(z/|z|,E_j,E_k)=0 .
+\]
+Multiply by $t$ and apply~\eqref{asym}. We obtain $y h_k+cy h_j=0$. Hence $h_j=-c h_k$. Together with the vanishing horizontal offsets this proves
+\[
+       (q_j-B)-S(q_k-B)\longrightarrow0.
+\]
+The same holds with $j,k$ exchanged. The pair's longitudinal part agrees exactly after applying $S$ and the label permutation. Its transverse error is at most twice $|z|\,o(1/t)=o(1/s)$. In particular all relative position errors tend to zero, and the pair error still tends to zero after multiplication by $s$.
+
+\newpage
+\section*{7. Equality from a boundary condition at infinity}
+
+For each pair of labels define the relative error
+\[
+ e_{\ell r}(t)=q_r(t)-q_\ell(t)-S\big(q_{\sigma r}(t)-q_{\sigma\ell}(t)\big).
+\]
+Use the maximum of the three component magnitudes as norm. On a fixed ray $s\ge s_0\ge1$ we now have the two bounds
+\begin{equation}\label{bounds}
+ \max_{\ell,r}\|e_{\ell r}(s^3)\|\le D_*,\qquad
+ s\|e_{oi}(s^3)\|\le D_* \end{equation}
+with $D_*=1$. We show that every $D_*\ge0$ giving~\eqref{bounds} can be replaced by $3D_*/4$ on that same ray.
+
+All separations except the pair grow at least linearly in time. For such terms the difference in $f(v)=v/|v|^3$ is bounded by $C D_*/s^9$. Indeed, subtract the vectors first, then use
+$\big||v|-|v'|\big|\le |v-v'|$ in the difference of inverse cubes. The lengths of both arguments are comparable to $s^3$. After increasing $s_0$ once, this gives $D_* /(24s^7)$ for the sum of these errors in the acceleration of each body.
+
+For the internal force, $|z|$ is exactly the same in both configurations. Thus only the numerator changes. The force in a difference of two accelerations has coefficient of magnitude at most $M$. Using~\eqref{asym},
+\[
+ \frac{M s^6}{|z(s^3)|^3}\longrightarrow\frac29<\frac14.
+\]
+Hence the internal contribution costs at most $D_* /(4s^7)$. Both cuts are independent of $D_*$. Adding all terms gives
+\[
+               \|\ddot e_{\ell r}(s^3)\|\le D_* /(3s^7).
+\]
+
+For a component $u$ of $e_{\ell r}$, set
+\[
+ g(s)=\frac{3D_*}{4s}\pm u(s^3),\qquad
+ v(s)=-\frac{D_*}{4s^4}\pm \dot u(s^3).
+\]
+Then $v'\ge0$ and $g'=3s^2v$. If $v$ were ever positive, $g$ could not tend to zero. Thus $v\le0$, whence $g\ge0$ for either sign. We obtain $\|e_{\ell r}(s^3)\|\le 3D_*/(4s)$, as claimed.
+
+\newpage
+\section*{8. Returning to finite time}
+
+Iterating on the same ray gives a bound of $(3/4)^n$ for every $n$. Thus every relative error is identically zero there. Differentiating on the interior gives equality of relative velocities. The transformed trajectory is a solution of the same equations, since the permutation preserves the masses and $S$ is orthogonal.
+
+Choose an interior date on the ray. A translation and constant drift match the position and velocity of one label at this date and hence those of all labels. Uniqueness of the collision-free initial value problem propagates equality to the entire connected interval $I$. Taking differences removes the drift and proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Why the pair estimate matters.}
+A general derivative estimate for $v/|v|^3$ would allow a factor of two on the close edge. With that factor the limiting contribution would be $4/9$, the very coefficient for which the scalar bound gives no improvement. The relabeling fixes the distance of this edge exactly, giving room for a strict contraction.
+
+\paragraph{Scope.}
+All hypotheses are on the physical motion. No asymptotic series is an input. This result leaves open, among other cases, a collinear set of limiting velocities. The argument does not concern a continuation through collisions.
+
+\paragraph{Checking the result.}
+In Lean, \code{Tern.moving\_plane} gives the symmetry. The \href{https://github.com/flyryan/three-body-lean/blob/main/albouy/Wintner/paired/ProbeEndpoint.lean}{axis statement} identifies its direction with the limit $d$ in Theorem~\ref{main}. The third-row comparison is in \code{Tern.stage\_shift}, \code{Tern.horizontal} and \code{Tern.normal}. The last steps are \code{Tern.at\_infinity}, \code{Tern.contraction\_force}, \code{Tern.Ray.equal} and \code{Tern.permanent}. The optional rational calculations in \code{tern\_check.py} exercise the two response formulas, elimination and scalar estimates. They are independent of the proof.
+
+\small
+\begin{enumerate}
+\item A. Albouy, H. E. Cabral and A. A. Santos,
+Some problems on the classical $n$-body problem, \href{https://doi.org/10.1007/s10569-012-9431-1}{\emph{Celest.\ Mech.\ Dyn.\ Astron.}\ \textbf{113} (2012), 369--375}. \href{https://arxiv.org/pdf/1305.3191#page=3}{Problem 2, preprint p.~3}.
+\item \href{https://github.com/flyryan/three-body-lean/blob/main/albouy/Wintner/paired/Derivation.md}{Guide to the preliminary arguments}. The sections on growth, expansion, compatibility and the equilateral case give the inputs to Section~2 with links to the proofs.
+\end{enumerate}
+\noindent Ryan Duff directed the research. OpenAI Codex developed the argument, wrote the manuscript and implemented the Lean proofs. Independent checks were AI-assisted. We claim neither human peer review nor priority.
+\end{document}
