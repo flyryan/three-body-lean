@@ -1,0 +1,292 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,pict2e}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Which velocity triangles allow a turning plane?},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={Symmetry and four-body escape in the Newtonian problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Which velocity triangles allow a turning plane?}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{motion}{Construction}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}Four-body escape\quad$\cdot$\quad Research draft}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\fontsize{12.1}{16.2}\selectfont
+\fancypagestyle{opening}{\fancyhead{}}\thispagestyle{opening}
+\hypertarget{answer}{}\pdfbookmark[1]{The two tests}{sec:answer}
+\noindent{\small\sffamily\color{accent}MOVING PLANES\enspace / \enspace FOUR BODIES}\par\medskip
+\noindent{\LARGE\color{ink}\bfseries Which velocity triangles allow a turning plane?}\par
+\smallskip
+\noindent{\small Ryan Duff, research direction\hfill \hyperlink{checks}{Proof status and sources, p.~\pageref*{last}}}
+\par\bigskip
+\noindent Imagine four gravitating bodies escaping in space. Two approach the same velocity. Plot a point for that shared velocity and one for each of the other two. Suppose these three points form a triangle. Can the four bodies stay in a plane whose orientation changes?
+
+\topic{The two tests}
+Fix the four masses and the four limiting velocities. A motion of this kind exists on a future interval exactly when
+\begin{enumerate}\setlength{\itemsep}{.18em}\setlength{\topsep}{.4em}
+\item the two bodies at the single vertices have equal masses, and
+\item the triangle is isosceles with its apex at the shared velocity.
+\end{enumerate}
+It can be equilateral. The masses at the apex may differ by any factor.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(386,118)
+\linethickness{.8pt}
+\color{ink}
+\put(16,59){\line(2,1){90}}\put(16,59){\line(2,-1){90}}
+\put(106,14){\line(0,1){90}}
+\put(16,59){\circle*{6}}\put(16,59){\circle{10}}
+\put(106,104){\circle*{5}}\put(106,14){\circle*{5}}
+\color{axis}
+\put(13,59){\makebox(0,0)[r]{\small\hspace{-2pt}$o,i$\enspace}}
+\put(116,104){\makebox(0,0)[l]{$j$}}
+\put(116,14){\makebox(0,0)[l]{$k$}}
+\put(59,85){\line(1,-2){4}}\put(59,33){\line(1,2){4}}
+\linethickness{1.15pt}\put(22,59){\vector(1,0){77}}
+\put(108,42){\vector(0,1){34}}
+\color{ink}
+\put(156,89){\makebox(0,0)[l]{\bfseries\small The picture is in velocity space.}}
+\put(156,67){\makebox(0,0)[l]{\small The apex stands for two bodies.}}
+\put(156,49){\makebox(0,0)[l]{\small The arrows give the two possible}}
+\put(156,31){\makebox(0,0)[l]{\small directions of the line joining them.}}
+\end{picture}
+\end{center}
+
+\noindent There are two ways to realize the symmetry. A half-turn fixes the bodies at the apex and exchanges the other two. A reflection exchanges both pairs and is possible exactly when the two masses at the apex are also equal. The directions of the two pair edges in a single snapshot distinguish the cases.
+
+\topic{Scope}
+This answers one part of Wintner's question \lit{1}. We construct an ordinary, collision-free motion for all sufficiently large positive times. We do not fix its initial positions or prescribe a past. The test does not address two shared velocities, collinear limits or bounded motion.
+
+\step{theorem}{1}{Statement and necessity}
+Take a gravitational constant $G>0$, labels $o,i,j,k$ and four masses $m_\ell>0$. Positions in $\R^3$ obey
+\[
+ \ddot q_\ell=\sum_{a\ne\ell}Gm_a
+       \frac{q_a-q_\ell}{|q_a-q_\ell|^3}.
+\]
+All positions are distinct throughout the interval considered. For prescribed vectors $u_\ell$ with $u_o=u_i$, put
+\[
+ P=u_j-u_o,\qquad Q=u_k-u_o,\qquad P\times Q\ne0 .
+\]
+Call the plane \emph{turning} if at every time some nonzero vector is perpendicular to all position differences, and no one such vector works for the entire interval. This allows the center of mass to drift.
+
+\topic{Theorem}
+On some interval $t>T>0$ there is a solution with a turning plane and
+\[
+ q_\ell(t)/t\longrightarrow u_\ell,\qquad
+ \dot q_\ell(t)\longrightarrow u_\ell
+\]
+if and only if $m_j=m_k$ and $|P|=|Q|$. We may require a half-turn exchanging $j,k$. We may instead require a reflection exchanging $j,k$ and $o,i$ if and only if we add $m_o=m_i$. The maps act on centered positions and velocities.
+
+\topic{Why these conditions are forced}
+We use the symmetry theorem \lit{2}. It assumes only the limits of $q/t$, coplanarity for all sufficiently large times, and no fixed normal on a connected open interval containing a future ray. Under the triangle hypothesis it gives one fixed mass-preserving permutation $\sigma$ and orthogonal map $S$ satisfying
+\[
+ q_\ell-q_a=S(q_{\sigma\ell}-q_{\sigma a})
+\]
+throughout the interval, with the same identity for velocities. The map is a half-turn about a direction $n$ with $\sigma=(j\,k)$, or reflection in $n^\perp$ with $\sigma=(j\,k)(o\,i)$. Hence $m_j=m_k$. Divide the identity by time and pass to the limit. We get $P=SQ$ and so $|P|=|Q|$. In the half-turn case $n$ is along $P+Q$. In the reflection case it is along $P-Q$.
+
+\gap In either case $q_i-q_o$ is along $n$. The edge $q_j-q_k$ lies in $n^\perp$ for the half-turn and along $n$ for the reflection. The edges never vanish, so these two descriptions are exclusive. This determines the symmetry type for a given motion. It does not imply uniqueness of the motion.
+
+\step{motion}{2}{Two choices of coordinates}
+Put $d=|P+Q|/2$, $w=|P-Q|/2$. These numbers are positive. The vectors $P+Q$ and $P-Q$ are perpendicular by equality of the lengths. In the corresponding orthonormal frame, $P,Q$ have coordinates $(d,\pm w,0)$. We will also use the frame with its first two axes interchanged. Write
+\[
+ a=Gm_o,\quad b=Gm_i,\quad c=Gm_j=Gm_k,\quad M=a+b .
+\]
+Use five coordinates $Z=(r,x,X,y,z)$, $S=(y,z)$, and abbreviate
+$g_u=(u^2+|S|^2)^{-3/2}$. The equations take the form
+\[
+ Z''=D/r^2+F(Z),\qquad r>0.                                      \tag{1}
+\]
+
+\topic{Half-turn}
+Take the four positions in label order to be
+\[
+ (x,0,0),\quad(x+r,0,0),\quad(X,S),\quad(X,-S).
+\]
+For $u=X-x$, $v=u-r$ and $J=a g_u+b g_v+c g_0/4$, we have
+\[
+ D=(-M,b,0,0,0),\qquad
+ F=\big(2c(vg_v-ug_u),\,2cug_u,\,-aug_u-bvg_v,\,-JS\big).
+\]
+The last entry is a two-component vector. The axial force from the last two bodies doubles on each of the first two, and the transverse components cancel. The last pair has separation $2|S|$, giving the factor $1/4$ in $J$. We shall take $Z/t\to U=(0,0,d,w,0)$.
+
+\topic{Reflection}
+Here $a=b$ and $\lambda=c/(a+c)$. Set $x=0$ and take
+\[
+ (-r/2,-\lambda S),\quad(r/2,-\lambda S),\quad
+ (X,(1-\lambda)S),\quad(-X,(1-\lambda)S).
+\]
+For $u=X+r/2$, $v=X-r/2$, $J=(a+c)(g_u+g_v)$, $X>0$, this gives
+\[
+ \begin{aligned}
+ D&=(-2a,0,0,0,0),\\
+ F&=\big(2c(vg_v-ug_u),\,0,\,-a(ug_u+vg_v)-c/(4X^2),\,-JS\big).
+ \end{aligned}
+\]
+The two transverse accelerations are $c(g_u+g_v)S$ and $-a(g_u+g_v)S$. Subtracting gives the stated equation for $S$. Now take $U=(0,0,w,d,0)$, using the interchanged axes.
+
+\step{match}{3}{The term that depends on the angle}
+In both coordinate systems $F$ is smooth near $U$ and homogeneous of degree $-2$ for positive scalings. Use the maximum norm on the five coordinates, numbered from zero. Define
+\[
+ K^3=9M/2,\quad K>0,\qquad A=-\frac{9}{2K^2}D,\quad
+ B=(0,0,0,0,1),\quad Y=F(U).
+\]
+Then $A_0=K$, $\norm D=2K^3/9$ and $Y_0=Y_4=0$. The leading opening $Kt^{2/3}$ solves $r''=-M/r^2$. We seek
+\[
+ \begin{aligned}
+ s&=t^{-1/6},\qquad W=DF(U)A,\\
+ Z(t)&=tU+t^{2/3}A-(\log t)Y+B\\
+     &\quad +s^2(C\log t+L)+s^3 h(s).
+ \end{aligned}                                                   \tag{2}
+\]
+The unknown $h$ will be continuous and bounded by one near zero. The final component of $B$ will make the plane turn.
+
+\topic{Matching powers}
+As $s\downarrow0$, $s^6 Z=U+s^2 A+O(s^6|\log s|)$. Taylor expansion gives
+\[
+ F(Z)=s^{12}Y+s^{14}W+O(s^{16}).
+\]
+The first term is exactly the second derivative of $-(\log t)Y$. For a general angle $W$ need not vanish. Put $H=C\log t+L$. Since
+$s^4r=K+s^6H_0+s^7 h_0(s)$, the order $s^{14}$ part from $D/r^2$ is $-2s^{14}H_0D/K^3$. To match the two forces we require
+\[
+ \frac{\mathrm d^2}{\mathrm dt^2}(s^2 H)
+ =s^{14}\left(\frac49H-\frac53C\right)
+ =s^{14}\left(W-\frac{2H_0}{K^3}D\right).
+\]
+
+\topic{Choosing the correction}
+This equation holds with
+\[
+ C=-\frac{3W_0}{5K}A,\qquad L=\frac94\left(W+\frac53C\right).
+\]
+Indeed $L_0=0$ and $D=-2K^2A/9$. In the first component the terms proportional to $H_0$ cancel, leaving $-5C_0/3=W_0$. A constant multiple of $t^{-1/3}$ alone cannot cancel a nonzero $W_0$.
+
+\gap For example, in the half-turn coordinates, with $f(u)=u(u^2+w^2)^{-3/2}$, we have $W_0=-2cK f'(d)$. The cancellation $W_0=0$ occurs at $w^2=2d^2$. The logarithm frees us to take any $d,w>0$.
+
+\step{uniform}{4}{Controlling the remainder}
+Let $Z_{\rm base}(t)$ be the explicit part of (2), without $s^3h(s)$. For the moment use a vector $p$ with $\norm p\le1$ in place of $h(s)$. Put
+\[
+ R=s^6 Z_{\rm base}+s^9p,\qquad
+ \omega=K+s^6 H_0,\qquad \rho=\omega+s^7p_0 .
+\]
+Then $\rho$ is the rescaled first component. Subtract $Z_{\rm base}''$ from the force at $Z_{\rm base}+s^3p$ and divide by $s^{15}$. By Section~3 the result is
+\[
+ \begin{aligned}
+ E(s,p)&=E_1(s,p)+E_2(s,p),\\
+ E_1&=\frac{\rho^{-2}-K^{-2}+2s^6H_0/K^3}{s^7}\,D,\\
+ E_2&=\frac{F(R)-F(U)-s^2W}{s^3}.
+ \end{aligned}                                                    \tag{3}
+\]
+
+\topic{The singular part}
+Separate the shift $s^7p_0$ from the earlier shift $s^6H_0$. The scalar multiplying $D$ in $E_1$ equals
+\[
+ -\frac{p_0(2\omega+s^7p_0)}{\omega^2\rho^2}
+ +\frac{s^5H_0^2(3K+2s^6H_0)}{K^3\omega^2}.
+\]
+This extends continuously to $s=0$, with value $-2p_0/K^3$. Shrink the interval so $|\omega-K|\le K/200$ and $s^7\le K/200$. Then $\rho\ge99K/100$. The Lipschitz constant of $E_1$ in $p$ is at most
+\[
+ \frac{2\norm D}{(99K/100)^3}=\frac49(100/99)^3 <\frac{19}{40}.
+\]
+
+\topic{The regular part}
+The Taylor bound in Section~3 was uniform on the unit ball, so $E_2=O(s)$ and extends by zero. Its Lipschitz constant is bounded by a local bound for $\norm{DF}$ times $s^6$, which we make at most $1/40$. Thus $E$ is continuous and $1/2$-Lipschitz in $p$. Since $E(0,0)=0$, choose $\epsilon>0$ small enough that $\norm{E(s,0)}\le1/4$ for $0\le s\le\epsilon$. We have obtained the uniform bound $\norm{E(s,p)}\le3/4$.
+
+\step{solve}{5}{A solution on a future interval}
+For a continuous function $f$ on $[0,\epsilon]$, define
+\[
+ J_n f(s)=\int_0^1 u^n f(su)\,\mathrm du,\qquad
+ \mathcal T h=36 J_2 J_8 [s\mapsto E(s,h(s))].
+\]
+On the closed unit ball in the supremum norm of continuous functions, $\mathcal T$ maps the ball to itself since
+$36\cdot(1/3)(1/9)(3/4)=1$. Its Lipschitz constant is at most
+$36\cdot(1/3)(1/9)(1/2)=2/3$. The contraction theorem gives a fixed point $h$.
+
+\topic{Two derivatives}
+Write $f(s)=E(s,h(s))$. For $s>0$, the substitution
+\[
+ s^{n+1}J_nf(s)=\int_0^s v^n f(v)\,\mathrm dv
+\]
+allows differentiation without differentiating $f$. Since $\dot s=-s^7/6$, the first and second time derivatives of $s^3h(s)$ are
+\[
+ -6s^9 J_8 f(s),\qquad s^{15} f(s).
+\]
+By (3), $Z$ solves (1) exactly. We have $Z/t,\dot Z\to U$,
+$r/t^{2/3}\to K$ and $z\to1$. In the reflection coordinates the unused slot $x$ can be ignored since it does not enter the positions or the right side of (1).
+
+\topic{Why the plane turns}
+In both frames $r>0$ and $y>0$ eventually, and in the reflection case $X>0$ as well. The four points are then distinct and lie in a plane spanned by the first axis and $(0,y,z)$. A fixed normal would be perpendicular to the limiting triangle, hence vertical. This is impossible because $z\to1$. In fact a unit normal is $(0,z,-y)/\sqrt{y^2+z^2}$, and its second component is asymptotic to $1/(wt)$ or $1/(dt)$ respectively.
+
+\gap In the half-turn frame the two relative limits from $o$ are $(d,\pm w,0)$. In the reflection frame they are $(\pm w,d,0)$ and the common limit for $o,i$ is $(0,-\lambda d,0)$. Rotate the frame back and add the same constant velocity to each body to set that common limit to the prescribed $u_o$. This restores all four vectors simultaneously and preserves the Newton equations. The theorem follows.\hfill$\square$
+
+\step{snapshot}{6}{What one snapshot reveals}
+Take any motion in the theorem, including motions obtained without the construction. Set
+\[
+ e=q_i-q_o,\qquad f=q_j-q_k,\qquad p=q_j-q_o.
+\]
+Section~1 gives two tests. At every time,
+\[
+ \begin{aligned}
+  e\cdot f=0 &\quad\Longleftrightarrow\quad\mbox{half-turn},\\
+  e\times f=0 &\quad\Longleftrightarrow\quad\mbox{reflection}.
+ \end{aligned}
+\]
+This distinguishes the two types even when the four masses agree.
+
+\topic{A nonvanishing determinant}
+A stronger conclusion, valid throughout the interval in Section~1, is
+\[
+             (e\times p)\cdot\dot p\ne0 .                       \tag{4}
+\]
+Here is the argument. The vector $e$ is a nonzero multiple of a fixed unit vector $n$. If (4) fails, take a nonzero $w$ orthogonal to $n,p,\dot p$ at the time of failure. The vector $\dot e$ is also along $n$. Under either symmetry the components perpendicular to $n$ of $q_k-q_o$ agree up to sign with those of $p$. The same holds for the corresponding velocities. Thus $w$ is orthogonal to all position and velocity differences at that time.
+
+\gap In the center-of-mass frame the positions and velocities then lie in $w^\perp$. Reflection in that fixed plane gives a solution with the same data. Ordinary uniqueness forces it to agree with the original motion throughout the interval, a contradiction. This proves (4). In particular $o,i,j$ never line up. If $N$ is the unit normal along $e\times p$, differentiating $N\cdot p=0$ gives $\dot N\cdot p=-N\cdot\dot p\ne0$. The plane has no stationary instant.
+
+\topic{Example}
+Choose $u_o=u_i=0$, $u_j=(2,1,0)$ and $u_k=(2,-1,0)$. The masses $(1,100,3,3)$ allow only the half-turn. Changing the second mass to one permits both types on different motions. With either list, changing the last vector to $(2,-2,0)$ rules out both.
+
+\step{checks}{7}{Verification and context}
+\label{last}
+The companion Lean proof starts from Newton's equations. The fixed-point argument and both transformed forces are exact. No integration of a sample trajectory or numerical root finding is assumed.
+
+\topic{Where to look}
+In the \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/paired/triangles}{proof package} open the \texttt{VelocityTriangle} directory. Within that namespace, \texttt{choice} proves the criterion with a specified symmetry and \texttt{diagnose} gives the necessity and the two tests under the weaker limits of Section~1. The existence argument uses \texttt{Profile.solution}. For (4), see the two theorems \texttt{always} and \texttt{from\_limits} in the \texttt{VelocityTest} namespace in \texttt{ProbeAlways.lean}.
+
+\gap Start in \texttt{albouy/Wintner} in a checkout of the repository with the pinned Lean toolchain. Substitute the actual output directories for \texttt{P}, \texttt{A} and \texttt{T}, in the order printed.
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+lake env bash paired/verify.sh\\
+lake env bash paired/arrival/verify.sh P\\
+lake env bash paired/triangles/verify.sh P A\\
+lake env bash paired/triangles/determinant.sh P A T
+\end{quote}
+
+\topic{Related work}
+Prescribing velocities shared within clusters occurs in the variational work of Polimeni and Terracini \lit{3} and the fixed-point construction of Wu \lit{4}. Here we require coplanarity at every late time, a changing orientation and a specified action on the labels. We choose the initial state and work directly in coordinates preserving those constraints.
+
+\begingroup\fontsize{10.3}{12.55}\selectfont\raggedright
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \href{https://doi.org/10.1007/s10569-012-9431-1}{Some problems on the classical $n$-body problem}, \emph{Celest.\ Mech.\ Dyn.\ Astron.} \textbf{113} (2012), 369--375. See \href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 2}, attributed to A. Wintner, \S389bis.}
+\citeitem{2}{\href{https://github.com/flyryan/three-body-lean/blob/58d4b5418468a54ce506d71d3077d61b764c605e/albouy/Wintner/paired/TurningPair.pdf}{A turning plane with a repeated limiting velocity}, Theorem 1. See also the \href{https://github.com/flyryan/three-body-lean/blob/58d4b5418468a54ce506d71d3077d61b764c605e/albouy/Wintner/paired/Tern/Answer.lean\#L34}{Lean statement} and the \href{https://github.com/flyryan/three-body-lean/blob/58d4b5418468a54ce506d71d3077d61b764c605e/albouy/Wintner/paired/arrival/README.md}{earlier construction at a chosen angle}.}
+\citeitem{3}{D. Polimeni and S. Terracini, \href{https://doi.org/10.1007/s00222-024-01289-7}{On the existence of minimal expansive solutions to the $N$-body problem}, \emph{Invent.\ Math.} \textbf{238} (2024), 585--635, Theorem 1.8.}
+\citeitem{4}{Y. Wu, \href{https://arxiv.org/pdf/2606.11509\#page=4}{Expansive solutions with prescribed asymptotics of the classical $N$-body problem}, arXiv:2606.11509 (2026), Theorem 3.}
+
+\par\medskip\noindent Ryan Duff directed the research. OpenAI Codex developed the arguments, prepared the manuscript and wrote the Lean proofs. A separate AI-assisted review contributed the determinant argument. This is a research draft for independent review. No claim of priority is made.
+\endgroup
+\end{document}

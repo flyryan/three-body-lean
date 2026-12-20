@@ -14,7 +14,7 @@ Fix four labels $`o,i,j,k`$, positive masses and a positive gravitational consta
 
 [The equivalence](ParabolicEscape/Answer.lean#L20) says such a motion exists exactly when $`m_j=m_k`$. The [previous theorem](../Tern/Answer.lean#L34) proves necessity. Below we construct a motion with those masses. A half-turn about a fixed axis exchanges $`j,k`$ even as their common plane with the first pair turns.
 
-This is a result about one part of [Wintner’s question](https://arxiv.org/pdf/1305.3191#page=3). The construction chooses the triangle and the start of the interval. It gives no guarantee about the past, a specified launch or a general four-body motion.
+This is a result about one part of [Wintner’s question](https://arxiv.org/pdf/1305.3191#page=3). This construction chooses the triangle and the start of the interval. A [further result](../triangles/README.md) allows any prescribed triangle that is isosceles at the shared vertex. It gives no guarantee about the past, a specified launch or a general four-body motion.
 
 ## A concrete picture
 

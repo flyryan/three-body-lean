@@ -14,7 +14,7 @@ Take four positive masses in ordinary three-dimensional Newtonian gravity with a
 
 * **Three limiting velocities.** Each $`q_\ell(t)/t`$ tends to a finite vector $`u_\ell`$. Use labels $`o,i`$ for the two bodies with $`u_o=u_i`$ and $`j,k`$ for the others. The differences $`u_j-u_o`$ and $`u_k-u_o`$ must be linearly independent. An equilateral triangle is allowed.
 * **A plane at each late time.** At every sufficiently large time, some nonzero vector is perpendicular to all six relative positions.
-* **No fixed orientation.** No one nonzero vector works throughout the interval. This rules out a plane that only translates. It allows an instant at which all four bodies lie on a line.
+* **No fixed orientation.** No one nonzero vector works throughout the interval. This rules out a plane that only translates. We need no separate assumption about lineups. The [determinant argument](triangles/README.md#what-one-snapshot-reveals) rules them out under these hypotheses.
 
 The only assumed limits use positions. Neither velocity convergence nor a rate of escape has to be supplied.
 
@@ -25,13 +25,15 @@ The line joining $`o`$ to $`i`$ has a fixed direction $`d`$. In coordinates cent
 1. A **half-turn** about $`d`$ exchanges $`j,k`$ and fixes $`o,i`$ individually.
 2. A **reflection** in the plane perpendicular to $`d`$ exchanges $`j,k`$ and also exchanges $`o,i`$. This possibility requires $`m_o=m_i`$ as well.
 
-At least one description applies. In both, $`m_j=m_k`$. For example, if the two bodies at the single vertices have different masses, any such late coplanarity forces a fixed plane.
+Exactly one of these two descriptions applies. The edges joining the members of each pair are perpendicular in the first case and parallel in the second. In both, $`m_j=m_k`$. For example, if the two bodies at the single vertices have different masses, any such late coplanarity forces a fixed plane.
 
 The [Lean theorem](Tern/Answer.lean#L34) uses **differences** of positions and velocities. This makes the claim independent of a shared translation or constant drift. To get centered coordinates, take a mass-weighted average over the second label in each difference. The permutation preserves the mass of every label. The [axis statement](ProbeEndpoint.lean#L41) also identifies $`d`$ with the limit of the unit vector from $`o`$ to $`i`$ and proves that their relative position and velocity are parallel to $`d`$ throughout. There is a [distance-only consequence](Tern/Answer.lean#L54).
 
 **The mass condition is also sufficient for existence.** Choose the pair in advance. If the other two bodies have equal masses, [a companion proof](arrival/README.md) constructs a motion with a turning plane on a future interval. It chooses the triangle of limiting velocities.
 
-These results do not classify motions with bounded size, collinear limiting velocities or two double vertices. Neither proof continues Newton’s equations through a collision or gives a general answer for arbitrary motions in a turning plane.
+**Choose the velocities too.** The [prescribed triangle theorem](triangles/README.md) adds just one test. The sides from the shared vertex must have equal length. A half-turn is then possible, and the reflection is possible exactly when the masses sharing the vertex are also equal. [Paper](triangles/LimitingTriangle.pdf) · [Verification](triangles/README.md#reproduction)
+
+These results do not classify motions with bounded size, collinear limiting velocities or two double vertices. None of these proofs continues Newton’s equations through a collision or gives a general answer for arbitrary motions in a turning plane.
 
 ## Reading the proof
 
