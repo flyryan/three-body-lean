@@ -22,6 +22,8 @@ For four equally spaced velocities the [full symmetry theorem](../albouy/Wintner
 
 For four distinct limiting velocities on a line, [algebraically independent mass ratios](../albouy/Wintner/uneven/LinePack/Physical.lean#L16) force a fixed plane under eventual coplanarity. A [rational example](../albouy/Wintner/uneven/LinePack/Sample.lean#L45) has gaps in the ratio 2 to 1 to 3. See also [existence in a fixed plane](../albouy/Wintner/uneven/LineControl/Realize.lean#L24) and [the calculator theorem](../albouy/Wintner/uneven/LineTest/Verdict.lean#L62).
 
+For the same motion assumptions, [one rational polynomial](../albouy/Wintner/uneven/masses/LineOpen/Theorem.lean#L41) covers all turning examples in mass-ratio space. See [the count on any finite grid](../albouy/Wintner/uneven/masses/MassCount/Bounds.lean#L34), [open sets around rational lists](../albouy/Wintner/uneven/masses/LineOpen/Stable.lean#L17) and [one direction of increase for every starting list](../albouy/Wintner/uneven/masses/MassPath/Result.lean#L15).
+
 The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
 For three bodies that stay on a line, see [the single-arc result](../albouy/problem3/line/lean/proof/LineCompleteFinal.lean#L21) and [the complete classification at fixed energy and angular momentum](../albouy/problem3/line/lean/proof/LineCatalogDescription.lean#L13). The [guide](../albouy/problem3/line/Verification.md) explains the conditions when those quantities vary.

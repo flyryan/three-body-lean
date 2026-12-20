@@ -24,6 +24,8 @@ This theorem leaves out bounded motions, clusters whose members have the same li
 
 **What if the gaps are arbitrary?** With four distinct velocity points on a line and [algebraically independent mass ratios](uneven/README.md), eventual coplanarity forces a fixed plane. The [16-page paper](uneven/VelocityLine.pdf) also treats the central diagram at 0, 2, 3, 6 with masses 195, 52, 21, 780. [Try the calculator](uneven/README.md#run-the-calculator) on this case and two variations.
 
+**Can the masses alone rule out a turn for every spacing?** For four distinct velocities on a line, [one polynomial in the mass ratios](uneven/masses/README.md) excludes turning on an open dense set. [The 11-page paper](uneven/masses/MassGrid.pdf) bounds the number of exceptions when each body draws from the same finite list of positive masses.
+
 **What if two bodies share a limiting velocity?** A [separate four-body result](paired/README.md) covers the case where the three distinct velocity limits form a triangle. The masses at the two single vertices must agree, even for an equilateral triangle. Conversely, if those two masses agree, [a motion of this kind exists](paired/arrival/README.md). That proof chooses the triangle. With all four velocities prescribed, [the two sides from the shared vertex must also be equal](paired/triangles/README.md). That extra condition suffices. [Read the paper on necessity](paired/TurningPair.pdf) or [check the proof](paired/README.md#reproduction). The [angular momentum criterion](paired/rotor/README.md) also gives the rate at which the plane turns.
 
 ## What the symmetry does
