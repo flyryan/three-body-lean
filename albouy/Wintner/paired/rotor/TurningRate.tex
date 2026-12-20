@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,pict2e}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Angular momentum on a turning plane},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={Which angular momenta can occur for a prescribed four-body velocity triangle?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Angular momentum on a turning plane}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{motion}{Turning law}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}Four-body escape\quad$\cdot$\quad Research draft}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\fontsize{12.1}{16.2}\selectfont
+\fancypagestyle{opening}{\fancyhead{}}\thispagestyle{opening}
+\hypertarget{answer}{}\pdfbookmark[1]{The two lines}{sec:answer}
+\noindent{\small\sffamily\color{accent}MOVING PLANES\enspace / \enspace FOUR BODIES}\par\medskip
+\noindent{\LARGE\color{ink}\bfseries Angular momentum on a turning plane}\par
+\smallskip
+\noindent{\small Ryan Duff, research direction\hfill \hyperlink{checks}{Proof status and sources, p.~\pageref*{last}}}
+\par\bigskip
+\noindent Four bodies under Newtonian gravity stay in a plane that turns as they escape. Two approach the same velocity. In velocity space the four bodies give three points. Suppose the points form a triangle. How much freedom is left in the total angular momentum about the center of mass?
+
+\topic{One line, sometimes two}
+Translate the common velocity to the origin. Call the two remaining vectors $P$ and $Q$. For a motion of this kind to exist, the two bodies with velocities $P,Q$ must have equal masses, and $|P|=|Q|$ \lit{2}. Under these conditions the possible angular momenta are exactly
+\begin{itemize}\setlength{\itemsep}{.19em}\setlength{\topsep}{.5em}
+\item every nonzero multiple of $P+Q$, and
+\item every nonzero multiple of $P-Q$ if the two bodies with the shared velocity also have equal masses.
+\end{itemize}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(406,117)
+\linethickness{.83pt}\color{ink}
+\put(43,58){\line(2,1){84}}\put(43,58){\line(2,-1){84}}
+\put(127,16){\line(0,1){84}}
+\put(127,100){\circle*{5}}\put(127,16){\circle*{5}}
+\put(136,101){\makebox(0,0)[l]{$P$}}
+\put(136,15){\makebox(0,0)[l]{$Q$}}
+\put(35,46){\makebox(0,0)[r]{\small $0$}}
+\linethickness{1.14pt}
+\color{axis}
+\put(50,58){\vector(1,0){105}}\put(36,58){\vector(-1,0){29}}
+\color{accent}
+\put(43,65){\vector(0,1){46}}\put(43,51){\vector(0,-1){46}}
+\color{ink}\put(43,58){\circle{10}}
+\put(178,92){\makebox(0,0)[l]{\small\bfseries Velocity space}}
+\color{axis}
+\put(178,69){\makebox(0,0)[l]{\small Horizontal\quad $P+Q$ \quad half-turn}}
+\color{accent}
+\put(178,49){\makebox(0,0)[l]{\small Vertical\hspace{2.25em} $P-Q$ \quad reflection}}
+\color{ink}
+\put(178,22){\makebox(0,0)[l]{\small The open circle excludes zero.}}
+\end{picture}
+\end{center}
+\noindent Each line corresponds to a different symmetry of the motion. On either line one can prescribe the direction of turning and the size of the leading term in the angular speed. The speed decays as the inverse square of time. The plane never stops turning at a finite time.
+
+\topic{Scope}
+We choose the state on a future interval. The theorem makes no promise about a prescribed launch, the preceding history or other patterns of escape. It concerns one case of Wintner's question on moving planes \lit{1}.
+
+\step{statement}{1}{The statement in physical coordinates}
+Give four bodies positive masses $m_i$, $0\le i\le3$, and fix $G>0$. By an ordinary motion we mean pairwise distinct positions $q_i(t)\in\R^3$ solving
+\[
+ \ddot q_i=G\sum_{j\ne i} m_j\frac{q_j-q_i}{|q_j-q_i|^3}.
+\]
+The plane \emph{turns} if the points are coplanar at each time but no constant nonzero vector is perpendicular to every difference $q_i-q_j$ throughout the interval. This rules out a plane merely translating in space. For the center of mass $C=\sum_i m_i q_i/\sum_i m_i$, define angular momentum about $C$ by
+\[
+ X=\sum_i m_i(q_i-C)\times(\dot q_i-\dot C).
+\]
+
+\labeltext{Theorem 1.}
+Fix four vectors $u_i$ with $u_0=u_1$. Suppose $P=u_2-u_0$ and $Q=u_3-u_0$ are linearly independent. Given a vector $X$, there is an ordinary motion on some $t>T>0$ with a turning plane,
+\[
+ q_i(t)/t\longrightarrow u_i,\qquad \dot q_i(t)\longrightarrow u_i,
+\]
+and angular momentum $X$ at one time, if and only if
+\[
+ m_2=m_3=c,\qquad |P|=|Q|,\qquad X\ne0
+\]
+and one of the following two alternatives holds. The indicated symmetry is in center-of-mass coordinates. Normalize the vector in the second column to obtain the unit vector $d$. The factor $\mu$ converts the signed determinant $J$ to angular momentum in (2).
+\[
+\begin{array}{lclc}
+ \mbox{Symmetry} &\mbox{Direction of }d&\mbox{Extra condition}&\mu\\ \hline
+ \rule{0pt}{2.7ex}\mbox{Half-turn about }d &P+Q &\mbox{none}& 2c\\[.1em]
+ \mbox{Reflection in }d^\perp &P-Q &m_0=m_1=A&2Ac/(A+c)
+\end{array}
+\]
+In the chosen row $X$ must be parallel to $d$. The two lines are perpendicular. The same $X$ is then attained at every time on that future interval.
+
+\topic{How much of the future is needed for necessity?}
+On a connected open interval containing all sufficiently late times it suffices to assume $q_i(t)/t\to u_i$, coplanarity for all sufficiently large $t$, and no common normal on the interval. The symmetry and the turning law below then hold throughout the interval. No velocity limits need be supplied in this direction.
+
+\step{symmetry}{2}{Why the momentum lies on a line}
+We use the symmetry theorem for a repeated limiting velocity \lit{2}. Under the weaker hypotheses at the foot of page 2, the two bodies with single velocities are exchanged by a fixed orthogonal symmetry. Their masses agree. In the half-turn case the symmetry fixes labels $0,1$. In the reflection case it exchanges them, so $m_0=m_1$. The symmetry acts on centered positions and velocities throughout the interval.
+
+\gap Passing to limits in the position differences gives $Q=SP$, where $S$ is that orthogonal map. Thus $|P|=|Q|$. In a half-turn, $P+Q$ lies along the axis. In a reflection, $P-Q$ is perpendicular to the mirror. In both cases $q_1-q_0$ is parallel to $d$. With origin at $q_0$ and $Y\perp d$ we obtain the following relative positions.
+\[
+\begin{array}{c|cccc}
+ & 0 & 1 & 2 & 3\\ \hline
+ \rule{0pt}{2.8ex}\mbox{Half-turn} &0&r d&s d+Y&s d-Y\\
+ \mbox{Reflection} &0&r d&s d+Y&(r-s)d+Y
+\end{array}                                                     \tag{1}
+\]
+Here $r,s$ are signed scalars and $r\ne0$. The axis direction $d$ is constant.
+
+\topic{The surviving part of the angular momentum}
+Let $y=q_2-q_0$ and $J=(d\times y)\cdot\dot y$. Then $Y\times\dot Y=Jd$. In the first row of (1), the two contributions involving exactly one transverse factor cancel in the sum over bodies. The center of mass relative to $q_0$ is on the axis. This gives $X=2cJd$.
+
+\gap In the second row, the two pair centers differ by $Y$. The motions within either pair are parallel to $d$ and have zero internal angular momentum. The remaining contribution is $Y\times\dot Y$ times the reduced mass $(2A)(2c)/(2A+2c)$. Thus in both rows
+\[
+                         X=\mu Jd.                              \tag{2}
+\]
+All accelerations are in the span of $d,Y$, by (1) and Newton's law. In particular $\dot J=(d\times y)\cdot\ddot y=0$. If $J=0$ at any time, the two transverse vectors $Y,\dot Y$ there lie on a common line in $d^\perp$. All relative positions and velocities then lie in one fixed plane. Reflection across that plane and uniqueness for the ordinary equations keep them there throughout the interval, a contradiction. This also covers $Y=0$.\par\medskip\noindent In particular, the triple product $((q_1-q_0)\times y)\cdot\dot y=rJ$ never vanishes. The three positions with labels $0,1,2$ therefore specify the plane at every time, without a choice at a collinear instant.
+
+\step{motion}{3}{How fast the plane turns}
+Write $P=a d+w f$ with $a=P\cdot d>0$, $w>0$ and $f$ a unit vector perpendicular to $d$. These signs follow from $|P|=|Q|$ and independence. Let $n=d\times f$, the oriented normal of the limiting velocity plane. For the actual motion put
+\[
+ W=d\times y,\qquad N=W/|W|,\qquad \omega=J/|W|^2 .
+\]
+By (1) and $J\ne0$, this defines a unit normal to the configuration at every time. The signed angular speed $\omega$ is measured about $d$.
+
+\gap\labeltext{Theorem 2.}
+With the above orientations the following identities and limits hold.
+\[
+\begin{split}
+ \dot N&=\omega\,d\times N,\qquad \omega J>0,\\
+ N&\longrightarrow n,\qquad t^2\omega\longrightarrow J/w^2,\\
+ t(N-n)&\longrightarrow (J/w^2)f,\qquad y\cdot n\longrightarrow -J/w .
+\end{split}                                                     \tag{3}
+\]
+In each eligible row of Theorem 1 the coefficient $J/w^2$ ranges over all nonzero reals, with $G$, the masses and all four velocities held fixed.
+
+\topic{Proof of the limits}
+The unit vector $N$ stays in $d^\perp$. Its derivative there is a multiple of $d\times N$. Taking the scalar product with this unit tangent gives
+\[
+ \dot N\cdot(d\times N)
+  =\frac{d\cdot(W\times\dot W)}{|W|^2}=\frac{J}{|W|^2}.
+\]
+Since $W/t\to w n$, the limits for $N$ and $t^2\omega$ follow immediately. Hence $t^2\dot N\to -(J/w^2)f$. To integrate, set $b=J/w^2$. For any $\epsilon>0$ and all sufficiently large $t$,
+\[
+ \big|N(t)-n-bf/t\big|
+ \le \int_t^\infty\big|\dot N(s)+bf/s^2\big|\,ds\le \epsilon/t.
+\]
+Finally $W\cdot f=-y\cdot n$, so $y\cdot n=-(|W|/t)\,t(N-n)\cdot f$. This gives the signed offset in (3). We now use that offset to realize every permitted momentum.
+
+\topic{What a late observation tells us}
+The normal approaches $n$ on the side selected by the sign of $J$. A measurement of the height of body 2 relative to body 0, along the fixed direction $n$, tends to a nonzero constant even though the angle between the two planes tends to zero. This is possible because the transverse separation grows like $wt$.
+
+\step{construction}{4}{Choosing the magnitude and sign}
+Fix an eligible row. It remains to construct a future motion with any specified scalar $J\ne0$ in (2). We give the normalization used in this step, since a spatial rescaling by itself would change the velocities.
+
+\topic{The unit-height solution}
+For any positive gravity the construction of \lit{2}, in its coordinates on pp.~3--6, gives a solution in the chosen row for which
+\[
+                             (q_2-q_0)\cdot n\longrightarrow 1 .
+\]
+Specifically, its two transverse coordinates are $Y=y_1 f+z n$ with $y_1/t\to w$ and $z\to1$. In the reflection construction the transverse parts of bodies $0,2$ are $-\lambda Y$ and $(1-\lambda)Y$, where $\lambda=c/(A+c)$. Their difference is again $Y$. A common boost changes the shared velocity as required and leaves this height unchanged. The fixed-point construction in \lit{2} supplies the entire future ray, including the velocity limits. The two models can be distinguished without looking at their rotating normals. In (1), $(q_1-q_0)\cdot(q_2-q_3)$ vanishes in the half-turn model. In the reflection model it is a product of two nonzero signed lengths, since neither pair collides.
+
+\topic{Rescaling without changing the velocities}
+Set $h=-J/w$, $\lambda_0=|h|$ and $\varepsilon=h/\lambda_0$. Start with the unit-height solution $q_i^*$ for gravity $G/\lambda_0$ and velocities $\varepsilon u_i$. Its oriented frame is $\varepsilon d,\varepsilon f,n$, so it has the required unit height relative to the original $n$. Put
+\[
+                     q_i(t)=h q_i^*(t/\lambda_0).
+\]
+Then $\dot q_i(t)=\varepsilon\dot q_i^*(t/\lambda_0)\to u_i$ and $q_i(t)/t\to u_i$. In the accelerations the scale factor $h/\lambda_0^2$ multiplies the old gravity $G/\lambda_0$. On the force side each vector $z/|z|^3$ is multiplied by $h/\lambda_0^3$. The factors agree exactly for the desired $G$. The restriction to positive times is preserved as well. A model on $t>T_*$ gives one on $t>\lambda_0 T_*$.
+
+\gap This change preserves the symmetry and the absence of collisions on the rescaled ray. The height tends to $h$. Applying (3) to the new motion forces its signed constant to be $-wh=J$. For a prescribed momentum on the selected line take $J=X\cdot d/\mu$. For a prescribed nonzero speed coefficient $b$ take $J=w^2 b$. This proves both existence assertions.\hfill$\square$
+
+\step{checks}{5}{An example and a way to check the proof}\label{last}
+Let $u_0=u_1=0$, $P=(2,1,0)$, $Q=(2,-1,0)$, and take masses $(1,1,3,3)$. For the half-turn, $d=(1,0,0)$, $w=1$ and $\mu=6$. For the reflection, $d=(0,1,0)$, $w=2$ and $\mu=3/2$. The same limit $t^2\omega\to 1$ can therefore occur with two different angular momenta,
+\[
+ X=(6,0,0)\quad\mbox{or}\quad X=(0,6,0).
+\]
+The oriented limiting normals are opposite. In the two frames the corresponding heights tend to $-1$ and $-2$. With $m_1=2$ instead, only the first option remains.
+
+\topic{Verification guide}
+The accompanying Lean files use ordinary Newtonian accelerations. In the \texttt{Rotor} namespace, \texttt{from\_positions} gives the weaker-input necessity statement. The structure \texttt{Motion} encodes (2)--(3), and \texttt{prescribe} constructs the requested signed constant. See \texttt{angular\_iff} for the one-time test and \texttt{rate\_iff} for the full range in Theorem 2. The local verification guide gives the pinned toolchain, source inventories, audit and kernel replay commands. These proofs do not require trajectory data or an assumed numerical error bound.
+
+\topic{Sources and scope}
+Wintner's question \lit{1} concerns moving planes in general. Mixed escape with prescribed limiting velocities is studied in \lit{3}, \lit{4}. Here the plane constraint and symmetry matter. We use the earlier velocity-triangle theorem and its construction \lit{2} for this specific four-body setting.
+
+\begingroup\fontsize{10.3}{12.55}\selectfont\raggedright
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \href{https://doi.org/10.1007/s10569-012-9431-1}{Some problems on the classical $n$-body problem}, \emph{Celest.\ Mech.\ Dyn.\ Astron.} \textbf{113} (2012), 369--375. See \href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 2}, attributed to A. Wintner, \S389bis.}
+\citeitem{2}{\href{https://github.com/flyryan/three-body-lean/blob/1c1040cde3bcd0edc6f2d5d8f2fb81592aedd493/albouy/Wintner/paired/triangles/LimitingTriangle.pdf}{Which velocity triangles allow a turning plane?} Theorem 1 and construction. See also the \href{https://github.com/flyryan/three-body-lean/blob/1c1040cde3bcd0edc6f2d5d8f2fb81592aedd493/albouy/Wintner/paired/TurningPair.pdf}{symmetry theorem} and the \href{https://github.com/flyryan/three-body-lean/blob/1c1040cde3bcd0edc6f2d5d8f2fb81592aedd493/albouy/Wintner/paired/triangles/ProbeAlways.lean}{determinant proof}.}
+\citeitem{3}{D. Polimeni and S. Terracini, \href{https://doi.org/10.1007/s00222-024-01289-7}{On the existence of minimal expansive solutions to the $N$-body problem}, \emph{Invent.\ Math.} \textbf{238} (2024), 585--635, Theorem 1.8.}
+\citeitem{4}{Y. Wu, \href{https://arxiv.org/pdf/2606.11509\#page=4}{Expansive solutions with prescribed asymptotics of the classical $N$-body problem}, arXiv:2606.11509 (2026), Theorem 3.}
+
+
+\par\medskip\noindent Ryan Duff directed the research. OpenAI Codex developed the arguments, wrote the proofs and prepared this paper. Separate AI-assisted checks are described with the sources. This research draft makes no claim of priority or human peer review.
+\endgroup
+\end{document}

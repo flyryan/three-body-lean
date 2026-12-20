@@ -9,6 +9,8 @@
 
 These conditions are sufficient. The triangle can even be equilateral. Both masses at the shared vertex are free. Requiring the reflection below adds one more equality.
 
+**How fast does the plane turn?** For the same triangle we can [prescribe the angular momentum](../rotor/README.md) on one or two lines. The angular speed falls like the inverse square of time. Its leading coefficient is free.
+
 ## An example
 
 Take the common velocity to be zero. Give the other two bodies the limiting velocities $`(2,1,0)`$ and $`(2,-1,0)`$. Both are the same distance from zero.

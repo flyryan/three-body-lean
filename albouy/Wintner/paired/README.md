@@ -33,6 +33,8 @@ The [Lean theorem](Tern/Answer.lean#L34) uses **differences** of positions and v
 
 **Choose the velocities too.** The [prescribed triangle theorem](triangles/README.md) adds just one test. The sides from the shared vertex must have equal length. A half-turn is then possible, and the reflection is possible exactly when the masses sharing the vertex are also equal. [Paper](triangles/LimitingTriangle.pdf) · [Verification](triangles/README.md#reproduction)
 
+**Add the angular momentum.** Its direction selects the symmetry. For each allowed symmetry, [every nonzero signed coefficient](rotor/README.md#the-turning-law) occurs in the inverse-square law for the turning rate.
+
 These results do not classify motions with bounded size, collinear limiting velocities or two double vertices. None of these proofs continues Newton’s equations through a collision or gives a general answer for arbitrary motions in a turning plane.
 
 ## Reading the proof

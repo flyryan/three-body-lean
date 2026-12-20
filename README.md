@@ -38,6 +38,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   Now choose all four limiting velocities in advance. The two bodies at the single vertices must have equal masses, and the two sides from the shared vertex must have equal lengths. These tests suffice. [One snapshot tells a half-turn from a reflection](albouy/Wintner/paired/triangles/README.md#what-one-snapshot-reveals).
 
+* **[How fast can the plane turn?](albouy/Wintner/paired/rotor/TurningRate.pdf)** (6 pages)
+
+  Keep that velocity triangle fixed. Angular momentum can lie on one of two perpendicular lines, with zero excluded. One line requires a second mass equality. The plane never stops turning at a finite time. Its angular speed falls like the inverse square of time, with [any positive leading coefficient](albouy/Wintner/paired/rotor/README.md).
+
 * **[Which conditions stay true as three bodies move?](albouy/problem3/papers/Fifth.pdf)** (21 pages)
 
   Fix energy and the full angular momentum vector. Can a polynomial rule cut the eight-dimensional set of starting states down to seven dimensions and still hold throughout the motion? Only at zero angular momentum. When every component has dimension seven, the rule selects planes of motion, with a separate test when the bodies line up. [Exact scope and examples](albouy/problem3/README.md)
@@ -791,7 +795,7 @@ The [verification script](verify.sh) builds the main library and replays its **4
 
 **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
 
-**The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof. The [four-body result with a repeated limiting velocity](albouy/Wintner/paired/README.md#reproduction) has a separate check using the same environment. The [construction](albouy/Wintner/paired/arrival/README.md#reproduction) adds 33 modules to that build. The [prescribed triangle and one-snapshot tests](albouy/Wintner/paired/triangles/README.md#reproduction) use both builds.
+**The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof. The [four-body result with a repeated limiting velocity](albouy/Wintner/paired/README.md#reproduction) has a separate check using the same environment. The [construction](albouy/Wintner/paired/arrival/README.md#reproduction) adds 33 modules to that build. The [prescribed triangle and one-snapshot tests](albouy/Wintner/paired/triangles/README.md#reproduction) use both builds. The [angular momentum check](albouy/Wintner/paired/rotor/README.md#reproduction) builds on the triangle and determinant tests.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 
