@@ -34,6 +34,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   Suppose the three distinct limiting velocities form a triangle, and the bodies stay coplanar at late times. If the plane changes orientation, the *other* two bodies must have equal masses. A fixed half-turn or reflection exchanges them throughout the motion. [Precise assumptions and proof guide](albouy/Wintner/paired/README.md) · [Constructing a motion for every such mass list](albouy/Wintner/paired/arrival/README.md)
 
+* **[Can four prescribed velocities give a turning plane?](albouy/Wintner/diagram/VelocityDiagram.pdf)** (8 pages)
+
+  Draw the four limiting velocities as points. Can you exchange labels, preserving every mass and distance, and move at least one label to a different point? For four distinct noncentral velocities or a triangle with one point shared, that symmetry and coplanarity are necessary and sufficient. [Try the exact test](albouy/Wintner/diagram/README.md#run-the-test) with four masses and six squared relative speeds.
+
 * **[Which velocity triangles allow a turning plane?](albouy/Wintner/paired/triangles/LimitingTriangle.pdf)** (8 pages)
 
   Now choose all four limiting velocities in advance. The two bodies at the single vertices must have equal masses, and the two sides from the shared vertex must have equal lengths. These tests suffice. [One snapshot tells a half-turn from a reflection](albouy/Wintner/paired/triangles/README.md#what-one-snapshot-reveals).
@@ -796,6 +800,8 @@ The [verification script](verify.sh) builds the main library and replays its **4
 **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
 
 **The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof. The [four-body result with a repeated limiting velocity](albouy/Wintner/paired/README.md#reproduction) has a separate check using the same environment. The [construction](albouy/Wintner/paired/arrival/README.md#reproduction) adds 33 modules to that build. The [prescribed triangle and one-snapshot tests](albouy/Wintner/paired/triangles/README.md#reproduction) use both builds. The [angular momentum check](albouy/Wintner/paired/rotor/README.md#reproduction) builds on the triangle and determinant tests.
+
+The [velocity diagram test](albouy/Wintner/diagram/README.md#run-the-test) builds its own 990-module dependency set, including the exact checks for rational inputs.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 

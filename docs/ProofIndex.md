@@ -14,6 +14,8 @@ With all four limiting velocities prescribed, the [two tests](../albouy/Wintner/
 
 The [angular momentum criterion](../albouy/Wintner/paired/rotor/Rotor/Answer.lean#L15) specifies the vector at one time. See [the full turning law](../albouy/Wintner/paired/rotor/Rotor/Motion.lean#L16), [necessity from position limits](../albouy/Wintner/paired/rotor/Rotor/Criterion.lean#L13) and [the exact set of signed limiting rates](../albouy/Wintner/paired/rotor/Rotor/Answer.lean#L49).
 
+For four prescribed limiting velocities the [existence criterion](../albouy/Wintner/diagram/Compass/Criterion.lean#L44) uses one symmetry test. The [rational calculator](../albouy/Wintner/diagram/Survey/Verdict.lean#L65) distinguishes impossibility from the two cases it cannot decide. See [how to run it](../albouy/Wintner/diagram/README.md#run-the-test).
+
 The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
 For three bodies that stay on a line, see [the single-arc result](../albouy/problem3/line/lean/proof/LineCompleteFinal.lean#L21) and [the complete classification at fixed energy and angular momentum](../albouy/problem3/line/lean/proof/LineCatalogDescription.lean#L13). The [guide](../albouy/problem3/line/Verification.md) explains the conditions when those quantities vary.

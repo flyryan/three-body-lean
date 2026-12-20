@@ -9,6 +9,8 @@
 
 These conditions are sufficient. The triangle can even be equilateral. Both masses at the shared vertex are free. Requiring the reflection below adds one more equality.
 
+**Have six squared relative speeds?** The [velocity diagram test](../../diagram/README.md) covers this triangle and four distinct noncentral points. It also checks whether those speeds fit a planar drawing.
+
 **How fast does the plane turn?** For the same triangle we can [prescribe the angular momentum](../rotor/README.md) on one or two lines. The angular speed falls like the inverse square of time. Its leading coefficient is free.
 
 ## An example

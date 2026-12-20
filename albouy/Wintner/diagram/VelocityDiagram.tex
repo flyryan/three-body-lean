@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,pict2e}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Four escape velocities and a turning plane},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={An existence test on the four masses and six squared relative speeds}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four escape velocities and a turning plane}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{arithmetic}{Exact test}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}Four-body escape\quad$\cdot$\quad Research draft}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\fontsize{12.1}{16.2}\selectfont
+\fancypagestyle{opening}{\fancyhead{}}\thispagestyle{opening}
+\hypertarget{answer}{}\pdfbookmark[1]{The diagram test}{sec:answer}
+\noindent{\small\sffamily\color{accent}MOVING PLANES\enspace / \enspace FOUR BODIES}\par\medskip
+\noindent{\LARGE\color{ink}\bfseries Four escape velocities and a turning plane}\par
+\smallskip
+\noindent{\small Ryan Duff, research direction\hfill \hyperlink{checks}{Proof and sources, p.~\pageref*{last}}}
+\par\bigskip
+\noindent Imagine four gravitating bodies escaping in space. We know their masses and their eventual velocities. Can the four positions stay in one plane at each instant while the orientation of that plane changes?
+
+\topic{Draw one point for each velocity}
+Give the points the masses of the corresponding bodies. For the two cases below the answer is \textbf{yes exactly when} the drawing fits in a plane and has a symmetry that moves a point. A symmetry permutes labels, preserving each mass and all distances. Swapping labels at the same point is insufficient.
+\begin{enumerate}\setlength{\topsep}{.35em}\setlength{\itemsep}{.18em}
+\item There are four distinct points. If placed at those points, the masses would \emph{not} form a central configuration, as defined on page~2.
+\item There are three distinct points forming a triangle. Two bodies have the same limiting velocity.
+\end{enumerate}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(391,119)
+\color{ruleink}\linethickness{.7pt}
+\put(60,8){\line(0,1){100}}\put(40,68){\line(1,0){40}}
+\put(40,68){\line(1,2){20}}\put(80,68){\line(-1,2){20}}
+\put(40,68){\line(1,-3){20}}\put(80,68){\line(-1,-3){20}}
+\color{axis}
+\put(40,68){\circle*{6}}\put(80,68){\circle*{6}}
+\put(32,68){\makebox(0,0)[r]{$B$}}\put(88,68){\makebox(0,0)[l]{$A$}}
+\color{ink}\put(60,108){\circle*{5}}\put(60,8){\circle*{5}}
+\put(68,108){\makebox(0,0)[l]{$C$}}\put(68,8){\makebox(0,0)[l]{$D$}}
+\put(124,99){\makebox(0,0)[l]{\small\bfseries Change a single mass.}}
+\put(124,79){\makebox(0,0)[l]{\small With masses $(3,3,1,2)$, exchanging}}
+\put(124,64){\makebox(0,0)[l]{\small $A$ and $B$ works. A turning plane exists.}}
+\put(124,42){\makebox(0,0)[l]{\small With $(4,3,1,2)$, the same velocities}}
+\put(124,27){\makebox(0,0)[l]{\small are impossible for a turning plane.}}
+\put(124,9){\makebox(0,0)[l]{\small The drawing is in velocity space.}}
+\end{picture}
+\end{center}
+
+\noindent The test concerns existence for all sufficiently large times. It leaves the initial positions free. A symmetry of the diagram need not hold in every motion with those limits. If the velocity points do form a central configuration, the positive test still works. A negative test there leaves open whether the plane could turn without a symmetry.
+
+\topic{What needs to be measured?}
+Four masses and six relative speeds suffice in cases 1 and 2. The direction of the common drift is irrelevant. If the masses and the \emph{squares} of the speeds are rational, the test on page~6 needs no rounding, even when the speeds themselves are irrational.
+
+\step{theorem}{1}{What the diagram determines}
+Use four labels $A,B,C,D$ with masses $m_i>0$ and gravity $G>0$. Define the ordinary Newtonian accelerations on rows of distinct vectors in $\R^3$ by
+\[
+ F_i(X)=G\sum_{j\ne i}m_j\frac{X_j-X_i}{|X_j-X_i|^3}.
+\]
+Given the row of velocities $u=(u_i)$, ask for some $T>0$ and a collision-free solution on $t>T$ with
+\[
+  \ddot q=F(q),\qquad q_i(t)/t\longrightarrow u_i,\qquad
+       \dot q_i(t)\longrightarrow u_i.
+\]
+For a \emph{turning plane}, at each $t$ a nonzero vector must be perpendicular to all $q_i(t)-q_j(t)$. No single such vector may work for the whole interval. This allows a translating center of mass and instants of collinearity.
+
+\gap A distinct row $u$ is \emph{central} when, for some $\lambda\in\R$,
+\[
+       F_i(u)-F_A(u)=\lambda (u_i-u_A)\quad\text{for every }i .
+\]
+Thus we test a configuration in velocity space. This does not assume that the actual positions have the form of a central configuration.
+
+\topic{Theorem}
+Suppose $u$ has four distinct points forming a noncentral configuration, or three distinct noncollinear points. The required solution exists if and only if $u$ is coplanar and some permutation $\sigma$ satisfies
+\[
+ m_{\sigma i}=m_i,\quad |u_{\sigma i}-u_{\sigma j}|=|u_i-u_j|\quad
+     (\text{all }i,j),\qquad
+ u_{\sigma i}\ne u_i\quad(\text{some }i).
+ \tag{1}
+\]
+If all four points are distinct and central, the same test characterizes existence \emph{with a fixed nontrivial symmetry} acting on the centered positions and velocities. Here the symmetry uses one mass-preserving involution of the labels and one orthogonal map, constant in time. In particular, passing still suffices for existence. Failing leaves open whether an asymmetric motion could do it.
+
+\gap This inverse question is related to Wintner's Problem~2 in \lit{1}, which asks when planarity with a changing orientation forces a symmetry. The theorem uses two results on that question. We state their hypotheses next. It does not address bounded motion or require a continuation to earlier times.
+
+\step{necessary}{2}{Why the test is necessary}
+Coplanarity passes to the limit. Indeed the determinant with columns $(q_i(t)-q_A(t))/t$ for $i=B,C,D$ is zero for every $t>T$. Its limit is the same determinant for $u$.
+
+\topic{Four different points}
+We use the four-body symmetry theorem in \lit{2}. On a collision-free open interval containing a future ray, it assumes distinct noncentral limits of $q_i(t)/t$, coplanarity for all sufficiently large $t$, and no fixed normal on the interval. It gives one mass-preserving permutation $\sigma\ne1$ of order two and a fixed orthogonal transformation relating all centered positions and velocities, throughout the interval.
+
+\gap In particular,
+\[
+        |q_{\sigma i}(t)-q_{\sigma j}(t)|=|q_i(t)-q_j(t)|.
+\]
+Division by $t$ proves (1), as the velocities are distinct. This last step applies to any fixed symmetry, even if the diagram is central. The existence of a symmetry in the noncentral case is the substantial input from \lit{2}. The proof of that input uses orders beyond the leading velocity diagram.
+
+\topic{A triangle with one point shared}
+Write $u_A=u_B$ and let $P=u_C-u_A$, $Q=u_D-u_A$, with $P\times Q\ne0$. A permutation preserving all distances has to preserve the unique zero edge $AB$. To change any velocity it must exchange $C$ and $D$. Thus (1) says precisely
+\[
+                   m_C=m_D,\qquad |P|=|Q| .
+\]
+Conversely these two equalities permit the single exchange $(C\,D)$, regardless of the masses at the shared point.
+
+\gap The velocity triangle theorem \lit{3} gives both directions of the physical assertion with exactly these hypotheses. Its construction uses a half-turn exchanging $C,D$ and fixing the two other bodies. The two bodies at the shared velocity can separate like $t^{2/3}$. One cannot insert their zero velocity difference into the force formula on page~2. This is why the next construction treats only four different velocities.
+
+\topic{A check on the shared point}
+For example, let $u_A=u_B=0$, $u_C=(2,1,0)$ and $u_D=(2,-1,0)$. The masses $(1,2,3,3)$ work. For $(1,1,3,4)$ the two labels at zero can exchange, yet no motion of the required kind exists. This is precisely the distinction made by the last condition in (1).
+
+\step{offset}{3}{The freedom to choose a second row}
+Assume the four velocities are distinct. Remove a common drift so their mass center is at the origin. Given \emph{any} centered row $b$, there is a unique solution for all sufficiently large $t$, up to restriction to a later interval, with
+\[
+ q(t)=tu-F(u)\log t+b+r(t),\qquad r(t)\longrightarrow0.
+ \tag{2}
+\]
+This is the part of the hyperbolic asymptotics \lit{4} we need. Here is a direct proof. Set $\eta_r(s)=(b-F(u)\log s+r(s))/s$. The remainder equation in integral form is
+\[
+ (\mathcal T r)(t)=\int_t^\infty
+      \frac{s-t}{s^2}\big[F(u+\eta_r(s))-F(u)\big]\,ds .
+\]
+Work in the unit ball of bounded continuous rows on $[T,\infty)$ with the uniform norm. For large $T$ all $u+\eta_r(s)$ lie in one ball of distinct configurations on which $F$ is Lipschitz with constant $L$. The integral is $O((1+\log t)/t)$ uniformly on that unit ball. Moreover
+\[
+ \norm{\mathcal T r-\mathcal T r'}_\infty
+ \le \frac{L}{2T}\norm{r-r'}_\infty,\qquad
+       \int_t^\infty\frac{s-t}{s^3}\,ds=\frac{1}{2t}.
+\]
+Increase $T$ to get a contraction into the ball. Two differentiations give the Newton equations using $F(sX)=s^{-2}F(X)$ for $s>0$. The first derivative of the remainder tends to zero. Conversely any solution of (2) has this integral representation, since its difference from the integral has zero second derivative and tends to zero. This proves uniqueness on a common tail. The mass center is zero, since its acceleration vanishes and it tends to zero.
+
+\topic{Two consequences}
+A mass-preserving permutation combined with an orthogonal map fixing both rows fixes the whole solution by uniqueness. Also any fixed normal to all position differences must annihilate the differences in $u$ by taking limits. It then annihilates each $F_i(u)$ by the force formula, and hence all differences in $b$ by (2). We will make that impossible.
+
+\gap To see why both rows matter, suppose that all differences in $u,b$ lie in one fixed plane through the origin. Reflection across it preserves both rows. Uniqueness forces every position into that plane. In particular choosing $b=0$ can never produce the required motion from a flat diagram.
+
+\step{chords}{4}{How to make the plane turn}
+Suppose the diagram is flat and satisfies (1). We can take the permutation to be an involution. The square of a four-cycle works. For a three-cycle, the cycled points have equal masses, equal mutual distances and equal distances to the fourth point. A single transposition within that triple works. This leaves six single exchanges and three double exchanges to check.
+
+\gap Order the labels $i,j,k,l$ so that the permutation is $(i\,j)$ or $(i\,j)(k\,l)$. Denote the three chords of $u$ by
+\[
+ U=u_i-u_j,\qquad V=u_k-u_l,\qquad W=u_i+u_j-u_k-u_l .
+\]
+They span all differences. The first two chords give the separations within two pairs and the third gives twice the difference of their midpoints. Thus the three chords of $b$ can be prescribed freely. Recenter the row after making the choice.
+
+\topic{One exchange}
+The fixed points $u_k,u_l$ lie in the perpendicular bisector plane of $u_i,u_j$. Thus $V,W$ are perpendicular to $U$. Flatness gives $W$ parallel to $V$ (possibly zero). Use a half-turn around $V$ and give $b$ the chords $(U\times V,0,0)$. The half-turn negates the first chord and fixes the other two for each row. In any row with this symmetry the two fixed chords lie on the axis, so the row is flat.
+
+\topic{Two exchanges, distinct midpoints}
+Each endpoint of the first pair has the same distance to the midpoint of the second pair, by the parallelogram law and (1). Swapping the roles of the pairs gives the second equality. Hence $U,V$ are perpendicular to $W$. If $W\ne0$, flatness makes $U,V$ parallel. Reflect across the plane normal to $U$, and take $(0,0,U\times W)$ for $b$. The reflection negates both exchanged chords and fixes the third. In any row with this symmetry the first two chords are parallel to the normal. The row is again flat.
+
+\topic{Two exchanges, same midpoint}
+If $W=0$, take inversion and choose $(f,U\times f,0)$ for $b$ with $0\ne f\perp U$. The third chord vanishes in every such row. This includes collinear $u$.
+
+\gap In all three cases the chords of the two rows together span $\R^3$. As the permutation preserves masses, the identities on differences hold on centered vectors. Page~4 gives a flat solution without a fixed normal. Restore the common drift to recover the prescribed velocities.\hfill$\square$
+
+\step{arithmetic}{5}{Testing the six measurements exactly}
+The input can consist of four masses and the six numbers
+\[
+    D_{ij}=|u_i-u_j|^2,\quad ij=AB,AC,AD,BC,BD,CD .
+\]
+Treat the table as symmetric with zero diagonal. The test below uses only rational arithmetic when all ten entries are rational.
+
+\topic{Can we draw these points in a plane?}
+Take $A$ as the origin, set $v_i=u_i-u_A$ and compute
+\[
+       H_{ij}=(D_{iA}+D_{jA}-D_{ij})/2\quad (i,j\ne A).
+\]
+We need nonnegative diagonal entries and nonnegative principal minors of size two, together with $\det H=0$. These are exactly the conditions for a positive semidefinite matrix of rank at most two. A Gram factorization gives the vectors $v_i$ in a plane, and expanding $|v_i-v_j|^2$ recovers every entry. A zero edge identifies a repeated point. The rank distinguishes a triangle from a line. For (1) simply compare masses and entries of $D$ under the nine permutations on page~5.
+
+\topic{What if there is no symmetry?}
+For four distinct points we still need to decide centrality. Extend $H$ by a zero row and column for $A$. At gravity one the dot product of $F_i(u)$ with $v_j$ is
+\[
+    S_{ij}=\sum_{k\ne i}
+           m_k\frac{H_{kj}-H_{ij}}{D_{ik}^2}\sqrt{D_{ik}}.
+\]
+Put $L_{ij}=S_{ij}-S_{Aj}$. Centrality is equivalent to
+\[
+ D_{AB}L_{ij}=L_{BB}H_{ij}\quad\text{for every }i,j .
+\]
+Indeed $F_i-F_A-(L_{BB}/D_{AB})v_i$ lies in the span of the $v_j$ and the equations make it orthogonal to that span. Positive gravity scales all forces together.
+
+\gap Adjoin the square roots one at a time, writing expressions as $a+b\sqrt d$. When the summands have opposite signs, compare $a^2$ and $d b^2$ in the preceding arithmetic. Equal magnitudes then give zero. Otherwise their signs alone decide the result. This recursion works even if two roots are equal or one is a combination of earlier roots. No numerical tolerance is used.
+
+\step{examples}{6}{What a negative answer means}
+The drawing on page~1 uses $A=(1,0)$, $B=(-1,0)$, $C=(0,2)$ and $D=(0,-3)$. The squared relative speeds, in the order on page~6, are
+\[
+                   (4,5,10,5,10,25).
+\]
+For masses $(3,3,1,2)$ the first construction on page~5 applies. For $(4,3,1,2)$ no masses match. To exclude the central exception, compare the horizontal components of the accelerations of $C$ and $D$ at gravity one. They are $1/(5\sqrt5)$ and $1/(10\sqrt{10})$. The points have the same horizontal coordinate, so these unequal components rule out centrality.
+
+\topic{An inconclusive row with integer entries}
+Take the velocity points $0,1,2,3$ on a line, with masses $a,b,c,d$ in that order. The squared speeds are $(1,4,9,1,4,1)$. The only possible nonidentity symmetry is reversal, requiring $a=d$ and $b=c$. At gravity one the accelerations along the line are
+\begin{align*}
+  F_A&= b+c/4+d/9, & F_B&=-a+c+d/4,\\
+  F_C&=-a/4-b+d, & F_D&=-a/9-b/4-c .
+\end{align*}
+The diagram is central precisely when these four numbers form an arithmetic progression. The two second differences vanish exactly when
+\[
+               63 b=63 d+22 a,\qquad 63 c=63 a+22 d .
+\]
+Thus $(63,148,107,126)$ is central without a symmetry. The test cannot decide whether a turning plane exists for these data. Change $126$ to any other positive number, leaving the other three masses fixed. Centrality is lost, the two inner masses are still unequal, and existence is now impossible.
+
+\topic{Why the distinction matters}
+There is no positive margin in the last example that separates these two outputs. This is a statement about the test. It proves no discontinuity in the actual existence of motions. Conversely, four equal masses at the vertices of a square give a central diagram where the construction works.
+
+\step{checks}{7}{Proof status and sources}\label{last}
+The \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/diagram}{accompanying Lean package} checks the theorem from the ordinary Newton equations. It includes the proofs of the two inputs on page~3 among its dependencies. No trajectory samples or externally certified estimates enter the theorem.
+
+\topic{Where to look}
+\begin{itemize}\setlength{\topsep}{.25em}\setlength{\itemsep}{.32em}
+\item For the real theorem see \texttt{Compass.criterion}. Its two extensions to central configurations are \texttt{Compass.sufficient} for existence and \texttt{Compass.symmetric\_iff} for the symmetry requirement.
+\item \texttt{Compass.fits\_iff} is the Gram test. \texttt{Survey.outcome\_ok} covers rational inputs, including the domain checks. It separates an impossible table, a nonpositive mass, a repeated collinear diagram, the asymmetric central exception, and the yes and no answers.
+\item \texttt{Survey.Progression.classify} and \texttt{Survey.change\_last} cover the equally spaced family for rational data. \texttt{Survey.exact\_gap} evaluates its exceptional row by kernel reduction.
+\end{itemize}
+\noindent Run \texttt{lake env bash diagram/verify.sh} from the pinned \texttt{Wintner} package after installing the dependencies as described in the guide. The script builds the sources, checks the axioms and replays the proofs. The command-line interface and the separate Python comparisons are extra checks. A run of the interpreter is distinct from a proof in the Lean kernel.
+
+\topic{References}
+\begingroup\fontsize{10.4}{13.1}\selectfont
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \href{https://doi.org/10.1007/s10569-012-9431-1}{Some problems on the classical $n$-body problem}, \emph{Celest.\ Mech.\ Dyn.\ Astron.} \textbf{113} (2012), 369--375. See \href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 2}, attributed to A. Wintner.}
+\citeitem{2}{\href{https://github.com/flyryan/three-body-lean/blob/52c0a32b14760225c72fce2c818d784357d76005/papers/reading/Wintner.pdf}{Symmetry in a turning plane}. See the \href{https://github.com/flyryan/three-body-lean/blob/52c0a32b14760225c72fce2c818d784357d76005/albouy/Wintner/Keel/Newton.lean\#L31}{four-body theorem} on distinct noncentral limits.}
+\citeitem{3}{\href{https://github.com/flyryan/three-body-lean/blob/1c1040cde3bcd0edc6f2d5d8f2fb81592aedd493/albouy/Wintner/paired/triangles/LimitingTriangle.pdf}{Which velocity triangles allow a turning plane?} Theorem 1 and the construction with a half-turn.}
+\citeitem{4}{N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \href{https://arxiv.org/pdf/1910.05871\#page=12}{Chazy-type asymptotics and hyperbolic scattering for the $n$-body problem}, Theorem 4.1. See also the expansion and the role of the constant term in the discussion that follows.}
+\par\medskip\noindent Ryan Duff directed the research. OpenAI Codex developed the arguments, wrote the Lean proofs and prepared this paper. The checks include separate AI-assisted reviews. This research draft makes no claim of priority or human peer review.
+\endgroup
+\end{document}

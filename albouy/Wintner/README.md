@@ -6,6 +6,8 @@
 
 Conversely, [every list with a repeated mass](Bank/Answer.lean#L98) admits examples in this class. This answers part of [Wintner’s question, Problem 2 in Albouy, Cabral and Santos](https://arxiv.org/pdf/1305.3191#page=3). The general question remains open here.
 
+**What if we specify all four limiting velocities?** [One symmetry test](diagram/README.md) treats four distinct noncentral points and the triangle with one point shared. The [calculator](diagram/README.md#run-the-test) takes the masses and six squared relative speeds. It distinguishes impossibility from an inconclusive answer.
+
 ## When it applies
 
 Take any finite number of bodies greater than three, with positive masses and positive gravitational constant. Use the ordinary Newton equations in three dimensions on an open time interval that continues indefinitely into the future. Assume no collisions in that interval.
