@@ -13,8 +13,10 @@ Take gravity 1, masses 3, 4, 5, positions $`(1,3,0),(-2,-1,0),(1,-1,0)`$ and vel
 Number the turns in increasing elapsed time starting at $`i=0`$. For every $`0\le i<2158`$, set
 
 $$
-u_i=\frac{\pi}{3}-0.0941+i\pi,\qquad
-t_i=72+\frac{u_i+0.8060134}{7.305105}.
+\begin{aligned}
+u_i&=\frac{\pi}{3}-0.0941+i\pi,\\
+t_i&=72+\frac{u_i+0.8060134}{7.305105}.
+\end{aligned}
 $$
 
 The actual turn is less than 0.024 time units from $`t_i`$. Even indices are maxima and odd indices are minima. [Drive.spatial and Drive.rest](DriveResult.lean) give the two closed statements. [Report](Drive/Count.lean) and [Table](Drive/Table.lean) specify the counts, strict bounds, ordering and time accuracy.

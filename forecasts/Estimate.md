@@ -46,24 +46,31 @@ The coarse published endpoint alone loses too much information for the frequency
 The argument uses the [published tidal escape test](../docs/Escape.md) and its potential cancellation. We first give the general estimate for arbitrary positive masses. Write $`a=Gm_A`$, $`\Gamma=G(m_A+m_B+m_C)`$, $`\alpha=m_B/(m_B+m_C)`$ and $`\beta=1-\alpha`$. Put $`R=\lVert y\rVert`$, $`r=\lVert x\rVert`$ and $`E=\lVert\dot x\rVert^2/2-\mu/r`$. Choose a length $`L>0`$, a weight $`w\ge\max(\alpha,\beta)`$ and positive speed and spin reserves $`v,j`$. Set
 
 $$
- d=R-wL,\qquad W=2a\sqrt{\mu L/2},\qquad P(b)=\frac{b}{2vd(T)^2}.
+\begin{aligned}
+d&=R-wL,\\
+W&=2a\sqrt{\mu L/2},\\
+P(b)&=\frac{b}{2vd(T)^2}.
+\end{aligned}
 $$
 
 At an ordinary snapshot $`T`$ of a maximal motion, [check](../ThreeBody/SpatialTidalBounds.lean#L63) $`d>0`$, $`\dot R>0`$, $`\dot R^2\ge v^2+2\Gamma/d`$, $`E+P(W)<-\mu/L`$ and $`\lVert J\rVert\ge j+P(3aL^2/2)`$. Then the solution extends to all future times, $`d'\ge v`$, $`0<r<L`$, $`\lVert J\rVert\ge j`$ and $`E\le-\mu/L`$. In particular $`\int_T^t b\,d(u)^{-3}\,du\le P(b)`$ for $`b\ge0`$. The launch test has no uniform eccentricity cutoff.
 
 ### 1. Enclose the frequency
 
-Use the corrected energy
+Write $`r_+=\lVert y+\beta x\rVert`$ and $`r_-=\lVert y-\alpha x\rVert`$ for the two outer distances. Use the corrected energy
 
 $$
- H=E-a\left(\frac{1/\lVert y+\beta x\rVert-1/R}{\beta}
-       +\frac{1/\lVert y-\alpha x\rVert-1/R}{\alpha}\right).
+\begin{aligned}
+D_+&=\frac{1/r_+-1/R}{\beta},\\
+D_-&=\frac{1/r_--1/R}{\alpha},\\
+H&=E-a(D_++D_-).
+\end{aligned}
 $$
 
-Choose $`U\ge\max(v,\lVert\dot y(T)\rVert+\Gamma/(v d(T)))`$ and $`B\ge UaL^2/v`$. Taylor expansion along the two mass offsets cancels the linear terms. The absolute correction is at most $`a L^2/d^3`$ and the norm of the derivative of the bracket with respect to $`y`$ is at most $`3L^2/d^4`$. The terms in $`\dot x`$ cancel from $`\dot H`$ by the relative equation. The exterior speed is at most $`U`$ by integrating its acceleration bound $`\Gamma/d^2`$. Consequently $`|\dot H|\le 3vB/d^4`$. Integrate using $`d'\ge v`$, and use the remaining $`B/d(t)^3`$ to return to the uncorrected energy. This gives the [cubic energy bound](Ephem/Energy.lean)
+Choose $`U\ge\max(v,\lVert\dot y(T)\rVert+\Gamma/(v d(T)))`$ and $`B\ge UaL^2/v`$. Taylor expansion along the two mass offsets cancels the linear terms. The absolute correction is at most $`a L^2/d^3`$ and the norm of the derivative of $`D_++D_-`$ with respect to $`y`$ is at most $`3L^2/d^4`$. The terms in $`\dot x`$ cancel from $`\dot H`$ by the relative equation. The exterior speed is at most $`U`$ by integrating its acceleration bound $`\Gamma/d^2`$. Consequently $`|\dot H|\le 3vB/d^4`$. Integrate using $`d'\ge v`$, and use the remaining $`B/d(t)^3`$ to return to the uncorrected energy. This gives the [cubic energy bound](Ephem/Energy.lean)
 
 $$
- |E(t)-H(T)|\le B/d(T)^3.
+|E(t)-H(T)|\le B/d(T)^3.
 $$
 
 Put $`\lambda=\sqrt{-2E}`$. Select $`l,h,A,n,\gamma`$ so that the resulting interval for $`\lambda^2`$ is contained in $`[l,h]`$, $`h\le A^2`$, $`A\ge0`$ and $`|\lambda^3/\mu-n|\le\gamma`$ on this interval. The proof checks this by [polynomial inequalities](Ephem/Rates.lean).
@@ -73,23 +80,28 @@ Put $`\lambda=\sqrt{-2E}`$. Select $`l,h,A,n,\gamma`$ so that the resulting inte
 Define $`S=\lambda\, x\cdot\dot x/\mu`$, $`C=1-\lambda^2r/\mu`$. Then $`S^2+C^2=1-\lambda^2\lVert J\rVert^2/\mu^2<1`$. Set $`(p,q)=(S(T),C(T))`$. With $`u(T)=0`$ and $`\dot u=\lambda/r`$ the unforced rotation is
 
 $$
- s(u)=p\cos u+q\sin u,\quad c(u)=q\cos u-p\sin u.
+\begin{aligned}
+s(u)&=p\cos u+q\sin u,\\
+c(u)&=q\cos u-p\sin u.
+\end{aligned}
 $$
 
 The perturbed equations have $`\dot S=\dot u C+f_S,\ \dot C=-\dot u S+f_C`$. Specifically $`f_S=-S\dot E/\lambda^2+(\lambda/\mu)x\cdot F`$ and $`f_C=2r\dot E/\mu`$, where $`F=\ddot x+\mu x/r^3`$. Use $`\lVert F\rVert\le 2ar/d^3`$, $`|\dot E|\le W/d^3`$, $`|S|\le1`$ and $`\lambda^2\ge2\mu/L`$. The [two errors](Ephem/Drift.lean) are bounded in absolute value by $`b_S/d^3`$ and $`b_C/d^3`$ for
 
 $$
- b_S=\frac{WL}{2\mu}+\frac{2aAL^2}{\mu},
- \qquad b_C=\frac{2LW}{\mu}.
+\begin{aligned}
+b_S&=\frac{WL}{2\mu}+\frac{2aAL^2}{\mu},\\
+b_C&=\frac{2LW}{\mu}.
+\end{aligned}
 $$
 
-Rotate back through the integrated angle. The [forward comparison](Ephem/Transport.lean) gives $`|S(t)-s(u(t))|,|C(t)-c(u(t))|\le P(b_S+b_C)`$. Also $`(u-S)'=\lambda^3/\mu-f_S`$. With $`M(u)=u-s(u)+p`$ and $`D(u)=1-c(u)`$, this proves that **one common angle** satisfies
+Rotate back through the integrated angle. The [forward comparison](Ephem/Transport.lean) bounds both $`|S(t)-s(u(t))|`$ and $`|C(t)-c(u(t))|`$ by $`P(b_S+b_C)`$. Also $`(u-S)'=\lambda^3/\mu-f_S`$. Put $`M(u)=u-s(u)+p`$ and $`D(u)=1-c(u)`$. Define the deviations $`m=M(u)-n(t-T)`$ and $`d_r=\lambda^2 r(t)/\mu-D(u)`$. For **one common angle** $`u`$ the bounds are
 
 $$
- \begin{aligned}
- |M(u)-n(t-T)| &\le \gamma(t-T)+P(2b_S+b_C),\\
- |\lambda^2 r(t)/\mu-D(u)| &\le P(b_S+b_C).
- \end{aligned}
+\begin{aligned}
+|m|&\le \gamma(t-T)+P(2b_S+b_C),\\
+|d_r|&\le P(b_S+b_C).
+\end{aligned}
 $$
 
 [Settings.observe](Ephem/Estimate.lean) is the resulting theorem. The error allowance for the mean grows linearly from any fixed restart. This gives useful tests over a finite range of dates.
@@ -99,28 +111,27 @@ $$
 We have $`M'=D>0`$. Bracket the possible mean between the values at two trial angles and bound $`D`$ between those angles. Alternatively use any trial angle and its residual. Since $`D'=s`$ and $`s^2\le2D`$,
 
 $$
- |(D^{3/2})'|\le (3/\sqrt 2) D.
+|(D^{3/2})'|\le (3/\sqrt 2) D.
 $$
 
 Integrating and using $`|a-b|^{3/2}\le|a^{3/2}-b^{3/2}|`$ for nonnegative $`a,b`$ gives the [uniform estimate](Ephem/Holder.lean)
 
 $$
- |D(u)-D(z)|^3\le \tfrac92|M(u)-M(z)|^2.
+|D(u)-D(z)|^3\le \tfrac92|M(u)-M(z)|^2.
 $$
 
 This bound remains finite as the eccentricity approaches one. A [local bracket](Ephem/Local.lean) is tighter near a turning point.
 
 ### 4. Substitute the certified data
 
-With $`T=72`$, $`(L,w,v,j)=(9/8,5/9,43/20,1/4)`$, the [observed snapshot](Ephem/Sample.lean) gives $`d>32.6`$, $`E\approx-8.144870`$, $`H\approx-8.144842`$. We can take $`U=2.5`$, $`B=4.416`$. For $`72\le t\le1001`$ a common [calibration](Ephem/Instrument.lean) is
+With $`T=72`$, $`(L,w,v,j)=(9/8,5/9,43/20,1/4)`$, the [observed snapshot](Ephem/Sample.lean) gives $`d>32.6`$, $`E\approx-8.144870`$, $`H\approx-8.144842`$. We can take $`U=2.5`$, $`B=4.416`$. For $`72\le t\le1001`$ the [calibration](Ephem/Instrument.lean) uses $`n=7.305105`$, $`\gamma=0.000174`$ and gives
 
 $$
-\begin{aligned}
- 16.289425 &\le \lambda^2\le16.289941,\\
- n&=7.305105,\quad\gamma=0.000174,\\
- |M(u)-n(t-72)|&\le0.165,\\
- |\lambda^2r/9-D(u)|&\le0.0017.
-\end{aligned}
+\begin{gathered}
+16.289425 \le \lambda^2\le16.289941,\\
+|m|\le0.165,\\
+|d_r|\le0.0017.
+\end{gathered}
 $$
 
 At 1,000, subtract $`2\pi\cdot1079`$ and use [the bracket](Ephem/Middle.lean) $`[-0.43,-0.16]`$. The other two [tests](Ephem/Forecast.lean) center the bracket near the opposite stationary values of $`D`$. Choosing the integer 1,079 merely reduces the angle. The date proof does not use a count of turns. [Counting every turn](Burrau.md) requires an additional crossing argument.

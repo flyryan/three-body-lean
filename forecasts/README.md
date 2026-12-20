@@ -6,12 +6,10 @@
 
 We obtain those bounds from one verified state at time 72. The proof skips over a thousand close passes without integrating the intervening motion step by step. It also counts every local minimum and maximum of the distance. The same method works for a second triangle with different masses and a different time range.
 
-| Initial masses and opposite side lengths | Elapsed time | Minima | Maxima | Error in each predicted time |
-|---|---:|---:|---:|---:|
-| [3, 4, 5](Burrau.md) | 72 to 1,000 | 1,079 | 1,079 | < 0.024 |
-| [36, 77, 85](Second.md) | 67 to 200 | 17 | 16 | < 1.21 |
+* **[3–4–5](Burrau.md), time 72 to 1,000.** The distance reaches 1,079 local minima and 1,079 local maxima. Each predicted time is accurate to within 0.024.
+* **[36–77–85](Second.md), time 67 to 200.** There are 17 local minima and 16 local maxima. Each predicted time is accurate to within 1.21.
 
-Each row applies separately **forward and backward from release**. Every stationary time in the window belongs to the list. A turn means an extremum of the separation on the full time axis. Cutting off the count at an endpoint creates no extra turn.
+Both counts apply separately **forward and backward from release**. Every stationary time in the window belongs to the list. A turn means an extremum of the separation on the full time axis. Cutting off the count at an endpoint creates no extra turn.
 
 ## What is known at the start
 
