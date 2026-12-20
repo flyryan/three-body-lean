@@ -22,6 +22,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   Suppose an equation holds at three equally spaced dates as you vary both the starting date and the spacing. For the orbits above, any such polynomial equation still holds when you choose the three states independently. Fix the middle date instead, and even one coordinate of the middle state gives an extra equation. [Which schedules work](albouy/problem3/dates/README.md)
 
+* **[Which equations hold when three bodies stay on a line?](albouy/problem3/line/paper/Collinear.pdf)** (23 pages)
+
+  Suppose the gaps change proportion. Every polynomial equation in positions and velocities that holds along a short arc holds for all states on that line with the same order, the same energy and velocities along the line. A fixed proportion gives a Kepler motion. Together these rules [classify the preserved algebraic families that stay collinear](albouy/problem3/line/README.md). The noncollinear case remains open.
+
 * **[Must a turning plane have a symmetry?](papers/reading/Wintner.pdf)** (21 pages)
 
   Four or more bodies escape with distinct, noncentral limiting velocities. If they stay in a plane that changes orientation, two masses must agree and one symmetry acts throughout the motion. Every list with a repeated mass allows examples. [Scope of the answer to Wintner’s question](albouy/Wintner/README.md)
@@ -781,7 +785,7 @@ cd three-body-lean
 
 The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
-**The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). All three proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+**The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
 
 **The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof. The [four-body result with a repeated limiting velocity](albouy/Wintner/paired/README.md#reproduction) has a separate check using the same environment. The [construction](albouy/Wintner/paired/arrival/README.md#reproduction) adds 33 modules to that build.
 

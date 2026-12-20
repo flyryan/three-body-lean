@@ -1,0 +1,60 @@
+{
+  "scope": "Polynomial identities and preserved algebraic families of ordinary collinear three-body motions",
+  "Lean": "4.36.0",
+  "Mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "prefix_inventory_sha256": "303d665769437066aec7b70ec6def606e2a1dd859b3d0141a83d65cb889d69bf",
+  "added_inventory_sha256": "d65f00dd0cc147c8da0db9d39f66cd999a495206c10801c0af37c6644b3e167f",
+  "modules": {
+    "prefix": 1840,
+    "additional": 398,
+    "mathematical": 2019,
+    "diagnostic": 219,
+    "total": 2238
+  },
+  "declarations": 21003,
+  "theorem_declarations": 16674,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reader_check": {
+    "build": "The 398 additional modules compiled in an empty output directory with a verified 1840-module source build of the pinned ordinary package.",
+    "axiom_audit": "pass",
+    "fresh_Lean_kernel_replay": "pass, VerifyLine imports all 2238 modules explicitly",
+    "source_hashes_before_and_after": "match"
+  },
+  "separate_AI_assisted_check": {
+    "build": "Separate build with 2232 identical sources retained from a previous verified build and six compiled directly.",
+    "axiom_audit": "pass",
+    "fresh_Lean_kernel_replay": "pass, LineCatalogAudit and dependencies",
+    "source_hashes_before_and_after": "match",
+    "fresh_seconds": 726.05,
+    "statement_and_paper_review": "pass",
+    "contribution": "Part of the second-moment proof and both examples originated with this reviewer. Each was rebuilt in the separate reader check."
+  },
+  "independent_human_peer_review": "pending",
+  "arithmetic_checks_outside_Lean": {
+    "lean/checks/apsis_blocks.py": "PASS 3672 finite union checks, 1273 members, 2399 rejections, 102 opposite pairs",
+    "lean/checks/apsis_ray.py": "PASS 82 directions, 490 retained, 3528 excluded, 656 incompatible speeds, 82 turning states, 4018 radius faults rejected",
+    "lean/checks/line_all.py": "PASS 1056 launches, 48 per permitted energy and case, including 432 departing lines",
+    "lean/checks/line_balance.py": "PASS 1296 exact force, slope and coefficient checks. 180 of 216 integer mass triples have a prime certificate below 300. 36 symmetric controls rejected.",
+    "lean/checks/line_catalog.py": "PASS two verified Lean source digests, zero-speed shape acceleration 37/9, 500 equal-energy states in opposite pairs",
+    "lean/checks/line_complete.py": "PASS 75 line inclusions, 825 chamber or energy rejections, 25 circular orientations and reversals, 50 transverse countertests",
+    "lean/checks/line_complex.py": "PASS 216 factorizations, 864 reductions, 9 positive conflicts and 3 harmonic limits",
+    "lean/checks/line_fiber.py": "PASS 1830 rotating chord pairs, 72 opposite bearings, 543 radial pairs, 279 false matches rejected",
+    "lean/checks/line_kepler.py": "PASS 432 direct Kepler reductions in 3 sign chambers, 288 wrong Lenz signs rejected",
+    "lean/checks/line_physical.py": "PASS 288 centered lines, 576 orders, 1152 wrong orders and 288 noncollinear controls",
+    "lean/checks/line_table.py": "PASS 288 exact snapshots, 576 cleared equations, 576 shifted and 576 reversed terms rejected",
+    "lean/checks/line_wall.py": "PASS 864 eliminations, 360 chart identities and 114 symmetric conflicts.",
+    "lean/checks/ray_closed.py": "PASS 117 positive and 806 negative cases, 2808 false signed orders rejected, 144 nonhomogeneous direction matches",
+    "lean/checks/ray_forms.py": "PASS 1188 states over all orders, 510 accepted, 384 ordered only, 114 Euler only, 12 both, 678 rejected"
+  },
+  "paper": {
+    "file": "paper/Collinear.pdf",
+    "sha256": "1f60a08aecf5a07aa8e9078a863329020fa3d0dd0930386913c03a3ecd97a771",
+    "pages": 23,
+    "Tectonic": "0.17.0",
+    "repeat_builds_match": true
+  }
+}

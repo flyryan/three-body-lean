@@ -1,0 +1,961 @@
+\def\fulltitle{Polynomial identities of collinear three-body motions}
+\def\shorttitle{Collinear three-body motions}
+\input{style}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\sectionpage}[2]{\turn{#1}{#2}\label{sec:#1}}
+\newcommand{\linkpage}[2]{\go{#1}{#2\enspace\pageref*{sec:#1}}}
+\newcommand{\sources}[1]{\par\vfill{\color{ink}\small\raggedright #1\par}}
+\newcommand{\cir}[1]{\ensuremath{\mathcal{#1}}}
+\newcommand{\col}{\mathcal{L}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fr}[2]{\frac{#1}{#2}}
+\newcommand{\frn}[2]{\tfrac{#1}{#2}}
+\newcommand{\vc}[1]{\mathbf{#1}}
+\newcommand{\proofend}{\nobreak\hfill\(\square\)}
+\begin{document}
+\opening{Polynomial identities of\\collinear three-body motions}
+
+Release three equal masses from rest on a line. The first gap is one
+unit, the second two. Gravity pulls the outer bodies inwards.
+The first gap shrinks. What happens to the second?
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,59)
+\color{hair}\linethickness{.8pt}\put(9,26){\line(1,0){365}}
+\color{ink}\put(32,26){\circle*{9}}\put(138,26){\circle*{9}}\put(350,26){\circle*{9}}
+\put(85,3){\makebox(0,0){\sffamily\small 1 unit}}
+\put(244,3){\makebox(0,0){\sffamily\small 2 units}}
+\color{sea}\linethickness{1.2pt}
+\put(32,45){\vector(1,0){40}}\put(138,45){\vector(-1,0){27}}\put(350,45){\vector(-1,0){13}}
+\end{picture}
+\end{center}
+The arrows show the initial accelerations. The middle body accelerates
+to the left faster than the rightmost one. The second gap grows.
+The ratio of the two gaps changes immediately.
+
+\result{One arc tests a whole family}{Suppose a real polynomial in
+positions and velocities vanishes throughout any open stretch of this
+motion. Then it vanishes for every state on the same directed line
+with the same order and energy, allowing all compatible gaps and
+velocities along the line. This holds in every degree.}
+
+The conclusion holds for any positive masses and any energy whenever
+the three bodies stay collinear and the gap ratio changes. If the
+ratio stays fixed, a different rule applies. The motion reduces to a
+Kepler orbit, whose polynomial equations we describe explicitly.
+
+\topic{What this settles}
+Together the two rules classify the preserved algebraic families
+that stay collinear. This answers a restricted case of a question
+by Albouy, Cabral and Santos \lit{1}. The classification for motions
+that form noncollinear triangles remains open.
+
+\sources{\linkpage{statements}{Statements}\qquad
+\linkpage{example}{Two examples}\qquad
+\linkpage{identities}{Proof}\qquad
+\linkpage{formal}{Lean guide}}
+
+\sectionpage{statements}{1\quad One motion and its polynomial equations}
+
+Fix $G>0$ and three masses $m_i>0$. A state consists of distinct
+positions $q_i\in\R^3$ and velocities $v_i\in\R^3$ with
+$\sum m_iq_i=\sum m_iv_i=0$. An ordinary arc is a solution on a
+nonempty open interval of
+\[
+ \dot q_i=v_i,\qquad
+ \dot v_i=G\sum_{j\ne i}m_j\,\frac{q_j-q_i}{|q_j-q_i|^3}.
+\]
+Write $h$ for energy and $\ell$ for the full angular momentum vector,
+\[
+ h=\underbrace{\tfrac12\sum_i m_i|v_i|^2}_{K}
+  -\underbrace{G\sum_{i<j}\frac{m_i m_j}{|q_j-q_i|}}_{U},
+ \qquad \ell=\sum_i m_iq_i\times v_i .
+\]
+Thus $U$ denotes the positive force function. Write $I(D)$ for the real
+polynomials in the Cartesian state coordinates that vanish on a set $D$.
+Using the two relative positions and velocities is equivalent, by
+centering. The polynomials have no explicit time variable.
+
+\lead{Theorem 1.} Let $\Gamma$ be an ordinary arc on which the positions
+are always collinear. Precisely one of the following holds.
+
+\lead{Changing shape.} The line is fixed and $\ell=0$. Choose an
+orientation, and read the labels in order on it. Let $C$ consist of
+all states on that line in that order, with velocities along the line
+and energy $h$. Then $I(\Gamma)=I(C)$.
+
+\lead{Fixed shape.} Write $X=q_2-q_1$ and $Y=q_3-q_2$. There is a
+constant $\lambda$ with $Y=\lambda X$, and this is an Euler central
+shape. Let $E$ consist of the states with that shape and
+$\dot Y=\lambda\dot X$, at the same $h,\ell$ and with the same
+scaled eccentricity vector as on the arc, defined on
+\linkpage{kepler}{p.}. Then $I(\Gamma)=I(E)$.
+
+The equalities concern exact equations. They give no approximation
+claim about how close the motion gets to the other states. All
+statements stop at collisions.
+
+\sectionpage{families}{2\quad The list at each energy and angular momentum}
+
+A set is \emph{preserved} if every ordinary arc meeting it stays in
+it throughout its interval. At fixed $h,\ell$, call a subset of
+that level \emph{relatively algebraic} if polynomial equations in the
+state coordinates cut it out among the physical states on the level.
+Adding the equations for $\ell$ already gives the same description
+relative to the energy level. We always require positive distances.
+
+\lead{Theorem 2.} At any fixed $h,\ell$, the relatively algebraic
+preserved sets consisting of collinear states are exactly the finite
+unions of the following pieces. The empty union is allowed.
+
+\topic{Nonzero angular momentum}
+Choose a signed Euler ratio $\lambda$. Include every state at that
+level with $Y=\lambda X$, $\dot Y=\lambda\dot X$, or impose in
+addition a single prescribed value of the scaled eccentricity vector.
+Thus the permitted periapsis directions on a noncircular shape form
+a finite set or the entire circle.
+
+\topic{Zero angular momentum}
+First choose a set of unit vectors $N=X/|X|$ by finitely many
+polynomial equations in their three components. The two orientations
+of a line count separately. For each such $N$, include either
+\begin{itemize}
+\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
+\item every radius and signed speed on one prescribed radial Euler
+shape at that energy, or
+\item every spacing and all longitudinal velocities at that energy
+in one prescribed order, read in the direction $N$.
+\end{itemize}
+Each piece uses one common choice of type and shape or order across
+its directions. The second type can contain states of the first type.
+
+\lead{Varying levels.} For a globally polynomial set of physical states,
+collinearity and preservation are equivalent to this list describing
+each of its intersections with a joint level. The same holds assuming
+relative algebraicity separately on the levels. A free choice of
+lists across levels need not define one globally polynomial set.
+
+\sectionpage{example}{3\quad Two launches that test the statement}
+
+Set the gravitational constant and all three masses to one. Use
+coordinates on a fixed axis.
+
+\topic{A changing shape with zero initial speed}
+The positions in the first example are $0,1,3$ before centering.
+Subtracting their mean $4/3$ gives $(-4/3,-1/3,5/3)$. All velocities
+vanish and the energy is $-(1+1/2+1/3)=-11/6$. The accelerations are
+\[
+ 1+\tfrac19=\tfrac{10}9,\qquad
+ -1+\tfrac14=-\tfrac34,\qquad
+ -\tfrac19-\tfrac14=-\tfrac{13}{36}.
+\]
+Let $x$ and $y$ be the consecutive gaps, initially 1 and 2.
+Then $\ddot x=-67/36$ and $\ddot y=7/18$. Although the first
+derivative of $s=y/x$ vanishes at release, the second is
+\[
+ \ddot s=\ddot y-2\ddot x=37/9 .
+\]
+The first branch of Theorem 1 applies even at a release from rest.
+It would give a wrong answer to infer constancy of shape from one
+instant of stationary shape.
+
+\topic{A branch that polynomials cannot select}
+Start instead with positions $(-1,0,1)$ and velocities $(-2,0,2)$.
+The middle body stays at the center. The positive gap $R$ satisfies
+\[
+ \ddot R=-5/(4R^2),\qquad \dot R^2-5/(2R)=3/2 .
+\]
+The speed cannot vanish. The strictly outward part of this radial
+family is preserved. Yet every polynomial vanishing on it must also
+vanish at the inward state with the same positions and the opposite
+velocities. Substitute $R=(5/2)/(\dot R^2-3/2)$ and clear denominators.
+A polynomial in $\dot R$ vanishing on an interval vanishes identically.
+
+The outward part is therefore missing from Theorem 2 for a reason.
+It takes an inequality to select this part. Both examples have
+separate Lean checks on \linkpage{formal}{p.}.
+
+\sectionpage{kinematics}{4\quad When can the bodies stay aligned?}
+
+Here is a test at a single time. Use $X,Y$ from Section 1 and
+let $V=\dot X,\ W=\dot Y$. The forces give $\ddot X,\ddot Y$.
+For collinear positions put $\lambda=(X\cdot Y)/|X|^2$. The
+excluded collisions give $\lambda\ne0,-1$.
+
+\result{Launch test}{If $Y=\lambda X$, $W=\lambda V$ and
+$\ddot Y=\lambda\ddot X$, the shape stays fixed. Otherwise the motion
+stays collinear exactly when $Y,V,W$ are parallel to $X$, allowing
+zero velocities. In that event the line is fixed and the shape changes.}
+
+\lead{Proof.} On a collinear arc write $Y=\lambda(t)X$ and
+differentiate twice. All accelerations lie along the line, so
+\[
+ 2\dot\lambda\, X\times\dot X=0.
+\]
+The vector $X\times\dot X$ is constant there. If nonzero,
+$\lambda$ is constant. Otherwise $X/|X|$ is constant and both
+relative velocities are longitudinal. Conversely, the equations
+preserve a common line for longitudinal initial data. One can apply
+uniqueness after a half-turn about that line. This is the classical
+fixed-line or central-shape alternative \lit{1} and \lit{2}.
+
+To check the fixed-shape condition directly, set $R=|X|$,
+$\chi(w)=w/|w|^3$. At $Y=\lambda X$ the relative accelerations are
+$GfX/R^3$ and $GgX/R^3$ with
+\[
+\begin{aligned}
+ f&=-(m_1+m_2)+m_3\{\chi(\lambda)-\chi(1+\lambda)\},\\
+ g&=m_1\{1-\chi(1+\lambda)\}-(m_2+m_3)\chi(\lambda).
+\end{aligned}
+\]
+Thus $g=\lambda f$ is the Euler equation in this order. If all three
+equalities of the test hold, solve $\ddot X=GfX/R^3$, set
+$Y=\lambda X$ and recover the centered positions. This solves
+Newton's equations. Uniqueness propagates the shape throughout the
+ordinary interval. The converse follows by differentiation.\proofend
+
+\sectionpage{kepler}{5\quad The equations of a fixed-shape orbit}
+
+Write $k=-Gf$ and
+\[
+ D_\lambda=\frac{m_1m_2+m_2m_3\lambda^2+m_1m_3(1+\lambda)^2}
+ {m_1+m_2+m_3}.
+\]
+On the Euler shape the centered second moment is $D_\lambda R^2$
+and $2K=D_\lambda|V|^2$. Pairing the force with position gives
+$\sum_i m_iq_i\cdot\dot v_i=-U=-D_\lambda k/R$, hence $k>0$.
+Write
+\[
+ N=X/R,\qquad H=X\times V=\ell/D_\lambda,\qquad
+ e=|V|^2-2k/R=2h/D_\lambda .
+\]
+The scaled eccentricity vector $A=V\times H-kN$ is constant.
+Indeed $\dot H=0$ and $\dot V\times H=k\dot N$. Direct expansion gives
+$A\cdot H=0$ and $|A|^2=k^2+e|H|^2$.
+
+\lead{Rotation.} For $H\ne0$, let $N$ run over the unit circle
+perpendicular to $H$ with $k+A\cdot N>0$. Then
+\[
+ R=\frac{|H|^2}{k+A\cdot N},\qquad
+ V=\frac{H\times(A+kN)}{|H|^2}.
+\]
+These formulas recover all physical states at the prescribed
+readings. They follow by dotting $A$ with $N$ and crossing with
+$H$. Conversely they give $X\times V=H$ and the prescribed $A,e$.
+As $|\dot N|=|H|/R^2$, the arc sees an open interval of directions.
+After denominator clearing, a polynomial identity becomes a
+trigonometric polynomial vanishing on an interval. It vanishes on
+the whole circle, including any point missed by a rational chart.
+
+\lead{Radial motion.} For $H=0$ we have $A=-kN$, $V=uN$ and
+$R=2k/(u^2-e)$ with $u^2>e$. Since $\dot u=-k/R^2$ never vanishes,
+the same argument in one real variable gives both signs of $u$ and
+any permitted turn at $u=0$. This proves the fixed-shape part of
+Theorem 1.\proofend
+
+\sectionpage{union}{6\quad From individual motions to families}
+
+Assume Theorem 1 for the moment. Take a relatively algebraic,
+preserved set $S$ of collinear states on one joint level. Ordinary
+local existence gives an arc through every member. Every defining
+polynomial of $S$ vanishes on that arc, and hence on its entire
+comparison set $C$ or $E$. Thus $S$ contains every such comparison
+set it meets through the corresponding kind of launch.
+
+\lead{Rotation.} There are finitely many Euler shapes. Indeed, in
+each ordering there is one positive root of the balance equation
+on \linkpage{positive}{p.}. At a given shape, $H$ and $e$ are
+fixed and the possible $A$ lie on the circle
+\[
+ A\cdot H=0,\qquad |A|^2=k^2+e|H|^2 .
+\]
+If the last expression is negative there are no states. If zero,
+there is at most one piece. Otherwise choose $N=A/|A|$ in the formulas
+of Section 5, which always gives $R>0$. The state so obtained is
+polynomial in $A$, since $|A|$ and $R$ here are constant. Membership
+of that state detects the entire piece. Thus the permitted $A$ form
+a polynomial zero set on a circle, finite or the whole circle.
+
+\lead{Zero angular momentum.} Choose one order and take the directions
+$N$ for which $S$ contains the entire longitudinal set in that order.
+For each compatible choice of scalar gaps and rates, the Cartesian
+coordinates of the corresponding state are linear in $N$ after
+centering. Substitute in every defining polynomial of $S$ and require
+vanishing for all those scalar choices. This imposes polynomial
+equations on $N$ alone. By the Hilbert basis theorem a finite list
+suffices. Apply the same argument separately to each radial Euler
+shape. The resulting pieces cover $S$ by Theorem 1, and each is
+contained in $S$ by construction.
+
+This proves necessity in Theorem 2. The argument treats arbitrary
+unions of real components, including components that intersect.
+It needs no assumption that the observed positions fill an open set.
+
+\sectionpage{orders}{7\quad Can equations really select an order?}
+
+A sign restriction need not be algebraic. Here the energy equation
+makes it possible to read signs from polynomial equalities among
+physical states. This is the part of the converse where positivity
+of the masses matters.
+
+Assume $X\times Y=0$, write $\lambda=X\cdot Y/|X|^2$, and fix
+proposed signs $\sigma,\tau\in\{-1,1\}$ for $\lambda,1+\lambda$.
+Set
+\[
+ D=m_1m_2+\sigma m_2m_3/\lambda+\tau m_1m_3/(1+\lambda).
+\]
+Then the proposed order is correct if and only if
+\[
+   |X|^2(K-h)^2=G^2D^2 .
+\]
+For the true signs, all three terms of $D$ are positive and
+$|X|(K-h)=GD$. Any wrong choice strictly decreases the absolute
+value of the sum, because the first term stays positive and at
+least one other term changes sign. The denominators cannot vanish
+at a collision-free collinear state.
+
+\lead{Directions.} On passing the order test we can use
+$N=X(K-h)/(GD)$. Substitute this rational expression in any
+polynomial direction test, then clear denominators. Requiring the
+velocities to be longitudinal uses $X\times V=X\times W=0$.
+On a chosen Euler shape, the conditions $Y=\lambda X$ and
+$W=\lambda V$ are linear. Here the same formula for $N$ makes
+the vector equation $V\times H-kN=A$ algebraic as well.
+
+\lead{Conclusion of the converse.} Every listed piece is therefore
+relatively algebraic. A finite union has the same property by taking
+products of defining equations. Each piece persists by the launch
+test, conservation of the Kepler readings, and constancy of the
+directed order along a collision-free fixed line. So does its union.
+Energy and angular momentum are constant on any ordinary arc, which
+also proves the level-by-level assertion.\proofend
+
+\sectionpage{identities}{8\quad The changing-shape problem in two gaps}
+
+It remains to prove Theorem 1 when the shape changes. Read the bodies
+in their physical order along the fixed line. Write $a,b,c$ for
+their masses times $G$, from left to right. Let the successive
+positive gaps be $x,y$, with velocities $u,v$. Define
+\[
+ s=y/x,\quad J=xv-yu,\qquad
+ F=-(a+b)+c\big(s^{-2}-(1+s)^{-2}\big),
+\]
+\[
+ G_1=a-(b+c)s^{-2}-a(1+s)^{-2},\qquad P=G_1-sF .
+\]
+Subtracting the three Newton accelerations gives
+$x^2\dot u=F$ and $x^2\dot v=G_1$.
+Now $\dot s=J/x^2$ and $\dot J=P/x$.
+The shape changes, so there is a smaller open arc on which $J\ne0$.
+An identity on the given arc holds there too.
+
+\topic{Two separate obstacles}
+The Newton equations are real analytic away from collisions. Work in
+the field of complex meromorphic germs on the smaller arc, with
+$s$ as local coordinate. Two facts will suffice.
+
+\lead{Gap independence.} The positive gap $x$ is transcendental
+over $\C(s)$. Equivalently, the two gaps $x,y$ satisfy no nonzero
+polynomial equation. Sections 9--16 prove this by following what
+an algebraic relation would require near three formal binary
+directions.
+
+\lead{Velocity freedom.} With independent gaps, the energy equation
+leaves one velocity parameter. That parameter is transcendental
+over the gap field. Sections 17--20 use poles of the force to rule
+out any extra equation, regardless of degree.
+
+The role of complex algebra in this proof is to test an identity
+assumed on a real arc. No physical approach to a binary or triple
+collision enters either step. In particular, $s=-1$ lies outside
+the chamber $x,y>0$.
+
+\sectionpage{extension}{9\quad Suppose that the gaps satisfy an equation}
+
+Let a prime denote $D=\dd/\dd s=(x^2/J)\,\dd/\dd t$. Define
+\[
+ p=x'/x,\qquad A=Ju,\qquad B=J^2/x.
+\]
+Here $A$ is a scalar. Section 5's vector will no longer be used.
+From $\dot J=P/x$ and the gap equations we find
+\[
+ A=pB,\qquad A'=Pp+F,\qquad B'=2P-A.                       \tag{1}
+\]
+Consequently
+\[
+ B(p'-p^2)=F-Pp,\qquad
+ BB''-PB'-(2P'-F)B+2P^2=0 .                             \tag{2}
+\]
+
+Suppose $x$ is algebraic over $\C(s)$. Its derivative belongs to
+$\C(s,x)$ by implicit differentiation of its separable minimal
+polynomial. Thus $p$ belongs to the same field. The coefficient
+$p'-p^2$ cannot vanish identically. Otherwise $p=F/P$ by (2), so
+$(P/F)'=-1$. This would make $G_1/F=P/F+s$ constant. Its limits at
+zero and infinity are $-(b+c)/c$ and $-a/(a+b)$, respectively,
+one below $-1$ and the other above. Hence (1)--(2) put $A,B$ in
+$\C(s,x)$ as well.
+
+\topic{A single finite list}
+Use all conjugates of $x$ over $\C(s)$, carrying $p,A,B$ along
+by the same embeddings. Differentiation commutes with these embeddings
+by uniqueness of the extension of $D$. Denote the arithmetic mean
+over this list by $\av{\cdot}$. In particular
+\[
+ M=\av{B},\qquad V_B=\av{(B-M)^2}
+\]
+are rational functions of $s$. The square has no complex conjugation.
+We will compare this same pair of functions at $0,-1,\infty$ and
+at selected zeros of $P$. Using different lists at different points
+would not justify those comparisons.
+
+\sectionpage{places}{10\quad Local algebra at the three binary directions}
+
+Near a finite point $t_0$ put $z=s-t_0$, $H=zD$. The letter $H$
+now denotes a differential operator. All conjugates admit Laurent
+expansions in $z^{1/e}$ for a common positive integer $e$. To see
+this, take a punctured disk avoiding other zeros of the discriminant
+and poles of the coefficients. Finitely many turns return all roots
+to themselves. On that cover the usual bound for roots of a monic
+polynomial gives at most a pole at the puncture.
+
+Write $\ord$ for the resulting rational order in $z$.
+For a nonzero function $g$, $Hg/g$ has value $\ord(g)$ at zero.
+Also $H$ sends a regular function to one with zero constant term.
+In particular $r=zp$ is regular and $r(0)=q=\ord(x)$ is rational.
+
+\lead{Away from the binary directions.} If $t_0\ne0,-1$, then
+$A'=Pp+F$ has at most a simple pole. A pole of $A$ would give
+a pole of order greater than one in $A'$. Thus $A$ is regular, and
+so is $B$ by (1).
+
+\lead{At $0$ and $-1$.} Put $d=b+c$ at zero and $d=a+c$ at $-1$.
+Define
+\[
+ L=zB,\qquad C=z^2P,\qquad f=z^3F,\qquad
+ Q=2HC-4C-f .
+\]
+Here $C(0)=-d$ and $f(0)=0$. Equations (1) and (2) give
+\[
+ HL=(1-r)L+2C,\qquad (r(r+1)-Hr)L=Cr-f.                \tag{3}
+\]
+If $L$ had a pole, the first equation would give $1-q<0$ and
+the second $q(q+1)=0$, a contradiction. Moreover $L(0)\ne0$
+by the first equation. Taking values in both gives just two pairs
+\[
+  (q,L(0))=(0,2d)\qquad\text{or}\qquad(-3,d/2).
+\]
+
+\sectionpage{coefficients}{11\quad Which leading terms can occur?}
+
+In (2) substitute $B=L/z$. Multiplying by $z^4$ gives
+\[
+ L(H-1)(H-2)L-C(H-1)L-QL+2C^2=0 .                      \tag{4}
+\]
+For reference, if $l_\nu,C_\nu,Q_\nu$ denote the coefficients at
+exponent $\nu$, each row of this equation is
+\[
+ \sum_{i+j=\nu}\big[
+ (j-1)(j-2)l_i l_j-(j-1)C_i l_j-Q_i l_j+2C_iC_j
+ \big]=0.                                               \tag{5}
+\]
+The indices are nonnegative multiples of $1/e$, with missing
+coefficients zero. For $\nu>0$ the multiplier of $l_\nu$ is
+\[
+ \begin{cases}
+ d(\nu-3)(\nu+2)/2 & \text{if }l_0=d/2,\\
+ d(\nu-1)(2\nu-3) & \text{if }l_0=2d .
+ \end{cases}
+\]
+This follows from $C_0=-d$, $Q_0=4d$.
+
+\lead{The smaller leading term.} With $l_0=d/2$ all exponents
+below three other than $0,1,2$ have zero coefficients by (5).
+Write $X=l_1,\ Y=l_2$. The rows at one and two fix them. At
+three the multiplier vanishes, so the remaining expression must be
+zero. Substitution gives
+\[
+\begin{array}{c|cc|c}
+ t_0&X&Y&\text{row at three}\\ \hline
+ 0&c&c^2/(2d)&-d(14a+5b+5c)\\
+ -1&-c&7b/2+c^2/(2d)&-(a-c)(5a-4b+5c)
+\end{array}
+\]
+Thus only the larger term can occur at zero. At $-1$ the smaller
+one requires $a=c$ or $4b=5(a+c)$.
+
+\lead{At infinity.} Reverse the physical order. The replacements
+are $(a,c,s,x,J,B)\mapsto(c,a,1/s,sx,-J,B/s)$. The zero calculation
+therefore applies to $B/s$ at $1/s=0$, giving leading coefficient
+$2(a+b)$ for $s^2$ in $B$.
+
+\sectionpage{mean}{12\quad The first moment restricts the masses}
+
+Let $w$ be the fraction of the list with the smaller leading term
+at $-1$ and write $D_*=(2-3w/2)(a+c)$. Section 10 leaves only
+two possible finite poles of the rational function $M$. Section 11
+bounds its polynomial part. Hence for constants $U_1,U_0$,
+\[
+ M=2(a+b)s^2+U_1s+U_0+\frac{2(b+c)}s+\frac{D_*}{1+s}.    \tag{6}
+\]
+At a larger leading term, (5) permits fractional powers. In particular
+\[
+ L=2d+Xz+Rz^{3/2}+Yz^2+O(z^{5/2}).
+\]
+Only half-integer exponents can occur, since $1,3/2$ are the only
+positive roots of the multiplier. Reading the row at two gives
+\[
+ Y=c(X-2c)/(b+c)\quad (t_0=0),\qquad
+ Y=-4b-c(X+2c)/(a+c)\quad (t_0=-1).
+\]
+Take means. For $t_0=0$ the constant and linear terms of $M$ after
+its pole are $U_0+D_*$ and $U_1-D_*$. At infinity apply the same
+calculation to $B/s$. At $-1$ the smaller branch changes the average
+of the second formula by $3w(5b+c^2/(a+c))/2$. This yields
+\[
+\begin{aligned}
+(b+c)(U_1-D_*)&=c(U_0+D_*-2c),\\
+(a+b)U_0&=a(U_1-2a),\\
+(a+c)\{U_1-4(a+b)&-2(b+c)+4b\}+c(2a-U_1+U_0)\\
+  &=3w\{5b(a+c)+c^2\}/2 .
+\end{aligned}                                           \tag{7}
+\]
+Multiply the three rows by $-2a,-2c,2b$ and add. With $T=a+b+c$,
+\[
+ \begin{aligned}
+ 4T\{ac-b(a+c)\}&=3wW_*,\\
+ W_*&=a^2b+2a^2c+5ab^2+abc+2ac^2+5b^2c+bc^2 .
+ \end{aligned}                                         \tag{8}
+\]
+In particular $w>0$ forces $b(a+c)<ac$.
+
+\sectionpage{positive}{13\quad The global and local tests at the same root}
+
+Differentiate (6) twice and use $B''=2P'-F-Pp$ from (1).
+Cancellation gives
+\[
+ P\av p=F+\frac{3w(a+c)}{(1+s)^3}.
+\]
+At any zero $t$ of $P$ away from the binary directions, take
+$z=s-t$ and $q_j=\ord(x_j)$ for the conjugate gaps. Since $zp_j$
+has value $q_j$ and $P/z$ has value $P'(t)$, we obtain
+\[
+ P'(t)\bar q=F(t)+\frac{3w(a+c)}{(1+t)^3},
+ \qquad \bar q=\av{q_j}\in\mathbb Q .                   \tag{9}
+\]
+
+\lead{The positive root.} Write $\Delta=s^{-2}-(1+s)^{-2}$.
+For $s>0$ the derivative
+\[
+ P'=a+b+c\Delta+2(b+c)/s^3+2(a+c)/(1+s)^3
+\]
+is positive. The endpoint limits of $P$ are $-\infty,+\infty$,
+so there is a unique positive root $t$. There $F<0$ since
+$(1+t)F=F+G_1<0$. Substituting $P(t)=0$ gives
+\[
+ P'(t)+3F(t)=2c\Delta(t)+2a\frac{1-(1+t)^{-2}}t+
+             \frac{2(a+c)}{(1+t)^3}>0 .
+\]
+
+\lead{Every order is below one.} For one branch put $\beta=B/z^2$,
+$r=zp$, $C=P/z$ and $H=zD$. Equation (1) gives
+\[
+ H\beta+(2+r)\beta=2C,\qquad
+ (r(r+1)-Hr)\beta=Cr-F.
+\]
+If $q_j\ge1$, the second relation makes $\beta$ regular. Taking
+values and eliminating $\beta(0)$ gives
+$P'(t)q_j^2+(2+q_j)F(t)=0$, impossible since $3q_j^2\ge2+q_j$.
+
+Thus the same list yields (9) and $\bar q<1$. Clearing the rational
+denominators of $w,\bar q$ gives the integer balance with a strict
+bound. The test concerns one list of conjugates. The physical arc
+need never pass through the Euler shape.
+
+\sectionpage{roots}{14\quad Why equal outer masses require another test}
+
+Equation (9) at the positive root rules out many masses immediately.
+For instance, its coefficient of $c\Delta(t)$ after collecting terms
+is $\bar q-1\ne0$. Therefore
+\[
+ c\Delta(t)\in
+ \operatorname{span}_{\mathbb Q}
+ \{a+b,(b+c)/t^3,(a+c)/(1+t)^3\}.
+\]
+This condition allows $a=c$ and $t=1$. We now eliminate all
+possibilities with $w>0$, including symmetric ones.
+
+\lead{Reduction to symmetry.} If $w>0$, then (8) implies
+$b<ac/(a+c)\le(a+c)/4$. The obstruction at $-1$ in Section 11
+therefore forces $a=c$, and $2b<a$. For these masses
+\[
+ s^2(1+s)^2P=(s-1)\{(a+b)(1+s)^4-bs(1+s)^2+as^2\}.
+\]
+Choose a root $R$ of $(a+b)R^2-bR+a=0$. Its discriminant is negative.
+Choose $\eta$ with $(1+\eta)^2=\eta R$. Then $\eta\ne0,-1$ and
+$P(\eta)=0$.
+
+\lead{A nonreal root.} Use (9) at $\eta$, with its own rational mean
+order $q$. The fraction $w$ is unchanged. Multiply
+$F(\eta)+6aw/(1+\eta)^3-qP'(\eta)$ by $(1+\eta)^3(a+b)$
+and reduce by the two quadratic equations. The result is
+\[
+\begin{aligned}
+0={}&6aw(a+b)-ab-2a^2-q(7ab+8a^2)\\
+  &+\{b(b+2a)+q(3b^2+6ab+2a^2)\}R .
+\end{aligned}
+\]
+The real coefficients of $1,R$ must both vanish. Eliminate $q$ and
+compare with (8) at $a=c$ to get, respectively,
+\[
+\begin{aligned}
+ 3w(3b^2+6ab+2a^2)&=(a-2b)(b+2a),\\
+ 3w(10b^2+3ab+4a^2)&=4(a-2b)(b+2a).
+\end{aligned}
+\]
+Four times the first minus the second requires
+$3w(2b^2+21ab+4a^2)=0$. Thus $w=0$.
+
+\sectionpage{second}{15\quad What the second moment detects}
+
+With $w=0$, (7)--(8) give
+\[
+ b(a+c)=ac,\qquad U_1=4(a+c),\qquad U_0=2(a+c).
+\]
+In particular three equal masses are already excluded. Every branch
+now has the same principal part as the mean at each finite pole.
+At infinity, reversal shows $B-M=O(s)$. Thus the rational function
+$V_B$ has no finite poles and satisfies
+\[
+ V_B=\av{(B-M)^2}=d_0+d_1s+d_2s^2 .
+\]
+No positivity is assumed for this algebraic second moment.
+
+\lead{Computing its linear terms.} In the notation of Section 12
+continue the larger expansion by writing
+\[
+ B=2d/z+X+Rz^{1/2}+Yz+T_1z^{3/2}+Zz^2+\cdots .
+\]
+The row at three of (5) gives
+\[
+\begin{array}{c|c|c}
+ t_0&Z-R^2/(24d)&\av{R^2}\\ \hline
+ 0&(10a+4b+4c)/3&16(b+c)T\\
+ -1&(4a^2-2ab+2bc-4c^2)/(3(a+c))&16(a-c)T
+\end{array}
+\]
+The last column follows by matching $\av Z$ with the coefficient
+of $z^2$ in (6). The linear term of $V_B$ in each chart is
+$2\av{(X-\av X)(Y-\av Y)}+\av{R^2}$. Insert the affine formulas
+for $Y$ on \linkpage{mean}{p.}, also applying the first to $B/s$
+in the reversed chart. These three equations result.
+\[
+\begin{aligned}
+ (b+c)d_1-2cd_0&=16(b+c)^2T,\\
+ (a+b)d_1-2ad_2&=16(a+b)^2T,\\
+ (a+c)(d_1-2d_2)+2c(d_0-d_1+d_2)&=16(a+c)(a-c)T .
+\end{aligned}                                           \tag{10}
+\]
+The first left side minus the second plus the third is zero.
+On the right the same combination is $32b(c-a)T$. Hence $a=c=2b$.
+
+\sectionpage{lastmass}{16\quad The last mass ratio}
+
+Divide $a,b,c,F,P,A,B$ by $a$ in (1). This preserves the equations
+and reduces the remaining case to $(1,1/2,1)$. Use the rescaled
+$M,V_B$ and their coefficients. Then
+\[
+ M=3s^2+8s+4+3/s+4/(1+s).
+\]
+We need one more coefficient of the same second moment. To make
+the elimination checkable, let $W$ denote the coefficient of $z^3$
+in $B$. In the regular expansion of Section 15, rows $5/2,3,4$
+of (5) give
+\[
+\begin{array}{c|cc}
+ & s=z & s=z-1\\ \hline
+ T_1 & R(X+2)/18 & R(X-2)/24\\
+ Z   & (R^2+192)/36 & R^2/48\\
+ W   & -(R^2X+R^2-10X+820)/270 & -(R^2X-R^2+1200)/480
+\end{array}
+\]
+The coefficient at $7/2$ of $L$ cannot enter row four because
+the coefficient at $1/2$ vanishes. From $M$ we read
+$(\av X,\av W)=(8,-4)$ at zero and $(-4,-3)$ at $-1$.
+Using $\av{R^2}=60,0$ in that order gives
+$\av{XR^2}=280,240$.
+
+The coefficient of $z^2$ in $V_B$ equals
+\[
+ \av{(Y-\av Y)^2}+2\av{(X-\av X)Z}+2\av{R T_1}.
+\]
+The last two terms sum to $\av{(3X-4)R^2}/18=100/3$
+at zero and $\av{XR^2}/8=30$ at $-1$. The corresponding first
+term is $4d_0/9$ and $(d_0-d_1+d_2)/4$. Thus
+\[
+ d_2=4d_0/9+100/3,\qquad d_2=(d_0-d_1+d_2)/4+30 .
+\]
+But (10) gives $d_1=4d_0/3+60=4d_2/3+60$. The first formula forces
+$(d_0,d_1,d_2)=(60,140,60)$ and the second requires $d_2=25$.
+This contradiction proves gap independence for every positive
+mass triple.\proofend
+
+\sectionpage{velocity}{17\quad Do the velocities satisfy an extra equation?}
+
+We now use gap independence. Make a real linear change of the two
+gaps to coordinates $\xi,\eta$ in which
+$K=(\dot\xi^2+\dot\eta^2)/2$. Such coordinates exist since the
+centered kinetic form is positive definite. The three positive
+separations are linear forms
+\[
+ l_i=a_i\xi+b_i\eta,\quad n_i=a_i+\ii b_i,\qquad
+ l_3=l_1+l_2 .
+\]
+Here $a_i,b_i$ are coefficients of forms, independent of the earlier
+mass notation. Put $\mu_i=Gm_jm_k$ for the pair defining $l_i$.
+The potential is $U=\sum_i\mu_i/l_i$. Newton's equations become
+$(\ddot\xi,\ddot\eta)=\nabla U$.
+
+Introduce new complex coordinates and rates
+\[
+ X=\xi+\ii\eta,\quad z=\xi-\ii\eta,\qquad
+ p=\dot X/2,\quad q=\dot z/2 .
+\]
+Here $X,z$ are independent over $\C$. Write $D=\partial_X$ and
+$Z=\partial_z$. Let
+\[
+ H=\frac{h+U}{2}=\frac h2+\sum_{i=1}^3\frac{r_i}{X-\alpha_i z},
+ \qquad \alpha_i=-\frac{n_i}{\bar n_i},\quad r_i=\frac{\mu_i}{\bar n_i}.
+\]
+Indeed $2l_i=\bar n_i X+n_i z$. The $\alpha_i$ are distinct
+and have modulus one, since the three forms are pairwise
+nonproportional. The equations are
+\[
+ pq=H,\qquad \dot p=2ZH,\qquad \dot q=2DH .
+\]
+
+In the field of germs, $H$ is nonzero as a rational function. Thus
+the rates are nonzero field elements, even on an arc containing a
+release from rest. Write $s=p/q$. Physical differentiation divided
+by $2q$ acts on $\C(z,X)$ as $Z+sD$ and sends $s$ to
+\[
+ s\left(\frac{ZH}{H}-s\frac{DH}{H}\right).
+\]
+
+\sectionpage{minimal}{18\quad A hypothetical polynomial and its coefficients}
+
+If $s$ were algebraic over $\C(z,X)$, let its monic minimal polynomial be
+\[
+ f(T)=\sum_{j=0}^N c_j T^{N-j},\qquad c_0=1,\quad N\ge1,\quad c_N\ne0 .
+\]
+Differentiate $f(s)=0$ using Section 17. In polynomial form, the
+new expression is
+\[
+ (Z+TD)f+T\left(\frac{ZH}{H}-T\frac{DH}{H}\right)\partial_T f .
+\]
+It vanishes at $s$, so it is divisible by $f$. Its degree is at most
+$N+1$. Comparing the constant and highest coefficients shows that
+the quotient is $Zc_N/c_N-NTDH/H$.
+
+\lead{The recurrence.} With $c_{N+1}=0$, compare coefficients
+of $T^{N-j}$ for $0\le j\le N$ to obtain
+\[
+ D c_{j+1}+(j+1)\frac{DH}{H}c_{j+1}
+ =\left(\frac{Zc_N}{c_N}-(N-j)\frac{ZH}{H}\right)c_j-Zc_j .       \tag{11}
+\]
+Define three rational functions
+\[
+ C=H\frac{Zc_N}{c_N},\qquad P=Hc_1,\qquad Q=H^2c_2 .
+\]
+In particular $Q=0$ is allowed for $N=1$. The rows $j=0,1$ are
+\[
+ DP=C-NZH,\qquad DQ=\{C-(N-2)ZH\}P-HZP .                \tag{12}
+\]
+The first equation implies
+\[
+ C=D\left(P-N\sum_i\frac{\alpha_i r_i}{X-\alpha_i z}\right).
+\]
+Thus $C$ is a rational derivative in $X$. So is the right side of
+the second equation in (12). Neither can have a nonzero residue
+at any finite pole. We will use that fact twice.
+
+\sectionpage{poles}{19\quad Controlling all poles of the quotient}
+
+Fix $i$ and use $u=X-\alpha_i z$ as the local parameter over $\C(z)$.
+Then $uH$ is a unit, $Du=1$ and $Zu=-\alpha_i$. The logarithmic
+derivative $Zg/g$ of a nonzero rational function has at most a
+simple pole here. Indeed, factor $g$ as a power of $u$ times a unit.
+
+\lead{At the three collision lines.} Start with $c_0=1$. When $c_j$
+is regular, the right side of (11) has at most a simple pole.
+If $c_{j+1}$ had pole order $k>0$, its leading coefficient on the
+left would be multiplied by $-k-j-1$ at order $-k-1$, which is
+impossible. Thus every coefficient is regular.
+
+Write $m\ge0$ for the order of $c_N$ there. Multiply (11) by $u$
+and take values at zero. With square brackets for that value,
+\[
+ (j+1)[c_{j+1}]=(m+N-j)\alpha_i[c_j]\qquad (0\le j<N).
+\]
+Every multiplier on the right is nonzero. Hence $[c_N]\ne0$ and
+$m=0$. Now $Zc_N/c_N$ is regular, so $C$ has at worst a simple
+pole. The rational derivative property removes it.
+
+\lead{At every other finite point.} Here $H$ is regular. The
+logarithmic derivative $Zc_N/c_N$ again has at most a simple pole,
+by factoring the numerator and denominator in $X$ over
+$\overline{\C(z)}$. Extend $Z$ to this algebraic coefficient field
+by implicit differentiation. Again a simple pole cannot occur in $C$.
+
+\lead{At infinity.} Therefore $C$ is a polynomial in $X$.
+The operator $Z$ differentiates coefficients, so $Zc_N/c_N$ is
+bounded at $X=\infty$. Its limit is $b'/b$, where $b=b(z)$ is the
+ratio of the leading coefficients of numerator and denominator of
+$c_N$. Since $H$ tends to $h/2$, we have
+\[
+ C=C(z)=(h/2)b'/b .
+\]
+In particular $C$ has at most a simple pole at $z=0$ and vanishes
+identically for $h=0$.
+
+\sectionpage{residues}{20\quad The residues cannot all vanish}
+
+From (12),
+\[
+ P=CX+B(z)+N\sum_i\frac{\alpha_i r_i}{X-\alpha_i z}.
+\]
+Take the residue in $X$ at the $i$th pole. With
+$d_{ij}=(\alpha_i-\alpha_j)z$, the double pole of $ZH$ contributes
+$\alpha_i r_i(C-N\sum_{j\ne i}\alpha_jr_j/d_{ij}^2)$ to the residue
+of $(ZH)P$. The simple pole of $P$ contributes the opposite sum,
+leaving $\alpha_i r_i C$. Similarly
+\[
+ \frac{\res_i(HZP)}{r_i}=\alpha_i z C'+B'
+   +N\sum_{j\ne i}\frac{(\alpha_j^2-\alpha_i^2)r_j}{d_{ij}^2}.
+\]
+The residue of $DQ$ is zero. Therefore
+\[
+ 0=(2C-zC')\alpha_i-B'+\frac{N}{z^2}T_i,\qquad
+ T_i=\sum_{j\ne i}r_j\frac{\alpha_i+\alpha_j}{\alpha_i-\alpha_j}.
+\]
+Subtract two rows, multiply by $z^2$ and take $z=0$. The pole bound
+on $C$ gives $T_1=T_2=T_3$. Antisymmetry gives $\sum_i r_iT_i=0$.
+But $r_i=\mu_i n_i/|n_i|^2$, $n_3=n_1+n_2$ and $n_1,n_2$ are
+independent over $\R$, so $\sum_i r_i\ne0$. All $T_i$ must vanish.
+
+This is impossible. Each fraction in $T_i$ is purely imaginary,
+and the other two $r_j$ are real-linearly independent. Both fractions
+would have to vanish, forcing both other $\alpha_j$ to equal
+$-\alpha_i$. We have proved that $s=p/q$ is transcendental.
+
+\lead{Returning to the arc.} Since $s=p^2/H$, the rate $p$ is
+transcendental over $\C(z,X)$. Reduce any proposed polynomial by
+$pq=H$ until no mixed monomials in $p,q$ remain. Substituting
+$q=H/p$ gives a Laurent polynomial in $p$. All coefficients must
+vanish identically. The reduced coefficients therefore vanish for
+all positive gaps, even when the rates are zero, since the reduction
+only introduced gap denominators. This proves Theorem 1.\proofend
+
+\sectionpage{formal}{21\quad How to check the statements in Lean}
+
+All names below have the prefix \lean{Three.} The shortest route to
+the physical conclusions starts with the definitions of a state,
+an ordinary motion and its set of polynomial equations. In particular,
+the interval is open and connected. A lineup at one instant does
+not impose collinearity on the rest of that interval.
+
+\lead{Theorem 1.} \lean{LineAll.decide\_line} gives existence through
+a valid state and the two launch tests. \lean{LineComplete.orbit}
+gives containment of the arc and equality of the polynomial equations
+with those of its comparison set. The clause using \lean{cartEquations}
+is the assertion for Cartesian states. Another clause includes
+auxiliary distance variables.
+
+\lead{Theorem 2.} \lean{LineCatalog.fixed} is the equivalence at a
+single level. Its definition \lean{LineCatalog.list} selects
+\lean{RayForms.classify} or \lean{ApsisBlocks.classify} according to
+whether the angular momentum vanishes. Use \lean{LineCatalog.classify}
+for the levelwise assertion and \lean{LineCatalog.cartesian} for a
+set already defined by Cartesian equations.
+
+\lead{Tests of the conclusions.} \lean{IndependentLinear.sample}
+and \lean{IndependentOutward.failure} give the two examples on
+\linkpage{example}{p.}. The second supplies an actual preserved set
+that fails the algebraic hypothesis. See \lean{LineCatalog.control}.
+
+\lead{Internal checks.} \lean{LinePhysical.joint} obtains the
+compatible tests of Section 13 under the hypothetical extra
+dependence, for a preserved family with prime ideal and zero spin.
+\lean{LineSheet.transcendental} rules out algebraic dependence of
+the first gap on shape. The second-moment contradiction is in
+\lean{LineTable.impossible}.
+
+\topic{Reproduction}
+Use the \href{https://github.com/flyryan/three-body-lean}{project
+repository}, directory \lean{albouy/problem3}. In a checkout with
+the pinned Lean toolchain, run
+\begin{quote}\small\ttfamily
+cd ordinary/lean\\
+lake exe cache get\\
+lake env bash ../../line/lean/verify.sh
+\end{quote}
+The script checks source inventories, compiles the proofs, audits
+axioms and runs a fresh kernel replay.
+
+\sectionpage{review}{22\quad Context, verification and sources}
+
+\topic{Which problem is addressed?}
+Albouy, Cabral and Santos \lit{1} ask whether the three-body problem
+with given masses admits other invariant algebraic subvarieties.
+Their list includes lower-dimensional problems, homographic motions
+and restrictions by conserved quantities. Our results concern real
+collision-free states in a centered frame. They describe precisely
+which polynomial restrictions persist within the collinear case,
+including restrictions on the orientation and on Kepler orbits.
+We make no assertion about components supported solely over complex
+states or about passage through a collision.
+
+The classical kinematic alternative is recalled in \lit{1} with a
+reference to Wintner \lit{2}. Shibayama \lit{3} studies symbolic
+dynamics and non-integrability under a condition on the masses.
+The question here is which polynomial equations can hold along one
+individual arc, including a possible exceptional arc.
+
+\topic{What the formal checks cover}
+Sections 8--20 use analytic germs and local powers to present the
+argument for one arc. The formal proof works with fields attached to
+prime ideals and with orders and residues in algebraic extensions.
+It obtains the local identities by exact algebra. The proof then
+passes to physical motions and to sets with several components.
+The Lean declarations on \linkpage{formal}{p.} state the mathematical
+conclusions. The typography, exposition and translation between the
+statements and this text require separate review.
+
+Ryan Duff directed the research. OpenAI Codex developed the arguments,
+wrote the Lean proofs and prepared this draft. A second AI-assisted
+research thread contributed to the second-moment argument and the two
+examples, checked statements and repeated proof checks independently.
+The separate arithmetic tests supply no hypotheses to Lean.
+This is a research draft for independent mathematical review.
+
+\topic{References}
+\refitem{1}{A. Albouy, H. E. Cabral and A. A. Santos.
+\href{https://doi.org/10.1007/s10569-012-9431-1}{Some problems on the classical
+$n$-body problem}. \emph{Celestial Mechanics and Dynamical Astronomy}
+\textbf{113} (2012), 369--375. See
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Problem 3, pp.~3--4 of the preprint}.}
+\refitem{2}{A. Wintner. \emph{The Analytical Foundations of Celestial
+Mechanics}. Princeton University Press, 1941, \S331.}
+\refitem{3}{M. Shibayama.
+\href{https://doi.org/10.3934/dcds.2011.30.299}{Non-integrability of the
+collinear three-body problem}. \emph{Discrete and Continuous Dynamical
+Systems} \textbf{30} (2011), 299--312.}
+\label{endpaper}\end{document}

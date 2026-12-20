@@ -12,6 +12,8 @@ The turning-plane proofs have separate builds. For [distinct limiting velocities
 
 The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
+For three bodies that stay on a line, see [the single-arc result](../albouy/problem3/line/lean/proof/LineCompleteFinal.lean#L21) and [the complete classification at fixed energy and angular momentum](../albouy/problem3/line/lean/proof/LineCatalogDescription.lean#L13). The [guide](../albouy/problem3/line/Verification.md) explains the conditions when those quantities vary.
+
 Start with the [two right triangles](#the-two-right-triangles), [escape](#escape-and-the-remaining-pair), [near misses](#near-misses-collision-velocities-and-probability), [measurements](#long-term-motion-and-what-we-can-observe), [one collision](#how-much-a-single-collision-reveals) or [direct collapse](#1-direct-collapse).
 
 ## The two right triangles
