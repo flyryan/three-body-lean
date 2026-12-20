@@ -28,7 +28,7 @@ $$
 
 The masses $`(63,148,107,126)`$ give a central diagram with no symmetry. The test is inconclusive here. [Change just the last mass](Survey/Examples.lean#L17) to any other positive rational value, however close, and the test excludes a turning plane. This is a change in what the test can decide.
 
-For a given motion, the [constant offsets](../shear/README.md#what-to-measure) carry more information. Any turning-plane solution in the asymmetric central example above would need a shear in a finite exceptional set.
+The [extended calculator](../steps/README.md#run-the-calculator) answers `no` even at the central value 126. Under equal spacing the two interior masses must match. For other central lines the [constant offsets](../shear/README.md#what-to-measure) can give further restrictions.
 
 ## What existence means
 

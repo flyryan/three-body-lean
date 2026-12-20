@@ -47,7 +47,7 @@ $$
 
 If none vanishes, [central inversion follows](Firth/Answer.lean#L58). Each coefficient is a [nonzero polynomial](Strait/Polynomial.lean#L70) in the shear. The first three are $`1`$, $`-3\beta`$ and $`6\beta^2-3/2`$. Thus shears $`0`$ and $`\pm 1/2`$ already show why some tests give no answer. A zero does not prove asymmetry.
 
-The [four-velocity calculator](../diagram/README.md) takes masses and relative speeds alone. It does not use offsets. Its inconclusive answer for an asymmetric central line is compatible with this test. Any motion on such a line satisfying the hypotheses would need an exceptional shear.
+For **four equally spaced velocities**, a [separate proof](../steps/README.md) covers every shear. In velocity order the masses must match at the two ends and at the two interior points. For other spacings the [four-velocity calculator](../steps/README.md#run-the-calculator) can still leave a central diagram undecided. The offset test above then restricts any asymmetric example to an exceptional shear.
 
 ## How the result was checked
 

@@ -38,6 +38,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   Suppose more than three bodies have distinct limiting velocities on a line and stay in a turning plane. Outside a finite list of [exceptional shears](albouy/Wintner/shear/README.md#the-finite-test), there must be four, five or seven bodies, with equal masses at opposite points. The paper constructs examples for every permitted mass pattern.
 
+* **[Four equally spaced escape velocities](albouy/Wintner/steps/EqualSteps.pdf)** (14 pages)
+
+  Read the four masses in order along the velocity line. A turning plane is possible exactly when the two ends match and the two interior masses match. The [calculator](albouy/Wintner/steps/README.md#run-the-calculator) covers central diagrams at this spacing, including a case the earlier test left open.
+
 * **[Can four prescribed velocities give a turning plane?](albouy/Wintner/diagram/VelocityDiagram.pdf)** (8 pages)
 
   Draw the four limiting velocities as points. Can you exchange labels, preserving every mass and distance, and move at least one label to a different point? For four distinct noncentral velocities or a triangle with one point shared, that symmetry and coplanarity are necessary and sufficient. [Try the exact test](albouy/Wintner/diagram/README.md#run-the-test) with four masses and six squared relative speeds.
@@ -808,6 +812,8 @@ The [verification script](verify.sh) builds the main library and replays its **4
 The [velocity diagram test](albouy/Wintner/diagram/README.md#run-the-test) builds its own 990-module dependency set, including the exact checks for rational inputs.
 
 The [collinear velocity proof](albouy/Wintner/shear/README.md#how-the-result-was-checked) includes the offset test and constructions for every real shear.
+
+The [equal-spacing check](albouy/Wintner/steps/README.md#how-the-result-was-checked) includes the full turning-plane criterion and tests the mass and velocity calculator in any label order.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 

@@ -18,6 +18,8 @@ For four prescribed limiting velocities the [existence criterion](../albouy/Wint
 
 For distinct velocities on a line, the [offset criterion](../albouy/Wintner/shear/Firth/Answer.lean#L58) forces central inversion outside a finite set of shears. The [classification for all shears](../albouy/Wintner/shear/Firth/Realize.lean#L95) lists exactly which masses admit examples for every shear.
 
+For four equally spaced velocities the [full symmetry theorem](../albouy/Wintner/steps/EqualStep/Reversal.lean#L47) and [converse](../albouy/Wintner/steps/EqualStep/Criterion.lean#L55) require no shear assumption. The [extended calculator](../albouy/Wintner/steps/StepTest/Verdict.lean#L20) rules out asymmetric central diagrams at this spacing.
+
 The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
 For three bodies that stay on a line, see [the single-arc result](../albouy/problem3/line/lean/proof/LineCompleteFinal.lean#L21) and [the complete classification at fixed energy and angular momentum](../albouy/problem3/line/lean/proof/LineCatalogDescription.lean#L13). The [guide](../albouy/problem3/line/Verification.md) explains the conditions when those quantities vary.
