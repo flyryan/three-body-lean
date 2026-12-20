@@ -18,6 +18,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   The same orbits still work if the equation can use the time of observation. The conclusion then holds for every allowed state and every real time, chosen independently. [Proof and scope](albouy/problem3/time/README.md)
 
+* **[Which polynomial equations can several observations of one orbit detect?](albouy/problem3/dates/SeveralDates.pdf)** (12 pages)
+
+  Suppose an equation holds at three equally spaced dates as you vary both the starting date and the spacing. For the orbits above, any such polynomial equation still holds when you choose the three states independently. Fix the middle date instead, and even one coordinate of the middle state gives an extra equation. [Which schedules work](albouy/problem3/dates/README.md)
+
 * **[Must a turning plane have a symmetry?](papers/reading/Wintner.pdf)** (21 pages)
 
   Four or more bodies escape with distinct, noncentral limiting velocities. If they stay in a plane that changes orientation, two masses must agree and one symmetry acts throughout the motion. Every list with a repeated mass allows examples. [Scope of the answer to Wintner’s question](albouy/Wintner/README.md)
@@ -770,7 +774,7 @@ cd three-body-lean
 
 The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
 
-**The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). The [observation-time proof](albouy/problem3/time/README.md#reproduction) reuses that build. Both have had separate AI-assisted checks and fresh Lean kernel replays.
+**The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). All three proofs have had separate AI-assisted checks and fresh Lean kernel replays.
 
 **The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof.
 

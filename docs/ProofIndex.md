@@ -8,7 +8,7 @@ The audit links give the source file and line number. If GitHub offers **View ra
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
-The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md) and the [proofs for equations involving time](../albouy/problem3/time/README.md#formal-statements).
+The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
 Start with the [two right triangles](#the-two-right-triangles), [escape](#escape-and-the-remaining-pair), [near misses](#near-misses-collision-velocities-and-probability), [measurements](#long-term-motion-and-what-we-can-observe), [one collision](#how-much-a-single-collision-reveals) or [direct collapse](#1-direct-collapse).
 

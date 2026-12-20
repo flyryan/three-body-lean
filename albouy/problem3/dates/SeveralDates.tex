@@ -1,0 +1,329 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{navy}{HTML}{123C56}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Several observations of one three-body motion}
+\fancyhead[R]{\small\color{navy}Research note}\fancyfoot[C]{\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\lv}{\mathcal S}
+\newcommand{\pp}[1]{\par\medskip\noindent{\bfseries\color{navy}#1}\enspace}
+\newcommand{\heading}[1]{\par\noindent{\Large\bfseries\color{navy}#1}\par\medskip}
+\newcommand{\hf}[1]{\texorpdfstring{#1}{}}
+\newcommand{\defn}[1]{\textit{#1}}
+\newcommand{\val}[1]{\lvert #1\rvert}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\xref}[1]{\textup{(#1)}}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.10}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\newcommand{\Dt}{\mathcal{D}}
+\hypersetup{pdftitle={Which polynomial equations can several observations of one orbit detect?},pdfsubject={Real Newtonian three-body motion on prescribed levels},pdfauthor={Ryan Duff, research direction. OpenAI Codex, argument and formalization.}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy}Which polynomial equations can several\\[3pt]observations of one orbit detect?}\\[8pt]
+{\large Three bodies at fixed energy and angular momentum}\\[9pt]
+{\small Ryan Duff, research direction \quad$\cdot$\quad OpenAI Codex, research and proof}\\[2pt]
+{\small 20 December 2026}
+\end{center}
+
+Take a short stretch of one three-body motion. Record the complete state at the three dates
+\[
+                         -2t,\qquad t,\qquad 3t .
+\]
+Suppose a polynomial in $t$ and the three records vanishes for every sufficiently small $t$. Is there a way to tell, from that equation, that the records came from the same orbit?
+
+\pp{Answer.}For suitable motions, no. The equation still holds if we replace the three records by \emph{any three independently chosen states} with the same masses, energy and angular momentum, and replace $t$ by any real number. The result works at every energy. In space it requires nonzero angular momentum. In a prescribed plane it works also at zero angular momentum.
+
+\pp{Why moving the origin matters.}Consider instead the dates
+\[
+                         s-t,\qquad s,\qquad s+t .
+\]
+At fixed $s$ the middle state stays put, so even one of its coordinates gives a restrictive equation. Let both $s$ and $t$ vary. The same answer holds again, even when the polynomial may use both $s$ and $t$. In fact it holds on \emph{every} arc that detects the single-state equations of its level. One such arc works for \emph{every} finite list of distinct real rates.
+
+\pp{An example.}Kinetic energy at one date need not agree with kinetic energy at another. Total energy always agrees. This equality is automatic once each of three independent states has the prescribed energy. For the motions in the theorem, \emph{every} polynomial identity across the dates is automatic in just this sense.
+
+\pp{Scope.}We use ordinary collision-free motion in the center-of-mass frame, with positive masses and positive gravity. We test exact polynomial identities over intervals. The result gives no statistical independence, prediction scheme, or guarantee from three isolated readings. Even an arbitrarily short open arc can pass the test.
+
+\newpage
+\heading{1\quad States, levels and the two tests}
+
+Let $G>0$ and $m_i>0$ for $i=1,2,3$. A state $X=(q,v)$ has positions and velocities in $\R^3$, with $q_i\ne q_j$ for $i\ne j$ and
+$\sum m_iq_i=\sum m_iv_i=0$. Write $r_{ij}=|q_i-q_j|$. On a nonempty open interval $I$ an ordinary motion satisfies
+\[
+ \dot q_i=v_i,\qquad
+ \dot v_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{r_{ij}^3}.
+\]
+Fix $h\in\R$ and $L\in\R^3$. The spatial level $\lv$ consists of all states with
+\[
+ \sum_i \tfrac12m_i|v_i|^2-G\sum_{i<j}\frac{m_im_j}{r_{ij}}=h,
+ \qquad \sum_i m_iq_i\times v_i=L.
+\]
+For a planar level also require all positions and velocities to lie in a prescribed plane through zero. Its nonzero normal $l$ must satisfy $l\times L=0$.
+
+State polynomials have arbitrary real coefficients. They can use all Cartesian coordinates, the three distances and their reciprocals. Centering makes relative and absolute Cartesian coordinates equivalent by a linear change of variables. An arc is \emph{determining} for $\lv$ if every state polynomial vanishing throughout the arc vanishes throughout $\lv$. By the single-state results \cite{ordinary}, Cartesian polynomials alone give the same test.
+
+Take $n\ge1$, real rates $b_1,\ldots,b_n$ and $X:I\to\lv$. Set
+\[
+ R(s,t)=\big(X(s+b_1t),\ldots,X(s+b_nt)\big).
+\]
+A pair $(s,t)$ is admissible if each listed date lies in $I$. When none of the dates equals $s$ we need not have $s\in I$.
+
+\pp{Fixed-origin test.}Fix $s\in I$. The arc passes this test if every polynomial $P(t,R(s,t))$ that vanishes for every admissible $t$ vanishes for every $t\in\R$ and every independent tuple in $\lv^n$.
+
+\pp{Moving-origin test.}The arc passes this test if every polynomial $P(s,t,R(s,t))$ that vanishes for every admissible pair vanishes for every $(s,t)\in\R^2$ and every independent tuple in $\lv^n$. In both tests the converse holds by substitution. Neither test limits the polynomial degree.
+
+\newpage
+\heading{2\quad The precise conclusions}
+
+\pp{Theorem A. Fixed origin.}There exists an ordinary motion passing the fixed-origin test at $s=0$, with a noncollinear configuration there, exactly under the following conditions.
+\begin{itemize}\setlength\itemsep{1pt}
+\item All rates are nonzero and pairwise distinct.
+\item For the spatial level $L\ne0$. For the prescribed plane $l\times L=0$.
+\end{itemize}
+One launch works simultaneously for any \emph{prescribed countable collection} of such lists, of arbitrary finite lengths. Every ordinary arc through that launch works, with the launch date as origin. Thus one can include every finite list of distinct nonzero rational rates.
+
+\pp{Theorem B. Moving origin.}An ordinary arc in $\lv$ passes the moving-origin test if and only if it is determining for $\lv$ and the rates are pairwise distinct. In particular, this same arc works simultaneously for all such lists, even lists chosen after the arc. For any prescribed countable collection of lists of distinct \emph{nonzero} rates, all but countably many dates in this arc also work as fixed origins. The exceptional dates can depend on the collection.
+
+\pp{Which launches?}In Theorem A a precise typicality statement holds. Write $x=q_2-q_1$, $y=q_3-q_2$ and $p=-m_1v_1$. Use the readings
+\[
+                 x,\qquad y,\qquad x\cdot p,\qquad y\cdot p .
+\]
+Use three components per vector in space, or two in an orthonormal frame in the plane. For a dense $G_\delta$ set of full Lebesgue measure in this eight- or six-dimensional reading space, \emph{all} states on the chosen level realizing the readings with
+\[
+                   x\times y\ne0,\qquad y\cdot(v_3-v_2)\ne0
+\]
+work. The set of readings admitting such a realization contains a nonempty open subset. We do not assert that every tuple is realizable.
+
+\pp{Immediate obstructions.}A repeated rate equates corresponding entries. A zero rate at a fixed origin fixes a coordinate. Both equations fail for independent states, as the open set of readings shows. Testing only one slot implies that the arc is determining. At $L=0$ a centered motion stays in a fixed plane. Its equation fails on the full spatial level~\cite{ordinary}.
+
+\newpage
+\heading{3\quad The algebra behind the proof}
+
+On $\lv$ let $A$ be the ring of state polynomials regarded as functions, identifying two if their values agree everywhere. We use three earlier results for these levels. In space assume $L\ne0$, and in a prescribed plane assume $l\times L=0$.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item $A$ is an integral domain. Given countably many nonzero elements of $A$, typical readings as on page~3 avoid all their zeros at every qualifying realization. Such a realization exists. See \cite{ordinary}.
+\item A determining arc exists. On every determining arc an identity can include the time coordinate. It then holds for every state of $\lv$ and every independent real time \cite{time}.
+\item The far-body coordinates of~\cite{time} give a determining open family of states. Page~6 explains why one can impose an arbitrarily short upper bound on the limiting binary period.
+\end{enumerate}
+
+The equations of motion give a derivation $D$ on $A$. The identities
+\[
+ \dot r_{ij}=\frac{(q_i-q_j)\cdot(v_i-v_j)}{r_{ij}},\qquad
+ \frac{\dd}{\dd t}(r_{ij}^{-1})=-\frac{\dot r_{ij}}{r_{ij}^2}
+\]
+show that differentiation preserves state polynomials. An equation on the whole level differentiates to zero there by local existence and conservation. All readings are real analytic on ordinary arcs. One can adjoin distances and their reciprocals and use an analytic polynomial differential system.
+
+Write $A_n$ for the analogous ring on $\lv^n$ and put
+\[
+                      \Dt=\sum_{i=1}^n b_iD_i .
+\]
+This is differentiation along $t\mapsto R(s,t)$. The ring $A_n$ is again a domain. For two nonzero polynomials on a product, fix a first state separately for each so that each resulting function on the remaining states is nonzero. By induction, choose the remaining states where both functions are nonzero. The two resulting first-state functions now have a common nonzero point.
+
+\pp{Strategy.}Induct on the length of the list in Theorem A. The empty list just tests a polynomial in $t$. For the next list we first show that a rational function of independent states with constant derivative under $\Dt$ must be constant. Pages~5--8 prove this step. Pages~9--10 turn it into actual launches, with the same origin in all slots.
+
+\newpage
+\heading{4\quad What a very short period rules out}
+
+\pp{A translation lemma.}Let $M$ be a finite-dimensional space of real analytic functions on a bounded open interval $J$. Suppose no quotient $f/g$ from $M$, with $g$ nonzero as a function, can agree with an affine function of nonzero slope. There is an $\epsilon>0$ depending only on $M,J$ with the following property. For $0<\delta<\epsilon$ suppose $B=f/g$, with $f,g\in M$ and $g$ not identically zero, satisfies
+\[
+             B(t+\delta)-B(u+\delta)=B(t)-B(u)                 \eqn{1}
+\]
+whenever all four arguments belong to $J$ and the denominators are nonzero. Then $f$ is a constant multiple of $g$.
+
+Indeed, fix an admissible $u$ with both denominators nonzero. This is possible for a sufficiently short shift because the zeros of $g$ are isolated. Put $\lambda=(B(u+\delta)-B(u))/\delta$. Now $B(t)-\lambda t$ repeats after $\delta$ where defined.
+
+To see the uniformity, take the finite-dimensional space $M+tM$. Choose finitely many points in $J$ where simultaneous evaluation is injective on this space. This follows by cutting down the kernel one point at a time. A nonzero evaluation minor stays nonzero under small displacements of the points. For every sufficiently small $\delta$ a single arithmetic progression of step $\delta$ hits all those neighborhoods. Use a finite segment inside $J$ and move it slightly to avoid \emph{every} intervening zero of $g$ at its nodes. The corrected quotient takes the same value $d$ at all nodes. Therefore
+\[
+                   f-(d+\lambda t)g=0
+\]
+on $J$, by injectivity. The hypothesis gives $\lambda=0$.
+
+\pp{The induction input.}Separate one rate $b\ne0$ and call its independent state $X$. Realize the other rates on an arc $Y(t)$ passing the shorter fixed-origin test with time, by induction. Restrict to a small interval $J$ around zero. A finite span of polynomial readings on $Y(t)$ satisfies the hypothesis above. Indeed $f=(d+\lambda t)g$ would hold at all independent states and all times by the shorter test. Varying $t$ at a state where $g\ne0$ forces $\lambda=0$. We will choose the period only after fixing this space.
+
+\newpage
+\heading{5\quad A short period at fixed total energy}
+
+For the state $X$ use Jacobi coordinates. Write $M_0=m_1+m_2$, $m=m_3$, $\mu=m_1m_2/M_0$, $\nu=M_0m/(M_0+m)$. Use the inner displacement $x=q_2-q_1$ and velocity $v=\dot x$. Let $Y_0$ point from the binary center to body 3. Put
+\[
+ e=\mu\left(\tfrac12|v|^2-GM_0/|x|\right),\quad
+ J_0=\mu x\times v,\quad C=L-J_0 .
+\]
+Take $e<\min(0,h)$ and $J_0,C$ nonzero. With an auxiliary vector $N$, set $n=C\times N\ne0$ and use a small positive parameter $r$. The formulas are
+\[
+ Y_0=n/r,\qquad \dot Y_0=a n+rW,\qquad W=\frac{C\times n}{\nu|n|^2}.
+\]
+These give exact angular momentum. For energy use the positive square root
+\[
+ a^2=\frac{2(h-e+rU)/\nu-r^2|W|^2}{|n|^2},\qquad
+ U=Gm\left(\frac{m_1}{|n+r m_2 x/M_0|}
+             +\frac{m_2}{|n-r m_1 x/M_0|}\right).
+\]
+In a prescribed plane choose $x,v,n$ in it. In both settings the square root is analytic at $r=0$. After multiplication by a power of $r$ every state polynomial is analytic there.
+
+\pp{The boundary field.}As shown directly in \cite{time}, with $z=(x,v,N)$ the Newtonian field in this chart is
+\[
+ \dot r=-r^2 a,\qquad
+ \dot z=K(z)+r^2 B(r,z),\qquad
+ K(z)=(v,-GM_0x/|x|^3,0),
+\]
+with $B$ analytic along the limiting ellipse. The Kepler period is $T=2\pi GM_0(-2e/\mu)^{-3/2}$. Taking $x$ short and $v$ of unit length perpendicular to it makes $T$ as short as desired. Avoid $C=0$ by the sign of $v$.
+
+\pp{Why this tests the level.}These choices admit open patches at fixed small $r>0$. In space one can prescribe $x,v$ and two components of $n$ independently, solving $C\cdot n=0$ with a nonzero remaining component of $C$. In the plane one has the six in-plane coordinates of $x,v,n$. By the dimension and primality results in \cite{ordinary,time}, vanishing on such a patch implies vanishing on the level.
+
+\newpage
+\heading{6\quad No rational function with genuine drift}
+
+We claim that if $F,G\in A_n$, $G\ne0$, and
+\[
+                G\,\Dt F-F\,\Dt G=dG^2,\qquad d\in\R,        \eqn{2}
+\]
+then $F$ is a constant multiple of $G$ and $d=0$. For a single state this follows by restricting to a determining arc with time. The quotient would be affine on a shorter open interval where $G\ne0$. The timed test applied after clearing $G$ forces zero slope and proportionality.
+
+For several states use $X,Y(t)$ from page~5 and put
+\[
+             f(X,t)=F(X,Y(t)),\qquad g(X,t)=G(X,Y(t)).
+\]
+Equation \xref{2} says that $f/g$ has drift $d$ under $bD_X+\partial_t$. Hence the difference
+\[
+                Q(X,t,u)=\frac{f(X,t)}{g(X,t)}
+                          -\frac{f(X,u)}{g(X,u)}
+\]
+has zero derivative under $bD_X+\partial_t+\partial_u$ where defined. Crucially, the \emph{same} time shift acts on both arguments. Choose $M$ to contain the finite collection of coefficient functions of $t$ in $f,g$. Use page~6 with $T/|b|<\epsilon$ from page~5.
+
+\pp{Extracting a leading difference.}Suppose the numerator of $Q$ is nonzero somewhere. On the fast chart multiply $f,g$ by the same power of $r$ to remove poles. Their coefficient functions of $t$ still lie in $M$. The first nonzero coefficient $g_j(z,t)$ of $g$ in powers of $r$ exists on an open patch. Otherwise analyticity, the patch test and the shorter determining arc would give $G=0$. Fix $u_0$ and shrink the patch so that $g_j(z,u_0)\ne0$ throughout.
+
+The numerator $f(t)g(u_0)-g(t)f(u_0)$ likewise has a first nonzero coefficient $A_i(z,t)$ on this patch. If it vanished identically, the nonzero anchor denominator would force every cross difference to vanish there, contrary to the patch test. Both orders are chosen for the entire patch, so all lower coefficients vanish identically there. The leading difference, after scaling by $r^{2j-i}$, is
+\[
+   Q_0(z,t,u)=B_z(t)-B_z(u),\qquad
+   B_z(t)=\frac{A_i(z,t)}{g_j(z,u_0)\,g_j(z,t)} .                 \eqn{3}
+\]
+Choose $z$ in this patch with $A_i(z,\cdot)\not\equiv0$. Then $B_z$ is nonconstant since $B_z(u_0)=0$. Both parts of its quotient belong to $M$, regardless of $i,j$.
+
+\newpage
+\heading{7\quad Following one limiting turn}
+
+The normalized expression $r^{2j-i}Q$ extends analytically to $r=0$ wherever the two leading denominators in \xref{3} are nonzero. Its derivative under the combined field differs from zero only by the logarithmic derivative of the normalizing factor times the expression itself. That logarithmic derivative is $-(2j-i)b r a$, which vanishes at the boundary. Thus
+\[
+                  (bK+\partial_t+\partial_u)Q_0=0 .
+\]
+
+Choose the point $z$ with a nonconstant quotient. Denote the Kepler motion with that initial state by $z(\tau)$. For all sufficiently small $w$,
+\[
+            Q_0(z(bw),t+w,u+w)=Q_0(z,t,u).
+\]
+Use $\delta=T/|b|$. For $t,u,t+\delta,u+\delta\in J$ the identity extends to $w=\delta$ after clearing denominators. Indeed the Taylor coefficients used in \xref{3} come from analytic formulas all along this limiting ellipse. The quantities $e,J_0,C,n$ are constant there and the inner distance never vanishes. Hence the cleared identity is analytic in $w$ on an interval containing $[0,\delta]$. This step still works if a denominator vanishes during the turn.
+
+At $w=\delta$ the Kepler state returns for either sign of $b$. Equation \xref{1} follows, contradicting nonconstancy. Thus
+\[
+                 f(X,t)g(X,u)=g(X,t)f(X,u)
+\]
+for all $X,t,u$. First replace $Y(u)$ and then $Y(t)$ by arbitrary independent tuples, using the shorter determining arc once for each replacement. We obtain
+\[
+           F(X,Y)G(X,Z)=G(X,Y)F(X,Z)                         \eqn{4}
+\]
+on the entire product.
+
+\pp{Back to one state.}Fix $Z$ so that $G(X,Z)$ is nonzero somewhere. In the fraction field of $A_n$, \xref{4} identifies $F/G$ with a quotient of $X$ alone. Its derivative under $bD_X$ is $d$. The single-state case on page~7 forces $d=0$ and a constant quotient. This proves the claim about \xref{2} without requiring a denominator to be nonzero globally.
+
+\newpage
+\heading{8\quad From independent states to a launch}
+
+First leave explicit time out of the polynomial, keeping all $n$ state slots. Let $F_1,\ldots,F_m\in A_n$. We construct a nonzero $U\in A_n$ with this property. On any product trajectory with velocities scaled by the rates, if $U$ is nonzero somewhere, every linear relation among the $F_i$ along that arc already holds on $\lv^n$.
+
+For an empty or identically zero list take $U=1$. Otherwise choose a nonzero member $G=F_j$ and replace the list by the shorter one
+\[
+                    G\Dt F_i-F_i\Dt G,\qquad i\ne j.
+\]
+Take $U$ to be $G$ times the test for this shorter list. It is nonzero in the domain $A_n$. If $F=\sum a_i F_i$ vanishes on the arc, differentiation gives a relation for the shorter list. By induction $G\Dt F-F\Dt G=0$ on the product. The argument on pages~7--8 gives $F=dG$ with $d$ constant. At a point of this arc where $U\ne0$ we have $G\ne0$, so $d=0$. This proves the claim. The same $U$ works for all real coefficients.
+
+\pp{A shared trajectory.}The test could vanish on the entire diagonal. To get around this, use the first observation as temporary origin. Apply the shorter-list theorem to the rates
+\[
+                          b_i-b_1,\quad i=2,\ldots,n .
+\]
+They are distinct and nonzero. Choose a launch $X_0$ good for this shorter list with $U(X_0,\cdot)$ nonzero somewhere. Indeed fix the remaining states at a tuple witnessing $U\ne0$ and include the resulting nonzero polynomial in the list of exclusions for $X_0$. The shorter test gives arbitrarily small $t$ where
+\[
+       U\big(X_0,X((b_2-b_1)t),\ldots,X((b_n-b_1)t)\big)\ne0 ,
+\]
+with $X(0)=X_0$. The original origin is then $-b_1t$, still on the arc.
+
+All slots start on the diagonal at increment zero. By analyticity some $\Dt^k U$ must be nonzero there at this new origin. Its diagonal restriction is a nonzero polynomial on $\lv$. Any launch avoiding its zero set passes the finite test on every ordinary arc through it.
+
+\newpage
+\heading{9\quad All degrees, and then the time variable}
+
+For each degree bound take the finite list of all monomials in the state slots up to that degree. The construction on page~9 gives one nonzero polynomial on the launch level for each list. This is a countable collection even though the polynomial coefficients of interest range over all real numbers. The avoidance result on page~4 supplies the typical launches. It also allows any additional countable list of nonzero polynomials to be avoided. This is the strengthened induction assertion used when choosing $X_0$.
+
+\pp{Putting time back.}Suppose a state tuple from such a launch satisfies an identity involving the increment. Choose an identity of least degree $m$ in the explicit time that fails on the independent product. Write it
+\[
+                   F(t)=\sum_{i=0}^m t^i F_i,\qquad F_i\in A_n,
+                   \qquad F_m\ne0.
+\]
+The result without explicit time implies $m>0$. The expression
+\[
+            F_m(\partial_t+\Dt)F-(\Dt F_m)F
+\]
+vanishes on the sampled orbit. Its degree in $t$ is at most $m-1$, so by minimality every coefficient vanishes on the product. The coefficient at $t^{m-1}$ gives
+\[
+               F_m\Dt F_{m-1}-F_{m-1}\Dt F_m=-mF_m^2 .
+\]
+This is \xref{2} with nonzero drift, a contradiction.
+
+\pp{Closing the induction.}There are two appeals to shorter lists. The argument using a fast Kepler period deletes one rate, with no change to the others. The launch construction subtracts the first rate from every remaining rate. Both shorter lists meet the hypotheses. For the empty list there are no state coordinates and the only comparison is with all real times. This proves Theorem A for a single list. Take the union of the countable exclusions over any countable family of lists to obtain the simultaneous version.
+
+\pp{Good origins on a given arc.}Every nonzero polynomial on $\lv$ has at most countably many zeros on a determining arc, since its restriction is analytic and not identically zero. Hence only countably many origins on this arc can meet any exclusion for the prescribed collection. Every other origin passes each fixed-origin test.
+
+\newpage
+\heading{10\quad Freeing the reference date}
+
+Let $X:I\to\lv$ be determining and take distinct $b_i$, now allowing zero. Suppose $P(s,t,R(s,t))=0$ for all admissible pairs. Use the invertible change
+\[
+              a=s+b_1t,\qquad s=a-b_1t,\qquad c_i=b_i-b_1 .
+\]
+In these variables the first observation is $X(a)$. For all other slots the rates $c_i$ are distinct and nonzero.
+
+\pp{First free the remaining slots.}Fix $a\in I$ outside the countable exceptional set on page~10 for that shorter list. The polynomial
+\[
+      P\big(a-b_1t,t,X(a),X(a+c_2t),\ldots,X(a+c_nt)\big)
+\]
+vanishes throughout the common interval of increments. Holding $a,X(a)$ fixed, Theorem A at a good origin replaces every other state by an arbitrary independent state and frees $t$. The identity now holds for all these choices at every good $a$.
+
+\pp{Then free the first slot.}Hold $t$ and the other states fixed. The remaining expression is a polynomial in $a,X(a)$. It vanishes off a countable set of $a\in I$, hence throughout $I$ by continuity. The single-time theorem \cite{time} allows arbitrary independent $a$ and first state. Replacing $a$ by $s+b_1t$ proves the required identity on $\R^2\times\lv^n$.
+
+Conversely, a repeated rate forces equality of two slots, and considering one slot alone recovers the single-state test. This proves Theorem B.
+
+\pp{How many dates are needed?}The argument still works if the identity is given for uncountably many first dates $a$, each with an uncountable set of admissible increments. Indeed, discard the countably many bad first dates. For each remaining one, analytic uniqueness on the common open interval gives the identity everywhere in the increment. Apply analytic uniqueness again in $a$. No measurability assumption on the two sets is needed.
+
+These quantifiers matter. For a given arc and a prescribed countable family of lists we have one countable exceptional set of fixed origins. In the moving test the list can be chosen freely, because the good first dates are selected \emph{after} the list. We infer no common fixed origin for an uncountable family.
+
+\newpage
+\heading{11\quad What has been verified}
+
+The argument concerns a single ordinary motion on an open interval. It bears on the question of invariant algebraic sets in the three-body problem \cite{acs}. It leaves open the full classification of exceptional motions. An exceptional trajectory can satisfy identities that fail elsewhere on its level. None of the conclusions concerns numerical conditioning, collision continuation or data taken at isolated dates.
+
+\pp{Reading the formal statements.}The proof in Lean builds on \cite{ordinary,time}. The following names are in the namespace \texttt{Three}. The directory \texttt{albouy/problem3/dates/lean/proof} in the accompanying repository contains the new sources.
+\begin{itemize}\raggedright\setlength\itemsep{2pt}
+\item \texttt{FastCatalog.ordinary} and \texttt{FastCatalog.prescribed} give the two existence tests. \texttt{FastCatalog.catalog} and \texttt{plane\_catalog} give the common launch and the qualification on the readings.
+\item In \texttt{FastOrigin}, the statements \texttt{spatial} and \texttt{planar} test a given arc. The theorem \texttt{simultaneous} describes the fixed origins to exclude. The theorem \texttt{two} uses the uncountable sets of page~11 in first-date coordinates.
+\item \texttt{FastMesh.translation} checks the uniform shift argument. \texttt{FastGrid.separate} proves \xref{4}. \texttt{FastHead.rigid} supplies the rational-function step. The \texttt{FastPivot}, \texttt{FastSeed} and \texttt{FastZone} modules give the passage to physical launches and explicit time.
+\end{itemize}
+
+\pp{Checks and credit.}Ryan Duff directed the research. OpenAI Codex developed the mathematics, formalized the proofs and wrote this exposition. A separate AI-assisted check rebuilt the proof, inspected its scope and replayed it with Lean's kernel. No external numerical assumption is needed. These checks leave the exposition and mathematical interpretation open to human review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{acs} A. Albouy, H. E. Cabral and A. A. Santos.
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Some problems on the classical $n$-body problem}.
+Celest. Mech. Dyn. Astron. \textbf{113} (2012), 369--375. Problem 3, preprint pp.~3--4.
+\bibitem{ordinary} R. Duff, research direction, and OpenAI Codex, research and formalization.
+\href{https://github.com/flyryan/three-body-lean/tree/52c0a32b14760225c72fce2c818d784357d76005/albouy/problem3/ordinary}{Autonomous polynomial relations on prescribed three-body levels}.
+Companion paper and Lean sources.
+\bibitem{time} R. Duff, research direction, and OpenAI Codex, research and formalization.
+\href{https://github.com/flyryan/three-body-lean/tree/52c0a32b14760225c72fce2c818d784357d76005/albouy/problem3/time}{Does the observation time add a polynomial identity?}
+Companion paper and Lean sources.
+\end{thebibliography}
+\end{document}

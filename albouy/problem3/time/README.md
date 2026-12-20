@@ -21,7 +21,7 @@ $$
 P(t,X(t))\equiv 0\ \Longrightarrow\ P(u,Y)=0
 $$
 
-for **every** real $`u`$ and **every** state $`Y`$ in the chosen comparison set. Conversely, the timed test includes the original test by ignoring the time variable. The statement concerns one state per evaluation along a whole open interval. It gives no reconstruction guarantee from finitely many readings. A polynomial involving several observations at different dates requires a separate argument.
+for **every** real $`u`$ and **every** state $`Y`$ in the chosen comparison set. Conversely, the timed test includes the original test by ignoring the time variable. The statement concerns one state per evaluation along a whole open interval. It gives no reconstruction guarantee from finitely many readings. The [several-date theorem](../dates/README.md) treats equations involving multiple observations of the same motion.
 
 The typicality statements use the same [eight spatial or six planar readings](ObservationTime.pdf#page=7) as the autonomous result. For a dense set of full Lebesgue measure in those reading coordinates, all qualifying realizations pass the test. Realizable readings contain an open set. The plane must be chosen before using the six-reading result.
 

@@ -7,7 +7,7 @@
 [Limits of the proofs](#where-the-proofs-stop) · [Build from source](#run-from-source) · [Find a proof by topic](ProofIndex.md) · [Two escape calculations](#the-two-right-triangles) · [Seven close passes](#checking-the-seven-pass-calculation)
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.
-* For the one-orbit theorems, [check the equations in the state variables](../albouy/problem3/ordinary/Verification.md#rebuild-and-replay) first. Keep the resulting build directory to [check the observation-time extension](../albouy/problem3/time/README.md#reproduction). These standalone checks are separate from the library audit below.
+* For the one-orbit theorems, [check the equations in the state variables](../albouy/problem3/ordinary/Verification.md#rebuild-and-replay) first. Keep the resulting build directory for [one observation with time](../albouy/problem3/time/README.md#reproduction) or [several dates](../albouy/problem3/dates/README.md#reproduction). The latter checks both extensions. These standalone checks are separate from the library audit below.
 
 * For the [turning-plane theorem](../albouy/Wintner/README.md#check-the-proof), use its standalone package. Its 781 modules include 75 also used by the constant-inclination proof. Both builds are separate from the main library totals.
 * For the [three papers on preserved algebraic conditions](../albouy/problem3/README.md), follow the [standalone build and review guide](../albouy/problem3/Verification.md). The 848 mathematical modules in the full package are separate from the main library totals. The two smaller packages overlap with it.
