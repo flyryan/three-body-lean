@@ -1,0 +1,258 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{navy}{HTML}{123C56}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Time and the Newtonian three-body problem}
+\fancyhead[R]{\small\color{navy}Research note}\fancyfoot[C]{\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\lv}{\mathcal S}
+\newcommand{\pp}[1]{\par\medskip\noindent{\bfseries\color{navy}#1}\enspace}
+\newcommand{\heading}[1]{\par\noindent{\Large\bfseries\color{navy}#1}\par\medskip}
+\newcommand{\hf}[1]{\texorpdfstring{#1}{}}
+\newcommand{\defn}[1]{\textit{#1}}
+\newcommand{\val}[1]{\lvert #1\rvert}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\xref}[1]{\textup{(#1)}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\hypersetup{pdftitle={Does the observation time add a polynomial identity?},pdfsubject={A rational clock obstruction on prescribed Newtonian three-body levels},pdfauthor={Ryan Duff, research direction. OpenAI Codex, argument and formalization.}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy}Does the observation time add\\[3pt]a polynomial identity?}\\[8pt]
+{\large Newtonian three-body motion at fixed energy and angular momentum}\\[9pt]
+{\small Ryan Duff, research direction \quad$\cdot$\quad OpenAI Codex, research and proof}\\[2pt]
+{\small 20 December 2026}
+\end{center}
+
+Suppose a stretch of one orbit is rich enough to test every polynomial equation about a prescribed collection of states. If the equation holds all along the orbit, it holds throughout the collection. Could there still be a polynomial equation linking each state on the orbit to the specific time at which it occurs?
+
+\pp{Answer.}For the three-body levels below, no. Give a polynomial both the time and the state. If it vanishes along such an orbit, it vanishes even after replacing the time by \emph{any} real number and the state by \emph{any} member of the level, independently. We show why no rational function of the state can advance at unit speed throughout the level. This is the extra step needed to pass from state equations to equations involving time.
+
+\pp{Physical setting.}Take $G>0$, three masses $m_i>0$ and positions $q_i$ and velocities $v_i$ in $\R^3$. On a nonempty open interval $I$ the positions are pairwise distinct and
+\[
+ \dot q_i=v_i,\qquad
+ \dot v_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{r_{ij}^3},
+ \qquad r_{ij}=|q_j-q_i|.
+\]
+We use the center-of-mass frame, $\sum m_iq_i=\sum m_iv_i=0$. Prescribe the energy $h\in\R$ and the whole angular momentum vector $L$,
+\[
+ \tfrac12\sum_i m_i|v_i|^2-G\sum_{i<j}\frac{m_im_j}{r_{ij}}=h,
+ \qquad \sum_i m_iq_i\times v_i=L .
+\]
+Let $\lv$ consist of all such states, or restrict both positions and velocities to one prescribed plane through the origin.
+
+\pp{Existence.}One arc can perform this test on the full spatial level exactly when $L\ne0$. In a prescribed plane it can do so exactly when $L$ is perpendicular to the plane, allowing $L=0$. Both statements hold for every $h$. They concern an identity along an open interval, with one state in each evaluation. For finitely many dates $t_1,\dots,t_k$, the polynomial $\prod_j(t-t_j)$ alone defeats the timed test.
+
+\newpage
+\heading{1\quad What is being tested?}
+
+A \defn{state polynomial} is a real polynomial in the relative positions, relative velocities, three distances $r_{ij}$ and their reciprocals. The distances are positive. Centering recovers each $q_i,v_i$ linearly from relative data. Write $X(t)$ for the state on a Newtonian arc in $\lv$.
+
+\pp{Theorem.}The following two tests are equivalent for this arc.
+\begin{enumerate}
+\item For every state polynomial $f$, if $f(X(t))=0$ on $I$, then $f=0$ on $\lv$.
+\item For every polynomial $P$ in time with state polynomial coefficients, if $P(t,X(t))=0$ on $I$, then $P(u,X)=0$ for every $(u,X)\in\R\times\lv$.
+\end{enumerate}
+One can think of the first test as algebraic density. It requires no approach in ordinary distance to every point of $\lv$. The second test implies the first by taking a polynomial independent of time.
+
+The reverse implication has substance. For the free equation $\dot x=1$ on a line, $x(t)=t$ satisfies the first test on any open interval. Yet $x-t$ detects the orbit as soon as the observation time is supplied.
+
+\pp{Reduction to a clock.}Denote differentiation along the Newton equations by $D$. State polynomials are closed under $D$. For example $D r_{ij}=(q_j-q_i)\cdot(v_j-v_i)/r_{ij}$. We will show on either kind of nonempty level that
+\[
+ \boxed{\quad g\,Df-f\,Dg=g^2\quad\text{on }\lv
+            \quad\Longrightarrow\quad g=0\quad\text{on }\lv .\quad} \eqn{1}
+\]
+Where $g\ne0$ the equation on the left would make $f/g$ a clock, with derivative one.
+
+Assume the first test and induct on the degree $n$ in time. The constant case is given. If $P=\sum_{j=0}^n a_j t^j$ vanishes on the arc, so does
+\[
+ a_n(\partial_t+D)P-(Da_n)P .
+\]
+Its top power cancels. By induction the result vanishes at every independent time and state, so each coefficient vanishes throughout the level. Write $g=a_n$. The coefficient of degree $n-1$ is
+\[
+ g\,Da_{n-1}-a_{n-1}Dg+n g^2=0.
+\]
+Use \xref{1} with $f=-a_{n-1}/n$. It follows that $g$ vanishes on the entire level. Delete the top term of $P$ and apply induction again. This proof allows the original leading coefficient to vanish at any number of observed states.
+
+\pp{Why fixed levels matter.}Bruns' theorem concerns algebraic first integrals of the general equations \cite{bruns}. A quotient might have unit derivative only at one particular choice of the constants of motion. We test each choice directly.
+
+\newpage
+\heading{2\quad A family of states on the chosen level}
+
+We test \xref{1} by sending one body far away while the remaining two approach periodic Kepler motion. This is a limit of \emph{states}. We need no assertion about the long-term behavior of a three-body orbit.
+
+Take the first two bodies as the pair. Put
+\[
+\begin{gathered}
+ M=m_1+m_2,\quad m=m_3,\quad
+ \mu=\frac{m_1m_2}{M},\quad \nu=\frac{Mm}{M+m},\\
+ x=q_2-q_1,\qquad
+ Y=q_3-\frac{m_1q_1+m_2q_2}{M},\qquad
+ v=\dot x,\quad V=\dot Y .
+\end{gathered}
+\]
+These coordinates and the centering conditions recover the state. Write
+\[
+ e=\mu\left(\frac{|v|^2}{2}-\frac{GM}{|x|}\right),\qquad
+ J=\mu x\times v,\qquad C=L-J .
+\]
+Choose $e<\min(h,0)$ and $J\ne0$. Take an auxiliary vector $N$ with $n=C\times N\ne0$. This is possible at every energy. For example take $x$ short, $v$ perpendicular to it with unit length, and choose its sign to avoid $J=L$.
+
+\pp{The outer motion.}With $z=(x,v,N)$ and $s>0$ small, set
+\[
+ Y=n/s,\qquad V=a n+sW,\qquad W=\frac{C\times n}{\nu |n|^2}.
+ \eqn{2}
+\]
+Then $\nu Y\times V=C$. Define $\alpha=m_1/M,\ \beta=m_2/M$ and
+\[
+ b_\lambda=n+s\lambda x,\qquad
+ U=Gm\left(\frac{m_1}{|b_\beta|}+\frac{m_2}{|b_{-\alpha}|}\right).
+\]
+The exact energy equation is $e+\nu|V|^2/2-sU=h$. Choose the outgoing branch
+\[
+ a=\sqrt{\frac{2(h-e+sU)/\nu-s^2|W|^2}{|n|^2}} .
+\]
+All quantities in this square root are real analytic across $s=0$ locally, with a positive radicand. The expansion $a=a_0+s a_1+O(s^2)$ gives
+\[
+ a_0=\sqrt{\frac{2(h-e)}{\nu|n|^2}},\qquad
+ a_1=\frac{GmM}{\nu |n|^3 a_0}>0. \eqn{3}
+\]
+The second coefficient will rule out the last possible clock. For a prescribed plane, take $x,v$ in that plane. Both $C$ and $L$ are normal to it, so $n$ and $W$ lie in it as required.
+
+\newpage
+\heading{3\quad The Newtonian tangent in these coordinates}
+
+For differentiation we need the exact field at $s>0$, including the motion of the auxiliary vector. Put
+\[
+ F_\lambda=\frac{Gm}{|b_\lambda|^3},\qquad
+ T=F_{-\alpha} b_{-\alpha}-F_\beta b_\beta,\qquad
+ \omega=\mu(F_{-\alpha}-F_\beta)(N\cdot x).
+\]
+We use the system
+\[
+ \begin{aligned}
+  \dot s&=-s^2 a, & \dot N&=s^2\left(\frac{n}{\nu |n|^2}+\omega N\right),\\
+  \dot x&=v, &\dot v&=-GM\,x/|x|^3+s^2T .
+ \end{aligned} \eqn{4}
+\]
+The equation for $\dot v$ is the relative acceleration of bodies 1 and 2. The force difference $T$ vanishes at $s=0$. Furthermore
+\[
+ \dot C=-s^2\mu\,x\times T,\qquad
+ \dot C\times N=-s^2\omega n.
+\]
+Here $(x\times n)\times N=(x\cdot N)n$ since $n\cdot N=0$. In particular
+\[
+ \dot n=\dot C\times N+C\times\dot N
+       =-s^2\omega n+s^2(W+\omega n)=s^2 W .
+\] Equation \xref{2} now gives $\dot Y=V$.
+
+\pp{Checking the outer acceleration.}The displayed field preserves the energy and angular momentum identically by construction. The Newton field also preserves both. If the two outer accelerations differ by $A$, subtraction of the two momentum derivatives gives $Y\times A=0$ and subtraction of the energy derivatives gives $V\cdot A=0$. Since $Y\cdot V=a|n|^2/s>0$, we have $A=0$. Thus the derivative of any state polynomial along \xref{4} is its physical derivative.
+
+\pp{Two identities at infinity.}Write $\dot z=K(z)+s^2B(s,z)$, where $K$ is the Kepler field of the pair with $N$ fixed. It preserves $e,J,n$. In particular $a_0,a_1$ are constant along each of its orbits. Let $\rho=1/a_0$. Then
+\[
+ K\rho=0,\qquad \dd\rho_z\big[B(0,z)\big]=0. \eqn{5}
+\]
+Indeed $B(0,z)$ changes neither $x$ nor $v$. Its change of $N$ is $n/(\nu |n|^2)$, and the resulting change of $n$ is $W$, perpendicular to $n$. Hence the first variation of $|n|$ vanishes. Everything here also holds with $x,v$ restricted to the plane.
+
+\newpage
+\heading{4\quad Why the family detects a denominator}
+
+Two issues remain. A nonzero denominator on the level might conceivably vanish on the whole family. Even if it does not, it may vanish at some points of the limiting ellipse. We deal with these issues separately.
+
+\pp{An input from the autonomous analysis.}We use the following dimension results from the accompanying proof \cite{ordinary}. The ideal of state polynomials vanishing on the level is prime. In the twelve relative position and velocity coordinates, with the algebraic distances and their inverses adjoined, the level has dimension eight in space and six in a prescribed plane. The same dimension count is valid after passing between these phase coordinates and the Cartesian ones. In particular an additional equation nonzero somewhere on the level lowers the dimension by at least one. This step uses the prime ideal result for the \emph{whole} level.
+
+\pp{Eight open coordinates.}Fix a small positive $s$. In space, choose the base point so the third component $C_3$ is nonzero. This can be done with $x,v$ on two coordinate axes by choosing their signs. The six components of $x,v$ and the first two of $sY=n$ vary over an open set. Indeed, prescribe these last two components as $n_1,n_2$ and take
+\[
+ N=(n_2/C_3,-n_1/C_3,0).
+\]
+This recovers them and preserves the strict inequalities on a neighborhood. In the planar case use both components of each of $x,v,n$ in the plane and take $N=(n\times C)/|C|^2$. These are six independent coordinates. In either case a polynomial relation among the listed readings would vanish on an open set, hence be the zero polynomial. The dimension result therefore excludes any additional equation on this patch.
+
+\pp{At the boundary.}Suppose $g$ in \xref{1} is nonzero somewhere on $\lv$. Use a small open set of the parameters just described, with the inequalities holding for all sufficiently small positive $s$. The argument works for \emph{each} such $s$. In particular $g$ cannot vanish throughout a neighborhood on the positive side. In \xref{2}, outer distances have the form $|b_\lambda|/s$. Multiplying $f$ and $g$ by a common power of $s$ therefore makes them analytic near $s=0$.
+
+Take the first coefficient of the resulting denominator in powers of $s$ that is not identically zero on the open parameter set. Such a coefficient exists by analyticity. On a smaller open set it is nonzero. Thus, for some integer $k\ge0$, we may write
+\[
+ f/g=s^{-k}F(s,z)
+\]
+with $F$ analytic near this boundary patch. Its Taylor coefficients are quotients of analytic functions of $z$, since they are obtained by ordinary series division.
+
+\newpage
+\heading{5\quad A period rules out a clock}
+
+The coefficients just used come from differentiation at $s=0$ of expressions defined for all $z$ with $e<\min(h,0)$, $J\ne0$, $n\ne0$. Their numerators and denominators extend analytically along every limiting Kepler orbit. The denominators need only be nonzero near the starting point.
+
+\pp{Period test.}For such a quotient $A/B_*$, assume $K(A/B_*)=c$ locally along an orbit, where $c$ is constant along the local segment. Write $\tau$ for Kepler time. Locally,
+\[
+ A(\tau)=\big(A(0)/B_*(0)+c\tau\big)B_*(\tau).
+\]
+The pair follows a nonsingular ellipse since $e<0$ and $J\ne0$. Its semimajor axis is $a_*=-GM\mu/(2e)$ and its period is $2\pi\sqrt{a_*^3/(GM)}$. Indeed the eccentric anomaly $u$ gives time proportional to $u-\epsilon\sin u$ up to an additive constant, with eccentricity $0\le\epsilon<1$. Time is analytic and strictly increasing in $u$, and the position and velocity return after $2\pi$. The cleared equality thus continues over a period, even through zeros of $B_*$. Evaluating at the return gives $c=0$.
+
+\pp{Removing higher poles.}The unit derivative equation for $s^{-k}F$ becomes
+\[
+ DF+k s a F=s^k,\qquad
+ D=K+s^2\big(B(s,z)\cdot\partial_z-a\partial_s\big). \eqn{6}
+\]
+Here $B(s,z)$ denotes the perturbation field of Section 3. Write $F=F_0+sF_1+\cdots$. At $k=0$ the equation $KF_0=1$ violates the period test. For $k>0$ it gives
+\[
+ KF_0=0,\qquad KF_1=\mathbf{1}_{k=1}-k a_0 F_0 .
+\]
+The right side is constant along each local Kepler segment. The period test makes it zero. For $k>1$ this gives $F_0=0$ on the open patch. Divide $F$ by $s$ and repeat with $k-1$.
+
+\pp{The last pole.}At $k=1$, $F_0=\rho$. Set $H=(F-\rho)/s=H_0+sH_1+\cdots$. Its coefficients are again quotients with the same continuation property. By \xref{5} and \xref{6},
+\[
+ DH=1-a\rho-s\,\dd\rho_z[B(s,z)]=-s a_1\rho+O(s^2).
+\]
+The coefficient of $s$ reads $KH_1=-a_1\rho$. By \xref{3} this is a strictly negative constant along the Kepler segment. The period test gives the final contradiction, proving \xref{1}.
+
+\newpage
+\heading{6\quad Which launches work?}
+
+The argument above gives a test for \emph{the same arc}, with no extra hypothesis on the starting point. Combining it with the autonomous results \cite{ordinary} gives the following consequences.
+
+\pp{Full space.}For $L\ne0$ the launches that fail the test form a countable union of proper invariant algebraic subsets on the level. To specify a typicality statement precisely, put $y=q_3-q_2$ and $p=-m_1v_1$. Consider the eight real readings
+\[
+                 x,\quad y,\quad x\cdot p,\quad y\cdot p .
+\]
+There is a dense $G_\delta$ set of full Lebesgue measure in the reading space such that \emph{every} realizing state on the level with
+$x\times y\ne0$ and $y\cdot(v_3-v_2)\ne0$ passes the test. Before the restriction to this typical set, the readings of all such nondegenerate states contain an open set. No claim is made that every tuple can be realized.
+
+If $L=0$, each centered arc stays in a fixed plane. At a triangle, the in-plane components of the zero angular momentum equation force the normal components of the centered velocities to vanish. The equations preserve this plane. On a collinear interval write $q_i=\lambda_i u$ locally with $|u|=1$. Then $L=(\sum m_i\lambda_i^2)u\times\dot u=0$ forces $\dot u=0$. A linear equation for that plane cannot hold throughout the spatial level, since rotating a state preserves zero angular momentum.
+
+\pp{A plane fixed in advance.}The condition for existence is $l\times L=0$ for a nonzero normal $l$. The same typicality assertion holds with six readings. Take two orthogonal in-plane components of each of $x,y$, followed by the same two scalar products as above. This includes the case of vanishing angular momentum.
+
+\pp{Scope.}The question of algebraic constraints on Newtonian motion has a broader formulation in Problem 3 of Albouy, Cabral and Santos \cite{acs}. The present result compares two tests for one ordinary arc. It leaves open the classification of all special motions. It makes no assertion here for a polynomial evaluated at several different dates at once, for a collision state, or for measurements with errors.
+
+\pp{Formal verification.}The accompanying Lean sources contain the spatial and planar statements as \texttt{Three.PoleTime.ordinary} and \texttt{Three.PoleFlat.ordinary}. The statements named \texttt{same} and \texttt{equivalent} in those namespaces give the correspondence of arcs and initial states. The proof uses no numerical input.
+
+\newpage
+\heading{Guide to the proof and sources}
+
+The following route through the Lean files gives the precise hypotheses behind the argument. All names in this list have prefix \texttt{Three.}
+
+\pp{Observation variables.}In the accompanying autonomous development, \texttt{Sampled.Poly 1} has one time coordinate and one block of state coordinates. The block uses the differences $q_2-q_1$ and $q_3-q_2$, their velocities, and three positive distances and reciprocals. The time variable on the right side of the timed test is quantified separately from the physical state.
+
+\pp{Clock obstruction.}In the companion sources, \texttt{PoleChart.Site.no\_clock} is the spatial form of \xref{1}. The corresponding theorem for a fixed plane is \texttt{PoleFlat.no\_clock}. Both use \texttt{PoleClock.Field.impossible}. The \texttt{PoleEllipse} files construct the analytic limiting cycles. The \texttt{PoleChart} and \texttt{PoleJacobi} files verify the formulas of Sections 2 and 3. The \texttt{PoleTest} and \texttt{PoleFlat} files check why denominators can be tested on these families.
+
+\pp{Applying the obstruction.}The \texttt{PoleTime} files implement the drop in degree and the passage to actual Newtonian arcs. For the autonomous inputs, see \texttt{LevelCriterion.ordinary}, \texttt{EveryLevel.typical\_launch} and \texttt{PlanarAll.prescribed}. The spatial exception statement with time is \texttt{PoleTime.exceptions}.
+
+\pp{Checks and credit.}Ryan Duff directed this research. OpenAI Codex developed the argument, wrote the Lean proofs and prepared the text. A separate AI-assisted check rebuilt the explicit-time proof and replayed its dependencies using Lean's kernel. The checks cover the formal statements. Human review of their interpretation and of this exposition remains valuable. Build instructions and the scope of the checks accompany the proof sources.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{acs} A. Albouy, H. E. Cabral and A. A. Santos,
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Some problems on the classical $n$-body problem},
+Celest. Mech. Dyn. Astron. \textbf{113} (2012), 369--375. Problem 3 and comments, preprint pp.~3--4.
+
+\bibitem{bruns} E. Julliard-Tosel,
+\href{https://doi.org/10.1023/A:1008346516349}{Bruns' theorem: the proof and some generalizations},
+Celest. Mech. Dyn. Astron. \textbf{76} (2000), 241--281.
+
+\bibitem{ordinary} R. Duff, research direction, and OpenAI Codex, research and formalization.
+\href{https://github.com/flyryan/three-body-lean/tree/main/albouy/problem3/ordinary}{Autonomous polynomial relations on prescribed three-body levels}.
+Companion paper and Lean sources in \texttt{albouy/problem3/ordinary}.
+\end{thebibliography}
+\end{document}

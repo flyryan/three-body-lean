@@ -10,6 +10,14 @@ I work in AI and use this problem to [test successive models](#why-im-sharing-th
 
 Each PDF explains the question and the argument. These research drafts have not been peer reviewed.
 
+* **[Which polynomial identities can one three-body orbit detect?](albouy/problem3/ordinary/paper/Ordinary.pdf)** (12 pages)
+
+  Suppose a polynomial in positions and velocities vanishes throughout a short stretch of one orbit. Can that force it to vanish for every centered state with the same energy and angular momentum? In space, such an orbit exists exactly when angular momentum is nonzero. Within a prescribed plane, zero angular momentum works too. The full classification of exceptional families remains open. [Conditions and examples](albouy/problem3/ordinary/README.md)
+
+* **[Does the observation time add a polynomial identity?](albouy/problem3/time/ObservationTime.pdf)** (8 pages)
+
+  The same orbits still work if the equation can use the time of observation. The conclusion then holds for every allowed state and every real time, chosen independently. [Proof and scope](albouy/problem3/time/README.md)
+
 * **[Must a turning plane have a symmetry?](papers/reading/Wintner.pdf)** (21 pages)
 
   Four or more bodies escape with distinct, noncentral limiting velocities. If they stay in a plane that changes orientation, two masses must agree and one symmetry acts throughout the motion. Every list with a repeated mass allows examples. [Scope of the answer to Wintner’s question](albouy/Wintner/README.md)
@@ -761,6 +769,8 @@ cd three-body-lean
 ```
 
 The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+
+**The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). The [observation-time proof](albouy/problem3/time/README.md#reproduction) reuses that build. Both have had separate AI-assisted checks and fresh Lean kernel replays.
 
 **The [turning-plane proof](albouy/Wintner/README.md#check-the-proof) has a separate build.** Its 781 modules include the four-body case and examples for every number of bodies above three. Some modules are shared with the constant-inclination proof.
 

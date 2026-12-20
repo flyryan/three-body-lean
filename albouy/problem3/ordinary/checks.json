@@ -1,0 +1,45 @@
+{
+  "proof_sources": "lean/Sources.sha256",
+  "proof_inventory_sha256": "303d665769437066aec7b70ec6def606e2a1dd859b3d0141a83d65cb889d69bf",
+  "Lean": "4.36.0",
+  "Mathlib_git_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "ordered_modules": 1840,
+  "diagnostic_modules": 153,
+  "audited_mathematical_modules": 1687,
+  "declarations": 18200,
+  "theorem_declarations": 14423,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "author_check": {
+    "build": "1840 modules compiled from source in an empty output directory",
+    "axiom_audit": "pass",
+    "fresh_Lean_kernel_replay": "pass, combined import including all 1840 modules"
+  },
+  "independent_AI_assisted_check": {
+    "build": "separate build with 1832 identical modules retained from its own previous build and 8 compiled directly",
+    "axiom_audit": "pass",
+    "fresh_Lean_kernel_replay": "pass, combined import including all 1840 modules"
+  },
+  "secondary_checker": {
+    "name": "Nanoda",
+    "named_roots": 4227,
+    "declarations_with_dependencies": 77589,
+    "result": "pass"
+  },
+  "independent_human_peer_review": "pending",
+  "arithmetic_checks_outside_Lean": {
+    "checks/every_level.py": "PASS 18 rational starts in two prime fields across all three energy signs, including planar failures at nonzero angular momentum",
+    "checks/level_criterion.py": "PASS 495 pairs at identical collinear positions, energy and angular vector, including 45 zero-spin pairs",
+    "checks/planar_all.py": "PASS 12 signed nonzero angular tests through cubic degree, rank 156 at order 155, rank 155 with the last row removed, two straight controls below 156"
+  },
+  "paper": {
+    "file": "paper/Ordinary.pdf",
+    "sha256": "cb2469f96325277376b73b9fcd69dc6627ec69348400ffa93240888fc65bcb03",
+    "pages": 12,
+    "Tectonic": "0.17.0",
+    "repeated_builds_match": true
+  }
+}
