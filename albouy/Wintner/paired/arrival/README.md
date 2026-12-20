@@ -79,13 +79,13 @@ Change variable to $`s=t^{-1/6}`$. We look for a continuous function $`h`$ bound
 
 $$
 \begin{aligned}
- Q_*(t)&=tU+t^{2/3}A\\
+ S(t)&=tU+t^{2/3}A\\
        &\quad-(\log t)Y+B,\\
- Q(t)&=Q_*(t)+s^3h(s).
+ Q(t)&=S(t)+s^3h(s).
 \end{aligned}
 $$
 
-Here $`Q_*(t)`$ denotes the leading vector. Write $`P=s^6 Q`$ and let $`h_0`$ denote the first component of $`h`$. Since $`Y_0=0`$, we get $`s^4 r=K+s^7 h_0`$. Subtract the acceleration of the leading vector from the force and divide by $`s^{15}`$. By homogeneity of the force the two remaining terms are
+Here $`S(t)`$ denotes the leading vector. Write $`P=s^6 Q`$ and let $`h_0`$ denote the first component of $`h`$. Since $`Y_0=0`$, we get $`s^4 r=K+s^7 h_0`$. Subtract the acceleration of the leading vector from the force and divide by $`s^{15}`$. By homogeneity of the force the two remaining terms are
 
 $$
 \begin{aligned}
@@ -99,7 +99,7 @@ Both extend continuously to zero. For the first, cancel the factor $`s^7`$ by [s
 On a sufficiently short interval from zero, the two [checked Lipschitz bounds](ParabolicEscape/Uniform.lean) are $`19/40`$ and $`1/40`$. The sum $`H=H_1+H_2`$ of the two terms has norm at most $`3/4`$ on the unit ball. Define the weighted integral
 
 $$
- J_n f(s)=\int_0^1 u^n f(su)\,du.
+ J_n f(s)=\int_0^1 u^n f(su)\thinspace du.
 $$
 
 The equation for the remainder is $`h=36 J_2 J_8 H`$. Each integral has norm at most $`1/(n+1)`$. The map therefore takes the closed unit ball of continuous functions into itself and contracts by a factor at most $`2/3`$. Its [fixed point](ParabolicEscape/Correction.lean) gives an actual solution. Indeed, differentiating the weighted integrals for positive $`s`$ gives velocity correction $`-6s^9 J_8 H`$ and acceleration correction $`s^{15}H`$. This last step [does not assume](ParabolicEscape/Remainder.lean) differentiability of the unknown function.
