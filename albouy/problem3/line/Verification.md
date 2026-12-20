@@ -4,17 +4,21 @@
 
 ## From a launch to a whole family
 
-Every name in the table has the prefix `Three.`. The proof starts with a [centered state](../ordinary/lean/proof/PhysicalResult.lean) and an [ordinary solution](../ordinary/lean/proof/OrbitCoordinates.lean) of the Newtonian equations. [Cartesian equations](../ordinary/lean/proof/CartesianGap.lean) use the positions and velocities. Some results also prove the corresponding statement with distance variables.
+Prefix each declaration below with `Three.` to find it in Lean. The proof starts with a [centered state](../ordinary/lean/proof/PhysicalResult.lean) and an [ordinary solution](../ordinary/lean/proof/OrbitCoordinates.lean) of the Newtonian equations. [Cartesian equations](../ordinary/lean/proof/CartesianGap.lean) use the positions and velocities. Some results also prove the corresponding statement with distance variables.
 
-| Question | Declaration and its scope |
-| --- | --- |
-| Will the bodies stay aligned? | [LineAll.decide_line](lean/proof/LineAllFinal.lean) gives ordinary existence through a valid state and a test that applies to every solution through it. |
-| Which equations hold on one arc? | [LineComplete.orbit](lean/proof/LineCompleteFinal.lean) proves equality of ideals with a [comparison family](lean/proof/LineCompleteModel.lean) determined by the launch. |
-| Which family does the comparison use? | For a changing shape use [LineOrbit.chamber](lean/proof/LineOrbitDirection.lean). For an Euler shape see [LineFiber.ordinary](lean/proof/LineFiberFinal.lean). |
-| What if a set has many components? | [LineCatalog.fixed](lean/proof/LineCatalogDescription.lean) classifies all relatively algebraic preserved collinear sets on a joint level, including the empty set. |
-| What pieces are allowed? | [ApsisBlocks.classify](lean/proof/ApsisBlocksFinal.lean) uses [these pieces](lean/proof/ApsisBlocksForms.lean) for nonzero angular momentum. [RayForms.classify](lean/proof/RayFormsFinal.lean) uses [these pieces](lean/proof/RayFormsPieces.lean) for zero angular momentum. |
-| Can the energy or angular momentum vary? | [LineCatalog.classify](lean/proof/LineCatalogDescription.lean) assumes validity of the states and tests algebraicity, collinearity and preservation together. [LineCatalog.cartesian](lean/proof/LineCatalogFinal.lean) assumes a globally polynomial set. |
-| Are the examples exact? | [IndependentLinear.sample](lean/proof/LineCheckCentered.lean) covers the release from rest. [IndependentOutward.failure](lean/proof/LineCheckOutward.lean) and [LineCatalog.control](lean/proof/LineCatalogFinal.lean) show why the algebraic hypothesis matters. |
+* **Will the bodies stay aligned?** [LineAll.decide_line](lean/proof/LineAllFinal.lean) gives ordinary existence through a valid state and a test that applies to every solution through it.
+
+* **Which equations hold on one arc?** [LineComplete.orbit](lean/proof/LineCompleteFinal.lean) proves equality of ideals with a [comparison family](lean/proof/LineCompleteModel.lean) determined by the launch.
+
+* **Which family does the comparison use?** For a changing shape use [LineOrbit.chamber](lean/proof/LineOrbitDirection.lean). For an Euler shape see [LineFiber.ordinary](lean/proof/LineFiberFinal.lean).
+
+* **What if a set has many components?** [LineCatalog.fixed](lean/proof/LineCatalogDescription.lean) classifies all relatively algebraic preserved collinear sets on a joint level, including the empty set.
+
+* **What pieces are allowed?** [ApsisBlocks.classify](lean/proof/ApsisBlocksFinal.lean) uses [these pieces](lean/proof/ApsisBlocksForms.lean) for nonzero angular momentum. [RayForms.classify](lean/proof/RayFormsFinal.lean) uses [these pieces](lean/proof/RayFormsPieces.lean) for zero angular momentum.
+
+* **Can the energy or angular momentum vary?** [LineCatalog.classify](lean/proof/LineCatalogDescription.lean) assumes validity of the states and tests algebraicity, collinearity and preservation together. [LineCatalog.cartesian](lean/proof/LineCatalogFinal.lean) assumes a globally polynomial set.
+
+* **Are the examples exact?** [IndependentLinear.sample](lean/proof/LineCheckCentered.lean) covers the release from rest. [IndependentOutward.failure](lean/proof/LineCheckOutward.lean) and [LineCatalog.control](lean/proof/LineCatalogFinal.lean) show why the algebraic hypothesis matters.
 
 ## Inside the changing-shape proof
 
