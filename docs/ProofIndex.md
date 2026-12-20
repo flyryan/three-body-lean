@@ -21,6 +21,7 @@ The following calculations have separate axiom reports in addition to the librar
 | 36–77–85 right triangle | [410 steps, two escape tests and four final declarations](../RightTriangle.lean) | [Nine proof blocks](RightTriangle.md#reproduction) |
 | Burrau’s triangle | [3,896 steps and eleven final declarations](../BurrauKernel.lean#L97), including [the planar result](../BurrauKernel.lean#L163) | [82 proof blocks](Kernel.md#reproduction) |
 | Burrau’s escape and ellipse estimates | [Two additional statements](../BurrauTiming.lean) using the same 82 blocks | [Check the stronger bounds](Kernel.md#the-escape-speed-and-two-unit-windows) |
+| Where will the surviving pair be in its orbit? | [3–4–5 dates](../forecasts/EphemResult.lean), [all 2,158 turns](../forecasts/DriveResult.lean) and [36–77–85 dates and turns](../forecasts/BravoResult.lean) | [Reuse both trajectory proofs](../forecasts/README.md#reproduction) |
 | When do six fixed comparisons detect escape? | [Four statements for the two triangles and nearby launches](../Observations.lean) | [Reuse both builds](Detection.md#check-the-observation-times) |
 | Which orbit do the remaining bodies approach? | [Four orbit statements](../Orbits.lean#L19) | [Check both families](Kepler.md#reproduction) |
 | What do observers on the three bodies measure? | [Four statements on speed intervals](../Orbits.lean#L47) | [Definitions and proof](Speeds.md) |

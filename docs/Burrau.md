@@ -1,6 +1,6 @@
 # Permanent escape from Burrau’s triangle
 
-[The theorem in the plane](../BurrauKernel.lean#L163) · [Kernel proof and reproduction](Kernel.md) · [Short calculation](../checks/burrau/README.md) · [Other approaches](#reproduce-the-calculation) · [The limiting periodic motion](Kepler.md)
+[The theorem in the plane](../BurrauKernel.lean#L163) · [Kernel proof and reproduction](Kernel.md) · [Short calculation](../checks/burrau/README.md) · [Other approaches](#reproduce-the-calculation) · [The limiting periodic motion](Kepler.md) · [All 2,158 turns from time 72 to 1,000](../forecasts/Burrau.md)
 
 Place three masses at the corners of a right triangle with sides 3, 4 and 5. Put mass 3 opposite side 3, mass 4 opposite side 4 and mass 5 opposite side 5. Let go of all three at once.
 

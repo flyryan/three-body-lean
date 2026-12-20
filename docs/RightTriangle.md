@@ -1,6 +1,6 @@
 # Escape from a 36–77–85 right triangle
 
-[At-rest theorem](../RightTriangle.lean#L15) · [Nearby starts](../RightTriangle.lean#L21) · [Two escape tests](../RightTriangle.lean#L27) · [How to reproduce it](#reproduction) · [The limiting periodic motion](Kepler.md)
+[At-rest theorem](../RightTriangle.lean#L15) · [Nearby starts](../RightTriangle.lean#L21) · [Two escape tests](../RightTriangle.lean#L27) · [How to reproduce it](#reproduction) · [The limiting periodic motion](Kepler.md) · [Six dates and 33 turns from time 67 to 200](../forecasts/Second.md)
 
 **Start three bodies at rest. The lightest escapes, the other two stay together, and no pair ever collides.** Lean checks this from the exact starting data. A second proof of the final escape uses a different test on the same verified state at time 67.
 
