@@ -4,7 +4,7 @@
 
 I work in AI and use this problem to [test successive models](#why-im-sharing-this). I’m looking for mathematicians to check the physics behind the formal statements and tell me which results are already known.
 
-[Read the papers](#read-the-papers) · [What remains open](#how-close-are-we-to-a-general-solution) · [Proof index](docs/ProofIndex.md) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [More drafts](#research-drafts) · [Timeline](#timeline)
+[Start with a question](guide/START-HERE.md) · [Read the papers](#read-the-papers) · [What remains open](#how-close-are-we-to-a-general-solution) · [Proof index](docs/ProofIndex.md) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [More drafts](#research-drafts) · [Timeline](#timeline)
 
 ## Read the papers
 
