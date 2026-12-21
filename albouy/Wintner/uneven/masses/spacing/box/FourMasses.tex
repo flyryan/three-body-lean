@@ -1,0 +1,468 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={A fixed plane for four unequal masses},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={An interval certificate for every ordering of four collinear escape velocities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A fixed plane for four unequal masses}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{chart}{Calculation}\enspace\hyperlink{checks}{Verification}}
+\fancyfoot[L]{\small\color{ink}Four-body motion\quad$\cdot$\quad Research note}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.03}
+\newtheorem{thm}{Theorem}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\tagword}[1]{{\small\color{axis}\textsf{\bfseries #1}}}
+\newcommand{\tested}{\color{axis}$\bullet$}
+\begin{document}
+\fontsize{12}{17.35}\selectfont
+\hypertarget{answer}{}\pdfbookmark[0]{A fixed plane for four unequal masses}{start}
+{\noindent\color{accent}\bfseries WINTNER'S QUESTION\quad$\cdot$\quad FOUR BODIES\par}
+\par\vspace{.95em}
+{\noindent\color{ink}\LARGE\bfseries A fixed plane for four unequal masses\par}
+\medskip
+{\noindent\large Every ordering of the escape velocities near the mass ratio $1:2:3:4$\par}
+\bigskip
+
+\noindent Suppose four bodies escape with different velocities whose tips lie on a line. The bodies themselves need never line up. If their positions lie in a plane at every sufficiently late time, can that plane keep turning?
+
+\gap \labeltext{For masses in the ratio $1:2:3:4$, the answer is no.}
+No restriction on the three positive gaps between consecutive velocity tips is needed. The answer is unchanged by the small mass errors specified below.
+
+\topic{The precise statement}
+Let $I$ be a connected open interval containing a future ray. Take positive masses, $G>0$ and pairwise distinct positions $q_i(t)\in\R^3$ solving
+\[
+ \ddot q_i=F_i(q),\qquad
+ F_i(Q)=G\sum_{j\ne i}m_j\frac{Q_j-Q_i}{\norm{Q_j-Q_i}^3}.
+\]
+Assume $q_i(t)/t\to u_i$ with four distinct collinear limits. At each sufficiently late time the positions are coplanar.
+
+\begin{thm}\label{main}
+If, after labelling the bodies, some $\rho>0$ satisfies
+\[
+ \left|m_i/\rho-(i+1)\right|\le 10^{-60}\qquad (i=0,1,2,3),
+\]
+a single nonzero vector $n$ satisfies
+\[
+ n\cdot(q_i(t)-q_j(t))=0\qquad (i,j=0,1,2,3,\ t\in I).
+\]
+\end{thm}
+
+\noindent Thus the plane is fixed in the center-of-mass frame. No orientation is prescribed. The order of the labels along the velocity line is unknown. We prove the result for all twelve orders up to reversal.
+
+\gap Wintner asked whether symmetry is necessary for a flat but nonplanar motion~\lit{1}. This theorem concerns one family of four-body escapes. It leaves the general question open.
+
+\step{route}{1}{Why a finite calculation can suffice}
+
+Nearly all mass ratios, in the sense of Lebesgue measure, pass a previously established polynomial test for a fixed plane~\lit{5}. That observation alone cannot decide a specified rational ratio. We give a test for a specified set of masses that uses no observed gaps.
+
+\topic{Draw the four velocities from a common origin}
+After translation, rotation and a change of length unit, their tips have coordinates $(X_i,0,0)$ with
+\[
+ X=(0,2,x,y),\qquad 2<x<y.
+\]
+From now on index the bodies in this order, carrying the masses with them. Absorb $\rho$ into gravity and use $m$ for the divided masses. Factor the effective coefficients of the force as
+\[
+ a\mu_i,\qquad \mu_i=195m_i/m_0,\qquad a>0.
+\]
+All force formulas below use these new coefficients. Write $M$ for the linear operator on lists of four scalars given by
+\[
+ (ML)_i=\sum_{j\ne i}\mu_j
+ \frac{L_j-L_i}{|X_j-X_i|^3}.
+\]
+We compute modulo common translations. In particular, $[P,Q,R]$ denotes the determinant of the three columns after subtracting entry zero and retaining entries one through three.
+
+\topic{Two necessary conditions for a turn}
+First, the four tips must form a collinear central configuration,
+\begin{equation}\label{central}
+ MX=-\lambda X\quad\text{modulo constants},\qquad \lambda>0 .
+\end{equation}
+Sections~2 and~3 give the argument with distinct masses. The sign follows by comparing the endpoint accelerations. This condition already leaves at most one normalized diagram per order~\lit{4}.
+
+Second, the offsets of the escaping bodies must make a time-dependent volume vanish. Sections~4--6 reduce this requirement to at most five directions for each of our diagrams. Sections~7--10 exclude every direction by polynomial elimination and interval arithmetic.
+
+\gap The hypotheses admit solutions. For instance, prescribe transverse offsets $X_i^2$ in a fixed plane. The late-time existence theorem in~\lit{3}, Section~3, gives such a motion, with all triples eventually noncollinear. The theorem above rules out any turning realization, whatever the offsets.
+
+\step{offset}{2}{The two transverse offsets}
+
+Suppose there is no fixed normal. Since the limiting velocities are distinct, $q''=O(t^{-2})$, so $q'$ has a limit. Averaging gives that limit as $u$. Integrating once more gives $q=tu+O(\log t)$. Substitution in the force law and two more integrations yield
+\begin{equation}\label{offset}
+ q=tu-F(u)\log t+B+O(t^{-1}\log t).
+\end{equation}
+Indeed $q''=t^{-2}F(u)+O(t^{-3}\log t)$, and the derivative of $q-tu+F(u)\log t$ is integrable. These are the first terms of the classical hyperbolic expansion~\lit{2}.
+
+\topic{Why the transverse offsets cannot be dependent}
+Use coordinates $q=(f,g,h)$ in columns. Write $Y_0,Z_0$ for the second and third columns of $B$. If they were dependent modulo constants, all relative limiting velocities and relative offsets would lie in one plane through zero. Reflect the relative solution in that plane.
+
+The two solutions then have the same expansion through the constant term. Their difference $D$ and its first derivative tend to zero. Smoothness of the relative force near the distinct limiting velocities gives, on a late ray,
+\[
+ \norm{D''(t)}\le Ct^{-3}\norm{D(t)}.
+\]
+Twice integrating from infinity bounds $\sup_{s\ge t}\norm{D(s)}$ by itself times $C/(2t)$. This forces equality on the tail. Ordinary uniqueness extends the reflection symmetry throughout $I$, contradicting the assumption.
+
+\topic{The axial force also lies in their span}
+Write $A=aMX$. The transverse force equations improve the remainders to $g=Y_0+O(t^{-1})$ and $h=Z_0+O(t^{-1})$, since $g,h$ are bounded and their accelerations are $O(t^{-3})$. Hence
+\[
+ 0=[f,g,h]=t[X,Y_0,Z_0]-(\log t)[A,Y_0,Z_0]+O(1).
+\]
+Both displayed determinants vanish. If $X,A$ are dependent modulo constants we have~\eqref{central}. If they are independent, the following argument forces repeated masses.
+
+\step{leading}{3}{When the axial force is independent}
+
+On this page and the next write $x,y,z$ for the position columns. This is the noncentral argument of~\lit{3}, Appendix~A. Suppose $X,A$ are independent modulo constants. We know
+\[
+ \U=\lin\{1,X,A\}=\lin\{1,Y_0,Z_0\}.
+\]
+Use $M(Q)$ for the matrix with coefficients $a\mu_j/\norm{Q_j-Q_i}^3$, acting by differences. The four points $P_i=(X_i,A_i)$ span a plane. We show that the forces along the separate chord directions are affine functions of these points.
+
+\topic{Differentiate the coplanarity constraint}
+
+The acceleration terms in the second derivative of $[x,y,z]$ sum to zero. They are the derivative at zero of the determinant after applying $1+\epsilon M(q)$ to all columns. This preserves any linear relation modulo constants. Therefore
+\[
+ C=[x',y',z]+[x',y,z']+[x,y',z']=0.
+\]
+In $t^3C'=0$ only the following terms lack an explicit factor $1/t$:
+\[
+ [x',M(q/t)y,z]+[x',y,M(q/t)z].
+\]
+Indeed use the bounded quantities $x/t,x',t^2x''$ and $y,t^2y',t^3y''$ and their counterparts for $z$. For example $t^3[x,y'',z']=t^{-1}[x/t,t^3y'',t^2z']$.
+
+\topic{Keep only the highest logarithms}
+
+Each of these bounded quantities has expansions through any finite order $N$ of the form $\sum_{j=0}^N t^{-j}p_j(\log t)+o(t^{-N})$ with $\deg p_j\le j$. Start with \eqref{offset} and expand $t^2 q''=F(q/t)$. A term $t^{-j-2}p_j$ in $q''$ for $j\ge1$ integrates twice to order $t^{-j}$ in $q$ with no increase in log degree, and $o(t^{-j-2})$ gives $o(t^{-j})$. For $y,z$ use their transverse equations. A term $t^{-j}p_j$ in $M(q/t)y$ gives order $t^{-j-1}$ in $y-Y_0$, again without raising the degree.
+
+Keep only the coefficient of $(\log t)^j$ at each $t^{-j}$ and use a formal variable $\xi$ for $(\log t)/t$. Uniqueness follows from the first differing order. This operation respects sums and products and kills $1/t$. It sends $q/t$ to $u-\xi F(u)$, and $x',y,z$ to $X,Y_0,Z_0$ respectively.
+
+
+\step{chords}{3.1}{Why there must be two opposite pairs}
+
+Write $\mathcal M=M(u-\xi F(u))$. The two surviving terms give
+\[
+ 0=[X,\mathcal M Y_0,Z_0]+[X,Y_0,\mathcal M Z_0]=-[\mathcal M X,Y_0,Z_0],
+\]
+since $X$ is a linear combination of $Y_0,Z_0$ modulo constants. For a slope $k$ let $M_k$ retain only the chords of slope $k$ between the points $P_i$ in the sum for $M(u)$. Their lengths along the velocity line scale by $1-\xi k$. Thus
+\[
+ \mathcal M X=\sum_k(1-\xi k)^{-3} M_k X .
+\]
+Project modulo $\U$, clear denominators and evaluate at $\xi=1/k$ for each nonzero slope. We get $M_k X\in\U$, also for the remaining zero slope by subtraction. Since $M_k A=kM_k X$, each $M_k$ preserves $\U$.
+
+\topic{A four-point argument}
+
+For each slope $k$, $f=M_k X$ is affine on the points and vanishes at the mass center by force cancellation. At a hull vertex at most one slope can be missing, meaning no chord there has that slope. Indeed for a missing slope $f$ vanishes there too, so all such affine functions are proportional. But
+\[
+ \sum_i m_i f_i P_i=-\frac{195a}{m_0}\sum_{\substack{i<j\\\text{slope }k}}
+             \frac{m_i m_j}{|X_j-X_i|}(1,k)
+\]
+is nonzero and has the specified slope. Three collinear points are impossible, since an endpoint would miss the two other slopes to the fourth point. There are at most four slopes, and each occurs at most twice. Hence two different pairings give parallel sides of a parallelogram. To see the parallelogram, label a vertex $O$ and its two paired neighbors $P,Q$. The fourth lies on the parallel to $OQ$ through $P$ and the parallel to $OP$ through $Q$. The diagonals each have their own slope. For each diagonal $f$ vanishes on the other, so the mass center lies on both. Opposite masses agree. The mass intervals in Theorem~\ref{main} are disjoint. This is the required contradiction.
+
+
+
+\step{time}{4}{A clock adapted to the central case}
+
+Rotate the transverse coordinates so that $Z_0=\gamma X$ with $\gamma\ne0$. This is possible because $X$ is in the span of the two independent transverse offsets. Write $Y=Y_0$ in these axes, so $X,Y$ are independent. The constant term of the coplanarity equation gives
+\[
+ B=(\alpha X+\beta Y,\;Y,\;\gamma X).
+\]
+Indeed subtract $\gamma f/t$ from the third column. Its transverse $1/t$ correction is proportional to $MX$, hence to $X$. The axial logarithm is proportional to $X$ too. Only the axial offset contributes to the constant determinant term. By reversing the $Y$ axis take $\beta\ge0$.
+
+\topic{Initial data without a logarithm}
+Write $Y=pX+T$ with $T=(0,0,\delta,\eta)\ne0$. Put $\ell=a\lambda$. For large $r$ use
+\[
+ H=1+\frac{\ell}{2r},\qquad
+ \tau=r-\ell\log(r+\ell/2)+\frac{\ell}{2H}-\ell-\alpha-\beta p.
+\]
+Set $s=1/r$ and $(U,W,\gamma N)=Hq(\tau)/r$ in relative columns. By~\eqref{offset} the coefficients at orders zero and one are
+\[
+ (X,0,0),\qquad (\beta T,pX+T,X).
+\]
+Write $M_s$ for the gravity matrix with coefficients $\mu_j$ at $(U,W,\gamma N)$, without $a$. The identity $\tau'=H^{-2}$ cancels velocity terms in $(Hq(\tau))''$. Using $H''=\ell/r^3$, each column $L=U,W,N$ satisfies
+\begin{equation}\label{clock}
+ s(1+\ell s/2)L''(s)=a(M_s+\lambda\,\mathrm{Id})L(s).
+\end{equation}
+
+\topic{Why coefficient comparison is valid}
+In the variable $r$, the second derivative of $Hq(\tau)$ is
+$(F(Hq(\tau)/r)+\ell Hq(\tau)/r)/(r^2H)$.
+Knowing $Hq(\tau)/r$ to error $o(r^{-n})$ gives this derivative to error $o(r^{-n-2})$. The constant force term cancels by centrality. For $n\ge1$, integration twice from infinity with fixed linear and constant terms gives one more order in $Hq(\tau)/r$. Thus one may use~\eqref{clock} to any required finite order.
+
+\step{powers}{5}{A determinant through order nine}
+
+Subscripts denote ordinary coefficients, without factorials. Write $M_s=\sum_{j\ge0}s^j M_j$ to the required order. For $n\ge1$, equation~\eqref{clock} gives
+\begin{equation}\label{rec}
+ L_{n+1}=\frac{a}{n(n+1)}
+ \left(\sum_{j=0}^n M_j L_{n-j}
+ +\lambda\Big(1-\frac{n(n-1)}2\Big)L_n\right).
+\end{equation}
+The squared distance between two rows is computed with weights $1,1,w$ on the three columns, where $w=\gamma^2$. If $D(s)$ is this squared distance and $E=D^{-3/2}$, then $2DE'+3D'E=0$. Hence
+\[
+ E_0=|\Delta X|^{-3},\qquad
+ E_n=-\frac{1}{2nD_0}\sum_{k=1}^n(2n+k)D_k E_{n-k}.
+\]
+This specifies the off-diagonal entries of $M_n$ by multiplication by $\mu_j$. Each diagonal entry makes the row sum zero.
+
+\topic{The first two tests}
+Write $V_n=[s^n][U,W,N]$. Coplanarity requires $V_n=0$. Put
+\[
+ \mathcal H(B,C)_i=\sum_{j\ne i}
+ \frac{\mu_j(B_j-B_i)(C_j-C_i)}{(X_j-X_i)|X_j-X_i|^3}.
+\]
+For $M=M_0$ let $\theta=\tr M+\lambda$. Define
+\[
+ P=[X,T,MT],\qquad J=\tfrac18[X,T,\mathcal H(T,T)].
+\]
+In the quotient by constants and $X$, the induced matrix has trace $\theta$. In particular $[X,T,M^2 T]=\theta P$. Substitution in~\eqref{rec} gives
+\begin{align}
+ V_4/a&=\beta P,\label{four}\\
+ V_5/a&=(1-4\beta^2)J+\tfrac14pP
+   +\tfrac1{24}a\beta(17\lambda-\theta)P.\label{five}
+\end{align}
+For a short way to check the expansion, subtract $pN$ from $W$ and then subtract $\beta(W-pN)$ from $U$. The new first column has no linear term. Subtract it from $N/s$ and use $M_1B=-3\beta\mathcal H(T,B)$. The full calculation is in~\lit{3}, Section~6.
+
+\step{chart}{6}{Five possible directions}
+
+The pair $(\delta,\eta)$ is nonzero. Rescale the series parameter to use either $T=(0,0,1,t)$ or $T=(0,0,0,1)$. In the first case replace the argument $s$ by $s/\delta$. This divides $a,p,\gamma$ by the old $\delta$. Rescale $N$ to keep $N_1=X$. This changes the three-column determinant by a nonzero factor. In particular, $a$ must now be allowed to be negative. The same argument with $\eta$ treats the second case.
+
+\topic{Nonzero shear}
+If $\beta\ne0$, equation~\eqref{four} requires $P=0$. This is a homogeneous quadratic in the two direction coordinates. At its possible roots the interval checks below exclude $J=0$. Consequently~\eqref{five} forces $\beta=1/2$. The coefficient $p$ in $Y$ is still unknown.
+
+\topic{Zero shear}
+Now $\beta=0$ and~\eqref{five} requires $J+pP/4=0$. Put $\mathcal L=M+\lambda\,\mathrm{Id}$ and $Z=\mathcal H(Y,Y)$. One more step of~\eqref{rec}, with $M_1=0$, gives
+\[
+ \frac{V_6}{a^2}
+ =-\frac{[X,Y,\mathcal L Z]}{96}
+ +\frac{[X,Y,\mathcal H(Y,\mathcal L Y)]}{20}
+ +\frac{[X,\mathcal L Y,Z]}{16}.
+\]
+Since $\mathcal L X=0$ and $\mathcal H(T,X)=MT$, substituting $Y=T+pX$ removes all powers of $p$ above one. The linear coefficient is $(7\theta+37\lambda)P/240$. Thus the condition
+\[
+ C=\frac{V_6}{a^2}-\frac{7\theta+37\lambda}{60}\frac{V_5}{a}=0
+\]
+depends only on the direction and the central diagram. Evaluate at $p=0$ to obtain a homogeneous cubic. At its possible roots we exclude $P=0$, which fixes $p=-4J/P$.
+
+\topic{Covering the projective line}
+For each ordering we check $P,C$ are both nonzero at $(0,1)$. In the first chart each has opposite strict signs at the ends of disjoint intervals, two intervals for $P$ and three for $C$. The intermediate value theorem and the degree bounds exhaust all real roots. Subsequent exclusions hold on the entire corresponding interval, including any root it contains.
+
+\step{degrees}{7}{Why only low-degree polynomials remain}
+
+Fix a candidate direction. We will need exact bounds on the degrees of the equations in the scale $a$, including the dependence of the unknown pitch $p$ and weight $w$.
+
+\topic{Give the initial data weights}
+In~\eqref{rec} replace the first-order data by
+\[
+ (e\beta T,\;eT+(er+u)X,\;X).
+\]
+For half shear take $r=0$. For zero shear take $r=-4J/P$ and $u=0$. The value $e=1$ recovers Section~6. Keep $w$ free, even allowing negative values for polynomial operations. All $V_n$ are polynomials in $a,e,u,w$, since only fixed gaps and integers enter denominators. Their weights are
+\[
+ \deg(a,e,u,w)=(1,1,1,2),\qquad \deg V_n=n-1.
+\]
+Indeed multiplying $a,e,u$ by $b\ne0$ and $w$ by $b^2$ replaces $s$ by $bs$ and divides the last column by $b$. The displayed degree is a homogeneity statement, allowing the zero polynomial.
+
+\topic{Three powers of the direction parameter}
+At $e=0$ each column is a multiple of $X$ modulo translations by~\eqref{central}. In half shear $P=0$ makes $\lin\{X,T\}$ invariant under $M$. All first variations in $e$ stay in this span by~\eqref{rec}. At a list of multiples of $X$ each squared gap is the original squared gap times the same scalar series. Its linearized force is therefore a sum of scalar series multiplying $M$ applied to the column variations.
+
+Consequently the determinant terms with one zeroth and two first variations vanish. Terms with two zeroth columns vanish as well. At zero shear the first and third columns are even in $e$ and the second is odd, giving the same cancellation. Thus $e^3$ divides the volume.
+
+\topic{The powers of the force}
+At $a=0$ the columns are linear in $s$. Thus $a$ divides $V_n$ for $n\ge4$. At zero shear simultaneously changing the signs of $s$ and $a$ and reversing the two transverse columns preserves the data and determinant. Even rows then have a factor $a^2$. The powers of $a$ and $e$ divide simultaneously, as one sees monomial by monomial.
+
+\step{pivots}{8}{Eliminating pitch, weight and scale}
+
+Set $e=1$. Use the rows $V_n/a^k$ with $k=1$, except that we use $k=2$ for the zero-shear eighth row. By Section~7 the remaining weighted degree in $a,u,w$ is at most $n-4-k$.
+
+\topic{The same pivot works at every scale}
+For half shear the sixth row has degree at most one, so it is affine in $a,u$ and independent of $w$. At $a=1$, subtract the value at $u=0$ from the value at $u=1$ to obtain its coefficient of $u$. We check this coefficient is nonzero. Hence $u=p$ is affine in $a$.
+
+For half shear take the seventh row after this substitution. For zero shear take the eighth row divided by $a^2$ with the pitch already set. Both have weighted degree at most two. They are affine in $w$ with coefficient independent of $a$. Again compute this coefficient by a difference at $a=1$ and verify that it is nonzero. Thus $w$ is quadratic at most in $a$. There is no positivity test on this substituted weight.
+
+\topic{The last two equations}
+After substitution, a solution would require a common nonzero root of
+\[
+ \begin{array}{c|cc}
+ & f(a) & g(a)\\ \hline
+ \beta=1/2 & V_8/a & V_9/a\\
+ \beta=0   & V_7   & V_9/a
+ \end{array}
+ \qquad\deg f\le3,\quad \deg g\le4.
+\]
+Here $V_7=a(V_7/a)$. Interpolation at $1,2,3,4$ for $f$ and also $5$ for $g$ determines $6f,24g$ by integer combinations of these values.
+
+\gap Start with polynomials $D=24g$ and $B=6f$. For nominal degrees $k+1,k$ form the remainder
+\[
+ B_k^2 D-\big(B_k D_{k+1}a+B_k D_k-D_{k+1}B_{k-1}\big) B .
+\]
+Its degree is at most $k-1$ and it vanishes at every common root. Replace the pair by $B$ and this remainder, using $k=3,2,1$ in succession. A nonzero final constant rules out a turn. The argument uses no division by a leading coefficient.
+
+\step{balance}{9}{Enclosing a central diagram without inversion}
+
+To apply the five tests we still need bounds on $x,y,\lambda$ that hold for every allowed mass and every central diagram. We can use a residual at just one trial list of four numbers.
+
+\topic{Fix translation and scale}
+Return to the ordered divided masses $m_i$ before normalizing the first to $195$. For any strictly increasing list $Y$ define
+\[
+ R_i(Y)=Y_i+\sum_{j\ne i}m_j
+          \frac{\operatorname{sgn}(j-i)}{(Y_j-Y_i)^2}.
+\]
+For any diagram satisfying~\eqref{central}, put $b=m_0/195$. Scaling the normalized coordinates $X$ by $(\lambda b)^{1/3}$ and then translating makes $R(Y)=0$. Indeed the force scales by the inverse square, and translation removes a common additive defect. Conversely the original data are recovered as
+\[
+ d=(Y_1-Y_0)/2,\qquad
+ X_i=(Y_i-Y_0)/d,\qquad \lambda=d^3/b.
+\]
+
+\topic{A residual is a position bound}
+Let $Z$ be an increasing trial list. If $i$ maximizes $Y_i-Z_i$, each term of the gravitational sum at $i$ for $Y$ is at least its counterpart for $Z$. For $j>i$ the positive gap has decreased, and for $j<i$ the negative gap has increased in magnitude. Thus $0=R_i(Y)\ge R_i(Z)+Y_i-Z_i$. A minimum gives the opposite inequality. It follows that
+\[
+ \max_i|Y_i-Z_i|\le\max_i|R_i(Z)|.
+\]
+This also proves uniqueness for a given order. We only need a bound on any diagram that could occur. Existence of a zero for every mass input is unnecessary.
+
+\topic{The mass intervals}
+All trial coordinates are integers times $2^{-256}$. Around each integer mass we use radius $2^{-199}$, greater than $10^{-60}$. Enclose the four residuals on these intervals, expand all $Z_i$ by their largest absolute bound and use the three recovery formulas. In the resulting diagram check that all consecutive gaps are strictly positive before dividing by them.
+
+\step{interval}{10}{Integer bounds for the calculation}
+
+Write $K=2^{256}$. A pair $(z,r)$ of integers with $r\ge0$ encloses the real numbers $x$ such that $|Kx-z|\le r$. A strict sign needs $|z|>r$ and a valid calculation. The following rules describe the computation, including enough rounding allowance to repeat it over the integers.
+
+\topic{Arithmetic}
+For addition or subtraction combine centers and add radii. For the product of $(z,r)$ and $(y,s)$ use
+\[
+ \left(\left\lfloor\frac{zy}{K}\right\rfloor,
+ \left\lfloor\frac{|z|s+|y|r+rs}{K}\right\rfloor+2\right).
+\]
+The extra two units cover rounding the center and the radius down. Exact zero factors may be handled separately. For division require $D=|y|-s>0$. Take $c=\operatorname{sgn}(y)\lfloor Kz/|y|\rfloor$, so $|Kz-yc|\le|y|$. Use
+\[
+ \left(c,\left\lfloor\frac{Kr+|c|s+|y|}{D}\right\rfloor+1\right).
+\]
+Indeed, if $x$ and $v$ lie in the two input intervals, multiply $Kx/v-c$ by $Kv$. Its numerator in absolute value is at most $Kr+|c|s+|y|$ and $|Kv|\ge D$. A failed division cannot justify a strict sign.
+
+\topic{Signs at a root}
+For each proposed center of a quadratic root use radius $2^{-186}$, and for each cubic root use $2^{-179}$. The tests of the low polynomial at the two endpoints use the full uncertain diagram and the exact endpoint. Every test on a root, such as $J\ne0$ or $P\ne0$, uses the entire direction interval as well. The endpoint signs and disjointness within each degree are checked separately.
+
+\gap For each interval, evaluate the required pivots, the two sets of samples in Section~8 and the three polynomial remainders. The sample calculations use a shifted representation to speed up integer reduction. Subtracting $2^{512}$ from its stored positive center recovers the signed center. The zero code signals loss of a bound. The Lean proofs check these rules over real inputs, including the effect of rounding.
+
+\step{example}{11}{One order in detail}
+
+Read the masses from left to right as $1,2,3,4$, with their permitted errors. The four trial sites of Section~9, rounded for display, are
+\[
+ (-2.513062,\;-1.435314,\;-0.151011,\;1.459181).
+\]
+The maximum absolute residual is bounded by
+$228646426184669016\,\cdot 2^{-256}$. The normalized diagram has
+\[
+ x\simeq4.383310,\qquad y\simeq7.371378,\qquad
+ \lambda\simeq30.513765.
+\]
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(386,66)
+\color{ruleink}\linethickness{.8pt}\put(14,32){\line(1,0){358}}
+\color{ink}
+\put(14,32){\circle*{7}}\put(111,32){\circle*{7}}
+\put(227,32){\circle*{7}}\put(372,32){\circle*{7}}
+\put(14,53){\makebox(0,0){$1$}}\put(111,53){\makebox(0,0){$2$}}
+\put(227,53){\makebox(0,0){$3$}}\put(372,53){\makebox(0,0){$4$}}
+\color{axis}
+\put(14,12){\makebox(0,0){$0$}}\put(111,12){\makebox(0,0){$2$}}
+\put(227,12){\makebox(0,0){$x$}}\put(372,12){\makebox(0,0){$y$}}
+\end{picture}
+
+{\small Mass centers above the velocity line, normalized coordinates below.}
+\end{center}
+
+\noindent The first two directions below solve the quadratic test and the last three solve the cubic test. The slopes are rounded to six decimals. The next column gives the sign of $J$ for the first two rows and $P$ for the other three. The two pivots are the coefficients of pitch $p$ and the weight $w$. A dash means the pitch is already fixed.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{crcccc}
+\hline
+Root of & Slope & $J$ or $P$ & Pitch & Weight & Remainder\\
+\hline
+$P$ & $1.544764$ & $+$ & $-$ & $+$ & $+$\\
+$P$ & $3.743137$ & $-$ & $+$ & $-$ & $+$\\
+$C$ & $0.968919$ & $-$ & \textemdash & $+$ & $-$\\
+$C$ & $2.268945$ & $+$ & \textemdash & $+$ & $-$\\
+$C$ & $13.386308$ & $-$ & \textemdash & $+$ & $+$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent The last column has no zero. Thus none of the five directions permits the volume to vanish through order nine. The decimals illustrate the calculation. The proof uses the full integer entries in the accompanying files.
+
+\step{twelve}{12}{Every ordering}
+
+A reversal changes the choice of positive direction on the same velocity line. It is therefore enough to take the smaller of the two end labels first. These twelve rows cover all $24$ permutations. Within each block the directions are sorted by increasing slope.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{c cc ccc}
+\hline
+Mass order & \multicolumn{2}{c}{Half shear} & \multicolumn{3}{c}{Zero shear}\\
+\hline
+$1,2,3,4$ & $+$ & $+$ & $-$ & $-$ & $+$\\
+$1,2,4,3$ & $+$ & $+$ & $-$ & $-$ & $+$\\
+$1,3,2,4$ & $+$ & $+$ & $+$ & $+$ & $+$\\
+$1,3,4,2$ & $-$ & $-$ & $+$ & $+$ & $+$\\
+$1,4,2,3$ & $-$ & $+$ & $+$ & $+$ & $-$\\
+$1,4,3,2$ & $+$ & $+$ & $+$ & $+$ & $+$\\
+$2,1,3,4$ & $+$ & $+$ & $-$ & $-$ & $+$\\
+$2,1,4,3$ & $+$ & $+$ & $-$ & $-$ & $+$\\
+$2,3,1,4$ & $+$ & $+$ & $+$ & $+$ & $-$\\
+$2,4,1,3$ & $-$ & $+$ & $+$ & $+$ & $+$\\
+$3,1,2,4$ & $-$ & $+$ & $-$ & $+$ & $+$\\
+$3,2,1,4$ & $+$ & $+$ & $+$ & $+$ & $+$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Each sign is that of the final constant in Section~8, evaluated using an interval containing the root. The role of a sign is solely to exclude zero. The branching test, degree bounds, inclusion of every root and nonvanishing pivots are also required. An isolated nonzero number from an approximate diagram would not suffice.
+
+\gap \labeltext{Conclusion.} A turn would select an order, a central configuration, a direction and a nonzero scale. The selected entry would have to vanish. Every entry above excludes that possibility. This proves Theorem~\ref{main}.\hfill$\square$
+
+\topic{Limits of the test}
+The calculation supplies a sufficient radius in mass space. It does not locate a maximal radius. At other masses the approach can fail, for example if the direction roots merge, the pivot vanishes, or the intervals cannot separate a residual from zero. Failure to certify a fixed plane does not construct a turning solution.
+
+\step{checks}{13}{Checking the theorem}\label{last}
+
+The proof is in the \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/uneven/masses/spacing/box}{companion directory}. Its source inventory pins the proof and its prerequisites. Follow the local \code{README.md} for the build, declaration scan and fresh kernel replay. The main files are as follows.
+
+\gap\labeltext{From motion to algebra.} \code{LineOpen.Restriction} gives the physical hypotheses. In \code{LinePath}, the degree and slope arguments are in \code{Degree} and \code{Slope}. The homogeneity argument uses formal polynomial substitution and reciprocal scaling. \code{Pass.excludes} proves that a verified diagram cannot pass the volume conditions. \code{fixed} joins the orders.
+
+\gap\labeltext{From real intervals to integers.} In \code{LineBox}, \code{certified} uses the central residual bound, and \code{certify} joins five direction tests. The files \code{Witness.lean} and \code{Order1234.lean} through \code{Order3214.lean} supply the integer data and proofs. \code{Conclusion.lean} gives \code{exact\_list} and the scaled result \code{positive\_scale}.
+
+\gap\labeltext{What is trusted?} A numerical search suggests the trial sites and root centers. Lean verifies their bounds and the sample calculations by kernel reduction. Python is optional. The signed table and rounded decimals summarize the calculation. Only the required exclusions enter the formal theorem.
+
+\topic{Sources}
+\begingroup\small
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \href{https://arxiv.org/pdf/1305.3191\#page=3}{Some Problems on the Classical N-Body Problem}, Problem~2 (2013), after Wintner, \S389bis.}
+\citeitem{2}{N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \href{https://arxiv.org/pdf/1910.05871\#page=12}{Chazy-Type Asymptotics and Hyperbolic Scattering for the $n$-Body Problem}, Theorem~4.1.}
+\citeitem{3}{Companion note \href{https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/uneven/VelocityLine.pdf}{\emph{Four escape velocities on a line}}, Sections~2--7 and Appendix~A. Sections~2--6 here adapt those reductions.}
+\citeitem{4}{Companion note \href{https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/uneven/masses/spacing/Spacings.pdf}{\emph{Four masses and three gaps}}, on ordering, central configurations and counting.}
+\citeitem{5}{Companion note \href{https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/uneven/masses/MassGrid.pdf}{\emph{One equation for four masses}}, Sections~1--2, the polynomial restriction on mass ratios.}
+
+\gap Ryan Duff directed the research. OpenAI Codex developed the arguments, wrote the Lean proofs and prepared this note. Computational checks and independent AI-assisted review do not constitute human peer review. No claim of priority is made.
+\endgroup
+\end{document}

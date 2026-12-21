@@ -8,6 +8,8 @@ Draw the four limiting velocities from a common origin. Suppose their tips lie a
 
 For example, take velocity coordinates 0, 1, 3 and 4. The gaps are 1, 2 and 1. With equal masses at the ends and equal masses in the middle, there are [both turning and fixed-plane examples](LineCensus/Motion.lean) with those very same velocities.
 
+For a contrasting case, suppose the masses are proportional to 1, 2, 3 and 4. The [four-mass proof](box/README.md) rules out the last possible pattern in each of the twelve orders up to reversal. This also works throughout a small interval of mass ratios.
+
 ## What turns and what is counted?
 
 The bodies move under Newtonian gravity in space, with positive masses and gravity, on a collision-free open interval containing every sufficiently late time. Each position divided by time has the stated limit. The bodies are eventually coplanar. A turn means that no fixed normal works throughout the interval. This concerns the plane of the bodies. The limiting velocities can be collinear even when the bodies never line up on the chosen interval.

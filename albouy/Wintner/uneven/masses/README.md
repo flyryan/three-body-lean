@@ -14,6 +14,8 @@ The proof gives no coefficients for $`P`$. The equation is necessary. A zero of 
 
 What if we also know the gaps? [Four masses and three gaps](spacing/Spacings.pdf) gives an exact answer for the mass order A, B, B, A and [counts possible choices](spacing/README.md) when both the gaps and masses vary.
 
+One concrete example goes further. The [four-mass paper](spacing/box/FourMasses.pdf) rules out a turn for masses in the proportions 1, 2, 3, 4 and gives an [explicit tolerance](spacing/box/README.md) for changing those proportions.
+
 ## How many assignments allow a turn?
 
 Choose a set of $`H`$ distinct positive masses. Give each of the four labelled bodies any one of them, allowing repetition. Count a list once if **some** choice of velocities and initial states gives a turning motion under these hypotheses. The count $`N`$ satisfies
