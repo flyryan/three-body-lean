@@ -58,6 +58,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   No, if the bodies separate with four distinct limiting velocities on one line. When they are eventually coplanar, a single fixed normal works throughout the collision-free motion. The proof covers [all twelve orders up to reversal](albouy/Wintner/uneven/masses/spacing/box/README.md) and a small interval of nearby mass ratios.
 
+* **[How many motions can turn?](albouy/Wintner/uneven/masses/spacing/profiles/Profiles.pdf)** (25 pages)
+
+  Suppose four bodies escape with distinct limiting velocities on a line and their masses cannot be paired by equality. If the plane keeps turning, [two bounds](albouy/Wintner/uneven/masses/spacing/profiles/README.md) apply. Half shear leaves at most 96 late motions up to the stated changes of coordinates and scale. Zero shear leaves at most 36 shapes of the speed and offset data. Existence in either case remains open.
+
 * **[Can four prescribed velocities give a turning plane?](albouy/Wintner/diagram/VelocityDiagram.pdf)** (8 pages)
 
   Draw the four limiting velocities as points. Can you exchange labels, preserving every mass and distance, and move at least one label to a different point? For four distinct noncentral velocities or a triangle with one point shared, that symmetry and coplanarity are necessary and sufficient. [Try the exact test](albouy/Wintner/diagram/README.md#run-the-test) with four masses and six squared relative speeds.
@@ -838,6 +842,8 @@ The [mass count](albouy/Wintner/uneven/masses/README.md#check-the-proof) uses on
 [The spacing check](albouy/Wintner/uneven/masses/spacing/README.md#check-the-proof) counts possible assignments when the gaps are also chosen from a list. It gives an exact test for the order A, B, B, A, including equal masses.
 
 [The four-mass proof](albouy/Wintner/uneven/masses/spacing/box/README.md#check-the-proof) rules out a turn for masses proportional to 1, 2, 3 and 4 in every order, including the central spacing patterns that the count leaves open.
+
+[The general test](albouy/Wintner/uneven/masses/spacing/profiles/README.md#when-is-a-turn-possible) asks when a prescribed velocity diagram allows a turn. Outside three exceptional shear values, the two outer masses must agree, the two inner masses must agree and the two velocity pairs must have a common midpoint. These conditions also suffice.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 

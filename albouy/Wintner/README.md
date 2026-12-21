@@ -30,6 +30,8 @@ This theorem leaves out bounded motions, clusters whose members have the same li
 
 **Can a remaining pattern be impossible?** Yes. With four distinct limiting velocities on a line, masses in the proportions 1, 2, 3, 4 force a fixed plane in every order if the bodies are eventually coplanar. [Read the paper](uneven/masses/spacing/box/FourMasses.pdf) or [check the proof](uneven/masses/spacing/box/README.md).
 
+**How many motions could turn?** For four distinct limiting velocities on a line and masses that cannot be paired by equality, [the general bounds](uneven/masses/spacing/profiles/README.md) leave at most 96 late motions up to equivalence at half shear, or 36 shapes of the data at zero shear. Whether any of them occur remains open.
+
 **What if two bodies share a limiting velocity?** A [separate four-body result](paired/README.md) covers the case where the three distinct velocity limits form a triangle. The masses at the two single vertices must agree, even for an equilateral triangle. Conversely, if those two masses agree, [a motion of this kind exists](paired/arrival/README.md). That proof chooses the triangle. With all four velocities prescribed, [the two sides from the shared vertex must also be equal](paired/triangles/README.md). That extra condition suffices. [Read the paper on necessity](paired/TurningPair.pdf) or [check the proof](paired/README.md#reproduction). The [angular momentum criterion](paired/rotor/README.md) also gives the rate at which the plane turns.
 
 ## What the symmetry does

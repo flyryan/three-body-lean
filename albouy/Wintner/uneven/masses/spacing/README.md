@@ -10,6 +10,8 @@ For example, take velocity coordinates 0, 1, 3 and 4. The gaps are 1, 2 and 1. W
 
 For a contrasting case, suppose the masses are proportional to 1, 2, 3 and 4. The [four-mass proof](box/README.md) rules out the last possible pattern in each of the twelve orders up to reversal. This also works throughout a small interval of mass ratios.
 
+For unpaired masses the [shear and counting paper](profiles/Profiles.pdf) continues past the spacing test. It bounds [the number of late motions at half shear](profiles/README.md) and explains why the count at zero shear only bounds the shapes of the data.
+
 ## What turns and what is counted?
 
 The bodies move under Newtonian gravity in space, with positive masses and gravity, on a collision-free open interval containing every sufficiently late time. Each position divided by time has the stated limit. The bodies are eventually coplanar. A turn means that no fixed normal works throughout the interval. This concerns the plane of the bodies. The limiting velocities can be collinear even when the bodies never line up on the chosen interval.

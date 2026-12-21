@@ -16,6 +16,8 @@ What if we also know the gaps? [Four masses and three gaps](spacing/Spacings.pdf
 
 One concrete example goes further. The [four-mass paper](spacing/box/FourMasses.pdf) rules out a turn for masses in the proportions 1, 2, 3, 4 and gives an [explicit tolerance](spacing/box/README.md) for changing those proportions.
 
+For all unpaired masses the [next two bounds](spacing/profiles/README.md) concern distinct late motions at half shear and shapes of the speed and offset data at zero shear. They leave open whether either kind of turn occurs.
+
 ## How many assignments allow a turn?
 
 Choose a set of $`H`$ distinct positive masses. Give each of the four labelled bodies any one of them, allowing repetition. Count a list once if **some** choice of velocities and initial states gives a turning motion under these hypotheses. The count $`N`$ satisfies

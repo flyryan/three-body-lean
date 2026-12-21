@@ -28,6 +28,8 @@ For a prescribed order, [the exact reflection test](../albouy/Wintner/uneven/mas
 
 For all twelve orders up to reversal, [the interval proof](../albouy/Wintner/uneven/masses/spacing/box/LineBox/Conclusion.lean#L48) includes masses within $10^{-60}$ of 1, 2, 3 and 4 after division by one positive scale. The [reading guide](../albouy/Wintner/uneven/masses/spacing/box/README.md) explains why even the last candidate spacings force a fixed plane.
 
+With four distinct limiting velocities on one line, [the shear test](../albouy/Wintner/uneven/masses/spacing/profiles/LineBridge/Results.lean#L66) decides existence outside zero and the two half values. For unpaired masses, [the remaining alternatives](../albouy/Wintner/uneven/masses/spacing/profiles/LineZero/Physical.lean#L33) bound late motions at half shear and pairs of columns at zero shear. The [paper](../albouy/Wintner/uneven/masses/spacing/profiles/Profiles.pdf) explains the difference.
+
 The one-orbit results have separate Lean packages. See the [statement and audit guide for state equations](../albouy/problem3/ordinary/Verification.md), the [single observation with time](../albouy/problem3/time/README.md#formal-statements) and the [several-date comparison](../albouy/problem3/dates/README.md#formal-statements).
 
 For three bodies that stay on a line, see [the single-arc result](../albouy/problem3/line/lean/proof/LineCompleteFinal.lean#L21) and [the complete classification at fixed energy and angular momentum](../albouy/problem3/line/lean/proof/LineCatalogDescription.lean#L13). The [guide](../albouy/problem3/line/Verification.md) explains the conditions when those quantities vary.
