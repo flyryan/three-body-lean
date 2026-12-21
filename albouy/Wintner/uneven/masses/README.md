@@ -16,7 +16,7 @@ What if we also know the gaps? [Four masses and three gaps](spacing/Spacings.pdf
 
 One concrete example goes further. The [four-mass paper](spacing/box/FourMasses.pdf) rules out a turn for masses in the proportions 1, 2, 3, 4 and gives an [explicit tolerance](spacing/box/README.md) for changing those proportions.
 
-For all unpaired masses the [next two bounds](spacing/profiles/README.md) concern distinct late motions at half shear and shapes of the speed and offset data at zero shear. They leave open whether either kind of turn occurs.
+For every unpaired list the [shear bounds](spacing/profiles/README.md) restrict the shapes of the limiting data. Bounding the two scales left at zero shear gives [at most 672 late motions](spacing/profiles/finite/README.md) for the whole list. It remains open whether any unpaired list allows even one.
 
 ## How many assignments allow a turn?
 

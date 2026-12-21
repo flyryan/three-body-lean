@@ -12,7 +12,7 @@ For a fixed order, [four masses and three gaps](masses/spacing/README.md) gives 
 
 For [masses in the proportions 1, 2, 3, 4](masses/spacing/box/README.md), the higher-order constraints eliminate every order, even after small changes to the ratios.
 
-For other masses, [the shear test](masses/spacing/profiles/README.md) settles the existence question outside three shear values. For unpaired masses the two remaining bounds give separate counts for late motions and shapes of the limiting data.
+For other masses, [the shear test](masses/spacing/profiles/README.md) decides existence outside three shear values. The [count of late motions](masses/spacing/profiles/finite/README.md) covers all shears. There are infinitely many such motions exactly when the masses can be paired by equality.
 
 There is a second way to answer the question for some exact rational inputs. Here the velocity points are at **0, 2, 3 and 6**, with masses in that order. All three rows are central configurations of velocity points.
 

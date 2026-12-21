@@ -10,7 +10,7 @@ For example, take velocity coordinates 0, 1, 3 and 4. The gaps are 1, 2 and 1. W
 
 For a contrasting case, suppose the masses are proportional to 1, 2, 3 and 4. The [four-mass proof](box/README.md) rules out the last possible pattern in each of the twelve orders up to reversal. This also works throughout a small interval of mass ratios.
 
-For unpaired masses the [shear and counting paper](profiles/Profiles.pdf) continues past the spacing test. It bounds [the number of late motions at half shear](profiles/README.md) and explains why the count at zero shear only bounds the shapes of the data.
+For unpaired masses the [shear and counting paper](profiles/Profiles.pdf) bounds the number of late motions at half shear and the shapes of the data at zero shear. A [bound on both scales](profiles/finite/README.md#why-672) then gives at most 672 late motions in all.
 
 ## What turns and what is counted?
 

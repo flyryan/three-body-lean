@@ -13,7 +13,7 @@ Fix gravity and the four positive masses. Call the masses unpaired if there is n
 Subtract the linear motion and its logarithmic correction. An offset across the velocity line can come with a proportional shift along it. The coefficient of this shift in the coordinates on page 2 is the **shear**. If the masses are unpaired and there is no fixed plane, only two cases remain.
 
 * **Nonzero shear.** Its magnitude must be $1/2$. There are at most [96 late motions](LineNormal/Physical.lean#L23), including [at most eight per order](LineNormal/Eight.lean#L46) of the four velocities up to reversal. A [single change of coordinates](LineNormal/Change.lean#L18) may change the origin, axes, drift, time origin and Newtonian scale. All four labels must then match in both position and velocity at every sufficiently late time.
-* **Zero shear.** At most [36 pairs of columns](LineZero/Physical.lean#L22) describe the relative speeds and transverse offsets, [at most three per order](LineZero/Census.lean#L22). The theorem leaves two positive scales free. Each pair describes a shape of the data. The number of motions realizing a given shape is still unknown.
+* **Zero shear.** At most [36 pairs of columns](LineZero/Physical.lean#L22) describe the relative speeds and transverse offsets, [at most three per order](LineZero/Census.lean#L22). This calculation leaves two positive scales free. The [companion paper](finite/FiniteMotions.pdf) bounds the choices of those scales and obtains [at most 576 late motions at zero shear](finite/LineFibre/Physical.lean#L43).
 
 For masses proportional to 1, 2, 3, 4 and near those ratios the [separate interval proof](../box/README.md) excludes both cases.
 

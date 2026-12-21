@@ -62,6 +62,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   Suppose four bodies escape with distinct limiting velocities on a line and their masses cannot be paired by equality. If the plane keeps turning, [two bounds](albouy/Wintner/uneven/masses/spacing/profiles/README.md) apply. Half shear leaves at most 96 late motions up to the stated changes of coordinates and scale. Zero shear leaves at most 36 shapes of the speed and offset data. Existence in either case remains open.
 
+* **[Which masses allow infinitely many turning motions?](albouy/Wintner/uneven/masses/spacing/profiles/finite/FiniteMotions.pdf)** (17 pages)
+
+  For four bodies escaping with distinct limiting velocities on one line, there is a continuum of different turning motions exactly when the masses split into two equal pairs. Every other list leaves [at most 672 late motions](albouy/Wintner/uneven/masses/spacing/profiles/finite/README.md), counting together motions related by a change of frame, time origin or Newtonian scale. It remains open whether any unpaired list admits even one.
+
 * **[Can four prescribed velocities give a turning plane?](albouy/Wintner/diagram/VelocityDiagram.pdf)** (8 pages)
 
   Draw the four limiting velocities as points. Can you exchange labels, preserving every mass and distance, and move at least one label to a different point? For four distinct noncentral velocities or a triangle with one point shared, that symmetry and coplanarity are necessary and sufficient. [Try the exact test](albouy/Wintner/diagram/README.md#run-the-test) with four masses and six squared relative speeds.
@@ -844,6 +848,8 @@ The [mass count](albouy/Wintner/uneven/masses/README.md#check-the-proof) uses on
 [The four-mass proof](albouy/Wintner/uneven/masses/spacing/box/README.md#check-the-proof) rules out a turn for masses proportional to 1, 2, 3 and 4 in every order, including the central spacing patterns that the count leaves open.
 
 [The general test](albouy/Wintner/uneven/masses/spacing/profiles/README.md#when-is-a-turn-possible) asks when a prescribed velocity diagram allows a turn. Outside three exceptional shear values, the two outer masses must agree, the two inner masses must agree and the two velocity pairs must have a common midpoint. These conditions also suffice.
+
+[The finite list theorem](albouy/Wintner/uneven/masses/spacing/profiles/finite/README.md#why-672) bounds the two missing scales at zero shear. For unpaired masses it gives at most 576 late motions there and 96 at nonzero shear, for any fixed positive gravitational constant.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 

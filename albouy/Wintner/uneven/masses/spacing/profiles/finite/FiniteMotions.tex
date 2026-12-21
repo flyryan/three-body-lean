@@ -1,0 +1,527 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Four escapes and a turning plane},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={A finite list of motions or a continuum for fixed masses}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four escapes and a turning plane}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{maps}{Proof}\enspace\hyperlink{checks}{Checks}}
+\fancyfoot[L]{\small\color{ink}Four-body motion\quad$\cdot$\quad Research note}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.045}
+\newtheorem{thm}{Theorem}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\tagword}[1]{{\small\color{axis}\textsf{\bfseries #1}}}
+\newcommand{\tested}{\color{axis}$\bullet$}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\moment}{\mathcal B}
+\newcommand{\mline}{\mathcal V}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\framecol}[1]{\boldsymbol{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cP}{\mathcal P}
+\begin{document}
+\hypertarget{answer}{}\pdfbookmark[1]{The result}{opening}
+\noindent\tagword{FOUR-BODY MOTION}\par\vspace{.9em}
+{\noindent\huge\bfseries\color{ink}Four escapes and a turning plane\par}
+\vspace{.5em}
+{\noindent\large A finite list of motions or a continuum for fixed masses\par}
+\bigskip
+
+\noindent Suppose four bodies fly apart. Draw their limiting velocities from the same point. The tips are distinct and lie on a line. At each late time, the four \emph{positions} are coplanar, yet no single plane orientation works throughout the motion. How many different motions can the same four masses produce?
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(362,59)
+\put(10,26){\color{ruleink}\line(1,0){342}}
+\put(31,26){\color{axis}\circle*{6}}\put(131,26){\color{accent}\circle*{6}}
+\put(231,26){\color{accent}\circle*{6}}\put(331,26){\color{axis}\circle*{6}}
+\put(31,40){\makebox(0,0){\color{axis}$a$}}
+\put(131,40){\makebox(0,0){\color{accent}$b$}}
+\put(231,40){\makebox(0,0){\color{accent}$b$}}
+\put(331,40){\makebox(0,0){\color{axis}$a$}}
+\put(31,11){\makebox(0,0){$0$}}\put(131,11){\makebox(0,0){$2$}}
+\put(231,11){\makebox(0,0){$4$}}\put(331,11){\makebox(0,0){$6$}}
+\end{picture}\par
+{\small In Section~2 the letters give masses, the numbers limiting velocities.\\
+Keeping the two outside gaps fixed, vary the middle gap.}
+\end{center}
+
+\topic{The answer depends only on the mass repetitions}
+Keep gravity and the four positive masses fixed. Count motions up to changes of frame, time origin and Newtonian scale, retaining all four labels.
+
+\gap\labeltext{Two equal-mass pairs.} If the masses can be written as $a,a,b,b$ in some order, including $a=b$, there is a continuum of such motions. One ratio of two limiting speeds of separation already distinguishes the examples.
+
+\gap\labeltext{Every other mass list.} There are at most \textbf{672} different late motions. This includes four distinct masses, one equal pair with two other masses, and three equal masses with a different fourth.
+
+\topic{Why finiteness matters}
+Wintner asked whether a plane that changes orientation requires symmetry of the masses and configurations~\lit{1}. In this escape problem a previous reduction~\lit{3} left two real scales free in one case. We show that a fixed shape of the limiting data allows at most sixteen choices for the two scales together. Thus a possible exception to symmetry with unpaired masses has only finitely many alternatives at those masses.
+
+\gap We do not know whether one such exception exists. The upper bound need not be sharp. The argument requires four separated, collinear velocity tips. Bounded motions and repeated limiting velocities are outside its scope.
+
+\step{definition}{1}{What counts as the same motion?}
+
+Let $G>0$, $m_i>0$ for $0\le i\le3$ and
+\begin{equation}\label{newton}
+ q_i''=F_i(q),\qquad F_i(Q)=G\sum_{j\ne i}m_j
+ \frac{Q_j-Q_i}{\norm{Q_j-Q_i}^3}.
+\end{equation}
+Take ordinary collision-free solutions in $\R^3$ on connected open intervals $I$ containing a future ray. Require $q_i(t)/t\to u_i$ with the $u_i$ distinct on an affine line. The four positions must lie in some affine plane at each sufficiently late time. The plane may depend on time.
+
+\gap Call the motion \emph{turning} if there is no nonzero $n\in\R^3$ for which
+\[
+ n\cdot(q_i(t)-q_j(t))=0
+ \quad\text{for every }i,j\text{ and every }t\in I .
+\]
+This formulation allows the center of mass to drift. It needs no choice of normal at a lineup. On the ordinary interval the solution is real analytic, so a fixed normal valid throughout a tail would be valid on all of $I$.
+
+\topic{Changes of frame and units}
+Two motions count together if their positions and velocities agree for every sufficiently large time after a single transformation
+\begin{equation}\label{match}
+ \widehat q_i(t)=c^2 R q_i((t+\tau)/c^3)+d+te,\qquad
+ \widehat q'_i(t)=c^{-1} R q'_i((t+\tau)/c^3)+e .
+\end{equation}
+Here $c>0$, $R$ is orthogonal, $\tau\in\R$ and $d,e\in\R^3$. Reflections are allowed. Label $i$ must still agree with label $i$. These transformations form a group and preserve~\eqref{newton}.
+
+\topic{Which lists are finite?}
+For instance $(1,1,3,3)$ allows infinitely many different turns by Section~2. The list $(1,1,1,3)$ belongs to the finite side, even though three labels can be permuted without changing any mass.
+
+\begin{thm}\label{main}
+The turning motions just defined have a finite set of equivalence classes if and only if the masses cannot be partitioned into two equal-mass pairs. In the finite case there are at most $672$ classes. In the other case the set of classes has the cardinality of the continuum.
+\end{thm}
+
+\noindent A count of classes says nothing about continuation through collisions. In the construction below the start of the ordinary interval can depend on the motion.
+
+\step{family}{2}{A speed ratio that records the motion}
+
+For distinct tips $u_i$, define the corrected offsets
+\begin{equation}\label{offset}
+ B_i=\lim_{t\to\infty}(q_i(t)-t u_i+F_i(u)\log t).
+\end{equation}
+These limits exist. Indeed $q''=O(t^{-2})$, so $q'\to u$, $q'=u+O(t^{-1})$ and $q=tu+O(\log t)$. Substitution gives
+$q''=t^{-2}F(u)+O(t^{-3}\log t)$. Two integrations give~\eqref{offset} with error $O(t^{-1}\log t)$. See also the general expansion in~\lit{2}.
+
+\topic{Any such data specify one tail}
+Put $Q(t)=tu-F(u)\log t+B$. For arbitrary $B$ solve
+\[
+ D(t)=\int_t^\infty(s-t)\big(F(Q(s)+D(s))-s^{-2}F(u)\big)\,\dd s .
+\]
+For $\sup_{t\ge T}\norm{D(t)}\le1$ all configurations $(Q+D)/t$ stay in a fixed collision-free neighborhood of $u$ when $T$ is large. The integrand inside the parentheses is $O(s^{-3}\log s)$ and is Lipschitz in $D(s)$ with constant $C/s^3$. On bounded continuous functions the map preserves the closed unit ball for large $T$ and has Lipschitz constant at most $C/(2T)$. The fixed point gives a solution $q=Q+D$ by differentiation. Every solution with these data satisfies this equation on a sufficiently late ray, proving uniqueness there.
+
+\topic{An explicit continuum}
+Order the labels so that $m_0=m_3$ and $m_1=m_2$. For any $\rho>2$ set
+\[
+ X=(0,2,\rho,\rho+2),\quad Y=(0,0,1,1),\qquad
+ u=(X,0,0),\quad B=(0,Y,X)
+\]
+in spatial columns. Reversing the labels and reflecting in the common moving midpoint preserves the data. Indeed the opposite forces at $u$ sum to zero. Uniqueness gives $q_0+q_3=q_1+q_2$ on the tail, hence coplanarity. A fixed normal would annihilate the relative velocities and then the relative offsets, impossible by independence of $X,Y$.
+
+\gap Equation~\eqref{match} preserves $2\norm{u_2-u_0}/\norm{u_1-u_0}=\rho$. These examples are therefore distinct. Initial states at integer times on the tails give the matching cardinality upper bound by ordinary uniqueness.
+
+\step{maps}{3}{From a motion to two scale parameters}
+
+For the rest of the proof the masses are unpaired. We give the reduction we use from~\lit{3} explicitly, so that its role is separate from the new count. All of its hypotheses are those of Section~1. Work modulo constant columns, equivalently subtract the entry for the first body. Write $[A,B,C]$ for the resulting $3\times3$ determinant.
+
+\topic{Input from the velocity and offset calculation}
+Read the labels along the velocity line, up to reversal. Put the shorter of the two outside gaps first and fix its length at two. The 24 label orders give twelve up to reversal. In adapted axes and after~\eqref{match}, the relative data have the form
+\begin{equation}\label{picture}
+ u=(X,0,0),\qquad B=(\beta \rho Y,\rho Y,hX),
+ \quad X=(0,2,x_2,x_3),\quad \rho,h>0 .
+\end{equation}
+Here $2<x_2<x_3$, $x_3-x_2\ge2$ and $Y$ is independent of $X$. The number $\beta$ is the shear. Its absolute value compares the axial component of the offset, modulo $X$, with the other independent offset column.
+
+\begin{enumerate}
+\item The velocity sites are central. The relative axial force on $X$ is $-\lambda X$ for a positive $\lambda$. The sites and $\lambda$ are fixed by the order and masses with $G$ given.
+\item If $\beta\ne0$, then $|\beta|=1/2$. At most eight motion classes occur per order.
+\item If $\beta=0$, there are at most three choices of $Y$ up to nonzero scalar per order. Once a representative is chosen, $\rho$ and $h$ are the only remaining numbers. The frame conditions used below are stated in Section~4.
+\end{enumerate}
+
+\noindent These are the centrality reduction and Sections~7--10 of~\lit{3}. The count for nonzero shear is already a count of motions. For zero shear it would be incorrect to count just the three choices of $Y$. We will prove that for \emph{each} choice at most sixteen positive pairs $(\rho,h)$ are possible.
+
+\topic{Plan of the argument}
+The scales enter polynomial equations through the volumes of four positions. We use the boundary where one squared scale is zero to prevent those equations from vanishing on a whole graph. The first four odd tests control the number of points over any fixed value of that scale.
+
+\step{matrix}{4}{The force on relative columns}
+
+Write $\mu_i=Gm_i/\lambda$ and $\Delta_{ij}A=A_j-A_i$. Each of the following expressions is taken modulo a common translation:
+\begin{align*}
+ (MA)_i &=\sum_{j\ne i}\mu_j\frac{\Delta_{ij} A}{|\Delta_{ij}X|^3},\\
+ \hh(A,B)_i&=\sum_{j\ne i}\mu_j
+ \frac{\Delta_{ij}A\,\Delta_{ij}B}{\Delta_{ij}X\,|\Delta_{ij}X|^3}.
+\end{align*}
+Thus $MX=-X$ and $\hh(X,A)=MA$. To see why centrality fixes the sites in a given order, center by mass and rescale the sites to set the unnormalized force rate to one. The sites are a critical point of the strictly convex function
+\[
+ \sum_{i<j}\frac{Gm_im_j}{X_j-X_i}+\tfrac12\sum_i m_i X_i^2
+\]
+on the ordered chamber. Restoring the first gap to two fixes the scale.
+
+\topic{Two facts from the direction test in~\lit{3}}
+At zero shear $Z=MY$ gives a basis $X,Y,Z$. Moreover
+\begin{equation}\label{flat}
+ [X,Y,\hh(Y,Y)]=0 .
+\end{equation}
+In the quotient by $X$, the induced map of $M$ has two independent real eigenlines. At least one representative $T$ of these two directions satisfies
+\begin{equation}\label{live}
+ [X,T,\hh(T,T)]\ne0 .
+\end{equation}
+Whether this determinant vanishes is independent of adding a multiple of $X$ to the representative of an eigenline.
+
+\gap For orientation, the fifth volume equation~\eqref{flat} fixes the component of $Y$ along $X$. For $Y=T+pX$ it reads
+$[X,T,\hh(T,T)]+2p[X,T,MT]=0$.
+The singular case $[X,T,MT]=0$ for an actual turn is excluded in~\lit{3}, Section~8.3. Eliminating $p$ from the next equation gives a nonzero homogeneous cubic on the two-dimensional quotient. This explains the three directions. The separate test~\eqref{live} uses the uniqueness in Section~8 of~\lit{3} of a direction satisfying the first three force conditions.
+
+\step{time}{5}{A clock with no logarithm}
+
+Use $\beta=0$ in~\eqref{picture}. To reach this normalization, recall that changing time units changes even the \emph{constant} term of the expansion. For relative data, \eqref{match} gives
+\[
+ \widehat u=c^{-1}Ru,\qquad
+ \widehat B=c^2R\big(B+\tau u/c^3+F(u)\log(c^3)\big).
+\]
+Centrality makes the last correction parallel to the relative velocity column. A time shift removes the axial offset along $X$. Two independent axis reflections then allow $\rho,h>0$.
+
+\topic{Rescale the three columns}
+For large $R_0$ set $s=\lambda/R_0$ and
+\[
+ H=1+\frac{\lambda}{2R_0},\qquad
+ t=R_0-\lambda\log(R_0+\lambda/2)+\frac{\lambda}{2H}-\lambda .
+\]
+Since the corrected offsets are as in~\eqref{picture}, the relative positions obey
+\[
+ \frac{H q(t)}{R_0}=(U,\sqrt r\,W,\sqrt w\,N),\qquad
+ r=(\rho/\lambda)^2,\quad w=(h/\lambda)^2,
+\]
+where the constant and linear coefficients of the three columns are
+\begin{equation}\label{init}
+ (U_0,W_0,N_0)=(X,0,0),\qquad (U_1,W_1,N_1)=(0,Y,X).
+\end{equation}
+For example $t=R_0-\lambda\log R_0-\lambda/2+o(1)$, so multiplying the axial column by $H$ cancels its constant term.
+
+\gap Write $M_s$ for the matrix defined as in Section~4 but with distances between the rows of $(U,\sqrt r\,W,\sqrt w\,N)$. Differentiating in $R_0$ gives $\dd t/\dd R_0=H^{-2}$. In the second derivative of $Hq(t)$ the velocity terms therefore cancel. Returning to $s$ gives, for each $C=U,W,N$,
+\begin{equation}\label{eq}
+ q_*(s) C''= C+M_s C,\qquad q_*(s)=s(1+s/2).
+\end{equation}
+Call $r$ the width and $w$ the height in the parameter plane. Both are \emph{squared} scales. Each positive pair $(r,w)$ determines $\rho,h$ uniquely.
+
+\step{series}{6}{Polynomial tests from coplanarity}
+
+Subscripts indicate ordinary coefficients of powers of $s$. At an edge use $\Delta$ for its oriented difference and write
+\[
+ D=(\Delta U)^2+r(\Delta W)^2+w(\Delta N)^2,\qquad E=D^{-3/2}.
+\]
+The initial value $E_0=|\Delta X|^{-3}$ is fixed. For $i\ge1$ the identity $2D E'+3D'E=0$ and~\eqref{eq} give
+\begin{align}
+ E_i&=-\frac{1}{2iD_0}\sum_{j=1}^i(2i+j)D_j E_{i-j},\label{edge}\\
+ C_{i+1}&=\frac{1}{i(i+1)}
+ \left(\sum_{j=0}^i M_j C_{i-j}+\left(1-\frac{i(i-1)}2\right)C_i\right).
+ \label{steprec}
+\end{align}
+Here $M_j$ uses the coefficients $E_j$ in the edge sum. This is a triangular recurrence over $\R[r,w]$ because the unknown $C_{i+1}$ does not occur on the right.
+
+\topic{Why the formal coefficients apply}
+Finite asymptotic expansions suffice. With $S=Hq(t)/R_0$, the equation in $R_0$ is
+\[
+ (Hq(t))''=\frac{F(S)+\lambda S}{R_0^2 H}.
+\]
+The numerator has zero constant term by centrality. Starting from~\eqref{init}, an expansion of $S$ with error $o(R_0^{-i})$, $i\ge1$, gives this derivative with error $o(R_0^{-i-2})$. Integrate twice at infinity using the fixed slope and constant, then divide by $R_0$. This adds an order and gives exactly~\eqref{steprec}.
+
+\gap Let $V_j$ be the coefficient of $s^j$ in $[U,W,N]/[X,Y,Z]$. A turn requires every $V_j$ to vanish. At $r=0$ the columns $U,N$ remain multiples of $X$, since their edge factors relative to the starting edges agree and $MX=-X$. Thus each $V_j$ is divisible by $r$. Define $P_j=V_j/r$ for all $j$. To bound the two scales we need only the eighteen equations
+\[
+ P_j(r,w)=0,\qquad 6\le j\le23 .
+\]
+
+\step{degrees}{7}{Keeping track of both scales}
+
+The same recurrence gives two bounds. First,
+\begin{equation}\label{cap}
+ [r^a w^b]P_j=0\quad\text{if}\quad 2(a+b)>j-5 .
+\end{equation}
+Second, a coefficient on the boundary $2(a+b)=j-5$ is particularly simple. Define the even moment $S_d$ to be the $Z$ coordinate in the basis $X,Y,Z$ of the relative column
+\[
+ \left(\sum_{j\ne i}\mu_j\frac{\Delta_{ij}X}{|\Delta_{ij}X|^3}
+ \left(\frac{\Delta_{ij}Y}{\Delta_{ij}X}\right)^{2d}\right)_{i=0}^3.
+\]
+Then $S_1=0$ by~\eqref{flat}. For $d\ge1$, $m\ge d$ one has
+\begin{equation}\label{top}
+ [r^{d-1}w^{m-d}]P_{2m+3}=
+ -\frac{2}{2m(2m+1)(2m+2)}
+ \binom{-3/2}{m}\binom{m}{d} S_d .
+\end{equation}
+
+\topic{Proof by counting powers}
+Insert a formal parameter $a_*$ multiplying the right side of~\eqref{eq}, replacing $q_*$ by $s(1+a_*s/2)$. Give $a_*$ weight one and $r,w$ weight two. Inductively $U_i$ and $E_i$ have weight $i$, and $W_i,N_i$ have weight $i-1$. Indeed their zero constant terms make all summands in $D_i$ have weight $i$. Equation~\eqref{edge} preserves this rule, and every update in~\eqref{steprec} introduces $a_*$. Thus $V_j$ has weight $j-2$. At $a_*=0$ the columns are $X,sY,sX$, whose determinant vanishes. Removing $r$ gives~\eqref{cap}.
+
+\gap The boundary uses exactly one power of $a_*$. Hence only the first update of the free columns matters. Varying $W$ contributes zero because the other two columns are parallel. The edge expansion is the binomial series of
+$(1+s^2(r(\Delta Y/\Delta X)^2+w))^{-3/2}$.
+The two orders of integration give the difference
+$1/((2m+1)(2m+2))-1/(2m(2m+1))$. Taking the $Z$ coordinate proves~\eqref{top}.
+
+\step{pressure}{8}{Symmetry in the mass inner product}
+
+Write the force columns in the fixed basis
+\begin{equation}\label{coeff}
+\begin{aligned}
+ MZ&=bX-nY-kZ, &\hh(Y,Y)&=cX+A Y,\\
+ \hh(Y,Z)&=dX+B Y+D Z, &\hh(Z,Z)&=eX+L Y+E Z .
+\end{aligned}
+\end{equation}
+In this section and below $B,D,E$ in scalar formulas refer to~\eqref{coeff}. The offset data and the edge series will no longer be needed.
+
+\gap Use the mass inner product on centered columns. On representatives modulo constants this is
+\[
+ \ip{U}{V}=\frac{1}{\sum_i\mu_i}\sum_{i<j}\mu_i\mu_j
+        \Delta_{ij}U\,\Delta_{ij}V.
+\]
+Summing over unordered edges gives
+$\ip{U}{MV}=-\sum_{i<j}\mu_i\mu_j\Delta_{ij}U\Delta_{ij}V/|\Delta_{ij}X|^3$.
+In particular $M$ is self-adjoint and negative definite. Inserting another factor $\Delta_{ij}W/\Delta_{ij}X$ gives the fully symmetric form $\ip{U}{\hh(V,W)}$.
+
+\topic{Project away the velocity line}
+Set $u_*=\ip{X}{Y}/\norm{X}^2$ in this inner product, $Y_0=Y-u_* X$, $Z_0=Z+u_* X$. Then $Z_0=MY_0$. The two columns form a basis of $X^\perp$, and
+\[
+ MZ_0=-nY_0-kZ_0,\qquad b=(n-k+1)u_*.
+\]
+The determinant $n$ and negative trace $k$ of the restriction are positive. Write
+\[
+ P=\norm{Y_0}^2,\quad T=-\ip{Y_0}{Z_0},\quad R=\norm{Z_0}^2=kT-nP .
+\]
+All are positive. When $A=D=0$, pairing $\hh(Y,Y)$ with $Z$ and $\hh(Z,Z)$ with $Y$ gives
+\begin{equation}\label{sym}
+ BP=u_*(T-R),\qquad
+ LP=(E-B-b)T-(k-1)BP .
+\end{equation}
+Indeed the second identity first gives
+$LP-ET=-BT+u_*((k-1)R-nT)$.
+Substitute the first identity and $R=kT-nP$.
+
+\step{variation}{9}{An impossible boundary value}
+
+\textbf{Claim.} For every real $w$, at least one $P_j(0,w)$, $6\le j\le23$, is nonzero. This concerns the quotient after division by $r$. The undivided volumes vanish identically at $r=0$.
+
+\gap To prove the claim differentiate in $r$ at zero. Write $U=xX$, $N=zX$ there and let
+\[
+ f=(x^2+wz^2)^{-3/2},\qquad g=(x^2+wz^2)^{-5/2}.
+\]
+At this boundary the three equations read
+\[
+ q_* x''=(1-f)x,\qquad q_* z''=(1-f)z,\qquad q_* W''=W+fMW .
+\]
+Use a dot for $\partial_r|_{r=0}$, holding $w$ fixed. Put
+\[
+ J=x\dot U+wz\dot N,\qquad R_*=MJ+\tfrac12\hh(W,W).
+\]
+For $(C,h_*)=(\dot U,x)$ or $(\dot N,z)$ differentiation gives
+\begin{equation}\label{var}
+ q_* C''=C+fMC-3g h_*R_*,\qquad C_0=C_1=0 .
+\end{equation}
+Indeed the variation of the squared edge length is
+$2\Delta X\Delta J+(\Delta W)^2$. In the varied inverse cube this multiplies the unvaried radial edge, giving exactly the two terms in $R_*$.
+
+\topic{Only six numbers enter linearly}
+In $W=\xi X+yY+z_*Z$, the pair $(y,z_*)$ depends only on $k,n,w$, and $\xi$ is proportional to $b$. In $\hh(W,W)$ the quadratic term $\xi^2\hh(X,X)$ drops out modulo $X$. The cross terms use $\hh(X,V)=MV$. Thus the two transverse coordinates in~\eqref{var} are linear homogeneous in
+\[
+ v=(b,A,D,B,L,E).
+\]
+The desired rows are the coefficients
+\begin{equation}\label{row}
+ P_j(0,w)=[s^j]\frac{[X,W,x\dot N-z\dot U]}{[X,Y,Z]}.
+\end{equation}
+
+\step{rank}{10}{A linear test at zero width}
+
+Assume for a contradiction that all eighteen rows~\eqref{row} vanish. Their first three have constant nonzero pivots on $D,B,L$, in that order. Substituting the first into the second and both into the third gives
+\begin{equation}\label{solve}
+\begin{aligned}
+ 66528D&=97020A,\\
+ 66528B&=10080b+(16800k+29442)A+15120E,\\
+ 66528L&=(10416-6168k)b+(8568k+15624)E\\
+ &\quad+(19816k^2+20065k-112794n-41580w-17453)A.
+\end{aligned}
+\end{equation}
+We now show that $b,A,E$ must vanish. We give reproducible arithmetic for the one large finite linear algebra step.
+
+\topic{Construct the matrix}
+Treat $k,n,w$ as indeterminates. In each of rows $j=9,\ldots,23$ substitute~\eqref{solve}, clear denominators and divide by the gcd of the coefficients. Use weights
+\[
+     k:1,\quad n:2,\quad w:2,\qquad b:1,\quad A:0,\quad E:1 .
+\]
+Every term in row $j$ is one amplitude $b,A,E$ times a monomial in $k,n,w$, of combined weight at most $j-6$. This bound can be checked while generating the fifteen rows. Multiply row $j$ by every monomial in $k,n,w$ of weight at most $23-j$, including $1$.
+
+\gap Place the coefficients in columns indexed by $v_* k^i n^a w^d$ of weight at most 17, where $v_*\in\{b,A,E\}$. This gives 960 integer rows and 900 columns. The verification on the next page uses the following reproducible rank test:
+\[
+ \operatorname{rank}_{\mathbb F_{31}}\!
+ \begin{pmatrix}\text{the 960 rows}\\
+            \text{coordinate rows for } b,A,kA\end{pmatrix}=900 .
+\]
+An independent calculation can generate the rows using just~\eqref{var}--\eqref{solve}. Section~15 specifies the loop and the optional script.
+
+\step{kernel}{11}{Why a modular rank suffices}
+
+Full column rank after adding the three coordinate rows implies that a $900$-row minor has determinant nonzero modulo 31. Its integer determinant is therefore nonzero over $\R$ as well. The 960 rows alone have nullity at most three. No reduction of a real solution modulo a prime is involved.
+
+\topic{Three null vectors}
+For any specified $(k,n,w;b,A,E)$ take the vector of its 900 monomial values. The following two points give null vectors:
+\[
+ (1,0,0;0,-24,25),\qquad (-5,0,0;0,24,333).
+\]
+For the third, take $3330$ times the directional derivative of the monomial vector at the second point with
+\[
+ (k',n',w';b',A',E')=(1,0,-1/2;-18/5,7972/1665,0).
+\]
+To check these assertions it suffices to evaluate the fifteen reduced rows at both points and differentiate them at the second. The product rule covers all their monomial multiples. On the columns $b,A,kA$ the determinant of the three vectors is $-41430528$. Thus they span the nullspace.
+
+\gap All three have zero entries in the columns $bn,An,En$. In the third vector this uses both $n=0$ and $n'=0$. The monomial vector of a common zero would have $bn=An=En=0$. Since $n>0$, we get $b=A=E=0$. Equation~\eqref{solve} now makes $v=0$.
+
+\topic{The geometric contradiction}
+If $v=0$, the plane spanned by $Y,Z$ is $M$-invariant and $\hh$ sends any two of its columns into the line of $X$. Each eigenline modulo $X$ has a representative in this plane. Both would fail~\eqref{live}, a contradiction. Thus for every $w$ at least one polynomial $P_j(0,w)$ is nonzero.
+
+\gap In particular, on any polynomial graph $w=q(r)$ at least one test gives a nonzero polynomial in $r$. To use this we still have to constrain the graph and exclude an entire vertical line.
+
+\step{vertical}{12}{No vertical line survives}
+
+For an admissible pair we have $P_6=-7A/96+D/20=0$. The coefficient of $w$ in $P_8$ is $53A/960-11D/280=-A/480$. If $A\ne0$, equation $P_8=0$ puts $w$ on an affine graph over $r$ by~\eqref{cap}. The claim of Section~9 applied at the intercept gives a nonzero polynomial of degree at most nine on the graph. This case contributes at most \textbf{nine} pairs.
+
+\topic{Assume henceforth that $A=D=0$}
+Here $(b,B,E)\ne(0,0,0)$. Otherwise~\eqref{sym} gives $L=0$ as well, contradicting~\eqref{live} as in Section~11. Put $S=S_2$. For $j=7,9,11,13$ write $j=7+2t$. By~\eqref{cap} and~\eqref{top} the degree of $P_j$ in $w$ is at most $t$, since the term with $w^{t+1}$ is proportional to $S_1=0$.
+
+\gap In increasing order of $j$, the coefficients of $w^t$ are the rows of the following matrix applied to $(b,B,E,rS)^{\mathsf T}$:
+\[
+ \renewcommand{\arraystretch}{1.65}
+ \begin{pmatrix}
+  1/240&-11/400&1/160&-1/32\\
+  -121/26880&673/23520&-3/448&5/128\\
+  15/3584&-12499/483840&19/3072&-21/512\\
+  -53497/14192640&36941/1626240&-39/7040&21/512
+ \end{pmatrix}.
+\]
+The first three columns come from~\eqref{row} at $r=0$. The only possible further term has one power of $r$ by~\eqref{cap}, giving the last column by~\eqref{top}.
+
+\gap The determinant is $15133/13536165227397120000$. Therefore at any fixed $r$ at least one of these four polynomials in $w$ is nonzero. This bounds the number of heights by \textbf{three}. In particular if $S\ne0$, the first row fixes $r$ uniquely, which finishes that case.
+
+\topic{What the test at a fixed width buys}
+Finitely many heights above each width would still allow a curve. The first two rows of the matrix separate that possibility into two cases. Either the height lies on a graph of degree at most two, or the two leading terms vanish and the force symmetries give a separate bound on widths.
+
+\step{degenerate}{13}{What if the ninth row cannot be solved?}
+
+It remains to take $A=D=S=0$. If the second row of the matrix in Section~12 gives a nonzero coefficient, $P_9=0$ expresses $w$ as a polynomial of degree at most two in $r$. We count this case on the next page.
+
+\gap Suppose instead that the coefficient vanishes. The first row must vanish too, since $P_7=0$. Solving the two linear equations gives
+\begin{equation}\label{ray}
+ (b,B,E)=g_*(-2400,105,2062),\qquad g_*\ne0 .
+\end{equation}
+Now $P_8,P_9$ depend only on $r$. We show they cannot both have zero constant term. At least one of them then has at most two roots. With the three heights per root this gives at most \textbf{six} pairs.
+
+\topic{Two inconsistent values for $n$}
+If both constant terms vanish, substitute~\eqref{ray} and $w=0$ in the first three zero-width conditions~\eqref{solve} and the ninth row~\eqref{row}. The last equation in~\eqref{solve} and then the ninth row give
+\begin{align*}
+ L&=(6833k/14+217/2)g_*,\\
+ 115462928\,n&=22903985k^2+9515276k+1510523 .
+\end{align*}
+On the other hand the second identity in~\eqref{sym} now gives
+\[
+ \frac{T}{P}=\frac{8303k+49}{60998}.
+\]
+Since $b=(n-k+1)u_*\ne0$, divide the first identity in~\eqref{sym} by $bP$ and use $R=kT-nP$. This yields
+\[
+ 5093333\,n=(k-1)(664240k+217413).
+\]
+Eliminating $n$ gives
+\[
+ 5708932476755 k^2+14293774712052 k+4685248315489=0,
+\]
+impossible because $k>0$. This disposes of the case where the ninth equation fails to determine a height.
+
+\step{count}{14}{Sixteen choices for both scales together}
+
+In the remaining case the ninth equation gives a graph
+\[
+ w=q(r),\qquad \deg q\le2 .
+\]
+Remember that $S_1=S_2=0$ here. By Section~11 some index $j$ between 6 and 23 satisfies $P_j(0,q(0))\ne0$. Thus $P_j(r,q(r))$ is a nonzero polynomial.
+
+\topic{Where the last two degrees go}
+A term $r^a w^b$ contributes degree at most $a+2b$ after the substitution. For $j\le22$, \eqref{cap} gives $a+b\le8$, hence degree at most 16. For $j=23$ it gives $a+b\le9$. The only terms that could exceed degree sixteen are
+\[
+ w^9,\qquad r w^8.
+\]
+Both coefficients are zero by~\eqref{top}, the first by $S_1=0$ and the second by $S_2=0$. At most sixteen real values of $r$ remain, and each gives one $w$. This bound includes the cases of nine, three and six choices obtained by the other, mutually exclusive tests.
+
+\topic{Return to the original labels}
+Each positive pair specifies the two transverse lengths in Section~5. A sign change of the $Y$ column is an allowed reflection. With the axial offset removed, the normalized velocity and corrected offset now agree for any two motions assigned the same ordered data. Section~2 identifies the tails and equation~\eqref{match} restores the original frames. Permuting labels to perform the calculation does not permit a permutation when comparing two motions.
+
+\gap At zero shear we therefore need at most $12\cdot3\cdot16=576$ representatives. The nonzero shear case requires at most $12\cdot8=96$. Adding the bounds proves Theorem~\ref{main}.\hfill$\square$
+
+\gap The calculation only uses necessary conditions on the scales. Even a common positive root of all eighteen polynomials would still require a proof of coplanarity through every later order or a direct construction.
+
+\step{repeat}{15}{Reproducing the rank calculation}
+
+No floating-point tolerances enter the proof. The optional \code{rank.py} script accompanying this paper generates the rational rows without the Lean coefficient tables. It uses Python with \code{python-flint} 0.9.0. The following details suffice to reproduce them by another implementation.
+
+\topic{Generate the eighteen rows}
+Keep terms in $s$ through order 23. Start with $x_0=1,x_1=0$, $z_0=0,z_1=1$, $W_0=0,W_1=Y$ and the zero initial data of~\eqref{var}. For $i=1,\ldots,22$ do the following in order.
+
+\begin{enumerate}
+\item Form the coefficient of $T_*=x^2+wz^2$ at $i$. For the inverse power $f_a=T_*^{-a/2}$, $a=3,5$, set $(f_a)_0=1$ and use
+\[
+ (f_a)_i=-\frac1{2i}\sum_{j=1}^i(2i+(a-2)j)(T_*)_j(f_a)_{i-j}.
+\]
+\item For any equation $q_*C''=C+R_C$, update with
+\[
+ C_{i+1}=\frac{(1-i(i-1)/2)C_i+(R_C)_i}{i(i+1)} .
+\]
+Use the equations of Section~9 for $x,z,W$ and then~\eqref{var} modulo $X$ for the two variations. Read~\eqref{row} by convolution. Retaining order 22 in $x\dot N-z\dot U$ suffices because $W_0=0$.
+\end{enumerate}
+
+\topic{Check the finite matrix}
+There are 4,771 nonzero entries across the fifteen reduced polynomial rows before taking monomial multiples. The script checks the three substitutions, the three null vectors over the integers, the projected determinant and the rank with the three appended rows. It also obtains the vertical determinant of Section~12 and checks the ninth equation on~\eqref{ray}.
+
+\gap The formal proof uses a separate integer recurrence. It checks that the rows with three coordinates appended span modulo 31, then lifts to characteristic zero. The only higher-order calculation required is the first variation. The full bivariate polynomials are controlled by the degree and boundary arguments in Section~7.
+
+\step{checks}{16}{Guide to the formal proof}\label{last}
+
+The \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/uneven/masses/spacing/profiles/finite}{companion directory} contains editable sources, a build guide and the Lean proof. The following names mark the main steps.
+
+\topic{Statements for the physical motion}
+\code{LineFibre.finite\_iff} gives the mass test. The bound of 672 is
+\code{LineFibre.unpaired}. For two equal pairs, \code{LineFibre.continuum}
+constructs a family indexed by all real numbers together with an invariant that distinguishes the members. The finite list may contain unused entries. Motions matching the same entry are equivalent by composition.
+
+\topic{The calculation behind the bound}
+\code{LinePairs.sixteen\_scales} bounds the number of scale pairs for the formal recurrence. The physical derivation is \code{LinePorts.reduction}, with its extra algebraic hypotheses supplied by \code{LineGram.ordered}. The Lean normalization first divides the physical masses $Gm_i$ by $Gm_0/195$ and at the next step divides by the resulting central rate. The combined normalization is the one in Section~4. The sign of an intermediate formal variable can be negative. No extension of the physical orbit to earlier times is used.
+
+\gap\labeltext{Verification scope.} Row generation, coefficient identities and the rank certificate are checked in Lean. The short Python calculation of Section~15 is optional and supplies no hypothesis. The proof does not decide whether a candidate for unpaired masses is realized.
+
+\topic{Sources}
+\begingroup\small
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \href{https://arxiv.org/pdf/1305.3191\#page=3}{Some Problems on the Classical N-Body Problem}, Problem~2 (2013), after Wintner, \S389bis.}
+\citeitem{2}{N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \href{https://arxiv.org/pdf/1910.05871\#page=12}{Chazy-Type Asymptotics and Hyperbolic Scattering for the $n$-Body Problem}, Theorem~4.1.}
+\citeitem{3}{Companion paper \href{https://github.com/flyryan/three-body-lean/blob/6ced6e40e41aae0b22a1257342ce5a0c2873056d/albouy/Wintner/uneven/masses/spacing/profiles/Profiles.pdf}{\emph{How many motions can turn?}}, especially Sections~7--10. Its velocity and offset tests are the inputs to Sections~3--4.}
+
+\gap Ryan Duff directed the research. OpenAI Codex developed the arguments, wrote the Lean proofs and prepared the paper. Separate AI-assisted checks and kernel replays do not constitute human peer review. No claim of priority is made.
+\endgroup
+\end{document}
