@@ -12,6 +12,8 @@ For a contrasting case, suppose the masses are proportional to 1, 2, 3 and 4. Th
 
 For unpaired masses the [shear and counting paper](profiles/Profiles.pdf) bounds the number of late motions at half shear and the shapes of the data at zero shear. A [bound on both scales](profiles/finite/README.md#why-672) then gives at most 672 late motions in all.
 
+If all four masses may vary, [one polynomial](profiles/finite/sites/README.md#one-polynomial-for-all-masses) still vanishes on every normalized spacing that admits a turn. In particular, no mass list works near gaps 2, 1, 3.
+
 ## What turns and what is counted?
 
 The bodies move under Newtonian gravity in space, with positive masses and gravity, on a collision-free open interval containing every sufficiently late time. Each position divided by time has the stated limit. The bodies are eventually coplanar. A turn means that no fixed normal works throughout the interval. This concerns the plane of the bodies. The limiting velocities can be collinear even when the bodies never line up on the chosen interval.

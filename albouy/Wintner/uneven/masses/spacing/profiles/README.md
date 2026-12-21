@@ -15,6 +15,8 @@ Subtract the linear motion and its logarithmic correction. An offset across the 
 * **Nonzero shear.** Its magnitude must be $1/2$. There are at most [96 late motions](LineNormal/Physical.lean#L23), including [at most eight per order](LineNormal/Eight.lean#L46) of the four velocities up to reversal. A [single change of coordinates](LineNormal/Change.lean#L18) may change the origin, axes, drift, time origin and Newtonian scale. All four labels must then match in both position and velocity at every sufficiently late time.
 * **Zero shear.** At most [36 pairs of columns](LineZero/Physical.lean#L22) describe the relative speeds and transverse offsets, [at most three per order](LineZero/Census.lean#L22). This calculation leaves two positive scales free. The [companion paper](finite/FiniteMotions.pdf) bounds the choices of those scales and obtains [at most 576 late motions at zero shear](finite/LineFibre/Physical.lean#L43).
 
+At both shear values, [the polynomial restriction on gaps](finite/sites/README.md) applies even if the masses vary. Its proof uses both volume calculations.
+
 For masses proportional to 1, 2, 3, 4 and near those ratios the [separate interval proof](../box/README.md) excludes both cases.
 
 ## When is a turn possible?

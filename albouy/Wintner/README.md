@@ -32,6 +32,8 @@ This theorem leaves out bounded motions, clusters whose members have the same li
 
 **How many different motions can turn?** Suppose the four limiting velocities are distinct points on a line. If the masses split into two equal pairs, there is a continuum of such motions. Otherwise there are [at most 672](uneven/masses/spacing/profiles/finite/README.md) up to a single change of frame, time origin and Newtonian scale. We do not know whether any unpaired list allows even one. The [paper](uneven/masses/spacing/profiles/finite/FiniteMotions.pdf) derives the bound for all four labels.
 
+**Which gaps rule out a turn for every mass list?** Take gaps 2, 1, 3 between the four limiting velocities on a line. A single fixed normal works for every choice of masses, even after a small change to the gaps. See the [spacing theorem](uneven/masses/spacing/profiles/finite/sites/README.md) and the [paper](uneven/masses/spacing/profiles/finite/sites/VelocitySites.pdf).
+
 **What if two bodies share a limiting velocity?** A [separate four-body result](paired/README.md) covers the case where the three distinct velocity limits form a triangle. The masses at the two single vertices must agree, even for an equilateral triangle. Conversely, if those two masses agree, [a motion of this kind exists](paired/arrival/README.md). That proof chooses the triangle. With all four velocities prescribed, [the two sides from the shared vertex must also be equal](paired/triangles/README.md). That extra condition suffices. [Read the paper on necessity](paired/TurningPair.pdf) or [check the proof](paired/README.md#reproduction). The [angular momentum criterion](paired/rotor/README.md) also gives the rate at which the plane turns.
 
 ## What the symmetry does

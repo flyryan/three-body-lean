@@ -66,6 +66,10 @@ Each PDF explains the question and the argument. These research drafts have not 
 
   For four bodies escaping with distinct limiting velocities on one line, there is a continuum of different turning motions exactly when the masses split into two equal pairs. Every other list leaves [at most 672 late motions](albouy/Wintner/uneven/masses/spacing/profiles/finite/README.md), counting together motions related by a change of frame, time origin or Newtonian scale. It remains open whether any unpaired list admits even one.
 
+* **[Which spacings force a fixed plane?](albouy/Wintner/uneven/masses/spacing/profiles/finite/sites/VelocitySites.pdf)** (24 pages)
+
+  Change the three gaps between four limiting velocities on a line. With gaps 2, 1, 3 a turn is impossible for all positive masses. With gaps 2, 3, 2 a turn is possible exactly when the masses read the same backwards. [One polynomial](albouy/Wintner/uneven/masses/spacing/profiles/finite/sites/README.md#one-polynomial-for-all-masses) restricts the possible gaps even when the masses vary.
+
 * **[Can four prescribed velocities give a turning plane?](albouy/Wintner/diagram/VelocityDiagram.pdf)** (8 pages)
 
   Draw the four limiting velocities as points. Can you exchange labels, preserving every mass and distance, and move at least one label to a different point? For four distinct noncentral velocities or a triangle with one point shared, that symmetry and coplanarity are necessary and sufficient. [Try the exact test](albouy/Wintner/diagram/README.md#run-the-test) with four masses and six squared relative speeds.
@@ -850,6 +854,8 @@ The [mass count](albouy/Wintner/uneven/masses/README.md#check-the-proof) uses on
 [The general test](albouy/Wintner/uneven/masses/spacing/profiles/README.md#when-is-a-turn-possible) asks when a prescribed velocity diagram allows a turn. Outside three exceptional shear values, the two outer masses must agree, the two inner masses must agree and the two velocity pairs must have a common midpoint. These conditions also suffice.
 
 [The finite list theorem](albouy/Wintner/uneven/masses/spacing/profiles/finite/README.md#why-672) bounds the two missing scales at zero shear. For unpaired masses it gives at most 576 late motions there and 96 at nonzero shear, for any fixed positive gravitational constant.
+
+The [spacing theorem](albouy/Wintner/uneven/masses/spacing/profiles/finite/sites/README.md#a-sharp-spacing-threshold) gives a sharp cutoff for the middle gap. Above it and at equality, every turn has the same reversal symmetry at all times. The [paper](albouy/Wintner/uneven/masses/spacing/profiles/finite/sites/VelocitySites.pdf) also treats gaps close to 2, 1, 3 and gives exact tests on a dense set of rational inputs.
 
 **The [three papers on preserved algebraic conditions](albouy/problem3/Verification.md) have a separate build.** The full proof has 848 mathematical modules. The two smaller packages overlap with that proof. Each package has had two separate AI-assisted checks and fresh Lean kernel replays. The [review guide](albouy/problem3/Verification.md#check-the-hypotheses) explains which parts of Problem 3 are covered.
 

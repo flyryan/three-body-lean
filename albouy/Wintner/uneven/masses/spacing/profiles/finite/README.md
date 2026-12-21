@@ -11,6 +11,8 @@ Fix four positive masses and a positive gravitational constant. Suppose the four
 
 The [exact finite-list criterion](LineFibre/Dichotomy.lean#L59) concerns spatial Newtonian motions without collisions on a connected open time interval containing a future ray. The limiting velocities are the limits of position divided by time. No claim is made about bounded orbits, repeated limiting velocities or motion before the interval. [Wintner's question](https://arxiv.org/pdf/1305.3191#page=3) in general remains open here.
 
+A different question fixes the three gaps between the limiting velocities and lets the masses vary. [A single polynomial](sites/README.md#one-polynomial-for-all-masses) restricts the gaps of every turn. For example, no masses work near gaps 2, 1, 3.
+
 ## Which motions count together?
 
 Keep all four labels. Allow [one change](../LineNormal/Change.lean#L18) of spatial frame, time origin and Newtonian scale. It may include reflection, translation and a constant drift. After that change the motions must agree [in both positions and velocities](../LineNormal/Relative.lean#L44) at every sufficiently late time. The formal [finite list](LineFibre/Physical.lean#L21) allows unused entries.

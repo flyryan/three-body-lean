@@ -14,6 +14,8 @@ For [masses in the proportions 1, 2, 3, 4](masses/spacing/box/README.md), the hi
 
 For other masses, [the shear test](masses/spacing/profiles/README.md) decides existence outside three shear values. The [count of late motions](masses/spacing/profiles/finite/README.md) covers all shears. There are infinitely many such motions exactly when the masses can be paired by equality.
 
+Allow the masses to vary as well. [One polynomial](masses/spacing/profiles/finite/sites/README.md) still constrains all three gaps up to scale. Near the ratio 2 to 1 to 3 no choice of positive masses works.
+
 There is a second way to answer the question for some exact rational inputs. Here the velocity points are at **0, 2, 3 and 6**, with masses in that order. All three rows are central configurations of velocity points.
 
 | Masses | Can the plane turn? |

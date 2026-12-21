@@ -18,6 +18,8 @@ One concrete example goes further. The [four-mass paper](spacing/box/FourMasses.
 
 For every unpaired list the [shear bounds](spacing/profiles/README.md) restrict the shapes of the limiting data. Bounding the two scales left at zero shear gives [at most 672 late motions](spacing/profiles/finite/README.md) for the whole list. It remains open whether any unpaired list allows even one.
 
+If the middle gap is large enough, a turn requires the gaps and masses to read the same backwards. See [the sharp threshold](spacing/profiles/finite/sites/README.md#a-sharp-spacing-threshold).
+
 ## How many assignments allow a turn?
 
 Choose a set of $`H`$ distinct positive masses. Give each of the four labelled bodies any one of them, allowing repetition. Count a list once if **some** choice of velocities and initial states gives a turning motion under these hypotheses. The count $`N`$ satisfies

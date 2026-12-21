@@ -1,0 +1,686 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={Four velocities on a line},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={Which velocity spacings allow a plane to turn?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four velocities on a line}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{maps}{Proof}\enspace\hyperlink{checks}{Checks}}
+\fancyfoot[L]{\small\color{ink}Four-body motion\quad$\cdot$\quad Research note}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.145}
+\DeclareMathSizes{12}{12}{8}{8}
+\newtheorem{thm}{Theorem}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\tagword}[1]{{\small\color{axis}\textsf{\bfseries #1}}}
+\newcommand{\tested}{\color{axis}$\bullet$}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\moment}{\mathcal B}
+\newcommand{\mline}{\mathcal V}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\framecol}[1]{\boldsymbol{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dv}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\site}[3]{\put(#1,19){\color{#3}\circle*{5}}\put(#1,5){\makebox(0,0){$#2$}}}
+\newcommand{\spacer}[2]{\put(#1,32){\makebox(0,0){\small\color{ink}$#2$}}}
+\begin{document}
+\hypertarget{answer}{}\pdfbookmark[1]{Main results}{opening}
+\noindent\tagword{FOUR-BODY MOTION}\par\vspace{.83em}
+{\noindent\huge\bfseries\color{ink}Four velocities on a line\par}
+\vspace{.49em}
+{\noindent\large Which spacings allow a plane to turn?\par}
+\bigskip
+
+\noindent Four gravitating bodies fly apart. At every late time their positions lie in a plane. Draw their limiting velocities from one origin and suppose the four tips are distinct points on a line. Can we tell from their spacing alone whether the plane can change orientation?
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(408,92)
+\put(6,53){\begin{picture}(396,38)
+\put(0,19){\color{ruleink}\line(1,0){204}}
+\site{0}{0}{axis}\site{68}{2}{accent}\site{102}{3}{accent}\site{204}{6}{axis}
+\spacer{34}{2}\spacer{85}{1}\spacer{153}{3}
+\put(232,19){\makebox(0,0)[l]{\color{ink}\bfseries Fixed for all masses}}
+\end{picture}}
+\put(6,0){\begin{picture}(396,38)
+\put(0,19){\color{ruleink}\line(1,0){238}}
+\site{0}{0}{axis}\site{68}{2}{accent}\site{170}{5}{accent}\site{238}{7}{axis}
+\spacer{34}{2}\spacer{119}{3}\spacer{204}{2}
+\put(260,26){\makebox(0,0)[l]{\color{ink}\bfseries Turns possible}}
+\put(260,11){\makebox(0,0)[l]{\small for masses $(A,B,B,A)$}}
+\end{picture}}
+\end{picture}
+\end{center}
+
+\noindent The numbers above the line are successive gaps. Below it are velocity coordinates. The first conclusion holds on a whole neighborhood, even if the four masses change with the gaps. In the second example the indicated mass pattern is necessary and sufficient for a turn to exist.
+
+\topic{Two answers}
+\labeltext{Almost all spacings force a fixed plane orientation.}
+After normalization, a single nonzero polynomial with integer coefficients vanishes on every diagram that permits a turn for any positive masses. We prove that it misses the first example. Its nonzero set is open and dense.
+
+\gap\labeltext{A large middle gap gives an exact test.}
+If the middle gap is at least $1.432$ times the larger outer gap, a turn is possible exactly when both gaps and masses read the same backwards. We give the precise threshold and construct motions.
+
+\gap This is a case of Wintner's question \lit{1}. Whether a turn without the reversal symmetry exists at the remaining spacings is open here. The proof gives no numerical radius for the neighborhood. Sections~2--4 give the construction and the spacing test. Sections~5--20 prove the polynomial restriction.
+
+\step{statement}{1}{What counts as a turn?}
+
+Let $m_i>0$ for $0\le i\le3$ and $G>0$. On a connected open interval $I$ containing a future ray let four distinct positions in $\R^3$ satisfy
+\begin{equation}\label{newton}
+ q_i''=F_i(q),\qquad F_i(q)=\sum_{j\ne i}Gm_j
+       \frac{q_j-q_i}{\norm{q_j-q_i}^3}.
+\end{equation}
+Assume $q_i(t)/t\to U_i$ with distinct collinear $U_i$. At all sufficiently large $t$ one plane contains the four positions. A \emph{turn} means there is no single $n\ne0$ with $n\cdot(q_j(t)-q_i(t))=0$ for all $i,j$ and all $t\in I$. This allows translation and makes sense even at a lineup. Analyticity on $I$ extends any fixed normal from a tail to the entire interval.
+
+\topic{Coordinates and order}
+Number the tips along their line. Call their three gaps $a,b,c$ in that order. Where normalization is needed, reverse the order if $c<a$ and set
+\begin{equation}\label{sites}
+ X=(0,2,u,v),\qquad u=2+2b/a,\quad v=u+2c/a.
+\end{equation}
+Thus $u>2$ and $v-u\ge2$. Masses are always read in the indicated order. We call gaps \emph{admissible} if there exists a turn on some such $I$ with these gaps. When the masses are variable we say so.
+
+\begin{thm}\label{main}
+There exists $P\in\ZZ[x,y]$ with $P(3,6)\ne0$ such that for every choice of masses and $G$, every turn satisfies $P(u,v)=0$.
+\end{thm}
+
+\noindent In particular, outside this zero set one normal works on all of $I$. The complement is open and dense, since a nonzero polynomial cannot vanish on an open ball. Algebraically independent coordinates always belong to it.
+
+\begin{thm}\label{cut}
+Let $\rho$ be the unique positive root of
+\[
+ 2+5\rho+4\rho^2-\rho^3-2\rho^4-\rho^5=0.
+\]
+If $b\ge\rho\max(a,c)$, then for the prescribed $m_i,G$ a turn exists if and only if $a=c$, $m_0=m_3$ and $m_1=m_2$.
+\end{thm}
+
+\noindent Even at admissible gaps, the conclusion is about existence. Other motions with the same gaps can stay in a plane with fixed normal.
+
+\step{maps}{2}{From velocities to actual motions}
+
+We first construct the turns needed for both theorems. For distinct $U_i$, even without collinearity, \eqref{newton} implies $q''=O(t^{-2})$. Hence $q'\to U$, $q'=U+O(t^{-1})$ and $q=tU+O(\log t)$. Substitution gives
+\[
+ q''=t^{-2}F(U)+O(t^{-3}\log t),\qquad
+ q=tU-F(U)\log t+B+O(t^{-1}\log t).
+\]
+The constant $B$ is the corrected offset. See \lit{2} for the general expansion.
+
+\topic{Existence and uniqueness on a future ray}
+For arbitrary $B$ put $Q=tU-F(U)\log t+B$ and solve
+\[
+ D(t)=\int_t^\infty(s-t)\big(F(Q(s)+D(s))-s^{-2}F(U)\big)\,\dd s .
+\]
+On the closed unit ball of bounded continuous $D$ on $[T,\infty)$, the normalized positions $(Q+D)/t$ lie in a fixed collision-free neighborhood of $U$ for large $T$. The difference in parentheses is $O(s^{-3}\log s)$ and Lipschitz in $D(s)$ with constant $C/s^3$. The map sends the ball into itself, with Lipschitz constant at most $C/(2T)$. Its fixed point gives $q=Q+D$ by differentiation. Any two solutions with these data solve the integral equation on a common late ray, so they agree there.
+
+\topic{Make the opposite pairs share a midpoint}
+Suppose $a=c$ and the masses read the same backwards. Use columns
+\[
+ L=(0,a,a+b,2a+b),\quad Y=(0,0,1,1),\qquad
+ U=(L,0,0),\quad B=(0,Y,L).
+\]
+Reflecting through the common moving midpoint and reversing the labels preserves both data, since opposite accelerations at $U$ sum to zero. Explicitly, the two sums $U_i+U_{3-i}$ coincide, as do $B_i+B_{3-i}$. The reflected trajectory $t(U_0+U_3)+B_0+B_3-q_{3-i}(t)$ has the original data. Uniqueness gives $q_0+q_3=q_1+q_2$ on a tail, hence coplanarity.
+
+\gap A fixed normal must annihilate every velocity difference, hence also the differences of $F(U)$. Then it annihilates every offset difference. The displayed columns rule this out because $L,Y$ are independent modulo constants. Restricting to the late interval proves existence for every prescribed $G$.
+
+\step{gap}{3}{A sharp comparison of accelerations}
+
+At $L=(0,a,a+b,V)$ with $V=a+b+c$, write
+\[
+ f_i=\sum_{j\ne i}m_j\frac{L_j-L_i}{|L_j-L_i|^3}.
+\]
+The velocity diagram is \emph{central} if $f$ is affine in $L$. We will use the following earlier result for the hypotheses of Section~1 \lit{3}\lit{4}.
+
+\gap\labeltext{Velocity alternative.}
+A turn forces either the three equalities of Theorem~\ref{cut}, or a central diagram with at least one pair of opposite masses unequal. For a turn with a noncentral velocity diagram, the reversal $i\mapsto3-i$ is a symmetry throughout $I$. It preserves all mutual distances and relative speeds. The same orthogonal map on centered positions and velocities works at every date.
+
+\gap Centrality implies $V(f_1-f_2)=b(f_0-f_3)$. Separating the four mass coefficients gives
+\begin{equation}\label{test}
+ m_1 A(a,b,c)+m_2 A(c,b,a)=m_0 D(a,b,c)+m_3 D(c,b,a)
+\end{equation}
+where
+\[
+ \begin{aligned}
+ A(a,b,c)&=\frac V{b^2}-\frac b{a^2}-\frac b{(b+c)^2},\\
+ D(a,b,c)&=\frac V{a^2}-\frac V{(a+b)^2}+\frac b{V^2}.
+ \end{aligned}
+\]
+Both terms on the right of \eqref{test} are positive. Increasing either outer gap increases $A$. Thus for $d=\max(a,c)$ and $s=b/d$,
+\[
+ 0<A(d,b,d)=\frac{2/s^2+5/s+4-s-2s^2-s^3}{d(1+s)^2}.
+\]
+The numerator decreases strictly from $+\infty$ to $-\infty$. Its positive zero is $\rho$, with $1.431831618<\rho<1.431831619$ by direct substitution. Every central diagram therefore satisfies $b<\rho d$.
+
+\gap At and above this threshold, the velocity alternative forces the reversal, and Section~2 realizes it. This proves Theorem~\ref{cut}. It also shows why equality belongs on the side where the mass test is exact.
+
+\step{sharp}{4}{What is sharp about the threshold?}
+
+Fix $a=c$ and $b<\rho a$. We will exhibit four \emph{distinct} positive masses for which these velocity sites are central. This demonstrates the exact limit of the preceding centrality argument. It does not supply an asymmetric turn.
+
+\topic{A family with four different masses}
+Write $M=A(a,b,a)>0$, $N=D(a,b,a)>0$ and
+\[
+ \begin{aligned}
+ I_*&=a^{-2}+(a+b)^{-2}-(2a+b)^{-2},\\
+ O_*&=a^{-2}-(a+b)^{-2}+b^{-2}.
+ \end{aligned}
+\]
+We have $I_*>0$ and
+$O_*-I_*=b^{-2}+(2a+b)^{-2}-2(a+b)^{-2}>0$ by strict convexity. Two equations characterize affinity of $f$. Equation~\eqref{test} equates the slopes on the two symmetric pairs. Equality of their midpoints requires $f_0+f_3=f_1+f_2$. In terms of the masses these equations are
+\[
+ M(m_1+m_2)=N(m_0+m_3),\qquad
+ I_*(m_0-m_3)=O_*(m_2-m_1).
+\]
+Hence one may take
+\[
+ (m_0,m_1,m_2,m_3)=(M-hO_*,N+hI_*,N-hI_*,M+hO_*).
+\]
+For sufficiently small positive $h$ all masses are positive. Their slopes as functions of $h$ are distinct. Avoiding the finitely many intersections makes all masses different. Conversely Section~3 excludes even equal positive masses at and above the cutoff in the central case.
+
+\topic{Relation to the inverse problem}
+Which mass lists make prescribed sites central is an inverse problem studied, in particular, by Ouyang and Xie \lit{5} and Ferrario \lit{6}. For example, the exclusion $b>a+c$ in \lit{6} also applies to more general force laws. When $a=c$ the present Newtonian cutoff occurs before $2a$. With very unequal outside gaps $a+c$ can be smaller than $\rho\max(a,c)$.
+
+\gap The inverse problem alone does not decide which central diagrams support a turn. We next give a finite formulation of the additional dynamical condition, and then exploit two exact calculations at a single diagram.
+
+\step{data}{5}{A finite test with the masses left free}
+
+This part works for any fixed finite nonempty label set, with arbitrary distinct velocities $U_i$ in space. Write $\mu_i=Gm_i$ and use $F$ with these weights. We claim that finitely many rational polynomial equations and inequalities on $\mu,U,B$ and the reciprocal velocity distances characterize the existence of a turn with these data.
+
+\topic{Fixed orientation is a rank condition}
+A fixed normal annihilates every difference of $U$ and every difference of $B$ by Section~2. Conversely, if such a normal exists, reflection across the corresponding plane, allowing its common drift and offset, preserves both data. Uniqueness on a tail and analyticity prove fixed orientation. Stack the velocity and offset differences as rows of $A$. A turn requires rank three, equivalently $\det(A^\mathsf{T}A)\ne0$.
+
+\topic{Keep the logarithm as an indeterminate}
+For positive time use $\dv=t\,\dd/\dd t$ and $L=\log t$. Introduce polynomial variables with the values and leading expressions shown below.
+\[
+\renewcommand{\arraystretch}{1.19}
+\begin{array}{c|l|l}
+ &\text{on the motion}&\text{leading expression}\\ \hline
+ S & t^{-1} &0\\
+ \mu_i & Gm_i &\mu_i\\
+ X_i & q_i/t &U_i\\
+ Y_i & q_i-tU_i &B_i-F_i(U)L\\
+ W_i & t(q_i'-U_i) &-F_i(U)\\
+ R_{ij} & \norm{X_j-X_i}^{-1} &\norm{U_j-U_i}^{-1}
+\end{array}
+\]
+Here $i\ne j$ in the last row. With $\Delta$ denoting the difference on that edge, put $F_i(X)=\sum_{j\ne i}\mu_j (X_j-X_i)R_{ij}^3$ in the polynomial ring. The exact differentiation rules are
+\[
+ \begin{aligned}
+ \dv S&=-S,&\dv\mu&=0,& \dv X&=S(W-Y),\\
+ \dv Y&=W,&\dv W&=W+F(X),&
+ \dv R_{ij}&=-S R_{ij}^3\ip{\Delta X}{\Delta(W-Y)} .
+ \end{aligned}
+\]
+After the leading substitution these rules give $\dd/\dd L$. Errors tend to zero even multiplied by any fixed power of $L$, by Section~2. This remains true for every polynomial. It tends to zero exactly when its leading polynomial in $L$ vanishes identically.
+
+\step{finite}{6}{Why a finite list suffices}
+
+Start with $p_0=\det(A^\mathsf{T}A)$ where the rows of $A$ are the differences of the $X_i$ in Section~5. Its vanishing is coplanarity. For each row $p_i$ choose a finite string of nonnegative integers $k$ such that
+\begin{equation}\label{shift}
+ \prod_k(\dv-k)p_i=S p_{i+1}.
+\end{equation}
+Such a string exists. Modulo $S$, the quantities $\mu,X,R$ are constant, $W+F(X)$ has eigenvalue one, and $\dv^2(\dv-1)Y=0$. The product rule adds the eigenvalues on products of generalized eigenvectors. More explicitly, $\dv-(k+l)$ on a product distributes as $\dv-k$ on the first factor plus $\dv-l$ on the second. The ideal $(S)$ is stable, so each division in \eqref{shift} is exact.
+
+\gap The polynomial ring over $\QQ$ is Noetherian. The ascending ideals generated by the successive rows stabilize, giving
+\[
+ p_{N+1}=\sum_{i=0}^N a_i p_i
+\]
+for polynomial $a_i$. Test the coefficients of the $N+1$ leading polynomials through $p_N$. Coplanarity on a tail implies every test by \eqref{shift}.
+
+\topic{Ruling out a remainder invisible to the tests}
+Conversely, suppose all tests pass. Every intermediate shifted derivative tends to zero, by the leading substitution. If $tf'-kf=g$, $k\ge0$, $f\to0$ and $|g|\le C/\sqrt t$, integrating the derivative of $t^{-k}f$ to infinity gives
+\[
+ |f(t)|\le\frac{C}{k+1/2}\,t^{-1/2}\le 2C\,t^{-1/2}.
+\]
+Take any common bound $B_*$ for the absolute values of the tested rows on a sufficiently late ray. Each right side in \eqref{shift} is bounded by $\varepsilon B_*/\sqrt t$ there, since $a_i=o(\sqrt t)$. Choose the ray once with $\varepsilon$ small compared with $2^{-k_*}$, where $k_*$ is the longest string length. Reversing the shifts improves $B_*$ to $B_*/2$ on the same ray. Iteration gives $p_0=0$ there.
+
+\gap The reciprocal constraints are $R>0$ and $R^2\norm{\Delta U}^2=1$ at the leading substitution. Section~2 supplies a real motion for any data passing the tests. This proves the claim of Section~5. No useful bound on $N$ is needed or obtained.
+
+\step{cover}{7}{How one polynomial can cover all masses}
+
+For $u>2$ and $v-u\ge2$, call $(u,v)$ \emph{good} if it admits the following two reductions. For each prime $p=31,67$ there is a valuation ring of $\R$ containing $u,v$, with residue characteristic $p$ and residues $(3,6)$. The two rings may differ. Sections~10--20 prove the following exclusion.
+\begin{equation}\label{good}
+ \text{A good ordered diagram admits no turn for any positive masses.}
+\end{equation}
+In a valuation ring, either $x$ or $1/x$ belongs to the ring for every $x\ne0$. We call elements of the ring regular, and those with nonzero residue units. These reductions impose no ordering on the residue field.
+
+\topic{Select all the needed nonvanishings at once}
+Consider the multiplicatively closed set of products $A B\in\ZZ[x,y]$ with
+\[
+ A(3,6)\not\equiv0\pmod{31},\qquad B(3,6)\not\equiv0\pmod{67}.
+\]
+The two tests on the factors are separate. For example, a factor can vanish modulo 31 but be a unit at 67. Every product is nonzero at every good diagram. We prove that one product vanishes on all admissible diagrams.
+
+\gap Suppose otherwise. Any finite list of products is simultaneously nonzero at some admissible diagram by applying the supposition to their product. The witnesses consist of finitely many real coordinates by Sections~5--6. Include $u,v$ and impose
+\[
+ U_i-U_0=\tfrac12 X_i(U_1-U_0)
+\]
+with \eqref{sites}. All constraints are polynomial over $\QQ$, including the order conditions. Add square roots of quantities required to be nonnegative, and require the roots to be nonzero for strict inequalities.
+
+\gap Take an ultrafilter on the set of witnesses containing each required nonvanishing set. It exists by the finite intersection property. In the resulting field of real-valued functions modulo equality on a set in the ultrafilter, the coordinate classes satisfy all the equations and all the nonvanishings. We will only need the subfield generated over $\QQ$ by these finitely many coordinates. The next page explains why they can be realized back in $\R$.
+
+\step{lift}{8}{Returning to real trajectories}
+
+Choose a transcendence basis $z$ for this finitely generated field over $\QQ$. The remaining extension of $\QQ(z)$ is finite and separable, so one primitive element suffices. Its minimal polynomial has a simple root in the function field just constructed. At almost every index in the ultrafilter the representative polynomial has a simple real root, because the equation, nonvanishing derivative and finitely many denominator conditions all hold there.
+
+\topic{An embedding without an order assumption}
+Take one such index. At nearby real values of $z$ that root persists by a sign change on a small bracketing interval. Choose the new values algebraically independent over $\QQ$. They are dense since the zero sets of countably many nonzero rational polynomials are nowhere dense. This embeds the rational function field and keeps the specialized minimal polynomial irreducible over its image. Adjoining the chosen real root extends the embedding to the generated field.
+
+\gap Field embeddings preserve all nonzero elements. The adjoined square roots preserve precisely the signs needed for the construction. Sections~5--6 now give a real turning motion at a pair $(u,v)$ where \emph{every} selected product is nonzero.
+
+\topic{Two reductions of the same pair}
+Every polynomial relation over $\ZZ$ at this pair vanishes at $(3,6)$ modulo 31. Otherwise that relation times 1 was a selected product. Putting 1 first proves the same assertion at 67. Thus the maps
+\[
+ \ZZ[u,v]\longrightarrow\FF_p,\quad (u,v)\longmapsto(3,6)
+\]
+are well defined. Localize at their kernels. Each local domain is dominated by a valuation ring of $\R$ by the valuation domination theorem. Equivalently one extends the local subring maximally under domination. Its maximal ideal contracts to the given one. This supplies both reductions, contradicting \eqref{good}.
+
+\gap The selected product $P$ therefore exists, proving Theorem~\ref{main} subject to \eqref{good}. For example, on any polynomial path of degree at most $d$ through $(3,6)$, substitution in $P$ gives at most $d\deg P$ possible parameters for a turn. The same statement holds for a path through any good pair, even with arbitrary real path coefficients.
+
+\step{line}{9}{Separating the known line of turns}
+
+Let the masses vary for now. Section~2 realizes every diagram $(u,u+2)$ with $u>2$. Hence $P(x,x+2)$ is identically zero. Repeated monic division gives
+\[
+ P(x,y)=(y-x-2)^e Q(x,y),\quad e\ge1,\quad Q(x,x+2)\not\equiv0 .
+\]
+At every point of this line except finitely many, $Q$ stays nonzero in a neighborhood. Within that neighborhood a diagram in the ordered region admits a turn for some masses exactly when it lies on the line. The finite exceptional set comes from $Q$. It need not describe actual turns off the line.
+
+\topic{One dense rational set}
+For every sufficiently large integer $n$ put $B=Q(n,n+2)\ne0$. Choose any integer $d>|B|$. For $x,y$ represented by fractions with numerator congruent to $n$ and positive denominator congruent to 1 modulo $d$, we have
+\[
+ Q(x,y+2)\equiv B\not\equiv0\pmod d .
+\]
+Here one can clear the denominators, which are units modulo $d$. These fractions are dense in $\R$, since the numerator step $d$ stays fixed as the denominators grow.
+
+\gap Thus for $2<x\le y$ in this set the diagram $(0,2,x,y+2)$ permits a turn for some masses exactly when $x=y$. For $5\le x\le y$ we can keep the masses and gravity fixed in advance. Indeed $x=y$ gives middle gap $x-2\ge3>2\rho$ so Theorem~\ref{cut} applies. The exact test is
+\[
+ x=y,\qquad m_0=m_3,\qquad m_1=m_2 .
+\]
+In particular take $x=n+di$, $y=n+dj$, $0\le i\le j$ integers. Then equality of the two indices and the two mass conditions suffice and are necessary. The choices of $n,d$ are existential.
+
+\topic{What remains to prove}
+The exceptional polynomial and these consequences rest on \eqref{good}. We now work with one hypothetical turn at a good diagram. At 31 the two outside gaps reduce to 2 and 3, so they differ over $\R$. By the velocity alternative we are in the central case, and the ordered masses do not read the same backwards.
+
+\step{start}{10}{The transverse direction}
+
+A boost, an orthogonal change of frame and the Newtonian scaling $q(t)\mapsto c^2q(t/c^3)$, $c>0$, put $U=(X,0,0)$ in the coordinates of \eqref{sites}. Work modulo constant label columns. Write $[D,E,H]$ for the determinant after subtracting row 0 from rows 1 to 3. For signed weights $\mu$ define
+\[
+ (M D)_i=\sum_{j\ne i}\mu_j\,\frac{D_j-D_i}{|X_j-X_i|^3}.
+\]
+For the physical weights $\mu_i=Gm_i$ we have $MX=-\ell X$ modulo constants, $\ell>0$. The sign follows by taking the difference between the endpoints.
+
+\topic{The earlier direction test}
+Here is the precise input from the offset and volume argument in \lit{3}, \lit{4}. The central case needs only that the ordered masses fail the reversal test. One may choose transverse axes and time origin so that, modulo constants,
+\begin{equation}\label{frame}
+ B=(\beta Y,Y,\gamma X),\qquad \gamma\ne0,\quad [X,Y,\,\cdot\,]\ne0 .
+\end{equation}
+The last condition means $X,Y$ are independent. Write $\Delta$ for an edge difference. Let $\hh(T,T)$ be the column obtained by weighting each edge term of $MX$ by $(\Delta T/\Delta X)^2$.
+\begin{itemize}
+\item At \emph{half shear}, $|\beta|=1/2$. Then $[X,Y,MY]=0$ and $[X,Y,\hh(Y,Y)]\ne0$.
+\item At \emph{zero shear}, $\beta=0$. Then $[X,Y,MY]\ne0$ and $[X,Y,\hh(Y,Y)]=0$.
+\end{itemize}
+No other shear occurs in this case. One can change the sign of $\beta$ by reflecting a transverse axis. Under Newtonian scaling the extra constant from $\log(t/c^3)$ is axial and proportional to $X$, so a time shift removes it.
+
+\gap To see the origin of this split, the first volume equation is proportional to $\beta[X,Y,MY]$. When $MY$ stays in the span, the next test is proportional to $(4\beta^2-1)[X,Y,\hh(Y,Y)]$. At zero shear the latter determinant must vanish. Excluding simultaneous vanishing uses the higher moment and sign tests of \lit{4}, Sections~7--8.3. We use those tests as lemmas. The rest of the argument varies the masses as well as $Y$.
+
+\step{clock}{11}{One recurrence for both shears}
+
+For large $R$ put $s=1/R$ and
+\[
+ H=1+\frac{\ell}{2R},\qquad
+ t=R-\ell\log(R+\ell/2)+\frac{\ell}{2H}-\ell .
+\]
+Use the relative position columns of $S=Hq(t)/R$. The constant and linear terms are $(X,0,0)$ and $B$. Indeed, $t=R-\ell\log R-\ell/2+o(1)$, and multiplication by $H$ cancels the remaining axial constant. Since $\dd t/\dd R=H^{-2}$, the velocity terms cancel in
+\[
+ \frac{\dd^2(Hq(t))}{\dd R^2}=\frac{\ell S+F(S)}{R^2H}.
+\]
+We take $S$ and its derivatives modulo common translations. By centrality the constant term of $\ell S+F(S)$ then vanishes. Starting with an expansion of $S$ through order $i\ge1$ with error $o(R^{-i})$ gives the second derivative with error $o(R^{-i-2})$. Integration twice with the fixed slope and constant, followed by division by $R$, gains one order. Only finitely many coefficients are used.
+
+\topic{Formal changes of units}
+Replace $s$ in the coefficient identities by $\alpha s$ for any $\alpha\ne0$. Divide the second and third columns by nonzero constants to normalize their linear terms, putting weights $r,w$ equal to the squares of the divisors in the metric. For each resulting column $C$,
+\[
+ s(1+\alpha\ell s/2)C''=\alpha(\ell C+M_s C).
+\]
+Here $M_s$ uses the current weighted distances. At each edge set $D$ equal to the weighted squared distance and $E=D^{-3/2}$, where $E_0=|\Delta X|^{-3}$. For $i\ge1$,
+\begin{align}
+ E_i&=-\frac1{2iD_0}\sum_{j=1}^i(2i+j)D_j E_{i-j},\label{edge}\\
+ C_{i+1}&=\frac{\alpha}{i(i+1)}\left(\sum_{j=0}^i M_j C_{i-j}
+       +\ell\left(1-\frac{i(i-1)}2\right)C_i\right).\label{rec}
+\end{align}
+Subscripts are coefficients of powers of $s$. The first formula is $2DE'+3D'E=0$. The volume determinant vanishes in every order. Multiplying all weights $\mu_i$ and $\ell$ by $k\ne0$ and dividing $\alpha$ by $k$ preserves \eqref{rec}. Signed factors are formal substitutions only.
+
+\step{pencil}{12}{A two-parameter family of masses}
+
+For the ordered $X$ of \eqref{sites} construct the skew matrix $A$ by $A_{ij}=(X_j-X_i)^{-2}$ for $i<j$. We have $MX=A\mu$ before subtracting any common translation. Its Pfaffian is positive since
+\[
+ A_{01}A_{23}-A_{02}A_{13}+A_{03}A_{12}>0 .
+\]
+In fact the first term alone exceeds the magnitude of the second. Thus the entire family of central weight vectors has the form
+\begin{equation}\label{family}
+ \mu=hB+\ell C,\qquad B=A^{-1}\ee,\qquad C=-A^{-1}X.
+\end{equation}
+From now on $B,C$ designate these mass columns. At $(3,6)$ the Pfaffian is a unit for both primes, by direct evaluation.
+
+\topic{Project the edge sums}
+For an edge function $f$ use the following column modulo common translations
+\[
+ [f]_\mu(i)=\sum_{j\ne i} A_{ij}\mu_j f_{ij}.
+\]
+If $T$ is a transverse direction, set $z=\Delta T/\Delta X$. Then $[1]_\mu=MX$, $[z]_\mu=MT$ and $[z^2]_\mu=\hh(T,T)$. With a second direction $W$, the moments of the two slopes are
+\[
+ R_{ij}=\left[z^i(\Delta W/\Delta X)^j\right]_\mu .
+\]
+These suffice to compute all coefficients. Express each column in $X,T,W$ modulo constants. After division by $\Delta X$ its edge difference is affine in the two slopes. Apply \eqref{edge} to $D/(\Delta X)^2$ starting at 1, then replace each slope monomial in the normalized force by $R_{ij}$.
+
+\topic{A coordinate for the direction}
+An offset independent of $X$ has the form $pX+dT$ with $d\ne0$ and either $T=(0,0,1,t)$ or $T=(0,0,t,1)$. Here $t$ is a direction parameter. In the first chart put $W=(0,0,0,1)$. The $W$ coordinate of $b$ is obtained by subtracting $b_0\ee+(b_1-b_0)X/2$ and taking entry 3 minus $t$ times entry 2 of the remainder. Denote this functional by $\pi$.
+
+\step{half}{13}{Half shear at the prime 31}
+
+Choose $\beta=1/2$. The first chart of Section~12 always works here. Otherwise the transverse direction modulo $X$ is $W$. Its image $MW$ on the first three labels is proportional to $(v-X_i)^{-3}$, strictly convex in $X_i$. Thus $MW$ cannot lie in the span of $X,W$ modulo constants, contrary to Section~10.
+
+\topic{Solving the first moment equation}
+Put
+\[
+ H=-\pi[z]_C,\qquad L=\pi[z]_B,\qquad N=HB+LC .
+\]
+Since $\pi[z]_\mu=0$, the weights are proportional to $N$ whenever $H,L$ do not vanish simultaneously. These two quadratics reduce at 31 to
+\[
+ H=3t^2+8t+14,\qquad L=13t^2+6t+12 .
+\]
+They have nonzero resultant and both leading coefficients are nonzero. This excludes a common root even at infinity. The reduced $N$ has entries
+\[
+ 8t^2+t+23,\quad 11t^2+22t+5,\quad 10t^2+3t,\quad 16t+25.
+\]
+
+\topic{Three factors from an absent mass}
+Set $D=t(t-v/u)(t-(v-2)/(u-2))$. At each of the three roots, $T$ agrees with an affine function of $X$ except at one label $j$. If a central weight vector $J$ has zero entry there, then
+$\pi[z^i]_J=0$ for every $i$. Indeed the common slope factors out of the sum on the other three labels, and $\pi$ ignores a column supported on $j$.
+
+\gap Apply this first to $C_j B-B_j C$ with $i=1$. The result is $N_j=0$ at that root. Apply it again to $N$. Consequently $D$ divides every $\pi[z^i]_N$. The leading coefficient of $N_3$ also vanishes by the same argument at direction $(0,0,0,1)$, or by the formula for $\pi$.
+
+\gap Thus $c=-\pi[z^2]_N/D$ has degree at most one. Indeed the first three entries of $[z^i]_N$ have degree at most $i+1$ for $i\ge1$, and the fourth has degree at most $i+2$. Here $c$ reduces to 6. At a physical direction $D$ is nonzero by positivity of all masses, and $c$ is nonzero by Section~10.
+
+\step{halfscale}{14}{Keeping the mass scale in the equations}
+
+In Section~11 choose the formal change of argument that makes the first column's linear term $Y=cT$ modulo $X$. In detail, if the transverse column in \eqref{frame} is $p_0X+d_0T$, take $\alpha=c/(\beta d_0)$. Before this substitution, a time shift by $-\beta p_0$ removes its axial $X$ part. Divide the second column by 2 and normalize the third to start with $sX$. Absorb $\alpha$ into the masses. The resulting data have the form
+\[
+ \mu=mN,\qquad\ell=mL,\qquad \alpha=1,\qquad m\ne0 ,
+\]
+with linear terms $(Y,pX+Y,X)$ and metric weights $(1,4,w)$. This uses $Y$ for the newly scaled direction. It leaves a signed mass parameter $m$.
+
+\topic{The third basis vector}
+Use $X,Y,Z$ with $Z=mc^3D W$ in label space. The $Z$ coordinate of $\hh(Y,Y)$ is $-1$. Write
+\[
+ MY=dX-nY,\quad (MZ)_Z=-k,\quad
+ f=([(\Delta Y/\Delta X)^3]_\mu)_Z,\quad
+ g=([(\Delta Y/\Delta X)^4]_\mu)_Z .
+\]
+The subscripts designate coordinates in this basis. Expand the determinant in the basis using \eqref{edge}--\eqref{rec}. At order 6 the coefficient of $p$ is 2. After solving for $p$, at order 7 the coefficient of $w$ is $-1/8$. The solutions are
+\[
+\begin{aligned}
+ p={}&f/3+k/40-2n/5,\\
+ w={}&4f^2+6g+4(n-\ell)f/3+4d\\
+     &-31\ell n/20+2\ell k/15+11n^2/150
+                    +11nk/300-7k^2/1200 .
+\end{aligned}
+\]
+One can use $Z=-\hh(Y,Y)$ to obtain the same formulas \lit{4}. Changing $Z$ by a vector in the invariant span of $X,Y$ leaves its quotient coordinate and all these quantities unchanged.
+
+\gap Let $V_j(t,m)$ be the order-$j$ determinant in these basis coordinates, with the displayed substitutions made. We show that $V_8,V_9,V_{10}$ are polynomials of small enough degrees to exclude any common physical zero, even when $t$ or $m$ has a pole at 31.
+
+\step{degree}{15}{Degree bounds before reduction}
+
+Say that a polynomial has cost at most $k$ if its degrees in $(t,m)$ are bounded by $(2k,k)$. A negative bound requires the polynomial to be zero. Costs add on products. Give $X,Y,Z$ costs $0,1,3$, respectively.
+
+\topic{Moments}
+For exponents $i,j$ of $\Delta Y/\Delta X,\Delta Z/\Delta X$, the output coordinate of basis cost $b$ has cost at most
+\[
+ 1+i+3j-b .
+\]
+To check this, before projecting out the basis use the common factor
+$m^{j+1}c^{i+3j}D^j$. The remaining sum uses $N$, $z^i$ and $(\Delta W/\Delta X)^j$ from Section~13. Its first three entries have degree at most $i+1$ when $j>0$, since only the edge to label 3 contributes and $\deg N_3\le1$. For $j=0,i>0$ the same bound holds by Section~13. The last residual has degree at most $i+2$.
+
+\gap Projection onto $Y$ divides by $c$, and projection onto $Z$ divides by $mc^3D$. For $j>0$ the common factor cancels these divisors. For $j=0,i\ge3$ the last coordinate becomes
+\[
+ c^{i-3}\,\pi[z^i]_N/D .
+\]
+The monic division is exact by Section~13, with degree at most $2i-4$ after multiplication. The three lower last coordinates are $0,0,-1$. The constant moment is $-mLX$, as required.
+
+\topic{From moments to volumes}
+The formulas in Section~14 give costs at most 1 for $p$ and 2 for $w$. In the coefficient of order $n$ of a position column the component of cost $b$ has cost at most $n-b$, reduced by one more in the third column. This holds initially. In normalized edge differences charge each slope the cost of its basis vector. Products preserve the bound, and $w$ pays for the two missing orders in the squared third column. Equation~\eqref{edge} preserves the bound by convolution. Taking the force moment adds one and subtracts the output cost, precisely the step in \eqref{rec}. In a determinant the costs of the three rows sum to four. The third column uses one more, giving
+\[
+ \deg_t V_n\le 2(n-5),\qquad \deg_m V_n\le n-5 .
+\]
+
+\step{rectangle}{16}{Why two unbounded parameters cause no gap}
+
+Reduce at 31. The coefficients in the moment argument are regular. Here is an alternative way to check this and compute their effect with small tables. Evaluate $V_8,V_9,V_{10}$ on the rectangular grid
+\[
+ 5\le t\le15,\qquad 1\le m\le6
+ \qquad(t,m\text{ integers}).
+\]
+On this grid the starting edges and $mc^4D$ are units. One can use the three original spatial columns with linear terms $(Y,2(pX+Y),X)$ and weights $(1,1,w)$. Divide the raw determinant by $4mc^4D$. The basis determinant is $2mc^4D$ and the extra 2 comes from the second column.
+
+\gap The degree bounds are at most $(10,5)$. Lagrange interpolation in the two variables uses only differences of nodes in denominators, all units. Thus these samples determine the reduced coefficients, without any regularity assumption on the physical $t,m$.
+
+\topic{The matrix calculation}
+Multiply each $V_n$ by all $t^i m^j$ that keep the bounds within $(15,12)$. Record the coefficients in columns numbered $i+16j$ for monomials $t^i m^j$. The three groups have respectively
+\[
+ (16-6)(13-3)=100,\qquad 8\cdot9=72,\qquad 6\cdot8=48
+\]
+rows. The $220$ by $208$ matrix has rank $208$ over $\FF_{31}$. For the proof only four specific row combinations are needed. They give the coordinate vectors numbered $0,15,192,207$. Section~22 gives reproduction details.
+
+\topic{Including infinity}
+Write $t=T/S$, $m=M/N$ with both pairs regular and at least one unit in each pair. For a pole choose numerator 1. A common zero annihilates all rows after multiplication by $S^{15}N^{12}$. Reducing gives a kernel vector with entries
+\[
+ T^i S^{15-i} M^j N^{12-j},\qquad 0\le i\le15,\quad 0\le j\le12 .
+\]
+The four combinations force all four corner entries to be zero. At least one is a unit, a contradiction. This eliminates half shear.
+
+\step{zero}{17}{Zero shear at the prime 67}
+
+In the case $\beta=0$ use the first chart of Section~12 if its $t$ is regular at 67. Otherwise replace $(1,t)$ by $(1/t,1)$ in the last two slots of $T$ and use $W=(0,0,-1,0)$. This second chart also covers $(0,1)$ directly. Its parameter, again called $t$, reduces to zero. Both bases $X,T,W$ have determinant 2.
+
+\gap For the weights $hB+\ell C$ write the moment coordinates as
+\[
+ R_{10}=(U,V,P),\quad R_{20}=(D,E,K),\quad
+ R_{01}=(*,*,c),\quad R_{11}=(*,*,F).
+\]
+The letter $P$ now stands for a scalar. Section~10 gives $P\ne0$ before reduction. By the formal changes in Section~11 we can choose any nonzero overall mass scale and independently any $d\ne0$ in the new linear terms
+\[
+ (0,Y,X),\qquad Y=pX+dT .
+\]
+Indeed the transverse divisor fixes $d$ and changes the positive squared weight $r$. A common change in the masses is offset in $\alpha$.
+
+\topic{Two equations for the pitch}
+Use the basis $X,Y,Z$ with $Z=MY$. In it the $Z$ coordinate of $\hh(Y,Y)$ is zero, giving $2pP+dK=0$. Write $Y_{ij},Z_{ij}$ for moment coordinates formed with slopes of $Y,Z$. Equation~\eqref{rec} at volume order 6 gives $24Z_{11}=35Y_{20}$. Directly,
+\[
+ Y_{20}=2pV+dE,\qquad
+ Z_{11}=p(c-V-\ell)+d(U+F).
+\]
+To check the substitution use $Z=(dU-\ell p)X+dVT+dPW$ and $dK=-2pP$. Thus
+\[
+ pJ=dN,\quad J=24(c-\ell)-94V,\quad N=35E-24(U+F).
+\]
+Eliminating $p$ requires
+\begin{equation}\label{G}
+ \mathcal G=2PN+KJ=0.
+\end{equation}
+This uses no division by $J$. We will also avoid dividing by the leading terms of the two remaining scale equations.
+
+\step{elimination}{18}{Eliminating the two scales}
+
+Compute the determinant in the basis $X,Y,Z$ of Section~17. Replace the constant and first slope moments by $-\ell X$ and $Z$, and the last coordinate of the second pure $Y$ moment by zero. Clear each row by the multiplier below and remove the indicated common factor. Put $A=\alpha^2$. The last column counts expanded terms before substituting numerical moments.
+\[
+\renewcommand{\arraystretch}{1.08}
+\begin{array}{c|r|c|l|r}
+ n &\text{multiplier}&\text{factor}&\text{remaining row}&\text{terms}\\ \hline
+ 6&480&\alpha^2r&24Z_{11}-35Y_{20}&2\\
+ 7&4800&\alpha r&sA+br&8\\
+ 8&201600&\alpha^2r&vA+fr+uw&24\\
+ 9&33868800&\alpha r&C+Lw&61\\
+ 10&812851200&\alpha^2r&C+Lw+c_5w^2&150
+\end{array}
+\]
+Letters here are local coefficients. In each of the last two rows separately,
+\[
+ C=c_0A^2+c_1rA+c_2r^2,\quad L=c_3A+c_4r .
+\]
+These short forms can be obtained by keeping the two slope symbols formal until each force sum in \eqref{rec}, as described in Section~12. In particular the ninth row has no $w^2$ term.
+
+\topic{An elimination valid even when a row drops degree}
+Put
+\[
+ D=bv-fs,\qquad J_*=c_0b^2-c_1bs+c_2s^2,\qquad K_*=c_4s-c_3b .
+\]
+The linear rows give $Dr=usw$, $J_*r^2=s^2 C$ and $K_*r=sL$. Multiply row 9 by $us^2$ and row 10 by $u^2s^2$, then cancel only $r^2\ne0$. With the appropriate row coefficients the two necessary tests are
+\[
+ \mathcal S=uJ_*+K_*D=0,\qquad
+ \mathcal L=u(uJ_*+K_*D)+c_5D^2=0 .
+\]
+They remain valid if $s=0$ or $u=0$.
+
+\gap One freedom will matter at the singular points. In a coefficient of $r^j$ in the remaining rows, at most $j$ factors are moments of total order at least three, counting repetitions. This follows term by term in the five expansions. Multiply each such moment by $q\ne0$, multiply each term with $i$ such factors by $q^{j-i}$, and use $r/q$ in place of $r$. This gives the same rows, with no negative powers of $q$.
+
+\step{reduce}{19}{Reducing the zero shear equations}
+
+Choose $d=P$ and $p=-K/2$. This is legal before reduction. In the intermediate basis $X,dT,dPW$ the last coordinate of a pure $dT$ moment of order $i\ge3$ is $P^{i-2}(R_{i0})_3$, where subscript 3 denotes the $W$ coordinate in $X,T,W$. Mixed moments carry the factor from $dPW$ already. The order-two ratio is fixed by $2pP+dK=0$. The final change to $X,Y,MY$ is triangular with diagonal entries 1. In edge slopes it substitutes
+\[
+ (x,y)\longmapsto(p+x,\ dU-\ell p+Vx+y).
+\]
+Consequently $\mathcal G,\mathcal S,\mathcal L$ reduce as polynomials even if $P$ reduces to zero. Use $q=1$ for now.
+
+\topic{A polynomial identity over the residue field}
+The columns in \eqref{family} reduce at 67 to
+\[
+ B=(-12,4,-25,33),\qquad C=(-29,-12,1,-30).
+\]
+Normalize the two mass parameters by one of them so both are regular and one equals 1. First take a finite direction and $\ell=1$. In $(t,h)$ the three reduced polynomials have bidegrees $(3,2),(24,13),(27,16)$. They satisfy
+\begin{equation}\label{cert}
+ [t(t-2)(t-4)(t+7)]^8\in(\mathcal G,\mathcal S,\mathcal L)
+             \quad\text{in }\FF_{67}[t,h].
+\end{equation}
+To reproduce this, take all monomial multiples within bidegree $(51,17)$. For the last two polynomials omit multipliers divisible by $t^3h^2$. The coefficient matrix has 936 rows and 899 columns. Solving for the target gives a checked identity with $771,64,48$ nonzero multiplier terms. It applies in every residue field extension.
+
+\gap If $\ell$ is a nonunit, take $h=1$ and set $\ell=0$ after reduction. The three univariate polynomials have gcd 1. In the second direction chart at $t=0$ and $(h,\ell)=(1,0)$, already $\mathcal G\ne0$. Thus we may normalize to $\ell=1$. Taking gcds in $h$ at the four roots of \eqref{cert} and in the second chart at zero gives the five possibilities on the next page.
+
+\step{special}{20}{The five singular possibilities}
+
+The table shows residues. In each row $P=K=0$ in the residue field but $J\ne0$. Here $J,N$ are from Section~17. Return to $d=1$ over $\R$, so that $p=N/J$. The last column is the ninth-order test $\mathcal S$ recalculated in this normalization.
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{r|r|r|r|r}
+ \text{direction}&h&J&p&\mathcal S\\\hline
+ 0&-8&21&16&63\\
+ 2&3&52&15&17\\
+ 4&-8&64&24&26\\
+ -7&23&47&8&22\\
+ \infty&7&26&53&65
+\end{array}
+\]
+Why can we calculate this column if the basis becomes singular? Put $O_i=(R_{i0})_3$. For $i\ge3$ we must control $O_i/P$. At $-7$ take $q=P$ in Section~18 before reduction. Every occurrence of such a quotient is then multiplied by $P$. The recalculation is polynomial even at residue $q=0$.
+
+\topic{The other four rows}
+Use $q=1$. Let $P_B,P_C$ denote $P$ for the columns $B,C$. Define
+\[
+ F_i=P_B O_i(C)-P_C O_i(B).
+\]
+Take the direction $t_*$ of Section~13 for the \emph{actual} sites corresponding to the row. For infinity take zero in the second chart. The missing mass argument gives $F_i(t_*)=0$. Write $F_i=(t-t_*)Q_i$. Its quotient reduces to the derivative at the displayed direction since $t,t_*$ have the same residue. This remains true when they coincide.
+
+\gap Now $P_B O_i-P O_i(B)=\ell(t-t_*)Q_i$. Combine this with the identity at $i=2$ and $O_2/P=-2p$ to obtain
+\[
+ \frac{O_i}{P}=
+ \frac{O_i(B)+(Q_i/Q_2)(-2pP_B-O_2(B))}{P_B}.
+\]
+Both $P_B$ and $Q_2$ are units in these four rows, checked by substitution. This gives the listed nonzero residues with no division by $t-t_*$. Every row contradicts $\mathcal S=0$. Together with Section~16 this proves \eqref{good} and completes the proof of Theorem~\ref{main}.
+
+\step{menus}{21}{How many choices survive?}
+
+The polynomial restriction gives a counting consequence that is uniform even for lists of very different sizes. Fix a list of $H$ distinct positive masses and a list of $K$ distinct positive gaps. Choose four ordered masses and three ordered gaps, allowing repetitions. Count an assignment once if some positive $G$ and some motion realize a turn. For an absolute constant $C$ the count lies between
+\[
+                    H^2K^2\quad\text{and}\quad C H^2K^2 .
+\]
+
+\topic{How many gap triples?}
+Fix the first gap $a$ and consider $a\le c$. There are at most $\deg P$ values of $u$ where $P(u,6)=0$, since $P(3,6)\ne0$. Each fixes $b$ by \eqref{sites} and allows at most $K$ values of $c$. At all other $u$ the polynomial $P(u,y)$ is nonzero. For each of the at most $K$ choices of $b$ there are at most $\deg P$ choices of $c$. Allow the $K$ values of $a$ and then reverse the order for $a>c$. This gives at most $4(\deg P)K^2$ triples.
+
+\topic{How many mass lists at one triple?}
+At most $H^2$ lists read the same backwards. For a central diagram the first two masses determine the other two. Indeed write $d_0,d_1,d_2$ for the successive slopes of $f$ on the ordered sites of Section~3. In the two equations $d_0-d_1=d_0-d_2=0$ the coefficient matrix for $m_2,m_3$ has signs
+\[
+ \begin{pmatrix}+&-\\+&+\end{pmatrix}.
+\]
+The only comparison needing care is the upper right. The first secant slope of $(V-x)^{-2}$ is smaller than its second by strict convexity. The determinant is positive. Thus centrality adds at most $H^2$ lists, and the velocity alternative finishes the upper bound.
+
+\gap For the lower bound choose any two masses and two gaps and complete both lists by reversal. Section~2 gives a turn for each assignment. The order of growth follows without knowing a numerical degree for $P$. These counts refer to labeled choices of inputs. A single choice can support many inequivalent motions.
+
+\step{checks}{22}{Reproducing the argument}
+
+The \href{https://github.com/flyryan/three-body-lean/tree/main/albouy/Wintner/uneven/masses/spacing/profiles/finite/sites}{companion directory} contains the editable paper, the Lean proofs, a source inventory and build instructions. The following theorem names identify what the calculations prove.
+
+\topic{Results about motions}
+\code{LineCurve.barrier} gives one polynomial for all weights. See \code{LineCurve.open\_dense}, \code{LineCurve.window} and \code{LineCurve.paths} for its consequences. The existence test at a prescribed gravity is \code{LineCluster.fixed\_gravity}. The symmetry in an actual motion is \code{LineCluster.physical}. The result on distinct central masses is \code{LineCluster.sharp}.
+
+\gap\code{LineMirror.local\_test} covers neighborhoods on the line of equal outside gaps. See \code{LineCluster.dense\_fixed} and \code{LineCluster.integer\_fixed} for the rational and integer families, and \code{LineMirror.menu} for the count.
+
+\topic{Realization and the two reductions}
+\code{ExitTest.Verified.exact} proves both directions for any valid certificate. Existence of a certificate is \code{ExitTest.exists\_verified}. The order test is \code{ExitTest.twelve\_orders}. The real embedding is proved in \code{RealPatch}. The half shear calculation ends at \code{LineAtlas.ordinary}, which forces zero shear if there is a turn. The second reduction is \code{LineAdapt.no\_zero}. Together they give \code{LineAdapt.ordinary}.
+
+\topic{An optional arithmetic check}
+Run \code{python3 volumes.py} with Python 3.12 or later, \code{python-flint} 0.9.0 and assertions enabled. This script uses no Lean output. For Section~16 it computes the determinant directly in the three spatial columns and checks the full rank. For Sections~18--20 it expands the universal rows over the rationals and reconstructs the identity and the five tests modulo 67. Both computations use exact arithmetic.
+
+\gap Lean checks the identities separately, including the four corner combinations and the polynomial identity \eqref{cert}. It uses no assumed ranks or rounded inputs. Agreement with a second implementation can expose transcription errors. It does not by itself verify the passage from the Newton equations to these tests.
+
+\step{limits}{23}{What the tests leave open}\label{last}
+
+\labeltext{A restriction on all masses at once.}
+For a fixed mass list without two equal pairs, the central configuration test already leaves at most one normalized diagram for each of twelve orders up to reversal \lit{3}. Theorem~\ref{main} controls what can happen even when the masses are allowed to vary with the sites. Section~6 characterizes realization by a finite system, but the proof does not tabulate that system or give a numerical degree of $P$.
+
+\gap\labeltext{A question on the known line.}
+At equal outside gaps the construction of Section~2 realizes turns with reversed mass equalities. Below the threshold of Theorem~\ref{cut}, Section~4 also gives central limits with asymmetric masses. The existence of those central limits says nothing about the higher volume conditions. Excluding or realizing turns there would address an additional part of Wintner's question.
+
+\gap The argument assumes a collision-free future ray, distinct collinear velocity limits and eventual coplanarity. It gives no general classification for motions with repeated velocity limits or for bounded motions.
+
+\topic{Sources and credits}
+\begingroup\small
+\citeitem{1}{A. Albouy, H. E. Cabral and A. A. Santos, \href{https://arxiv.org/pdf/1305.3191\#page=3}{Some Problems on the Classical $n$-Body Problem}, \emph{Celest. Mech. Dyn. Astron.} 113 (2012), 369--375, Problem~2 after Wintner, \S389bis.}
+\citeitem{2}{N. Duignan, R. Moeckel, R. Montgomery and G. Yu, \href{https://arxiv.org/pdf/1910.05871\#page=12}{Chazy-Type Asymptotics and Hyperbolic Scattering for the $n$-Body Problem}, Theorem~4.1.}
+\citeitem{3}{Companion note \href{https://github.com/flyryan/three-body-lean/blob/29bb82159dc327c02ac7b71c564aea503c8a5a2b/albouy/Wintner/uneven/masses/spacing/Spacings.pdf}{\emph{Four masses and three gaps}}, Sections~1--3 on the velocity alternative, label order and the inverse mass question.}
+\citeitem{4}{Companion note \href{https://github.com/flyryan/three-body-lean/blob/29bb82159dc327c02ac7b71c564aea503c8a5a2b/albouy/Wintner/uneven/masses/spacing/profiles/Profiles.pdf}{\emph{How many motions can turn?}}, Sections~3--9 on offsets, the central clock, exceptional shears and the moment tests.}
+\citeitem{5}{T. Ouyang and Z. Xie, \href{https://doi.org/10.1007/s10569-005-6596-x}{Collinear central configuration in four-body problem}, \emph{Celest. Mech. Dyn. Astron.} 93 (2005), 147--166.}
+\citeitem{6}{D. L. Ferrario, \href{https://arxiv.org/pdf/2006.13049\#page=15}{Pfaffians and the inverse problem for collinear central configurations}, Example~3.11 and Theorem~3.14.}
+
+\gap Ryan Duff directed the research. OpenAI Codex developed the arguments, wrote the Lean proofs and prepared the paper. The independent checks were AI-assisted. No human peer review or priority is claimed.
+\endgroup
+\end{document}
