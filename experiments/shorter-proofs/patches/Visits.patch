@@ -1,0 +1,358 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -4059,8 +4059,11 @@
+ #print axioms Space.Run.positive
+ #print axioms Space.Run.equations
+ #print axioms Space.entry_estimate
++#print axioms Space.Run.momentum_on₁
+ #print axioms Space.Run.outside₁
++#print axioms Space.Run.momentum_on₂
+ #print axioms Space.Run.outside₂
++#print axioms Space.Run.momentum_on₃
+ #print axioms Space.Run.outside₃
+ #print axioms Space.Run.outside
+ #print axioms Space.tug_bound
+@@ -4076,6 +4079,7 @@
+ #print axioms Space.Valid.force₃_bound
+ #print axioms Space.last_visit
+ #print axioms Space.Run.impulse
++#print axioms Space.Run.visit_on
+ #print axioms Space.Run.visit
+ #print axioms Space.mass_factors
+ #print axioms Space.small_pos
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21997 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21997 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+--- a/ThreeBody/SpatialMomentum.lean
++++ b/ThreeBody/SpatialMomentum.lean
+@@ -29,53 +29,14 @@
+   (hp : ∀ u ∈ Icc 0 t, 8*d ≤ R (z u)) (hb : clock M e z t ≤ T)
+ include H hd ht hp hb
+ 
+-lemma momentum₁ : r₂ (z t) ≤ d → ‖mom₁ M (z t)‖ ≤ limit₁ M e d T (z 0) := by
+-  intro h
+-  apply visit H (f := fun u => mom₁ M (z u)) (F := fun u => force₁ M (z u))
+-    (r₂_continuous.comp H.full.cont) le_rfl ht h _ _ _ _ _ hb
+-  · intro u hu hg
+-    obtain ⟨a,b⟩ := (H.valid u).clear₁ hd (hp u hu) hg
+-    exact ((vel₁_continuous M (hd.trans_le a) (hd.trans_le b)).comp
+-      H.full.cont.continuousAt).const_smul M.m₁
+-  · exact fun _ _ _ ht => H.mom₁_deriv ht
+-  · exact fun u hu hg _ => (H.valid u).force₁_bound hd (hp u hu) hg
+-  · intro u hu hg
+-    obtain ⟨a,b⟩ := (H.valid u).clear₁ hd (hp u hu) hg.le
+-    exact entry_estimate hd ((H.valid u).momenta hd le_rfl b hg.ge a).1
+-  obtain ⟨a,b,c'⟩ := strengths M
+-  positivity
++lemma momentum₁ : r₂ (z t) ≤ d → ‖mom₁ M (z t)‖ ≤ limit₁ M e d T (z 0) :=
++  H.momentum_on₁ hd le_rfl ht hp hb
+ 
+-lemma momentum₂ : r₃ (z t) ≤ d → ‖mom₂ M (z t)‖ ≤ limit₂ M e d T (z 0) := by
+-  intro h
+-  apply visit H (f := fun u => mom₂ M (z u)) (F := fun u => force₂ M (z u))
+-    (r₃_continuous.comp H.full.cont) le_rfl ht h _ _ _ _ _ hb
+-  · intro u hu hg
+-    obtain ⟨a,b⟩ := (H.valid u).clear₂ hd (hp u hu) hg
+-    exact ((vel₂_continuous M (hd.trans_le a) (hd.trans_le b)).comp
+-      H.full.cont.continuousAt).const_smul M.m₂
+-  · exact fun _ _ _ ht => H.mom₂_deriv ht
+-  · exact fun u hu hg _ => (H.valid u).force₂_bound hd (hp u hu) hg
+-  · intro u hu hg
+-    obtain ⟨a,b⟩ := (H.valid u).clear₂ hd (hp u hu) hg.le
+-    exact entry_estimate hd ((H.valid u).momenta hd le_rfl a b hg.ge).2.1
+-  obtain ⟨a,b,c'⟩ := strengths M
+-  positivity
++lemma momentum₂ : r₃ (z t) ≤ d → ‖mom₂ M (z t)‖ ≤ limit₂ M e d T (z 0) :=
++  H.momentum_on₂ hd le_rfl ht hp hb
+ 
+-lemma momentum₃ : r₁ (z t) ≤ d → ‖mom₃ M (z t)‖ ≤ limit₃ M e d T (z 0) := by
+-  intro h
+-  apply visit H (f := fun u => mom₃ M (z u)) (F := fun u => force₃ M (z u))
+-    (r₁_continuous.comp H.full.cont) le_rfl ht h _ _ _ _ _ hb
+-  · intro u hu hg
+-    obtain ⟨a,b⟩ := (H.valid u).clear₃ hd (hp u hu) hg
+-    exact ((vel₃_continuous M (hd.trans_le a) (hd.trans_le b)).comp
+-      H.full.cont.continuousAt).const_smul M.m₃
+-  · exact fun _ _ _ ht => H.mom₃_deriv ht
+-  · exact fun u hu hg _ => (H.valid u).force₃_bound hd (hp u hu) hg
+-  · intro u hu hg
+-    obtain ⟨a,b⟩ := (H.valid u).clear₃ hd (hp u hu) hg.le
+-    exact entry_estimate hd ((H.valid u).momenta hd le_rfl hg.ge a b).2.2
+-  obtain ⟨a,b,c'⟩ := strengths M
+-  positivity
++lemma momentum₃ : r₁ (z t) ≤ d → ‖mom₃ M (z t)‖ ≤ limit₃ M e d T (z 0) :=
++  H.momentum_on₃ hd le_rfl ht hp hb
+ 
+ theorem outside : Outside M d (spectator M e d T (z 0)) (z t) := by
+   refine ⟨?_,?_,?_⟩
+--- a/ThreeBody/SpatialOutside.lean
++++ b/ThreeBody/SpatialOutside.lean
+@@ -18,16 +18,18 @@
+   Real.le_sqrt_of_sq_le ((le_div_iff₀' hd).mpr h)
+ 
+ namespace Run
+-variable (H : Run M e z) (hd : 0 < d) (hs : 0 ≤ S)
+-  (hp : ∀ t ≥ S, 8*d ≤ R (z t)) (hb : ∀ t, clock M e z t ≤ c)
+-include H hd hs hp hb
+ 
+-lemma outside₁ :
+-    ∃ b : ℝ, ∀ t ≥ S, r₂ (z t) ≤ d → ‖mom₁ M (z t)‖ ≤ b := by
+-  refine ⟨max ‖mom₁ M (z S)‖ (entryBound M e d) + (c₁ M/d^2 + c₃ M/d^2) * c,?_⟩
+-  intro t ht h
+-  apply H.visit (f := fun u => mom₁ M (z u)) (F := fun u => force₁ M (z u))
+-    (r₂_continuous.comp H.full.cont) hs ht h _ _ _ _ _ (hb t)
++section
++variable (H : Run M e z) (hd : 0 < d) (hs : 0 ≤ S) (ht : S ≤ t)
++  (hp : ∀ u ∈ Icc S t, 8*d ≤ R (z u)) (hb : clock M e z t ≤ c)
++include H hd hs ht hp hb
++
++-- At entry, use the energy bound. After entry, integrate the spectator force.
++
++lemma momentum_on₁ (h : r₂ (z t) ≤ d) :
++    ‖mom₁ M (z t)‖ ≤ max ‖mom₁ M (z S)‖ (entryBound M e d) + (c₁ M/d^2 + c₃ M/d^2) * c := by
++  apply H.visit_on (f := fun u => mom₁ M (z u)) (F := fun u => force₁ M (z u))
++    (r₂_continuous.comp H.full.cont) hs ht h _ _ _ _ _ hb
+   · intro u hu hg
+     obtain ⟨a,b⟩ := (H.valid u).clear₁ hd (hp u hu) hg
+     exact ((vel₁_continuous M (hd.trans_le a) (hd.trans_le b)).comp
+@@ -40,12 +42,10 @@
+   obtain ⟨a,b,c'⟩ := strengths M
+   positivity
+ 
+-lemma outside₂ :
+-    ∃ b : ℝ, ∀ t ≥ S, r₃ (z t) ≤ d → ‖mom₂ M (z t)‖ ≤ b := by
+-  refine ⟨max ‖mom₂ M (z S)‖ (entryBound M e d) + (c₂ M/d^2 + c₁ M/d^2) * c,?_⟩
+-  intro t ht h
+-  apply H.visit (f := fun u => mom₂ M (z u)) (F := fun u => force₂ M (z u))
+-    (r₃_continuous.comp H.full.cont) hs ht h _ _ _ _ _ (hb t)
++lemma momentum_on₂ (h : r₃ (z t) ≤ d) :
++    ‖mom₂ M (z t)‖ ≤ max ‖mom₂ M (z S)‖ (entryBound M e d) + (c₂ M/d^2 + c₁ M/d^2) * c := by
++  apply H.visit_on (f := fun u => mom₂ M (z u)) (F := fun u => force₂ M (z u))
++    (r₃_continuous.comp H.full.cont) hs ht h _ _ _ _ _ hb
+   · intro u hu hg
+     obtain ⟨a,b⟩ := (H.valid u).clear₂ hd (hp u hu) hg
+     exact ((vel₂_continuous M (hd.trans_le a) (hd.trans_le b)).comp
+@@ -58,12 +58,10 @@
+   obtain ⟨a,b,c'⟩ := strengths M
+   positivity
+ 
+-lemma outside₃ :
+-    ∃ b : ℝ, ∀ t ≥ S, r₁ (z t) ≤ d → ‖mom₃ M (z t)‖ ≤ b := by
+-  refine ⟨max ‖mom₃ M (z S)‖ (entryBound M e d) + (c₃ M/d^2 + c₂ M/d^2) * c,?_⟩
+-  intro t ht h
+-  apply H.visit (f := fun u => mom₃ M (z u)) (F := fun u => force₃ M (z u))
+-    (r₁_continuous.comp H.full.cont) hs ht h _ _ _ _ _ (hb t)
++lemma momentum_on₃ (h : r₁ (z t) ≤ d) :
++    ‖mom₃ M (z t)‖ ≤ max ‖mom₃ M (z S)‖ (entryBound M e d) + (c₃ M/d^2 + c₂ M/d^2) * c := by
++  apply H.visit_on (f := fun u => mom₃ M (z u)) (F := fun u => force₃ M (z u))
++    (r₁_continuous.comp H.full.cont) hs ht h _ _ _ _ _ hb
+   · intro u hu hg
+     obtain ⟨a,b⟩ := (H.valid u).clear₃ hd (hp u hu) hg
+     exact ((vel₃_continuous M (hd.trans_le a) (hd.trans_le b)).comp
+@@ -75,6 +73,24 @@
+     exact entry_estimate hd ((H.valid u).momenta hd le_rfl hg.ge a b).2.2
+   obtain ⟨a,b,c'⟩ := strengths M
+   positivity
++
++end
++
++variable (H : Run M e z) (hd : 0 < d) (hs : 0 ≤ S)
++  (hp : ∀ t ≥ S, 8*d ≤ R (z t)) (hb : ∀ t, clock M e z t ≤ c)
++include H hd hs hp hb
++
++lemma outside₁ :
++    ∃ b : ℝ, ∀ t ≥ S, r₂ (z t) ≤ d → ‖mom₁ M (z t)‖ ≤ b :=
++  ⟨_, fun t ht => H.momentum_on₁ hd hs ht (fun u hu => hp u hu.1) (hb t)⟩
++
++lemma outside₂ :
++    ∃ b : ℝ, ∀ t ≥ S, r₃ (z t) ≤ d → ‖mom₂ M (z t)‖ ≤ b :=
++  ⟨_, fun t ht => H.momentum_on₂ hd hs ht (fun u hu => hp u hu.1) (hb t)⟩
++
++lemma outside₃ :
++    ∃ b : ℝ, ∀ t ≥ S, r₁ (z t) ≤ d → ‖mom₃ M (z t)‖ ≤ b :=
++  ⟨_, fun t ht => H.momentum_on₃ hd hs ht (fun u hu => hp u hu.1) (hb t)⟩
+ 
+ theorem outside :
+     ∃ b : ℝ, ∀ t ≥ S, Outside M d b (z t) := by
+--- a/ThreeBody/SpatialVisit.lean
++++ b/ThreeBody/SpatialVisit.lean
+@@ -54,6 +54,29 @@
+   rw [heq]
+   linarith only [h v]
+ 
++/-- Only the last uninterrupted visit to the closed sublevel set matters. -/
++lemma Run.visit_on (H : Run M e z) {f : ℝ → E} {F : ℝ → E} {g : ℝ → ℝ}
++    (hg : Continuous g) (hs : 0 ≤ S) (ht : S ≤ T) (hd : g T ≤ d)
++    (hc : ∀ u ∈ Icc S T, g u ≤ d → ContinuousAt f u)
++    (hf : ∀ u ∈ Icc S T, g u ≤ d → Clear z u → HasDerivAt f (tick M e (z u) • F u) u)
++    (hb : ∀ u ∈ Icc S T, g u ≤ d → Clear z u → ‖F u‖ ≤ b)
++    (he : ∀ u ∈ Icc S T, g u = d → ‖f u‖ ≤ a)
++    (hb' : 0 ≤ b) (hT : clock M e z T ≤ c) :
++    ‖f T‖ ≤ max ‖f S‖ a + b * c := by
++  obtain ⟨s,hs',h₀,h⟩ := last_visit hg ht hd
++  have hi := H.impulse (F := F) (f := f) (hs.trans hs'.1) hs'.2 hb'
++    (fun u hu => (hc u ⟨hs'.1.trans hu.1,hu.2⟩ (h _ hu)).continuousWithinAt)
++    (fun u hu => hf u ⟨hs'.1.trans hu.1.le,hu.2.le⟩ (h _ (Ioo_subset_Icc_self hu)))
++    (fun u hu => hb u ⟨hs'.1.trans hu.1.le,hu.2.le⟩ (h _ (Ioo_subset_Icc_self hu)))
++  have hi' : ‖f s‖ ≤ max ‖f S‖ a := by
++    rcases h₀ with rfl|h₀
++    · exact le_max_left _ _
++    exact (he s hs' h₀).trans (le_max_right _ _)
++  have hp := H.increasing.monotone (hs.trans hs'.1)
++  rw [clock_zero] at hp
++  have hh := mul_le_mul_of_nonneg_left ((sub_le_self _ hp).trans hT) hb'
++  linarith only [hi,hi',hh,norm_sub_norm_le (f T) (f s)]
++
+ lemma Run.visit (H : Run M e z) {f : ℝ → E} {F : ℝ → E} {g : ℝ → ℝ}
+     (hg : Continuous g) (hs : 0 ≤ S) (ht : S ≤ T) (hd : g T ≤ d)
+     (hc : ∀ u ≥ S, g u ≤ d → ContinuousAt f u)
+@@ -61,19 +84,8 @@
+     (hb : ∀ u ≥ S, g u ≤ d → Clear z u → ‖F u‖ ≤ b)
+     (he : ∀ u ≥ S, g u = d → ‖f u‖ ≤ a)
+     (hb' : 0 ≤ b) (hT : clock M e z T ≤ c) :
+-    ‖f T‖ ≤ max ‖f S‖ a + b * c := by
+-  obtain ⟨s,hs',h₀,h⟩ := last_visit hg ht hd
+-  have hi := H.impulse (F := F) (f := f) (hs.trans hs'.1) hs'.2 hb'
+-    (fun u hu => (hc u (hs'.1.trans hu.1) (h _ hu)).continuousWithinAt)
+-    (fun u hu => hf u (hs'.1.trans hu.1.le) (h _ (Ioo_subset_Icc_self hu)))
+-    (fun u hu => hb u (hs'.1.trans hu.1.le) (h _ (Ioo_subset_Icc_self hu)))
+-  have hi' : ‖f s‖ ≤ max ‖f S‖ a := by
+-    rcases h₀ with rfl|h₀
+-    · exact le_max_left _ _
+-    exact (he s hs'.1 h₀).trans (le_max_right _ _)
+-  have hp := H.increasing.monotone (hs.trans hs'.1)
+-  rw [clock_zero] at hp
+-  have hh := mul_le_mul_of_nonneg_left ((sub_le_self _ hp).trans hT) hb'
+-  linarith only [hi,hi',hh,norm_sub_norm_le (f T) (f s)]
++    ‖f T‖ ≤ max ‖f S‖ a + b * c :=
++  H.visit_on hg hs ht hd (fun u hu => hc u hu.1) (fun u hu => hf u hu.1)
++    (fun u hu => hb u hu.1) (fun u hu => he u hu.1) hb' hT
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpatialWindow.lean
++++ b/ThreeBody/SpatialWindow.lean
+@@ -20,20 +20,8 @@
+     (hb : ∀ u ∈ Icc S T, g u ≤ d → Clear z u → ‖F u‖ ≤ b)
+     (he : ∀ u ∈ Icc S T, g u = d → ‖f u‖ ≤ a)
+     (hb' : 0 ≤ b) (hT : clock M e z T ≤ c) :
+-    ‖f T‖ ≤ max ‖f S‖ a + b * c := by
+-  obtain ⟨s,hs',h₀,h⟩ := last_visit hg ht hd
+-  have hi := H.impulse (F := F) (f := f) (hs.trans hs'.1) hs'.2 hb'
+-    (fun u hu => (hc u ⟨hs'.1.trans hu.1,hu.2⟩ (h _ hu)).continuousWithinAt)
+-    (fun u hu => hf u ⟨hs'.1.trans hu.1.le,hu.2.le⟩ (h _ (Ioo_subset_Icc_self hu)))
+-    (fun u hu => hb u ⟨hs'.1.trans hu.1.le,hu.2.le⟩ (h _ (Ioo_subset_Icc_self hu)))
+-  have hi' : ‖f s‖ ≤ max ‖f S‖ a := by
+-    rcases h₀ with rfl|h₀
+-    · exact le_max_left _ _
+-    exact (he s hs' h₀).trans (le_max_right _ _)
+-  have hp := H.increasing.monotone (hs.trans hs'.1)
+-  rw [clock_zero] at hp
+-  have hh := mul_le_mul_of_nonneg_left ((sub_le_self _ hp).trans hT) hb'
+-  linarith only [hi,hi',hh,norm_sub_norm_le (f T) (f s)]
++    ‖f T‖ ≤ max ‖f S‖ a + b * c :=
++  H.visit_on hg hs ht hd hc hf hb he hb' hT
+ 
+ end Horizon
+ 
+--- a/docs/AuditHorizon.md
++++ b/docs/AuditHorizon.md
+@@ -89,9 +89,9 @@
+ * [`Space.Horizon.size_scale`](../ThreeBody/SpatialCeiling.lean#L47)
+ * [`Space.Horizon.scale_bound`](../ThreeBody/SpatialCeiling.lean#L53)
+ * [`Space.Horizon.momentum₁`](../ThreeBody/SpatialMomentum.lean#L32)
+-* [`Space.Horizon.momentum₂`](../ThreeBody/SpatialMomentum.lean#L48)
+-* [`Space.Horizon.momentum₃`](../ThreeBody/SpatialMomentum.lean#L64)
+-* [`Space.Horizon.outside`](../ThreeBody/SpatialMomentum.lean#L80)
++* [`Space.Horizon.momentum₂`](../ThreeBody/SpatialMomentum.lean#L35)
++* [`Space.Horizon.momentum₃`](../ThreeBody/SpatialMomentum.lean#L38)
++* [`Space.Horizon.outside`](../ThreeBody/SpatialMomentum.lean#L41)
+ * [`Space.Horizon.visit`](../ThreeBody/SpatialWindow.lean#L16)
+ 
+ ## Lower bounds on the size of the system
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -252,10 +252,13 @@
+ ## Controlling growth when the perimeter stays positive
+ 
+ * [`Space.entry_estimate`](../ThreeBody/SpatialOutside.lean#L16)
+-* [`Space.Run.outside₁`](../ThreeBody/SpatialOutside.lean#L25)
+-* [`Space.Run.outside₂`](../ThreeBody/SpatialOutside.lean#L43)
+-* [`Space.Run.outside₃`](../ThreeBody/SpatialOutside.lean#L61)
+-* [`Space.Run.outside`](../ThreeBody/SpatialOutside.lean#L79)
++* [`Space.Run.momentum_on₁`](../ThreeBody/SpatialOutside.lean#L29)
++* [`Space.Run.outside₁`](../ThreeBody/SpatialOutside.lean#L83)
++* [`Space.Run.momentum_on₂`](../ThreeBody/SpatialOutside.lean#L45)
++* [`Space.Run.outside₂`](../ThreeBody/SpatialOutside.lean#L87)
++* [`Space.Run.momentum_on₃`](../ThreeBody/SpatialOutside.lean#L61)
++* [`Space.Run.outside₃`](../ThreeBody/SpatialOutside.lean#L91)
++* [`Space.Run.outside`](../ThreeBody/SpatialOutside.lean#L95)
+ * [`Space.tug_bound`](../ThreeBody/SpatialImpulse.lean#L16)
+ * [`Space.force_rule`](../ThreeBody/SpatialImpulse.lean#L26)
+ * [`Space.Run.mom₁_deriv`](../ThreeBody/SpatialImpulse.lean#L36)
+@@ -269,7 +272,8 @@
+ * [`Space.Valid.force₃_bound`](../ThreeBody/SpatialImpulse.lean#L85)
+ * [`Space.last_visit`](../ThreeBody/SpatialVisit.lean#L14)
+ * [`Space.Run.impulse`](../ThreeBody/SpatialVisit.lean#L28)
+-* [`Space.Run.visit`](../ThreeBody/SpatialVisit.lean#L57)
++* [`Space.Run.visit_on`](../ThreeBody/SpatialVisit.lean#L58)
++* [`Space.Run.visit`](../ThreeBody/SpatialVisit.lean#L80)
+ * [`Space.mass_factors`](../ThreeBody/SpatialInertia.lean#L20)
+ * [`Space.small_pos`](../ThreeBody/SpatialInertia.lean#L25)
+ * [`Space.large_pos`](../ThreeBody/SpatialInertia.lean#L29)
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -563,7 +563,7 @@
+ | What does a physical flight have to satisfy? | [Contact conditions](../ThreeBody/SpatialFlight.lean#L18) · [Equations and domain](../ThreeBody/SpatialFlight.lean#L26) |
+ | How general is the starting data? | [Masses](../ThreeBody/Masses.lean) · [Ordinary start](../ThreeBody/SpaceLift.lean#L25) · [Choice of coordinates](../ThreeBody/SpatialChoice.lean#L75) |
+ | Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L37) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
+-| Why does a finite endpoint mean total collapse? | [Close pairs](../ThreeBody/SpatialOutside.lean#L25) · [Growth bound](../ThreeBody/SpatialTrap.lean#L18) · [Limit](../ThreeBody/SpatialCollapse.lean#L76) · [Physical endpoints](../ThreeBody/SpatialEnds.lean#L48) |
++| Why does a finite endpoint mean total collapse? | [Close pairs](../ThreeBody/SpatialOutside.lean#L83) · [Growth bound](../ThreeBody/SpatialTrap.lean#L18) · [Limit](../ThreeBody/SpatialCollapse.lean#L76) · [Physical endpoints](../ThreeBody/SpatialEnds.lean#L48) |
+ | Does every physical path have a lift? | [Physical to centered](../ThreeBody/SpatialRelative.lean#L65) · [One ordinary stretch](../ThreeBody/SpatialOrdinary.lean#L60) · [Joining the two sides](../ThreeBody/SpatialJoin.lean#L33) · [Whole interval](../ThreeBody/SpatialTrace.lean#L61) |
+ | Can the motion start at contact? | [Pair 12](../ThreeBody/SpatialBinaryStart.lean#L27) · [Pair 23](../ThreeBody/SpatialBinaryStart.lean#L43) · [Pair 31](../ThreeBody/SpatialBinaryStart.lean#L59) |
+ | What happens to the velocities? | [Gap limit](../ThreeBody/SpatialContactLaw.lean#L16) · [No finite derivative](../ThreeBody/SpatialContactLaw.lean#L29) · [Third body](../ThreeBody/SpatialBinary.lean#L25) |
+@@ -618,7 +618,7 @@
+ | --- | --- |
+ | Why does angular momentum still matter at a collision? | [Radial and rotational parts](../ThreeBody/SpatialSpinGap.lean#L49) · [Conservation](../ThreeBody/SpatialReserve.lean#L25) · [Energy inequality](../ThreeBody/SpatialReserve.lean#L44) |
+ | Can the whole system become arbitrarily small in a fixed time? | [Monotone ratio](../ThreeBody/SpatialRatio.lean#L28) · [Last entry](../ThreeBody/SpatialRatio.lean#L52) · [Inertia](../ThreeBody/SpatialHorizonFloor.lean#L43) · [Perimeter](../ThreeBody/SpatialHorizonFloor.lean#L61) |
+-| How do we handle repeated visits? | [Momentum](../ThreeBody/SpatialMomentum.lean#L80) · [Size](../ThreeBody/SpatialCeiling.lean#L53) · [At a collision](../ThreeBody/SpatialCap.lean#L35) · [Both directions](../ThreeBody/SpatialProtection.lean#L41) |
++| How do we handle repeated visits? | [Momentum](../ThreeBody/SpatialMomentum.lean#L41) · [Size](../ThreeBody/SpatialCeiling.lean#L53) · [At a collision](../ThreeBody/SpatialCap.lean#L35) · [Both directions](../ThreeBody/SpatialProtection.lean#L41) |
+ | How much physical time passes? | [Local estimate](../ThreeBody/SpaceMeterCubic.lean#L52) · [Both sides](../ThreeBody/SpaceMeterInverse.lean#L55) · [Long interval](../ThreeBody/SpaceMeterLong.lean#L38) |
+ | How far can we have to go in the second clock? | [Explicit upper bound](../ThreeBody/SpatialHours.lean#L25) · [Initial data only](../ThreeBody/SpatialHours.lean#L59) |
+ 
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21997 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/Spatial.md
++++ b/docs/Spatial.md
+@@ -64,7 +64,7 @@
+ An infinite amount of auxiliary time might fit into a finite number of physical seconds. Why must all three bodies then meet?
+ 
+ * On a compact set of admissible states away from total collision, the clock [gains a positive minimum amount](../ThreeBody/SpatialGain.lean#L29) over one unit of auxiliary time. This works even for a step that starts at contact.
+-* Suppose the perimeter of the triangle stays above a positive lower bound. When a pair gets close, the third body stays far enough away that its acceleration is bounded. [Following it from the last entry into the close encounter](../ThreeBody/SpatialOutside.lean#L25) controls its momentum regardless of earlier encounters. The [weighted momentum identity](../ThreeBody/SpatialVariance.lean#L30) makes the shrinking distance compensate for the large velocities in the pair.
++* Suppose the perimeter of the triangle stays above a positive lower bound. When a pair gets close, the third body stays far enough away that its acceleration is bounded. [Following it from the last entry into the close encounter](../ThreeBody/SpatialOutside.lean#L83) controls its momentum regardless of earlier encounters. The [weighted momentum identity](../ThreeBody/SpatialVariance.lean#L30) makes the shrinking distance compensate for the large velocities in the pair.
+ * On a finite physical interval those estimates [bound the size of the system](../ThreeBody/SpatialTrap.lean#L18) and keep the lifted state in a compact region. This contradicts the clock estimate. The perimeter must get arbitrarily small.
+ * A [monotone combination of radial motion and energy](../ThreeBody/SpatialVirial.lean#L57) prevents repeated recovery to a fixed size as the endpoint approaches. The perimeter [tends to zero](../ThreeBody/SpatialCollapse.lean#L69). The bodies all reach the moving center of mass in the limit. [Time reversal](../ThreeBody/SpatialTime.lean#L51) handles the other endpoint.
+ 

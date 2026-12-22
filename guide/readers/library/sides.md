@@ -1,53 +1,31 @@
-# If you can measure every side, what else do you need?
+<a name="if-you-can-measure-every-side-what-else-do-you-need"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../SIZE.md) · [How to check](../../CHECKING.md)
+# Labelled distances and congruence
 
-At rest the three length accelerations give three equations in the masses times gravity. A noncollinear, nonequilateral triangle gives a unique solution when the readings are feasible. With moving bodies, even matching lengths through four derivatives can hide later differences. One more derivative suffices with fixed masses and gravity.
+[Index](../INDEX.md) · [Results](../SIZE.md) · [Verification](../../CHECKING.md)
 
-## [Weighing three bodies at the instant of release](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SixReadings.md)
+For a release from rest, three lengths and their accelerations can determine the gravitational parameters. For fixed masses, the corresponding inverse problem for moving bodies has a sharp fifth-order bound.
 
-Measure each side and its initial acceleration at rest. For a genuine triangle with at least two different side lengths a linear system determines the products of mass with gravity. An equilateral start loses information.
+<a name="weighing-three-bodies-at-the-instant-of-release"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialWeighSix.lean#L68) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSixReadings.md)
+## [A linear mass inverse](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SixReadings.md)
 
-<details>
-<summary>Run the Lean check</summary>
+At a noncollinear, nonequilateral release from rest, feasible lengths and length accelerations determine all three products of mass and gravity. At an equilateral release the linear system loses rank.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `six` and replay its imports.
+[`six`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialWeighSix.lean#L68) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSixReadings.md) · [`ThreeBody.SpatialWeighSix`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialWeighSix`
-2. `lake env leanchecker --fresh ThreeBody.SpatialWeighSix`
+<a name="five-derivatives-determine-all-three-distance-histories"></a>
 
-</details>
+## [A sharp order for the distance histories](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SideRecord.md)
 
-## [Five derivatives determine all three distance histories](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SideRecord.md)
+At fixed masses and gravity, the values and derivatives through order five of the three labelled distances at an ordinary instant determine their entire histories. Equilateral launches can agree through order four and then differ.
 
-With fixed masses and gravity, five derivatives plus the value of each labelled length at an ordinary instant determine all three histories. Equilateral launches can tie through four derivatives.
+[`five`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSideFive.lean#L37) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSideRecord.md) · [`ThreeBody.SpatialSideFive`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSideFive.lean#L37) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSideRecord.md)
+<a name="do-the-three-distances-determine-the-actual-motion"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Reconstruction up to one inertial frame](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SameMotion.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `five` and replay its imports.
+At fixed masses and gravity, equality of the labelled histories implies one isometry and a common drift throughout if the triangle is ever nonequilateral. Permanent equilateral motion can conceal the sign of rotation.
 
-1. `lake build ThreeBody.SpatialSideFive`
-2. `lake env leanchecker --fresh ThreeBody.SpatialSideFive`
-
-</details>
-
-## [Do the three distances determine the actual motion?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SameMotion.md)
-
-If the sides ever differ, their full labelled histories fix one frame change for the entire motion at fixed masses and gravity. An always equilateral orbit can conceal the sense of rotation.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialCongruenceException.lean#L22) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSameMotion.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `resolution` and replay its imports.
-
-1. `lake build ThreeBody.SpatialCongruenceException`
-2. `lake env leanchecker --fresh ThreeBody.SpatialCongruenceException`
-
-</details>
+[`resolution`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialCongruenceException.lean#L22) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSameMotion.md) · [`ThreeBody.SpatialCongruenceException`](../../CHECKING.md#checking-one-main-theorem)

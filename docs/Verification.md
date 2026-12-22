@@ -4,6 +4,8 @@
 
 ## Choose a check
 
+For the [three new papers](../papers/README.md#reproduce-the-results), follow the isolated build instructions for [turning planes](../papers/turning/README.md#replay-the-proof), [escape identities](../papers/escape/README.md#reproduce-the-proof) or [prescribed rates](../papers/prescribed/Verification.md). The root build also excludes the [experimental sources](../experiments/README.md).
+
 [Limits of the proofs](#where-the-proofs-stop) · [Build from source](#run-from-source) · [Find a proof by topic](ProofIndex.md) · [Two escape calculations](#the-two-right-triangles) · [Seven close passes](#checking-the-seven-pass-calculation)
 
 * For the [Lean proofs](ProofIndex.md), follow the steps below. The proof checker uses the definitions and hypotheses written in Lean.

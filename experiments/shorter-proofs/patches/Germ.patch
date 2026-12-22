@@ -1,0 +1,842 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -15781,6 +15781,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.tail
+ #print axioms Space.Tidal.LongRange.Impact.spectrum
+ #print axioms Space.Tidal.LongRange.Impact.prescribed
++#print axioms Space.Tidal.LongRange.Impact.tail_of_size
+ #print axioms Space.Tidal.LongRange.Impact.tail_of_record
+ #print axioms Space.Tidal.LongRange.Impact.allowed_record
+ #print axioms Space.Tidal.LongRange.Impact.measured
+@@ -15792,7 +15793,9 @@
+ #print axioms Space.Tidal.LongRange.Impact.Renamed.permutation
+ #print axioms Space.Tidal.LongRange.Impact.SameOrbit.start
+ #print axioms Space.Tidal.LongRange.Impact.SameStart.orbit
++#print axioms Space.Tidal.LongRange.Impact.SameOrbit.agreement
+ #print axioms Space.Tidal.LongRange.Impact.SameOrbit.size
++#print axioms Space.Tidal.LongRange.Impact.SameOrbit.near
+ #print axioms Space.Tidal.LongRange.Impact.SameStart.record
+ #print axioms Space.Tidal.LongRange.Impact.contact_shape
+ #print axioms Space.Tidal.LongRange.Impact.start_from_history
+@@ -16457,6 +16460,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.Tested.known
+ #print axioms Space.Tidal.LongRange.Impact.Tested.any_pair
+ #print axioms Space.Tidal.LongRange.Impact.jet_of_near
++#print axioms Space.Tidal.LongRange.Impact.SameOrbit.jet
+ #print axioms Space.Tidal.LongRange.Impact.chart_record
+ #print axioms Space.Tidal.LongRange.Impact.sixteen_orbit
+ #print axioms Space.Tidal.LongRange.Impact.sixteen_start
+@@ -18390,6 +18394,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.arbitrary
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.same_contact
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.at_most_two
++#print axioms Space.Tidal.LongRange.Impact.Alternatives.Identifies.mono
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.Boundary.reverse
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.Boundary.separated
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.Boundary.both
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21998 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21998 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+@@ -1229,9 +1229,9 @@
+ * **Lean checked.** The same [six readings at rest](ThreeBody/SpatialCongruenceRelease.lean#L37) determine the entire motion up to frame. [Fifteen suffice for a moving triangle](ThreeBody/SpatialCongruenceFifteen.lean#L54) under the same geometric assumptions. If only the moment of inertia is available and gravity can vary, [an exact scaling](ThreeBody/SpatialCongruenceSignal.lean#L32) preserves the graph and lifetime.
+ * **Lean checked.** [Two contacts with distinct outside masses](ThreeBody/SpaceFlyoutCoulombImpactTwoSystems.lean#L75) and nonzero slope at one recover all three masses at known gravity. [The 32, 8, 1 motion](ThreeBody/SpaceFlyoutCoulombImpactRunOrbit.lean#L94) and [an example with recurring collisions](ThreeBody/SpaceFlyoutCoulombImpactOneLate.lean#L85) also have [finite tests at launch](docs/ImpactRecord.md#measurements-away-from-contact). [Decimal contact times](docs/ImpactRecord.md#independent-numerical-check) come from a separate interval calculation.
+ * **Lean checked.** For a recurrent colliding pair with a linearly escaping third body, [all possible mass lists](ThreeBody/SpatialSignalSpectrum.lean#L54) are permutations and changes of scale. [One sufficiently late contact of equal partners](ThreeBody/SpaceFlyoutCoulombImpactMeasured.lean#L53) recovers all masses at known gravity, the energy and the angular momentum magnitude.
+-* **Lean checked.** For [any positive masses](ThreeBody/SpatialImprintRecurrent.lean#L79) under these escape and collision assumptions, [a finite order of exact derivatives](ThreeBody/SpatialImprintFull.lean#L30) identifies the whole motion. Even [samples accumulating at a binary collision](ThreeBody/SpatialImprintFull.lean#L46) can suffice. [Audit](docs/AuditOneGraph.md)
++* **Lean checked.** For [any positive masses](ThreeBody/SpatialImprintRecurrent.lean#L78) under these escape and collision assumptions, [a finite order of exact derivatives](ThreeBody/SpatialImprintFull.lean#L30) identifies the whole motion. Even [samples accumulating at a binary collision](ThreeBody/SpatialImprintFull.lean#L46) can suffice. [Audit](docs/AuditOneGraph.md)
+ * **Lean checked.** In a [fully specified unit-mass example](ThreeBody/SpatialImprintWindow.lean#L79), any one positive-time collision of the pair suffices. The [first-collision numerical check](docs/OneGraph.md#check-the-first-collision-numerically) gives the approximate date and the seven quantities separately.
+-* **Lean checked.** With the masses, gravity and energy given, [one collision at any angle](ThreeBody/SpatialEverySixteen.lean#L43) identifies the whole orbit. The [order-13 test](ThreeBody/SpatialEveryTilt.lean#L43) covers most angles. The [independent checks](docs/AnyContact.md#independent-series-checks) include 36 paired comparisons at the exceptional angles.
++* **Lean checked.** With the masses, gravity and energy given, [one collision at any angle](ThreeBody/SpatialEverySixteen.lean#L49) identifies the whole orbit. The [order-13 test](ThreeBody/SpatialEveryTilt.lean#L41) covers most angles. The [independent checks](docs/AnyContact.md#independent-series-checks) include 36 paired comparisons at the exceptional angles.
+ * **Lean checked.** [Order 16 is optimal](ThreeBody/SpatialFourthUniversal.lean#L51) with those inputs. For unknown masses the [12 or 14 rule](ThreeBody/SpatialFourthOptimal.lean#L56) covers a collision on the axis with a slope and energy condition. The [independent tests](checks/research/impact_orders.py) check where pairs of series first differ.
+ * **Lean checked.** Given energy and angular momentum but no masses, [there are at most two orbits](ThreeBody/SpatialDoubleTwoOrbits.lean#L75). [Exactly two](ThreeBody/SpatialDoubleWitness.lean#L83) can fit even without supplying the extra information. The [nonzero-slope bound of four](ThreeBody/SpatialDoubleFour.lean#L94) needs only the size record.
+ * **Lean checked.** [The angle test](ThreeBody/SpatialSweepTest.lean#L62) determines whether order 17 resolves a tie. [Two escaping orbits](ThreeBody/SpatialSweepTwins.lean#L65) still tie at 17.
+@@ -1259,7 +1259,7 @@
+ * **Lean checked.** [Direct rounding](docs/Rounding.md) gives the same answer for two different orders at [six consecutive precisions](ThreeBody/SpatialRoundingExample.lean#L29). Changing the denominator limit and reporting unit allows [arbitrarily long runs](ThreeBody/SpatialRoundingLong.lean#L40). The [sharp bound over reporting units](ThreeBody/SpatialRoundingGuarantee.lean#L50) also gives the relative error limit.
+ * **Lean checked.** With the masses known, [six coefficients are necessary and sufficient for a finite list](ThreeBody/SpatialWeighedMinimum.lean#L90). The proposed six admit [exactly 24 orbits in the worst case](ThreeBody/SpatialTwoDozenSharp.lean#L74) for distinct masses. [One size measurement](ThreeBody/SpatialSampleReliable.lean#L82) can resolve the list. [All five sharp error exponents occur](ThreeBody/SpatialSampleFive.lean#L68).
+ * **Lean checked.** [Sharp orders at a changing angle](docs/SharpAngles.md) are 17 in general and 15 when the squared cosine is at least one third, assuming its rate is nonzero and the two conserved quantities are given. For [known masses with equal colliding partners](ThreeBody/SpatialSplitEqual.lean#L67) the least order for the orbit is 16 without supplying energy.
+-* **Lean checked.** [One collision on the axis](ThreeBody/SpatialAxialEvent.lean#L57) suffices even for unequal masses under [slope, energy sign and mass conditions](docs/AxialContact.md#what-the-eight-readings-determine). An [explicit example](ThreeBody/SpatialAxialWindow.lean#L63) guarantees a collision within 4/3 time units. The [first-contact calculation](checks/research/axial_record.py) is separate.
++* **Lean checked.** [One collision on the axis](ThreeBody/SpatialAxialEvent.lean#L54) suffices even for unequal masses under [slope, energy sign and mass conditions](docs/AxialContact.md#what-the-eight-readings-determine). An [explicit example](ThreeBody/SpatialAxialWindow.lean#L63) guarantees a collision within 4/3 time units. The [first-contact calculation](checks/research/axial_record.py) is separate.
+ * **Lean checked.** The [largest mass ratio](ThreeBody/SpatialAliasThreshold.lean#L55) for a guarantee across all mass splits lies in an [interval of width 10⁻¹⁵](ThreeBody/SpatialAliasEnclosure.lean#L106). For every larger ratio, [two escaping systems](ThreeBody/SpatialAliasThreshold.lean#L67) can agree on all eight readings at their first collisions. [Numerical checks](checks/research/axial_threshold.py) include two explicit pairs.
+ * **Lean checked.** [Any binary contact state](ThreeBody/SpatialRayRealization.lean#L54) with nonzero outside separation, a unit approach direction, given outside velocity and energy can occur as the first collision of a suitable regular launch. For [any unequal pair](ThreeBody/SpatialRaySharp.lean#L67), two escaping motions agree on the first seven readings at that collision and disagree on the eighth.
+ * **Lean checked.** [An executable test](ThreeBody/SpatialScaleDecision.lean#L58) compares any two valid rational launches up to frame, labels and scale. If one motion has a recurrent colliding pair during linear escape, [one exact reading at almost any time](ThreeBody/SpatialScaleReading.lean#L54) distinguishes its orbit from all inequivalent rational candidates alive then. The exceptional set is countable.
+--- a/ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean
+@@ -40,6 +40,13 @@
+     ((t∈D' ∧ Jet n (inertiaAt M f) t (inertiaAt M f') t) ↔
+       FixedOrbit M Q V Q' V' D D' f f')
+ 
++/-- A longer jet cannot lose identification. In the converse direction
++equivalent orbits already have the same inertia near the chosen date. -/
++lemma Identifies.mono {k : ℕ} (h : Identifies n M Q V D f t)
++    (H : MaximalFlight M Q V D f) (ht : t ∈ D) (hn : n ≤ k) : Identifies k M Q V D f t := by
++  intro Q' V' D' f' K
++  exact ⟨fun u => (h K).mp ⟨u.1,u.2.mono hn⟩, fun e => e.same.jet H ht k⟩
++
+ /-- Assumptions on two explanations of the first n coefficients, both
+ at a binary. The energy gap and first different coefficient are essential. -/
+ structure Boundary (n : ℕ) (M : Masses) (Q V Q' V' : Triple3)
+@@ -66,7 +73,7 @@
+     fun h => j.split (fun i hi => (h i hi).symm)⟩
+ 
+ lemma separated : ¬FixedOrbit M Q V Q' V' D D' f f' :=
+-  fun h => j.split (chart_record (h.record j.left j.right) j.left j.day _).2
++  fun h => j.split (h.same.jet j.left j.day _).2
+ 
+ theorem both (L : MaximalFlight M Q₀ V₀ D₀ f₀) :
+     (t∈D₀ ∧ Jet n (inertiaAt M f) t (inertiaAt M f₀) t) ↔
+@@ -81,8 +88,8 @@
+     exact Or.inr ((sixteen_orbit j.right L (he₀.trans he'.symm) j.day' j.reverse.hit).mp
+       ⟨ht,(transfer_jet j.same h).mono j.base⟩)
+   rintro (h|h)
+-  · exact chart_record (h.record j.left L) j.left j.day n
+-  obtain ⟨ht,hk⟩ := chart_record (h.record j.right L) j.right j.day' n
++  · exact h.same.jet j.left j.day n
++  obtain ⟨ht,hk⟩ := h.same.jet j.right j.day' n
+   exact ⟨ht,fun i hi => (j.same i hi).trans (hk i hi)⟩
+ 
+ theorem threshold (m : ℕ) : Identifies m M Q V D f t ↔ n<m := by
+@@ -91,11 +98,11 @@
+     by_contra! k
+     exact j.separated ((h j.right).mp ⟨j.day',j.same.mono k⟩)
+   intro hm Q₀ V₀ D₀ f₀ L
+-  refine ⟨?_,fun h => chart_record (h.record j.left L) j.left j.day _⟩
++  refine ⟨?_,fun h => h.same.jet j.left j.day _⟩
+   rintro ⟨ht,h⟩
+   rcases (j.both L).mp ⟨ht,h.mono hm.le⟩ with e|e
+   · exact e
+-  have hk := (chart_record (e.record j.right L) j.right j.day' m).2
++  have hk := (e.same.jet j.right j.day' m).2
+   exact (j.split fun i hi => (h i (hi.trans hm)).trans (hk i (hi.trans hm)).symm).elim
+ 
+ end Boundary
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownAsymmetric.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownAsymmetric.lean
+@@ -67,7 +67,7 @@
+     (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) (ho : ¬EvenRows (inertiaAt M f) t) :
+     Identifies 19 M Q V D f t := by
+   intro Q' V' D' f' K
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht 19⟩
++  refine ⟨fun h => ?_,fun he => he.same.jet H ht 19⟩
+   have he : M.energyOf Q V=M.energyOf Q' V' := by
+     by_contra hh
+     exact ho (all_odd H K ht h.1 hb h.2 hh).1
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean
+@@ -52,7 +52,7 @@
+       exact (energy_test H K ht ht' hb h hh).2 hx
+     exact (sixteen_orbit H K he.symm ht hb).mp ⟨ht',h⟩
+   intro he
+-  obtain ⟨ht',hh⟩ := chart_record (he.record H K) H ht 20
++  obtain ⟨ht',hh⟩ := he.same.jet H ht 20
+   exact ⟨ht',hh.mono (by decide),extra_jet hh⟩
+ 
+ /-- Twenty suffices at every binary, for every choice of positive masses. -/
+@@ -60,7 +60,7 @@
+     (K : MaximalFlight M Q' V' D' f') (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈D' ∧ Jet 20 (inertiaAt M f) t (inertiaAt M f') t) ↔
+       FixedOrbit M Q V Q' V' D D' f f' := by
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht 20⟩
++  refine ⟨fun h => ?_,fun he => he.same.jet H ht 20⟩
+   exact (sparse_orbit H K ht hb).mp ⟨h.1,h.2.mono (by decide),extra_jet h.2⟩
+ 
+ theorem twenty_start (H : MaximalFlight M Q V D f)
+@@ -82,7 +82,7 @@
+     (K : MaximalFlight M Q' V' D' f') (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈D' ∧ Jet 16 (inertiaAt M f) t (inertiaAt M f') t) ↔
+       FixedOrbit M Q V Q' V' D D' f f' := by
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht 16⟩
++  refine ⟨fun h => ?_,fun he => he.same.jet H ht 16⟩
+   have he : M.energyOf Q V=M.energyOf Q' V' := by
+     by_contra hh
+     exact (energy_test H K ht h.1 hb h.2 hh).1 hm
+@@ -95,9 +95,8 @@
+     MaximalFlight M Q V D f → t∈D → ¬Sundman.ordinary (f t) → Identifies n M Q V D f t
+ 
+ lemma suffices_of_twenty (M : Masses) (hn : 20≤n) : Suffices M n := by
+-  intro Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht n⟩
+-  exact (twenty_orbit H K ht hb).mp ⟨h.1,h.2.mono hn⟩
++  intro Q V D f t H ht hb
++  exact Identifies.mono (fun K => twenty_orbit H K ht hb) H ht hn
+ 
+ lemma necessary (h : Suffices M n) : 16≤n := by
+   apply (fixed_iff M 0 n).mp
+@@ -106,9 +105,8 @@
+ 
+ theorem sixteen_iff (h : SixteenRange M) : Suffices M n ↔ 16≤n := by
+   refine ⟨necessary,?_⟩
+-  intro hn Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun k => ?_,fun he => chart_record (he.record H K) H ht n⟩
+-  exact (sixteen h H K ht hb).mp ⟨k.1,k.2.mono hn⟩
++  intro hn Q V D f t H ht hb
++  exact Identifies.mono (fun K => sixteen h H K ht hb) H ht hn
+ 
+ end Resolution
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean
+@@ -44,7 +44,7 @@
+     obtain ⟨_,k⟩ := (h'.occurs hu).exists
+     exact k.blocks h
+   intro h Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun hj => ?_,fun he => chart_record (he.record H K) H ht n⟩
++  refine ⟨fun hj => ?_,fun he => he.same.jet H ht n⟩
+   have he : M.energyOf Q V=M.energyOf Q' V' := by
+     by_contra hne
+     have hc : Conflict M n t := ⟨_,_,_,_,_,_,_,_,H,K,ht,hj.1,hb,hj.2,hne⟩
+@@ -66,9 +66,8 @@
+   simp only [admits_seventeen]
+ 
+ lemma Suffices.raise {k : ℕ} (h : Suffices M n) (hk : n≤k) : Suffices M k := by
+-  intro Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun hj => ?_,fun he => chart_record (he.record H K) H ht k⟩
+-  exact (h H ht hb K).mp ⟨hj.1,hj.2.mono hk⟩
++  intro Q V D f t H ht hb
++  exact Alternatives.Identifies.mono (h H ht hb) H ht hk
+ 
+ /-- Only four least orders can occur. The predicates are exact, with
+ the true label assignment unknown to the observer. -/
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownRate.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownRate.lean
+@@ -68,10 +68,8 @@
+     deriv (inertiaAt M f) t≠0 → Alternatives.Identifies n M Q V D f t
+ 
+ theorem moving_upper (M : Masses) (hn : 19≤n) : MovingOrder M n := by
+-  intro Q V D f t H ht hb hp Q' V' D' f' K
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht n⟩
+-  have hh := slope_orbit H ht hb (by rwa [third_row H ht hb]) K
+-  exact hh.mp ⟨h.1,h.2.mono hn⟩
++  intro Q V D f t H ht hb hp
++  exact Alternatives.Identifies.mono (slope_orbit H ht hb (by rwa [third_row H ht hb])) H ht hn
+ 
+ end Resolution
+ 
+--- a/ThreeBody/SpatialAxialEvent.lean
++++ b/ThreeBody/SpatialAxialEvent.lean
+@@ -42,26 +42,21 @@
+     (ht : s∈F) (mt : Eight (inertiaAt M f) s (inertiaAt N g) s) :
+     SameStart M N P V Q W := by
+   obtain ⟨r,B,v,hr,hg,L,_,hi⟩ := Scale.ambiguity K (regular_launch K) M.grav
+-  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v := by
+-    filter_upwards [L.flight.isOpen.mem_nhds ht] with u hu
+-    exact hi hu
++  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v :=
++    hi.eventuallyEq_of_mem (L.flight.isOpen.mem_nhds ht)
+   exact (j.link H L hg.symm ht (mt.right he)).same_date.synced H hr
+ 
+ theorem orbit (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g) :
+     (s∈F ∧ Eight (inertiaAt M f) s (inertiaAt N g) s) ↔ SameOrbit M N P V Q W D F f g := by
+   refine ⟨fun h => (j.start H K h.1 h.2).orbit H K (regular_launch H) (regular_launch K),?_⟩
+-  intro h
+-  obtain ⟨hf,he⟩ := local_record H (h.start.record H K (regular_launch H) (regular_launch K)) j.here
+-  exact ⟨hf,j.eight_germ he⟩
++  exact fun h => (h.near H j.here).imp_right j.eight_germ
+ 
+ theorem alone (H : MaximalFlight M P V D f) : EightAlone M P V D f s := by
+   obtain ⟨z,b,hz⟩ := j.augmented
+   refine ⟨z,b,hz,?_⟩
+   intro N Q W F g K
+   refine ⟨fun h => (j.orbit H K).mp ⟨h.1,z,b,hz,h.2⟩,?_⟩
+-  intro h
+-  obtain ⟨hf,he⟩ := local_record H (h.start.record H K (regular_launch H) (regular_launch K)) j.here
+-  exact ⟨hf,hz.transport he⟩
++  exact fun h => (h.near H j.here).imp_right hz.transport
+ 
+ end AxialEvent
+ 
+--- a/ThreeBody/SpatialEveryRemote.lean
++++ b/ThreeBody/SpatialEveryRemote.lean
+@@ -47,7 +47,7 @@
+   refine ⟨fun h => (one_record H K he hb).mp
+     (Signal.from_samples H K (regular_launch H) (regular_launch K) ht h),?_⟩
+   intro h
+-  exact (((local_record H (h.record H K) ht.1).2).filter_mono nhdsWithin_le_nhds).frequently
++  exact (((h.same.near H ht.1).2).filter_mono nhdsWithin_le_nhds).frequently
+ 
+ /-- The order away from contact is uniform but unspecified. -/
+ theorem one_regular :
+--- a/ThreeBody/SpatialEverySixteen.lean
++++ b/ThreeBody/SpatialEverySixteen.lean
+@@ -31,11 +31,17 @@
+   have he : chart p t =ᶠ[𝓝 0] chart q t := h.comp_tendsto hl
+   exact fun i _ => he.iteratedDeriv_eq i
+ 
++/-- The inertia functions agree near the physical date, hence all orders
++agree in the common cubic chart, even at a binary collision. -/
++lemma SameOrbit.jet (h : SameOrbit M N P V Q W D F f g)
++    (H : MaximalFlight M P V D f) (ht : t ∈ D) (n : ℕ) :
++    t ∈ F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t :=
++  (h.near H ht).imp_right fun he => jet_of_near he n
++
+ lemma chart_record (h : Signal.SameRecord M N D F f g)
+     (H : MaximalFlight M P V D f) (ht : t∈D) (n : ℕ) :
+-    t∈F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t := by
+-  obtain ⟨hu,he⟩ := local_record H h ht
+-  exact ⟨hu,jet_of_near he n⟩
++    t∈F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t :=
++  (local_record H h ht).imp_right fun he => jet_of_near he n
+ 
+ /-- The candidate need only exist on the given date. Any one collision
+ of the observed system works. The two mass lists, gravity and energy
+@@ -44,7 +50,7 @@
+     (he : M.energyOf Q W=M.energyOf P V) (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈F ∧ Jet 16 (inertiaAt M f) t (inertiaAt M g) t) ↔
+       FixedOrbit M P V Q W D F f g := by
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht _⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H ht _⟩
+   have a : Tested 16 M P V Q W D F f g t := ⟨H,K,he,⟨ht,h.1⟩,h.2⟩
+   exact (a.any_pair hb).orbit H K
+ 
+@@ -65,6 +71,6 @@
+     (t∈F ∧ Jet 16 (inertiaAt M f) t (inertiaAt M g) t) ↔
+       SameOrbit M M P V Q W D F f g :=
+   ⟨fun h => ((sixteen_orbit H K he ht hb).mp h).same,
+-    fun h => chart_record (h.start.record H K (regular_launch H) (regular_launch K)) H ht _⟩
++    fun h => h.jet H ht _⟩
+ 
+ end ThreeBody.Space.Tidal.LongRange.Impact
+--- a/ThreeBody/SpatialEveryThreshold.lean
++++ b/ThreeBody/SpatialEveryThreshold.lean
+@@ -39,7 +39,7 @@
+       SameOrbit M N P V Q W D F f g) : DeterminesAt n M P V D f t := by
+   intro N Q W F g K
+   exact ⟨fun hi => h K hi.1 hi.2,fun hi =>
+-    chart_record (hi.start.record H K (regular_launch H) (regular_launch K)) H ht n⟩
++    hi.jet H ht n⟩
+ 
+ lemma DeterminesAt.raise {m : ℕ} (h : DeterminesAt n M P V D f t)
+     (H : MaximalFlight M P V D f) (ht : t∈D) (hn : n≤m) : DeterminesAt m M P V D f t := by
+--- a/ThreeBody/SpatialEveryTilt.lean
++++ b/ThreeBody/SpatialEveryTilt.lean
+@@ -36,9 +36,7 @@
+   · rintro ⟨ht,h⟩
+     obtain ⟨X,Z,u,hr,L,hh⟩ := h.determine j H K ht rfl he hz hn
+     exact (history_start H ⟨X,Z,u,hr,L,hh.history⟩).orbit H K
+-  intro h
+-  obtain ⟨ht,hi⟩ := local_record H (h.record H K) j.here
+-  exact ⟨ht,j.nine_germ hi⟩
++  exact fun h => (h.same.near H j.here).imp_right j.nine_germ
+ 
+ theorem thirteen_orbit (H : MaximalFlight M P V D f) (K : MaximalFlight M Q W F g)
+     (he : M.energyOf Q W=M.energyOf P V) (j : Sight M (M.energyOf P V) D f t d)
+--- a/ThreeBody/SpatialFourthOrbit.lean
++++ b/ThreeBody/SpatialFourthOrbit.lean
+@@ -57,7 +57,7 @@
+     (t∈F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t) ↔ SameOrbit M N P V Q W D F f g := by
+   refine ⟨fun h => (j.start H K h.1 hr hn h.2).orbit H K (regular_launch H) (regular_launch K),?_⟩
+   intro h
+-  exact chart_record (h.start.record H K (regular_launch H) (regular_launch K)) H j.here n
++  exact h.jet H j.here n
+ 
+ /-- The candidate can have different gravity, masses, energy, angular
+ momentum and collision pair. -/
+--- a/ThreeBody/SpatialFourthUniversal.lean
++++ b/ThreeBody/SpatialFourthUniversal.lean
+@@ -36,7 +36,7 @@
+     (he : M.energyOf Q W=M.energyOf P V) (j : Sight M (M.energyOf P V) D f t d)
+     (hn : ¬LastTie M (jacobi M f t) (deriv (jacobi M f) t) d) :
+     (t∈F ∧ Jet 15 (inertiaAt M f) t (inertiaAt M g) t) ↔ FixedOrbit M P V Q W D F f g := by
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H j.here 15⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H j.here 15⟩
+   exact (history_start H (from_fifteen H K (regular_launch H) (regular_launch K)
+     he j h.1 hn h.2)).orbit H K
+ 
+@@ -57,9 +57,9 @@
+     have hc := (labels_split f t).mpr (Or.inl j.sight.zero)
+     have ho := (h j.maximal k.maximal j.total k.total j.sight.here hc).mp
+       ⟨k.sight.here,hj.mono (by omega)⟩
+-    exact hk (chart_record (ho.record j.maximal k.maximal) j.maximal j.sight.here 16).2
++    exact hk (ho.same.jet j.maximal j.sight.here 16).2
+   intro hn P V Q W D F f g t H K hp hq ht hc
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht n⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H ht n⟩
+   exact (sixteen_orbit H K (hq.trans hp.symm) ht hc).mp ⟨h.1,h.2.mono hn⟩
+ 
+ theorem fixed_minimum (M : Masses) (e : ℝ) :
+--- a/ThreeBody/SpatialImprintRecurrent.lean
++++ b/ThreeBody/SpatialImprintRecurrent.lean
+@@ -44,8 +44,7 @@
+     apply h.mono
+     rintro z ⟨hz,h₁,h₂,h₃⟩
+     refine ⟨hz,h₁,h₂,h₃.right ?_⟩
+-    filter_upwards [L.flight.isOpen.mem_nhds h₂] with u hu
+-    exact he hu
++    exact he.eventuallyEq_of_mem (L.flight.isOpen.mem_nhds h₂)
+   exact ⟨r,B,v,hr,L,hl,ha.reconstruct H L ho hg.symm⟩
+ 
+ theorem eight_start (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g)
+@@ -56,7 +55,7 @@
+     obtain ⟨_,_,_,hs,_,_,hh⟩ := h.scaled H K ho
+     exact hh.synced H hs
+   intro h
+-  obtain ⟨ht,he⟩ := tail_of_record ho (h.record H K (regular_launch H) (regular_launch K))
++  obtain ⟨ht,he⟩ := tail_of_size ho (h.orbit H K (regular_launch H) (regular_launch K)).agreement
+   exact FrequentlyEight.record H ho hc ht he
+ 
+ /-- Any positive masses on both sides. For the true system a spectator
+@@ -84,6 +83,6 @@
+   · rintro ⟨ht,he⟩
+     have hs := (eight_start H K ho hc).mp (FrequentlyEight.record H ho hc ht he)
+     exact hs.orbit H K (regular_launch H) (regular_launch K)
+-  exact fun h => tail_of_record ho ((recurrent_record_iff H K ho hc).mpr h.start)
++  exact fun h => tail_of_size ho h.agreement
+ 
+ end ThreeBody.Space.Tidal.LongRange.Impact
+--- a/ThreeBody/SpatialImprintTest.lean
++++ b/ThreeBody/SpatialImprintTest.lean
+@@ -37,9 +37,8 @@
+     (ht : s∈F) (mt : Matches (inertiaAt M f) s (inertiaAt N g) s) :
+     SameStart M N P V Q W := by
+   obtain ⟨r,B,v,hr,hg,L,_,hi⟩ := Scale.ambiguity K (regular_launch K) M.grav
+-  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v := by
+-    filter_upwards [L.flight.isOpen.mem_nhds ht] with u hu
+-    exact hi hu
++  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v :=
++    hi.eventuallyEq_of_mem (L.flight.isOpen.mem_nhds ht)
+   obtain ⟨hd,hc,h,a,hk,hz⟩ := hs
+   have h₁ := single_link H L hk hz hg.symm hd hc ht (mt.right he)
+   exact h₁.same_date.synced H hr
+@@ -50,8 +49,8 @@
+     (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g) :
+     (s∈F ∧ Matches (inertiaAt M f) s (inertiaAt N g) s) ↔ SameStart M N P V Q W := by
+   refine ⟨fun h => hs.agreement H K h.1 h.2,fun h => ?_⟩
+-  obtain ⟨hf,he⟩ := local_record H (h.record H K (regular_launch H) (regular_launch K)) hs.1
+-  exact ⟨hf,same_packet H hs.1 hs.2.1 he⟩
++  exact ((h.orbit H K (regular_launch H) (regular_launch K)).near H hs.1).imp_right
++    (same_packet H hs.1 hs.2.1)
+ 
+ theorem Isolating.orbit (hs : Isolating M P V D f s)
+     (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g) :
+--- a/ThreeBody/SpatialOddTestParity.lean
++++ b/ThreeBody/SpatialOddTestParity.lean
+@@ -75,7 +75,7 @@
+   have hl := (k.future r (by simpa using j.run.sight.here)).1
+   have K := Transpose.maximal k.second
+   have ho := (sixteen_orbit j'.run.maximal K he j'.run.sight.here j'.hit).mp ⟨hl,hk⟩
+-  have hm := (chart_record (ho.record j'.run.maximal K) j'.run.maximal j'.run.sight.here n).2
++  have hm := (ho.same.jet j'.run.maximal j'.run.sight.here n).2
+   exact (j'.whole.reads n).symm.trans (((term_jet _ _ _ _ _).mp hm n le_rfl).trans (heq n))
+ 
+ lemma odd (hi : Possible i) (hn : n%2=1) : record (opposite i) n= -record i n := by
+--- a/ThreeBody/SpatialParityMirror.lean
++++ b/ThreeBody/SpatialParityMirror.lean
+@@ -86,8 +86,7 @@
+       ((low i hm).trans (congrArg _ (hi.low h₀).symm)))
+   have hl := (k.future r (by simpa using j.run.sight.here)).1
+   have ho := (sixteen_orbit j'.run.maximal k.second he j'.run.sight.here j'.hit).mp ⟨hl,hk⟩
+-  have hm := (chart_record (ho.record j'.run.maximal k.second)
+-    j'.run.maximal j'.run.sight.here n).2
++  have hm := (ho.same.jet j'.run.maximal j'.run.sight.here n).2
+   exact (j'.whole.reads n).symm.trans (((term_jet _ _ _ _ _).mp hm n le_rfl).trans (heq n))
+ 
+ end Parity
+--- a/ThreeBody/SpatialSignalMeasured.lean
++++ b/ThreeBody/SpatialSignalMeasured.lean
+@@ -25,10 +25,14 @@
+   ∃ Q W F g, MaximalFlight N Q W F g ∧ Sundman.ordinary Q ∧
+     ∀ i ≤ n, iteratedDeriv i p 0 = iteratedDeriv i (inertiaAt N g) 0
+ 
++lemma tail_of_size (ho : Outcome D f)
++    (h : D = F ∧ EqOn (inertiaAt M f) (inertiaAt N g) D) :
++    (∀ᶠ t in atTop, t ∈ F) ∧ inertiaAt M f =ᶠ[atTop] inertiaAt N g :=
++  ⟨h.1 ▸ eventually_in ho,h.2.eventuallyEq_of_mem (eventually_in ho)⟩
++
+ lemma tail_of_record (ho : Outcome D f) (h : Signal.SameRecord M N D F f g) :
+-    (∀ᶠ t in atTop, t ∈ F) ∧ inertiaAt M f =ᶠ[atTop] inertiaAt N g := by
+-  have ht := eventually_in ho
+-  exact ⟨h.lifetime ▸ ht,ht.mono fun _ h₀ => h.size h₀⟩
++    (∀ᶠ t in atTop, t ∈ F) ∧ inertiaAt M f =ᶠ[atTop] inertiaAt N g :=
++  tail_of_size ho ⟨h.lifetime,h.size⟩
+ 
+ theorem allowed_record (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g)
+     (ho : Outcome D f) (hc : Contacts f) (he : Signal.SameRecord M N D F f g)
+--- a/ThreeBody/SpatialSignalStart.lean
++++ b/ThreeBody/SpatialSignalStart.lean
+@@ -49,9 +49,11 @@
+   intro t ht
+   exact (he t ht).trans (congrArg k.apply (hu t (hd ▸ ht)))
+ 
+-lemma SameOrbit.size (h : SameOrbit M N P V Q W D F f g) :
+-    EqOn (inertiaAt M f) (inertiaAt N g) D := by
+-  obtain ⟨s,B,k,hs,hb,_,R,x,y,_,_,he⟩ := h
++/-- A fixed similarity identifies the domains and the entire size functions. -/
++lemma SameOrbit.agreement (h : SameOrbit M N P V Q W D F f g) :
++    D = F ∧ EqOn (inertiaAt M f) (inertiaAt N g) D := by
++  obtain ⟨s,B,k,hs,hb,hd,R,x,y,_,_,he⟩ := h
++  refine ⟨hd,?_⟩
+   intro t ht
+   dsimp only at he
+   unfold inertiaAt
+@@ -60,14 +62,21 @@
+       rw [←he t ht,shift_spread,Ejection.Frame.spread]
+     _ = N.spread (g t) := by rw [←hb,k.spread,hs.spread]
+ 
++lemma SameOrbit.size (h : SameOrbit M N P V Q W D F f g) :
++    EqOn (inertiaAt M f) (inertiaAt N g) D :=
++  h.agreement.2
++
++lemma SameOrbit.near (h : SameOrbit M N P V Q W D F f g)
++    (H : MaximalFlight M P V D f) (ht : t ∈ D) :
++    t ∈ F ∧ inertiaAt M f =ᶠ[𝓝 t] inertiaAt N g :=
++  ⟨h.agreement.1 ▸ ht,h.size.eventuallyEq_of_mem (H.flight.isOpen.mem_nhds ht)⟩
++
+ theorem SameStart.record (h : SameStart M N P V Q W)
+     (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g)
+     (hp : Sundman.ordinary P) (hq : Sundman.ordinary Q) :
+     Signal.SameRecord M N D F f g := by
+-  have he := (h.orbit H K hp hq).size
+-  refine Signal.from_samples H K hp hq ⟨H.flight.origin,K.flight.origin⟩ ?_
+-  apply Eventually.frequently
+-  filter_upwards [mem_nhdsWithin_of_mem_nhds (H.flight.isOpen.mem_nhds H.flight.origin)] with t ht
+-  exact he ht
++  have he := ((h.orbit H K hp hq).near H H.flight.origin).2
++  exact Signal.from_samples H K hp hq ⟨H.flight.origin,K.flight.origin⟩
++    (he.filter_mono nhdsWithin_le_nhds).frequently
+ 
+ end ThreeBody.Space.Tidal.LongRange.Impact
+--- a/ThreeBody/SpatialSignalTests.lean
++++ b/ThreeBody/SpatialSignalTests.lean
+@@ -40,9 +40,7 @@
+ 
+ lemma local_record (H : MaximalFlight M P V D f) (hh : Signal.SameRecord M N D F f g)
+     (ht : t ∈ D) : t ∈ F ∧ inertiaAt M f =ᶠ[𝓝 t] inertiaAt N g := by
+-  refine ⟨hh.lifetime ▸ ht,?_⟩
+-  filter_upwards [H.flight.isOpen.mem_nhds ht] with u hu
+-  exact hh.size hu
++  exact ⟨hh.lifetime ▸ ht,hh.size.eventuallyEq_of_mem (H.flight.isOpen.mem_nhds ht)⟩
+ 
+ /-- Transfer to two distinct omitted masses. The comparison data may all be
+ taken away from both contacts. No total mass or list of masses is assumed. -/
+--- a/ThreeBody/SpatialSplitEqual.lean
++++ b/ThreeBody/SpatialSplitEqual.lean
+@@ -56,9 +56,9 @@
+     obtain ⟨t,P,V,D,f,Q,W,F,g,j,k,hj,hk,_⟩ := hs.exists
+     have ho := (h j.maximal k.maximal j.sight.here j.sight.zero).mp
+       ⟨k.sight.here,hj.mono (by omega)⟩
+-    exact hk (chart_record (ho.record j.maximal k.maximal) j.maximal j.sight.here 16).2
++    exact hk (ho.same.jet j.maximal j.sight.here 16).2
+   intro hn P V Q W D F f g t H K ht hc
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht n⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H ht n⟩
+   have he := (h.2.mono (by omega : 14≤n)).equal_pair_energy H K ht h.1 hc same
+   exact (sixteen_orbit H K he.symm ht ((labels_split f t).mpr (Or.inl hc))).mp
+     ⟨h.1,h.2.mono hn⟩
+--- a/ThreeBody/SpatialSweepLift.lean
++++ b/ThreeBody/SpatialSweepLift.lean
+@@ -63,7 +63,7 @@
+     rw [hd.inertia] at hj ⊢
+     have hv' := hd.maximal L
+     have ht := (fifteen_orbit H hv' (hd.energy.symm.trans hh) j (j.no_last hv)).mp ⟨k.here,hj⟩
+-    exact (chart_record (ht.record H hv') H j.here 16).2
++    exact (ht.same.jet H j.here 16).2
+   have hB : Renamed B (r • Q) (r • W) u B
+       (r • Q) (r • W) u := Or.inl (Or.inl ⟨rfl,rfl,rfl,rfl⟩)
+   have hs : Jet 16 (inertiaAt M f) t (inertiaAt B u) t :=
+--- a/ThreeBody/SpatialTimeMirrorOrbit.lean
++++ b/ThreeBody/SpatialTimeMirrorOrbit.lean
+@@ -81,7 +81,7 @@
+   have ha := (j.past r (by simpa using hs)).1
+   intro n hn
+   exact (j.comparison H he hs _).mp
+-    (chart_record (ho.record j.first j.second) j.first ha n).2 n le_rfl hn
++    (ho.same.jet j.first ha n).2 n le_rfl hn
+ 
+ theorem reverse (H : MaximalFlight M Q₀ V₀ D f) (he : M.energyOf Q₀ V₀=e)
+     (hs : s∈D) (ho : FixedOrbit M P V Q W A B g h) : Reversible M D f s := by
+--- a/docs/AnyContact.md
++++ b/docs/AnyContact.md
+@@ -1,6 +1,6 @@
+ # One collision at any angle
+ 
+-[Main theorem](../ThreeBody/SpatialEverySixteen.lean#L43) · [Two difficult angles](#why-the-angle-matters) · [Check in Lean](#check-in-lean) · [Audit](AuditAnyContact.md)
++[Main theorem](../ThreeBody/SpatialEverySixteen.lean#L49) · [Two difficult angles](#why-the-angle-matters) · [Check in Lean](#check-in-lean) · [Audit](AuditAnyContact.md)
+ 
+ Imagine watching three bodies through an instrument that reports a single number. It rises when the bodies spread apart and falls when they draw together. A heavy body counts more than a light one. You never see where any individual body is.
+ 
+@@ -24,8 +24,8 @@
+ 
+ | What you have | What follows |
+ |---|---|
+-| Derivatives through order 16 at one collision | [Every direction works](../ThreeBody/SpatialEverySixteen.lean#L43). |
+-| Derivatives through order 13 | [Enough outside two exceptional directions](../ThreeBody/SpatialEveryTilt.lean#L43). |
++| Derivatives through order 16 at one collision | [Every direction works](../ThreeBody/SpatialEverySixteen.lean#L49). |
++| Derivatives through order 13 | [Enough outside two exceptional directions](../ThreeBody/SpatialEveryTilt.lean#L41). |
+ | Exact size samples accumulating at another date | [Enough if the first motion has a collision somewhere in its lifetime](../ThreeBody/SpatialEveryRemote.lean#L43). |
+ | Derivatives at launch or another ordinary date | [Some finite order works](../ThreeBody/SpatialEveryRemote.lean#L53) under the same collision hypothesis. Its value is unspecified. |
+ 
+@@ -41,9 +41,9 @@
+ 
+ Equal data imply all of the following.
+ 
+-* **The [initial positions and velocities](../ThreeBody/SpatialEverySixteen.lean#L51) agree** after one common rotation or reflection, a shift of the origin, a common velocity shift and a renaming that preserves the masses.
++* **The [initial positions and velocities](../ThreeBody/SpatialEverySixteen.lean#L57) agree** after one common rotation or reflection, a shift of the origin, a common velocity shift and a renaming that preserves the masses.
+ * **The same choices work [for the entire motion](../ThreeBody/SpatialEveryFrame.lean#L36).** The two lifetimes agree, including all binary collision dates and the positions at those instants.
+-* **If the three masses are different, [each body is identified by mass](../ThreeBody/SpatialEverySixteen.lean#L56).** With equal masses, swapping their names changes no measurement.
++* **If the three masses are different, [each body is identified by mass](../ThreeBody/SpatialEverySixteen.lean#L62).** With equal masses, swapping their names changes no measurement.
+ 
+ The converse holds too. Applying these transformations preserves the recorded coefficients. Knowing gravity fixes the scale. The clock is shared, with no time shift between the two launches.
+ 
+--- a/docs/AuditAnyContact.md
++++ b/docs/AuditAnyContact.md
+@@ -354,11 +354,12 @@
+ * [`Space.Tidal.LongRange.Impact.Tested.known`](../ThreeBody/SpatialEveryOrder.lean#L77)
+ * [`Space.Tidal.LongRange.Impact.Tested.any_pair`](../ThreeBody/SpatialEveryOrder.lean#L85)
+ * [`Space.Tidal.LongRange.Impact.jet_of_near`](../ThreeBody/SpatialEverySixteen.lean#L28)
+-* [`Space.Tidal.LongRange.Impact.chart_record`](../ThreeBody/SpatialEverySixteen.lean#L34)
+-* [`Space.Tidal.LongRange.Impact.sixteen_orbit`](../ThreeBody/SpatialEverySixteen.lean#L43)
+-* [`Space.Tidal.LongRange.Impact.sixteen_start`](../ThreeBody/SpatialEverySixteen.lean#L51)
+-* [`Space.Tidal.LongRange.Impact.sixteen_named`](../ThreeBody/SpatialEverySixteen.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.sixteen_same`](../ThreeBody/SpatialEverySixteen.lean#L63)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.jet`](../ThreeBody/SpatialEverySixteen.lean#L36)
++* [`Space.Tidal.LongRange.Impact.chart_record`](../ThreeBody/SpatialEverySixteen.lean#L41)
++* [`Space.Tidal.LongRange.Impact.sixteen_orbit`](../ThreeBody/SpatialEverySixteen.lean#L49)
++* [`Space.Tidal.LongRange.Impact.sixteen_start`](../ThreeBody/SpatialEverySixteen.lean#L57)
++* [`Space.Tidal.LongRange.Impact.sixteen_named`](../ThreeBody/SpatialEverySixteen.lean#L62)
++* [`Space.Tidal.LongRange.Impact.sixteen_same`](../ThreeBody/SpatialEverySixteen.lean#L69)
+ * [`Space.Tidal.LongRange.Impact.one_record`](../ThreeBody/SpatialEveryRemote.lean#L33)
+ * [`Space.Tidal.LongRange.Impact.one_samples`](../ThreeBody/SpatialEveryRemote.lean#L43)
+ * [`Space.Tidal.LongRange.Impact.one_regular`](../ThreeBody/SpatialEveryRemote.lean#L53)
+@@ -370,8 +371,8 @@
+ * [`Space.Tidal.LongRange.Impact.Site.jet_iff_nine`](../ThreeBody/SpatialEveryThirteen.lean#L36)
+ * [`Space.Tidal.LongRange.Impact.any_thirteen`](../ThreeBody/SpatialEveryThirteen.lean#L58)
+ * [`Space.Tidal.LongRange.Impact.nine_orbit`](../ThreeBody/SpatialEveryTilt.lean#L30)
+-* [`Space.Tidal.LongRange.Impact.thirteen_orbit`](../ThreeBody/SpatialEveryTilt.lean#L43)
+-* [`Space.Tidal.LongRange.Impact.thirteen_start`](../ThreeBody/SpatialEveryTilt.lean#L51)
++* [`Space.Tidal.LongRange.Impact.thirteen_orbit`](../ThreeBody/SpatialEveryTilt.lean#L41)
++* [`Space.Tidal.LongRange.Impact.thirteen_start`](../ThreeBody/SpatialEveryTilt.lean#L49)
+ 
+ ## The ninth reading at zero angular momentum and the sharp axial limit
+ 
+--- a/docs/AuditAxialContact.md
++++ b/docs/AuditAxialContact.md
+@@ -50,9 +50,9 @@
+ * [`Space.Tidal.LongRange.Impact.AxialEvent.compare_pair`](../ThreeBody/SpatialAxialResolve.lean#L59)
+ * [`Space.Tidal.LongRange.Impact.AxialEvent.link`](../ThreeBody/SpatialAxialResolve.lean#L81)
+ * [`Space.Tidal.LongRange.Impact.AxialEvent.start`](../ThreeBody/SpatialAxialEvent.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.AxialEvent.orbit`](../ThreeBody/SpatialAxialEvent.lean#L50)
+-* [`Space.Tidal.LongRange.Impact.AxialEvent.alone`](../ThreeBody/SpatialAxialEvent.lean#L57)
+-* [`Space.Tidal.LongRange.Impact.EightAlone.identified`](../ThreeBody/SpatialAxialEvent.lean#L68)
++* [`Space.Tidal.LongRange.Impact.AxialEvent.orbit`](../ThreeBody/SpatialAxialEvent.lean#L49)
++* [`Space.Tidal.LongRange.Impact.AxialEvent.alone`](../ThreeBody/SpatialAxialEvent.lean#L54)
++* [`Space.Tidal.LongRange.Impact.EightAlone.identified`](../ThreeBody/SpatialAxialEvent.lean#L63)
+ 
+ ## Three distinct masses and an observation window from time zero
+ 
+--- a/docs/AuditImpactRecord.md
++++ b/docs/AuditImpactRecord.md
+@@ -291,6 +291,6 @@
+ 
+ * [`Space.Tidal.LongRange.Impact.uniform_order`](../ThreeBody/SpatialSignalTests.lean#L33)
+ * [`Space.Tidal.LongRange.Impact.local_record`](../ThreeBody/SpatialSignalTests.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.two_from_readings`](../ThreeBody/SpatialSignalTests.lean#L49)
++* [`Space.Tidal.LongRange.Impact.two_from_readings`](../ThreeBody/SpatialSignalTests.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.shuttle_readings`](../ThreeBody/SpatialSignalImpact.lean#L22)
+ * [`Space.Tidal.LongRange.Impact.repeated_readings`](../ThreeBody/SpatialSignalImpact.lean#L43)
+--- a/docs/AuditLateWeights.md
++++ b/docs/AuditLateWeights.md
+@@ -222,10 +222,11 @@
+ * [`Space.Tidal.LongRange.Impact.tail`](../ThreeBody/SpatialSignalSpectrum.lean#L48)
+ * [`Space.Tidal.LongRange.Impact.spectrum`](../ThreeBody/SpatialSignalSpectrum.lean#L54)
+ * [`Space.Tidal.LongRange.Impact.prescribed`](../ThreeBody/SpatialSignalSpectrum.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.tail_of_record`](../ThreeBody/SpatialSignalMeasured.lean#L28)
+-* [`Space.Tidal.LongRange.Impact.allowed_record`](../ThreeBody/SpatialSignalMeasured.lean#L33)
+-* [`Space.Tidal.LongRange.Impact.measured`](../ThreeBody/SpatialSignalMeasured.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.finite_mass_lists`](../ThreeBody/SpatialSignalMeasured.lean#L54)
++* [`Space.Tidal.LongRange.Impact.tail_of_size`](../ThreeBody/SpatialSignalMeasured.lean#L28)
++* [`Space.Tidal.LongRange.Impact.tail_of_record`](../ThreeBody/SpatialSignalMeasured.lean#L33)
++* [`Space.Tidal.LongRange.Impact.allowed_record`](../ThreeBody/SpatialSignalMeasured.lean#L37)
++* [`Space.Tidal.LongRange.Impact.measured`](../ThreeBody/SpatialSignalMeasured.lean#L45)
++* [`Space.Tidal.LongRange.Impact.finite_mass_lists`](../ThreeBody/SpatialSignalMeasured.lean#L58)
+ 
+ ## One scale, permutation and frame for the entire motion
+ 
+@@ -236,8 +237,10 @@
+ * [`Space.Tidal.LongRange.Impact.Renamed.permutation`](../ThreeBody/SpatialSignalNaming.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.SameOrbit.start`](../ThreeBody/SpatialSignalStart.lean#L34)
+ * [`Space.Tidal.LongRange.Impact.SameStart.orbit`](../ThreeBody/SpatialSignalStart.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.SameOrbit.size`](../ThreeBody/SpatialSignalStart.lean#L52)
+-* [`Space.Tidal.LongRange.Impact.SameStart.record`](../ThreeBody/SpatialSignalStart.lean#L63)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.agreement`](../ThreeBody/SpatialSignalStart.lean#L53)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.size`](../ThreeBody/SpatialSignalStart.lean#L65)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.near`](../ThreeBody/SpatialSignalStart.lean#L69)
++* [`Space.Tidal.LongRange.Impact.SameStart.record`](../ThreeBody/SpatialSignalStart.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.contact_shape`](../ThreeBody/SpatialSignalTwins.lean#L23)
+ * [`Space.Tidal.LongRange.Impact.start_from_history`](../ThreeBody/SpatialSignalTwins.lean#L35)
+ * [`Space.Tidal.LongRange.Impact.twins_start`](../ThreeBody/SpatialSignalTwins.lean#L52)
+--- a/docs/AuditMoreOrbits.md
++++ b/docs/AuditMoreOrbits.md
+@@ -183,10 +183,11 @@
+ * [`Space.Tidal.LongRange.Impact.Alternatives.arbitrary`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesLabels.lean#L69)
+ * [`Space.Tidal.LongRange.Impact.Alternatives.same_contact`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L35)
+ * [`Space.Tidal.LongRange.Impact.Alternatives.at_most_two`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.reverse`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.separated`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L68)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.both`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L71)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.threshold`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L88)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Identifies.mono`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L45)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.reverse`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L69)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.separated`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L75)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.both`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L78)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.threshold`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L95)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Known.Witness.boundary`](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L49)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Known.Witness.named`](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L56)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Known.exactly_twenty`](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L71)
+--- a/docs/AuditOneGraph.md
++++ b/docs/AuditOneGraph.md
+@@ -117,10 +117,10 @@
+ * [`Space.Tidal.LongRange.Impact.Reconstruction.same_date`](../ThreeBody/SpatialImprintFrame.lean#L68)
+ * [`Space.Tidal.LongRange.Impact.Matches.right`](../ThreeBody/SpatialImprintFrame.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.Isolating.agreement`](../ThreeBody/SpatialImprintTest.lean#L35)
+-* [`Space.Tidal.LongRange.Impact.Isolating.test`](../ThreeBody/SpatialImprintTest.lean#L49)
+-* [`Space.Tidal.LongRange.Impact.Isolating.orbit`](../ThreeBody/SpatialImprintTest.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.Isolating.identified`](../ThreeBody/SpatialImprintTest.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.isolates_late`](../ThreeBody/SpatialImprintTest.lean#L68)
++* [`Space.Tidal.LongRange.Impact.Isolating.test`](../ThreeBody/SpatialImprintTest.lean#L48)
++* [`Space.Tidal.LongRange.Impact.Isolating.orbit`](../ThreeBody/SpatialImprintTest.lean#L55)
++* [`Space.Tidal.LongRange.Impact.Isolating.identified`](../ThreeBody/SpatialImprintTest.lean#L61)
++* [`Space.Tidal.LongRange.Impact.isolates_late`](../ThreeBody/SpatialImprintTest.lean#L67)
+ 
+ ## A guaranteed observation window for the unit-mass launch
+ 
+@@ -143,10 +143,10 @@
+ 
+ * [`Space.Tidal.LongRange.Impact.Eight.right`](../ThreeBody/SpatialImprintRecurrent.lean#L31)
+ * [`Space.Tidal.LongRange.Impact.FrequentlyEight.scaled`](../ThreeBody/SpatialImprintRecurrent.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.eight_start`](../ThreeBody/SpatialImprintRecurrent.lean#L51)
+-* [`Space.Tidal.LongRange.Impact.recurrent_identified`](../ThreeBody/SpatialImprintRecurrent.lean#L65)
+-* [`Space.Tidal.LongRange.Impact.recurrent_record_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L71)
+-* [`Space.Tidal.LongRange.Impact.recurrent_tail_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L79)
++* [`Space.Tidal.LongRange.Impact.eight_start`](../ThreeBody/SpatialImprintRecurrent.lean#L50)
++* [`Space.Tidal.LongRange.Impact.recurrent_identified`](../ThreeBody/SpatialImprintRecurrent.lean#L64)
++* [`Space.Tidal.LongRange.Impact.recurrent_record_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L70)
++* [`Space.Tidal.LongRange.Impact.recurrent_tail_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L78)
+ * [`Space.Tidal.LongRange.Impact.finite_motion`](../ThreeBody/SpatialImprintFull.lean#L30)
+ * [`Space.Tidal.LongRange.Impact.samples_motion`](../ThreeBody/SpatialImprintFull.lean#L46)
+ * [`Space.Tidal.LongRange.Impact.finite_start`](../ThreeBody/SpatialImprintFull.lean#L53)
+--- a/docs/AuditReversal.md
++++ b/docs/AuditReversal.md
+@@ -197,7 +197,7 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.conflict_iff`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L54)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.no_seventeen`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L63)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Suffices.raise`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L68)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.mass_list`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L75)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.mass_list`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L74)
+ 
+ ## A first collision at any specified positive time
+ 
+--- a/docs/AuditTwenty.md
++++ b/docs/AuditTwenty.md
+@@ -204,8 +204,8 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.twenty_named`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L71)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sixteen`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L81)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.suffices_of_twenty`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L97)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.necessary`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L102)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sixteen_iff`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L107)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.necessary`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L101)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sixteen_iff`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L106)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.worst_masses`](../ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sharp`](../ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L61)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.minimum`](../ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L65)
+--- a/docs/AxialContact.md
++++ b/docs/AxialContact.md
+@@ -1,6 +1,6 @@
+ # What one collision reveals about three unequal masses
+ 
+-[The theorem](../ThreeBody/SpatialAxialEvent.lean#L57) · [Worked example](#three-different-masses) · [Why seven can fail](#why-the-eighth-reading-matters) · [Audit](AuditAxialContact.md)
++[The theorem](../ThreeBody/SpatialAxialEvent.lean#L54) · [Worked example](#three-different-masses) · [Why seven can fail](#why-the-eighth-reading-matters) · [Audit](AuditAxialContact.md)
+ 
+ Imagine two bodies heading for a collision. One weighs more than the other. From a third body, which one would you see in front just before they meet?
+ 
+--- a/docs/LateWeights.md
++++ b/docs/LateWeights.md
+@@ -99,7 +99,7 @@
+ 
+ ## Measurements before the first collision
+ 
+-The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L54) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.
++The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L58) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.
+ 
+ Lean proves that such an order exists. It gives no small numerical order or estimate of stability under measurement errors. The theorem also assumes the behavior of the first motion. Testing an arbitrary launch for that behavior is a separate problem.
+ 
+--- a/docs/OneGraph.md
++++ b/docs/OneGraph.md
+@@ -1,6 +1,6 @@
+ # Reconstructing the motion from one size graph
+ 
+-[Main theorem](../ThreeBody/SpatialImprintRecurrent.lean#L79) · [Finite derivatives](../ThreeBody/SpatialImprintFull.lean#L30) · [Worked example](#an-observation-window-you-can-predict) · [Independent calculation](#check-the-first-collision-numerically) · [Lean audit](AuditOneGraph.md)
++[Main theorem](../ThreeBody/SpatialImprintRecurrent.lean#L78) · [Finite derivatives](../ThreeBody/SpatialImprintFull.lean#L30) · [Worked example](#an-observation-window-you-can-predict) · [Independent calculation](#check-the-first-collision-numerically) · [Lean audit](AuditOneGraph.md)
+ 
+ Imagine watching three bodies through an instrument that records just one number, the moment of inertia. A heavy body far from the center contributes a lot to that number. A light body nearby contributes very little. The instrument gives no directions and no separate distances. Could a completely different orbit produce exactly the same graph?
+ 
+@@ -28,7 +28,7 @@
+ 
+ | Data to compare | Where the comparison is made |
+ | --- | --- |
+-| [The size graph](../ThreeBody/SpatialImprintRecurrent.lean#L79) | The second system lives for all sufficiently late times and the two values agree at every such time. |
++| [The size graph](../ThreeBody/SpatialImprintRecurrent.lean#L78) | The second system lives for all sufficiently late times and the two values agree at every such time. |
+ | [Eight exact quantities per contact](../ThreeBody/SpatialImprintFull.lean#L64) | There are matches at arbitrarily late collision dates. Both motions are observed on the same dates. Some contacts may be skipped. |
+ | [Samples of size alone](../ThreeBody/SpatialImprintFull.lean#L46) | They agree at distinct dates accumulating at a time inside both lifetimes. That time may itself be a binary collision. |
+ | [The value and a finite list of derivatives](../ThreeBody/SpatialImprintFull.lean#L30) | Compare at one common time when both solutions are collision-free, including the launch. One finite order works uniformly. Its smallest value remains open. |
+@@ -84,11 +84,11 @@
+ **There is such a collision in every open interval $`(s,s+8)`$ for $`s\ge1`$.** In particular one occurs strictly between time 1 and time 9. The [single Lean theorem](../ThreeBody/SpatialImprintWindow.lean#L79) gives both the window and what the observer can infer.
+ 
+ 1. The launch satisfies [both escape inequalities at equality](../ThreeBody/SpatialEscapeEquality.lean#L35). The [later estimates](../ThreeBody/SpatialImprintBudget.lean#L51) force increasing size and negative internal energy at every subsequent contact. This selects the sign of the energy of the pair.
+-2. The partners have equal masses. Their collision direction lies on the line to the outside body. The [local calculation](../ThreeBody/SpatialImprintAxis.lean#L58) fixes the angle and the mass ratios. Changing the direction of the line just exchanges the identical partners. The [seven measurements determine the full trajectory](../ThreeBody/SpatialImprintTest.lean#L56).
++2. The partners have equal masses. Their collision direction lies on the line to the outside body. The [local calculation](../ThreeBody/SpatialImprintAxis.lean#L58) fixes the angle and the mass ratios. Changing the direction of the line just exchanges the identical partners. The [seven measurements determine the full trajectory](../ThreeBody/SpatialImprintTest.lean#L55).
+ 3. Until the spectator reaches distance 5/2 from the center of the pair, its radial speed is at least 3/4. Starting at 7/4, it reaches that distance [by time one](../ThreeBody/SpatialImprintWindow.lean#L34). The escape bound keeps the pair within 14/11. Each partner is then at least 41/22 from the spectator.
+ 4. If the pair stayed apart throughout eight time units, its separation would have second derivative at most −1/6 there. The midpoint would have to be at least $`8^2/(6\cdot8)=4/3`$ above the average of the endpoints. This exceeds 14/11. [The contradiction](../ThreeBody/SpatialImprintWindow.lean#L42) works even when an endpoint is itself a collision.
+ 
+-There is also a [single-contact criterion](../ThreeBody/SpatialImprintTest.lean#L30) without assuming escape. It requires equal partners and [explicit sign and angle conditions](../ThreeBody/SpaceFlyoutCoulombImpactOneRecord.lean#L41). Either the angular momentum must vanish or the collision line must point along the outside position. [At zero angular momentum](../ThreeBody/SpatialImprintRadial.lean), the spectator velocity is radial at impact, which supplies the remaining inner product. Every sufficiently late contact of a recurrent equal pair with zero angular momentum [meets the criterion](../ThreeBody/SpatialImprintTest.lean#L68).
++There is also a [single-contact criterion](../ThreeBody/SpatialImprintTest.lean#L30) without assuming escape. It requires equal partners and [explicit sign and angle conditions](../ThreeBody/SpaceFlyoutCoulombImpactOneRecord.lean#L41). Either the angular momentum must vanish or the collision line must point along the outside position. [At zero angular momentum](../ThreeBody/SpatialImprintRadial.lean), the spectator velocity is radial at impact, which supplies the remaining inner product. Every sufficiently late contact of a recurrent equal pair with zero angular momentum [meets the criterion](../ThreeBody/SpatialImprintTest.lean#L67).
+ 
+ ## Check the first collision numerically
+ 
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21998 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/Reversal.md
++++ b/docs/Reversal.md
+@@ -67,7 +67,7 @@
+ 
+ For an individual record, the next coefficient can matter. Here the question concerns **all motions with one specified mass list**. [Lean rules out 17 as the worst-case minimum](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L63). If any two distinct orbits agree through 16, one can [change their velocity data](../ThreeBody/SpaceFlyoutCoulombImpactKnownAdmits.lean#L94) to produce a pair for the same masses agreeing through 17. This construction may change the original record.
+ 
+-The possibilities are [16, 18, 19 and 20](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L75). [Requiring a first collision on a given date](../ThreeBody/SpatialFixedDateAdmits.lean#L85) leaves the minimum unchanged for every mass list. To check a proposed minimum between 16 and 19 one can test the [remaining scalar equations](../ThreeBody/SpaceFlyoutCoulombImpactKnownLevels.lean#L42) for each possible choice of pair. A physical solution with two energies is exactly the obstruction to uniqueness.
++The possibilities are [16, 18, 19 and 20](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L74). [Requiring a first collision on a given date](../ThreeBody/SpatialFixedDateAdmits.lean#L85) leaves the minimum unchanged for every mass list. To check a proposed minimum between 16 and 19 one can test the [remaining scalar equations](../ThreeBody/SpaceFlyoutCoulombImpactKnownLevels.lean#L42) for each possible choice of pair. A physical solution with two energies is exactly the obstruction to uniqueness.
+ 
+ [All four possibilities occur](MassTest.md). For any three positive rational masses, the [calculator](MassTest.md#try-the-calculator) evaluates the test with exact arithmetic.
+ 
+--- a/docs/Twenty.md
++++ b/docs/Twenty.md
+@@ -41,7 +41,7 @@
+ 
+ If you can also take an ordinary size reading near the collision, [six exact coefficients followed by that one reading](SixNumbers.md) suffice. The required precision depends on the mass list and the observed record.
+ 
+-Start with the heaviest body. If it weighs at most **11 times the other two combined**, order 16 always works. It also works if the two lighter masses are equal, however heavy the third body is. In [this range](../ThreeBody/SpaceFlyoutCoulombImpactKnownLabels.lean#L42) 16 is [the smallest order that works for every collision](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L107) with those masses.
++Start with the heaviest body. If it weighs at most **11 times the other two combined**, order 16 always works. It also works if the two lighter masses are equal, however heavy the third body is. In [this range](../ThreeBody/SpaceFlyoutCoulombImpactKnownLabels.lean#L42) 16 is [the smallest order that works for every collision](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L106) with those masses.
+ 
+ * For masses 3, 4 and 5, the largest mass is 5. The other two add to 7. The bound is 77, so order 16 is enough.
+ * For 1, 1 and 100, the smaller two are equal. Again order 16 is enough.

@@ -1,0 +1,214 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -14783,6 +14783,7 @@
+ #print axioms Space.Signal.smooth_record
+ #print axioms Space.Signal.all_jets
+ #print axioms Space.Signal.SameRecord.derivatives
++#print axioms Space.Signal.finite_samples
+ #print axioms Space.Signal.finite_record
+ #print axioms Space.Signal.at_launch
+ #print axioms Space.Signal.finite_launch
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21994 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21994 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+--- a/ThreeBody/SpatialEveryRemote.lean
++++ b/ThreeBody/SpatialEveryRemote.lean
+@@ -44,10 +44,12 @@
+     (he : M.energyOf Q W=M.energyOf P V) (hb : HasContact D f) (ht : t∈D∩F) :
+     (∃ᶠ u in 𝓝[≠] t, inertiaAt M f u=inertiaAt M g u) ↔
+       FixedOrbit M P V Q W D F f g := by
+-  refine ⟨fun h => (one_record H K he hb).mp
+-    (Signal.from_samples H K (regular_launch H) (regular_launch K) ht h),?_⟩
+-  intro h
+-  exact (((local_record H (h.record H K) ht.1).2).filter_mono nhdsWithin_le_nhds).frequently
++  refine ⟨fun h => ?_,fun h =>
++    (h.same.size.eventuallyEq_of_mem (H.flight.isOpen.mem_nhds ht.1)).filter_mono
++      nhdsWithin_le_nhds |>.frequently⟩
++  obtain ⟨τ,hτ,hc⟩ := hb
++  obtain ⟨same,near⟩ := Signal.complete_record H K (regular_launch H) (regular_launch K) ht h
++  exact (sixteen_orbit H K he hτ hc).mp ⟨same ▸ hτ,jet_of_near (near τ hτ) _⟩
+ 
+ /-- The order away from contact is uniform but unspecified. -/
+ theorem one_regular :
+@@ -57,10 +59,10 @@
+       t∈D∩F → Sundman.ordinary (f t) → Sundman.ordinary (g t) →
+       ((∀ i ≤ n, iteratedDeriv i (inertiaAt M f) t=iteratedDeriv i (inertiaAt M g) t) ↔
+         FixedOrbit M P V Q W D F f g) := by
+-  obtain ⟨n,h⟩ := Signal.finite_record
++  obtain ⟨n,h⟩ := Signal.finite_samples
+   refine ⟨n,?_⟩
+   intro M P V Q W D F f g t H K he hb ht hf hg
+-  exact (h H K (regular_launch H) (regular_launch K) ht hf hg).trans (one_record H K he hb)
++  exact (h H K (regular_launch H) (regular_launch K) ht hf hg).trans (one_samples H K he hb ht)
+ 
+ /-- An initial-state version. The mass-preserving permutation and
+ common frame are tested directly at launch. -/
+--- a/ThreeBody/SpatialEverySixteen.lean
++++ b/ThreeBody/SpatialEverySixteen.lean
+@@ -44,9 +44,14 @@
+     (he : M.energyOf Q W=M.energyOf P V) (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈F ∧ Jet 16 (inertiaAt M f) t (inertiaAt M g) t) ↔
+       FixedOrbit M P V Q W D F f g := by
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht _⟩
+-  have a : Tested 16 M P V Q W D F f g t := ⟨H,K,he,⟨ht,h.1⟩,h.2⟩
+-  exact (a.any_pair hb).orbit H K
++  constructor
++  · intro h
++    have a : Tested 16 M P V Q W D F f g t := ⟨H,K,he,⟨ht,h.1⟩,h.2⟩
++    exact (a.any_pair hb).orbit H K
++  · intro h
++    have near := h.same.size.eventuallyEq_of_mem (H.flight.isOpen.mem_nhds ht)
++    obtain ⟨_,_,hd,_⟩ := h
++    exact ⟨hd ▸ ht,jet_of_near near _⟩
+ 
+ theorem sixteen_start (H : MaximalFlight M P V D f) (K : MaximalFlight M Q W F g)
+     (he : M.energyOf Q W=M.energyOf P V) (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+--- a/ThreeBody/SpatialSignalRecord.lean
++++ b/ThreeBody/SpatialSignalRecord.lean
+@@ -29,6 +29,29 @@
+     eventually_of_mem (H.isOpen.mem_nhds ht) fun _ hu => h.size hu
+   exact he.iteratedDeriv_eq _
+ 
++/-- A finite ordinary jet detects equality on a set accumulating here.
++No long-time conclusion is required for this local test. -/
++theorem finite_samples :
++    ∃ n : ℕ, ∀ {M N : Masses} {X Y V W : Triple3} {D F : Set ℝ}
++      {f g : ℝ → Triple3} {t : ℝ},
++      MaximalFlight M X V D f → MaximalFlight N Y W F g →
++      Sundman.ordinary X → Sundman.ordinary Y → t ∈ D ∩ F →
++      Sundman.ordinary (f t) → Sundman.ordinary (g t) →
++      ((∀ i ≤ n, iteratedDeriv i (inertiaAt M f) t =
++        iteratedDeriv i (inertiaAt N g) t) ↔ ∃ᶠ u in 𝓝[≠] t, inertiaAt M f u = inertiaAt N g u) := by
++  obtain ⟨n,hn⟩ := all_jets
++  refine ⟨n,?_⟩
++  intro M N X Y V W D F f g t H K hx hy ht ho hp
++  have left := local_record H hx ht.1
++  have right := local_record K hy ht.2
++  refine ⟨fun h => ?_,fun h i _ => (left.identity right h).iteratedDeriv_eq i⟩
++  have near : inertiaAt M f =ᶠ[𝓝 t] inertiaAt N g := by
++    apply from_jet left right (smooth_record H.flight ht.1 ho) (smooth_record K.flight ht.2 hp)
++    simp_rw [fun i => (derivative_near H.flight ht.1 ho i).self_of_nhds,
++      fun i => (derivative_near K.flight ht.2 hp i).self_of_nhds] at h ⊢
++    exact hn _ _ h
++  exact (near.filter_mono nhdsWithin_le_nhds).frequently
++
+ /-- One order works for all positive masses, gravitational constants and ordinary
+ launches in space. Even the observation time may be any shared ordinary time.
+ There is no claim that this order is small or that distinct motions can be
+@@ -41,18 +64,10 @@
+       Sundman.ordinary (f t) → Sundman.ordinary (g t) →
+       ((∀ i ≤ n, iteratedDeriv i (inertiaAt M f) t =
+         iteratedDeriv i (inertiaAt N g) t) ↔ SameRecord M N D F f g) := by
+-  obtain ⟨n,hn⟩ := all_jets
++  obtain ⟨n,test⟩ := finite_samples
+   refine ⟨n,?_⟩
+   intro M N X Y V W D F f g t H K hx hy ht ho hp
+-  refine ⟨fun h => ?_,fun h i _ => h.derivatives H.flight ht.1 i⟩
+-  have hj (i : ℕ) : iteratedDeriv i (inertiaAt M f) t = iteratedDeriv i (inertiaAt N g) t := by
+-    have hs := derivative_near H.flight ht.1 ho
+-    have hu := derivative_near K.flight ht.2 hp
+-    exact (hs i).self_of_nhds.trans ((hn (sample M f t) (sample N g t)
+-      (fun j hj => (hs j).self_of_nhds.symm.trans
+-        ((h j hj).trans (hu j).self_of_nhds)) i).trans (hu i).self_of_nhds.symm)
+-  have he := from_jet (local_record H hx ht.1) (local_record K hy ht.2)
+-    (smooth_record H.flight ht.1 ho) (smooth_record K.flight ht.2 hp) hj
+-  exact from_samples H K hx hy ht (he.filter_mono nhdsWithin_le_nhds).frequently
++  exact ⟨fun h => from_samples H K hx hy ht ((test H K hx hy ht ho hp).mp h),
++    fun h i _ => h.derivatives H.flight ht.1 i⟩
+ 
+ end ThreeBody.Space.Signal
+--- a/docs/AnyContact.md
++++ b/docs/AnyContact.md
+@@ -27,7 +27,7 @@
+ | Derivatives through order 16 at one collision | [Every direction works](../ThreeBody/SpatialEverySixteen.lean#L43). |
+ | Derivatives through order 13 | [Enough outside two exceptional directions](../ThreeBody/SpatialEveryTilt.lean#L43). |
+ | Exact size samples accumulating at another date | [Enough if the first motion has a collision somewhere in its lifetime](../ThreeBody/SpatialEveryRemote.lean#L43). |
+-| Derivatives at launch or another ordinary date | [Some finite order works](../ThreeBody/SpatialEveryRemote.lean#L53) under the same collision hypothesis. Its value is unspecified. |
++| Derivatives at launch or another ordinary date | [Some finite order works](../ThreeBody/SpatialEveryRemote.lean#L55) under the same collision hypothesis. Its value is unspecified. |
+ 
+ All four rows use the same known masses, gravitational constant and total energy. Here energy is measured in the center-of-mass frame. The last two rows allow the observations to lie far from the collision. The limit date of accumulating samples must be inside the lifetimes of both motions.
+ 
+@@ -41,9 +41,9 @@
+ 
+ Equal data imply all of the following.
+ 
+-* **The [initial positions and velocities](../ThreeBody/SpatialEverySixteen.lean#L51) agree** after one common rotation or reflection, a shift of the origin, a common velocity shift and a renaming that preserves the masses.
++* **The [initial positions and velocities](../ThreeBody/SpatialEverySixteen.lean#L56) agree** after one common rotation or reflection, a shift of the origin, a common velocity shift and a renaming that preserves the masses.
+ * **The same choices work [for the entire motion](../ThreeBody/SpatialEveryFrame.lean#L36).** The two lifetimes agree, including all binary collision dates and the positions at those instants.
+-* **If the three masses are different, [each body is identified by mass](../ThreeBody/SpatialEverySixteen.lean#L56).** With equal masses, swapping their names changes no measurement.
++* **If the three masses are different, [each body is identified by mass](../ThreeBody/SpatialEverySixteen.lean#L61).** With equal masses, swapping their names changes no measurement.
+ 
+ The converse holds too. Applying these transformations preserves the recorded coefficients. Knowing gravity fixes the scale. The clock is shared, with no time shift between the two launches.
+ 
+--- a/docs/AuditAnyContact.md
++++ b/docs/AuditAnyContact.md
+@@ -356,13 +356,13 @@
+ * [`Space.Tidal.LongRange.Impact.jet_of_near`](../ThreeBody/SpatialEverySixteen.lean#L28)
+ * [`Space.Tidal.LongRange.Impact.chart_record`](../ThreeBody/SpatialEverySixteen.lean#L34)
+ * [`Space.Tidal.LongRange.Impact.sixteen_orbit`](../ThreeBody/SpatialEverySixteen.lean#L43)
+-* [`Space.Tidal.LongRange.Impact.sixteen_start`](../ThreeBody/SpatialEverySixteen.lean#L51)
+-* [`Space.Tidal.LongRange.Impact.sixteen_named`](../ThreeBody/SpatialEverySixteen.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.sixteen_same`](../ThreeBody/SpatialEverySixteen.lean#L63)
++* [`Space.Tidal.LongRange.Impact.sixteen_start`](../ThreeBody/SpatialEverySixteen.lean#L56)
++* [`Space.Tidal.LongRange.Impact.sixteen_named`](../ThreeBody/SpatialEverySixteen.lean#L61)
++* [`Space.Tidal.LongRange.Impact.sixteen_same`](../ThreeBody/SpatialEverySixteen.lean#L68)
+ * [`Space.Tidal.LongRange.Impact.one_record`](../ThreeBody/SpatialEveryRemote.lean#L33)
+ * [`Space.Tidal.LongRange.Impact.one_samples`](../ThreeBody/SpatialEveryRemote.lean#L43)
+-* [`Space.Tidal.LongRange.Impact.one_regular`](../ThreeBody/SpatialEveryRemote.lean#L53)
+-* [`Space.Tidal.LongRange.Impact.one_launch`](../ThreeBody/SpatialEveryRemote.lean#L67)
++* [`Space.Tidal.LongRange.Impact.one_regular`](../ThreeBody/SpatialEveryRemote.lean#L55)
++* [`Space.Tidal.LongRange.Impact.one_launch`](../ThreeBody/SpatialEveryRemote.lean#L69)
+ 
+ ## A lower order away from the two exceptional angles
+ 
+--- a/docs/AuditFiniteRecord.md
++++ b/docs/AuditFiniteRecord.md
+@@ -123,7 +123,8 @@
+ * [`Space.Signal.smooth_record`](../ThreeBody/SpatialSignalSequence.lean#L54)
+ * [`Space.Signal.all_jets`](../ThreeBody/SpatialSignalRecord.lean#L19)
+ * [`Space.Signal.SameRecord.derivatives`](../ThreeBody/SpatialSignalRecord.lean#L25)
+-* [`Space.Signal.finite_record`](../ThreeBody/SpatialSignalRecord.lean#L36)
++* [`Space.Signal.finite_samples`](../ThreeBody/SpatialSignalRecord.lean#L34)
++* [`Space.Signal.finite_record`](../ThreeBody/SpatialSignalRecord.lean#L59)
+ * [`Space.Signal.at_launch`](../ThreeBody/SpatialSignalLaunch.lean#L20)
+ * [`Space.Signal.finite_launch`](../ThreeBody/SpatialSignalLaunch.lean#L28)
+ * [`Space.Signal.finite_inputs`](../ThreeBody/SpatialSignalLaunch.lean#L43)
+--- a/docs/FiniteRecord.md
++++ b/docs/FiniteRecord.md
+@@ -20,7 +20,7 @@
+ I(t)=\sum_{i=1}^3 m_i\|q_i(t)-c(t)\|^2.
+ ```
+ 
+-[The theorem](../ThreeBody/SpatialSignalRecord.lean#L36) works at any shared time $`t_0`$ when neither system has a collision. Compare the lists
++[The theorem](../ThreeBody/SpatialSignalRecord.lean#L59) works at any shared time $`t_0`$ when neither system has a collision. Compare the lists
+ 
+ ```math
+ I(t_0),\ I'(t_0),\ \ldots,\ I^{(N)}(t_0).
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21994 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)

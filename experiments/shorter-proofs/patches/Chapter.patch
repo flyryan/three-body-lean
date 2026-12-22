@@ -1,0 +1,1283 @@
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean
+@@ -5,33 +5,17 @@
+ /-! # Mass and length scalings in the physical signal -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
++open Ejection (jacobi)
++open Flyout (innerMass outerMass)
++open RadialPhase (instant)
+ open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {d : E} {Y X : ℝ → E}
++variable {τ : ℝ}
++
+ /-- The physical units cancel between the two squared-length rows.
+ Both multipliers in this identity are positive at a genuine binary. -/
+ def Balanced (m : Constants) (I Λ : ℝ) := I*m.g*m.mix=Λ*m.pressure
+@@ -63,10 +47,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean
+@@ -5,33 +5,8 @@
+ /-! # Affine interpolation of the two exterior sides -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ /-- Two roots of t² + shift · t − mix = 0 index the two exterior sides.
+ Use the affine remainder at those roots, keeping the two force scales
+ independent of the asymmetry and the common size of the pair. -/
+@@ -84,10 +59,4 @@
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean
+@@ -5,33 +5,15 @@
+ /-! # Positive integral orders and the sole free internal coefficient -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++open Ejection (jacobi)
++open RadialPhase (instant)
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {d : E} {Y X : ℝ → E} {n : ℕ}
++variable {τ : ℝ}
++
+ /-- Part of the central scalar force determined by levels below n. -/
+ def Rows.low (v : Rows) (m : Constants) (n : ℕ) :=
+   correction v.a v.p n/n+offset 6 (fun i =>
+@@ -73,10 +55,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean
+@@ -5,33 +5,10 @@
+ /-! # Isolating the upper coefficient in every inverse cube -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++variable {n : ℕ}
++
+ /-- Convolution with its two endpoints omitted. -/
+ def mid (u v : Coeff) (n : ℕ) :=
+   ∑ i ∈ Finset.range (n-1), u (i+1)*v (n-(i+1))
+@@ -95,10 +72,4 @@
+ 
+ end Orbit
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean
+@@ -5,33 +5,11 @@
+ /-! # Euler differentiation and time shifts in a contact chart -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++variable {a b : ℝ} {n : ℕ}
++variable {p : ℝ → ℝ}
++
+ /-- Multiplication by a power of the chart variable at coefficient level. -/
+ def offset (k : ℕ) (p : ℕ → ℝ) (n : ℕ) := if k ≤ n then p (n-k) else 0
+ 
+@@ -92,10 +70,4 @@
+   have h : 0 < (k.factorial : ℝ) := by positivity
+   rw [div_left_inj₀ h.ne']
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean
+@@ -5,33 +5,17 @@
+ /-! # Four scalar factors in the normalized equations -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Filter
++open scoped Topology
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
++open Ejection (force)
+ open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {x y w d : E} {Y X : ℝ → E}
++variable {u τ : ℝ}
++
+ def core (p : Constants) (P Q S : ℝ → ℝ) (u : ℝ) :=
+   (2-2*P u) + u^6*((-9*p.h*p.k)*(p.b*S u+p.c*Q u))
+ 
+@@ -103,10 +87,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean
+@@ -5,33 +5,17 @@
+ /-! # Normalized analytic position pair and clock equations -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Real
++open scoped RealInnerProductSpace
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++open Ejection (jacobi)
++open Flyout (innerMass outerMass)
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V : Triple3} {e ℓ : ℝ} {d : E} {Y X : ℝ → E}
++variable {τ : ℝ}
++
+ /-- Both state vectors have unit norm at the contact. The factor ℓ
+ is the leading physical separation and R is the spectator radius. -/
+ structure Frame (M : Masses) (e : ℝ) (D : Set ℝ) (f : ℝ → Triple3) (τ : ℝ)
+@@ -93,10 +77,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean
+@@ -5,33 +5,10 @@
+ /-! # Weighted reciprocal recurrence in the two-dimensional quotient -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++variable {n : ℕ}
++
+ namespace Rows
+ variable (v₀ : Rows) (m : Constants)
+ 
+@@ -95,10 +72,4 @@
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean
+@@ -5,33 +5,13 @@
+ /-! # Analytic reciprocal cube and its first-order scalar equation -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Filter
+ open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {X : ℝ → E}
++
+ lemma cube_norm_reg (hx : AnalyticAt ℝ X 0) (hz : ‖X 0‖=1) :
+     AnalyticAt ℝ (inverseCube X) 0 := by
+   have hn := (hx.contDiffAt.norm ℝ (norm_ne_zero_iff.mp (by rw [hz]; norm_num))).analyticAt
+@@ -74,10 +54,4 @@
+   intro n
+   simpa only [constant,ite_self] using congrFun hh n
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesLedger.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesLedger.lean
+@@ -5,33 +5,15 @@
+ /-! # The normalized dynamics and coefficient table agree -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Filter
+ open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {d : E} {Y X : ℝ → E}
++variable {τ : ℝ}
++
+ /-- Relates a scalar coefficient table to the normalized Jacobi equations. -/
+ structure Ledger (m : Constants) (v₀ : Rows) (X Y : ℝ → E) (k₁ l₁ r₁ s₁ : ℝ → ℝ) : Prop where
+   ax : AnalyticAt ℝ X 0
+@@ -88,10 +70,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean
+@@ -5,33 +5,8 @@
+ /-! # Force expressions in terms of two mass combinations -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ namespace Reduced
+ variable {m : Constants} {o : Initial} {v₀ : Rows} (l : Reduced m o v₀)
+ include l
+@@ -66,10 +41,4 @@
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean
+@@ -5,33 +5,14 @@
+ /-! # Matching convergent scalar series term by term -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Filter
+ open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {Y X : ℝ → E}
++variable {q p : ℝ → ℝ}
++
+ abbrev Coeff := ℕ → ℝ
+ 
+ def constant (a : ℝ) (n : ℕ) : ℝ := if n=0 then a else 0
+@@ -96,10 +77,4 @@
+   rw [dilate,hd.deriv,euler,euler,real_inner_smul_left,real_inner_smul_right]
+   ring
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean
+@@ -5,33 +5,15 @@
+ /-! # Newton force factors at three normalized unit distances -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Real
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+ open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e a ℓ : ℝ} {d : E} {Y X : ℝ → E}
++variable {τ : ℝ}
++
+ structure Constants where
+   b : ℝ
+   c : ℝ
+@@ -91,10 +73,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean
+@@ -5,33 +5,18 @@
+ /-! # Resolving the free coefficient at the second inner order -/
+ @[expose] public section
+ noncomputable section
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ open Set Filter Real
+ open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++open Ejection (jacobi)
++open BoundedPair (lengthAt)
++open RadialPhase (instant)
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {d : E} {Y X Z : ℝ → E}
++variable {τ : ℝ}
++
+ namespace Frame
+ variable {R : ℝ} (l : Frame M e D f τ d ℓ R X Y)
+ include l
+@@ -120,10 +105,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesRows.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesRows.lean
+@@ -5,33 +5,12 @@
+ /-! # Scalar recurrence for the ten inner products -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open scoped RealInnerProductSpace
++
++variable {Y X : ℝ → E}
++
+ /-- Pairwise dot products of X,Y and their two Euler derivatives, then
+ the reciprocal cubes of the three normalized distances. -/
+ structure Rows where
+@@ -128,10 +107,4 @@
+     AnalyticAt ℝ (fun u => Y u+(k*u^2) • X u) 0 :=
+   hy.add ((analyticAt_const (v:=k) |>.mul (analyticAt_id.pow 2)).smul hx)
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean
+@@ -5,33 +5,18 @@
+ /-! # The free contact data are fixed by physical positions and energy -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Filter
++open scoped RealInnerProductSpace
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++open Ejection (jacobi)
++open Flyout (innerMass outerMass)
++open RadialPhase (instant)
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {d : E} {Y X : ℝ → E}
++variable {τ : ℝ}
++
+ /-- Five free scalars left by the regular singular equations, including
+ the angle cosine and inner energy at a simultaneous vanishing gap. -/
+ structure Initial where
+@@ -115,10 +100,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean
+@@ -5,33 +5,10 @@
+ /-! # Explicit noncentral coefficient rules -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++variable {n : ℕ}
++
+ lemma tilt_zero (m : Constants) (r : Rows) : r.tiltF m 0=0 := by
+   norm_num [Rows.tiltF,offset]
+ 
+@@ -103,10 +80,4 @@
+ 
+ end Orbit
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean
+@@ -6,33 +6,13 @@
+ /-! # The ten scalar differential equations on Taylor coefficients -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++
++variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {e ℓ : ℝ} {d : E} {Y X : ℝ → E}
++variable {τ : ℝ}
++
+ namespace Ledger
+ variable {m : Constants} {v₀ : Rows} {k₁ l₁ r₁ s₁ : ℝ → ℝ} (j₀ : Ledger m v₀ X Y k₁ l₁ r₁ s₁)
+ include j₀
+@@ -126,10 +106,4 @@
+ 
+ end Frame
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean
+@@ -5,33 +5,13 @@
+ /-! # Taylor coefficients and products at the contact clock -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
++open Filter
++open scoped Topology
++
++variable {q p : ℝ → ℝ}
++
+ /-- Ordinary Taylor coefficient in the signed cube root of physical time. -/
+ def term (p : ℝ → ℝ) (n : ℕ) := iteratedDeriv n p 0 / (n.factorial:ℝ)
+ 
+@@ -84,10 +64,4 @@
+   rw [Nat.cast_choose ℝ (Nat.le_of_lt_succ (Finset.mem_range.mp hi)),term,term]
+   field_simp
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/docs/AuditAngleTest.md
++++ b/docs/AuditAngleTest.md
+@@ -9,20 +9,20 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.triple_chart`](../ThreeBody/SpaceFlyoutCoulombImpactOrbitChart.lean#L35)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.positions_chart`](../ThreeBody/SpaceFlyoutCoulombImpactOrbitChart.lean#L58)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.positions`](../ThreeBody/SpaceFlyoutCoulombImpactOrbitChart.lean#L88)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_eq_punctured`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L44)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L57)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_const`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L59)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_add`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L65)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_sub`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L69)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_scale`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L73)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_mul`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L77)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_shift_one`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L40)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_shift`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L49)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_dilate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_lead`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L73)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_increment`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L82)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.term_jet`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L87)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L21)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_eq_punctured`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L24)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L37)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_const`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L39)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_add`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L45)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_sub`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L49)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_scale`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L53)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_mul`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesTerms.lean#L57)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_shift_one`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L18)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_shift`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L27)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_dilate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L40)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_lead`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L51)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_increment`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L60)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.term_jet`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEuler.lean#L65)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.divide_double`](../ThreeBody/SpaceFlyoutCoulombImpactFactorOrbit.lean#L36)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.raw_limit`](../ThreeBody/SpaceFlyoutCoulombImpactFactorOrbit.lean#L63)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.inner_chart`](../ThreeBody/SpaceFlyoutCoulombImpactFactorOrbit.lean#L73)
+@@ -31,113 +31,113 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.euler_positions`](../ThreeBody/SpaceFlyoutCoulombImpactEulerChart.lean#L40)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.jacobi_rates`](../ThreeBody/SpaceFlyoutCoulombImpactEulerChart.lean#L65)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.pair_rates`](../ThreeBody/SpaceFlyoutCoulombImpactEulerChart.lean#L77)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.lead_pos`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.normalized`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L52)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.positive`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L71)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.distant`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L73)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.y₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L75)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.outer_unit`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L80)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.normalized_sensor`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L84)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.lead_pos`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L31)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.normalized`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L36)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.positive`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L55)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.distant`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L57)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.y₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L59)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.outer_unit`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L64)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.normalized_sensor`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFrame.lean#L68)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.euler_scaled`](../ThreeBody/SpaceFlyoutCoulombImpactEulerShift.lean#L37)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.euler_scaled_twice`](../ThreeBody/SpaceFlyoutCoulombImpactEulerShift.lean#L52)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.close_equation`](../ThreeBody/SpaceFlyoutCoulombImpactEulerShift.lean#L75)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.far_equation`](../ThreeBody/SpaceFlyoutCoulombImpactEulerShift.lean#L88)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.gravity_scale`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L58)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.gravity_neg`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L65)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.side_forces`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L72)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.side_units`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L88)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.close_algebra`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean#L53)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.far_algebra`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean#L66)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.dynamics`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean#L82)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.gravity_scale`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L40)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.gravity_neg`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L47)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.side_forces`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L54)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.side_units`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesPull.lean#L70)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.close_algebra`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean#L37)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.far_algebra`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean#L50)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.dynamics`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesFactors.lean#L66)
+ 
+ ## Newton’s equations as a recurrence for the coefficients
+ 
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.pair_length`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.unit_limit`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L42)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.inner_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.inner_radius`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L64)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.inner_second`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L78)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.limit_speed`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L83)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.third`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L98)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.sixth`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L107)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.expand`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L45)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.expand_const`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.expand_dot`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L50)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.at_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L58)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.congr`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L60)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.add`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L64)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.sub`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L68)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.scale`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L72)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.shift`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L76)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.mul`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L80)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.delta`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L84)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.dot_delta`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L90)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.cube_norm_reg`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean#L35)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.cube_norm_rate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean#L40)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.reciprocal`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean#L66)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.side_dot`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRows.lean#L113)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.side_reg`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRows.lean#L127)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.ledger`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesLedger.lean#L65)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.ac`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L40)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.bc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.cc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L52)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.dc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L59)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.ec`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L67)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.fc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L75)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.gc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L83)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.hc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L91)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.ic`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L99)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.jc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L108)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.equations`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L121)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.mixed_two`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean#L75)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.seeded`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean#L86)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.expansion`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean#L110)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.ends`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L42)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.mid_rate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L49)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reciprocal.next`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L57)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.zero_k`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L76)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.side₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L79)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.first_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L82)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.b_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L86)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.c_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L91)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.tilt_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L35)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.recoil_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.outer_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.h_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L48)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.i_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L55)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.j_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L64)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.d_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L71)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.b_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L74)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.c_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L77)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.e_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L80)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.f_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L88)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.g_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L96)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.indicial_ne`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L40)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.diagonal`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L48)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.a_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L55)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.coefficients`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L70)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.pair_length`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L23)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.unit_limit`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L27)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.inner_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L32)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.inner_radius`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L49)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.inner_second`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L63)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.limit_speed`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L68)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.third`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L83)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.sixth`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRadius.lean#L92)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.expand`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L26)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.expand_const`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L28)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.expand_dot`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L31)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.at_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L39)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.congr`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L41)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.add`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L45)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.sub`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L49)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.scale`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L53)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.shift`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L57)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.mul`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L61)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Expands.delta`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L65)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.dot_delta`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesProducts.lean#L71)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.cube_norm_reg`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean#L15)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.cube_norm_rate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean#L20)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.reciprocal`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInverse.lean#L46)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.side_dot`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRows.lean#L92)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.side_reg`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesRows.lean#L106)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.ledger`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesLedger.lean#L47)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.ac`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L20)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.bc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L27)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.cc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L32)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.dc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L39)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.ec`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L47)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.fc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L55)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.gc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L63)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.hc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L71)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.ic`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L79)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Ledger.jc`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L88)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.equations`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSystem.lean#L101)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.mixed_two`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean#L60)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.seeded`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean#L71)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.expansion`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSeed.lean#L95)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.ends`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L19)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.mid_rate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L26)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reciprocal.next`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L34)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.zero_k`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L53)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.side₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L56)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.first_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L59)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.b_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L63)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.c_cube`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesEnds.lean#L68)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.tilt_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L12)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.recoil_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L15)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.outer_zero`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L18)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.h_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L25)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.i_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L32)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.j_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L41)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.d_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L48)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.b_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L51)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.c_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L54)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.e_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L57)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.f_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L65)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.g_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesSteps.lean#L73)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.indicial_ne`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L22)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.diagonal`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L30)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Orbit.a_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L37)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.coefficients`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesCentral.lean#L52)
+ 
+ ## Radial and transverse equations at the first orders
+ 
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Rows.interpolate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L50)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.mean₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L66)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.drift₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L69)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.left_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L72)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.right_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L76)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.cross_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L80)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Rows.distribute`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L53)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Rows.predict_at`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.both`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L76)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.mean_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L88)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.drift_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L92)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.low_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.tilt_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.recoil_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L55)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.outer_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L64)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L39)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.actual_balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L44)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L61)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Rows.interpolate`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L25)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.mean₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L41)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.drift₀`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L44)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.left_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L47)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.right_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L51)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.cross_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBary.lean#L55)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Rows.distribute`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L30)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Rows.predict_at`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L39)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.both`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L53)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.mean_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L65)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.drift_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesInterpolate.lean#L69)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.low_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L13)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.tilt_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L22)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.recoil_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L30)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.outer_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L39)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L23)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.actual_balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L28)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L40)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L45)
+ 
+ ## Physical coefficients through order 14 for arbitrary masses
+ 

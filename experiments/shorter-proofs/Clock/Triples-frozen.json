@@ -1,0 +1,621 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 331919,
+  "checks": [
+    {
+      "cited_premises": [],
+      "lines": [
+        1851,
+        1865
+      ],
+      "name": "ThreeBody.Release.Planar.launch",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        1928,
+        1939
+      ],
+      "name": "ThreeBody.Release.Planar.neighborhood",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        2158,
+        2159
+      ],
+      "name": "ThreeBody.Release.full_order_iff",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        2147,
+        2156
+      ],
+      "name": "ThreeBody.Release.keeps_longest_iff",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        2016,
+        2019
+      ],
+      "name": "ThreeBody.Release.open_upsets",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        1995,
+        2006
+      ],
+      "name": "ThreeBody.Release.short_tent",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        2008,
+        2014
+      ],
+      "name": "ThreeBody.Release.tall_tent",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3711,
+        3714
+      ],
+      "name": "ThreeBody.Space.Sides.five",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3741,
+        3750
+      ],
+      "name": "ThreeBody.Space.Sides.earlier",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3752,
+        3757
+      ],
+      "name": "ThreeBody.Space.Sides.three",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3759,
+        3766
+      ],
+      "name": "ThreeBody.Space.Sides.four",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3721,
+        3735
+      ],
+      "name": "ThreeBody.Space.Sides.uniform_iff",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3716,
+        3719
+      ],
+      "name": "ThreeBody.Space.Sides.inputs",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3834,
+        3843
+      ],
+      "name": "ThreeBody.Space.Sides.Example.separate",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3425,
+        3432
+      ],
+      "name": "ThreeBody.Space.Congruence.together_iff",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3989,
+        3996
+      ],
+      "name": "ThreeBody.Space.Congruence.classify",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4006,
+        4021
+      ],
+      "name": "ThreeBody.Space.Congruence.at_most_two",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        3998,
+        4004
+      ],
+      "name": "ThreeBody.Space.Congruence.fifth",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4095,
+        4108
+      ],
+      "name": "ThreeBody.Space.Congruence.resolution",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4360,
+        4371
+      ],
+      "name": "ThreeBody.Space.Congruence.partner",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4373,
+        4388
+      ],
+      "name": "ThreeBody.Space.Congruence.ambiguous_iff",
+      "published_header": true
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Sides.Existence"
+      ],
+      "lines": [
+        4899,
+        4909
+      ],
+      "name": "ThreeBody.Space.Sides.minimum",
+      "published_header": false
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Sides.Existence"
+      ],
+      "lines": [
+        4891,
+        4897
+      ],
+      "name": "ThreeBody.Space.Sides.possible",
+      "published_header": false
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Sides.Existence"
+      ],
+      "lines": [
+        4870,
+        4889
+      ],
+      "name": "ThreeBody.Space.Sides.rivals",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4813,
+        4823
+      ],
+      "name": "ThreeBody.Space.Sides.enough",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4760,
+        4778
+      ],
+      "name": "ThreeBody.Space.Sides.measured",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4733,
+        4739
+      ],
+      "name": "ThreeBody.Space.Sides.line",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4752,
+        4754
+      ],
+      "name": "ThreeBody.Space.Sides.order_equilateral",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4679,
+        4705
+      ],
+      "name": "ThreeBody.Space.Sides.Turn.alternatives",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        4550,
+        4582
+      ],
+      "name": "ThreeBody.Space.Sides.Turn.along_line",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7301,
+        7306
+      ],
+      "name": "ThreeBody.Space.Signal.same_contacts",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7343,
+        7351
+      ],
+      "name": "ThreeBody.Space.Signal.agree_overlap",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7353,
+        7359
+      ],
+      "name": "ThreeBody.Space.Signal.complete_record",
+      "published_header": true
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7732,
+        7739
+      ],
+      "name": "ThreeBody.Space.Signal.from_samples",
+      "published_header": true
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7741,
+        7756
+      ],
+      "name": "ThreeBody.Space.Signal.finite_record",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7431,
+        7450
+      ],
+      "name": "ThreeBody.Space.Signal.every_date",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7412,
+        7429
+      ],
+      "name": "ThreeBody.Space.Signal.finite_common",
+      "published_header": false
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7724,
+        7730
+      ],
+      "name": "ThreeBody.Space.Signal.complete_iff",
+      "published_header": false
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7821,
+        7825
+      ],
+      "name": "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7816,
+        7816
+      ],
+      "name": "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact",
+      "published_header": true
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7827,
+        7829
+      ],
+      "name": "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound",
+      "published_header": true
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7718,
+        7722
+      ],
+      "name": "ThreeBody.Space.Signal.same_outcome",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7654,
+        7683
+      ],
+      "name": "ThreeBody.Space.Tidal.LongRange.Inertia.Reading.tail",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7685,
+        7687
+      ],
+      "name": "ThreeBody.Space.Tidal.LongRange.Inertia.reading_tail_iff",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7160,
+        7173
+      ],
+      "name": "ThreeBody.Space.Binary.observe",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7297,
+        7299
+      ],
+      "name": "ThreeBody.Space.Signal.ordinary_iff",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7327,
+        7334
+      ],
+      "name": "ThreeBody.Space.Signal.overlap",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7336,
+        7341
+      ],
+      "name": "ThreeBody.Space.Signal.same_lifetime",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7386,
+        7398
+      ],
+      "name": "ThreeBody.Space.Signal.ordinary_test",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7404,
+        7410
+      ],
+      "name": "ThreeBody.Space.Signal.Common.of_samples",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7253,
+        7256
+      ],
+      "name": "ThreeBody.Space.Flight.impact₁",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7258,
+        7261
+      ],
+      "name": "ThreeBody.Space.Flight.cusp₁",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7232,
+        7240
+      ],
+      "name": "ThreeBody.Space.Flight.impact₂",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7242,
+        7251
+      ],
+      "name": "ThreeBody.Space.Flight.cusp₂",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7263,
+        7266
+      ],
+      "name": "ThreeBody.Space.Flight.impact₃",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7268,
+        7271
+      ],
+      "name": "ThreeBody.Space.Flight.cusp₃",
+      "published_header": true
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        7273,
+        7281
+      ],
+      "name": "ThreeBody.Space.MaximalFlight.regular_launch",
+      "published_header": false
+    },
+    {
+      "cited_premises": [],
+      "lines": [
+        6760,
+        6760
+      ],
+      "name": "ThreeBody.Space.Binary.Path.bound",
+      "published_header": false
+    },
+    {
+      "cited_premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+      ],
+      "lines": [
+        7758,
+        7771
+      ],
+      "name": "ThreeBody.Space.Signal.finite_launch",
+      "published_header": true
+    }
+  ],
+  "declarations_scanned": 1626,
+  "diagnostic_source": "7f982fb658744df2e4321f0cf8a5b27acb4558456321482bcc6300f4055cbb28",
+  "imports": [
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Comp",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.Inverse",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.Extend",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Calculus.LHopital",
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+    "Mathlib.Analysis.Normed.Module.Convex",
+    "Mathlib.Analysis.ODE.ExistUnique",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.RingTheory.FiniteType",
+    "Mathlib.RingTheory.PrincipalIdealDomain",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.LinearAlgebra.Projection"
+  ],
+  "lean": "4.36.0",
+  "lines": 7834,
+  "ordinary_source": "d046c09df75a274436037624187b105a0cf64f7e0eaa819d2f8bc2a455fe1a7d",
+  "premises": {
+    "ThreeBody.Space.Sides.Existence": {
+      "lines": [
+        4859,
+        4863
+      ],
+      "public_lemma": "ThreeBody.Space.spatial"
+    },
+    "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies": {
+      "lines": [
+        7637,
+        7640
+      ],
+      "public_lemma": "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+    }
+  },
+  "public_pin": "33fb2df79e2735b10bd5cc2e5a9127f01dfde441",
+  "sha256": "0a7a7ba3c717eee44564e6520fd1659f02058143b60ccd0464d3e25c6d11c175",
+  "source": "Triples.lean"
+}

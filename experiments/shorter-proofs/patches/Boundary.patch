@@ -1,0 +1,644 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -112,6 +112,7 @@
+ #print axioms Masses.centered_formula
+ #print axioms Masses.inward_eq
+ #print axioms Masses.energy_eq
++#print axioms right_derivative_of_limit
+ #print axioms Fall.starting_velocity
+ #print axioms Fall.starting_dilation
+ #print axioms Collapse.measure_unique
+@@ -6261,6 +6262,7 @@
+ #print axioms Collapse.project
+ #print axioms launch_values
+ #print axioms primitive_end
++#print axioms through_point
+ #print axioms fill_derivative
+ #print axioms regular_smooth
+ #print axioms Motion.terminal_state
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21995 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -238,9 +238,9 @@
+ * Specify the energy instead. At zero or positive energy, **exactly one launch and collision time** fit. There is also exactly one launch and time for any prescribed nonnegative rate of shrinkage of the mass-weighted squared size. [`physical_energy`](ThreeBody/PhysicalLaunch.lean#L51) · [`physical_dilation`](ThreeBody/PhysicalLaunch.lean#L58)
+ * Every triangle has a **lowest energy for direct collapse**. Below it, no launch works. At the minimum, at least one works. At every energy strictly between the minimum and zero, **at least two different launches** work and arrive at different times. The minimum varies continuously with the starting triangle. [Energy range](ThreeBody/DirectRange.lean#L59) · [Two launches](ThreeBody/DirectRange.lean#L50) · [Continuity](ThreeBody/EnergyFloor.lean#L69)
+ * A [size test](docs/NegativeEnergy.md#exactly-two-launches-from-a-size-test) identifies a range of negative energies where **exactly two** direct launches work. It applies to every triangle, including ones with three different sides and masses. [Proof](docs/TwoLaunches.md) · [Full count](ThreeBody/TwoNegative.lean#L62) · [Unequal masses](ThreeBody/UnequalLaunch.lean#L62)
+-* Give both energy and the rate of change of size. **At most one** direct launch fits, even when the bodies start by moving apart. Some combinations may give none. [`Collapse.measure_unique`](ThreeBody/LaunchReadings.lean#L52)
+-
+-Once the masses and starting triangle are known, the [first two derivatives of the system’s squared size](docs/Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) tell us how fast that size is changing and how much energy the system has. [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L74)
++* Give both energy and the rate of change of size. **At most one** direct launch fits, even when the bodies start by moving apart. Some combinations may give none. [`Collapse.measure_unique`](ThreeBody/LaunchReadings.lean#L51)
++
++Once the masses and starting triangle are known, the [first two derivatives of the system’s squared size](docs/Measurements.md#two-derivatives-at-the-start-of-a-direct-collapse) tell us how fast that size is changing and how much energy the system has. [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L70)
+ 
+ Lean checks the [change of coordinates in both directions](ThreeBody/RestoreFall.lean#L77) between the proof and the physical positions and velocities. The direct count excludes launches with earlier lineups.
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21995 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+@@ -1041,7 +1041,7 @@
+ <summary><strong>Direct collapse, including a triangle that changes shape</strong> · Lean proofs and separate calculations</summary>
+ 
+ * **Lean checked.** Newton’s three accelerations give the reduced force used in the proof. Every reduced direct solution can be converted back to a physical one. [`Masses.project_accel`](ThreeBody/PhysicalForces.lean#L72) · [`Flight.lift`](ThreeBody/RestoreFall.lean#L46)
+-* **Lean checked.** The velocity at launch is the right-hand derivative of position. The formula for the rate of shrinkage agrees with the derivative of the mass-weighted squared size. [`Fall.starting_velocity`](ThreeBody/LaunchReadings.lean#L22) · [`Fall.starting_dilation`](ThreeBody/LaunchReadings.lean#L31)
++* **Lean checked.** The velocity at launch is the right-hand derivative of position. The formula for the rate of shrinkage agrees with the derivative of the mass-weighted squared size. [`Fall.starting_velocity`](ThreeBody/LaunchReadings.lean#L34) · [`Fall.starting_dilation`](ThreeBody/LaunchReadings.lean#L37)
+ * **Lean checked.** A triangle in direct collapse [approaches an equilateral shape](ThreeBody/ShapeLimit.lean#L89), regardless of the masses or energy. A [bound between any two times](ThreeBody/ShapeDecay.lean#L84) measures its progress. [Proof and example](docs/ShapeRate.md)
+ * **Lean checked.** [Releasing the bodies from relative rest](ThreeBody/RadialDecision.lean#L59) gives direct collapse exactly when all three sides are equal.
+ * **Lean checked.** A direct motion has zero angular momentum. Its energy is constant even though its speed need not stay bounded as it approaches collision. [`Flight.still`](ThreeBody/FlightInitial.lean#L120) · [`Flight.hr`](ThreeBody/Flight.lean#L63)
+@@ -1269,7 +1269,7 @@
+ * **Lean checked.** With enough variation, [two differences of the size record](docs/EnergyRecord.md) recover the [conserved energy](ThreeBody/SpaceFlyoutCoulombScalarRead.lean#L91). For a linearly escaping body and a bounded pair whose separation keeps varying, they also give the [periodic separation multiplied by a mass factor](ThreeBody/SpaceFlyoutCoulombRecoveredWave.lean#L88).
+ * **Lean checked.** Given the total mass and gravity, a [sufficient inequality](ThreeBody/SpaceFlyoutCoulombOrbitMass.lean#L62) lets us [identify the three masses](docs/Weigh.md) from the full size record in these cases. [The finite version](ThreeBody/SpatialSignalWeigh.lean#L36) uses derivatives at one instant. [Both tests](Readings.lean#L41) apply to the two right triangles and their spatial neighborhoods.
+ 
+-* **Lean checked.** For direct collapse, the [first two right derivatives](docs/Measurements.md) determine the initial rate of shrinkage and energy. With the masses, triangle and center motion fixed, at most one direct launch fits both readings. [`Trace.first`](ThreeBody/MomentTrace.lean#L25) · [`Trace.second`](ThreeBody/MomentTrace.lean#L31) · [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L74)
++* **Lean checked.** For direct collapse, the [first two right derivatives](docs/Measurements.md) determine the initial rate of shrinkage and energy. With the masses, triangle and center motion fixed, at most one direct launch fits both readings. [`Trace.first`](ThreeBody/MomentTrace.lean#L25) · [`Trace.second`](ThreeBody/MomentTrace.lean#L31) · [`Trace.direct_unique`](ThreeBody/MomentTrace.lean#L70)
+ * **Lean checked.** The first derivative alone determines one direct launch if it is zero or negative. The second derivative alone determines one above a threshold, including equality. Between the lowest possible second derivative and that threshold, at least two launches share the reading. [`Trace.by_slope`](ThreeBody/TraceLaunch.lean#L51) · [`Trace.by_curvature`](ThreeBody/TraceLaunch.lean#L56) · [`Trace.curvature_range`](ThreeBody/CurvatureRange.lean#L20) · [`Trace.ambiguous`](ThreeBody/CurvatureRange.lean#L27)
+ * **Lean checked.** The second derivative alone gives [exactly two direct launches](ThreeBody/LaunchCounts.lean#L71) in the range of the size test. For an equilateral triangle, [the count covers every reading](ThreeBody/LaunchCounts.lean#L80).
+ * **Reported calculation.** Reproducing the known figure-eight orbit tested the numerical method. Exact determinant calculations then tested whether changes in size distinguish nearby states.
+--- a/ThreeBody/BrakeStart.lean
++++ b/ThreeBody/BrakeStart.lean
+@@ -26,15 +26,7 @@
+ lemma start_deriv (ht : 0 < T)
+     (hf : Tendsto f (𝓝[>] 0) (𝓝 (f 0))) (hg : Tendsto g (𝓝[>] 0) (𝓝 (g 0)))
+     (h : ∀ t ∈ Ioo 0 T, HasDerivAt f (g t) t) : HasDerivAt (tangentStart f (g 0)) (g 0) 0 := by
+-  have hh := Ioo_mem_nhdsGT ht
+-  have hr : HasDerivWithinAt f (g 0) (Ici 0) 0 := by
+-    have hc : ContinuousWithinAt f (Ioi 0) 0 := hf
+-    refine hasDerivWithinAt_Ici_of_tendsto_deriv
+-      (fun s hs => (h s hs).differentiableAt.differentiableWithinAt)
+-      (hc.mono Ioo_subset_Ioi_self) hh ?_
+-    apply hg.congr'
+-    filter_upwards [hh] with s hs
+-    exact (h s hs).deriv.symm
++  have hr := right_derivative_of_limit ht hf hg h
+   have hl : HasDerivAt (fun s : ℝ => s • g 0+f 0) (g 0) 0 := by
+     simpa only [one_smul] using! ((hasDerivAt_id' (0:ℝ)).smul_const (g 0)).add_const (f 0)
+   have ha : HasDerivWithinAt (tangentStart f (g 0)) (g 0) (Iic 0) 0 := by
+--- a/ThreeBody/Conjecture50.lean
++++ b/ThreeBody/Conjecture50.lean
+@@ -15,51 +15,35 @@
+ variable {P : Path E} {T : ℝ} {e u : E} {f : ℝ → DiskPoint}
+ 
+ lemma curve_cont (H : FirstHit equal T P) : Continuous (curve T P) := by
+-  apply continuous_iff_continuousAt.mpr
+-  intro t
+-  rcases lt_trichotomy t 0 with ht|ht|ht
+-  · apply (continuousAt_const (y := pole)).congr
+-    filter_upwards [gt_mem_nhds ht] with s hs
+-    simp only [curve,ite_eq_left (le_of_lt hs)]
+-  · subst t
+-    rw [ContinuousAt,curve_zero]
+-    have hm : Tendsto (fun u => T*u) (𝓝[>] (0:ℝ)) (𝓝[>] (0:ℝ)) := by
+-      refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
+-      · have hc := (continuous_const (y := T)).mul continuous_id
+-        simpa using! (hc.continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
+-      filter_upwards [self_mem_nhdsWithin] with s hs
+-      exact mul_pos H.time hs
+-    unfold curve
+-    apply Tendsto.piecewise (s := Iic (0:ℝ)) tendsto_const_nhds
+-    rw [compl_Iic]
+-    apply ((H.shape_limit H.free).comp hm).congr'
+-    filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with s hs
+-    exact (ite_eq_left hs.2).symm
+-  let w (s : ℝ) := T*min s 1
++  let w (s : ℝ) := T * min s 1
+   have hw : Continuous w := by unfold w; fun_prop
+-  have hm (s : ℝ) (hs : 0 < s) : w s ∈ Ioc 0 T :=
++  have hm : MapsTo w (Ioi 0) (Ioc 0 T) := fun s hs =>
+     ⟨mul_pos H.time (lt_min hs one_pos),mul_le_of_le_one_right H.time.le (min_le_right _ _)⟩
+-  have hc : ContinuousOn P.shape (Ioc 0 T) := by
+-    have hf : Ioc 0 T ⊆ Icc 0 T := Ioc_subset_Icc_self
+-    have hx := H.xc.mono hf
+-    have hy := H.yc.mono hf
+-    have hne (s : ℝ) (hs : s ∈ Ioc 0 T) : P.I s ≠ 0 := by
+-      rcases hs.2.eq_or_lt with h|h
+-      · subst s; exact H.end_positive.ne'
+-      exact (H.I_pos ⟨hs.1,h⟩).ne'
+-    exact (((hx.norm.pow 2).div (H.inertia_cont.mono hf) hne).prodMk
+-      ((hx.inner hy).div (H.inertia_cont.mono hf) hne))
+-  have hh : ContinuousAt (P.shape ∘ w) t :=
+-    (hc.comp hw.continuousOn (show MapsTo w (Ioi (0:ℝ)) (Ioc 0 T) from fun s hs => hm s hs))
+-      |>.continuousAt (lt_mem_nhds ht)
+-  apply hh.congr
+-  filter_upwards [lt_mem_nhds ht] with s hs
+-  simp only [Function.comp_apply,w,curve,ite_eq_right (not_le.mpr hs)]
+-  split
+-  · rename_i hs'
+-    rw [min_eq_left hs'.le]
+-  · rename_i hs'
+-    rw [min_eq_right (not_lt.mp hs'),mul_one]
++  have clip : curve T P = fun s => if s ≤ 0 then pole else P.shape (w s) := by
++    funext s
++    rcases lt_or_ge s 1 with h|h
++    · simp [curve,w,min_eq_left h.le,h]
++    · simp [curve,w,min_eq_right h,not_lt.mpr h]
++  rw [clip]
++  refine continuous_if' ?_ ?_ continuousOn_const ?_
++  all_goals simp only [show {x : ℝ | x ≤ 0} = Iic 0 from rfl,
++    show {x : ℝ | ¬x ≤ 0} = Ioi 0 by ext; simp,frontier_Iic,mem_singleton_iff,
++    forall_eq,le_refl,ite_true]
++  · exact tendsto_const_nhds
++  · have h0 : w 0 = 0 := by simp [w]
++    apply (H.shape_limit H.free).comp
++    refine tendsto_nhdsWithin_iff.mpr ⟨?_,eventually_of_mem self_mem_nhdsWithin (fun _ h => (hm h).1)⟩
++    simpa only [h0] using (hw.continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
++  have hi : ∀ s ∈ Ioc 0 T, P.I s ≠ 0 := by
++    rintro s ⟨hs,hu⟩
++    rcases hu.eq_or_lt with rfl|hl
++    · exact H.end_positive.ne'
++    exact (H.I_pos ⟨hs,hl⟩).ne'
++  have hx := H.xc.mono Ioc_subset_Icc_self
++  have hI := H.inertia_cont.mono Ioc_subset_Icc_self
++  have hh : ContinuousOn P.shape (Ioc 0 T) :=
++    ((hx.norm.pow 2).div hI hi).prodMk ((hx.inner (H.yc.mono Ioc_subset_Icc_self)).div hI hi)
++  exact hh.comp hw.continuousOn hm
+ 
+ /-- All shapes in the first open hemisphere and the equator are realized.
+ The common initial equilateral pole is the only shared starting point. -/
+--- a/ThreeBody/Join.lean
++++ b/ThreeBody/Join.lean
+@@ -2,6 +2,7 @@
+ 
+ public import ThreeBody.FiniteEnd
+ public import ThreeBody.Energy
++import Mathlib.Analysis.Calculus.FDeriv.Extend
+ 
+ /-! # Regular terminal states and pasting two classical solutions -/
+ @[expose] public section
+@@ -11,6 +12,33 @@
+ namespace ThreeBody
+ open Euler (Path)
+ open MeasureTheory
++/-- A derivative with a limit at a puncture extends there. The value
++assigned to `g t` does not enter the argument. -/
++lemma through_point {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
++    {f g : ℝ → X} {t : ℝ} {v : X} (hf : ContinuousAt f t)
++    (hg : Tendsto g (𝓝[≠] t) (𝓝 v))
++    (hd : ∀ᶠ u in 𝓝[≠] t, HasDerivAt f (g u) u) : HasDerivAt f v t := by
++  let s := {u | HasDerivAt f (g u) u}
++  have hs : DifferentiableOn ℝ f s :=
++    fun _ hu => (HasDerivAt.differentiableAt hu).differentiableWithinAt
++  have he : Tendsto (deriv f) (𝓝[≠] t) (𝓝 v) := hg.congr' (hd.mono fun _ h => h.deriv.symm)
++  have left := hasDerivWithinAt_Iic_of_tendsto_deriv hs hf.continuousWithinAt
++    (nhdsLT_le_nhdsNE t hd) (he.mono_left (nhdsLT_le_nhdsNE t))
++  have right := hasDerivWithinAt_Ici_of_tendsto_deriv hs hf.continuousWithinAt
++    (nhdsGT_le_nhdsNE t hd) (he.mono_left (nhdsGT_le_nhdsNE t))
++  simpa using left.union right
++
++/-- Interval form. The pointwise result above also holds in incomplete spaces. -/
++lemma fill_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
++    {a b t : ℝ} {f g : ℝ → F} (ht : t ∈ Ioo a b)
++    (hf : ContinuousOn f (Ioo a b)) (hg : ContinuousOn g (Ioo a b))
++    (hd : ∀ u ∈ Ioo a b, u ≠ t → HasDerivAt f (g u) u) :
++    HasDerivAt f (g t) t := by
++  have h := isOpen_Ioo.mem_nhds ht
++  apply through_point (hf.continuousAt h) (hg.continuousAt h).continuousWithinAt.tendsto
++  filter_upwards [mem_nhdsWithin_of_mem_nhds h,self_mem_nhdsWithin] with u hu ne
++  exact hd u hu ne
++
+ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+ variable {a b t : ℝ}
+ 
+@@ -26,32 +54,6 @@
+   have hsu : uIcc a u ⊆ Ico a b := by rwa [uIcc_of_le hu.1.le]
+   have he := intervalIntegral.integral_eq_sub_of_hasDerivAt
+     (fun v hv => hd v (hsu hv)) (hg.mono (hsu.trans Ico_subset_Icc_self)).intervalIntegrable
+-  rw [he,add_sub_cancel]
+-
+-/-- A single removed time is harmless when the state and its proposed
+-derivative are continuous. The proof uses the fundamental theorem on both sides. -/
+-lemma fill_derivative {f g : ℝ → F} (ht : t ∈ Ioo a b)
+-    (hf : ContinuousOn f (Ioo a b)) (hg : ContinuousOn g (Ioo a b))
+-    (hd : ∀ u ∈ Ioo a b, u ≠ t → HasDerivAt f (g u) u) :
+-    HasDerivAt f (g t) t := by
+-  have hh := intervalIntegral.integral_hasDerivAt_right (a := t)
+-    (IntervalIntegrable.refl (f := g) (a := t) (μ := volume))
+-    (hg.stronglyMeasurableAtFilter isOpen_Ioo t ht)
+-    (hg.continuousAt (isOpen_Ioo.mem_nhds ht))
+-  apply (hh.const_add (f t)).congr_of_eventuallyEq
+-  filter_upwards [Ioo_mem_nhds ht.1 ht.2] with u hu
+-  have he : (∫ v in t..u, g v) = f u - f t := by
+-    rcases le_total t u with h|h
+-    · have hs : Icc t u ⊆ Ioo a b := fun _ hv => ⟨ht.1.trans_le hv.1,hv.2.trans_lt hu.2⟩
+-      apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le h (hf.mono hs)
+-        (fun v hv => hd v (hs (Ioo_subset_Icc_self hv)) hv.1.ne')
+-      exact (hg.mono (show uIcc t u ⊆ Ioo a b by rwa [uIcc_of_le h])).intervalIntegrable
+-    · have hs : Icc u t ⊆ Ioo a b := fun _ hv => ⟨hu.1.trans_le hv.1,hv.2.trans_lt ht.2⟩
+-      rw [intervalIntegral.integral_symm,← neg_sub (f t)]
+-      congr 1
+-      apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le h (hf.mono hs)
+-        (fun v hv => hd v (hs (Ioo_subset_Icc_self hv)) hv.2.ne)
+-      exact (hg.mono (show uIcc u t ⊆ Ioo a b by rwa [uIcc_of_le h])).intervalIntegrable
+   rw [he,add_sub_cancel]
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+--- a/ThreeBody/LaunchReadings.lean
++++ b/ThreeBody/LaunchReadings.lean
+@@ -15,35 +15,34 @@
+ 
+ variable {M : Masses} {F : Gaps} {T t : ℝ}
+ 
++/-- A continuous right limit at the endpoint and a limiting
++derivative in the open interval suffice for the right derivative. -/
++lemma right_derivative_of_limit {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
++    {a b : ℝ} {f g : ℝ → X} {v : X} (h : a < b)
++    (hf : Tendsto f (𝓝[>] a) (𝓝 (f a))) (hg : Tendsto g (𝓝[>] a) (𝓝 v))
++    (hd : ∀ t ∈ Ioo a b, HasDerivAt f (g t) t) : HasDerivWithinAt f v (Ici a) a := by
++  have hc : ContinuousWithinAt f (Ioi a) a := hf
++  exact hasDerivWithinAt_Ici_of_tendsto_deriv
++    (fun t ht => (hd t ht).differentiableAt.differentiableWithinAt)
++    (hc.mono Ioo_subset_Ioi_self) (Ioo_mem_nhdsGT h)
++    (hg.congr' (eventually_of_mem (Ioo_mem_nhdsGT h) fun t ht => (hd t ht).deriv.symm))
++
+ namespace Fall
+ variable {q v : ℝ → Bodies E} (H : Fall M T q v)
+ include H
+ 
+-theorem starting_velocity : HasDerivWithinAt q (v 0) (Ici 0) 0 := by
+-  have hh : Ioo 0 T ∈ 𝓝[>] (0:ℝ) := Ioo_mem_nhdsGT H.time
+-  refine hasDerivWithinAt_Ici_of_tendsto_deriv
+-    (fun s hs => (H.speed s hs).differentiableAt.differentiableWithinAt)
+-    ((H.positions 0 (left_mem_Icc.mpr H.time.le)).mono Ioo_subset_Icc_self) hh ?_
+-  apply H.velocities.congr'
+-  filter_upwards [hh] with s hs
+-  exact (H.speed _ hs).deriv.symm
++theorem starting_velocity : HasDerivWithinAt q (v 0) (Ici 0) 0 :=
++  right_derivative_of_limit H.time (start_tendsto H.time H.positions) H.velocities H.speed
+ 
+ theorem starting_dilation :
+     HasDerivWithinAt (fun s => M.spread (q s)) (-2*M.inward (q 0) (v 0)) (Ici 0) 0 := by
+-  have hh : Ioo 0 T ∈ 𝓝[>] (0:ℝ) := Ioo_mem_nhdsGT H.time
+-  have hq := H.positions 0 (left_mem_Icc.mpr H.time.le)
++  have hq := start_tendsto H.time H.positions
+   have hc : Continuous (M.spread (E := E)) := by unfold Masses.spread Masses.relative; fun_prop
+-  refine hasDerivWithinAt_Ici_of_tendsto_deriv
+-    (fun s hs => (M.spread_deriv (H.speed _ hs)).differentiableAt.differentiableWithinAt)
+-    (((hc.comp_continuousOn H.positions) 0 (left_mem_Icc.mpr H.time.le)).mono Ioo_subset_Icc_self) hh ?_
+-  have hq' : Tendsto q (𝓝[>] 0) (𝓝 (q 0)) :=
+-    hq.mono_left (nhdsWithin_le_of_mem (mem_of_superset hh Ioo_subset_Icc_self))
+   have hg : Continuous (fun p : Bodies E × Bodies E => -2*M.inward p.1 p.2) := by
+     unfold Masses.inward Masses.relative
+     fun_prop
+-  apply ((hg.tendsto _).comp (hq'.prodMk_nhds H.velocities)).congr'
+-  filter_upwards [hh] with s hs
+-  exact (M.spread_deriv (H.speed _ hs)).deriv.symm
++  exact right_derivative_of_limit H.time ((hc.tendsto _).comp hq)
++    ((hg.tendsto _).comp (hq.prodMk_nhds H.velocities)) (fun _ h => M.spread_deriv (H.speed _ h))
+ 
+ end Fall
+ 
+--- a/ThreeBody/MomentTrace.lean
++++ b/ThreeBody/MomentTrace.lean
+@@ -34,17 +34,13 @@
+   have hg (s : ℝ) (hs : s ∈ Ioo 0 T) :=
+     Sundman.ordinary_triangle M (H.rank s (Ioo_subset_Ico_self hs))
+   have hd (s : ℝ) (hs : s ∈ Ioo 0 T) := A.rate_deriv s hs (hg s hs)
+-  have hI : Ioo 0 T ∈ 𝓝[>] (0:ℝ) := Ioo_mem_nhdsGT H.time
+   have hW : HasDerivWithinAt W (M.spread (v 0)/2) (Ici 0) 0 := by
+-    refine hasDerivWithinAt_Ici_of_tendsto_deriv
+-      (fun s hs => (hd s hs).differentiableAt.differentiableWithinAt)
+-      ((A.rate 0 (left_mem_Ico.mpr H.time)).mono Ioo_subset_Ico_self) hI ?_
+     have hc : Continuous (fun z : Bodies E => M.spread z / 2) := by
+       unfold Masses.spread Masses.relative
+       fun_prop
+-    apply ((hc.tendsto _).comp H.velocities).congr'
+-    filter_upwards [hI] with s hs
+-    exact (hd s hs).deriv.symm
++    have hw₀ := (A.rate 0 (left_mem_Ico.mpr H.time)).tendsto.mono_left
++      (nhdsWithin_le_of_mem (mem_of_superset (Ioo_mem_nhdsGT H.time) Ioo_subset_Ico_self))
++    exact right_derivative_of_limit H.time hw₀ ((hc.tendsto _).comp H.velocities) hd
+   let e := M.energyOf (q 0) (v 0)
+   let r := fun s => 2*(W s + e*s)
+   have hs0 : slope M q 0 = r 0 := by
+--- a/ThreeBody/SpaceFlyoutTorques.lean
++++ b/ThreeBody/SpaceFlyoutTorques.lean
+@@ -22,17 +22,8 @@
+ /-- Local extension using one-sided derivatives at a removable point. -/
+ lemma patch_rate {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+     {h g : ℝ → X} (hh : ContinuousAt h t) (hg : ContinuousAt g t)
+-    (hd : ∀ᶠ u in 𝓝[≠] t, HasDerivAt h (g u) u) : HasDerivAt h (g t) t := by
+-  let I := {u | HasDerivAt h (g u) u}
+-  have hi : DifferentiableOn ℝ h I :=
+-    fun _ hu => HasDerivAt.differentiableAt hu |>.differentiableWithinAt
+-  have he : Tendsto (deriv h) (𝓝[≠] t) (𝓝 (g t)) :=
+-    (hg.tendsto.mono_left nhdsWithin_le_nhds).congr' (hd.mono fun _ hu => hu.deriv.symm)
+-  have ha := hasDerivWithinAt_Ici_of_tendsto_deriv hi hh.continuousWithinAt
+-    ((nhdsGT_le_nhdsNE t) hd) (he.mono_left (nhdsGT_le_nhdsNE t))
+-  have hb := hasDerivWithinAt_Iic_of_tendsto_deriv hi hh.continuousWithinAt
+-    ((nhdsLT_le_nhdsNE t) hd) (he.mono_left (nhdsLT_le_nhdsNE t))
+-  simpa using hb.union ha
++    (hd : ∀ᶠ u in 𝓝[≠] t, HasDerivAt h (g u) u) : HasDerivAt h (g t) t :=
++  through_point hh hg.continuousWithinAt.tendsto hd
+ 
+ lemma field_continuous (h : Physical M e f t) (hs : 0 < separation (f t)) :
+     ContinuousAt (fun u => Bounds.field M (f u)) t := by
+--- a/ThreeBody/SpatialSpectator.lean
++++ b/ThreeBody/SpatialSpectator.lean
+@@ -14,17 +14,8 @@
+ variable {M : Masses} {z w : ℝ → Phase} {p q : Phase} {T S t s r a b c d e k u : ℝ}
+ 
+ lemma removable {f g : ℝ → E} (hf : ContinuousAt f t) (hg : ContinuousAt g t)
+-    (hd : ∀ᶠ s in 𝓝[≠] t, HasDerivAt f (g s) s) : HasDerivAt f (g t) t := by
+-  let D := {s | HasDerivAt f (g s) s}
+-  have hh : DifferentiableOn ℝ f D := fun _ h =>
+-    (show HasDerivAt f _ _ from h).differentiableAt.differentiableWithinAt
+-  have hl : Tendsto (fun s => deriv f s) (𝓝[≠] t) (𝓝 (g t)) :=
+-    hg.continuousWithinAt.tendsto.congr' (hd.mono fun _ hs => hs.deriv.symm)
+-  have hr := hasDerivWithinAt_Ici_of_tendsto_deriv hh hf.continuousWithinAt
+-    (hd.filter_mono (nhdsGT_le_nhdsNE t)) (hl.mono_left (nhdsGT_le_nhdsNE t))
+-  have hℓ := hasDerivWithinAt_Iic_of_tendsto_deriv hh hf.continuousWithinAt
+-    (hd.filter_mono (nhdsLT_le_nhdsNE t)) (hl.mono_left (nhdsLT_le_nhdsNE t))
+-  exact (hℓ.union hr).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
++    (hd : ∀ᶠ s in 𝓝[≠] t, HasDerivAt f (g s) s) : HasDerivAt f (g t) t :=
++  through_point hf hg.continuousWithinAt.tendsto hd
+ 
+ lemma gap_norms (H : Valid M e p) :
+     ‖(pos M p).2.1-(pos M p).1‖ = r₁ p ∧ ‖(pos M p).2.2-(pos M p).2.1‖ = r₂ p ∧
+--- a/ThreeBody/TotalApproach.lean
++++ b/ThreeBody/TotalApproach.lean
+@@ -64,18 +64,11 @@
+ velocity is the actual right derivative of the physical positions. -/
+ theorem starting_velocity : HasDerivWithinAt q (v 0) (Ici 0) 0 := by
+   obtain ⟨s,hs,hg⟩ := H.pieces 0 (left_mem_Ico.mpr H.time)
+-  have hi : Ioo 0 (min s T) ∈ 𝓝[>] (0:ℝ) := Ioo_mem_nhdsGT (lt_min hs H.time)
+-  have sub : Ioo 0 (min s T) ⊆ Icc 0 T :=
+-    fun _ ht => ⟨ht.1.le,(ht.2.trans_le (min_le_right _ _)).le⟩
+-  have hd (u : ℝ) (hu : u ∈ Ioo 0 (min s T)) : HasDerivAt q (v u) u :=
+-    H.speed u ⟨hu.1,hu.2.trans_le (min_le_right _ _)⟩
+-      (hg u ⟨hu.1,hu.2.trans_le (min_le_left _ _)⟩)
+-  refine hasDerivWithinAt_Ici_of_tendsto_deriv
+-    (fun u hu => (hd u hu).differentiableAt.differentiableWithinAt)
+-    ((H.positions 0 (left_mem_Icc.mpr H.time.le)).mono sub) hi ?_
+-  apply H.velocities.congr'
+-  filter_upwards [hi] with u hu
+-  exact (hd u hu).deriv.symm
++  refine right_derivative_of_limit (lt_min hs H.time)
++    (start_tendsto H.time H.positions) H.velocities ?_
++  intro u hu
++  exact H.speed u ⟨hu.1,hu.2.trans_le (min_le_right _ _)⟩
++    (hg u ⟨hu.1,hu.2.trans_le (min_le_left _ _)⟩)
+ 
+ theorem equations (h : M.Represents F) (ht : t ∈ Ioo 0 T) (hg : ordinary (q t)) :
+     Dynamics F.frame 0 1 (massColumns F q v) t := by
+--- a/docs/AuditAxis.md
++++ b/docs/AuditAxis.md
+@@ -12,9 +12,9 @@
+ * [`Space.Tidal.BoundedPair.turn_zero`](../ThreeBody/SpaceFlyoutTurn.lean#L71)
+ * [`Space.Tidal.BoundedPair.turn_cont`](../ThreeBody/SpaceFlyoutTurn.lean#L77)
+ * [`Space.Tidal.BoundedPair.patch_rate`](../ThreeBody/SpaceFlyoutTorques.lean#L23)
+-* [`Space.Tidal.BoundedPair.field_continuous`](../ThreeBody/SpaceFlyoutTorques.lean#L37)
+-* [`Space.Tidal.BoundedPair.turn_rate`](../ThreeBody/SpaceFlyoutTorques.lean#L46)
+-* [`Space.Tidal.BoundedPair.torque_bound`](../ThreeBody/SpaceFlyoutTorques.lean#L68)
++* [`Space.Tidal.BoundedPair.field_continuous`](../ThreeBody/SpaceFlyoutTorques.lean#L28)
++* [`Space.Tidal.BoundedPair.turn_rate`](../ThreeBody/SpaceFlyoutTorques.lean#L37)
++* [`Space.Tidal.BoundedPair.torque_bound`](../ThreeBody/SpaceFlyoutTorques.lean#L59)
+ * [`Space.Tidal.BoundedPair.power_tail`](../ThreeBody/SpaceFlyoutIntegral.lean#L24)
+ * [`Space.Tidal.BoundedPair.Tail.positive`](../ThreeBody/SpaceFlyoutIntegral.lean#L59)
+ * [`Space.Tidal.BoundedPair.Tail.clear`](../ThreeBody/SpaceFlyoutIntegral.lean#L64)
+--- a/docs/AuditClassical.md
++++ b/docs/AuditClassical.md
+@@ -26,13 +26,14 @@
+ * [`Masses.centered_formula`](../ThreeBody/PhysicalData.lean#L67)
+ * [`Masses.inward_eq`](../ThreeBody/PhysicalData.lean#L79)
+ * [`Masses.energy_eq`](../ThreeBody/PhysicalData.lean#L90)
+-* [`Fall.starting_velocity`](../ThreeBody/LaunchReadings.lean#L22)
+-* [`Fall.starting_dilation`](../ThreeBody/LaunchReadings.lean#L31)
++* [`right_derivative_of_limit`](../ThreeBody/LaunchReadings.lean#L20)
++* [`Fall.starting_velocity`](../ThreeBody/LaunchReadings.lean#L34)
++* [`Fall.starting_dilation`](../ThreeBody/LaunchReadings.lean#L37)
+ 
+ **Physical launches at specified time, energy and dilation**
+ 
+-* [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L52)
+-* [`Collapse.time_unique`](../ThreeBody/LaunchReadings.lean#L60)
++* [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L51)
++* [`Collapse.time_unique`](../ThreeBody/LaunchReadings.lean#L59)
+ * [`physical_time`](../ThreeBody/PhysicalLaunch.lean#L22)
+ * [`physical_energy`](../ThreeBody/PhysicalLaunch.lean#L51)
+ * [`physical_dilation`](../ThreeBody/PhysicalLaunch.lean#L58)
+@@ -196,9 +197,9 @@
+ 
+ **The five properties in general, planar and spatial form**
+ 
+-* [`Shapes.conjecture50`](../ThreeBody/Conjecture50.lean#L79)
+-* [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L93)
+-* [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L96)
++* [`Shapes.conjecture50`](../ThreeBody/Conjecture50.lean#L63)
++* [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L77)
++* [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L80)
+ 
+ **Joint continuity and the homeomorphism of the disk**
+ 
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -497,10 +497,11 @@
+ 
+ ## Auxiliary results in J
+ 
+-* [`primitive_end`](../ThreeBody/Join.lean#L17)
+-* [`fill_derivative`](../ThreeBody/Join.lean#L33)
+-* [`regular_smooth`](../ThreeBody/Join.lean#L63)
+-* [`Motion.terminal_state`](../ThreeBody/Join.lean#L74)
++* [`primitive_end`](../ThreeBody/Join.lean#L45)
++* [`through_point`](../ThreeBody/Join.lean#L17)
++* [`fill_derivative`](../ThreeBody/Join.lean#L32)
++* [`regular_smooth`](../ThreeBody/Join.lean#L65)
++* [`Motion.terminal_state`](../ThreeBody/Join.lean#L76)
+ 
+ ## Auxiliary results in K
+ 
+@@ -931,8 +932,8 @@
+ * [`Window.positive`](../ThreeBody/TimeWindow.lean#L21)
+ * [`Sundman.regular_columns`](../ThreeBody/TotalApproach.lean#L44)
+ * [`Sundman.ordinary_near`](../ThreeBody/TotalApproach.lean#L51)
+-* [`Sundman.Total.equations`](../ThreeBody/TotalApproach.lean#L80)
+-* [`Sundman.Total.same_near`](../ThreeBody/TotalApproach.lean#L91)
++* [`Sundman.Total.equations`](../ThreeBody/TotalApproach.lean#L73)
++* [`Sundman.Total.same_near`](../ThreeBody/TotalApproach.lean#L84)
+ * [`Dynamics.inertia`](../ThreeBody/TrackBounds.lean#L20)
+ * [`Dynamics.radial`](../ThreeBody/TrackBounds.lean#L28)
+ * [`Dynamics.rate_positive`](../ThreeBody/TrackBounds.lean#L33)
+--- a/docs/AuditEvidence.md
++++ b/docs/AuditEvidence.md
+@@ -79,7 +79,7 @@
+ 
+ * [`Trace.first`](../ThreeBody/MomentTrace.lean#L25)
+ * [`Trace.second`](../ThreeBody/MomentTrace.lean#L31)
+-* [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L74)
++* [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L70)
+ * [`Trace.slope_iff`](../ThreeBody/TraceLaunch.lean#L26)
+ * [`Trace.curvature_iff`](../ThreeBody/TraceLaunch.lean#L37)
+ * [`Trace.by_slope`](../ThreeBody/TraceLaunch.lean#L51)
+--- a/docs/AuditHistory.md
++++ b/docs/AuditHistory.md
+@@ -138,8 +138,8 @@
+ 
+ * [`Release.tangentStart_eq`](../ThreeBody/BrakeStart.lean#L23)
+ * [`Release.start_deriv`](../ThreeBody/BrakeStart.lean#L26)
+-* [`Release.tangent_deriv`](../ThreeBody/BrakeStart.lean#L51)
+-* [`Release.from_right`](../ThreeBody/BrakeStart.lean#L64)
++* [`Release.tangent_deriv`](../ThreeBody/BrakeStart.lean#L43)
++* [`Release.from_right`](../ThreeBody/BrakeStart.lean#L56)
+ * [`Release.distances_zero`](../ThreeBody/BrakeTriple.lean#L20)
+ * [`Release.coincident_line`](../ThreeBody/BrakeTriple.lean#L26)
+ * [`Release.Contact.triple`](../ThreeBody/BrakeTriple.lean#L31)
+--- a/docs/AuditLaunches.md
++++ b/docs/AuditLaunches.md
+@@ -15,8 +15,8 @@
+ **Initial derivative, conserved quantities, necessary conditions and classes of motion**
+ 
+ * [`Sundman.Total.starting_velocity`](../ThreeBody/TotalApproach.lean#L65)
+-* [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98)
+-* [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114)
++* [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L91)
++* [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L107)
+ * [`Sundman.Total.zero_angular`](../ThreeBody/Sundman.lean#L61)
+ * [`Sundman.Total.deadline`](../ThreeBody/Sundman.lean#L72)
+ * [`Sundman.Total.inward_start`](../ThreeBody/Sundman.lean#L80)
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -151,9 +151,9 @@
+ * [`Space.Run.direction₃`](../ThreeBody/SpatialBinary.lean#L62)
+ * [`Space.Run.spectator₃`](../ThreeBody/SpatialBinary.lean#L69)
+ * [`Space.removable`](../ThreeBody/SpatialSpectator.lean#L16)
+-* [`Space.gap_norms`](../ThreeBody/SpatialSpectator.lean#L29)
+-* [`Space.Run.orbit_cont`](../ThreeBody/SpatialSpectator.lean#L43)
+-* [`Space.Run.spectator`](../ThreeBody/SpatialSpectator.lean#L46)
++* [`Space.gap_norms`](../ThreeBody/SpatialSpectator.lean#L20)
++* [`Space.Run.orbit_cont`](../ThreeBody/SpatialSpectator.lean#L34)
++* [`Space.Run.spectator`](../ThreeBody/SpatialSpectator.lean#L37)
+ * [`Space.Run.inverse_punctured`](../ThreeBody/SpatialImpact.lean#L18)
+ * [`Space.Run.read_limit`](../ThreeBody/SpatialImpact.lean#L28)
+ * [`Space.Run.point`](../ThreeBody/SpatialImpact.lean#L36)
+--- a/docs/BrakeMap.md
++++ b/docs/BrakeMap.md
+@@ -21,7 +21,7 @@
+ 
+ Fix the masses and the gravitational constant. Write the positive gravitational potential as $`U(q)=G\sum_{i<j}m_i m_j/r_{ij}`$, with pair distances $`r_{ij}`$. The energy of a release is $`-h=-U(q(0))`$. Record distances in the order $`(r_{12},r_{23},r_{13})`$.
+ 
+-1. Every noncollinear release reaches a [first lineup in finite time](../ThreeBody/FirstContact.lean#L26). Positions extend continuously to that instant. The differential equations hold up to it. No terminal velocity is assumed. [One-sided initial data suffice](../ThreeBody/BrakeStart.lean#L64).
++1. Every noncollinear release reaches a [first lineup in finite time](../ThreeBody/FirstContact.lean#L26). Positions extend continuously to that instant. The differential equations hold up to it. No terminal velocity is assumed. [One-sided initial data suffice](../ThreeBody/BrakeStart.lean#L56).
+ 2. The [time and motion are unique](../ThreeBody/FirstContact.lean#L56). Choosing another placement of the initial triangle leaves both the time and the three terminal distances unchanged. [Placement proof](../ThreeBody/ReleaseCongruence.lean#L62)
+ 3. At fixed energy, the map from the initial lengths to the first lineup is [one-to-one](../ThreeBody/BrakeMap.lean#L88). Its [specification](../ThreeBody/BrakeMap.lean#L77) requires a Newtonian trajectory with those measurements. The definition uses mathematical choice. It provides no numerical reconstruction algorithm.
+ 4. The moment of inertia about the center of mass [decreases strictly](../ThreeBody/BrakeContact.lean#L69). Its [left derivative at the end](../ThreeBody/BrakeSize.lean#L25) is finite and strictly negative even at a two-body collision. At a triple collision that derivative is zero. This is a statement about the size of the whole system. Individual velocities may diverge.
+--- a/docs/DirectCollapse.md
++++ b/docs/DirectCollapse.md
+@@ -15,7 +15,7 @@
+ | Time remaining, any positive value | [Exactly one set of velocities](../ThreeBody/PhysicalLaunch.lean#L22) |
+ | Energy, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/PhysicalLaunch.lean#L51) |
+ | Inward dilation, if zero or positive | [Exactly one time and one set of velocities](../ThreeBody/PhysicalLaunch.lean#L58) |
+-| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/LaunchReadings.lean#L52) |
++| Energy and inward dilation together, with any signs | [At most one time and one set of velocities](../ThreeBody/LaunchReadings.lean#L51) |
+ | Energy below the minimum for this triangle | [No direct launch](../ThreeBody/DirectRange.lean#L59) |
+ | Energy at the minimum | [At least one direct launch](../ThreeBody/EnergyFloor.lean#L38) |
+ | Energy strictly between the minimum and zero | [At least two launches with different times](../ThreeBody/DirectRange.lean#L50) |
+@@ -47,9 +47,9 @@
+ \dot v_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{\lVert q_j-q_i\rVert^3}.
+ ```
+ 
+-Positions are continuous through both ends. Velocities tend to the specified starting values from the right. [`Fall.starting_velocity`](../ThreeBody/LaunchReadings.lean#L22) proves that these are the actual right derivatives. The definition leaves velocities at the singular end unconstrained.
++Positions are continuous through both ends. Velocities tend to the specified starting values from the right. [`Fall.starting_velocity`](../ThreeBody/LaunchReadings.lean#L34) proves that these are the actual right derivatives. The definition leaves velocities at the singular end unconstrained.
+ 
+-The [mass-weighted squared size](../ThreeBody/PhysicalData.lean#L67) $`I`$ is the sum of $`m_i\lVert q_i-q_{\rm cm}\rVert^2`$. The energy uses the same centered expression on velocities, divided by two, minus the positive gravitational potential. [`Fall.starting_dilation`](../ThreeBody/LaunchReadings.lean#L31) proves that the [pairwise formula for inward dilation](../ThreeBody/PhysicalData.lean#L49) is exactly $`-I'(0+)/2`$.
++The [mass-weighted squared size](../ThreeBody/PhysicalData.lean#L67) $`I`$ is the sum of $`m_i\lVert q_i-q_{\rm cm}\rVert^2`$. The energy uses the same centered expression on velocities, divided by two, minus the positive gravitational potential. [`Fall.starting_dilation`](../ThreeBody/LaunchReadings.lean#L37) proves that the [pairwise formula for inward dilation](../ThreeBody/PhysicalData.lean#L49) is exactly $`-I'(0+)/2`$.
+ 
+ To remove translation, take the gaps $`q_2-q_1`$ and $`q_3-q_2`$ and make a fixed linear change to two columns with the standard kinetic metric. [`Masses.project_accel`](../ThreeBody/PhysicalForces.lean#L72) proves that the original three accelerations become the two-column force. [`Gaps.xy_rank`](../ThreeBody/ForceFrame.lean#L81) preserves the noncollinearity test. [`Fall.flight`](../ThreeBody/Incoming.lean#L76) reverses a physical fall into a solution of the reduced equations. Conversely [`Flight.lift`](../ThreeBody/RestoreFall.lean#L46) restores the center of mass in uniform motion and checks all three equations, the starting velocities and the common endpoint. [`physical_iff`](../ThreeBody/RestoreFall.lean#L77) combines the two implications.
+ 
+--- a/docs/Measurements.md
++++ b/docs/Measurements.md
+@@ -64,7 +64,7 @@
+ | $`I''(0)`$ is below $`4E_*+2U_0`$ | [No direct launch](../ThreeBody/CurvatureRange.lean#L20) |
+ | $`I''(0)=4E_*+2U_0`$ | [At least one launch](../ThreeBody/CurvatureRange.lean#L20) |
+ | $`4E_*+2U_0<I''(0)<2U_0`$ | [At least two launches with different velocities and times](../ThreeBody/CurvatureRange.lean#L27) |
+-| Both readings are given, with no sign restrictions | [At most one launch and time](../ThreeBody/MomentTrace.lean#L74) |
++| Both readings are given, with no sign restrictions | [At most one launch and time](../ThreeBody/MomentTrace.lean#L70) |
+ 
+ Here $`U_0`$ is the magnitude of the initial gravitational potential energy and $`E_*`$ is the [lowest energy for direct collapse](DirectCollapse.md#why-there-is-a-lowest-energy). Both depend on the masses, gravity and starting triangle. The lower threshold [changes continuously](../ThreeBody/CurvatureRange.lean#L17) as the triangle changes.
+ 
+--- a/docs/NegativeEnergy.md
++++ b/docs/NegativeEnergy.md
+@@ -36,7 +36,7 @@
+ * Any [zero or positive energy](../ThreeBody/PhysicalLaunch.lean#L51) gives exactly one direct launch and time.
+ * The energy curve has a [negative minimum](../ThreeBody/EnergyFloor.lean#L38). It occurs at a finite, positive travel time. [No direct launch has lower energy](../ThreeBody/DirectRange.lean#L59).
+ * At every energy strictly between that minimum and zero, there are [at least two launches](../ThreeBody/DirectRange.lean#L50). If a trip with the lowest energy takes one hour, for example, one of the two trips takes less than an hour and the other takes longer.
+-* At any energy, [giving the exact rate of change of squared size as well](../ThreeBody/LaunchReadings.lean#L52) leaves at most one direct launch.
++* At any energy, [giving the exact rate of change of squared size as well](../ThreeBody/LaunchReadings.lean#L51) leaves at most one direct launch.
+ 
+ The [minimum changes continuously](../ThreeBody/EnergyFloor.lean#L69) as the starting triangle changes. A small change in the minimum could still change the number of possible launches at a fixed energy. Counting all the launches near the minimum remains harder. There is a range where the starting data alone give the exact answer.
+ 
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -207,12 +207,12 @@
+ | Vary the triangle and time | Continuous dependence of launch velocities | [`physical_graph`](../ThreeBody/PhysicalLaunch.lean#L89) |
+ | [Energy](../ThreeBody/PhysicalData.lean#L55) at least zero | Exactly one launch and time | [`physical_energy`](../ThreeBody/PhysicalLaunch.lean#L51) |
+ | [Inward dilation](../ThreeBody/PhysicalData.lean#L49) at least zero | Exactly one launch and time | [`physical_dilation`](../ThreeBody/PhysicalLaunch.lean#L58) |
+-| Both numbers, any signs | At most one launch and time | [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L52) |
++| Both numbers, any signs | At most one launch and time | [`Collapse.measure_unique`](../ThreeBody/LaunchReadings.lean#L51) |
+ | A proposed energy, of either sign | A direct launch exists exactly when the energy is at least the minimum for this triangle | [`Placement.range_iff`](../ThreeBody/DirectRange.lean#L59) |
+ | Energy strictly between the minimum and zero | At least two launches with different times for every starting triangle | [`Placement.two_launches`](../ThreeBody/DirectRange.lean#L50) |
+ | Vary the starting triangle | The minimum energy varies continuously | [`Placement.leastEnergy_cont`](../ThreeBody/EnergyFloor.lean#L69) |
+ 
+-The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) converts this problem to [a two-column path](../ThreeBody/Flight.lean#L21) in reverse time with [a prescribed endpoint velocity](../ThreeBody/FlightExists.lean#L91). The proof checks the equations in both directions. At time zero [the physical velocity](../ThreeBody/LaunchReadings.lean#L22) and [the rate of change of size](../ThreeBody/LaunchReadings.lean#L31) agree with the right derivatives.
++The [equivalence theorem](../ThreeBody/RestoreFall.lean#L77) converts this problem to [a two-column path](../ThreeBody/Flight.lean#L21) in reverse time with [a prescribed endpoint velocity](../ThreeBody/FlightExists.lean#L91). The proof checks the equations in both directions. At time zero [the physical velocity](../ThreeBody/LaunchReadings.lean#L34) and [the rate of change of size](../ThreeBody/LaunchReadings.lean#L37) agree with the right derivatives.
+ 
+ The [argument](DirectCollapse.md) uses classical existence. It supplies no general algorithm for computing the velocity or recognizing a candidate from rounded coordinates. For a range of negative energies the [exact count](#11-exactly-two-direct-launches) follows from a test on the initial data.
+ 
+@@ -224,7 +224,7 @@
+ | --- | --- |
+ | Is the given initial velocity the derivative of the actual path? | [`Sundman.Total.starting_velocity`](../ThreeBody/TotalApproach.lean#L65) |
+ | Do ordinary solutions and direct falls qualify? | [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46), [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87) |
+-| What is conserved? | [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98), [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114) |
++| What is conserved? | [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L91), [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L107) |
+ | What rules out total collision without a simulation? | [`Sundman.exclude_spin`](../ThreeBody/Sundman.lean#L94), [`Sundman.exclude_outward`](../ThreeBody/Sundman.lean#L99), [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94) |
+ | What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
+ | Is there a necessary and sufficient test at nonnegative energy for an equilateral triangle? | [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84), [`Sundman.equilateral_energy`](../ThreeBody/Equilateral.lean#L94) |
+@@ -246,7 +246,7 @@
+ | Do all five statements hold in the plane and in space? | [`Uniform.planar`](../ThreeBody/PhysicalAlignment.lean#L44), [`Uniform.spatial`](../ThreeBody/PhysicalAlignment.lean#L47) |
+ | Is the correspondence continuous with continuous inverse on the whole closed disk? | [`Uniform.planar_disk`](../ThreeBody/PhysicalAlignment.lean#L66), [`Uniform.spatial_disk`](../ThreeBody/PhysicalAlignment.lean#L70) |
+ 
+-[`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73) proves equality of the physical and reduced families of histories. Read [the normalized formulation](../ThreeBody/Conjecture50.lean#L66), [its definition of history](../ThreeBody/History.lean#L23) and [the normalized planar disk result](../ThreeBody/DiskHomeo.lean#L163) for the underlying argument. The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
++[`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73) proves equality of the physical and reduced families of histories. Read [the normalized formulation](../ThreeBody/Conjecture50.lean#L50), [its definition of history](../ThreeBody/History.lean#L23) and [the normalized planar disk result](../ThreeBody/DiskHomeo.lean#L163) for the underlying argument. The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
+ 
+ ## 4. Euler’s straight path
+ 
+@@ -298,7 +298,7 @@
+ | What is checked? | Lean |
+ | --- | --- |
+ | What is measured at the initial instant? | [`Trace.inertia`](../ThreeBody/MomentTrace.lean#L19), [`Trace.slope`](../ThreeBody/MomentTrace.lean#L20), [`Trace.curvature`](../ThreeBody/MomentTrace.lean#L22), [`Trace.first`](../ThreeBody/MomentTrace.lean#L25), [`Trace.second`](../ThreeBody/MomentTrace.lean#L31) |
+-| Can one or both derivatives identify a direct launch? | [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L74), [`Trace.by_slope`](../ThreeBody/TraceLaunch.lean#L51), [`Trace.by_curvature`](../ThreeBody/TraceLaunch.lean#L56), [`Trace.below_threshold`](../ThreeBody/TraceLaunch.lean#L64) |
++| Can one or both derivatives identify a direct launch? | [`Trace.direct_unique`](../ThreeBody/MomentTrace.lean#L70), [`Trace.by_slope`](../ThreeBody/TraceLaunch.lean#L51), [`Trace.by_curvature`](../ThreeBody/TraceLaunch.lean#L56), [`Trace.below_threshold`](../ThreeBody/TraceLaunch.lean#L64) |
+ | How does the 22-input table give 91 inverse tests? | [Summaries and projection](../ThreeBody/ReadingProjection.lean#L16), [all pairs of omissions](../ThreeBody/ReadingCatalogue.lean#L26), [recovery for the stored model](../ThreeBody/ReadingForward.lean#L47) |
+ | What extra estimates would transfer the result to physical motion? | [Derivative bounds](../ThreeBody/ReadingTransfer.lean#L15), [transfer](../ThreeBody/ReadingTransfer.lean#L52), [one bad reading](../ThreeBody/ReadingCatalogue.lean#L75) |
+ | Which estimates would make twelve measurements sufficient? | [`Recovery.Certificate`](../ThreeBody/ReadingInverse.lean#L30), [`Recovery.Certificate.inverse`](../ThreeBody/ReadingInverse.lean#L49), [`Recovery.AllSelections`](../ThreeBody/ReadingErrors.lean#L14) |
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21995 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/StartingData.md
++++ b/docs/StartingData.md
+@@ -40,7 +40,7 @@
+ 
+ * [`Sundman.Total`](../ThreeBody/TotalApproach.lean#L30) starts with three distinct positions. The initial velocity is the right-hand limit of the velocities and [the right derivative of position](../ThreeBody/TotalApproach.lean#L65). Whenever all three positions are distinct before the final time, the interior equations are [Newton's equations](../ThreeBody/PhysicalForces.lean#L53).
+ * The positions are continuous through the final time $`T>0`$. Their centered moment of inertia stays positive before $`T`$. At $`T`$ all three positions coincide. No finite velocity is required there.
+-* Earlier alignments are allowed. After each time before $`T`$ there must be an open interval immediately to its right with no collisions. Earlier two-body collisions require [continuous extensions](../ThreeBody/TotalApproach.lean#L22) of energy, radial momentum and every angular momentum component. Lean derives [conservation of energy](../ThreeBody/TotalApproach.lean#L98) and [conservation of angular momentum](../ThreeBody/TotalApproach.lean#L114) from these assumptions. It does not prove that any particular numerical continuation meets them.
++* Earlier alignments are allowed. After each time before $`T`$ there must be an open interval immediately to its right with no collisions. Earlier two-body collisions require [continuous extensions](../ThreeBody/TotalApproach.lean#L22) of energy, radial momentum and every angular momentum component. Lean derives [conservation of energy](../ThreeBody/TotalApproach.lean#L91) and [conservation of angular momentum](../ThreeBody/TotalApproach.lean#L107) from these assumptions. It does not prove that any particular numerical continuation meets them.
+ * [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46) includes ordinary collision-free motion up to the terminal collision. [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87) includes every direct fall. [`Sundman.EventuallyCollides`](../ThreeBody/Sundman.lean#L91) asks whether at least one admissible motion starts at the given state and reaches total collision in finite forward time.
+ 
+ ## Tests on the initial state

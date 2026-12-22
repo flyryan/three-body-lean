@@ -1,0 +1,251 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -11336,6 +11336,7 @@
+ #print axioms Space.Enclosures.Tune.physical
+ #print axioms Space.Tidal.Shooting.Tilt.Kick.fast_pace
+ #print axioms Space.Tidal.Shooting.Tilt.Kick.central
++#print axioms Space.Tidal.Shooting.Slow.Trial.cubic_control
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.out_rate
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.out_lower
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.out_bound
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21994 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21994 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+--- a/ThreeBody/SpaceFlyoutKickIntegrate.lean
++++ b/ThreeBody/SpaceFlyoutKickIntegrate.lean
+@@ -41,25 +41,20 @@
+ lemma central : gm mass = 2 := by norm_num [gm,mass]
+ 
+ end Kick
++end Tilt
+ 
+-open Kick
+-namespace Chosen
+-variable (g : Chosen p k D f)
+-include g
++namespace Slow.Trial
++open Tilt (mass)
++open Tilt.Kick (fast_pace)
+ 
+-lemma out_rate (ht : 0 ≤ t) :
+-    HasDerivAt (rho mass f) (radialSpeed mass f t) t :=
+-  BoundedPair.outer_rate (g.physical ht) (g.tail.apart ht) (g.far ht)
+-
+-lemma out_lower (ht : 0 ≤ t) : 99/100*p ≤ radialSpeed mass f t :=
+-  (fast_pace g.fast).trans (g.tail.speed t ht).le
+-
+-lemma out_bound (ht : 0 ≤ t) : 500 ≤ rho mass f t :=
+-  le_trans (le_add_of_nonneg_right (by have := g.fast;positivity)) (g.growth ht)
+-
+-lemma cubic {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {m : ℝ → X}
++/-- Integrate the inverse-cube bound once, for every launch in the window.
++The first estimate retains the initial clearance. The second uses its uniform
++lower bound of 498. Both allow contacts inside the pair. -/
++lemma cubic_control {p : ℝ} (g : Trial p k D f) {X : Type}
++    [NormedAddCommGroup X] [InnerProductSpace ℝ X] {m : ℝ → X}
+     (ha : 0 < a) (H : ∀ t ≥ 0, ∃ w, HasDerivAt m w t ∧ ‖w‖ ≤ a / clearance mass 2 f t ^ 3)
+     (hs : 0 ≤ s) (ht : s ≤ t) :
++    ‖m t - m s‖ ≤ a/((99/50*p)*clearance mass 2 f s^2) ∧
+     ‖m t - m s‖ ≤ a/(491000*p) := by
+   have hp := zero_lt_one.trans_le g.fast
+   let b := 99/50*p
+@@ -81,13 +76,42 @@
+     refine he.trans ?_
+     field_simp
+     unfold b
+-    linarith only [g.out_lower hx]
+-  apply h.trans ((sub_le_self _ (show 0 ≤ W t by
+-    have := g.tail.positive (hs.trans ht);unfold W;positivity)).trans _)
++    linarith only [(fast_pace g.fast).trans (g.tail.speed u hx).le]
++  have hpast : ‖m t - m s‖ ≤ W s := h.trans (sub_le_self _ (by
++    have := g.tail.positive (hs.trans ht)
++    unfold W
++    positivity))
++  refine ⟨hpast, hpast.trans ?_⟩
+   apply div_le_div_of_nonneg_left ha.le (by positivity)
+   have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 498) (g.clear hs) 2
+   unfold b
+   linarith only [mul_le_mul_of_nonneg_left hh hp.le,hp]
++
++end Slow.Trial
++
++namespace Tilt
++variable {p q : ℝ} {speed : ℝ → ℝ}
++
++open Kick
++namespace Chosen
++variable (g : Chosen p k D f)
++include g
++
++lemma out_rate (ht : 0 ≤ t) :
++    HasDerivAt (rho mass f) (radialSpeed mass f t) t :=
++  BoundedPair.outer_rate (g.physical ht) (g.tail.apart ht) (g.far ht)
++
++lemma out_lower (ht : 0 ≤ t) : 99/100*p ≤ radialSpeed mass f t :=
++  (fast_pace g.fast).trans (g.tail.speed t ht).le
++
++lemma out_bound (ht : 0 ≤ t) : 500 ≤ rho mass f t :=
++  le_trans (le_add_of_nonneg_right (by have := g.fast;positivity)) (g.growth ht)
++
++lemma cubic {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {m : ℝ → X}
++    (ha : 0 < a) (H : ∀ t ≥ 0, ∃ w, HasDerivAt m w t ∧ ‖w‖ ≤ a / clearance mass 2 f t ^ 3)
++    (hs : 0 ≤ s) (ht : s ≤ t) :
++    ‖m t - m s‖ ≤ a/(491000*p) :=
++  ((Slow.of_chosen g).cubic_control ha H hs ht).2
+ 
+ lemma integrated {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {m : ℝ → X} {v : X}
+     (ha : 0 < a) (H : ∀ t ≥ 0, ∃ w, HasDerivAt m w t ∧ ‖w‖ ≤ a / clearance mass 2 f t ^ 3)
+--- a/ThreeBody/SpaceFlyoutShiftArc.lean
++++ b/ThreeBody/SpaceFlyoutShiftArc.lean
+@@ -67,34 +67,8 @@
+ lemma cubic {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {m : ℝ → X}
+     (ha : 0 < a) (H : ∀ t ≥ 0, ∃ w, HasDerivAt m w t ∧ ‖w‖ ≤ a / clearance mass 2 f t ^ 3)
+     (hs : 0 ≤ s) (ht : s ≤ t) :
+-    ‖m t - m s‖ ≤ a/(491000*p) := by
+-  have hp := zero_lt_one.trans_le g.fast
+-  let b := 99/50*p
+-  let W := fun z => a/(b*clearance mass 2 f z^2)
+-  have hb : 0 < b := by unfold b;positivity
+-  have h : ‖m t - m s‖ ≤ W s - W t := by
+-    apply displacement ht
+-    intro u hu
+-    have hx := hs.trans hu.1
+-    have hy := g.tail.positive hx
+-    have Hc := g.tail.clear_rate g.run.flight hx
+-    obtain ⟨w,hw,he⟩ := H u hx
+-    refine ⟨w,-(2*a*radialSpeed mass f u/(b*clearance mass 2 f u^3)),hw,?_,?_⟩
+-    · convert! (hasDerivAt_const u a).div ((Hc.pow 2).const_mul b) (by dsimp; positivity) using 1
+-      dsimp
+-      field_simp
+-      ring
+-    rw [neg_neg]
+-    refine he.trans ?_
+-    field_simp
+-    unfold b
+-    linarith only [g.out_lower hx]
+-  apply h.trans ((sub_le_self _ (show 0 ≤ W t by
+-    have := g.tail.positive (hs.trans ht);unfold W;positivity)).trans _)
+-  apply div_le_div_of_nonneg_left ha.le (by positivity)
+-  have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 498) (g.clear hs) 2
+-  unfold b
+-  linarith only [mul_le_mul_of_nonneg_left hh hp.le,hp]
++    ‖m t - m s‖ ≤ a/(491000*p) :=
++  (g.toTrial.cubic_control ha H hs ht).2
+ 
+ end Arc
+ 
+--- a/ThreeBody/SpaceFlyoutShiftCost.lean
++++ b/ThreeBody/SpaceFlyoutShiftCost.lean
+@@ -33,30 +33,8 @@
+ lemma over {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {m : ℝ → X}
+     (ha : 0 < a) (H : ∀ t ≥ 0, ∃ w, HasDerivAt m w t ∧ ‖w‖ ≤ a / clearance mass 2 f t ^ 3)
+     (hs : 0 ≤ s) (ht : s ≤ t) :
+-    ‖m t - m s‖ ≤ a/((99/50*p)*clearance mass 2 f s^2) := by
+-  have hp := zero_lt_one.trans_le g.fast
+-  let b := 99/50*p
+-  let W := fun z => a/(b*clearance mass 2 f z^2)
+-  have hb : 0 < b := by unfold b;positivity
+-  have h : ‖m t - m s‖ ≤ W s - W t := by
+-    apply displacement ht
+-    intro u hu
+-    have hx := hs.trans hu.1
+-    have hy := g.tail.positive hx
+-    have Hc := g.tail.clear_rate g.run.flight hx
+-    obtain ⟨w,hw,he⟩ := H u hx
+-    refine ⟨w,-(2*a*radialSpeed mass f u/(b*clearance mass 2 f u^3)),hw,?_,?_⟩
+-    · convert! (hasDerivAt_const u a).div ((Hc.pow 2).const_mul b) (by dsimp; positivity) using 1
+-      dsimp
+-      field_simp
+-      ring
+-    rw [neg_neg]
+-    refine he.trans ?_
+-    field_simp
+-    unfold b
+-    linarith only [lower g hx]
+-  exact h.trans (sub_le_self _ (show 0 ≤ W t by
+-    have := g.tail.positive (hs.trans ht);unfold W;positivity))
++    ‖m t - m s‖ ≤ a/((99/50*p)*clearance mass 2 f s^2) :=
++  (g.cubic_control ha H hs ht).1
+ 
+ lemma perturb (ht : 0 ≤ t) :
+     ‖Bounds.field mass (f t)‖ ≤ (11/5)/clearance mass 2 f t^3 := by
+--- a/docs/AuditSpin.md
++++ b/docs/AuditSpin.md
+@@ -74,12 +74,12 @@
+ * [`Space.Tidal.Shooting.Shift.secant`](../ThreeBody/SpaceFlyoutShiftAll.lean#L48)
+ * [`Space.Tidal.Shooting.Shift.Cost.lower`](../ThreeBody/SpaceFlyoutShiftCost.lean#L30)
+ * [`Space.Tidal.Shooting.Shift.Cost.over`](../ThreeBody/SpaceFlyoutShiftCost.lean#L33)
+-* [`Space.Tidal.Shooting.Shift.Cost.perturb`](../ThreeBody/SpaceFlyoutShiftCost.lean#L61)
+-* [`Space.Tidal.Shooting.Shift.Cost.torque_size`](../ThreeBody/SpaceFlyoutShiftCost.lean#L69)
+-* [`Space.Tidal.Shooting.Shift.Cost.change`](../ThreeBody/SpaceFlyoutShiftCost.lean#L76)
+-* [`Space.Tidal.Shooting.Shift.Cost.launch`](../ThreeBody/SpaceFlyoutShiftCost.lean#L83)
+-* [`Space.Tidal.Shooting.Shift.Cost.finish`](../ThreeBody/SpaceFlyoutShiftCost.lean#L91)
+-* [`Space.Tidal.Shooting.Shift.Cost.contact`](../ThreeBody/SpaceFlyoutShiftCost.lean#L95)
++* [`Space.Tidal.Shooting.Shift.Cost.perturb`](../ThreeBody/SpaceFlyoutShiftCost.lean#L39)
++* [`Space.Tidal.Shooting.Shift.Cost.torque_size`](../ThreeBody/SpaceFlyoutShiftCost.lean#L47)
++* [`Space.Tidal.Shooting.Shift.Cost.change`](../ThreeBody/SpaceFlyoutShiftCost.lean#L54)
++* [`Space.Tidal.Shooting.Shift.Cost.launch`](../ThreeBody/SpaceFlyoutShiftCost.lean#L61)
++* [`Space.Tidal.Shooting.Shift.Cost.finish`](../ThreeBody/SpaceFlyoutShiftCost.lean#L69)
++* [`Space.Tidal.Shooting.Shift.Cost.contact`](../ThreeBody/SpaceFlyoutShiftCost.lean#L73)
+ 
+ ## Predicting and inverting the final angular momentum
+ 
+--- a/docs/AuditTuning.md
++++ b/docs/AuditTuning.md
+@@ -260,11 +260,12 @@
+ 
+ * [`Space.Tidal.Shooting.Tilt.Kick.fast_pace`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L36)
+ * [`Space.Tidal.Shooting.Tilt.Kick.central`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L41)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.out_rate`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L50)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.out_lower`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L54)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.out_bound`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L57)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.cubic`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L60)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.integrated`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L92)
++* [`Space.Tidal.Shooting.Slow.Trial.cubic_control`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L53)
++* [`Space.Tidal.Shooting.Tilt.Chosen.out_rate`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L100)
++* [`Space.Tidal.Shooting.Tilt.Chosen.out_lower`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L104)
++* [`Space.Tidal.Shooting.Tilt.Chosen.out_bound`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L107)
++* [`Space.Tidal.Shooting.Tilt.Chosen.cubic`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L110)
++* [`Space.Tidal.Shooting.Tilt.Chosen.integrated`](../ThreeBody/SpaceFlyoutKickIntegrate.lean#L116)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.middle`](../ThreeBody/SpaceFlyoutKickForce.lean#L36)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.product`](../ThreeBody/SpaceFlyoutKickForce.lean#L38)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.perturb`](../ThreeBody/SpaceFlyoutKickForce.lean#L43)
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21994 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/Spin.md
++++ b/docs/Spin.md
+@@ -47,7 +47,7 @@
+ 
+ ## How the proof works
+ 
+-1. [Bound the change in rotation](../ThreeBody/SpaceFlyoutShiftCost.lean#L83). At any time and in the limit, the change from $`k`$ is at most $`1/(200000p)`$. In particular any contact requires $`\vert k\vert\le1/(200000p)`$.
++1. [Bound the change in rotation](../ThreeBody/SpaceFlyoutShiftCost.lean#L61). At any time and in the limit, the change from $`k`$ is at most $`1/(200000p)`$. In particular any contact requires $`\vert k\vert\le1/(200000p)`$.
+ 2. Use [one polynomial](Wave.md#what-lean-proves) to estimate the change throughout the narrow input range. The proof first bounds the error along collision-free motion. The velocities with a collision and their limit form a countable set. [Continuity extends the inequality](../ThreeBody/SpaceFlyoutShiftDensity.lean#L33) to those velocities as well.
+ 3. To solve for the initial velocity, subtract the possible changes from the desired final rotation. [Repeat this step](../ThreeBody/SpaceFlyoutShiftEngine.lean#L35) with interval arithmetic. The true launch stays inside every enclosure.
+ 4. For a distance request, [bound the limiting energy](../ThreeBody/SpaceFlyoutShiftHeat.lean#L26) and [convert the gap to a magnitude of rotation](../ThreeBody/SpaceFlyoutShiftRadicals.lean#L35). Solve once for each sign. The proof allows a range of distances even when their square roots are irrational.

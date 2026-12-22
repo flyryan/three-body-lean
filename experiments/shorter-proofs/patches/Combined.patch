@@ -1,0 +1,1625 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -1021,6 +1021,7 @@
+ #print axioms Release.bounded_extension
+ #print axioms Release.before
+ #print axioms Release.after
++#print axioms Release.derivative_on_sides
+ #print axioms Release.splice_derivative
+ #print axioms Release.past_end
+ #print axioms Release.regular_exit
+@@ -4139,6 +4140,7 @@
+ #print axioms Space.Full.cont
+ #print axioms Space.Full.reverse
+ #print axioms Space.Full.unique
++#print axioms Space.join_flows
+ #print axioms Space.complete_flow
+ #print axioms Space.region_open
+ #print axioms Space.trapping
+@@ -10878,6 +10880,7 @@
+ #print axioms Space.Tidal.Shooting.Inclined.angular_vector
+ #print axioms Space.Tidal.Shooting.Inclined.vector_eq
+ #print axioms Space.Tidal.Shooting.Inclined.total_zero
++#print axioms Space.Tidal.Shooting.Inclined.angular_on
+ #print axioms Space.Tidal.Shooting.Inclined.Approach.conserved
+ #print axioms Space.Tidal.Shooting.Inclined.Approach.fixed_total
+ #print axioms Space.Tidal.Shooting.Inclined.Approach.both
+@@ -11355,6 +11358,7 @@
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.change
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.close_lenz
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.close_base
++#print axioms Space.Tidal.Shooting.Tilt.outer_balance
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.approach
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.exterior_area
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.transverse
+@@ -11723,11 +11727,13 @@
+ #print axioms Space.Tidal.Shooting.Wave.Orbit.r_nonnegative
+ #print axioms Space.Tidal.Shooting.Wave.clock_rate
+ #print axioms Space.Tidal.Shooting.Wave.norm_rate
++#print axioms Space.Tidal.Shooting.Wave.Bridge.outward
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.inner
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.outer
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.ratio
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.area
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.far
++#print axioms Space.Tidal.Shooting.Wave.Bridge.law_at
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.law
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.balance
+ #print axioms Space.Tidal.Shooting.Wave.xy_axis
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21999 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21999 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+--- a/ThreeBody/BindingGap.lean
++++ b/ThreeBody/BindingGap.lean
+@@ -2,80 +2,20 @@
+ 
+ public import ThreeBody.ShapeMinimum
+ 
+-/-! # The exact deficit from the least binding energy -/
++/-! # Strict binding away from equilateral triangles -/
+ @[expose] public section
+ noncomputable section
+ open Real
+ namespace ThreeBody.Sundman
+ 
+-/-- The tangent error is quadratic in the difference of the lengths. -/
+-def defect (w x s : ℝ) := w*(x-s)^2*(x+2*s)/x
+-
+-lemma defect_eq {x : ℝ} (hx : 0 < x) (w s : ℝ) :
+-    defect w x s = 2*s^3*(w/x) - (3*w*s^2-w*x^2) := by
+-  unfold defect
+-  field_simp
+-  ring
+-
+-lemma defect_nonneg {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
+-    0 ≤ defect w x s := by unfold defect; positivity
+-
+-lemma defect_zero {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
+-    (h : defect w x s ≤ 0) : x = s := by
+-  by_contra hn
+-  have ht := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
+-  unfold defect at h
+-  exact h.not_gt (by positivity)
+-
+-theorem weighted_gap {p b c x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+-    (h : (p+b+c)*s^2 = p*x^2+b*y^2+c*z^2) :
+-    defect p x s+defect b y s+defect c z s =
+-      2*s^2*((p/x+b/y+c/z)*s-(p+b+c)) := by
+-  rw [defect_eq hx,defect_eq hy,defect_eq hz]
+-  linarith only [h]
+-
+ theorem weighted_rigid {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+     (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+     (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
+-    x = y ∧ y = z := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := √i/√w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    unfold s
+-    rw [div_pow,sq_sqrt hi.le,sq_sqrt hw.le]
+-    field_simp
+-  have hsum : defect p x s+defect b y s+defect c z s ≤ 0 := by
+-    rw [weighted_gap hx hy hz h]
+-    apply mul_nonpos_of_nonneg_of_nonpos (by positivity)
+-    apply sub_nonpos.mpr
+-    unfold s
+-    rw [← mul_div_assoc,div_le_iff₀ (sqrt_pos.mpr hw)]
+-    exact he
+-  have a := defect_nonneg hp hx hs
+-  have b' := defect_nonneg hb hy hs
+-  have d := defect_nonneg hc hz hs
+-  have ha := defect_zero hp hx hs (by linarith only [hsum,b',d])
+-  have h₁ := defect_zero hb hy hs (by linarith only [hsum,a,d])
+-  have h₂ := defect_zero hc hz hs (by linarith only [hsum,a,b'])
+-  exact ⟨ha.trans h₁.symm,h₁.trans h₂.symm⟩
++    x = y ∧ y = z :=
++  weighted_eq hp hb hc hx hy hz he
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {M : Masses} {Q : Bodies E}
+-
+-theorem binding_rigid (h : ordinary Q) (he : M.binding Q * √(M.spread Q) ≤ kappa M) :
+-    Uniform.equilateral Q := by
+-  obtain ⟨ha,hb,hc⟩ := lengths h
+-  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
+-  have hh := le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos)
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at hh
+-  obtain ⟨h₁,h₂⟩ := weighted_rigid (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
+-    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+-    ha hb hc hh
+-  exact ⟨congrArg (·^2) h₁,congrArg (·^2) h₂⟩
+ 
+ theorem binding_strict (M : Masses) (h : ordinary Q) (hn : ¬Uniform.equilateral Q) :
+     kappa M < M.binding Q * √(M.spread Q) :=
+--- a/ThreeBody/BrakeBound.lean
++++ b/ThreeBody/BrakeBound.lean
+@@ -27,11 +27,13 @@
+     (a := 0) (b := T) (fun s hs => (hd s hs).continuousAt.continuousWithinAt)
+     (fun s hs => (hd s (Ico_subset_Icc_self hs)).hasDerivWithinAt) t ht
+ 
++lemma center_sub (M : Masses) (Q V : Bodies E) : M.center (Q-V) = M.center Q-M.center V := by
++  simp only [Masses.center,Prod.fst_sub,Prod.snd_sub]
++  module
++
+ lemma Drop.center_difference (H : Drop M T q v) {a b : ℝ} (ha : a ∈ Icc 0 T)
+     (hb : b ∈ Icc 0 T) : M.center (q b-q a) = 0 := by
+-  have hi : M.center (q b-q a) = M.center (q b)-M.center (q a) := by
+-    simp only [Masses.center,Prod.fst_sub,Prod.snd_sub];module
+-  rw [hi,H.fixed_center hb,H.fixed_center ha,sub_self]
++  rw [center_sub,H.fixed_center hb,H.fixed_center ha,sub_self]
+ 
+ lemma Contact.spending (H : Contact M T q v) (h : M.Represents F) (ht : t ∈ Ico 0 T) :
+     (massColumns F q v).spent F.frame 0 t ∈ Icc 0 (M.binding (q 0)*t) := by
+--- a/ThreeBody/ContinueTime.lean
++++ b/ThreeBody/ContinueTime.lean
+@@ -47,30 +47,33 @@
+   · subst t;rw [before z w le_rfl,sub_self,h]
+   exact ite_eq_right e.not_ge
+ 
++/-- If the two pieces give the same derivative where they meet, the
++joined function has that derivative. Only the pieces containing t matter. -/
++lemma derivative_on_sides {y l r : ℝ → E} {v : E}
++    (hl : ∀ s ≤ T, y s = l s) (hr : ∀ s ≥ T, y s = r s)
++    (dl : t ≤ T → HasDerivAt l v t) (dr : T ≤ t → HasDerivAt r v t) :
++    HasDerivAt y v t := by
++  have side {S : Set ℝ} {g : ℝ → E} (hc : IsClosed S) (he : EqOn y g S)
++      (hd : t ∈ S → HasDerivAt g v t) : HasDerivWithinAt y v S t := by
++    by_cases ht : t ∈ S
++    · exact (hd ht).hasDerivWithinAt.congr_of_mem he ht
++    exact HasFDerivWithinAt.of_notMem_closure (by rwa [hc.closure_eq])
++  have left := side (g := l) (isClosed_Iic (a := T)) (fun s h => hl s h) dl
++  have right := side (g := r) (isClosed_Ici (a := T)) (fun s h => hr s h) dr
++  exact (left.union right).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
++
+ lemma splice_derivative (ht : t ∈ Icc 0 (T+d)) (h : w 0 = z T)
+     (hz : ∀ u ∈ Icc 0 T, HasDerivAt z (F (z u)) u)
+     (hw : ∀ u ∈ Icc 0 d, HasDerivAt w (F (w u)) u) :
+     HasDerivAt (splice z w T) (F (splice z w T t)) t := by
+-  have hr (u : ℝ) (hu : u ∈ Icc T (T+d)) :
+-      HasDerivAt (fun a => w (a-T)) (F (w (u-T))) u :=
+-    HasDerivAt.comp_sub_const u T (hw (u-T)
+-      ⟨sub_nonneg.mpr hu.1,by linarith only [hu.2]⟩)
+-  rcases lt_trichotomy t T with h₁|h₁|h₁
+-  · rw [before z w h₁.le]
+-    exact (hz t ⟨ht.1,h₁.le⟩).congr_of_eventuallyEq
+-      (eventually_of_mem (ge_mem_nhds h₁) fun _ hu => before z w hu)
+-  · subst t
+-    have hl : HasDerivWithinAt (splice z w T) (F (splice z w T T)) (Iic T) T := by
+-      rw [before z w le_rfl]
+-      exact (hz T ⟨ht.1,le_rfl⟩).hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => before z w hu) self_mem_Iic
+-    have hh : HasDerivWithinAt (splice z w T) (F (splice z w T T)) (Ici T) T := by
+-      rw [after h le_rfl]
+-      exact (hr T ⟨le_rfl,ht.2⟩).hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => after h hu) self_mem_Ici
+-    exact (hl.union hh).hasDerivAt (by rw [Iic_union_Ici];exact univ_mem)
+-  rw [after h h₁.le]
+-  exact (hr t ⟨h₁.le,ht.2⟩).congr_of_eventuallyEq
+-    (eventually_of_mem (le_mem_nhds h₁) fun _ hu => after h hu)
++  apply derivative_on_sides (T := T) (l := z) (r := fun s => w (s-T))
++    (fun _ h => before z w h) (fun _ ht => after h ht)
++  · intro hl
++    rw [before z w hl]
++    exact hz t ⟨ht.1,hl⟩
++  intro hr
++  rw [after h hr]
++  exact HasDerivAt.comp_sub_const t T (hw (t-T)
++    ⟨sub_nonneg.mpr hr, by linarith only [ht.2]⟩)
+ 
+ end ThreeBody.Release
+--- a/ThreeBody/DriftingCenter.lean
++++ b/ThreeBody/DriftingCenter.lean
+@@ -12,29 +12,6 @@
+ open ThreeBody.Uniform
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {T S t r : ℝ} {q v p w : ℝ → Bodies E} {M : Masses} {F : Gaps} {Q V : Bodies E}
+-
+-lemma center_sub (M : Masses) (Q V : Bodies E) : M.center (Q-V) = M.center Q-M.center V := by
+-  simp only [Masses.center,Prod.fst_sub,Prod.snd_sub]
+-  module
+-
+-lemma speed_with_center (M : Masses) (V : Bodies E) :
+-    leastMass M * ‖V‖^2 ≤ M.spread V + M.total * ‖M.center V‖^2 := by
+-  rw [M.centered_formula,Prod.norm_def,Prod.norm_def]
+-  have h₁ := mul_nonneg M.h₁.le (sq_nonneg ‖V.1‖)
+-  have h₂ := mul_nonneg M.h₂.le (sq_nonneg ‖V.2.1‖)
+-  have h₃ := mul_nonneg M.h₃.le (sq_nonneg ‖V.2.2‖)
+-  have hw : leastMass M ≤ M.m₂ ∧ leastMass M ≤ M.m₃ :=
+-    ⟨(min_le_right _ _).trans (min_le_left _ _),(min_le_right _ _).trans (min_le_right _ _)⟩
+-  rcases le_total ‖V.1‖ (max ‖V.2.1‖ ‖V.2.2‖) with h|h
+-  · rw [max_eq_right h]
+-    rcases le_total ‖V.2.1‖ ‖V.2.2‖ with w|w
+-    · rw [max_eq_right w]
+-      linarith only [h₁,h₂,mul_le_mul_of_nonneg_right hw.2 (sq_nonneg ‖V.2.2‖)]
+-    rw [max_eq_left w]
+-    linarith only [h₁,h₃,mul_le_mul_of_nonneg_right hw.1 (sq_nonneg ‖V.2.1‖)]
+-  rw [max_eq_left h]
+-  have hw₁ : leastMass M ≤ M.m₁ := min_le_left _ _
+-  linarith only [h₂,h₃,mul_le_mul_of_nonneg_right hw₁ (sq_nonneg ‖V.1‖)]
+ 
+ namespace Stretch
+ variable (H : Stretch M T q v)
+--- a/ThreeBody/FlyMirror.lean
++++ b/ThreeBody/FlyMirror.lean
+@@ -80,21 +80,13 @@
+       exact mirror_valid (W _ (neg_nonneg.mpr ht)).1
+     rw [joined_right h ht]
+     exact (Z _ ht).1
+-  rcases lt_trichotomy t 0 with ht|rfl|ht
+-  · rw [joined_left z w ht.le]
+-    exact (turn_back W ht.le).congr_of_eventuallyEq
+-      (eventually_of_mem (ge_mem_nhds ht) fun _ hu => joined_left z w hu)
+-  · have hl : HasDerivWithinAt (joined z w) (field (joined z w 0)) (Iic 0) 0 := by
+-      rw [joined_left z w le_rfl]
+-      exact (turn_back W le_rfl).hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => joined_left z w hu) self_mem_Iic
+-    have hr : HasDerivWithinAt (joined z w) (field (joined z w 0)) (Ici 0) 0 := by
+-      rw [joined_right h le_rfl]
+-      exact (Z _ le_rfl).2.hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => joined_right h hu) self_mem_Ici
+-    exact (hl.union hr).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-  rw [joined_right h ht.le]
+-  exact (Z _ ht.le).2.congr_of_eventuallyEq
+-    (eventually_of_mem (le_mem_nhds ht) fun _ hu => joined_right h hu)
++  apply derivative_on_sides (T := 0) (l := fun s => mirror (w (-s))) (r := z)
++    (fun _ ht => joined_left z w ht) (fun _ ht => joined_right h ht)
++  · intro ht
++    rw [joined_left z w ht]
++    exact turn_back W ht
++  intro ht
++  rw [joined_right h ht]
++  exact (Z _ ht).2
+ 
+ end ThreeBody.Release.Escape.Lift
+--- a/ThreeBody/RegularPieces.lean
++++ b/ThreeBody/RegularPieces.lean
+@@ -24,35 +24,25 @@
+ theorem Pieces.compare (H : Pieces T good) (ha : 0 ≤ a) (hb : b ≤ T) (hab : a ≤ b)
+     (hc : ContinuousOn f (Icc a b))
+     (hd : ∀ t ∈ Ioo a b, good t → ∃ d ≥ 0, HasDerivAt f d t) : f a ≤ f b := by
+-  by_contra! hn
+-  have hlt : a < b := hab.lt_of_ne (fun e => hn.ne (congrArg f e.symm))
+-  let ε := (f a - f b)/(2*(b-a))
+-  have he : 0 < ε := div_pos (sub_pos.mpr hn) (by linarith only [hlt])
+-  have he' : ε*(2*(b-a)) = f a-f b := div_mul_cancel₀ _ (by linarith only [hlt])
+-  let G := fun t => f t+ε*t
+-  have hg : ContinuousOn G (Icc a b) := hc.add (continuousOn_const.mul continuousOn_id)
+-  obtain ⟨u,hu,hm⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr hab) hg
+-  have hu' : u < b := by
+-    refine hu.2.lt_of_ne ?_
+-    rintro rfl
+-    have hh : G a ≤ G u := hm (left_mem_Icc.mpr hab)
+-    unfold G at hh
+-    linarith only [hh,he',hn]
+-  obtain ⟨v,hv,hg'⟩ := H u ⟨ha.trans hu.1,hu'.trans_le hb⟩
+-  have hm' := lt_min hu' hv
+-  have hsub : Icc u (min b v) ⊆ Icc a b :=
+-    Icc_subset_Icc hu.1 (min_le_left _ _)
+-  have hh : StrictMonoOn G (Icc u (min b v)) := by
+-    apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (hg.mono hsub)
+-    rw [interior_Icc]
+-    intro t ht
+-    obtain ⟨htb,htv⟩ := lt_min_iff.mp ht.2
+-    obtain ⟨d,hp,hder⟩ := hd t ⟨hu.1.trans_lt ht.1,htb⟩ (hg' t ⟨ht.1,htv⟩)
+-    have hv' : HasDerivAt G (d+ε*1) t := hder.add ((hasDerivAt_id' t).const_mul ε)
+-    rw [hv'.deriv,mul_one]
+-    exact add_pos_of_nonneg_of_pos hp he
+-  have hlast := right_mem_Icc.mpr hm'.le
+-  exact (hh (left_mem_Icc.mpr hm'.le) hlast hm').not_ge (hm (hsub hlast))
++  -- The closed superlevel set contains a. From any of its points before b,
++  -- the mean value theorem gives another point strictly to its right.
++  have closed : IsClosed ({s | f a ≤ f s} ∩ Icc a b) := by
++    rw [inter_comm]
++    exact isClosed_Icc.isClosed_le (continuousOn_const (c := f a)) hc
++  apply closed.mem_of_ge_of_forall_exists_gt (le_refl (f a)) hab
++  rintro t ⟨ht,hat,htb⟩
++  change f a ≤ f t at ht
++  obtain ⟨v,hv,ok⟩ := H t ⟨ha.trans hat,htb.trans_le hb⟩
++  have step := lt_min htb hv
++  have regular (s) (hs : s ∈ Ioo t (min b v)) : DifferentiableAt ℝ f s ∧ 0 ≤ deriv f s := by
++    obtain ⟨sb,sv⟩ := lt_min_iff.mp hs.2
++    obtain ⟨d,hpos,hder⟩ := hd s ⟨hat.trans_lt hs.1,sb⟩ (ok s ⟨hs.1,sv⟩)
++    exact ⟨hder.differentiableAt,hder.deriv.symm ▸ hpos⟩
++  obtain ⟨s,hs,eq⟩ := exists_deriv_eq_slope f step
++    (hc.mono (Icc_subset_Icc hat (min_le_left _ _))) (fun x h => (regular x h).1.differentiableWithinAt)
++  have slope := (regular s hs).2
++  rw [eq,le_div_iff₀ (sub_pos.mpr step),zero_mul,sub_nonneg] at slope
++  exact ⟨_,le_trans ht slope,step,min_le_left _ _⟩
+ 
+ theorem Pieces.slope (H : Pieces T good) (ha : 0 ≤ a) (hb : b ≤ T) (hab : a ≤ b)
+     (hc : ContinuousOn f (Icc a b)) {k : ℝ}
+--- a/ThreeBody/ReleaseCompact.lean
++++ b/ThreeBody/ReleaseCompact.lean
+@@ -12,26 +12,28 @@
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {M : Masses} {T r t δ : ℝ} {q v : ℝ → Bodies E} {V : Bodies E}
+ 
++/-- The largest speed is bounded by the total kinetic energy and the smallest mass. -/
++lemma speed_with_center (M : Masses) (V : Bodies E) :
++    leastMass M * ‖V‖^2 ≤ M.spread V + M.total * ‖M.center V‖^2 := by
++  have bound {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : max x y ^ 2 ≤ x^2 + y^2 := by
++    rw [max_pow_of_nonneg hx hy]
++    exact max_le (le_add_of_nonneg_right (sq_nonneg _)) (le_add_of_nonneg_left (sq_nonneg _))
++  have h : ‖V‖^2 ≤ ‖V.1‖^2 + (‖V.2.1‖^2 + ‖V.2.2‖^2) := by
++    rw [Prod.norm_def]
++    apply (bound (norm_nonneg _) (norm_nonneg _)).trans
++    rw [Prod.norm_def]
++    exact add_le_add le_rfl (bound (norm_nonneg _) (norm_nonneg _))
++  refine (mul_le_mul_of_nonneg_left h (least_pos M).le).trans ?_
++  rw [M.centered_formula, mul_add, mul_add, add_assoc]
++  have hr : leastMass M ≤ min M.m₂ M.m₃ := min_le_right _ _
++  exact add_le_add (mul_le_mul_of_nonneg_right (min_le_left _ _) (sq_nonneg _))
++    (add_le_add (mul_le_mul_of_nonneg_right (hr.trans (min_le_left _ _)) (sq_nonneg _))
++      (mul_le_mul_of_nonneg_right (hr.trans (min_le_right _ _)) (sq_nonneg _)))
++
+ lemma speed_lower (M : Masses) (hv : M.center V = 0) :
+     leastMass M * ‖V‖^2 ≤ M.spread V := by
+-  have hc := M.centered_formula V
+-  rw [hv,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero,add_zero] at hc
+-  have h₁ := mul_nonneg M.h₁.le (sq_nonneg ‖V.1‖)
+-  have h₂ := mul_nonneg M.h₂.le (sq_nonneg ‖V.2.1‖)
+-  have h₃ := mul_nonneg M.h₃.le (sq_nonneg ‖V.2.2‖)
+-  have hw : leastMass M ≤ M.m₂ ∧ leastMass M ≤ M.m₃ :=
+-    ⟨(min_le_right _ _).trans (min_le_left _ _),(min_le_right _ _).trans (min_le_right _ _)⟩
+-  rw [Prod.norm_def,Prod.norm_def]
+-  rcases le_total ‖V.1‖ (max ‖V.2.1‖ ‖V.2.2‖) with h|h
+-  · rw [max_eq_right h]
+-    rcases le_total ‖V.2.1‖ ‖V.2.2‖ with w|w
+-    · rw [max_eq_right w]
+-      linarith only [hc,h₁,h₂,mul_le_mul_of_nonneg_right hw.2 (sq_nonneg ‖V.2.2‖)]
+-    rw [max_eq_left w]
+-    linarith only [hc,h₁,h₃,mul_le_mul_of_nonneg_right hw.1 (sq_nonneg ‖V.2.1‖)]
+-  rw [max_eq_left h]
+-  have hw₁ : leastMass M ≤ M.m₁ := min_le_left _ _
+-  linarith only [hc,h₂,h₃,mul_le_mul_of_nonneg_right hw₁ (sq_nonneg ‖V.1‖)]
++  simpa only [hv, norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero]
++    using speed_with_center M V
+ 
+ def vmax (M : Masses) (δ : ℝ) := √(2*allForces M/(leastMass M*δ))
+ 
+--- a/ThreeBody/ShapeEquality.lean
++++ b/ThreeBody/ShapeEquality.lean
+@@ -3,7 +3,12 @@
+ public import ThreeBody.Equilateral
+ public import ThreeBody.NegativeLaunch
+ 
+-/-! # Rigidity of the minimum of potential times size -/
++/-! # Rigidity of the minimum of potential times size
++
++The nonnegative defect on a side of length x vanishes precisely at
++the common length s. Summing the three defects gives the weighted
++inequality with its equality case in `ShapeMinimum`.
++-/
+ @[expose] public section
+ noncomputable section
+ open Set Real
+@@ -11,54 +16,16 @@
+ namespace ThreeBody.Sundman
+ 
+ lemma tangent_eq {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
+-    (he : 2*s^3*(w/x) ≤ 3*w*s^2 - w*x^2) : x = s := by
+-  rw [← mul_div_assoc,div_le_iff₀ hx] at he
+-  by_contra hn
+-  have hh := mul_pos (mul_pos hw (sq_pos_of_ne_zero (sub_ne_zero.mpr hn)))
+-    (show 0 < x+2*s by positivity)
+-  linarith only [he,hh]
+-
+-lemma weighted_eq {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+-    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+-    (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
+-    x = y ∧ y = z := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := √i/√w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    unfold s
+-    rw [div_pow,sq_sqrt hi.le,sq_sqrt hw.le]
+-    field_simp
+-  have hu : (p/x+b/y+c/z)*s ≤ w := by
+-    rw [show s = √i/√w from rfl,← mul_div_assoc,div_le_iff₀ (sqrt_pos.mpr hw)]
+-    exact he
+-  have hd := mul_le_mul_of_nonneg_left hu (show 0 ≤ 2*s^2 by positivity)
+-  unfold w i at h
+-  unfold w at hd
+-  have hu' := tangent hp hx hs
+-  have hv' := tangent hb hy hs
+-  have hw' := tangent hc hz hs
+-  have h₁ := tangent_eq hp hx hs (by linarith only [hd,h,hv',hw'])
+-  have h₂ := tangent_eq hb hy hs (by linarith only [hd,h,hu',hw'])
+-  have h₃ := tangent_eq hc hz hs (by linarith only [hd,h,hu',hv'])
+-  exact ⟨h₁.trans h₂.symm,h₂.trans h₃.symm⟩
++    (he : 2*s^3*(w/x) ≤ 3*w*s^2 - w*x^2) : x = s :=
++  defect_zero hw hx hs (by rw [defect_eq hx]; exact sub_nonpos.mpr he)
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {Q : Bodies E}
+ 
+ theorem minimum_iff (M : Masses) (h : ordinary Q) :
+     M.binding Q * √(M.spread Q) ≤ kappa M ↔ Uniform.equilateral Q := by
+-  refine ⟨fun he => ?_,fun hq => (at_equilateral M h hq).symm.le⟩
+-  obtain ⟨ha,hb,hc⟩ := lengths h
+-  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at he
+-  have hh := weighted_eq (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
+-    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+-    ha hb hc (le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos))
+-  simp only [Uniform.equilateral,Uniform.d12,Uniform.d23,Uniform.d13,hh.1,hh.2,and_self]
++  rw [Uniform.equilateral]
++  exact ⟨binding_rigid h, fun he => (at_equilateral M h he).symm.le⟩
+ 
+ theorem frame_minimum (M : Masses) {F : Gaps} (hf : M.Represents F)
+     {p q : E} (h : F.frame.Regular p q) :
+--- a/ThreeBody/ShapeMinimum.lean
++++ b/ThreeBody/ShapeMinimum.lean
+@@ -2,7 +2,13 @@
+ 
+ public import ThreeBody.ClassicalFall
+ 
+-/-! # The least gravitational binding energy at a fixed size -/
++/-! # The least gravitational binding energy at a fixed size
++
++Let s be the weighted root mean square of the three lengths. For a side of
++length x, the tangent bound on 1/x has error proportional to
++(x − s)² (x + 2s) / x. The sum of the errors is zero only when all
++three lengths agree. This proves the sharp bound and its equality case.
++-/
+ @[expose] public section
+ noncomputable section
+ open Set Filter
+@@ -21,49 +27,84 @@
+ 
+ def kappa (M : Masses) := M.G*M.total*(weight M)*Real.sqrt (weight M)
+ 
+-theorem weight_pos (M : Masses) : 0 < weight M := by
+-  have := M.h₁
+-  have := M.h₂
+-  have := M.h₃
+-  have := M.total_pos
+-  unfold weight
+-  positivity
++theorem weight_pos (M : Masses) : 0 < weight M :=
++  add_pos (add_pos (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
++    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos)) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+ 
+-theorem kappa_pos (M : Masses) : 0 < kappa M := by
+-  have := M.grav
+-  have := M.total_pos
+-  have := weight_pos M
+-  unfold kappa
+-  positivity
++theorem kappa_pos (M : Masses) : 0 < kappa M :=
++  mul_pos (mul_pos (mul_pos M.grav M.total_pos) (weight_pos M)) (Real.sqrt_pos.mpr (weight_pos M))
++
++open Real
++
++/-- The tangent error is quadratic in the difference of the lengths. -/
++def defect (w x s : ℝ) := w*(x-s)^2*(x+2*s)/x
++
++lemma defect_eq {x : ℝ} (hx : 0 < x) (w s : ℝ) :
++    defect w x s = 2*s^3*(w/x) - (3*w*s^2-w*x^2) := by
++  unfold defect
++  field_simp
++  ring
++
++lemma defect_nonneg {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
++    0 ≤ defect w x s := by unfold defect; positivity
++
++lemma defect_zero {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
++    (h : defect w x s ≤ 0) : x = s := by
++  by_contra hn
++  have ht := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
++  unfold defect at h
++  exact h.not_gt (by positivity)
++
++theorem weighted_gap {p b c x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
++    (h : (p+b+c)*s^2 = p*x^2+b*y^2+c*z^2) :
++    defect p x s+defect b y s+defect c z s =
++      2*s^2*((p/x+b/y+c/z)*s-(p+b+c)) := by
++  rw [defect_eq hx,defect_eq hy,defect_eq hz]
++  linear_combination -h
+ 
+ lemma tangent {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
+     3*w*s^2 - w*x^2 ≤ 2*s^3*(w/x) := by
+-  rw [← mul_div_assoc, le_div_iff₀ hx]
+-  linarith only [mul_nonneg (mul_nonneg hw.le (sq_nonneg (x-s)))
+-    (show 0 ≤ x+2*s by positivity)]
++  rw [← sub_nonneg, ← defect_eq hx]
++  exact defect_nonneg hw hx hs
++
++/-- The scale s of the equilateral triangle with the prescribed moment I. -/
++private lemma equalLength {W I : ℝ} (hW : 0 < W) (hI : 0 < I) :
++    ∃ s > 0, W*s^2 = I ∧ √I = s*√W := by
++  refine ⟨√I/√W, div_pos (sqrt_pos.mpr hI) (sqrt_pos.mpr hW), ?_, ?_⟩
++  · rw [div_pow, sq_sqrt hI.le, sq_sqrt hW.le, mul_div_cancel₀ _ hW.ne']
++  exact (div_mul_cancel₀ _ (sqrt_pos.mpr hW).ne').symm
+ 
+ theorem weighted {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+     (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+     (p+b+c) * Real.sqrt (p+b+c) ≤
+       (p/x+b/y+c/z)*Real.sqrt (p*x^2+b*y^2+c*z^2) := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := Real.sqrt i / Real.sqrt w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    rw [show s = Real.sqrt i / Real.sqrt w from rfl,
+-      div_pow,Real.sq_sqrt hi.le,Real.sq_sqrt hw.le]
+-    field_simp
+-  have h' : w ≤ (p/x+b/y+c/z)*s := by
+-    apply le_of_mul_le_mul_left _ (show 0 < 2*s^2 by positivity)
+-    unfold w i at h
+-    unfold w
+-    linarith only [h,tangent hp hx hs,tangent hb hy hs,tangent hc hz hs]
+-  have hh := mul_le_mul_of_nonneg_right h' (Real.sqrt_nonneg w)
+-  rw [mul_assoc,div_mul_cancel₀ _ (Real.sqrt_pos.mpr hw).ne'] at hh
+-  exact hh
++  have hW := add_pos (add_pos hp hb) hc
++  obtain ⟨s,hs,eq,size⟩ := equalLength hW (show 0 < p*x^2+b*y^2+c*z^2 by positivity)
++  rw [size, ← mul_assoc]
++  apply mul_le_mul_of_nonneg_right _ (sqrt_nonneg _)
++  have hd := add_nonneg (add_nonneg (defect_nonneg hp hx hs) (defect_nonneg hb hy hs))
++    (defect_nonneg hc hz hs)
++  rw [weighted_gap hx hy hz eq] at hd
++  exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hd (by positivity))
++
++lemma weighted_eq {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
++    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
++    (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
++    x = y ∧ y = z := by
++  have hW := add_pos (add_pos hp hb) hc
++  obtain ⟨s,hs,eq,size⟩ := equalLength hW (show 0 < p*x^2+b*y^2+c*z^2 by positivity)
++  rw [size, ← mul_assoc] at he
++  have hsum : defect p x s+defect b y s+defect c z s ≤ 0 := by
++    rw [weighted_gap hx hy hz eq]
++    exact mul_nonpos_of_nonneg_of_nonpos (by positivity)
++      (sub_nonpos.mpr (le_of_mul_le_mul_right he (sqrt_pos.mpr hW)))
++  have a := defect_nonneg hp hx hs
++  have b' := defect_nonneg hb hy hs
++  have d := defect_nonneg hc hz hs
++  have ha := defect_zero hp hx hs (by linarith only [hsum,b',d])
++  have h₁ := defect_zero hb hy hs (by linarith only [hsum,a,d])
++  have h₂ := defect_zero hc hz hs (by linarith only [hsum,a,b'])
++  exact ⟨ha.trans h₁.symm,h₁.trans h₂.symm⟩
+ 
+ omit [InnerProductSpace ℝ E] in
+ lemma binding_eq (M : Masses) (Q : Bodies E) :
+@@ -87,17 +128,25 @@
+ theorem at_equilateral (M : Masses) (h : ordinary Q) (he : Uniform.equilateral Q) :
+     kappa M = M.binding Q * Real.sqrt (M.spread Q) := by
+   obtain ⟨ha,hb,hc⟩ := lengths h
+-  unfold Uniform.equilateral Uniform.d12 Uniform.d23 Uniform.d13 at he
+-  have h₁ : ‖Q.2.1-Q.1‖ = ‖Q.2.2-Q.2.1‖ := by nlinarith only [he.1,ha,hb]
+-  have h₂ : ‖Q.2.2-Q.2.1‖ = ‖Q.2.2-Q.1‖ := by nlinarith only [he.2,hb,hc]
+-  rw [binding_eq]
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,h₁,h₂,
+-    ← add_mul,← add_div]
+-  have hh : weight M = (M.m₁*M.m₂+M.m₂*M.m₃+M.m₁*M.m₃)/M.total := by
+-    simp only [weight,←add_div]
+-  rw [←hh]
+-  rw [Real.sqrt_mul (weight_pos M).le,Real.sqrt_sq hc.le,kappa]
+-  field_simp
++  have h₁ := (sq_eq_sq₀ ha.le hb.le).mp he.1
++  have h₂ := (sq_eq_sq₀ hb.le hc.le).mp he.2
++  rw [binding_eq, kappa, mul_assoc (M.G*M.total), mul_assoc (M.G*M.total)]
++  apply congrArg ((M.G*M.total) * ·)
++  simp only [Masses.spread, Masses.relative, real_inner_self_eq_norm_sq, h₁, h₂]
++  rw [← add_mul, ← add_mul, ← add_div, ← add_div, ← weight,
++    sqrt_mul (weight_pos M).le, sqrt_sq hc.le, ← mul_assoc, mul_right_comm,
++    div_mul_cancel₀ _ hc.ne']
++
++theorem binding_rigid (h : ordinary Q) (he : M.binding Q * √(M.spread Q) ≤ kappa M) :
++    Uniform.equilateral Q := by
++  obtain ⟨ha,hb,hc⟩ := lengths h
++  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
++  have hh := le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos)
++  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at hh
++  obtain ⟨h₁,h₂⟩ := weighted_eq (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
++    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
++    ha hb hc hh
++  exact ⟨congrArg (·^2) h₁,congrArg (·^2) h₂⟩
+ 
+ end Sundman
+ 
+--- a/ThreeBody/SpaceFlyoutKickConserve.lean
++++ b/ThreeBody/SpaceFlyoutKickConserve.lean
+@@ -29,6 +29,28 @@
+ open RadialPhase (instant outside)
+ variable {R u F W j' : ℝ}
+ open Kick
++/-- When the initial flight is radial the exterior spin is the angular
++momentum lost by the pair, divided by the outer reduced mass. -/
++lemma outer_balance (H : MaximalFlight mass initial (velocity p k) D f)
++    (ht : 0 ≤ t) (regular : ∀ s ∈ Icc 0 t, Sundman.ordinary (f s) ∧
++      HasDerivAt f (deriv f s) s ∧ HasDerivAt (deriv f) (mass.accel (f s)) s) :
++    moment (jacobi mass f t) (deriv (jacobi mass f) t) =
++    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) := by
++  have hh : Inclined.total mass (f t) (deriv f t) =
++      Inclined.total mass initial (velocity p k) :=
++    Inclined.vector_eq fun u w => by
++      rw [← Inclined.angular_vector,← Inclined.angular_vector,Inclined.angular_on H ht regular]
++  have hv := (Flyout.offset_deriv mass (regular t (right_mem_Icc.mpr ht)).2.1).deriv
++  have h₀ : moment ((500:ℝ) • axis) (p • axis) = 0 := by
++    ext i;fin_cases i <;> simp [moment] <;> ring
++  rw [Inclined.total,Inclined.total,initial_offset,velocity_offset,h₀,weight,
++    show innerMass mass = 1/2 by norm_num [mass,innerMass],smul_zero,add_zero] at hh
++  change deriv (jacobi mass f) t = _ at hv
++  rw [hv,BoundedPair.turn,BoundedPair.turn,H.position,H.velocity.deriv]
++  change moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) = _
++  unfold spin at hh ⊢
++  linear_combination (norm := module) (3/2 : ℝ) • hh
++
+ namespace Chosen
+ variable (g : Chosen p k D f)
+ include g
+@@ -57,23 +79,8 @@
+ 
+ lemma exterior_area (ht : 0 ≤ t) :
+     moment (jacobi mass f t) (deriv (jacobi mass f) t) =
+-    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) := by
+-  have hh := g.approach.fixed_total ht
+-  have hv := (Flyout.offset_deriv mass (g.newton ht).1).deriv
+-  have h₀ : moment ((500:ℝ) • axis) (p • axis) = 0 := by
+-    ext i;fin_cases i <;> simp [moment] <;> ring
+-  rw [Inclined.total,Inclined.total,initial_offset,velocity_offset,h₀,weight,
+-    show innerMass mass = 1/2 by norm_num [mass,innerMass],smul_zero,add_zero] at hh
+-  change deriv (jacobi mass f) t = _ at hv
+-  rw [hv,BoundedPair.turn,BoundedPair.turn,g.run.position,g.run.velocity.deriv]
+-  change moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) = _
+-  have ha := congrArg (fun x : E => (3/2:ℝ) • x) hh
+-  rw [show moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) =
+-    (3/2:ℝ) • ((1/2:ℝ) • spin (f t) (deriv f t) +
+-      (2/3:ℝ) • moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t))) -
+-      (3/4:ℝ) • spin (f t) (deriv f t) by module,ha]
+-  unfold spin
+-  module
++    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) :=
++  outer_balance g.run ht (fun _ hs => ⟨g.never hs.1,g.newton hs.1⟩)
+ 
+ lemma transverse (ht : 0 ≤ t) :
+     ‖moment (jacobi mass f t) (deriv (jacobi mass f) t)‖ ≤ 1/125000 := by
+--- a/ThreeBody/SpaceFlyoutShiftBridge.lean
++++ b/ThreeBody/SpaceFlyoutShiftBridge.lean
+@@ -37,49 +37,10 @@
+ 
+ lemma far (hs : 0 ≤ s) : 500+24/100*p*s ≤ (transport f α e).R s := by
+   rw [outer g H hs]
+-  have ha := g.toTrial.forward H hs
+-  have hd := g.room (H.nonneg hs)
+-  unfold BoundedPair.clearance at hd
+-  have hb := mul_le_mul (Tilt.Kick.fast_pace g.fast) ha (by positivity)
+-    (by linarith [Tilt.Kick.fast_pace g.fast,g.fast])
+-  nlinarith [mul_nonneg (show 0 ≤ p by linarith [g.fast]) hs]
++  exact Wave.Bridge.outward g.toTrial H hs
+ 
+-lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s := by
+-  let o := transport f α g.leg.e
+-  have ht := H.nonneg hs
+-  have ho := g.never ht
+-  have hp := plane_preserved g.run flat (flat_velocity _ _) (g.future ht)
+-  have hv := velocity_planar g.run flat (flat_velocity _ _) (g.future ht)
+-  have hy : HasDerivAt o.y ((o.r s:ℂ)*o.v s) s := by
+-    rw [show o.r s = lengthAt f (α s) from inner g H hs]
+-    have hq := clock_rate (xy_deriv (g.outskirts ht)) (H.rate s hs)
+-    exact hq
+-  have hr : 0 < o.R s := (show 0 < 500+24/100*p*s from by
+-    have ha := g.fast
+-    positivity).trans_le (far g H hs)
+-  refine ⟨?_,hr,?_,?_,?_,hy,?_,?_,norm_rate hy hr⟩
+-  · rw [inner g H hs]
+-    exact g.positive ht
+-  · rw [inner g H hs]
+-    change instant mass (mass.energyOf initial (Tilt.velocity p k)) f _ = ‖xy (pair (deriv f _))‖^2/2-_
+-    rw [instant_eq (g.physical ht) ho,xy_norm (pair_planar hv),specific,Kick.central]
+-    rfl
+-  · rw [inner g H hs]
+-    have hq := clock_rate (xy_deriv (pair_deriv (g.newton ht).1)) (H.rate s hs)
+-    exact hq
+-  · have hu := clock_rate (xy_deriv (pair_deriv (g.newton ht).2)) (H.rate s hs)
+-    rw [xy_accel hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := clock_rate (xy_deriv (Ejection.spectator_law g.run.flight
+-      (g.future ht) (g.tail.apart ht))) (H.rate s hs)
+-    rw [xy_outer hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := (Slow.energy_rate g.run.flight (g.future ht) ho).comp s (H.rate s hs)
+-    rw [←xy_dot (pair_planar hv),xy_perturb hp,mul_comm] at hu
+-    rw [inner g H hs]
+-    exact hu
++lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s :=
++  Wave.Bridge.law_at g.toTrial H hs (g.positive (H.nonneg hs))
+ 
+ lemma balance (hs : 0 ≤ s) :
+     (transport f α e).H s = 3/4*(k-(transport f α e).j s) := by
+--- a/ThreeBody/SpaceFlyoutShiftExterior.lean
++++ b/ThreeBody/SpaceFlyoutShiftExterior.lean
+@@ -30,26 +30,8 @@
+ open Flyout (innerMass outerMass)
+ 
+ lemma conserved (ht : 0 ≤ t) (u w : E) :
+-    mass.angular (f t) (deriv f t) u w = mass.angular initial (Tilt.velocity p k) u w := by
+-  obtain ⟨F,hf⟩ := mass.exists_euler
+-  let J := fun s => mass.angular (f s) (deriv f s) u w
+-  have hj (s : ℝ) (hs : 0 ≤ s) : HasDerivAt J 0 s := by
+-    obtain ⟨hd,he⟩ := g.newton hs
+-    have hv := F.project_deriv hd
+-    have ha := F.project_deriv he
+-    rw [mass.project_accel hf] at ha
+-    have hn : ThreeBody.Dynamics F.frame 0 1 (massColumns F f (deriv f)) s := by
+-      refine ⟨Variational.safe_zero (Sundman.regular_columns F (g.never hs)),hv.fst,hv.snd,?_,?_⟩
+-      · rw [F.frame.matrix_zero]; exact ha.fst
+-      rw [F.frame.matrix_zero]; exact ha.snd
+-    exact (hn.angular u w).congr_of_eventuallyEq
+-      (Eventually.of_forall fun _ => mass.angular_eq hf f (deriv f) u w _)
+-  have hi : J t = J 0 := by
+-    have hb := increase (p₀:=J) ht (fun s hs => ⟨0,hj _ hs.1,le_rfl⟩)
+-    have hc := increase (p₀:=fun s => -J s) ht
+-      (fun s hs => ⟨_,(hj _ hs.1).neg,by norm_num⟩)
+-    exact le_antisymm (neg_le_neg_iff.mp hc) hb
+-  simpa only [J,g.run.position,g.run.velocity.deriv] using hi
++    mass.angular (f t) (deriv f t) u w = mass.angular initial (Tilt.velocity p k) u w :=
++  angular_on g.run ht (fun _ hs => ⟨g.never hs.1,g.newton hs.1⟩) u w
+ 
+ lemma fixed_total (ht : 0 ≤ t) :
+     Inclined.total mass (f t) (deriv f t) = Inclined.total mass initial (Tilt.velocity p k) :=
+@@ -57,24 +39,8 @@
+ 
+ lemma exterior_area (ht : 0 ≤ t) :
+     moment (jacobi mass f t) (deriv (jacobi mass f) t) =
+-    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) := by
+-  have hh := g.fixed_total ht
+-  have hv := (Flyout.offset_deriv mass (g.newton ht).1).deriv
+-  have h₀ : moment ((500:ℝ) • axis) (p • axis) = 0 := by
+-    ext i;fin_cases i <;> simp [moment] <;> ring
+-  rw [Inclined.total,Inclined.total,initial_offset,velocity_offset,h₀,
+-    show outerMass mass = 2/3 by norm_num [mass,outerMass,Masses.total],
+-    show innerMass mass = 1/2 by norm_num [mass,innerMass],smul_zero,add_zero] at hh
+-  change deriv (jacobi mass f) t = _ at hv
+-  rw [hv,BoundedPair.turn,BoundedPair.turn,g.run.position,g.run.velocity.deriv]
+-  change moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) = _
+-  have ha := congrArg (fun x : E => (3/2:ℝ) • x) hh
+-  rw [show moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) =
+-    (3/2:ℝ) • ((1/2:ℝ) • spin (f t) (deriv f t) +
+-      (2/3:ℝ) • moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t))) -
+-      (3/4:ℝ) • spin (f t) (deriv f t) by module,ha]
+-  unfold spin
+-  module
++    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) :=
++  Tilt.outer_balance g.run ht (fun _ hs => ⟨g.never hs.1,g.newton hs.1⟩)
+ 
+ lemma speed_bounds (ht : 0 ≤ t) :
+     99/100*p ≤ radialSpeed mass f t ∧ radialSpeed mass f t ≤ 71/70*p := by
+--- a/ThreeBody/SpaceFlyoutSlopeConserve.lean
++++ b/ThreeBody/SpaceFlyoutSlopeConserve.lean
+@@ -43,31 +43,37 @@
+   intro ha
+   exact vector_eq (fun v w => by rw [←angular_vector,ha,inner_zero_left])
+ 
++/-- On an ordinary segment, conservation uses only the equations up to the
++observation. No asymptotic assumptions on the launch enter the calculation. -/
++lemma angular_on (H : MaximalFlight M Q V D f) (ht : 0 ≤ t)
++    (regular : ∀ s ∈ Icc 0 t, Sundman.ordinary (f s) ∧
++      HasDerivAt f (deriv f s) s ∧ HasDerivAt (deriv f) (M.accel (f s)) s) (u w : E) :
++    M.angular (f t) (deriv f t) u w = M.angular Q V u w := by
++  obtain ⟨F,h⟩ := M.exists_euler
++  let Z := massColumns F f (deriv f)
++  have law (s : ℝ) (hs : s ∈ Icc 0 t) : Dynamics F.frame 0 1 Z s := by
++    obtain ⟨ho,hd,he⟩ := regular s hs
++    have hv := F.project_deriv hd
++    have ha := F.project_deriv he
++    rw [M.project_accel h] at ha
++    refine ⟨Variational.safe_zero (Sundman.regular_columns F ho),hv.fst,hv.snd,?_,?_⟩
++    · rw [F.frame.matrix_zero]; exact ha.fst
++    rw [F.frame.matrix_zero]; exact ha.snd
++  have der (s : ℝ) (hs : s ∈ Icc 0 t) := (law s hs).angular u w
++  rw [← H.position,← H.velocity.deriv,Masses.angular_eq h f (deriv f) u w t,
++    Masses.angular_eq h f (deriv f) u w 0]
++  exact constant_of_has_deriv_right_zero (a := 0) (b := t)
++    (fun s hs => (der s hs).continuousAt.continuousWithinAt)
++    (fun s hs => (der s (Ico_subset_Icc_self hs)).hasDerivWithinAt) t (right_mem_Icc.mpr ht)
++
+ namespace Approach
+ variable (g : Approach M e h Q V D f)
+ include g
+ 
+ lemma conserved (ht : 0 ≤ t) (u w : E) :
+-    M.angular (f t) (deriv f t) u w = M.angular Q V u w := by
+-  obtain ⟨F,hf⟩ := M.exists_euler
+-  let J := fun s => M.angular (f s) (deriv f s) u w
+-  have hj (s : ℝ) (hs : 0 ≤ s) : HasDerivAt J 0 s := by
+-    obtain ⟨_,hd,he⟩ := g.equations s hs
+-    have hv := F.project_deriv hd
+-    have ha := F.project_deriv he
+-    rw [M.project_accel hf] at ha
+-    have hn : Dynamics F.frame 0 1 (massColumns F f (deriv f)) s := by
+-      refine ⟨Variational.safe_zero (Sundman.regular_columns F (g.ordinary s hs)),hv.fst,hv.snd,?_,?_⟩
+-      · rw [F.frame.matrix_zero]; exact ha.fst
+-      rw [F.frame.matrix_zero]; exact ha.snd
+-    exact (hn.angular u w).congr_of_eventuallyEq
+-      (Eventually.of_forall fun _ => M.angular_eq hf f (deriv f) u w _)
+-  have hi : J t = J 0 := by
+-    have hb := increase (p₀:=J) ht (fun s hs => ⟨0,hj _ hs.1,le_rfl⟩)
+-    have hc := increase (p₀:=fun s => -J s) ht
+-      (fun s hs => ⟨_,(hj _ hs.1).neg,by norm_num⟩)
+-    exact le_antisymm (neg_le_neg_iff.mp hc) hb
+-  simpa only [J,g.motion.position,g.motion.velocity.deriv] using hi
++    M.angular (f t) (deriv f t) u w = M.angular Q V u w :=
++  angular_on g.motion ht (fun s hs =>
++    ⟨g.ordinary s hs.1,(g.equations s hs.1).2⟩) u w
+ 
+ lemma fixed_total (ht : 0 ≤ t) :
+     total M (f t) (deriv f t) = total M Q V :=
+--- a/ThreeBody/SpaceFlyoutWaveBridge.lean
++++ b/ThreeBody/SpaceFlyoutWaveBridge.lean
+@@ -49,6 +49,17 @@
+   ring
+ 
+ namespace Bridge
++
++/-- Only this estimate needs the lower bound on the rate of the clock. -/
++lemma outward (g : Slow.Trial p k D f) (H : Slow.Ray g.leg α) (hs : 0 ≤ s) :
++    500+24/100*p*s ≤ Detection.rho mass f (α s) := by
++  have ht := H.nonneg hs
++  have hd := g.tail.grows _ ht
++  rw [initial_radius g.run,sub_zero] at hd
++  have hb := mul_le_mul (Tilt.Kick.fast_pace g.fast) (g.forward H hs) (by positivity)
++    (by linarith [Tilt.Kick.fast_pace g.fast,g.fast])
++  nlinarith [mul_nonneg (show 0 ≤ p by linarith [g.fast]) hs]
++
+ variable (g : Chosen p k D f) (H : Slow.Ray g.leg α)
+ include H
+ 
+@@ -71,12 +82,7 @@
+ 
+ lemma far (hs : 0 ≤ s) : 500+24/100*p*s ≤ (transport f α e).R s := by
+   rw [outer g H hs]
+-  have ha := (Slow.of_chosen g).forward H hs
+-  have hd := g.room (H.nonneg hs)
+-  unfold BoundedPair.clearance at hd
+-  have hb := mul_le_mul (Tilt.Kick.fast_pace g.fast) ha (by positivity)
+-    (by linarith [Tilt.Kick.fast_pace g.fast,g.fast])
+-  nlinarith [mul_nonneg (show 0 ≤ p by linarith [g.fast]) hs]
++  exact outward (Slow.of_chosen g) H hs
+ 
+ end Bridge
+ 
+--- a/ThreeBody/SpaceFlyoutWaveMotion.lean
++++ b/ThreeBody/SpaceFlyoutWaveMotion.lean
+@@ -20,45 +20,53 @@
+   {s t r e p k a b R h c d : ℝ} {z w m n v : ℂ} {x y : E}
+ open Tilt RadialPhase
+ namespace Bridge
++
++/-- Newton's equations at one ordinary observation. Contacts at other
++times do not enter the differential argument. -/
++lemma law_at (g : Slow.Trial p k D f) (H : Slow.Ray g.leg α) (hs : 0 ≤ s)
++    (hr : 0 < lengthAt f (α s)) : (transport f α g.leg.e).Law s := by
++  let o := transport f α g.leg.e
++  have ht := H.nonneg hs
++  have ho := Ejection.outside_regular (g.tail.apart ht) hr
++  obtain ⟨_,dq,dv⟩ := (g.physical ht).regular ho
++  have exterior := (Flyout.offset_deriv mass dq.hasDerivAt).differentiableAt.hasDerivAt
++  have hp := plane_preserved g.run flat (flat_velocity _ _) (g.tail.future ht)
++  have inner : o.r s = lengthAt f (α s) := xy_norm (pair_planar hp)
++  have hv := velocity_planar g.run flat (flat_velocity _ _) (g.tail.future ht)
++  have hy : HasDerivAt o.y ((o.r s:ℂ)*o.v s) s := by
++    rw [inner]
++    exact clock_rate (α := α) (xy_deriv exterior) (H.rate s hs)
++  have hr₀ : 0 < o.R s := by
++    rw [show o.R s = Detection.rho mass f (α s) from xy_norm (flat_outer hp)]
++    exact g.tail.pos.trans (sub_pos.mp (g.tail.positive ht))
++  refine ⟨?_,hr₀,?_,?_,?_,hy,?_,?_,norm_rate hy hr₀⟩
++  · rw [inner]
++    exact hr
++  · rw [inner]
++    change instant mass (mass.energyOf initial (Tilt.velocity p k)) f _ = ‖xy (pair (deriv f _))‖^2/2-_
++    rw [instant_eq (g.physical ht) ho,xy_norm (pair_planar hv),specific,Kick.central]
++    rfl
++  · rw [inner]
++    exact clock_rate (α := α) (xy_deriv (pair_deriv dq.hasDerivAt)) (H.rate s hs)
++  · have hu := clock_rate (xy_deriv (pair_deriv dv)) (H.rate s hs)
++    rw [xy_accel hp] at hu
++    rw [inner]
++    exact hu
++  · have hu := clock_rate (xy_deriv (Ejection.spectator_law g.run.flight
++      (g.tail.future ht) (g.tail.apart ht))) (H.rate s hs)
++    rw [xy_outer hp] at hu
++    rw [inner]
++    exact hu
++  · have hu := (Slow.energy_rate g.run.flight (g.tail.future ht) ho).comp s (H.rate s hs)
++    rw [←xy_dot (pair_planar hv),xy_perturb hp,mul_comm] at hu
++    rw [inner]
++    exact hu
++
+ variable (g : Chosen p k D f) (H : Slow.Ray g.leg α)
+ include H
+ 
+-lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s := by
+-  let o := transport f α g.leg.e
+-  have ht := H.nonneg hs
+-  have ho := g.never ht
+-  have hp := plane_preserved g.run flat (flat_velocity _ _) (g.future ht)
+-  have hv := velocity_planar g.run flat (flat_velocity _ _) (g.future ht)
+-  have hy : HasDerivAt o.y ((o.r s:ℂ)*o.v s) s := by
+-    rw [show o.r s = lengthAt f (α s) from inner g H hs]
+-    have hq := clock_rate (xy_deriv (g.outskirts ht)) (H.rate s hs)
+-    exact hq
+-  have hr : 0 < o.R s := (show 0 < 500+24/100*p*s from by
+-    have ha := g.fast
+-    positivity).trans_le (far g H hs)
+-  refine ⟨?_,hr,?_,?_,?_,hy,?_,?_,norm_rate hy hr⟩
+-  · rw [inner g H hs]
+-    exact g.positive ht
+-  · rw [inner g H hs]
+-    change instant mass (mass.energyOf initial (Tilt.velocity p k)) f _ = ‖xy (pair (deriv f _))‖^2/2-_
+-    rw [instant_eq (g.physical ht) ho,xy_norm (pair_planar hv),specific,Kick.central]
+-    rfl
+-  · rw [inner g H hs]
+-    have hq := clock_rate (xy_deriv (pair_deriv (g.newton ht).1)) (H.rate s hs)
+-    exact hq
+-  · have hu := clock_rate (xy_deriv (pair_deriv (g.newton ht).2)) (H.rate s hs)
+-    rw [xy_accel hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := clock_rate (xy_deriv (Ejection.spectator_law g.run.flight
+-      (g.future ht) (g.tail.apart ht))) (H.rate s hs)
+-    rw [xy_outer hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := (Slow.energy_rate g.run.flight (g.future ht) ho).comp s (H.rate s hs)
+-    rw [←xy_dot (pair_planar hv),xy_perturb hp,mul_comm] at hu
+-    rw [inner g H hs]
+-    exact hu
++lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s :=
++  law_at (Slow.of_chosen g) H hs (g.positive (H.nonneg hs))
+ 
+ lemma balance (hs : 0 ≤ s) :
+     (transport f α e).H s = 3/4*(k-(transport f α e).j s) := by
+--- a/ThreeBody/SpaceGradient.lean
++++ b/ThreeBody/SpaceGradient.lean
+@@ -28,33 +28,18 @@
+ 
+ lemma K_rate (M : Masses) (e : ℝ) {v : Phase} (hz : HasDerivAt z v t) :
+     HasDerivAt (fun s => K M e (z s)) (dK M e (z t) v) t := by
+-  have x₁ : HasDerivAt (fun s => (z s).1.1) v.1.1 t := hz.fst.fst
+-  have y₁ : HasDerivAt (fun s => (z s).2.1) v.2.1 t := hz.snd.fst
+-  have x₂ : HasDerivAt (fun s => (z s).1.2.1) v.1.2.1 t := hz.fst.snd.fst
+-  have y₂ : HasDerivAt (fun s => (z s).2.2.1) v.2.2.1 t := hz.snd.snd.fst
+-  have x₃ : HasDerivAt (fun s => (z s).1.2.2) v.1.2.2 t := hz.fst.snd.snd
+-  have y₃ : HasDerivAt (fun s => (z s).2.2.2) v.2.2.2 t := hz.snd.snd.snd
+-  have a₁ : HasDerivAt (fun s => r₁ (z s)) (2 * ⟪(z t).1.1,v.1.1⟫) t :=
+-    x₁.norm_sq
+-  have f₁ : HasDerivAt (fun s => d₁ M (z s)) (α₁ M * (2 * ⟪(z t).2.1,v.2.1⟫) / 8) t :=
+-    ((y₁.norm_sq.const_mul (α₁ M)).div_const 8).sub_const (c₁ M)
+-  have b₁' : HasDerivAt (fun s => b₁ (z s))
+-      (db (z t).1.1 (z t).2.1 v.1.1 v.2.1) t :=
+-    B_rate hz.fst.fst hz.snd.fst
+-  have a₂ : HasDerivAt (fun s => r₂ (z s)) (2 * ⟪(z t).1.2.1,v.1.2.1⟫) t :=
+-    x₂.norm_sq
+-  have f₂ : HasDerivAt (fun s => d₂ M (z s)) (α₂ M * (2 * ⟪(z t).2.2.1,v.2.2.1⟫) / 8) t :=
+-    ((y₂.norm_sq.const_mul (α₂ M)).div_const 8).sub_const (c₂ M)
+-  have b₂' : HasDerivAt (fun s => b₂ (z s))
+-      (db (z t).1.2.1 (z t).2.2.1 v.1.2.1 v.2.2.1) t :=
+-    B_rate hz.fst.snd.fst hz.snd.snd.fst
+-  have a₃ : HasDerivAt (fun s => r₃ (z s)) (2 * ⟪(z t).1.2.2,v.1.2.2⟫) t :=
+-    x₃.norm_sq
+-  have f₃ : HasDerivAt (fun s => d₃ M (z s)) (α₃ M * (2 * ⟪(z t).2.2.2,v.2.2.2⟫) / 8) t :=
+-    ((y₃.norm_sq.const_mul (α₃ M)).div_const 8).sub_const (c₃ M)
+-  have b₃' : HasDerivAt (fun s => b₃ (z s))
+-      (db (z t).1.2.2 (z t).2.2.2 v.1.2.2 v.2.2.2) t :=
+-    B_rate hz.fst.snd.snd hz.snd.snd.snd
++  -- Work edge by edge. Let Lean infer each derivative from the two projections.
++  have a₁ : HasDerivAt (fun s => r₁ (z s)) _ t := HasDerivAt.norm_sq hz.fst.fst
++  have a₂ : HasDerivAt (fun s => r₂ (z s)) _ t := HasDerivAt.norm_sq hz.fst.snd.fst
++  have a₃ : HasDerivAt (fun s => r₃ (z s)) _ t := HasDerivAt.norm_sq hz.fst.snd.snd
++  have kin (a c : ℝ) {w : ℝ → U} {y : U} (hw : HasDerivAt w y t) :=
++    ((hw.norm_sq.const_mul a).div_const 8).sub_const c
++  have f₁ : HasDerivAt (fun s => d₁ M (z s)) _ t := kin (α₁ M) (c₁ M) hz.snd.fst
++  have f₂ : HasDerivAt (fun s => d₂ M (z s)) _ t := kin (α₂ M) (c₂ M) hz.snd.snd.fst
++  have f₃ : HasDerivAt (fun s => d₃ M (z s)) _ t := kin (α₃ M) (c₃ M) hz.snd.snd.snd
++  have b₁' : HasDerivAt (fun s => b₁ (z s)) _ t := B_rate hz.fst.fst hz.snd.fst
++  have b₂' : HasDerivAt (fun s => b₂ (z s)) _ t := B_rate hz.fst.snd.fst hz.snd.snd.fst
++  have b₃' : HasDerivAt (fun s => b₃ (z s)) _ t := B_rate hz.fst.snd.snd hz.snd.snd.snd
+   have g := (((a₂.mul a₃).mul f₁).add ((a₃.mul a₁).mul f₂)).add ((a₁.mul a₂).mul f₃)
+   have h₁ := g.sub ((a₃.const_mul M.m₂⁻¹).mul (b₁'.inner ℝ b₂'))
+   have h₂ := h₁.sub ((a₁.const_mul M.m₃⁻¹).mul (b₂'.inner ℝ b₃'))
+--- a/ThreeBody/SpatialBallFlow.lean
++++ b/ThreeBody/SpatialBallFlow.lean
+@@ -25,41 +25,9 @@
+ 
+ theorem ball_flow (M : Masses) (e : ℝ) (hx : sq A ≤ 1) :
+     ∃ v : ℝ → Sphere, v 0 = A ∧ Bounded M e v := by
+-  obtain ⟨f,hf,F⟩ := forward_ball M e 1 hx
+-  obtain ⟨g,hg,G⟩ := forward_ball M e (-1) hx
+-  let y (t : ℝ) := if t ≤ 0 then g (-t) else f t
+-  have hl (t : ℝ) (ht : t ≤ 0) : y t = g (-t) := ite_eq_left ht
+-  have hr (t : ℝ) (ht : 0 ≤ t) : y t = f t := by
+-    rcases ht.eq_or_lt with hn|hn
+-    · rw [←hn,hl 0 le_rfl,neg_zero,hg,hf]
+-    exact ite_eq_right hn.not_ge
+-  have dl (t : ℝ) (ht : t ≤ 0) :
+-      HasDerivAt (fun s => g (-s)) (sphereField M e (y t)) t := by
+-    rw [hl t ht]
+-    have hd := (G (-t) (neg_nonneg.mpr ht)).2.scomp t (hasDerivAt_id' t).neg
+-    simpa only [signedField,Function.comp_def,Pi.neg_apply,neg_one_smul,neg_neg] using hd
+-  have dr (t : ℝ) (ht : 0 ≤ t) : HasDerivAt f (sphereField M e (y t)) t := by
+-    rw [hr t ht]
+-    simpa only [signedField,one_smul] using (F t ht).2
+-  refine ⟨y,(hr 0 le_rfl).trans hf,?_,?_⟩
+-  · intro t
+-    rcases lt_trichotomy t 0 with ht|rfl|ht
+-    · exact (dl t ht.le).congr_of_eventuallyEq
+-        (eventually_of_mem (ge_mem_nhds ht) fun u hu => hl u hu)
+-    · have h₁ : HasDerivWithinAt y (sphereField M e (y 0)) (Iic 0) 0 :=
+-        (dl 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hl u hu) self_mem_Iic
+-      have h₂ : HasDerivWithinAt y (sphereField M e (y 0)) (Ici 0) 0 :=
+-        (dr 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hr u hu) self_mem_Ici
+-      exact (h₁.union h₂).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-    exact (dr t ht.le).congr_of_eventuallyEq
+-      (eventually_of_mem (le_mem_nhds ht) fun u hu => hr u hu)
+-  intro t
+-  apply block_bound
+-  rcases le_total t 0 with ht|ht
+-  · rw [hl t ht]
+-    exact (G _ (neg_nonneg.mpr ht)).1
+-  rw [hr t ht]
+-  exact (F _ ht).1
++  obtain ⟨v,hv,H⟩ := join_flows (sphereField M e) (fun x => sq x ≤ 1)
++    (fun k _ => by simpa only [signedField] using forward_ball M e k hx)
++  exact ⟨v,hv,fun t => (H t).2,fun t => block_bound (H t).1⟩
+ 
+ lemma Bounded.shift (hv : Bounded M e v) (t : ℝ) :
+     Bounded M e (fun s => v (t+s)) :=
+--- a/ThreeBody/SpatialContact.lean
++++ b/ThreeBody/SpatialContact.lean
+@@ -29,33 +29,24 @@
+ lemma clear_punctured (h : Valid M e (z t)) (hp : 0 < R (z t))
+     (hd : HasDerivAt z (flow M e (z t)) t) :
+     ∀ᶠ s in 𝓝[≠] t, Clear z s := by
+-  have hh := hd.continuousAt
+-  have hb := β_pos M e (z t)
++  have stable {w : Phase → ℝ} (hw : Continuous w) (pos : 0 < w (z t)) :
++      ∀ᶠ s in 𝓝[≠] t, 0 < w (z s) :=
++    ((hw.continuousAt.comp hd.continuousAt).eventually (lt_mem_nhds pos)).filter_mono
++      nhdsWithin_le_nhds
+   rcases (vol_nonneg (z t)).eq_or_lt with hv|hv
+-  · have h₁ (ha : 0 < r₁ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₁ (z s) :=
+-      ((r₁_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
+-    have h₂ (ha : 0 < r₂ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₂ (z s) :=
+-      ((r₂_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
+-    have h₃ (ha : 0 < r₃ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₃ (z s) :=
+-      ((r₃_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
++  · have hb := β_pos M e (z t)
+     rcases h.binary hp hv.symm with ⟨_,a,b,c⟩|⟨_,a,b,c⟩|⟨_,a,b,c⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.1) (β M e (z t) • (field M e (z t)).1.1) t :=
+-        hd.fst.fst
+-      filter_upwards [simple_root hx hb c,h₂ a,h₃ b] with s hr hs ht
++    · filter_upwards [simple_root (x := fun s => (z s).1.1) hd.fst.fst hb c,
++        stable r₂_continuous a,stable r₃_continuous b] with s hr hs ht
+       exact (vol_pos _).mpr ⟨hr,hs,ht⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.2.1) (β M e (z t) • (field M e (z t)).1.2.1) t :=
+-        hd.fst.snd.fst
+-      filter_upwards [simple_root hx hb c,h₃ a,h₁ b] with s hr hs ht
+-      exact (vol_pos _).mpr ⟨ht,hr,hs⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.2.2) (β M e (z t) • (field M e (z t)).1.2.2) t :=
+-        hd.fst.snd.snd
+-      filter_upwards [simple_root hx hb c,h₁ a,h₂ b] with s hr hs ht
+-      exact (vol_pos _).mpr ⟨hs,ht,hr⟩
+-  exact ((vol_continuous.continuousAt.comp hh).eventually (lt_mem_nhds hv)).filter_mono
+-    nhdsWithin_le_nhds
++    · filter_upwards [stable r₁_continuous b,
++        simple_root (x := fun s => (z s).1.2.1) hd.fst.snd.fst hb c,stable r₃_continuous a]
++        with s hr hs ht
++      exact (vol_pos _).mpr ⟨hr,hs,ht⟩
++    · filter_upwards [stable r₁_continuous a,stable r₂_continuous b,
++        simple_root (x := fun s => (z s).1.2.2) hd.fst.snd.snd hb c] with s hr hs ht
++      exact (vol_pos _).mpr ⟨hr,hs,ht⟩
++  exact stable vol_continuous hv
+ 
+ namespace Run
+ variable (H : Run M e z)
+--- a/ThreeBody/SpatialGlobal.lean
++++ b/ThreeBody/SpatialGlobal.lean
+@@ -34,41 +34,38 @@
+   simpa only [neg_neg] using a.same b (fun _ h => along_smooth M e _ h)
+     (by simpa only [neg_zero] using he) (right_mem_Icc.mpr (neg_nonneg.mpr ht))
+ 
++/-- Construct a complete path from two forward paths, one for each sign of
++the field. The common initial point makes their derivatives agree after
++reversing the second clock. The two paths preserve the same predicate. -/
++lemma join_flows {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
++    (F : X → X) (P : X → Prop) {x : X}
++    (half : ∀ k : ℝ, ‖k‖ = 1 → ∃ z : ℝ → X, z 0 = x ∧
++      ∀ t ≥ 0, P (z t) ∧ HasDerivAt z (k • F (z t)) t) :
++    ∃ y : ℝ → X, y 0 = x ∧ ∀ t, P (y t) ∧ HasDerivAt y (F (y t)) t := by
++  obtain ⟨z,hz,h⟩ := half 1 (by simp)
++  obtain ⟨w,hw,g⟩ := half (-1) (by simp)
++  let y := splice (fun s => w (-s)) z 0
++  have h₀ : z 0 = w (-0) := by rw [neg_zero,hw,hz]
++  have hl (s : ℝ) (hs : s ≤ 0) : y s = w (-s) := before _ _ hs
++  have hr (s : ℝ) (hs : 0 ≤ s) : y s = z s := by
++    simpa only [sub_zero] using after (z := fun u => w (-u)) h₀ hs
++  refine ⟨y,(hr 0 le_rfl).trans hz,fun t => ⟨?_,?_⟩⟩
++  · rcases le_total t 0 with ht|ht
++    · rw [hl t ht]; exact (g _ (neg_nonneg.mpr ht)).1
++    rw [hr t ht]; exact (h _ ht).1
++  apply derivative_on_sides (l := fun s => w (-s)) hl hr
++  · intro ht
++    rw [hl t ht]
++    have hd := (g (-t) (neg_nonneg.mpr ht)).2.scomp t (hasDerivAt_id' t).neg
++    simpa only [Function.comp_def, Pi.neg_apply, neg_one_smul, neg_neg] using hd
++  intro ht
++  rw [hr t ht]
++  simpa only [one_smul] using (h t ht).2
++
+ theorem complete_flow (M : Masses) (e : ℝ) (hp : 0 < R p) :
+     ∃! z : ℝ → Phase, z 0 = p ∧ Full M e z := by
+-  obtain ⟨z,hz,h⟩ := forward M e hp (k := 1) (by simp)
+-  obtain ⟨w,hw,h'⟩ := forward M e hp (k := -1) (by simp)
+-  let y (t : ℝ) := if t ≤ 0 then w (-t) else z t
+-  have hl (t : ℝ) (ht : t ≤ 0) : y t = w (-t) := ite_eq_left ht
+-  have hr (t : ℝ) (ht : 0 ≤ t) : y t = z t := by
+-    rcases ht.eq_or_lt with hn|hn
+-    · rw [← hn,hl 0 le_rfl,neg_zero,hw,hz]
+-    exact ite_eq_right hn.not_ge
+-  have dl (t : ℝ) (ht : t ≤ 0) :
+-      HasDerivAt (fun s => w (-s)) (flow M e (y t)) t := by
+-    rw [hl t ht]
+-    have hd := (h' (-t) (neg_nonneg.mpr ht)).2.scomp t (hasDerivAt_id' t).neg
+-    simpa only [along,Function.comp_def,Pi.neg_apply,neg_one_smul,neg_neg] using hd
+-  have dr (t : ℝ) (ht : 0 ≤ t) : HasDerivAt z (flow M e (y t)) t := by
+-    rw [hr t ht]
+-    simpa only [along,one_smul] using (h t ht).2
+-  have h₀ := (hr 0 le_rfl).trans hz
+-  have hc : Full M e y := by
+-    intro t
+-    constructor
+-    · rcases le_total t 0 with ht|ht
+-      · rw [hl t ht]; exact (h' _ (neg_nonneg.mpr ht)).1
+-      rw [hr t ht]; exact (h _ ht).1
+-    rcases lt_trichotomy t 0 with ht|rfl|ht
+-    · exact (dl t ht.le).congr_of_eventuallyEq
+-        (eventually_of_mem (ge_mem_nhds ht) fun u hu => hl u hu)
+-    · have h₁ : HasDerivWithinAt y (flow M e (y 0)) (Iic 0) 0 :=
+-        (dl 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hl u hu) self_mem_Iic
+-      have h₂ : HasDerivWithinAt y (flow M e (y 0)) (Ici 0) 0 :=
+-        (dr 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hr u hu) self_mem_Ici
+-      exact (h₁.union h₂).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-    exact (dr t ht.le).congr_of_eventuallyEq
+-      (eventually_of_mem (le_mem_nhds ht) fun u hu => hr u hu)
+-  exact ⟨y,⟨h₀,hc⟩,fun _ hh => hh.2.unique hc (hh.1.trans h₀.symm)⟩
++  obtain ⟨y,hy,g⟩ := join_flows (flow M e) (fun z => 0 < R z)
++    (fun _ hk => forward M e hp hk.le)
++  exact ⟨y,⟨hy,g⟩,fun _ h => h.2.unique g (h.1.trans hy.symm)⟩
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpatialSqueeze.lean
++++ b/ThreeBody/SpatialSqueeze.lean
+@@ -22,25 +22,15 @@
+   positivity
+ 
+ lemma inward_deriv (j r : ℝ) : HasDerivAt (inwardSq j) (2*min r 0) r := by
+-  have hl (s : ℝ) (hs : s ≤ 0) : inwardSq j s = j + s^2 := by
+-    rw [inwardSq,min_eq_left hs]
+-  have hr (s : ℝ) (hs : 0 ≤ s) : inwardSq j s = j := by
+-    simp [inwardSq,min_eq_right hs]
+-  have dl (s : ℝ) : HasDerivAt (fun u : ℝ => j + u^2) (2*s) s := by
+-    simpa using ((hasDerivAt_id' s).pow 2).const_add j
+-  rcases lt_trichotomy r 0 with h|rfl|h
+-  · rw [min_eq_left h.le]
+-    exact (dl _).congr_of_eventuallyEq (eventually_of_mem (ge_mem_nhds h) fun u hu => hl u hu)
+-  · simp only [min_self,mul_zero]
+-    have h₁ : HasDerivWithinAt (inwardSq j) 0 (Iic 0) 0 :=
+-      (show HasDerivAt (fun u : ℝ => j + u^2) 0 0 by simpa using dl 0).hasDerivWithinAt.congr_of_mem
+-        (fun u hu => hl u hu) self_mem_Iic
+-    have h₂ : HasDerivWithinAt (inwardSq j) 0 (Ici 0) 0 :=
+-      (hasDerivAt_const 0 j).hasDerivWithinAt.congr_of_mem (fun u hu => hr u hu) self_mem_Ici
+-    exact (h₁.union h₂).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-  rw [min_eq_right h.le,mul_zero]
+-  exact (hasDerivAt_const _ j).congr_of_eventuallyEq
+-    (eventually_of_mem (le_mem_nhds h) fun u hu => hr u hu)
++  apply derivative_on_sides (T := 0) (l := fun u => j + u^2) (r := fun _ => j)
++  · exact fun _ h => by rw [inwardSq,min_eq_left h]
++  · exact fun _ h => by simp [inwardSq,min_eq_right h]
++  · intro h
++    rw [min_eq_left h]
++    simpa using ((hasDerivAt_id' r).pow 2).const_add j
++  intro h
++  rw [min_eq_right h,mul_zero]
++  exact hasDerivAt_const _ j
+ 
+ def cutoff (e j : ℝ) := j / (2 * (1 + |e|))
+ 
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -791,8 +791,8 @@
+ * [`Variational.acceleration_control`](../ThreeBody/RegularFinish.lean#L20)
+ * [`Variational.end_velocity`](../ThreeBody/RegularFinish.lean#L28)
+ * [`Variational.finishDynamics`](../ThreeBody/RegularFinish.lean#L54)
+-* [`Sundman.Pieces.slope`](../ThreeBody/RegularPieces.lean#L57)
+-* [`Sundman.Pieces.conserved`](../ThreeBody/RegularPieces.lean#L68)
++* [`Sundman.Pieces.slope`](../ThreeBody/RegularPieces.lean#L47)
++* [`Sundman.Pieces.conserved`](../ThreeBody/RegularPieces.lean#L58)
+ * [`Uniform.project_built`](../ThreeBody/RestoreEjection.lean#L27)
+ * [`Uniform.project_builtV`](../ThreeBody/RestoreEjection.lean#L31)
+ * [`Uniform.view_built`](../ThreeBody/RestoreEjection.lean#L35)
+@@ -855,11 +855,11 @@
+ * [`Seven.Plan.displacement`](../ThreeBody/SevenRefine.lean#L33)
+ * [`Seven.centers`](../ThreeBody/SevenTable.lean#L18)
+ * [`Flight.end_zero`](../ThreeBody/ShapeLock.lean#L66)
+-* [`Sundman.weight_pos`](../ThreeBody/ShapeMinimum.lean#L24)
+-* [`Sundman.kappa_pos`](../ThreeBody/ShapeMinimum.lean#L32)
+-* [`Sundman.tangent`](../ThreeBody/ShapeMinimum.lean#L39)
+-* [`Sundman.weighted`](../ThreeBody/ShapeMinimum.lean#L45)
+-* [`Sundman.binding_eq`](../ThreeBody/ShapeMinimum.lean#L69)
++* [`Sundman.weight_pos`](../ThreeBody/ShapeMinimum.lean#L30)
++* [`Sundman.kappa_pos`](../ThreeBody/ShapeMinimum.lean#L34)
++* [`Sundman.tangent`](../ThreeBody/ShapeMinimum.lean#L65)
++* [`Sundman.weighted`](../ThreeBody/ShapeMinimum.lean#L77)
++* [`Sundman.binding_eq`](../ThreeBody/ShapeMinimum.lean#L110)
+ * [`match_columns`](../ThreeBody/Shapes.lean#L22)
+ * [`meeting_of_shape`](../ThreeBody/Shapes.lean#L36)
+ * [`pole_shape`](../ThreeBody/Shapes.lean#L59)
+--- a/docs/AuditHistory.md
++++ b/docs/AuditHistory.md
+@@ -83,9 +83,9 @@
+ 
+ * [`Release.subtract_columns`](../ThreeBody/BrakeBound.lean#L16)
+ * [`Release.Drop.fixed_center`](../ThreeBody/BrakeBound.lean#L21)
+-* [`Release.Drop.center_difference`](../ThreeBody/BrakeBound.lean#L30)
+-* [`Release.Contact.spending`](../ThreeBody/BrakeBound.lean#L36)
+-* [`Release.Contact.displacement`](../ThreeBody/BrakeBound.lean#L54)
++* [`Release.Drop.center_difference`](../ThreeBody/BrakeBound.lean#L34)
++* [`Release.Contact.spending`](../ThreeBody/BrakeBound.lean#L38)
++* [`Release.Contact.displacement`](../ThreeBody/BrakeBound.lean#L56)
+ * [`Release.Drop.truncate`](../ThreeBody/BrakePrefix.lean#L22)
+ * [`Release.Drop.agree`](../ThreeBody/BrakePrefix.lean#L27)
+ * [`Release.Drop.bounded`](../ThreeBody/BrakePrefix.lean#L35)
+--- a/docs/AuditHorizon.md
++++ b/docs/AuditHorizon.md
+@@ -107,8 +107,8 @@
+ * [`Space.Horizon.last_small`](../ThreeBody/SpatialRatio.lean#L52)
+ * [`Space.Horizon.inward_pos`](../ThreeBody/SpatialSqueeze.lean#L20)
+ * [`Space.Horizon.inward_deriv`](../ThreeBody/SpatialSqueeze.lean#L24)
+-* [`Space.Horizon.cutoff_pos`](../ThreeBody/SpatialSqueeze.lean#L47)
+-* [`Space.Horizon.ratio_sign`](../ThreeBody/SpatialSqueeze.lean#L51)
++* [`Space.Horizon.cutoff_pos`](../ThreeBody/SpatialSqueeze.lean#L37)
++* [`Space.Horizon.ratio_sign`](../ThreeBody/SpatialSqueeze.lean#L41)
+ * [`Space.Horizon.inertia_pos`](../ThreeBody/SpatialReserve.lean#L20)
+ * [`Space.Horizon.angular_constant`](../ThreeBody/SpatialReserve.lean#L25)
+ * [`Space.Horizon.gap`](../ThreeBody/SpatialReserve.lean#L44)
+--- a/docs/AuditIntegrals.md
++++ b/docs/AuditIntegrals.md
+@@ -147,9 +147,10 @@
+ * [`Space.Tidal.Shooting.Inclined.angular_vector`](../ThreeBody/SpaceFlyoutSlopeTotal.lean#L70)
+ * [`Space.Tidal.Shooting.Inclined.vector_eq`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L31)
+ * [`Space.Tidal.Shooting.Inclined.total_zero`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L38)
+-* [`Space.Tidal.Shooting.Inclined.Approach.conserved`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L50)
+-* [`Space.Tidal.Shooting.Inclined.Approach.fixed_total`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L72)
+-* [`Space.Tidal.Shooting.Inclined.Approach.both`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L78)
++* [`Space.Tidal.Shooting.Inclined.angular_on`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L48)
++* [`Space.Tidal.Shooting.Inclined.Approach.conserved`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L73)
++* [`Space.Tidal.Shooting.Inclined.Approach.fixed_total`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L78)
++* [`Space.Tidal.Shooting.Inclined.Approach.both`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L84)
+ * [`Space.Tidal.Shooting.Inclined.Layout.side_norm`](../ThreeBody/SpaceFlyoutSlopeSteer.lean#L37)
+ * [`Space.Tidal.Shooting.Inclined.Layout.lever_pos`](../ThreeBody/SpaceFlyoutSlopeSteer.lean#L43)
+ * [`Space.Tidal.Shooting.Inclined.Layout.steer_bias`](../ThreeBody/SpaceFlyoutSlopeSteer.lean#L47)
+--- a/docs/AuditLaunches.md
++++ b/docs/AuditLaunches.md
+@@ -27,8 +27,8 @@
+ 
+ **Minimum of the shape potential and the inward speed required for collision**
+ 
+-* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77)
+-* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L87)
++* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L118)
++* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L128)
+ * [`Sundman.Approach.comparison`](../ThreeBody/RadialBound.lean#L27)
+ * [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81)
+ * [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94)
+@@ -207,10 +207,10 @@
+ 
+ ## The geometry of a direct fall
+ 
+-* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L13)
+-* [`Sundman.weighted_eq`](../ThreeBody/ShapeEquality.lean#L21)
+-* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L52)
+-* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L63)
++* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L18)
++* [`Sundman.weighted_eq`](../ThreeBody/ShapeMinimum.lean#L90)
++* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L25)
++* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L30)
+ * [`BestShape.force`](../ThreeBody/ShapeComparison.lean#L32)
+ * [`Euler.Path.kinetic_gap`](../ThreeBody/ShapeComparison.lean#L72)
+ * [`Form.tensor_square`](../ThreeBody/ShapeComparison.lean#L85)
+--- a/docs/AuditMotion.md
++++ b/docs/AuditMotion.md
+@@ -87,11 +87,11 @@
+ * [`Brake.RegularPart.chord`](../ThreeBody/KineticCeiling.lean#L38)
+ * [`Brake.RegularPart.spent_lower`](../ThreeBody/KineticCeiling.lean#L49)
+ * [`Brake.RegularPart.spent_bound`](../ThreeBody/KineticCeiling.lean#L59)
+-* [`Release.center_sub`](../ThreeBody/DriftingCenter.lean#L16)
+-* [`Release.speed_with_center`](../ThreeBody/DriftingCenter.lean#L20)
+-* [`Release.Stretch.center_rate`](../ThreeBody/DriftingCenter.lean#L43)
+-* [`Release.Stretch.center_line`](../ThreeBody/DriftingCenter.lean#L52)
+-* [`Release.Stretch.center_between`](../ThreeBody/DriftingCenter.lean#L65)
++* [`Release.center_sub`](../ThreeBody/BrakeBound.lean#L30)
++* [`Release.speed_with_center`](../ThreeBody/ReleaseCompact.lean#L16)
++* [`Release.Stretch.center_rate`](../ThreeBody/DriftingCenter.lean#L20)
++* [`Release.Stretch.center_line`](../ThreeBody/DriftingCenter.lean#L29)
++* [`Release.Stretch.center_between`](../ThreeBody/DriftingCenter.lean#L42)
+ * [`Release.cap_pos`](../ThreeBody/FlightAllowance.lean#L27)
+ * [`Release.cap_gt`](../ThreeBody/FlightAllowance.lean#L30)
+ * [`Release.Stretch.regularPart`](../ThreeBody/FlightAllowance.lean#L37)
+--- a/docs/AuditShape.md
++++ b/docs/AuditShape.md
+@@ -113,13 +113,13 @@
+ 
+ ## A sharp boundary for the inward speed
+ 
+-* [`Sundman.defect_eq`](../ThreeBody/BindingGap.lean#L14)
+-* [`Sundman.defect_nonneg`](../ThreeBody/BindingGap.lean#L20)
+-* [`Sundman.defect_zero`](../ThreeBody/BindingGap.lean#L23)
+-* [`Sundman.weighted_gap`](../ThreeBody/BindingGap.lean#L30)
+-* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L37)
+-* [`Sundman.binding_rigid`](../ThreeBody/BindingGap.lean#L69)
+-* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L80)
++* [`Sundman.defect_eq`](../ThreeBody/ShapeMinimum.lean#L42)
++* [`Sundman.defect_nonneg`](../ThreeBody/ShapeMinimum.lean#L48)
++* [`Sundman.defect_zero`](../ThreeBody/ShapeMinimum.lean#L51)
++* [`Sundman.weighted_gap`](../ThreeBody/ShapeMinimum.lean#L58)
++* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L11)
++* [`Sundman.binding_rigid`](../ThreeBody/ShapeMinimum.lean#L140)
++* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L20)
+ * [`Sundman.Approach.radial_rigidity`](../ThreeBody/RadialEquality.lean#L21)
+ * [`Sundman.Approach.radial_initial`](../ThreeBody/RadialEquality.lean#L48)
+ * [`Sundman.EventuallyCollides.rigid`](../ThreeBody/RadialEquality.lean#L65)
+--- a/docs/AuditSides.md
++++ b/docs/AuditSides.md
+@@ -253,18 +253,19 @@
+ * [`Release.impulse_sq`](../ThreeBody/SpinClearance.lean#L32)
+ * [`Release.Drop.pair_clearance`](../ThreeBody/SpinClearance.lean#L40)
+ * [`Release.Drop.separation`](../ThreeBody/SpinClearance.lean#L55)
+-* [`Release.speed_lower`](../ThreeBody/ReleaseCompact.lean#L15)
+-* [`Release.Drop.velocity_bound`](../ThreeBody/ReleaseCompact.lean#L38)
+-* [`Release.Drop.travel`](../ThreeBody/ReleaseCompact.lean#L52)
+-* [`Release.safe_compact`](../ThreeBody/ReleaseCompact.lean#L65)
+-* [`Release.safe_regular`](../ThreeBody/ReleaseCompact.lean#L70)
++* [`Release.speed_lower`](../ThreeBody/ReleaseCompact.lean#L33)
++* [`Release.Drop.velocity_bound`](../ThreeBody/ReleaseCompact.lean#L40)
++* [`Release.Drop.travel`](../ThreeBody/ReleaseCompact.lean#L54)
++* [`Release.safe_compact`](../ThreeBody/ReleaseCompact.lean#L67)
++* [`Release.safe_regular`](../ThreeBody/ReleaseCompact.lean#L72)
+ 
+ ## Reaching a regular first alignment
+ 
+ * [`Release.bounded_extension`](../ThreeBody/ContinueTime.lean#L12)
+ * [`Release.before`](../ThreeBody/ContinueTime.lean#L41)
+ * [`Release.after`](../ThreeBody/ContinueTime.lean#L45)
+-* [`Release.splice_derivative`](../ThreeBody/ContinueTime.lean#L50)
++* [`Release.derivative_on_sides`](../ThreeBody/ContinueTime.lean#L52)
++* [`Release.splice_derivative`](../ThreeBody/ContinueTime.lean#L65)
+ * [`Release.past_end`](../ThreeBody/RegularExit.lean#L36)
+ * [`Release.regular_exit`](../ThreeBody/RegularExit.lean#L76)
+ * [`Release.area_cont`](../ThreeBody/ReleaseWindow.lean#L20)
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -332,13 +332,14 @@
+ * [`Space.clear_open`](../ThreeBody/SpatialContact.lean#L21)
+ * [`Space.simple_root`](../ThreeBody/SpatialContact.lean#L24)
+ * [`Space.clear_punctured`](../ThreeBody/SpatialContact.lean#L29)
+-* [`Space.Run.clear`](../ThreeBody/SpatialContact.lean#L64)
+-* [`Space.Run.pieces`](../ThreeBody/SpatialContact.lean#L67)
+-* [`Space.Run.finitely_many`](../ThreeBody/SpatialContact.lean#L73)
++* [`Space.Run.clear`](../ThreeBody/SpatialContact.lean#L55)
++* [`Space.Run.pieces`](../ThreeBody/SpatialContact.lean#L58)
++* [`Space.Run.finitely_many`](../ThreeBody/SpatialContact.lean#L64)
+ * [`Space.Full.cont`](../ThreeBody/SpatialGlobal.lean#L17)
+ * [`Space.Full.reverse`](../ThreeBody/SpatialGlobal.lean#L20)
+ * [`Space.Full.unique`](../ThreeBody/SpatialGlobal.lean#L24)
+-* [`Space.complete_flow`](../ThreeBody/SpatialGlobal.lean#L37)
++* [`Space.join_flows`](../ThreeBody/SpatialGlobal.lean#L40)
++* [`Space.complete_flow`](../ThreeBody/SpatialGlobal.lean#L65)
+ * [`Space.region_open`](../ThreeBody/SpatialContinue.lean#L18)
+ * [`Space.trapping`](../ThreeBody/SpatialContinue.lean#L20)
+ * [`Space.forward`](../ThreeBody/SpatialContinue.lean#L40)
+--- a/docs/AuditSpin.md
++++ b/docs/AuditSpin.md
+@@ -26,15 +26,15 @@
+ * [`Space.Tidal.Shooting.Shift.Arc.binding_shift`](../ThreeBody/SpaceFlyoutShiftInterior.lean#L75)
+ * [`Space.Tidal.Shooting.Shift.Arc.near_energy`](../ThreeBody/SpaceFlyoutShiftInterior.lean#L96)
+ * [`Space.Tidal.Shooting.Shift.Arc.conserved`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L32)
+-* [`Space.Tidal.Shooting.Shift.Arc.fixed_total`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L54)
+-* [`Space.Tidal.Shooting.Shift.Arc.exterior_area`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L58)
+-* [`Space.Tidal.Shooting.Shift.Arc.speed_bounds`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L79)
++* [`Space.Tidal.Shooting.Shift.Arc.fixed_total`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L36)
++* [`Space.Tidal.Shooting.Shift.Arc.exterior_area`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L40)
++* [`Space.Tidal.Shooting.Shift.Arc.speed_bounds`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L45)
+ * [`Space.Tidal.Shooting.Shift.Passage.inner`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L27)
+ * [`Space.Tidal.Shooting.Shift.Passage.outer`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L30)
+ * [`Space.Tidal.Shooting.Shift.Passage.ratio`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L33)
+ * [`Space.Tidal.Shooting.Shift.Passage.far`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L38)
+-* [`Space.Tidal.Shooting.Shift.Passage.law`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L47)
+-* [`Space.Tidal.Shooting.Shift.Passage.balance`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L84)
++* [`Space.Tidal.Shooting.Shift.Passage.law`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L42)
++* [`Space.Tidal.Shooting.Shift.Passage.balance`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L45)
+ * [`Space.Tidal.Shooting.Shift.Arc.path`](../ThreeBody/SpaceFlyoutShiftPath.lean#L40)
+ 
+ ## The full interval including collisions
+--- a/docs/AuditSteps.md
++++ b/docs/AuditSteps.md
+@@ -97,8 +97,8 @@
+ 
+ * [`Space.Steps.bounded_globe`](../ThreeBody/SpatialBallFlow.lean#L23)
+ * [`Space.Steps.ball_flow`](../ThreeBody/SpatialBallFlow.lean#L26)
+-* [`Space.Steps.Bounded.shift`](../ThreeBody/SpatialBallFlow.lean#L64)
+-* [`Space.Steps.Bounded.short`](../ThreeBody/SpatialBallFlow.lean#L68)
++* [`Space.Steps.Bounded.shift`](../ThreeBody/SpatialBallFlow.lean#L32)
++* [`Space.Steps.Bounded.short`](../ThreeBody/SpatialBallFlow.lean#L36)
+ * [`Space.Steps.linear_sign`](../ThreeBody/SpatialBall.lean#L18)
+ * [`Space.Steps.stay`](../ThreeBody/SpatialBall.lean#L47)
+ * [`Space.Steps.forward_ball`](../ThreeBody/SpatialBall.lean#L58)
+--- a/docs/AuditTuning.md
++++ b/docs/AuditTuning.md
+@@ -279,9 +279,10 @@
+ * [`Space.Tidal.Shooting.Tilt.Chosen.change`](../ThreeBody/SpaceFlyoutKickEnergy.lean#L70)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.close_lenz`](../ThreeBody/SpaceFlyoutKickEnergy.lean#L83)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.close_base`](../ThreeBody/SpaceFlyoutKickEnergy.lean#L93)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.approach`](../ThreeBody/SpaceFlyoutKickConserve.lean#L36)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.exterior_area`](../ThreeBody/SpaceFlyoutKickConserve.lean#L58)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.transverse`](../ThreeBody/SpaceFlyoutKickConserve.lean#L78)
++* [`Space.Tidal.Shooting.Tilt.outer_balance`](../ThreeBody/SpaceFlyoutKickConserve.lean#L34)
++* [`Space.Tidal.Shooting.Tilt.Chosen.approach`](../ThreeBody/SpaceFlyoutKickConserve.lean#L58)
++* [`Space.Tidal.Shooting.Tilt.Chosen.exterior_area`](../ThreeBody/SpaceFlyoutKickConserve.lean#L80)
++* [`Space.Tidal.Shooting.Tilt.Chosen.transverse`](../ThreeBody/SpaceFlyoutKickConserve.lean#L85)
+ * [`Space.Tidal.Shooting.Tilt.Kick.face_norm`](../ThreeBody/SpaceFlyoutKickAxis.lean#L36)
+ * [`Space.Tidal.Shooting.Tilt.Kick.area_eq`](../ThreeBody/SpaceFlyoutKickAxis.lean#L39)
+ * [`Space.Tidal.Shooting.Tilt.Kick.face_rate`](../ThreeBody/SpaceFlyoutKickAxis.lean#L44)
+--- a/docs/AuditWave.md
++++ b/docs/AuditWave.md
+@@ -30,13 +30,15 @@
+ * [`Space.Tidal.Shooting.Wave.Orbit.r_nonnegative`](../ThreeBody/SpaceFlyoutWaveOrbit.lean#L93)
+ * [`Space.Tidal.Shooting.Wave.clock_rate`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L30)
+ * [`Space.Tidal.Shooting.Wave.norm_rate`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L36)
+-* [`Space.Tidal.Shooting.Wave.Bridge.inner`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L55)
+-* [`Space.Tidal.Shooting.Wave.Bridge.outer`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L58)
+-* [`Space.Tidal.Shooting.Wave.Bridge.ratio`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L61)
+-* [`Space.Tidal.Shooting.Wave.Bridge.area`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L67)
+-* [`Space.Tidal.Shooting.Wave.Bridge.far`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L72)
+-* [`Space.Tidal.Shooting.Wave.Bridge.law`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L26)
+-* [`Space.Tidal.Shooting.Wave.Bridge.balance`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L63)
++* [`Space.Tidal.Shooting.Wave.Bridge.outward`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L54)
++* [`Space.Tidal.Shooting.Wave.Bridge.inner`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L66)
++* [`Space.Tidal.Shooting.Wave.Bridge.outer`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L69)
++* [`Space.Tidal.Shooting.Wave.Bridge.ratio`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L72)
++* [`Space.Tidal.Shooting.Wave.Bridge.area`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L78)
++* [`Space.Tidal.Shooting.Wave.Bridge.far`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L83)
++* [`Space.Tidal.Shooting.Wave.Bridge.law_at`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L26)
++* [`Space.Tidal.Shooting.Wave.Bridge.law`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L68)
++* [`Space.Tidal.Shooting.Wave.Bridge.balance`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L71)
+ * [`Space.Tidal.Shooting.Wave.xy_axis`](../ThreeBody/SpaceFlyoutWavePhysical.lean#L23)
+ * [`Space.Tidal.Shooting.Wave.exists_outgoing`](../ThreeBody/SpaceFlyoutWavePhysical.lean#L26)
+ 
+--- a/docs/ExactLaunch.md
++++ b/docs/ExactLaunch.md
+@@ -106,7 +106,7 @@
+ d^2 \ge 2eI+2\kappa\sqrt I .
+ ```
+ 
+-**Equality forces an equilateral start and a common inward rate.** Along any candidate approach the right side minus the left side increases or stays constant and cannot exceed zero. If it starts at zero, it stays there. The [derivative calculation](../ThreeBody/RadialEquality.lean#L21) forces the gravitational binding energy to be as small as possible at the given size. [Only an equilateral triangle attains that minimum](../ThreeBody/BindingGap.lean#L69). The [full conclusion](../ThreeBody/RadialEquality.lean#L65) applies even with the permitted earlier collisions.
++**Equality forces an equilateral start and a common inward rate.** Along any candidate approach the right side minus the left side increases or stays constant and cannot exceed zero. If it starts at zero, it stays there. The [derivative calculation](../ThreeBody/RadialEquality.lean#L21) forces the gravitational binding energy to be as small as possible at the given size. [Only an equilateral triangle attains that minimum](../ThreeBody/ShapeMinimum.lean#L140). The [full conclusion](../ThreeBody/RadialEquality.lean#L65) applies even with the permitted earlier collisions.
+ 
+ Here is a 3–4–5 triangle exactly on the boundary. Its angular momentum is zero and it starts by shrinking. The program [rules out triple collision](../ThreeBody/ExactExamples.lean#L93).
+ 
+--- a/docs/LineupTime.md
++++ b/docs/LineupTime.md
+@@ -64,4 +64,4 @@
+ 3. Set $`d=\sqrt{ih}`$. The angle $`\arctan(f/d)`$ increases at least as fast as $`d/i=h\sqrt h/\kappa`$. It has less than $`\pi`$ radians left to travel. [A tighter bound uses the initial value](../ThreeBody/FreeTimer.lean#L51).
+ 4. Starting from rest sets the angle to zero. Only $`\pi/2`$ radians remain. The kinetic energy becomes [strictly positive](../ThreeBody/BrakeShrink.lean#L59) before contact, so the time inequality is [strict](../ThreeBody/BrakeTimer.lean).
+ 
+-The difference between the two mass factors can be checked separately. Apply the [weighted inequality](../ThreeBody/ShapeMinimum.lean#L45) with weights $`m_i m_j/M`$ and lengths $`\sqrt{(m_i+m_j)/(m_i m_j)}`$. The weighted sum of squared lengths is 2. Equality requires all three artificial lengths to agree, which forces equal masses. [Formal calculation](../ThreeBody/TimeFactors.lean#L66)
++The difference between the two mass factors can be checked separately. Apply the [weighted inequality](../ThreeBody/ShapeMinimum.lean#L77) with weights $`m_i m_j/M`$ and lengths $`\sqrt{(m_i+m_j)/(m_i m_j)}`$. The weighted sum of squared lengths is 2. Equality requires all three artificial lengths to agree, which forces equal masses. [Formal calculation](../ThreeBody/TimeFactors.lean#L66)
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -226,7 +226,7 @@
+ | Do ordinary solutions and direct falls qualify? | [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46), [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87) |
+ | What is conserved? | [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98), [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114) |
+ | What rules out total collision without a simulation? | [`Sundman.exclude_spin`](../ThreeBody/Sundman.lean#L94), [`Sundman.exclude_outward`](../ThreeBody/Sundman.lean#L99), [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94) |
+-| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
++| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L118), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
+ | Is there a necessary and sufficient test at nonnegative energy for an equilateral triangle? | [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84), [`Sundman.equilateral_energy`](../ThreeBody/Equilateral.lean#L94) |
+ | How early and how late can the collision happen at those energies? | [`Sundman.Total.earliest`](../ThreeBody/CollapseClock.lean#L80), [`Sundman.Total.latest`](../ThreeBody/CollapseClock.lean#L67), [`Sundman.Total.parabolic_clock`](../ThreeBody/ParabolicClock.lean#L48) |
+ | What happens to a launch that reaches collision at exactly one sixth of a time unit? | [`UnitTriangle.exact_launch`](../ThreeBody/UnitTriangle.lean#L97), [`UnitTriangle.perturbed`](../ThreeBody/UnitTriangle.lean#L72) |
+@@ -562,7 +562,7 @@
+ | --- | --- |
+ | What does a physical flight have to satisfy? | [Contact conditions](../ThreeBody/SpatialFlight.lean#L18) · [Equations and domain](../ThreeBody/SpatialFlight.lean#L26) |
+ | How general is the starting data? | [Masses](../ThreeBody/Masses.lean) · [Ordinary start](../ThreeBody/SpaceLift.lean#L25) · [Choice of coordinates](../ThreeBody/SpatialChoice.lean#L75) |
+-| Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L37) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
++| Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L65) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
+ | Why does a finite endpoint mean total collapse? | [Close pairs](../ThreeBody/SpatialOutside.lean#L25) · [Growth bound](../ThreeBody/SpatialTrap.lean#L18) · [Limit](../ThreeBody/SpatialCollapse.lean#L76) · [Physical endpoints](../ThreeBody/SpatialEnds.lean#L48) |
+ | Does every physical path have a lift? | [Physical to centered](../ThreeBody/SpatialRelative.lean#L65) · [One ordinary stretch](../ThreeBody/SpatialOrdinary.lean#L60) · [Joining the two sides](../ThreeBody/SpatialJoin.lean#L33) · [Whole interval](../ThreeBody/SpatialTrace.lean#L61) |
+ | Can the motion start at contact? | [Pair 12](../ThreeBody/SpatialBinaryStart.lean#L27) · [Pair 23](../ThreeBody/SpatialBinaryStart.lean#L43) · [Pair 31](../ThreeBody/SpatialBinaryStart.lean#L59) |
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21999 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/RadialLaunches.md
++++ b/docs/RadialLaunches.md
+@@ -96,7 +96,7 @@
+ I B_0'=J(IK-D^2)+\|IYA-DY\|^2+I\big(I F[Y]-J U\big).
+ ```
+ 
+-All three terms are nonnegative. For the last one, rescale $`Y`$ to the size of $`X`$. The potential is then minimal, since [equality in the shape inequality](../ThreeBody/ShapeEquality.lean#L52) is equivalent to being equilateral. Its [tangent inequality](../ThreeBody/ShapeComparison.lean#L32) in the squared distances gives $`I F[Y]\ge JU`$ with equality only at a minimizing shape.
++All three terms are nonnegative. For the last one, rescale $`Y`$ to the size of $`X`$. The potential is then minimal, since [equality in the shape inequality](../ThreeBody/ShapeEquality.lean#L25) is equivalent to being equilateral. Its [tangent inequality](../ThreeBody/ShapeComparison.lean#L32) in the squared distances gives $`I F[Y]\ge JU`$ with equality only at a minimizing shape.
+ 
+ Near the collision $`A\preceq \mathrm{Id}/t`$, $`I/t\to0`$ and $`D\to0`$. Thus $`B_0`$ starts with [nonnegative lower limit](../ThreeBody/ShapeDrift.lean#L77). At the ordinary end, if the triangle is equilateral, choose $`Y=X`$ there. If instead the launch is radial, $`A`$ is scalar there. Either condition gives $`B_0=0`$ at the endpoint. Monotonicity [forces equality throughout](../ThreeBody/ShapeLock.lean#L39). The first and third terms then give both radial motion and equilateral shape. This proves the [two-way restriction](../ThreeBody/EquilateralOnly.lean#L49).
+ 
+--- a/docs/Spatial.md
++++ b/docs/Spatial.md
+@@ -55,7 +55,7 @@
+ \frac{dt}{ds}=\beta(p)r_1r_2r_3,\qquad \beta(p)>0.
+ ```
+ 
+-The factor $`\beta`$ keeps the rates of the coordinates, the physical clock and $`1/R`$ bounded in the new parameter. [The lifted motion exists for every real value of that parameter](../ThreeBody/SpatialGlobal.lean#L37). The [constraints persist](../ThreeBody/SpatialRun.lean#L20).
++The factor $`\beta`$ keeps the rates of the coordinates, the physical clock and $`1/R`$ bounded in the new parameter. [The lifted motion exists for every real value of that parameter](../ThreeBody/SpatialGlobal.lean#L65). The [constraints persist](../ThreeBody/SpatialRun.lean#L20).
+ 
+ When just two bodies meet, [one root passes through zero with nonzero derivative](../ThreeBody/SpaceBinary.lean#L75). The physical clock pauses to second order in its rate, so elapsed time has a cubic leading term. It [remains strictly increasing](../ThreeBody/SpatialClock.lean#L54), even through the pause. Eliminating the auxiliary parameter gives the two-thirds power law above. The [ordinary Newton equations](../ThreeBody/SpatialInertial.lean#L38) and [contact conditions](../ThreeBody/SpatialBinary.lean) both follow.
+ 
+--- a/docs/StartingData.md
++++ b/docs/StartingData.md
+@@ -93,7 +93,7 @@
+ 
+ Each component of angular momentum satisfies the [inequality](../ThreeBody/Momentum.lean#L60) $`J^2\le A I K`$. A nonzero $`J`$ would force $`K`$ to grow at least as fast as a positive constant divided by $`T-t`$. Over the first half of **every** remaining time interval, $`W`$ would have to increase by at least the same positive amount. This contradicts its upper bound. The [formal argument](../ThreeBody/CollapseBarrier.lean#L82) needs no limit for the velocities at collision.
+ 
+-**Inward speed.** At fixed $`I`$ the binding $`U`$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L77) $`U\sqrt I\ge\kappa`$ by summing a tangent inequality over the three pairs. At $`e\ge 0`$ the quadratic inequality gives $`R<0`$ at every earlier ordinary time. Therefore
++**Inward speed.** At fixed $`I`$ the binding $`U`$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L118) $`U\sqrt I\ge\kappa`$ by summing a tangent inequality over the three pairs. At $`e\ge 0`$ the quadratic inequality gives $`R<0`$ at every earlier ordinary time. Therefore
+ 
+ ```math
+ \frac{d}{dt}\big(2eI+2\kappa\sqrt I-R^2\big)
+@@ -102,9 +102,9 @@
+ 
+ The quantity in parentheses on the left is [nondecreasing](../ThreeBody/RadialBound.lean#L27) and bounded above by $`2eI+2\kappa\sqrt I`$, which tends to zero. This proves the [inward-speed bound](../ThreeBody/RadialBound.lean#L81). It also implies that $`I^{3/4}`$ decreases at least as fast as $`(3/2)\sqrt{2\kappa}`$, giving the [upper time bound](../ThreeBody/CollapseClock.lean#L43).
+ 
+-**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/BindingGap.lean#L30) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/BindingGap.lean#L69).
++**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/ShapeMinimum.lean#L58) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/ShapeMinimum.lean#L140).
+ 
+-An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L87) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
++An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L128) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
+ 
+ ## Why the printed digits matter
+ 

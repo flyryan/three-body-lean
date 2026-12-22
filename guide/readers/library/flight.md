@@ -1,107 +1,89 @@
-# Will a departing body ever return?
+<a name="will-a-departing-body-ever-return"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../ESCAPE.md) · [How to check](../../CHECKING.md)
+# Escape and the surviving binary
 
-In a 3–4–5 release an interval calculation controls the violent part of the motion. At the last step, a bound on future changes of angular momentum protects the surviving pair. The two flight checks are specific to their starting data. The forecasts use phase bounds to skip later revolutions.
+[Index](../INDEX.md) · [Results](../ESCAPE.md) · [Verification](../../CHECKING.md)
 
-## [A kernel proof of permanent escape from Burrau’s triangle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kernel.md)
+For each of two specified releases, a finite enclosure reaches a state where an analytic estimate controls all later times. The future angular momentum loss bound prevents the bound pair from colliding. The conclusions concern these initial data and the indicated neighbourhoods.
 
-The verified path to time 72 and an estimate valid forever show that mass 3 escapes. Every pair remains at least 1/2500 apart. The full check includes 3,896 numerical steps.
+<a name="a-kernel-proof-of-permanent-escape-from-burraus-triangle"></a>
+
+## [Burrau’s 3–4–5 triangle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kernel.md)
+
+A kernel check of 3,896 steps reaches time 72. Mass 3 escapes, masses 4 and 5 remain bound, and every pair distance is at least 1/2500 throughout the future.
 
 [Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/BurrauKernel.lean#L163) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kernel.md#reproduction)
 
-## [Escape from a 36–77–85 right triangle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RightTriangle.md)
+<a name="escape-from-a-367785-right-triangle"></a>
 
-For masses 36, 77 and 85 two escape tests work at time 67. Lean verifies the 410-step flight from rest. Mass 36 escapes, the other two stay bound, and every separation stays at least 1/1000 for all time.
+## [The 36–77–85 triangle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RightTriangle.md)
+
+A 410-step check from rest reaches time 67, where two escape criteria apply. Mass 36 escapes, the other two remain bound and each distance stays at least 1/1000 for all future time.
 
 [Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/RightTriangle.lean#L15) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RightTriangle.md#reproduction)
 
-## [When one body escapes and the other two stay apart](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Escape.md)
+<a name="when-one-body-escapes-and-the-other-two-stay-apart"></a>
 
-A speed check rules out return and an energy check keeps the pair bound. Comparing spin with the largest possible future loss rules out a later inner collision. These are sufficient conditions.
+## [Sufficient conditions at one ordinary state](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Escape.md)
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTidalEscape.lean#L60) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEscape.md)
+The outward speed and binding tests imply escape with a bound pair. If the magnitude of its angular momentum exceeds the remaining possible loss, no later inner collision occurs.
 
-<details>
-<summary>Run the Lean check</summary>
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [`Check.future`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTidalEscape.lean#L60) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEscape.md) · [`ThreeBody.SpatialTidalEscape`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `Check.future` and replay its imports.
+<a name="permanent-escape-from-burraus-triangle"></a>
 
-1. `lake build ThreeBody.SpatialTidalEscape`
-2. `lake env leanchecker --fresh ThreeBody.SpatialTidalEscape`
+## [A second calculation for Burrau’s triangle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Burrau.md)
 
-</details>
-
-## [Permanent escape from Burrau’s triangle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Burrau.md)
-
-The argument bounds both how fast mass 3 escapes and how often the other two return near the limiting ellipse. Keep the early calculation with an external trajectory estimate separate from the fully checked 3,896-step proof.
+The escape rate and recurrence near the limiting ellipse are bounded. This calculation takes an external trajectory enclosure as input. The 3,896-step proof above has its own kernel check.
 
 [Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/BurrauTiming.lean#L16) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kernel.md#the-escape-speed-and-two-unit-windows) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditBurrau.md)
 
-## [How much can the starting triangle change?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Early.md)
+<a name="how-much-can-the-starting-triangle-change"></a>
 
-Vary all 18 initial coordinates by at most 2⁻⁵⁵ each. The argument for this wider range uses an enclosure computed outside Lean. The self-contained kernel calculation covers 2⁻¹²⁰⁰.
+## [Perturbing all 18 initial coordinates](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Early.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialBurrauEarlyFamily.lean#L24) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/burrau/spatial/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEarly.md)
+For Burrau the wider box of radius 2⁻⁵⁵ per coordinate uses an enclosure calculated outside Lean. The self-contained check covers radius 2⁻¹²⁰⁰.
 
-<details>
-<summary>Run the Lean check</summary>
+[`signed_family`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialBurrauEarlyFamily.lean#L24) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/burrau/spatial/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEarly.md) · [`ThreeBody.SpatialBurrauEarlyFamily`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `signed_family` and replay its imports.
+<a name="where-the-two-heavier-bodies-go"></a>
 
-1. `lake build ThreeBody.SpatialBurrauEarlyFamily`
-2. `lake env leanchecker --fresh ThreeBody.SpatialBurrauEarlyFamily`
+## [Coverage of the limiting ellipse](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Ellipse.md)
 
-</details>
-
-## [Where the two heavier bodies go](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Ellipse.md)
-
-An orbit can stay close to an ellipse while covering only one small section. For the Burrau pair the proof also shows that every part is approached repeatedly.
+In the Burrau example the relative position of the bound pair approaches every point of the limiting ellipse repeatedly.
 
 [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/BurrauTiming.lean#L16) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kernel.md#the-escape-speed-and-two-unit-windows) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEllipse.md)
 
-## [Which point on the orbit?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kepler.md)
+<a name="which-point-on-the-orbit"></a>
 
-For linear escape and a pair confined between two positive distances, one fixed ellipse and one fixed clock suffice at late times. Position and velocity errors each have a bound proportional to 1/t². The bound falls by four when time doubles.
+## [The asymptotic Kepler phase](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kepler.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialKeplerRecognition.lean#L47)
+Under linear escape and upper and strictly positive lower bounds on the pair distance, one Kepler ellipse with a fixed phase approximates both relative position and velocity with errors of order 1/t².
 
-<details>
-<summary>Run the Lean check</summary>
+[`quantified`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialKeplerRecognition.lean#L47) · [`ThreeBody.SpatialKeplerRecognition`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `quantified` and replay its imports.
+<a name="why-a-steady-escape-can-have-three-changing-speeds"></a>
 
-1. `lake build ThreeBody.SpatialKeplerRecognition`
-2. `lake env leanchecker --fresh ThreeBody.SpatialKeplerRecognition`
+## [Instantaneous relative speeds](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Speeds.md)
 
-</details>
-
-## [Why a steady escape can have three changing speeds](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Speeds.md)
-
-A velocity relative to a pair’s center can settle while speeds relative to each body keep changing. All three speeds sweep the entire interval from 4 to 19 in every sufficiently late Burrau period.
+The velocity relative to the binary centre converges. For Burrau each of the three pairwise speed norms nevertheless takes every value in [4,19] during every sufficiently late interval of one limiting period.
 
 [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/Orbits.lean#L47) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Speeds.md#reproduction) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSpeeds.md)
 
-## [How a body that escapes forever can keep getting closer](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Reversals.md)
+<a name="how-a-body-that-escapes-forever-can-keep-getting-closer"></a>
 
-The surviving pair rotates. That motion briefly closes the distance to a departing body again and again. Both certified triangles exhibit this reversal arbitrarily late.
+## [Reversals of distance rate](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Reversals.md)
+
+In both certified triangles, the motion of each member of the binary gives arbitrarily late decreases in its distance to the escaping body.
 
 [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/Orbits.lean#L68) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Reversals.md#reproduction) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditReversals.md)
 
-## [How rapidly do the escape velocity and pair energy settle?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/PairEnergy.md)
+<a name="how-rapidly-do-the-escape-velocity-and-pair-energy-settle"></a>
 
-The escaping body pulls almost equally on its two partners. Accounting for this cancellation gives a bound proportional to 1/t³ on the late energy error in the six-test escape regime. Doubling the time divides the bound by eight.
+## [Decay of the pair energy error](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/PairEnergy.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialKeplerResult.lean#L30)
+The leading common contribution to the two accelerations cancels. Under the six escape tests the late error in the pair energy is of order 1/t³.
 
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `limits` and replay its imports.
-
-1. `lake build ThreeBody.SpatialKeplerResult`
-2. `lake env leanchecker --fresh ThreeBody.SpatialKeplerResult`
-
-</details>
+[`limits`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialKeplerResult.lean#L30) · [`ThreeBody.SpatialKeplerResult`](../../CHECKING.md#checking-one-main-theorem)
 
 [Two date-by-date forecasts](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/README.md) · [How the numerical checks differ](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Checks.md)

@@ -1,133 +1,71 @@
-# How do you aim at a simultaneous collision?
+<a name="how-do-you-aim-at-a-simultaneous-collision"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../LIMITS.md) · [How to check](../../CHECKING.md)
+# Direct total collision
 
-Fix a genuine triangle, positive masses and gravity, and the velocity of its center. To meet in one unit of time without ever lining up earlier, there is exactly one choice of velocities. Prescribing nonnegative energy also determines a unique direct launch. For negative energy there can be two. The proofs compare the changes of size and shape. Estimates involving an earlier lineup answer a wider question.
+[Index](../INDEX.md) · [Results](../LIMITS.md) · [Verification](../../CHECKING.md)
 
-## [Which velocities take a triangle to total collision?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/DirectCollapse.md)
+Fix positive masses, gravity, a noncollinear configuration and a centre-of-mass velocity. A collapse is direct if no earlier syzygy occurs. A specified duration determines a unique direct launch. Specifying the energy leads to a different count.
 
-Choose a genuine triangle and a center velocity. Each positive time to a triple meeting with no earlier lineup fixes a unique set of starting velocities. Specifying the energy instead changes the count.
+<a name="which-velocities-take-a-triangle-to-total-collision"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/PhysicalLaunch.lean#L22)
+## [The boundary-value problem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/DirectCollapse.md)
 
-<details>
-<summary>Run the Lean check</summary>
+For each positive duration there is exactly one initial velocity triple leading to direct collapse. At prescribed nonnegative energy there is also a unique direct launch.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `physical_time` and replay its imports.
+[`physical_time`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/PhysicalLaunch.lean#L22) · [`ThreeBody.PhysicalLaunch`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.PhysicalLaunch`
-2. `lake env leanchecker --fresh ThreeBody.PhysicalLaunch`
+<a name="how-fast-must-the-triangle-change-shape"></a>
 
-</details>
+## [Approach to equilateral shape](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ShapeRate.md)
 
-## [How fast must the triangle change shape?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ShapeRate.md)
+A necessary rate of convergence to the equilateral shape excludes some launches even when all three distances are initially decreasing.
 
-Keep zooming in as the bodies approach. For a direct collapse the shape must approach equilateral fast enough. One explicit triangle fails this test despite all sides shrinking.
+[`exclusion_by_shape`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SlowTriangle.lean#L94) · [`ThreeBody.SlowTriangle`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SlowTriangle.lean#L94)
+<a name="which-way-must-the-triangle-turn"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Initial turning of the intermediate side](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Turning.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `exclusion_by_shape` and replay its imports.
+Orient the intermediate side of a scalene triangle from the endpoint farther from the third body. Direct collapse requires this directed edge to start turning away from the third body. The condition is only necessary.
 
-1. `lake build ThreeBody.SlowTriangle`
-2. `lake env leanchecker --fresh ThreeBody.SlowTriangle`
+[`Collapse.middle_side`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/MiddleDirection.lean#L54) · [`ThreeBody.MiddleDirection`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="test-a-launch-with-exact-numbers"></a>
 
-## [Which way must the triangle turn?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Turning.md)
+## [Exact rejection of one launch](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ExactLaunch.md)
 
-Pick the middle-length side of a triangle with three different side lengths. Look along it from the end farther from the third body. A direct collapse requires the sight line to start turning away from that third body. This test alone cannot certify a collapse.
+For one rational example the proposed velocities are excluded while two other choices have the same energy and lead to direct collapse. The test can also be inconclusive.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/MiddleDirection.lean#L54)
+[`two_others`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ExactExamples.lean#L29) · [`ThreeBody.ExactExamples`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="will-these-starting-velocities-lead-to-triple-collision"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `Collapse.middle_side` and replay its imports.
+## [Equilateral initial data](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/StartingData.md)
 
-1. `lake build ThreeBody.MiddleDirection`
-2. `lake env leanchecker --fresh ThreeBody.MiddleDirection`
+At nonnegative energy a direct collapse from an equilateral triangle requires and suffices that all relative velocities be given by the same inward dilation.
 
-</details>
+[`equilateral_test`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/Equilateral.lean#L84) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#testing-the-whole-future) · [`ThreeBody.Equilateral`](../../CHECKING.md#checking-one-main-theorem)
 
-## [Test a launch with exact numbers](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ExactLaunch.md)
+<a name="why-there-are-exactly-two-direct-launches"></a>
 
-One exact example rejects a proposed set of velocities yet admits two other choices at the same energy. The calculator can also return an inconclusive answer.
+## [Exactly two launches at small scale](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/TwoLaunches.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ExactExamples.lean#L29)
+At fixed negative energy a sufficiently small triangle has exactly two direct launches, distinguished by their arrival times. The result does not give that count at arbitrary scale.
 
-<details>
-<summary>Run the Lean check</summary>
+[`exactly_two_negative`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/TwoNegative.lean#L62) · [`ThreeBody.TwoNegative`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `two_others` and replay its imports.
+<a name="how-many-ways-can-a-triangle-collapse"></a>
 
-1. `lake build ThreeBody.ExactExamples`
-2. `lake env leanchecker --fresh ThreeBody.ExactExamples`
+## [A pair with opposite initial dilation rates](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/NegativeEnergy.md)
 
-</details>
+For masses 17, 26 and 41 in the specified triangle one direct launch first expands and the other first contracts. Lean proves the count of two. The refined arrival times come from separate computations.
 
-## [Will these starting velocities lead to triple collision?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/StartingData.md)
+[`diagram`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/UnequalLaunch.lean#L62) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#negative-energy) · [`ThreeBody.UnequalLaunch`](../../CHECKING.md#checking-one-main-theorem)
 
-At nonnegative energy an equilateral start admits a direct test. All relative velocities have to describe the same inward rescaling. This shortcut depends on the initial shape.
+<a name="when-three-ways-to-collapse-become-one"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/Equilateral.lean#L84) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#testing-the-whole-future)
+## [A conditional change in multiplicity](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/CollisionCounts.md)
 
-<details>
-<summary>Run the Lean check</summary>
+For a nearly collinear initial triangle the proposed transition in the number of launches as energy varies depends on input bounds. The Lean argument is conditional and the decimal threshold comes from a separate calculation.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `equilateral_test` and replay its imports.
-
-1. `lake build ThreeBody.Equilateral`
-2. `lake env leanchecker --fresh ThreeBody.Equilateral`
-
-</details>
-
-## [Why there are exactly two direct launches](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/TwoLaunches.md)
-
-At a fixed negative energy a sufficiently small triangle admits exactly two direct launches. Comparing their travel times separates a fast arrival from a slow one. For larger triangles the guide gives different bounds.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/TwoNegative.lean#L62)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `exactly_two_negative` and replay its imports.
-
-1. `lake build ThreeBody.TwoNegative`
-2. `lake env leanchecker --fresh ThreeBody.TwoNegative`
-
-</details>
-
-## [How many ways can a triangle collapse?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/NegativeEnergy.md)
-
-With masses 17, 26 and 41 in a specified triangle, one direct launch grows first and one shrinks first. Lean proves there are two. The more precise arrival times come from separate computations.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/UnequalLaunch.lean#L62) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#negative-energy)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `diagram` and replay its imports.
-
-1. `lake build ThreeBody.UnequalLaunch`
-2. `lake env leanchecker --fresh ThreeBody.UnequalLaunch`
-
-</details>
-
-## [When three ways to collapse become one](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/CollisionCounts.md)
-
-For an almost flat triangle a draft predicts a change in the number of ways to reach total collision as energy varies. The Lean counting argument assumes bounds. The proposed decimal threshold remains a separate calculation.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LowTriangle.lean#L78) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#the-collapse-threshold)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `example_count` and replay its imports.
-
-1. `lake build ThreeBody.LowTriangle`
-2. `lake env leanchecker --fresh ThreeBody.LowTriangle`
-
-</details>
+[`example_count`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LowTriangle.lean#L78) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#the-collapse-threshold) · [`ThreeBody.LowTriangle`](../../CHECKING.md#checking-one-main-theorem)

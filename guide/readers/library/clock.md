@@ -1,245 +1,127 @@
-# Can you calculate a position at the instant of impact?
+<a name="can-you-calculate-a-position-at-the-instant-of-impact"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../LIMITS.md) · [How to check](../../CHECKING.md)
+# Continuation and finite-time prediction
 
-The force law becomes singular as two bodies meet. Change the clock to follow the positions continuously. The search encloses time and positions together, even as the physical clock slows. Inside the lifetime this can give a position where no finite ordinary velocity exists. An upper bound on work can still be too large to use.
+[Index](../INDEX.md) · [Results](../LIMITS.md) · [Verification](../../CHECKING.md)
 
-## [Following all three bodies through a collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Spatial.md)
+The regularized clock is strictly increasing even though the derivative of physical time with respect to it vanishes at a binary collision. Enclosing both the clock and the motion avoids division by that derivative.
 
-Start with three distinct positions. The specified rule for continuing through a binary meeting gives one maximal motion. A finite endpoint requires a triple meeting. Nonzero angular momentum prevents that endpoint.
+<a name="following-all-three-bodies-through-a-collision"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/Spatial.lean#L35)
+## [Maximal continuation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Spatial.md)
 
-<details>
-<summary>Run the Lean check</summary>
+From any three distinct initial positions and finite velocities there is a unique maximal motion under the prescribed binary continuation law. A finite endpoint entails total collision. Nonzero angular momentum gives existence for all time.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `spatial` and replay its imports.
+[`spatial`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/Spatial.lean#L35) · [`ThreeBody.Spatial`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.Spatial`
-2. `lake env leanchecker --fresh ThreeBody.Spatial`
+<a name="what-can-the-solver-predict"></a>
 
-</details>
+## [Coordinate enclosures](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Motion.md)
 
-## [What can the solver predict?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Motion.md)
+At an interior date the forecast gives upper and lower bounds for each position coordinate at the requested precision. The certificate and a specific implementation have separate checks.
 
-Ask for a position at noon. The program gives a lower and upper bound for each coordinate, with a width you choose. The guarantee applies to times inside the motion’s lifetime.
+[`prediction`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialInputProgram.lean#L59) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#predicting-positions) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditMotion.md) · [`ThreeBody.SpatialInputProgram`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialInputProgram.lean#L59) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#predicting-positions) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditMotion.md)
+<a name="one-series-for-the-whole-flight"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [A series valid through binary collisions](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Series.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `prediction` and replay its imports.
+A series in regularized time permits position estimates at a collision even though the colliding bodies have no finite velocity there.
 
-1. `lake build ThreeBody.SpatialInputProgram`
-2. `lake env leanchecker --fresh ThreeBody.SpatialInputProgram`
+[`certificate_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialForecast.lean#L62) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#finding-positions-from-one-series) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSeries.md) · [`ThreeBody.SpatialForecast`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="computing-the-coefficients-in-lean"></a>
 
-## [One series for the whole flight](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Series.md)
+## [Recursion for the coefficients](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Arithmetic.md)
 
-If two bodies meet at noon, their speeds grow without bound on approach. A power series in a second clock still lets us check their positions to a chosen tolerance.
+The 26 transformed state variables determine the next series coefficient from previous ones. The proof covers exact rational arithmetic and interval operations satisfying the specified bounds.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialForecast.lean#L62) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#finding-positions-from-one-series) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSeries.md)
+[`tabulate_spec`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceArithTable.lean#L58) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#computing-coefficients-in-lean) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditArithmetic.md) · [`ThreeBody.SpaceArithTable`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="forecasts-from-transformed-starting-data"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `certificate_iff` and replay its imports.
+## [Dyadic data in regularized coordinates](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Dyadic.md)
 
-1. `lake build ThreeBody.SpatialForecast`
-2. `lake env leanchecker --fresh ThreeBody.SpatialForecast`
+From admissible transformed initial data the dyadic search succeeds at some finite stage exactly for dates inside the maximal interval.
 
-</details>
+[`stops`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialDirectCertificate.lean#L39) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#searching-from-transformed-inputs) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditDyadic.md) · [`ThreeBody.SpatialDirectCertificate`](../../CHECKING.md#checking-one-main-theorem)
 
-## [Computing the coefficients in Lean](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Arithmetic.md)
+<a name="positions-from-the-original-starting-data"></a>
 
-Begin with 26 transformed numbers and build the next series row from the earlier ones. The proof covers exact fractions and interval operations satisfying the stated arithmetic conditions.
+## [Cartesian initial data](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Cartesian.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceArithTable.lean#L58) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#computing-coefficients-in-lean) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditArithmetic.md)
+For a valid physical input and a date inside the maximal interval, in either time direction, nine rational coordinates approximate the positions to any prescribed tolerance.
 
-<details>
-<summary>Run the Lean check</summary>
+[`prediction`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialInputProgram.lean#L59) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#forecasting-from-positions-and-velocities) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditCartesian.md) · [`ThreeBody.SpatialInputProgram`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `tabulate_spec` and replay its imports.
+<a name="finding-the-requested-time-with-rational-arithmetic"></a>
 
-1. `lake build ThreeBody.SpaceArithTable`
-2. `lake env leanchecker --fresh ThreeBody.SpaceArithTable`
+## [Simultaneous time and position bounds](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Search.md)
 
-</details>
+The rational search refines bounds for physical time and for the coordinate values together. The final test accommodates vanishing clock derivative.
 
-## [Forecasts from transformed starting data](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Dyadic.md)
+[`search_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialPacket.lean#L68) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-a-rational-forecast) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSearch.md) · [`ThreeBody.SpatialPacket`](../../CHECKING.md#checking-one-main-theorem)
 
-The solver can calculate successively tighter intervals using powers of two. Given valid starting coordinates, some finite search succeeds exactly for times inside the motion.
+<a name="how-far-must-the-solvers-clock-run"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialDirectCertificate.lean#L39) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#searching-from-transformed-inputs) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditDyadic.md)
+## [A bound on regularized time](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Horizon.md)
 
-<details>
-<summary>Run the Lean check</summary>
+For nonzero angular momentum, the initial data bound how much regularized time suffices to reach a given physical date. No collision schedule is assumed.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `stops` and replay its imports.
+[`ahead`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialHours.lean#L59) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#bounding-the-second-clock) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditHorizon.md) · [`ThreeBody.SpatialHours`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialDirectCertificate`
-2. `lake env leanchecker --fresh ThreeBody.SpatialDirectCertificate`
+<a name="can-the-solver-promise-an-answer-before-it-starts"></a>
 
-</details>
+## [A sufficient existence test at zero angular momentum](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Safety.md)
 
-## [Positions from the original starting data](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Cartesian.md)
+Positivity of a computable lower bound on inertia up to the requested date guarantees existence there. A nonpositive bound is inconclusive.
 
-Ask where all three bodies are, forward or backward in time. Given valid physical inputs and a time inside the lifetime, the program can return nine rational coordinates within the requested tolerance.
+[`protected_position`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialExactWindow.lean#L75) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-a-time-before-running-the-forecast) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSafety.md) · [`ThreeBody.SpatialExactWindow`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialInputProgram.lean#L59) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#forecasting-from-positions-and-velocities) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditCartesian.md)
+<a name="a-position-forecast-with-a-finite-budget"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [An a priori bound on the search](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Plan.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `prediction` and replay its imports.
+For nonzero angular momentum there is an explicit bound in terms of the initial state, date and precision. The bound can exceed practical computing resources.
 
-1. `lake build ThreeBody.SpatialInputProgram`
-2. `lake env leanchecker --fresh ThreeBody.SpatialInputProgram`
+[`before_flight`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialInitialBudget.lean#L64) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#evaluating-the-position-budget) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPlan.md) · [`ThreeBody.SpatialInitialBudget`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="how-rounding-changes-a-long-calculation"></a>
 
-## [Finding the requested time with rational arithmetic](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Search.md)
+## [Propagation of rounding error](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Steps.md)
 
-Slowing the clock at a collision makes a rounded time ambiguous. The algorithm refines both the clock interval and the position estimates until they pass a joint test.
+When a series is recentered after each step, the comparison allows successive errors to reinforce one another, including across binary collisions.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialPacket.lean#L68) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-a-rational-forecast) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSearch.md)
+[`tight_comparison`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceTightCost.lean#L51) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#moving-the-center) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSteps.md) · [`ThreeBody.SpaceTightCost`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="many-forecast-times-from-one-calculation"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `search_iff` and replay its imports.
+## [A common table for an interval](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Reuse.md)
 
-1. `lake build ThreeBody.SpatialPacket`
-2. `lake env leanchecker --fresh ThreeBody.SpatialPacket`
+For nonzero angular momentum, a single finite coefficient table gives the prescribed accuracy throughout a bounded interval of physical dates.
 
-</details>
+[`all_queries`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceSharedFast.lean#L62) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#reusing-the-series) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditReuse.md) · [`ThreeBody.SpaceSharedFast`](../../CHECKING.md#checking-one-main-theorem)
 
-## [How far must the solver’s clock run?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Horizon.md)
+<a name="following-all-three-bodies-through-a-two-body-collision"></a>
 
-With nonzero angular momentum, initial data alone bound how far the solver’s clock must run to reach a given time. Pair contacts need no advance schedule.
+## [Numerical tests at collisions](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Passage.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialHours.lean#L59) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#bounding-the-second-clock) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditHorizon.md)
+Six computations treat each possible pair in both time directions. The Lean guarantee for a returned certificate is distinct from these test executions.
 
-<details>
-<summary>Run the Lean check</summary>
+[`physical_ok`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceLocalCartesian.lean#L66) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#following-the-bodies-after-contact) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPassage.md) · [`ThreeBody.SpaceLocalCartesian`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `ahead` and replay its imports.
+<a name="carrying-a-calculation-through-a-collision"></a>
 
-1. `lake build ThreeBody.SpatialHours`
-2. `lake env leanchecker --fresh ThreeBody.SpatialHours`
+## [Recentring at an ordinary instant](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Crossing.md)
 
-</details>
+Starting from a known binary collision, the calculation moves the series centre to a regular instant and evaluates backwards. Joint time and position bounds control the return to the collision.
 
-## [Can the solver promise an answer before it starts?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Safety.md)
+[`Model.retreat_ok`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceReadTravel.lean#L40) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#crossing-a-collision) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditCrossing.md) · [`ThreeBody.SpaceReadTravel`](../../CHECKING.md#checking-one-main-theorem)
 
-Even at zero angular momentum a computable lower bound on spread can stay positive through the desired time. Passing this test guarantees a lifetime long enough. Failure leaves the forecast undecided.
+<a name="how-much-work-does-a-three-body-forecast-take"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialExactWindow.lean#L75) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-a-time-before-running-the-forecast) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSafety.md)
+## [Cost of one position estimate](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Prediction.md)
 
-<details>
-<summary>Run the Lean check</summary>
+A finite position certificate need not list the preceding close encounters. Practical complexity of the proposed cost bounds remains open.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `protected_position` and replay its imports.
-
-1. `lake build ThreeBody.SpatialExactWindow`
-2. `lake env leanchecker --fresh ThreeBody.SpatialExactWindow`
-
-</details>
-
-## [A position forecast with a finite budget](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Plan.md)
-
-With nonzero angular momentum the requested time, accuracy and launch give an advance bound on the search size. The bound can be too large for a practical calculation.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialInitialBudget.lean#L64) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#evaluating-the-position-budget) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPlan.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `before_flight` and replay its imports.
-
-1. `lake build ThreeBody.SpatialInitialBudget`
-2. `lake env leanchecker --fresh ThreeBody.SpatialInitialBudget`
-
-</details>
-
-## [How rounding changes a long calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Steps.md)
-
-Restarting a series after a short step saves terms but carries old errors forward. The comparison allows errors at successive steps to reinforce each other, even across binary contact.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceTightCost.lean#L51) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#moving-the-center) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSteps.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `tight_comparison` and replay its imports.
-
-1. `lake build ThreeBody.SpaceTightCost`
-2. `lake env leanchecker --fresh ThreeBody.SpaceTightCost`
-
-</details>
-
-## [Many forecast times from one calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Reuse.md)
-
-Want positions just before and just after noon? With nonzero angular momentum, one finite coefficient table covers every time on a chosen bounded interval at the specified accuracy.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceSharedFast.lean#L62) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#reusing-the-series) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditReuse.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `all_queries` and replay its imports.
-
-1. `lake build ThreeBody.SpaceSharedFast`
-2. `lake env leanchecker --fresh ThreeBody.SpaceSharedFast`
-
-</details>
-
-## [Following all three bodies through a two-body collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Passage.md)
-
-In six numerical tests, a series follows each possible pair through a contact in both directions of time. The Lean guarantee for a returned answer and the test executions are separate evidence.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceLocalCartesian.lean#L66) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#following-the-bodies-after-contact) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPassage.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `physical_ok` and replay its imports.
-
-1. `lake build ThreeBody.SpaceLocalCartesian`
-2. `lake env leanchecker --fresh ThreeBody.SpaceLocalCartesian`
-
-</details>
-
-## [Carrying a calculation through a collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Crossing.md)
-
-Move the center of a series away from a known contact, then calculate backward. Joint bounds for clock and position handle the slow passage through the meeting.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceReadTravel.lean#L40) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#crossing-a-collision) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditCrossing.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `Model.retreat_ok` and replay its imports.
-
-1. `lake build ThreeBody.SpaceReadTravel`
-2. `lake env leanchecker --fresh ThreeBody.SpaceReadTravel`
-
-</details>
-
-## [How much work does a three-body forecast take?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Prediction.md)
-
-A single position can be estimated without printing a list of earlier close passes. The existence of a finite accuracy certificate leaves open how practical the cost estimates in the drafts are.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialForecast.lean#L62)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `certificate_iff` and replay its imports.
-
-1. `lake build ThreeBody.SpatialForecast`
-2. `lake env leanchecker --fresh ThreeBody.SpatialForecast`
-
-</details>
+[`certificate_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialForecast.lean#L62) · [`ThreeBody.SpatialForecast`](../../CHECKING.md#checking-one-main-theorem)

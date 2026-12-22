@@ -1,0 +1,625 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -17025,6 +17025,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Reduced.tilt_step
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Reduced.recoil_step
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Reduced.outer_step
++#print axioms Space.Tidal.LongRange.Impact.ContactSeries.Balanced.factors
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.actual_balance
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21994 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21994 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowInput
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowEven2
+ 
+-/-! # The two missing middle orders in the full scalar table -/
++/-! # The coefficients at orders fifteen and sixteen -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def Data.c15 (b : Data) :=
+   b.I*(-b.p^3*b.g/4+3*b.p*b.V*b.g/20-2*b.p*b.g^2/15)+
+   b.Λ*(-5*b.z^3*b.p*b.w*b.h/3+5*b.z^2*b.y*b.w*b.h/7-38*b.z^2*b.p*b.a*b.h/49
+@@ -46,11 +21,10 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row15 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 15=(data I Λ m o).c15 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c15,l.a11,Data.c15,data]
+-  linear_combination (35*o.z^3*o.g₃*m.shift/18-5*o.z^2*o.f₃*m.shift/6+7*o.z^2*o.g₃*o.a₂/12
+-      -7*o.z*o.f₃*o.a₂/30-5*o.z*o.g₃*m.shift/6+o.f₃*m.shift/6
+-      -7*o.g₃*o.a₂/60) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+@@ -77,26 +51,11 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row16 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 16=(data I Λ m o).c16 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c16,l.a12,Data.c16,data]
+-  linear_combination (-1701*o.z^5*m.shift^3/416-1701*o.z^5*m.shift*m.mix/208
+-      -1575*o.z^4*o.a₂*m.shift^2/416-1575*o.z^4*o.a₂*m.mix/416
+-      -243*o.z^4*m.pressure/2912-135*o.z^3*o.a₂^2*m.shift/364
+-      +945*o.z^3*m.shift^3/208+945*o.z^3*m.shift*m.mix/104
+-      -189*o.z^2*o.g₃^2/416+27*o.z^2*o.j₆/416+9*o.z^2*o.a₂^3/1456
+-      +675*o.z^2*o.a₂*m.shift^2/208+675*o.z^2*o.a₂*m.mix/208
+-      -81*o.z^2*m.pressure/728-2187*o.z^2*m.g/7280+27*o.z*o.f₃*o.g₃/104
+-      +81*o.z*o.a₂^2*m.shift/364-405*o.z*m.shift^3/416
+-      -405*o.z*m.shift*m.mix/208-27*o.f₃^2/1040+27*o.g₃^2/416-27*o.j₆/2080
+-      -3*o.a₂^3/1456-135*o.a₂*m.shift^2/416-135*o.a₂*m.mix/416
+-      -27*m.pressure/416+729*m.g/7280) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowThirteen
+ public import ThreeBody.SpaceFlyoutCoulombImpactSeriesBalance
+ 
+-/-! # Fourteen orders of the normalized size record -/
++/-! # One balance identity for the first fifteen coefficients -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def second (h z : ℝ) := h*(3*z^2-1)
+ def third (h w z : ℝ) := h*w*(5*z^3-3*z)
+ def fourth (h w r z : ℝ) := h*(w^2+r)*(35*z^4-30*z^2+3)
+@@ -69,7 +44,7 @@
+ theorem readings {I Λ : ℝ} (hb : Balanced m I Λ) :
+     Readout (signal I Λ v₀) I Λ o.z (o.g₃/3) (o.f₃/3) (o.j₆/9)
+       o.a₂ m.g m.pressure m.shift m.mix := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   constructor
+   · norm_num [signal,offset,l.c₀]
+   · norm_num [signal,offset,l.c1]
+@@ -85,24 +60,19 @@
+   · norm_num [signal,offset,l.c9,l.a5]
+     ring
+   · norm_num [signal,offset,l.c10,l.a6,second,third,fourth]
+-    linear_combination (-81*o.z^2/70+27/70) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+   · norm_num [signal,offset,l.c11,l.a7]
+   · norm_num [signal,offset,l.c12,l.a8,second,third,fourth]
+-    linear_combination (-5*o.z^3*m.shift/3-3*o.z^2*o.a₂/4+o.z*m.shift+o.a₂/4) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+   · norm_num [signal,offset,l.c13,l.a9]
+-    linear_combination (135*o.z^2*o.g₃/182-27*o.z*o.f₃/91-27*o.g₃/182) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+   · norm_num [signal,offset,l.c14,l.a10,second,third,fourth]
+-    linear_combination (-225*o.z^4*m.shift^2/88-225*o.z^4*m.mix/88-135*o.z^3*o.a₂*m.shift/77
+-      -81*o.z^2*o.a₂^2/4312+675*o.z^2*m.shift^2/308+675*o.z^2*m.mix/308
+-      +81*o.z*o.a₂*m.shift/77+27*o.a₂^2/4312-135*m.shift^2/616
+-      -135*m.mix/616) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean
+@@ -51,16 +51,10 @@
+ set_option maxHeartbeats 1200000 in
+ theorem row17 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 17=response Λ o.z (o.g₃/3) (o.f₃/3) o.a₂ m.pressure m.shift m.mix := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c17,l.a13,response,shift₂,shift₃,shift₄,L2,L3,L4]
+-  linear_combination (6615*o.z^4*o.g₃*m.shift^2/1496+6615*o.z^4*o.g₃*m.mix/1496
+-      -735*o.z^3*o.f₃*m.shift^2/374-735*o.z^3*o.f₃*m.mix/374
+-      +855*o.z^3*o.g₃*o.a₂*m.shift/374-2565*o.z^2*o.f₃*o.a₂*m.shift/2618
+-      +1215*o.z^2*o.g₃*o.a₂^2/73304-2205*o.z^2*o.g₃*m.shift^2/748
+-      -2205*o.z^2*o.g₃*m.mix/748-243*o.z*o.f₃*o.a₂^2/36652
+-      +315*o.z*o.f₃*m.shift^2/374+315*o.z*o.f₃*m.mix/374
+-      -2565*o.z*o.g₃*o.a₂*m.shift/2618+513*o.f₃*o.a₂*m.shift/2618
+-      -243*o.g₃*o.a₂^2/73304+315*o.g₃*m.shift^2/1496+315*o.g₃*m.mix/1496) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowMiddle
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowEighteen3
+ 
+-/-! # The physical eighteenth coefficient -/
++/-! # The coefficient at order eighteen -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def Data.c18 (b : Data) :=
+   b.I*(7*b.p^4*b.g/24-b.p^2*b.V*b.g/4+5*b.p^2*b.g^2/24+b.V^2*b.g/40
+     -17*b.V*b.g^2/360+b.g^3/45)+
+@@ -68,37 +43,11 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row18 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 18=(data I Λ m o).c18 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c18,l.a14,Data.c18,data]
+-  linear_combination (-539*o.z^6*m.shift^4/80-1617*o.z^6*m.shift^2*m.mix/80-539*o.z^6*m.mix^2/80
+-      -63*o.z^5*o.a₂*m.shift^3/8-63*o.z^5*o.a₂*m.shift*m.mix/4
+-      -327*o.z^5*m.shift*m.pressure/1232-25*o.z^4*o.a₂^2*m.shift^2/16
+-      -25*o.z^4*o.a₂^2*m.mix/16+9*o.z^4*o.a₂*m.pressure/616
+-      +147*o.z^4*m.shift^4/16+441*o.z^4*m.shift^2*m.mix/16
+-      +147*o.z^4*m.mix^2/16-7*o.z^3*o.g₃^2*m.shift/4
+-      +7*o.z^3*o.j₆*m.shift/36+5*o.z^3*o.a₂^3*m.shift/126
+-      +35*o.z^3*o.a₂*m.shift^3/4+35*o.z^3*o.a₂*m.shift*m.mix/2
+-      -151*o.z^3*m.shift*m.pressure/616-17*o.z^3*m.shift*m.g/18
+-      +7*o.z^2*o.f₃*o.g₃*m.shift/6-7*o.z^2*o.g₃^2*o.a₂/18
+-      +o.z^2*o.j₆*o.a₂/18-43*o.z^2*o.a₂^4/17248
+-      +75*o.z^2*o.a₂^2*m.shift^2/56+75*o.z^2*o.a₂^2*m.mix/56
+-      -9*o.z^2*o.a₂*m.pressure/77-11*o.z^2*o.a₂*m.g/40
+-      -49*o.z^2*m.shift^4/16-147*o.z^2*m.shift^2*m.mix/16
+-      -49*o.z^2*m.mix^2/16-o.z*o.f₃^2*m.shift/6+2*o.z*o.f₃*o.g₃*o.a₂/9
+-      +7*o.z*o.g₃^2*m.shift/12-o.z*o.j₆*m.shift/12-o.z*o.a₂^3*m.shift/42
+-      -15*o.z*o.a₂*m.shift^3/8-15*o.z*o.a₂*m.shift*m.mix/4
+-      -327*o.z*m.shift*m.pressure/6160+17*o.z*m.shift*m.g/30
+-      -o.f₃^2*o.a₂/45-o.f₃*o.g₃*m.shift/6+o.g₃^2*o.a₂/18-o.j₆*o.a₂/90
+-      +43*o.a₂^4/51744-15*o.a₂^2*m.shift^2/112-15*o.a₂^2*m.mix/112
+-      -3*o.a₂*m.pressure/88+11*o.a₂*m.g/120+7*m.shift^4/48
+-      +7*m.shift^2*m.mix/16+7*m.mix^2/48) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowShape18
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowNineteen3
+ 
+-/-! # The physical nineteenth coefficient -/
++/-! # The coefficient at order nineteen -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def Data.c19 (b : Data) :=
+   b.Λ*(-4851*b.z^5*b.p*b.w^3*b.h/988-4851*b.z^5*b.p*b.w*b.r*b.h/494
+     +2205*b.z^4*b.y*b.w^3*b.h/988+2205*b.z^4*b.y*b.w*b.r*b.h/494
+@@ -65,39 +40,11 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row19 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 19=(data I Λ m o).c19 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c19,l.a15,Data.c19,data]
+-  linear_combination (18711*o.z^5*o.g₃*m.shift^3/1976+18711*o.z^5*o.g₃*m.shift*m.mix/988
+-      -8505*o.z^4*o.f₃*m.shift^3/1976-8505*o.z^4*o.f₃*m.shift*m.mix/988
+-      +55755*o.z^4*o.g₃*o.a₂*m.shift^2/7904
+-      +55755*o.z^4*o.g₃*o.a₂*m.mix/7904+1377*o.z^4*o.g₃*m.pressure/13832
+-      -6195*o.z^3*o.f₃*o.a₂*m.shift^2/1976-6195*o.z^3*o.f₃*o.a₂*m.mix/1976
+-      -1377*o.z^3*o.f₃*m.pressure/34580
+-      +1035*o.z^3*o.g₃*o.a₂^2*m.shift/1976-8505*o.z^3*o.g₃*m.shift^3/988
+-      -8505*o.z^3*o.g₃*m.shift*m.mix/494
+-      -3105*o.z^2*o.f₃*o.a₂^2*m.shift/13832+2835*o.z^2*o.f₃*m.shift^3/988
+-      +2835*o.z^2*o.f₃*m.shift*m.mix/494+2205*o.z^2*o.g₃^3/7904
+-      -735*o.z^2*o.g₃*o.j₆/7904-165*o.z^2*o.g₃*o.a₂^3/27664
+-      -18585*o.z^2*o.g₃*o.a₂*m.shift^2/3952
+-      -18585*o.z^2*o.g₃*o.a₂*m.mix/3952+1269*o.z^2*o.g₃*m.pressure/8645
+-      +3924*o.z^2*o.g₃*m.g/8645-735*o.z*o.f₃*o.g₃^2/3952
+-      +105*o.z*o.f₃*o.j₆/3952+33*o.z*o.f₃*o.a₂^3/13832
+-      +2655*o.z*o.f₃*o.a₂*m.shift^2/1976+2655*o.z*o.f₃*o.a₂*m.mix/1976
+-      -1269*o.z*o.f₃*m.pressure/34580-288*o.z*o.f₃*m.g/1729
+-      -3105*o.z*o.g₃*o.a₂^2*m.shift/13832+2835*o.z*o.g₃*m.shift^3/1976
+-      +2835*o.z*o.g₃*m.shift*m.mix/988+105*o.f₃^2*o.g₃/3952
+-      +621*o.f₃*o.a₂^2*m.shift/13832-405*o.f₃*m.shift^3/1976
+-      -405*o.f₃*m.shift*m.mix/988-245*o.g₃^3/7904+105*o.g₃*o.j₆/7904
+-      +33*o.g₃*o.a₂^3/27664+2655*o.g₃*o.a₂*m.shift^2/7904
+-      +2655*o.g₃*o.a₂*m.mix/7904+783*o.g₃*m.pressure/13832
+-      -828*o.g₃*m.g/8645) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowShape19
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowTwenty6
+ 
+-/-! # The physical twentieth coefficient -/
++/-! # The coefficient at order twenty -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ set_option maxHeartbeats 900000 in
+ set_option maxRecDepth 3800 in
+ def Data.c20 (b : Data) :=
+@@ -98,67 +73,11 @@
+ set_option maxHeartbeats 6200000 in
+ theorem row20 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 20=(data I Λ m o).c20 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c20,l.a16,Data.c20,data]
+-  linear_combination (-3861*o.z^7*m.shift^5/340-3861*o.z^7*m.shift^3*m.mix/85
+-      -11583*o.z^7*m.shift*m.mix^2/340-43659*o.z^6*o.a₂*m.shift^4/2720
+-      -130977*o.z^6*o.a₂*m.shift^2*m.mix/2720
+-      -43659*o.z^6*o.a₂*m.mix^2/2720
+-      -261009*o.z^6*m.shift^2*m.pressure/388960
+-      -208359*o.z^6*m.mix*m.pressure/388960
+-      -2673*o.z^5*o.a₂^2*m.shift^3/544-2673*o.z^5*o.a₂^2*m.shift*m.mix/272
+-      -23571*o.z^5*o.a₂*m.shift*m.pressure/544544+6237*o.z^5*m.shift^5/340
+-      +6237*o.z^5*m.shift^3*m.mix/85+18711*o.z^5*m.shift*m.mix^2/340
+-      -2871*o.z^4*o.g₃^2*m.shift^2/544-2871*o.z^4*o.g₃^2*m.mix/544
+-      +261*o.z^4*o.j₆*m.shift^2/544+261*o.z^4*o.j₆*m.mix/544
+-      -25*o.z^4*o.a₂^3*m.shift^2/544-25*o.z^4*o.a₂^3*m.mix/544
+-      -14823*o.z^4*o.a₂^2*m.pressure/3811808
+-      +11907*o.z^4*o.a₂*m.shift^4/544+35721*o.z^4*o.a₂*m.shift^2*m.mix/544
+-      +11907*o.z^4*o.a₂*m.mix^2/544
+-      -200997*o.z^4*m.shift^2*m.pressure/544544
+-      -6975*o.z^4*m.shift^2*m.g/2992-127287*o.z^4*m.mix*m.pressure/544544
+-      -449271*o.z^4*m.mix*m.g/183260+261*o.z^3*o.f₃*o.g₃*m.shift^2/68
+-      +261*o.z^3*o.f₃*o.g₃*m.mix/68-297*o.z^3*o.g₃^2*o.a₂*m.shift/136
+-      +33*o.z^3*o.j₆*o.a₂*m.shift/136-345*o.z^3*o.a₂^4*m.shift/36652
+-      +1485*o.z^3*o.a₂^2*m.shift^3/272+1485*o.z^3*o.a₂^2*m.shift*m.mix/136
+-      -126171*o.z^3*o.a₂*m.shift*m.pressure/272272
+-      -6291*o.z^3*o.a₂*m.shift*m.g/5236-567*o.z^3*m.shift^5/68
+-      -567*o.z^3*m.shift^3*m.mix/17-1701*o.z^3*m.shift*m.mix^2/68
+-      -87*o.z^2*o.f₃^2*m.shift^2/136-87*o.z^2*o.f₃^2*m.mix/136
+-      +99*o.z^2*o.f₃*o.g₃*o.a₂*m.shift/68-45*o.z^2*o.g₃^2*o.a₂^2/3808
+-      +783*o.z^2*o.g₃^2*m.shift^2/272+783*o.z^2*o.g₃^2*m.mix/272
+-      +45*o.z^2*o.j₆*o.a₂^2/26656-87*o.z^2*o.j₆*m.shift^2/272
+-      -87*o.z^2*o.j₆*m.mix/272+10917*o.z^2*o.a₂^5/9529520
+-      +75*o.z^2*o.a₂^3*m.shift^2/1904+75*o.z^2*o.a₂^3*m.mix/1904
+-      +2997*o.z^2*o.a₂^2*m.pressure/952952-3159*o.z^2*o.a₂^2*m.g/366520
+-      -3969*o.z^2*o.a₂*m.shift^4/544-11907*o.z^2*o.a₂*m.shift^2*m.mix/544
+-      -3969*o.z^2*o.a₂*m.mix^2/544+3375*o.z^2*m.shift^2*m.pressure/41888
+-      +20925*o.z^2*m.shift^2*m.g/10472+2133*o.z^2*m.mix*m.pressure/209440
+-      +937521*o.z^2*m.mix*m.g/458150-99*o.z*o.f₃^2*o.a₂*m.shift/476
+-      +45*o.z*o.f₃*o.g₃*o.a₂^2/6664-87*o.z*o.f₃*o.g₃*m.shift^2/68
+-      -87*o.z*o.f₃*o.g₃*m.mix/68+99*o.z*o.g₃^2*o.a₂*m.shift/136
+-      -99*o.z*o.j₆*o.a₂*m.shift/952+207*o.z*o.a₂^4*m.shift/36652
+-      -4455*o.z*o.a₂^2*m.shift^3/3808-4455*o.z*o.a₂^2*m.shift*m.mix/1904
+-      -23571*o.z*o.a₂*m.shift*m.pressure/2722720
+-      +18873*o.z*o.a₂*m.shift*m.g/26180+63*o.z*m.shift^5/68
+-      +63*o.z*m.shift^3*m.mix/17+189*o.z*m.shift*m.mix^2/68
+-      -9*o.f₃^2*o.a₂^2/13328+87*o.f₃^2*m.shift^2/952+87*o.f₃^2*m.mix/952
+-      -99*o.f₃*o.g₃*o.a₂*m.shift/476+45*o.g₃^2*o.a₂^2/26656
+-      -87*o.g₃^2*m.shift^2/544-87*o.g₃^2*m.mix/544-9*o.j₆*o.a₂^2/26656
+-      +87*o.j₆*m.shift^2/3808+87*o.j₆*m.mix/3808-3639*o.a₂^5/9529520
+-      -15*o.a₂^3*m.shift^2/3808-15*o.a₂^3*m.mix/3808
+-      -135*o.a₂^2*m.pressure/544544+1053*o.a₂^2*m.g/366520
+-      +189*o.a₂*m.shift^4/544+567*o.a₂*m.shift^2*m.mix/544
+-      +189*o.a₂*m.mix^2/544+2133*m.shift^2*m.pressure/35360
+-      -4185*m.shift^2*m.g/20944+4239*m.mix*m.pressure/35360
+-      -102573*m.mix*m.g/458150) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean
+@@ -36,6 +36,25 @@
+ Both multipliers in this identity are positive at a genuine binary. -/
+ def Balanced (m : Constants) (I Λ : ℝ) := I*m.g*m.mix=Λ*m.pressure
+ 
++/-- Factor the two equal products as the row and column products of a 2 × 3
++array. The zero cases matter here, since the coefficient formulas are stated
++for every balanced input, before imposing the physical inequalities. -/
++theorem Balanced.factors {m : Constants} {I Λ : ℝ} (h : Balanced m I Λ) :
++    ∃ s t u x y z : ℝ,
++      I = s*x ∧ m.g = t*y ∧ m.mix = u*z ∧ Λ = s*t*u ∧ m.pressure = x*y*z := by
++  have square (a b c d : ℝ) (e : a*b = c*d) :
++      ∃ s t x y : ℝ, a = s*x ∧ b = t*y ∧ c = s*t ∧ d = x*y := by
++    by_cases hc : c = 0
++    · rw [hc, zero_mul] at e
++      rcases mul_eq_zero.mp e with ha | hb
++      · exact ⟨0,b,d,1,by simp [ha,hc]⟩
++      · exact ⟨a,0,1,d,by simp [hb,hc]⟩
++    refine ⟨c,1,a/c,b,(mul_div_cancel₀ a hc).symm,(one_mul b).symm,(mul_one c).symm,?_⟩
++    rw [div_mul_eq_mul_div, e, mul_div_cancel_left₀ _ hc]
++  obtain ⟨a,u,b,z,hab,hr,hΛ,hp⟩ := square (I*m.g) m.mix Λ m.pressure h
++  obtain ⟨s,t,x,y,hI,hg,rfl,rfl⟩ := square I m.g a b hab
++  exact ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩
++
+ lemma pressure_eq (M : Masses) {R : ℝ} (hl : 0<ℓ) (hR : 0<R) :
+     (constants M ℓ R).pressure=M.G*M.m₁/R^3 := by
+   simp only [Constants.pressure,constants]
+--- a/docs/AngleTest.md
++++ b/docs/AngleTest.md
+@@ -50,7 +50,7 @@
+ 
+ [Lean proves](../ThreeBody/SpatialSweepTest.lean#L55) that $`W\ne0`$ means the squared cosine is changing, and $`T\ge0`$ means it is at least one third. The six numbers let you select the applicable row. To identify an orbit, use all coefficients through the order specified by that row.
+ 
+-The formulas follow from [Newton's equations in the collision clock](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L63), the [individual coefficients](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L45) and the [energy and angular momentum identities](../ThreeBody/SpatialSweepReadings.lean#L43). The calculation of $`T,W`$ is [short](../ThreeBody/SpatialSweepScanner.lean#L42).
++The formulas follow from [Newton's equations in the collision clock](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L63), the [individual coefficients](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L20) and the [energy and angular momentum identities](../ThreeBody/SpatialSweepReadings.lean#L43). The calculation of $`T,W`$ is [short](../ThreeBody/SpatialSweepScanner.lean#L42).
+ 
+ ### An example with a flat size graph
+ 
+--- a/docs/AuditAngleTest.md
++++ b/docs/AuditAngleTest.md
+@@ -134,10 +134,11 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.tilt_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.recoil_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L55)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.outer_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L64)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L39)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.actual_balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L44)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L61)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Balanced.factors`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L42)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L58)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.actual_balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L63)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L75)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L80)
+ 
+ ## Physical coefficients through order 14 for arbitrary masses
+ 
+@@ -312,7 +313,7 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.j14`](../ThreeBody/SpaceFlyoutCoulombImpactRowThirteen.lean#L93)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.g14`](../ThreeBody/SpaceFlyoutCoulombImpactRowThirteen.lean#L100)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.c14`](../ThreeBody/SpaceFlyoutCoulombImpactRowThirteen.lean#L113)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.readings`](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L69)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.readings`](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L44)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.readout`](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.physical`](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L63)
+ 
+@@ -353,7 +354,7 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.g17`](../ThreeBody/SpaceFlyoutCoulombImpactRowOddEnd.lean#L158)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.c17`](../ThreeBody/SpaceFlyoutCoulombImpactRowOddEnd.lean#L178)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row17`](../ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean#L52)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.seventeenth`](../ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean#L71)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.seventeenth`](../ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean#L65)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.second_scale`](../ThreeBody/SpaceFlyoutCoulombImpactRowRates.lean#L43)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.third_scale`](../ThreeBody/SpaceFlyoutCoulombImpactRowRates.lean#L50)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.split_four`](../ThreeBody/SpaceFlyoutCoulombImpactRowRates.lean#L62)
+--- a/docs/AuditCollisionData.md
++++ b/docs/AuditCollisionData.md
+@@ -93,11 +93,11 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.g20`](../ThreeBody/SpaceFlyoutCoulombImpactRowTwenty5.lean#L170)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.c20`](../ThreeBody/SpaceFlyoutCoulombImpactRowTwenty6.lean#L40)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.snapshot_eq`](../ThreeBody/SpaceFlyoutCoulombImpactRowInput.lean#L59)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row15`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row16`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L78)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row18`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean#L69)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row19`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean#L66)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row20`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean#L99)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row15`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L22)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row16`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L52)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row18`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean#L44)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row19`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean#L41)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row20`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.finite`](../ThreeBody/SpaceFlyoutCoulombImpactRowMap.lean#L65)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.coefficient`](../ThreeBody/SpaceFlyoutCoulombImpactRowMap.lean#L97)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.observed`](../ThreeBody/SpaceFlyoutCoulombImpactRowMap.lean#L105)
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21994 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/SharpAngles.md
++++ b/docs/SharpAngles.md
+@@ -50,7 +50,7 @@
+ 
+ ### Why 14 can fail above one third
+ 
+-Keep all the masses fixed. Let the two colliding masses be unequal. Choose the ray along which they approach so that $`\cos^2\theta=3/5`$. Now reverse that ray. The [third angular term](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L37) contains the factor $`5\cos^3\theta-3\cos\theta`$. It vanishes in both directions. Its rate can still distinguish them.
++Keep all the masses fixed. Let the two colliding masses be unequal. Choose the ray along which they approach so that $`\cos^2\theta=3/5`$. Now reverse that ray. The [third angular term](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L12) contains the factor $`5\cos^3\theta-3\cos\theta`$. It vanishes in both directions. Its rate can still distinguish them.
+ 
+ The [two motions agree through order 14](../ThreeBody/SpatialSplitCross.lean#L80) and [differ at 15](../ThreeBody/SpatialSplitCross.lean#L95). This works for **every** unequal colliding pair, every positive third mass and [every energy and size slope](../ThreeBody/SpatialSplitFifteen.lean#L60). The upper bound at 15 already holds [at equality with one third](../ThreeBody/SpatialSweepTest.lean#L68). The example proves the sharp order for the range as a whole.
+ 

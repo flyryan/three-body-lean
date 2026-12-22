@@ -1,0 +1,817 @@
+\def\fulltitle{Polynomial identities and velocity choices on a three-body escape}
+\def\shorttitle{Three-body escape}
+\input{style}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\wherein}[1]{\par\vfill{\color{ink}\small\raggedright #1\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\prp}{\operatorname{pr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\opening{Polynomial identities and velocity\\choices on a three-body escape}
+
+Which algebraic restrictions can persist along a Newtonian motion
+of three positive masses? We address this question for escapes
+with a prescribed limiting shape. Suppose the two
+successive relative positions divided by time tend to independent vectors.
+The three limiting speeds of separation form the sides of a triangle.
+We exclude the equilateral triangle but allow two speeds to coincide.
+
+\result{The main distinction}{If the mutual distances are all different
+at even one instant, every polynomial identity of the motion holds on
+the entire physical level of energy and angular momentum, restricted
+to the fixed plane when there is one. Otherwise the same two distances
+agree throughout the motion.}
+
+The test uses the distances along the motion. The proof treats
+a tie in the speeds at infinity even when the corresponding masses
+agree and the motion is spatial.
+
+\topic{What can the positions determine?}
+Suppose a preserved family is given by polynomial equations on the
+energy surface and contains the motion. At the observed positions,
+one fixed relative velocity component can vary over an interval about
+its observed value, with only finitely many exceptions after any
+given starting date. This holds even in the persistent isosceles case.
+
+In the first case there is a sharper conclusion on the joint level.
+At most one date can admit only finitely many velocities. At that
+date the velocity is unique and the configuration is instantaneously
+rotating as a rigid body.
+
+\wherein{A partial answer to Problem 3 of Albouy, Cabral and Santos \lit{1}.\par
+\go{setting}{Setting and notation}\quad
+\go{firstlaw}{Theorems}\quad
+\go{identities}{Proof argument}\quad
+\go{review}{Lean verification}}
+
+\turn{setting}{1  The motion and the polynomial equations}
+Let $m_1,m_2,m_3,G>0$. On an open interval $I$ containing a future
+ray, consider a collision-free solution
+\[
+ \dot q_i=u_i,\qquad
+ \dot u_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{|q_j-q_i|^3},
+ \qquad \sum_i m_iq_i=\sum_i m_iu_i=0
+\]
+in $\R^3$. Use the relative coordinates
+$X=(q_2-q_1,q_3-q_2)$ and $Y=\dot X$. They determine the centered
+triples. Write $\A=\{(q(t),u(t)):t\in I\}$. Our hypotheses at infinity are
+\[
+ \lim_{t\to\infty}X(t)/t=v=(v_1,v_2),\qquad v_1\times v_2\ne0,
+ \qquad |v_1|,\ |v_2|,\ |v_1+v_2|\ \text{not all equal}.
+ \tag{1}
+\]
+For a pair of vectors $X$ put $X_3=X_1+X_2$. We use the same convention
+for $v$ and other relative pairs.
+
+\lead{The physical level}
+Keep the centering and collision conditions. Let $\J$ be the set of
+states with the observed values $E,L$ of
+\[
+ \tfrac12\sum_i m_i|u_i|^2-U(q),\quad
+ \sum_i m_i q_i\times u_i,\qquad
+ U(q)=G\sum_{i<j}\frac{m_im_j}{|q_j-q_i|}.
+\]
+For a plane $P$ through the origin, $\J_P$ also requires $X_1,X_2,Y_1,Y_2$
+to lie in $P$. A motion in such a plane is called planar. Otherwise
+it is spatial. A single state with this plane condition suffices by
+uniqueness, and (1) forces $P=\Span(v_1,v_2)$.
+
+\lead{Measuring the equations}
+For a set $T$ of states let $I_{XY}(T)$ and $I_X(T)$ consist of all
+real polynomials vanishing on it in the twelve and six indicated
+coordinates, respectively. Write $k(T),d(T)$ for their Krull heights,
+that is, the minimum heights of primes containing the respective ideals.
+For prime ideals the velocity coordinates then add exactly
+$6-k(T)+d(T)$ algebraically independent quantities over the positions,
+by the dimension formula for a polynomial ring.
+
+\wherein{The conventions in Lean are \lean{RealPhase.Data.CartesianMotion},
+\lean{CycleTips.ordinary}, \lean{cartEquations} and \lean{positionEquations}.
+We abbreviate namespaces in the text. The guide gives qualified names.}
+
+\turn{firstlaw}{2  The orbit and its physical hull}
+The physical hull $\HH$ of the motion is the common zero set in $\J$
+of all its Cartesian polynomial equations. Let $k=k(\A)$ and $d=d(\A)$.
+
+\result{Theorem 1}{Under (1) exactly one of the following occurs.
+\begin{enumerate}
+\item At some date the three distances are pairwise different. Then
+$\HH=\J_P$ in the planar case and $\HH=\J$ in the spatial case.
+The ideal $I_{XY}(\A)$ equals that of the indicated set. The heights
+$(k,d)$ are $(6,2)$ and $(4,0)$, respectively.
+\item Exactly one pair of sides has equal lengths throughout $I$.
+Then $k=d+5$. The masses at the ends of the remaining side are equal.
+\end{enumerate}
+In particular $k-d$ is four or five. The velocities cannot all be
+algebraic over the positions along this motion.}
+
+The lengths are compared at one time. We do not require
+noncollinearity at that date. The two conclusions in the first
+case concern equations of every degree, with arbitrary real
+coefficients. They do not assert ordinary topological density.
+
+\topic{A test at one date}
+For a proposed base with endpoints $i,j$ and remaining body $a$, put
+$B=q_j-q_i$, $D=2q_a-q_i-q_j$. For the sides incident to $a$ to
+agree throughout it is necessary and sufficient that $m_i=m_j$ and
+\[
+ B\cdot D=B\cdot\dot D=\dot B\cdot D=\dot B\cdot\dot D=0
+ \tag{2}
+\]
+at the chosen date. It suffices to try the three bases.
+An equilateral motion would require a separate test, but (1) rules
+it out by passage to the limit. A vanishing altitude at the test date
+causes no division in (2).
+
+\wherein{See \lean{CycleOutcome.launch}, \lean{CycleOutcome.criterion},
+\lean{CycleOutcome.classify}, \lean{CycleHeight.heights},
+\lean{CycleHeight.free} and \lean{IsoCartesian.hull\_iff}.}
+
+\turn{families}{3  Velocity choices in a containing family}
+A family $S$ of valid centered states is \emph{algebraic on energy}
+if among such states membership means having a specified energy and
+satisfying finitely many real polynomial equations in $X,Y$. A family
+is \emph{preserved} if any ordinary motion meeting it stays in it.
+Write $\F_S(q)=\{u:(q,u)\in S\}$. We say velocities are
+\emph{generically finite} if some polynomial in $X$, nonzero somewhere
+on $S$, guarantees a finite fiber wherever it is nonzero.
+
+\result{Theorem 2}{Assume (1), fix $s\in I$, and let $S$ be any
+preserved family algebraic on energy containing the state at $s$.
+There are one index $i$ among the six entries of $Y$ and a finite
+$A\subset [s,\infty)$, chosen independently of $S$, such that at each
+$t\ge s$ outside $A$, the values of $Y_i$ on $\F_S(q(t))$ contain
+an open interval about $Y_i(t)$. Every position polynomial certifying
+finiteness where nonzero vanishes along the entire motion.}
+
+\lead{The sharper conclusion}
+Assume also $S\subseteq\J$ and case 1 of Theorem 1.
+At each observed placement there is a continuum of velocities in
+$S$, except possibly at one date. A finite fiber occurs precisely
+at instantaneous rigid rotation, meaning $u_i=q_i\times\omega$
+for a common $\omega$. Then $L\ne0$ and the fiber is a singleton.
+
+If $I_{XY}(S)$ is prime, $k(S)=d(S)+4$ and velocities are never
+generically finite. Such a family is the whole level, a whole plane
+slice, or, at $L=0$, saturated under inclusion of spans. The latter means that
+if a state belongs to $S$, so does every state in $\J$ whose four
+relative vectors span a subspace of the original span, including
+the same span.
+
+Thus on the joint level, two distinct dates with finite fibers,
+or generic finiteness in a prime family, force case 2 of Theorem 1.
+This implication provides no converse.
+
+\wherein{See \lean{RateFamilies.simultaneous}, \lean{RateFamilies.trapped},
+\lean{CycleOutcome.observed}, \lean{CycleOutcome.families} and
+\lean{CycleOutcome.obstruction}.}
+
+\turn{identities}{4  The equations of an arc}
+We give the proof in terms of the intermediate lemmas in the Lean
+development. The two substantial inputs are a gap in the possible
+heights of preserved sets and a calculation at the escaping end.
+We describe how they enter, including the degeneracies of that
+calculation.
+
+\lead{Passing to the physical level}
+Adjoin the three positive distances and their inverses to the
+coordinates. Call these the phase coordinates. This is an algebraic
+extension, so the number of independent quantities is unchanged.
+The vector field in this ring is polynomial. For example an inverse
+distance $w$ has derivative $-w^3X_i\cdot Y_i$. The ideal of identities
+on a motion is stable under differentiation and prime by analyticity
+on the connected interval. Its finite generators, evaluated along
+any motion, satisfy a homogeneous linear system by stability.
+Consequently the common zero set is preserved.
+
+The phase equations recover the same physical hull as the Cartesian
+equations on energy. In eliminating the roots one must retain the energy condition.
+Over nonzero physical lengths, adjoining the distance roots gives
+a finite extension after localizing at the squared lengths.
+Consequently every common zero of the contracted ideal lifts over
+the complex numbers. In that fiber each reciprocal distance can
+only change sign. The positive choice is the unique one
+maximizing the weighted sum in the potential. Its value is fixed by
+the kinetic energy and $E$. This rules out a different lift on that
+physical level. In particular the hull has the same equations as the
+arc and is contained in every family of Theorem 2.
+
+\lead{The two height gaps}
+In a fixed plane a proper physical hull has height at least eight.
+Off all planes the angular momentum is nonzero, and a proper hull
+has height at least six. Thus five algebraically independent phase
+readings in a plane, or seven in space, force equality with the
+required set. Indeed the height is then at most seven or five,
+respectively. We discuss the dimension argument next.
+
+\wherein{See \lean{RealPhase.Data.Trace.smallest},
+\lean{Trace.same\_equations}, \lean{PlaneGap.arc},
+\lean{Trace.hull\_nonzero}, \lean{ExitDefect.complete}
+and \lean{RateHull.includes}.}
+
+\turn{dimension}{5  The dimension argument}
+We recall the two gap lemmas used here. They pertain to identities
+on one level, where an additional equation could persist without
+giving a first integral on surrounding levels.
+
+\lead{Spatial gap}
+At a noncollinear configuration the three angular equations
+are independent linear equations on velocities. Their solution
+space has dimension three, and fixing kinetic energy cuts out a
+quadric. The full level has prime physical ideal of height four.
+For $L\ne0$ the joint gap lemma rules out an invariant prime
+of height five over the four equations.
+
+Here is the reduction in that lemma. Vary the direction of the
+angular vector by two rotations and its magnitude by Newtonian
+scaling. Pass to the field of positions with distances adjoined.
+Write $H,J$ for variable energy and angular momentum and
+$c=E|L|^2$. The remaining level is $H|J|^2=c$ if $c\ne0$ and
+$H=0$ otherwise. A fifth condition would give an invariant divisor
+there, with no relation among the components of $J$. Normalizing
+the leading velocity term and using velocity reversal produces a
+nonzero polynomial first integral vanishing on this divisor.
+The residual rigidity lemma, proved by separating the three pair
+forces in the leading velocity terms on the kinetic cone, makes
+that integral divide a nonzero polynomial in $J$. This contradicts
+the freedom of $J$.
+
+\lead{Planar gap}
+The plane imposes four linear constraints, leaving one angular
+and one energy equation. Its physical ideal is prime of height six.
+For nonzero angular momentum the planar rank lemma
+excludes $k=7,d=2$. If $k=7,d\ge3$, only two velocity
+parameters can vary at a triangle, by the planar angular and
+energy equations. Thus $k-d\ge4$ and equality holds. The
+span criterion then fills the plane, contradicting $k=7$.
+The same criterion applies at height six. For zero angular
+momentum the fixed-plane gap follows from the rotation
+argument in the planar lemma. Our arc contains triangles by (1).
+
+\wherein{The underlying lemmas are in \lean{FifthExclusion},
+\lean{JointGap}, \lean{PlaneGapFinal} and \lean{PlanarRatesPlane}.
+See especially \lean{RealPhase.Data.integral\_divides},
+\lean{RealPhase.Data.joint\_gap} and \lean{PlaneGap.properties}.}
+
+\turn{chart}{6  Moving the outgoing solution}
+Use a fixed change of time and length units on a late ray. Write
+$g>0$ for the coupling there, $a,b,c$ for the masses in order and
+\[
+ K=\begin{pmatrix}a+b&-c&c\\-a&b+c&a\end{pmatrix},
+ \qquad A_i(X)=-\sum_{j=1}^3 K_{ij} X_j/|X_j|^3.
+\]
+The acceleration is $gA(X)$. From (1) it is $O(s^{-2})$, so $Y\to v$.
+A second substitution gives
+$X=sv-gA(v)\log s+p+O((\log s)/s)$ for a fixed intercept $p$.
+
+\lead{Two parameters}
+With $r=s^{-1/2}$ write $X/s=v+rH(r)$ and
+$A(v+rH)=A(v)+rD$. Integrating twice from infinity gives
+\[
+ H(r)=rp+2gr\log r\,A(v)
+       +2gr^2\int_0^1(1-t^2)D(rt)\,\diff t.
+\]
+The divided force is analytic in the continuous path $H$ wherever
+the edges stay nonzero. At zero coupling the linearization of the
+equation with all terms on the left is the identity. Analytic
+inversion and rescaling give the outgoing position and velocity,
+after division of position by $s$, as analytic functions of
+$(1/s,(\log s)/s)$ near zero.
+
+Clear denominators of any phase identity by a power of $1/s$.
+A nonzero analytic germ with first homogeneous part $H_j$ would
+give $s^{-j}H_j(1,\log s)$ plus $O(s^{-j-1}(1+\log s)^{j+1})$.
+This cannot vanish arbitrarily late. Thus each identity holds in
+the two-parameter chart. A nonidentity has only finitely many
+zeros after any starting date, by local isolation on the compact
+remaining interval.
+
+\wherein{See \lean{TailChartSolve}, \lean{TailChartRescale},
+\lean{ExitLogSector}, \lean{ExitConeFinal},
+\lean{ExitClock.yield\_law} and \lean{ExitEventually.finite}.}
+
+\turn{primitive}{7  The first two corrections}
+Fix $\delta>0$. In the chart of the preceding section use
+\[
+ (u,w)=\left(\frac{\lambda}{s},
+              \frac{\lambda\log s-\delta/g}{s}\right).
+\]
+The rescaling law $H(r)\mapsto a_0H(a_0r)$ for $0<a_0\le1$ multiplies the
+coupling by $a_0^2$ and sends $p$ to
+$a_0^2(p+2g\log(a_0)A(v))$. With the displayed parameters it gives a solution $(X,Y)$ with coupling
+$\lambda g$ and intercept $\delta A(v)+\lambda p$. For every
+sufficiently large $s$ and then every sufficiently small $\lambda>0$,
+the phase identities hold at $(X/\lambda,Y)$ in the chosen units.
+The allowed range of $\lambda$ can depend on $s$. At $\lambda=0$,
+$X=x=sv+\delta A(v)$ and $Y=v$.
+
+Put $d_j=|v_j|$, $T_j=v_j\cdot X_j/d_j^2$, $R_j=|X_j|/d_j$ and
+$B_j=X_j-T_jv_j$. On the outgoing region $T_j>0$ define
+\[
+ W_i(X)=g\sum_j\frac{K_{ij}}{d_j^3}
+ \left(\frac{v_j}{R_j}+
+       \frac{B_j}{R_j(R_j+T_j)}\right).
+ \tag{3}
+\]
+This formula includes a radial edge $B_j=0$. In particular
+$DW(X)v=gA(X)$, and $W(X)$ tends to zero along the free outgoing
+line. Write
+\[
+ X=x+\lambda Z_\lambda,\qquad
+ Y=v+\lambda W(X)+\lambda^2 C_\lambda .
+\]
+The quotient defining $C_\lambda$ extends to zero by analyticity.
+Indeed the first variation of velocity is the primitive (3).
+Differentiating in $s$ and taking the limit gives
+\[
+ Z_0'=W(x),\qquad C_0'=-DW(x)W(x).
+ \tag{4}
+\]
+For the second equality the terms $\lambda g A(X)$ cancel
+exactly before taking the limit. The analytic dependence holds
+near each $(0,s)$, which justifies differentiating these limits.
+
+\wherein{See \lean{ExitClockFinal}, \lean{OpenImpulseFinal},
+\lean{ExitExchangeFinal}, \lean{ExitResponseTrack} and \lean{OpenEquation.derivative}.}
+
+\turn{singles}{8  Three distinct speeds}
+First suppose the $d_j$ are pairwise distinct. On $x$ the transverse
+vectors $B_j$ are constant and nonzero. For instance
+$v_1\times A_1(v)=c(d_2^{-3}-d_3^{-3})v_1\times v_2$.
+In (3) the only radicals are
+\[
+ R_j^2=(s+\alpha_j)^2+h_j^2,\qquad
+ \alpha_j=\delta A_j(v)\cdot v_j/d_j^2,\quad h_j=|B_j|/d_j.
+\]
+The centers are not all equal by the force-column calculation.
+Choose an isolated center and call its index $l$, the others $e,f$.
+Over algebraically closed constants a simple zero of the isolated
+quadratic permits its radical to change sign alone. Simultaneous
+reversal is also available. Thus the signs at infinity include
+$(\sigma,\tau,\tau)$ in this order, even if the last quadratics coincide.
+
+\lead{Testing primitives}
+If primitives with algebraic derivatives are dependent over
+the clock field, some nonzero constant linear combination of
+the derivatives has an algebraic primitive. To see this, take a
+relation over the algebraic clock field with least leading monomial
+in graded order and normalize its coefficient to one. Its formal
+total derivative must vanish as a polynomial by minimality.
+The top homogeneous part therefore has constant coefficients.
+A nonzero coefficient of its gradient gives the asserted combination
+on comparing the next degree. Normalized field trace brings
+such a primitive down to the radical field. A derivative there has
+zero coefficient of $1/s$ at each of these unramified places.
+
+The projection lemma chooses forms $l_0,M,N$ with $l_0(v)=l_0(A(v))=0$.
+For $l_0(Z_0),M(C_0),N(C_0)$ the three derivative coefficients are
+\[
+ \sigma A_*+\tau B_*,\qquad
+ -(1-\sigma)\tau D_*,\qquad
+ -(1-\tau)(\sigma E_*+\tau F_*),
+\]
+with $A_*D_*F_*\ne0$ by the transverse projections. Summing the four
+rows isolates $F_*$. The rows with $\sigma=1$ then detect $A_*$,
+and $\sigma=-1$ detects $D_*$. These three readings and $s$ are
+therefore algebraically independent.
+
+\wherein{See \lean{ExitSigns.independent}, \lean{ExitView.free},
+\lean{ExitOff.separate} and \lean{ExitResponse.free}.}
+
+\turn{readings}{9  From the corrections to the original arc}
+Choose linear forms $A_*,B_*$ on relative pairs taking values
+$1,s$ on $x$ respectively. This is possible since $v,A(v)$ are
+independent here. Put $D(X)=\prod_j (|B_j|^2/d_j^2)$, with $B_j$
+as in section 7. It is homogeneous of degree six and constant
+positive on $x$. Write $Q=X/\lambda$, $R=Y-v-W(Q)$ and use the
+five readings
+\[
+ A_*(Q),\quad B_*(Q),\quad l_0(Q),\quad
+ \frac{D(Q)}{D(x)}M(R),\quad\frac{D(Q)}{D(x)}N(R).
+\]
+These are phase polynomials after clearing transverse denominators
+in (3) using $(R_j-T_j)(R_j+T_j)=|B_j|^2/d_j^2$.
+Multiplying by $\lambda$ to the powers $1,1,0,4,4$ gives limits
+$1,s,l_0(Z_0),M(C_0),N(C_0)$. The terms of largest weight in any
+relation would give a nonzero relation among the last four limits.
+Indeed the weight determines the exponent of the first variable
+once the others are fixed. This proves the required independence
+on the arc by section 7.
+
+\lead{Two more readings in space}
+Let $\Pi$ denote twice normal projection to $P^\perp$ and set
+$C_\lambda=C_0+\lambda C_1+o(\lambda)$. Here $C_0$ is planar.
+Spatiality gives $\Pi p\ne0$ by reflection and uniqueness.
+Keep the first five readings. For each of two more readings, use
+the same factor $D(Q)/D(x)$ and replace $M(R)$ by
+\[
+ M_1(R)+A_*(Q)N_1(\Pi R).
+\]
+The same weight four now gives $M_1(C_0)+N_1(\Pi C_1)$.
+To compute $\Pi C_1'$ differentiate the exact equation
+$C_\lambda'=-DW(X)(Y-v)/\lambda$ after extending the
+quotient to zero. Since $\Pi Z_0=\Pi p$ and $\Pi C_0=0$,
+reflection kills the planar terms, leaving
+\[
+ \Pi C_1'=-\Pi\big(D^2W(x)[p,W(x)]+DW(x)[DW(x)p]\big).
+\]
+The second term accounts for the change in the inner velocity.
+
+\wherein{See \lean{ExitSensorFinal}, \lean{ExitFiveFinal}, \lean{ExitThirdFinal},
+\lean{ExitVerticalFinal}, \lean{ExitPairedSignal}, \lean{ExitSpatial.seven} and
+\lean{ExitLaw.classify}.}
+
+\turn{spatial}{10  Separating the spatial readings}
+Use cyclic signs for this calculation, reversing the third edge.
+Let $z$ be the triple of normal intercept differences and $b'$ a
+normal test. Both triples sum to zero. Write $\eta_i$ for the signed
+height of $B_i$ in the oriented plane, in units of $d_i$.
+In the planar test accompanying $b'$ take coefficient
+$-2z_i b'_i/(d_i^2\eta_i)$ on the quarter turn of $v_i$.
+Add multiples of $v_1,v_2$ to close the triple. Pairing by the
+mass metric gives the forms of section 9.
+
+Insert the projected derivative from section 9. The
+companion cancels the first inverse-time coefficients on all
+sheets. Thus the three tests of section 8 still isolate their
+three columns in any dependence. The remaining integration test
+involves the mixed products $Z_{ij}=z_i b'_j+z_j b'_i$.
+
+\lead{Distinct radicals}
+For a pair put $L_1=t^2+\alpha^2$, $L_2=(t+h)^2+\beta^2$ in a
+translated clock, using signed heights. Projecting to the product
+of the two radicals and subtracting an exact derivative leaves a
+quadratic numerator. A rational primitive requires it to lie on
+the line generated by $tL_2-(t+h)L_1$. The linear test on coefficients in ascending order
+\[
+ (\alpha-\beta,-\alpha h,\alpha(\beta^2+h^2-\alpha\beta))
+\]
+kills this line and detects $Z_{ij}$ with nonzero factor proportional
+to $\alpha\beta^2((\alpha-\beta)^2+h^2)$.
+
+\lead{Repeated radical}
+For the coincident pair the rational part first kills its mixed
+product. The two remaining tests together have determinant
+$2(A+B)^2$ in normalized variables. Their weights $A,B$ are
+proportional to opposite signed inverse cubes of the two different
+speeds. Thus all off-diagonal products vanish. The row sums then
+kill the diagonal. Since $z\ne0$, this forces $b'=0$, giving two
+independent tests, as required.
+
+\wherein{See \lean{ExitPairFinal}, \lean{ExitTwinRows},
+\lean{ExitEqualClockFinal}, \lean{ExitSpinWeightsOpposite},
+\lean{ExitTiltRank.rank} and \lean{ExitSpatialArc}.}
+
+\turn{sample}{11  If two terminal speeds agree}
+By a cyclic relabeling take $d_3$ distinct from $d_1,d_2$. This is
+possible by (1). Suppose the hull misses part of the required level
+or plane slice. Sections 8--10 force $d_1=d_2$. They give more.
+Every nearby outgoing launch belonging to the hull, of the same
+spatial type or in the prescribed plane, must have equal first two
+terminal speeds. Otherwise its own hull, contained in $\HH$, would
+fill the required set. We keep the third speed apart by openness.
+
+\lead{An algebraic measurement}
+Set $e(V)=|V_1|^2-|V_2|^2$ and $F(V)=v_1\cdot V_1-v_2\cdot V_2$.
+For a small fixed $\delta>0$ and each late $s$, sample the states
+\[
+ \left(X/\lambda,\ v+\lambda W(X)+\lambda^2 Z\right),
+ \qquad
+ |X-x|_\infty,\ |\lambda Z|_\infty\le\sqrt{\lambda},
+\]
+subject to the hull and plane or spatial conditions above.
+The chart supplies samples. The inverse outgoing chart recovers
+nearby terminal velocities $v+\lambda D_\lambda$. Comparing at
+the same $X$ gives
+\[
+ D_\lambda=\lambda(Z-B_\lambda),\qquad
+ B_\lambda\longrightarrow C_0(s),\qquad D_\lambda\longrightarrow0 .
+\]
+Here $B_\lambda$ includes the change of primitive with terminal
+velocity. The estimates use differentiability of the inverse chart.
+No bound on $Z$ alone is needed. Expanding $e=0$ gives
+$F(Z)=F(B_\lambda)-e(D_\lambda)/2$.
+
+Thus all choices give the same limiting value $F(C_0(s))$.
+The sampling conditions have finite polynomial descriptions,
+including the positive roots. The graph of the unique limit is
+semialgebraic, hence satisfies a nonzero polynomial equation.
+The formal proof obtains the equation directly by polynomial
+elimination. It follows from (4) that $-F(DW(x)W(x))$ has an
+algebraic primitive.
+
+\wherein{See \lean{SampleWindowFinal}, \lean{OpenEquationFinal},
+\lean{OpenTest.necessary} and \lean{OpenTestSmall}.}
+
+\turn{masses}{12  The endpoint masses and the intercept}
+Write $d=d_1=d_2$ in this section and
+$u=\delta(d^{-3}-d_3^{-3})$. The first two transverse offsets are
+$cu$ and $au$ times the projections of the other velocity off their
+own. The third edge is radial at $x$. If $a\ne c$, the first two
+centers differ, so their radical signs may be chosen independently.
+Take the coefficient of $1/s$ in $-F(DW(x)W(x))$ and let $M$ be
+its coefficient of the product of the two signs.
+By (3), on a nonradial edge the vector in parentheses is
+\[
+ (1-\sigma)\frac{d^2 B_j}{|B_j|^2}
+        +\sigma v_j/s+O(s^{-2}).
+\]
+Differentiation in a fixed direction affects only the constant
+term at these orders. Pairing each transverse derivative with the
+other edge's velocity gives
+\[
+ ac u^2 M=(a^2-c^2)g^2/d^4.
+\]
+An algebraic primitive would force $M=0$. Hence $a=c$.
+
+\lead{The shared radical}
+The two radicals now coincide, so the four independent sign
+choices are unavailable. Instead compare the chart with intercept
+$\delta A(v)+\lambda p$ to the one with intercept $\delta A(v)$.
+For the latter use launches fixed by the reflection interchanging
+the two edges. These obey the terminal speed constraint by symmetry.
+No common energy assumption on these auxiliary launches is required.
+
+The difference of the two first position variations is $p$ and
+that of the corresponding impulse variations is $DW(x)p$. Thus
+the second corrections agree at zero. The paired sampling lemma
+applies the preceding limit argument to their difference divided
+by $\lambda$, fixing the position difference to first order. For
+a common quadratic terminal constraint with differential $l$ at
+$v$, the resulting algebraic primitive has derivative
+\[
+ D_p\big[-l(DW(x)W(x))\big]. \tag{5}
+\]
+Both occurrences of $W$ vary. First take $l=F$, using $e/2$.
+
+\wherein{See \lean{OpenMismatchFinal}, \lean{MixedSampleFinal},
+\lean{TwinChangeFinal}, \lean{TwinIntegralFinal} and \lean{TwinLimitFinal}.}
+
+\turn{locked}{13  The two in-plane equations}
+Choose axes and units with $v_1=(1,h,0)$, $v_2=(1,-h,0)$, where
+$h\ne0$. In the velocity plane write $X_i=T_i v_i+k_i Jv_i$,
+with $J$ rotation by a quarter turn. At $x$ we have
+$T_1=T_2$ and $k_1=-k_2=k\ne0$. Divide the clock and signed roots
+by $k$, retaining the same root on both edges. Then $T_1=T_2=z$,
+$k_1=-k_2=1$ in these units, the common root has square $z^2+1$,
+and the third longitudinal coordinate is $z-h$.
+
+Reflection through the velocity plane removes the normal variation
+from (5) for $l=F$. Interchange and reflection leave only the
+antisymmetric planar variation. Write this change as
+\[
+ (T_1,T_2,k_1,k_2)=(z+\xi,z-\xi,1+\eta,-1+\eta).
+\]
+Put $P_0=1/a+2/(b(1+h^2))$ and $Q_0=-2h/(b(1+h^2))$.
+Trace a primitive down to the quadratic field. Both its even and
+its odd part must have derivatives with vanishing residues.
+
+Substitution in (3) gives, up to a nonzero common factor, the
+even residue at $z=\ii$
+\[
+ 4Q_0h\eta-\frac{\ii}2 (1-h^2)(P_0\xi+3Q_0\eta)
+            +\ii h(P_0\eta+Q_0\xi).
+\]
+Thus $\eta=0$. Its imaginary part and the odd residue over $z=h$
+respectively require
+\[
+ \xi((1-h^2)P_0-2hQ_0)=0,\qquad
+ \xi((5h^2-2)P_0+7hQ_0)=0.
+\]
+Seven times the first plus twice the second gives
+$3(1+h^2)P_0\xi=0$. Hence $\xi=0$, or equivalently together with
+$\eta=0$,
+\[
+ v_1\cdot p_1=v_2\cdot p_2,\qquad v_1\cdot p_2=v_2\cdot p_1 .
+ \tag{6}
+\]
+
+\wherein{See \lean{Locked.equal} in \lean{LockFinal} and its imports.
+The first residue by itself misses $h^2=1+2a/b$.}
+
+\turn{normal}{14  Recovering symmetry in space}
+Let $n=v_1\times v_2$. The angular momentum at infinity is, up
+to a positive scale, the sum of $m_i m_j p_{ij}\times v_{ij}$
+over edges. The logarithmic term and the leading rate correction
+drop out separately by zero internal torque. Equation (6) and
+$a=c$ give $L\cdot n=0$.
+
+\lead{A second use of (5)}
+The argument giving (6) applies to each nearby launch in the
+hull with its own terminal data. All these launches have the
+same angular vector in physical units. Therefore the quadratic
+$V\mapsto L\cdot(V_1\times V_2)$ vanishes at their terminal
+velocities. Comparison launches fixed by reflection in the velocity
+plane also satisfy this constraint. Use its differential in (5),
+up to a fixed nonzero factor.
+
+Write $T=s+\alpha$, $Z=s+\gamma$ for the tied and radial longitudinal
+coordinates, $R^2=T^2+H$, $H>0$. Here $\theta=\alpha-\gamma\ne0$.
+After differentiating (3), the part of (5) possibly singular at
+$Z=0$ is
+\[
+ \frac{A}{R(R+T)^2Z}+\frac{B}{(R+T)Z^3}+\frac{C}{Z^4}.
+\]
+The coefficient $B$ is a nonzero factor times
+$(n\cdot p_1)^2-(n\cdot p_2)^2$. At either lift
+$r=\pm\sqrt{\theta^2+H}$ the residue is
+\[
+ \frac{A}{r(r+\theta)^2}+\frac{B}{2r^3},
+\]
+since $(1/(R+T))''=1/R^3$. Vanishing at both forces $B=0$.
+
+Now (6) interchanges the planar projections of the two intercepts.
+The normal magnitudes agree, so we can extend the planar exchange
+orthogonally, with the needed sign on the normal. Combined with
+the exchange of edges it fixes $v,p$. It preserves the equations
+because $a=c$. Uniqueness at infinity and then ordinary uniqueness
+give equal edge lengths throughout $I$.
+
+\wherein{See \lean{FlightSpinFinal}, \lean{FlightTestFinal}, \lean{NormalPoleFinal},
+\lean{RadialRayFinal}, \lean{NormalLimitFinal}, \lean{FlightSwitchFinal}
+and \lean{FlightPair.necessary}.}
+
+\turn{repeated}{15  Persistent equality and the height count}
+Sections 8--14 prove that if the hull is proper in its required
+set, two sides agree throughout. Conversely if at each instant at least two lengths agree,
+the product of the three differences of squared lengths vanishes. Primality selects one fixed pair. Two choices
+would give an equilateral motion, excluded by (1).
+
+\lead{The test (2)}
+Use the base $B$, double altitude $D$, masses $a,b$ at the base
+and $c$ at the apex. With equal sides of length $r$ and base length
+$x$, the force equations take the form
+\[
+ \ddot B=\sigma B,\qquad
+ \ddot D=\rho D+\tau(\rho-\sigma)B,\qquad
+ \tau=\frac{a-b}{a+b},
+\]
+where $\sigma=-G((a+b)/x^3+c/r^3)$ and $\rho=-G(a+b+c)/r^3$.
+Differentiating $B\cdot D=0$ twice gives
+$2\dot B\cdot\dot D=-\tau(\rho-\sigma)x^2$.
+The base rotation lemma applied to these equations gives
+$\tau(\rho-\sigma)=0$ identically. It uses the constant
+$B\times\dot B$ and the length identity $4r^2=x^2+|D|^2$.
+Thus $a=b$, and one more differentiation gives
+$(\rho-\sigma)\dot B\cdot D=0$. This proves necessity by primality.
+Conversely the two perpendicular spans in (2) are preserved
+by the force equations when $a=b$.
+
+\lead{Counting velocities}
+In the repeated case at a generic triangle the two perpendicular
+spans cannot both have dimension two. The two-axis lemma treats
+the rotating and nonrotating alternatives and constructs a
+derivation fixing positions but moving a velocity component.
+Hence some velocity is transcendental. The height restriction
+for a preserved prime with a distance relation then gives
+$k=d+5$. In the other case the level counts give $k-d=4$.
+This proves Theorem 1.
+
+\wherein{See \lean{IsoTurnFinal}, \lean{IsoCartesianPhysical},
+\lean{PhaseActualFinal}, \lean{VelocityGapLengths},
+\lean{PhaseCount.repeated\_iff} and \lean{CycleHeight.heights}.}
+
+\turn{rotation}{16  The rigid instant}
+Suppose the motion has three different distances at some date
+and $S\subseteq\J$ as in Theorem 2. It contains the entire level
+or fixed-plane slice supplied by Theorem 1.
+
+At the observed positions put the mass inner product on centered
+velocities. Fixing angular momentum cuts out an affine space
+$u+\ker T$ where $Tw=\sum m_iq_i\times w_i$. In dimension three
+the kernel has dimension at least $6-3=3$. In the plane its
+dimension is at least $4-1=3$. This works at a lineup as well.
+Energy prescribes the squared norm $2(E+U(q))$.
+
+\lead{The minimum}
+The sphere cuts this affine space in a continuum unless the
+observed velocity is the closest one to zero. Orthogonality to
+$\ker T$ means $u_i=q_i\times\omega$ for a common $\omega$,
+by the adjoint of $T$ with a change of sign. For planar velocities
+we may take $\omega$ normal to the plane. Such a velocity minimizes
+the norm even in the full space, so at this instant the entire
+joint level has a singleton fiber. If $L=0$, its minimizer is
+zero, impossible here since $E\ge0$ by escape and $U>0$.
+
+\lead{There is at most one such instant}
+Let $J(t)=\sum m_i q_i\cdot u_i$. The force sum gives
+\[
+ J'(t)=2(E+U)-U=2E+U>0 .
+\]
+Rigid velocity implies $J=0$. This proves the date assertion,
+including for a reducible $S$.
+
+If $I_{XY}(S)$ is prime, containing a full plane slice or the
+full level gives $k(S)-d(S)=4$ by the plane and span criterion.
+That criterion also gives precisely the saturation conclusion
+in Theorem 2. The finite-velocity criterion for primes would
+require the difference to be six.
+
+\wherein{See \lean{RateRigid.singleton}, \lean{RateVirial.unique},
+\lean{OpenFamily.observed}, \lean{PlanarRates.equivalent},
+\lean{RateFinite.iff\_height} and \lean{CycleOutcome.families}.}
+
+\turn{interval}{17  An interval outside finitely many dates}
+Now take either case of Theorem 1. Choose a relative velocity entry
+$Y_i$ transcendental over positions in the field of the arc. The
+physical hull has those same equations. Project it to $(X,Y_i)$.
+
+\lead{The boundary argument}
+Here is a short description using real quantifier elimination.
+The projection has a finite description by signs of polynomials
+$P_j(X,y)$. Indeed distances are positive roots, and the hull
+is cut out by finitely many equations on energy. Discard from
+the list any polynomial all of whose coefficients in $y$ vanish
+on the represented positions, recording its sign as zero.
+
+Each remaining polynomial is nonzero on the hull somewhere, by
+transcendence. By primality their product is nonzero somewhere.
+At a state where the product does not vanish, all signs persist
+on an interval in $y$ with $X$ held fixed. Every value on that
+interval is therefore realized. In the formal proof a boundary
+polynomial and compactness of the velocity fibers give this
+conclusion directly.
+
+The product is a nonidentity on the motion. Section 6 gives a
+finite set of exceptional dates on $[s,\infty)$. Every family
+in Theorem 2 contains the hull, so the same component and dates
+work for them all. A polynomial certifying finiteness must vanish
+at every tested placement with this interval property, hence on
+the entire motion by analyticity. This completes Theorem 2.
+
+\lead{A further bound}
+For any one family algebraic on energy there is a uniform bound
+on the cardinalities of all its finite fibers. At a fixed placement
+a finite projected list lies among the roots of the specialized
+polynomials that are not identically zero, by the same sign
+argument. The degrees bound each list. Multiply the six bounds,
+since centering recovers the three velocities. This argument gives
+no numerical bound independent of the family.
+
+\wherein{See \lean{RateWidthCoordinates}, \lean{RateHullFinal},
+\lean{RateDatesFinal}, \lean{RateFamilies.simultaneous},
+\lean{RateFamilies.trapped} and \lean{RateBound.bound}.}
+
+\turn{review}{18  Proof status and verification}
+\lead{Scope}
+The two theorems require three distinct limiting velocity tips forming a
+triangle of nonzero area which is not equilateral. No conclusion
+classifying exits with collinear or equilateral tips, coincident
+tips, or motions without this escape is intended. For an isosceles
+motion the theorems do not classify every larger preserved family
+or its exceptional fibers. These results leave the general classification in Problem 3 open.
+
+\lead{Proof files}
+This is an account of the argument. The supporting lemmas, including
+the height gaps, analytic constructions and residue calculations,
+are proved in the accompanying Lean sources. Start with
+\lean{CycleOutcomeCriterion}, \lean{CycleOutcomeFinal},
+\lean{CycleHeightTest}, \lean{RateFamiliesFinal} and
+\lean{RateBoundFinal} in the \lean{proof} directory.
+The accompanying guide maps the claims to declarations.
+
+\lead{Reproduction}
+From the supplied directory with Bash, Git and the pinned Lean
+toolchain, run
+\begin{quote}\ttfamily
+bash verify.sh --inputs\\
+lake exe cache get\\
+lake env bash verify.sh
+\end{quote}
+The last command builds in dependency order, checks the imported
+declarations and runs a fresh kernel replay. The input list extends
+through checkpoint 720. Results in this paper end at 715. The extra
+files preserve the exact larger check and are unnecessary for these
+conclusions.
+
+\lead{Checks and attribution}
+The author-side and separate AI-assisted builds and fresh replays
+covered the same 4,446 input modules, including diagnostic imports.
+The scans report only propositional extensionality, classical choice
+and quotient soundness. The checks concern Lean statements. The
+translation to the mathematical language of this paper is open to
+review.
+
+Ryan Duff directed the work. OpenAI Codex developed the arguments,
+wrote the formalization and prepared the text. A second Codex
+research thread contributed the shared-radical calculation in
+section 13 and independently checked the proof inputs.
+
+\refitem{1}{A. Albouy, H. E. Cabral and A. A. Santos,
+\href{https://arxiv.org/pdf/1305.3191}{Some problems on the classical
+$n$-body problem}, \emph{Celestial Mechanics and Dynamical Astronomy}
+\textbf{113} (2012), 369--375. See Problem 3 in the preprint.}
+\label{endpaper}\end{document}
+

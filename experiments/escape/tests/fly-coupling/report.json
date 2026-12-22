@@ -1,0 +1,37 @@
+{
+  "changed_detected": 4,
+  "closed_form": 0.8523613960132934,
+  "counts": {
+    "both_zero": 0,
+    "determinant_zero": 16372,
+    "equal_height_error": 0,
+    "excluded": 24568,
+    "feedback_survived": 0,
+    "formula_mismatch": 0,
+    "invalid_marker": 0,
+    "minus_cancel": 8186,
+    "plus_cancel": 8186,
+    "sum_zero": 16372,
+    "swapped_changed": 67043348,
+    "weighted_error": 0
+  },
+  "cpu_build": 0.18985911196796224,
+  "cpu_one_prefix": 0.6217002570047043,
+  "cpu_three_full": 13.438064772984944,
+  "gpu_alloc": 8.471996989101171e-05,
+  "gpu_context": 0.0886364359757863,
+  "gpu_download": 0.01541327900486067,
+  "gpu_kernel": 0.00540997798088938,
+  "gpu_nvrtc": 0.1146685520070605,
+  "gpu_total": 0.294657034042757,
+  "gpu_upload": 0.014441132021602243,
+  "input_init": 0.009973899985197932,
+  "outputs_sha256": "1b402394d87b5f69efc16239f99d21e68ff7d2f26bde86ec043224668e27b8d0",
+  "rows": 67076100,
+  "sources": {
+    "bench.py": "023cf3123bbfa800443fdca2c06a5588261d03782eff05f08418e3c2d9cf69d6",
+    "modes.cu": "50ed5c75f322708ff480a3e541ef1eb4cf9deacb594c35fccf1a3ec1b1492858",
+    "oracle.cc": "6ed70fa0f014fce1ed263d9f99b86f4b98edf286e09f2ad0321d864f9e766af1"
+  },
+  "threads": 3
+}

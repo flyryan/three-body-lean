@@ -1,171 +1,95 @@
-# Can one graph replace three cameras?
+<a name="can-one-graph-replace-three-cameras"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../SIZE.md) · [How to check](../../CHECKING.md)
+# The barycentric moment of inertia
 
-If the size grows like time squared, the pair may still be bound or may separate. Smaller terms decide which happens. The seven-way classification needs a motion lasting for the entire future. The separate recovery theorems use more detail, such as late contacts or exact agreement of size records.
+[Index](../INDEX.md) · [Results](../SIZE.md) · [Verification](../../CHECKING.md)
 
-## [What can one measurement reveal about three bodies?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SizeRecords.md)
+Write $`I=\sum_i m_i\|q_i-q_{\mathrm{cm}}\|^2`$. The asymptotic behaviour of this scalar and equality of two complete time records are distinct kinds of information. The classification at infinity presupposes a complete future.
 
-Add the three squared distances from the center of mass, weighting each by mass. With the masses and gravity known, the long-term growth of this number distinguishes seven outcomes. The outcome alone leaves many possible motions.
+<a name="what-can-one-measurement-reveal-about-three-bodies"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombReadout.lean#L105) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#recovering-motion-from-size)
+## [Seven final motions](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SizeRecords.md)
 
-<details>
-<summary>Run the Lean check</summary>
+At known masses and gravity, the growth of the inertia distinguishes seven types of final motion. Many different motions have the same type.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `scalar_readout` and replay its imports.
+[`scalar_readout`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombReadout.lean#L105) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#recovering-motion-from-size) · [`ThreeBody.SpaceFlyoutCoulombReadout`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpaceFlyoutCoulombReadout`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombReadout`
+<a name="can-one-measurement-reveal-the-final-motion"></a>
 
-</details>
+## [Distinguishing the quadratic-growth cases](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FinalMotion.md)
 
-## [Can one measurement reveal the final motion?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FinalMotion.md)
+After subtraction of the leading growth, lower-order terms distinguish a bounded binary from a pair separating more slowly than the escaping body.
 
-For a complete future, subtract the leading growth of size and inspect what remains. With masses and gravity known, the smaller terms distinguish even a bounded pair from one slowly separating.
+[`scalar_readout`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombReadout.lean#L105) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditFinalMotion.md) · [`ThreeBody.SpaceFlyoutCoulombReadout`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombReadout.lean#L105) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditFinalMotion.md)
+<a name="one-whole-number-per-unit-of-time"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Integer-time data](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SizeSamples.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `scalar_readout` and replay its imports.
+The integer parts of the inertia at successive integer times still distinguish the seven outcomes after any finite number of corruptions. The theorem uses an infinite sequence.
 
-1. `lake build ThreeBody.SpaceFlyoutCoulombReadout`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombReadout`
+[`integer_scale`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombCadence.lean#L78) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSizeSamples.md) · [`ThreeBody.SpaceFlyoutCoulombCadence`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="what-the-size-record-reveals-about-a-hidden-pair"></a>
 
-## [One whole number per unit of time](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SizeSamples.md)
+## [Recovering the limiting binary](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/EnergyRecord.md)
 
-Save a rounded-down size once per unit time forever. Any finite number of corrupted entries still leaves the seven outcomes distinguishable. There is no finite stopping rule in this result.
+Under linear escape with a bounded pair whose separation has no positive constant limit, second differences at two incommensurate spacings determine the limiting periodic separation with a mass factor.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombCadence.lean#L78) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSizeSamples.md)
+[`launch`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombRecoveredWave.lean#L88) · [`ThreeBody.SpaceFlyoutCoulombRecoveredWave`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="weighing-three-bodies-from-one-size-record"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `integer_scale` and replay its imports.
+## [Determining the masses in Burrau’s problem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Weigh.md)
 
-1. `lake build ThreeBody.SpaceFlyoutCoulombCadence`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombCadence`
-
-</details>
-
-## [What the size record reveals about a hidden pair](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/EnergyRecord.md)
-
-In linear escape with a bounded pair whose distance does not settle to a positive constant, take second differences at two incommensurate intervals. They reveal the limiting periodic separation with a mass factor.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombRecoveredWave.lean#L88)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `launch` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutCoulombRecoveredWave`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombRecoveredWave`
-
-</details>
-
-## [Weighing three bodies from one size record](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Weigh.md)
-
-Give the total mass 12, the gravity and Burrau’s size graph. The escape and the pair’s oscillation force masses 3, 4, 5. The two partners can still exchange labels.
+Given gravity, total mass 12 and the inertia record of the 3–4–5 release, the escaping mass is 3 and the other two masses are 4 and 5 up to interchange.
 
 [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/Readings.lean#L41) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Weigh.md#check-in-lean)
 
-## [A finite test for two complete size records](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FiniteRecord.md)
+<a name="a-finite-test-for-two-complete-size-records"></a>
 
-At an ordinary start a fixed finite number of exact derivatives determines the entire size history and all contact dates. Finite generation proves existence of the order without giving its value.
+## [Finite determination at an ordinary instant](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FiniteRecord.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSignalLaunch.lean#L28) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditFiniteRecord.md)
+A universal finite jet determines the entire inertia record, the maximal interval and the binary contact dates. Finite generation provides no numerical order.
 
-<details>
-<summary>Run the Lean check</summary>
+[`finite_launch`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSignalLaunch.lean#L28) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditFiniteRecord.md) · [`ThreeBody.SpatialSignalLaunch`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `finite_launch` and replay its imports.
+<a name="comparing-starting-data-and-designing-an-observation"></a>
 
-1. `lake build ThreeBody.SpatialSignalLaunch`
-2. `lake env leanchecker --fresh ThreeBody.SpatialSignalLaunch`
+## [Rational launches and equivalence](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/OrbitTest.md)
 
-</details>
+Checking the six permutations and the invariant data decides equivalence of rational launches under the specified frame, label and scale transformations. Equality of inertia functions alone is a different test.
 
-## [Comparing starting data and designing an observation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/OrbitTest.md)
+[`whole`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialScaleDecision.lean#L58) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditOrbitTest.md) · [`ThreeBody.SpatialScaleDecision`](../../CHECKING.md#checking-one-main-theorem)
 
-For rational starting data try at most six permutations and compare invariant measurements. This decides whether two launches agree up to the allowed frame, label and scale changes. Identical size graphs alone can mislead.
+<a name="reconstructing-the-motion-from-one-size-graph"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialScaleDecision.lean#L58) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditOrbitTest.md)
+## [A complete inverse under recurrent collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/OneGraph.md)
 
-<details>
-<summary>Run the Lean check</summary>
+If the escaping body recedes at least linearly and the bounded pair collides arbitrarily late, the inertia record determines the whole motion up to the specified equivalences.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `whole` and replay its imports.
+[`recurrent_tail_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialImprintRecurrent.lean#L79) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditOneGraph.md) · [`ThreeBody.SpatialImprintRecurrent`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialScaleDecision`
-2. `lake env leanchecker --fresh ThreeBody.SpatialScaleDecision`
+<a name="recovering-a-collision-from-positions-and-velocities"></a>
 
-</details>
+## [Position evaluation at a collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Impact.md)
 
-## [Reconstructing the motion from one size graph](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/OneGraph.md)
+The regularized clock permits simultaneous enclosure of the two coincident positions at a prescribed collision date. Ordinary velocities need not exist there.
 
-If the escaping body recedes at least linearly and the bounded pair collides arbitrarily late, the record identifies the whole motion up to the allowed transformations. Repeated contacts supply additional information.
+[`initial_reaches`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceReadOffset.lean#L70) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#reconstructing-a-collision) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditImpact.md) · [`ThreeBody.SpaceReadOffset`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialImprintRecurrent.lean#L79) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditOneGraph.md)
+<a name="what-a-collision-reveals-about-the-masses"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Different pairs at different collisions](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ImpactRecord.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `recurrent_tail_iff` and replay its imports.
+For the given example, two local inertia functions identify the spectator at each encounter. Each function supplies more than a single sampled value.
 
-1. `lake build ThreeBody.SpatialImprintRecurrent`
-2. `lake env leanchecker --fresh ThreeBody.SpatialImprintRecurrent`
+[`two_masses`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombImpactTwoSystems.lean#L75) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditImpactRecord.md) · [`ThreeBody.SpaceFlyoutCoulombImpactTwoSystems`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="when-does-one-size-graph-determine-the-whole-orbit"></a>
 
-## [Recovering a collision from positions and velocities](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Impact.md)
+## [Masses from late collisions](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LateWeights.md)
 
-At an exact binary collision position is still meaningful. The transformed clock lets a solver return two approximations to the same point. The ordinary velocity need not exist there.
+At known gravity, linear escape with a bounded recurrently colliding pair allows recovery of the masses up to assignment. No initial total mass is required.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceReadOffset.lean#L70) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#reconstructing-a-collision) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditImpact.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `initial_reaches` and replay its imports.
-
-1. `lake build ThreeBody.SpaceReadOffset`
-2. `lake env leanchecker --fresh ThreeBody.SpaceReadOffset`
-
-</details>
-
-## [What a collision reveals about the masses](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ImpactRecord.md)
-
-In a worked example two local size records at different contacts reveal which mass stayed outside each encounter. The argument uses exact functions around those dates, each containing more information than a point sample.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombImpactTwoSystems.lean#L75) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditImpactRecord.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `two_masses` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutCoulombImpactTwoSystems`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombImpactTwoSystems`
-
-</details>
-
-## [When does one size graph determine the whole orbit?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LateWeights.md)
-
-With gravity known, a record of linear escape with a bounded, repeatedly colliding pair determines all masses up to their assignment. Distinct contacts can be compared without an initial total.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSignalSpectrum.lean#L54) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditLateWeights.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `spectrum` and replay its imports.
-
-1. `lake build ThreeBody.SpatialSignalSpectrum`
-2. `lake env leanchecker --fresh ThreeBody.SpatialSignalSpectrum`
-
-</details>
+[`spectrum`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSignalSpectrum.lean#L54) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditLateWeights.md) · [`ThreeBody.SpatialSignalSpectrum`](../../CHECKING.md#checking-one-main-theorem)

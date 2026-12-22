@@ -1,53 +1,31 @@
-# Does it matter how you give the initial velocity?
+<a name="does-it-matter-how-you-give-the-initial-velocity"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../LIMITS.md) · [How to check](../../CHECKING.md)
+# Computability and representations of initial data
 
-The same rational velocity may be supplied as a fraction or by a program giving approximations. A denominator and numerator settle equality with zero. An arbitrarily long wait for a program to change its answer can encode the halting problem. Even exact knowledge of several conserved quantities can leave this distinction intact.
+[Index](../INDEX.md) · [Results](../LIMITS.md) · [Verification](../../CHECKING.md)
 
-## [Can a program always tell a collision from a near miss?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Names.md)
+An algorithm receiving rational approximations with a convergence guarantee need not receive a bound on when the exact value appears. This distinction persists even for rational limits and known conserved quantities.
 
-A program can delay revealing a tiny positive velocity. Even when that velocity is rational, approximation programs can encode an undecidable question. Explicit fractions are a different input model.
+<a name="can-a-program-always-tell-a-collision-from-a-near-miss"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialNamesHalting.lean#L23)
+## [Undecidability from approximating programs](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Names.md)
 
-<details>
-<summary>Run the Lean check</summary>
+Delayed appearance of a nonzero transverse velocity encodes the halting problem. The proof concerns programs with rational limits. It leaves explicit fractions outside the obstruction.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `limits` and replay its imports.
+[`limits`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialNamesHalting.lean#L23) · [`ThreeBody.SpatialNamesHalting`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialNamesHalting`
-2. `lake env leanchecker --fresh ThreeBody.SpatialNamesHalting`
+<a name="when-a-program-supplies-the-starting-velocities"></a>
 
-</details>
+## [Fixed invariants](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FixedData.md)
 
-## [When a program supplies the starting velocities](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FixedData.md)
+With energy and linear and angular momenta fixed, future contact remains undecidable on a family of approximation programs that eventually return exact fractions. Direct fractions admit an integer test on this family.
 
-Hold the energy and both momenta fixed. Velocity programs that eventually return exact fractions still leave contact undecidable on this family. Supplying the fractions directly permits an integer test.
+[`physical`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialShearDecision.lean#L56) · [`ThreeBody.SpatialShearDecision`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialShearDecision.lean#L56)
+<a name="exactly-two-launches-lead-to-a-collision"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [A sphere of admissible velocities](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/VelocitySphere.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `physical` and replay its imports.
+For fixed collinear positions and the prescribed invariants, the velocities in the specified range form a sphere. Just two points give collisions, both recurrent.
 
-1. `lake build ThreeBody.SpatialShearDecision`
-2. `lake env leanchecker --fresh ThreeBody.SpatialShearDecision`
-
-</details>
-
-## [Exactly two launches lead to a collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/VelocitySphere.md)
-
-Fix a collinear arrangement and redistribute the velocities under the stated conservation laws. For the specified speeds the possibilities form a sphere. Only two points give collisions, and there the pair keeps colliding.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialShearPoles.lean#L85) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditVelocitySphere.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `classify` and replay its imports.
-
-1. `lake build ThreeBody.SpatialShearPoles`
-2. `lake env leanchecker --fresh ThreeBody.SpatialShearPoles`
-
-</details>
+[`classify`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialShearPoles.lean#L85) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditVelocitySphere.md) · [`ThreeBody.SpatialShearPoles`](../../CHECKING.md#checking-one-main-theorem)

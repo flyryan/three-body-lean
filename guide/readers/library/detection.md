@@ -1,165 +1,87 @@
-# What can you certify at one snapshot?
+<a name="what-can-you-certify-at-one-snapshot"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../ESCAPE.md) · [How to check](../../CHECKING.md)
+# Recognition of escape and recurrence
 
-Three equal masses lie on a line. One member of the closest pair can already be escaping. An outward-speed test must account for both attractions. With six comparisons, every sufficiently late snapshot passes in the case of linear escape and an inner distance bounded above and away from zero. Failure at one snapshot leaves the answer open.
+[Index](../INDEX.md) · [Results](../ESCAPE.md) · [Verification](../../CHECKING.md)
 
-## [When will permanent escape become recognizable?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Detection.md)
+Three regimes require different tests. The bounded inner pair may have positive limiting clearance, may approach arbitrarily closely without contact, or may collide repeatedly. A failed sufficient test at one time leaves the outcome undecided.
 
-Observe once per unit of time. For linear escape with a pair confined between two positive distances, every sufficiently late observation passes six comparisons. One failure leaves the future open.
+<a name="when-will-permanent-escape-become-recognizable"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutRecognition.lean#L49)
+## [Eventual recognition of escape with clearance](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Detection.md)
 
-<details>
-<summary>Run the Lean check</summary>
+When the third body recedes at least linearly and the pair distance stays between two positive constants, all sufficiently late integer observations pass six comparisons.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `integer_iff` and replay its imports.
+[`integer_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutRecognition.lean#L49) · [`ThreeBody.SpaceFlyoutRecognition`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpaceFlyoutRecognition`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutRecognition`
+<a name="can-a-program-recognize-permanent-escape-from-the-launch-alone"></a>
 
-</details>
+## [Semidecision for rational launches](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Detector.md)
 
-## [Can a program recognize permanent escape from the launch alone?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Detector.md)
+At rational input, the search eventually certifies escape of a specified body with a bounded pair and positive late clearance whenever that outcome occurs. Otherwise it need not terminate.
 
-From rational launch data a search eventually confirms this particular type of escape whenever it happens. Outside that class, waiting for an affirmative answer can take forever.
+[`escape_search`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutRational.lean#L86) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditDetector.md) · [`ThreeBody.SpaceFlyoutRational`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutRational.lean#L86) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditDetector.md)
+<a name="the-escaping-body-can-start-in-the-closest-pair"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [An escaping member of the initially closest pair](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Work.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `escape_search` and replay its imports.
+In a unit-mass example an escaping body initially lies only 3/4 from its neighbour. A bound including both attractions controls the other two bodies’ separation.
 
-1. `lake build ThreeBody.SpaceFlyoutRational`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutRational`
+[`release`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialEscapeWindows.lean#L61) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWork.md) · [`ThreeBody.SpatialEscapeWindows`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="can-one-body-escape-while-the-other-two-keep-colliding"></a>
 
-## [The escaping body can start in the closest pair](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Work.md)
+## [The bounded-pair test at arbitrary energy](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Bounded.md)
 
-With unit masses a body only three quarters of a unit from a neighbor can already escape. Bounding both attractions together also controls the separation of the two that remain.
+Five comparisons recognize at least linear escape with bounded inner distance without requiring positive late clearance. The energy can be positive, negative or zero.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialEscapeWindows.lean#L61) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWork.md)
+[`bounded_search`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutPartition.lean#L119) · [`ThreeBody.SpaceFlyoutPartition`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="escape-when-the-other-two-bodies-can-collide"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `release` and replay its imports.
+## [The negative-energy case](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Ejection.md)
 
-1. `lake build ThreeBody.SpatialEscapeWindows`
-2. `lake env leanchecker --fresh ThreeBody.SpatialEscapeWindows`
+At negative energy the escape test still applies when binary velocities become singular. A collinear example has repeated inner collisions and an escaping spectator.
 
-</details>
+[`contrast`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutHitReports.lean#L65) · [`ThreeBody.SpaceFlyoutHitReports`](../../CHECKING.md#checking-one-main-theorem)
 
-## [Can one body escape while the other two keep colliding?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Bounded.md)
+<a name="what-orbit-is-left-when-one-body-escapes"></a>
 
-Drop the demand that the final pair avoid collisions. A five-comparison test can now recognize linear escape with bounded pair distance at every energy, including zero.
+## [A limiting rectilinear orbit](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Radial.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutPartition.lean#L119)
+With linear escape and bounded inner distance, a degenerate limiting ellipse is possible. The corresponding periodic collision motion has a unique phase.
 
-<details>
-<summary>Run the Lean check</summary>
+[`classification`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutRadialBranch.lean#L53) · [`ThreeBody.SpaceFlyoutRadialBranch`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `bounded_search` and replay its imports.
+<a name="a-periodic-orbit-even-when-the-escaper-slows-to-zero"></a>
 
-1. `lake build ThreeBody.SpaceFlyoutPartition`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutPartition`
+## [Escape with vanishing speed](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SlowPair.md)
 
-</details>
+In the slower escape regime a fixed periodic motion approximates relative position with vanishing error, even through binary contacts.
 
-## [Escape when the other two bodies can collide](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Ejection.md)
+[`parabolic_elliptic`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombOrbitPrediction.lean#L79) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSlowPair.md) · [`ThreeBody.SpaceFlyoutCoulombOrbitPrediction`](../../CHECKING.md#checking-one-main-theorem)
 
-A collinear release shows how one body can escape while the others collide repeatedly. The negative-energy test keeps controlling the departing body when the pair’s usual velocities become singular.
+<a name="which-escaping-systems-keep-colliding"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutHitReports.lean#L65)
+## [A criterion for recurrence](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Recurrence.md)
 
-<details>
-<summary>Run the Lean check</summary>
+Conditional on escape with a bounded pair, infinitely many future collisions require an exact symmetry. Perturbations can break the symmetry even at fixed integrals.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `contrast` and replay its imports.
+[`initial`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombInitial.lean#L56) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRecurrence.md) · [`ThreeBody.SpaceFlyoutCoulombInitial`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpaceFlyoutHitReports`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutHitReports`
+<a name="what-do-repeated-collisions-tell-us-about-escape"></a>
 
-</details>
+## [Escape forced by late contacts](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LateReturns.md)
 
-## [What orbit is left when one body escapes?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Radial.md)
+For nonnegative energy, collisions of a fixed pair at arbitrarily late times force both distances to the third body to grow at least linearly.
 
-For linear escape with a bounded pair, a straight trip to contact and back can replace the usual limiting ellipse. Even then the comparison motion has a unique schedule.
+[`escape`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombEscapeFromHits.lean#L60) · [`ThreeBody.SpaceFlyoutCoulombEscapeFromHits`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutRadialBranch.lean#L53)
+<a name="why-repeated-collisions-force-symmetry"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Symmetry and late torque](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LongRange.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `classification` and replay its imports.
+The torque expansion separates recurring collisions, arbitrarily close approaches without late contacts and positive late clearance. Under the escape assumptions the launch symmetry test characterizes recurrence.
 
-1. `lake build ThreeBody.SpaceFlyoutRadialBranch`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutRadialBranch`
-
-</details>
-
-## [A periodic orbit even when the escaper slows to zero](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SlowPair.md)
-
-Let the escaping body slow toward zero speed while the other two stay bound. A fixed periodic comparison still predicts relative position with vanishing error, even through contacts.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombOrbitPrediction.lean#L79) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSlowPair.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `parabolic_elliptic` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutCoulombOrbitPrediction`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombOrbitPrediction`
-
-</details>
-
-## [Which escaping systems keep colliding?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Recurrence.md)
-
-In the linear escape regime, changing the direction of a tiny velocity can break the symmetry needed for infinitely many contacts. The symmetry test needs escape established first.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombInitial.lean#L56) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRecurrence.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `initial` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutCoulombInitial`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombInitial`
-
-</details>
-
-## [What do repeated collisions tell us about escape?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LateReturns.md)
-
-At nonnegative energy, arbitrarily late contacts of one pair force the third body to escape at least linearly. A single impact gives no such guarantee.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombEscapeFromHits.lean#L60)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `escape` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutCoulombEscapeFromHits`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombEscapeFromHits`
-
-</details>
-
-## [Why repeated collisions force symmetry](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LongRange.md)
-
-Late torque terms distinguish repeated collisions from arbitrarily deep misses and a positive late gap. An exact symmetry at launch distinguishes the collision case under the escape hypotheses.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombInitial.lean#L56)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `initial` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutCoulombInitial`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombInitial`
-
-</details>
+[`initial`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutCoulombInitial.lean#L56) · [`ThreeBody.SpaceFlyoutCoulombInitial`](../../CHECKING.md#checking-one-main-theorem)

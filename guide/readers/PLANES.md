@@ -1,62 +1,74 @@
-# Can a plane turn without a symmetry?
+<a name="can-a-plane-turn-without-a-symmetry"></a>
 
-[Start here](../START-HERE.md) · [Check these proofs](../CHECKING.md#moving-planes) · [When is a polynomial rule preserved?](IDENTITIES.md)
+# Constant inclination and motion in a variable plane
 
-Hold three pencils together as a triangle. You can tilt it at 45° and spin it without changing that tilt. Can three freely moving masses do the same under their own gravity?
+[Overview](../START-HERE.md) · [Verification](../CHECKING.md#moving-planes) · [Polynomial identities](IDENTITIES.md)
 
-All results on this page use ordinary Newtonian motion in three dimensions, with positive masses and gravity. They concern connected open intervals without collisions. Subtract the common motion of the center of mass.
+For three bodies, a constant angle with the invariable plane forces either a fixed plane or a symmetry. For four or more bodies, a variable plane alone is the hypothesis of Wintner’s problem. The results here for that problem require additional escape assumptions.
 
-## Three bodies and a fixed tilt
+Assume positive masses and gravity and ordinary collision-free Newtonian motion in three-dimensional space on a connected open interval. Work in the centre-of-mass frame.
 
-Use the angular momentum vector as the vertical axis. Use the smaller angle between the triangle’s plane and the horizontal plane, from 0° to 90°. Suppose that axis is nonzero and the bodies form a triangle at least once. **Only two angles can persist.**
+<a name="three-bodies-and-a-fixed-tilt"></a>
 
-* **0°.** The whole motion stays in the horizontal plane.
-* **90°.** The plane contains the vertical axis. Two equal masses stay equally far from the third. Either reflection across the horizontal plane or a half-turn about the vertical axis swaps the two bodies and their velocities throughout the motion.
+## Three bodies
 
-For example, put masses 1, 1 and 2 at (1,1,0), (−1,1,0) and (0,−1,0). Give the first two velocity (0,0,1) and the third (0,0,−1). Reflection across x = 0 swaps the first two. Here the angular momentum points along x, so the triangle starts at 90° and keeps that angle.
+Let $`L`$ be the conserved angular momentum about the centre of mass and $`N`$ the cross product of two edges. Assume both are nonzero at some instant. If $`\arccos(|L\cdot N|/(\|L\|\,\|N\|))`$ is constant wherever defined, it takes one of two values.
 
-At an intermediate tilt both the in-plane and normal parts of angular momentum would have fixed nonzero lengths. In a moving frame this forces relations among the side lengths and their rates. Comparing the possible orders of vanishing of a normalized side in the resulting algebraic equations rules them all out. That algebraic zero is an auxiliary test. No physical collision occurs in the argument.
+* **0°.** All positions and velocities lie in the fixed plane perpendicular to $`L`$.
+* **90°.** The plane contains $`L`$. Two equal masses remain equidistant from the third. Either reflection across $`L^\perp`$ or a half-turn about $`L`$ exchanges them, including their velocities, throughout the interval.
 
-A photograph at 90° alone is insufficient. The one-instant test needs velocities too. At a temporary lineup the angle is undefined. In the 90° case the same symmetry persists across it. At zero angular momentum there is no preferred axis.
+For example, take masses 1, 1 and 2 at (1,1,0), (−1,1,0) and (0,−1,0). The first two velocities are (0,0,1) and the last is (0,0,−1). Then $`L=(4,0,0)`$, and reflection across the plane x = 0 exchanges the equal masses.
+
+At intermediate inclination the in-plane and normal components of angular momentum would have fixed nonzero lengths. In a moving orthonormal frame this constrains the shape ratio, the scale and the rotation in mass coordinates. The resulting differential field has a place where a normalized edge vanishes. Comparing orders in the equations excludes every possible leading balance. This zero at a valuation is auxiliary. The physical edges remain nonzero.
+
+A right angle at one instant does not suffice. The single-state criterion uses the velocities. A syzygy makes the inclination undefined at that instant, but the fixed symmetry continues across it. If angular momentum vanishes there is no distinguished invariable plane. If the three bodies stay collinear the inclination is nowhere defined.
 
 [Inclination paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Inclination.pdf) · [Actual angle](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Inclination/Tilt/Angle.lean#L46) · [One-instant test](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Inclination/Tilt/Test.lean#L19) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Inclination/README.md#check-the-proof)
 
-## What changes with four or more bodies?
+<a name="what-changes-with-four-or-more-bodies"></a>
 
-[Wintner’s question](https://arxiv.org/pdf/1305.3191#page=3) asks whether motion in a turning plane requires symmetry. The results below assume the motion continues indefinitely into the future. At every sufficiently late time the bodies lie in some plane. No fixed plane contains all their centered positions throughout the interval.
+## Four or more bodies
 
-Draw a dot for each limit of **position divided by time**. This is a picture of escape velocities. The dots can be on a line even while the bodies themselves form a triangle or a quadrilateral.
+[Wintner’s question](https://arxiv.org/pdf/1305.3191#page=3) asks whether a variable plane requires symmetry. From here on suppose that the interval contains a future ray and that the bodies are coplanar at every sufficiently late instant. A **turn** means that no fixed plane through the origin contains the centred positions throughout the interval.
 
-### Different dots, with a noncentral shape
+Write $`V_i=\lim_{t\to\infty}q_i(t)/t`$ when these limits exist. Collinearity of the $`V_i`$ need not imply collinearity of the positions.
 
-Suppose all dots are distinct. Imagine placing the masses at those dots and computing gravity. If the centered accelerations cannot all be obtained by multiplying the centered dot positions by one common number, the diagram is *noncentral*.
+<a name="different-dots-with-a-noncentral-shape"></a>
 
-In this case a turning plane forces a repeated mass. One reflection, half-turn or inversion swaps equal masses throughout the motion. The proof goes beyond the dots. It checks the constant offsets left over after removing linear escape and a logarithmic correction. Coplanarity forces the offsets to respect the symmetry too.
+### Distinct noncentral limiting velocities
 
-Conversely, any mass list with a repeated entry admits some example in this class. Give two equal bodies opposite limiting velocities off an axis and put the remaining velocity dots on that axis. Opposite offsets in a third direction allow the plane to turn. The construction yields a future motion. It leaves the distant past unspecified.
+Suppose the limits are pairwise distinct. Their configuration is noncentral if the Newtonian accelerations computed at the points $`V_i`$ are not all a common scalar multiple of the corresponding centred vectors.
+
+In this case a turn forces a repeated mass. A fixed reflection, half-turn or central inversion permutes equal masses throughout the motion. After the leading linear and logarithmic terms are removed, coplanarity forces the constant position offsets to respect the symmetry too.
+
+Conversely, every mass list with a repeated entry admits a turning example in this class. Two equal masses have opposite limiting velocities off an axis and the other limits lie on the axis. Opposite transverse offsets give the turn. The construction gives a future solution and imposes no past completeness.
 
 [Wintner paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Wintner.pdf) · [Necessity](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/Bank/Answer.lean#L79) · [Existence](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/Bank/Answer.lean#L98) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/README.md#check-the-proof)
 
-### Four bodies, three dots forming a triangle
+<a name="four-bodies-three-dots-forming-a-triangle"></a>
 
-Put two bodies at the dot (0,0), one at (2,1) and one at (2,−1) in the velocity picture. The shared dot does **not** imply a collision. In this case the separation of its two bodies grows on the scale of time to the power 2/3.
+### Four bodies with three noncollinear velocity limits
 
-**Which masses have to agree?** The two single dots need equal masses. If the diagram is free to vary, this is enough. The direction joining the two bodies at the shared dot becomes an axis of symmetry. The proof extracts its fixed direction from the long-term motion. A separate construction solves for a motion with the required behavior at large times.
+Let bodies 0 and 1 have the same velocity limit. Denote the two other limits relative to that common value by $`P,Q`$. For example take $`P=(2,1)`$ and $`Q=(2,-1)`$ in the plane of the velocity triangle. If the plane turns, the separation of bodies 0 and 1 grows on the scale $`t^{2/3}`$.
+
+A turn requires equal masses at the two single vertices. With velocity limits free to vary this suffices. The limiting direction of the binary separation determines the rotation axis or the normal to the mirror. The converse is a construction with prescribed behaviour near infinity.
 
 [Turning Pair paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/TurningPair.pdf) · [Symmetry](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/Tern/Answer.lean#L34) · [Converse](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/arrival/ParabolicEscape/Answer.lean#L20) · [Rebuild both](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/arrival/README.md#reproduction)
 
-**What if all velocities are prescribed?** The two distances from the shared dot to the single dots must also agree. They do in this example. Moving (2,−1) to (2,−2) breaks the equality. A half-turn realizes every permitted triangle. Reflection is possible exactly when the two bodies at the shared dot have equal masses too.
+With the velocity limits prescribed there is one further requirement, $`\|P\|=\|Q\|`$. Replacing $`Q`$ in the example by (2,−2) violates it. Every admissible triangle has a half-turn realisation. Reflection is possible exactly when bodies 0 and 1 have equal masses as well.
 
 [Limiting Triangle paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/triangles/LimitingTriangle.pdf) · [Existence criterion](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/triangles/VelocityTriangle/Required.lean#L49) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/triangles/README.md#reproduction)
 
-**How fast does it turn?** In the original example the single velocities add along the x-axis and differ along y. Nonzero angular momentum along x permits the half-turn. Along y it requires the reflection. Conservation of angular momentum relates the turning rate to an expanding squared length. At late times doubling the time approximately quarters the angular speed. The rate never reaches zero at finite time on the interval.
+The angular momentum is a nonzero multiple of $`P+Q`$ for the half-turn or of $`P-Q`$ for reflection. Every such multiple occurs in the eligible case. For a unit vector $`d`$ along the corresponding line and $`y=q_2-q_0`$, the signed angular rate is $`J/\|d\times y\|^2`$ with constant $`J\ne0`$. It never vanishes and is asymptotic to a nonzero multiple of $`t^{-2}`$.
 
 [Turning Rate paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/rotor/TurningRate.pdf) · [Criterion](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/rotor/Rotor/Answer.lean#L15) · [Rate law](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/rotor/Rotor/Answer.lean#L49) · [Rebuild](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/paired/rotor/README.md#reproduction)
 
-**Can I use just the masses and the six squared relative speeds?** For four distinct noncentral dots or a triangle with one shared dot, check whether they admit a planar drawing and a mass-preserving symmetry that actually moves a dot. Swapping two labels on a shared dot does not count. The exact calculator reconstructs the geometry from distances. Other cases can be inconclusive.
+For four distinct noncentral limits or a triangle with one repeated vertex, the masses and six squared relative speeds suffice for the diagram test. The calculator reconstructs the planar geometry and tests for a mass-preserving symmetry moving a vertex. A permutation confined to the repeated vertex is insufficient. Other cases can be inconclusive.
 
-[Velocity Diagram paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/diagram/VelocityDiagram.pdf) · [Theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/diagram/Compass/Criterion.lean#L44) · [Run the test](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/diagram/README.md#run-the-test)
+[Velocity Diagram paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/diagram/VelocityDiagram.pdf) · [Theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/diagram/Compass/Criterion.lean#L44) · [Exact test](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Wintner/diagram/README.md#run-the-test)
 
-## What if all the dots lie on a line?
+<a name="what-if-all-the-dots-lie-on-a-line"></a>
 
-[Follow the spacing examples](SPACING.md). They cover important central configurations that the first test leaves out. None of these results settles the full Wintner problem for arbitrary bounded motions or every possible grouping of equal velocities.
+## Collinear limiting velocities
+
+The [spacing criteria](SPACING.md) also cover central velocity configurations excluded by the first theorem. These results leave Wintner’s question open for general bounded motions and other patterns of repeated velocities.

@@ -4,9 +4,27 @@
 
 I work in AI and use this problem to [test successive models](#why-im-sharing-this). I’m looking for mathematicians to check the physics behind the formal statements and tell me which results are already known.
 
-[Start with a question](guide/START-HERE.md) · [Read the papers](#read-the-papers) · [What remains open](#how-close-are-we-to-a-general-solution) · [Proof index](docs/ProofIndex.md) · [All findings](#all-findings) · [What Lean covers](docs/Verification.md#where-the-proofs-stop) · [Check the proofs](#how-to-check-the-proofs) · [More drafts](#research-drafts) · [Timeline](#timeline)
+[**Mathematical guide**](guide/START-HERE.md) · [All 32 papers](papers/README.md) · [Proof index](docs/ProofIndex.md) · [Experimental work](experiments/README.md) · [What remains open](#how-close-are-we-to-a-general-solution)
 
 ## Read the papers
+
+### Three new papers with Lean proofs
+
+* **[When can the plane turn in a four-body escape?](papers/turning/Turning.pdf)** (7 pages). For four distinct collinear limiting velocities, a large enough middle gap gives an exact symmetry test. With masses that cannot form two equal pairs, at most 672 classes of turning motions remain across all gaps and orders.
+
+  [Proofs and hypotheses](papers/turning/README.md#find-the-proofs) · [TeX](papers/turning/Turning.tex) · [Package](papers/downloads/Turning.zip)
+* **[Polynomial identities and velocity choices on a three-body escape](papers/escape/Escape.pdf)** (19 pages). Suppose the limiting velocity triangle is noncollinear and nonequilateral. If the three distances differ at one instant, the polynomial identities of the orbit are exactly those of its energy and angular momentum level, restricted to the fixed plane for planar motion. How many velocities can occur at the same positions?
+
+  [Lean statements](papers/escape/Statements.md) · [TeX](papers/escape/Escape.tex) · [Package](papers/downloads/escape-715.tar.gz)
+* **[Three distances at prescribed rates](papers/prescribed/Prescribed.pdf)** (6 pages). Given the initial positions and feasible rates, which derivative of the three lengths settles their entire histories? The sharp orders are 2, 3, 4 and 5, depending on the shape and rates.
+
+  [Least order in Lean](papers/prescribed/Separated.lean#L5625) · [TeX](papers/prescribed/Prescribed.tex) · [Package](papers/downloads/Prescribed.zip)
+
+**Status key** · **Lean checked** means the formal results in these three papers passed independent builds, axiom checks and fresh kernel replay. Human review is open. **Experimental** covers [unfinished proofs, numerical tests and alternative arguments](experiments/README.md), each with its own checks and gaps. [Verification and downloads](papers/README.md#reproduce-the-results) are separate from the main library build.
+
+### Earlier papers
+
+The [simplified guide for mathematicians](guide/START-HERE.md) covers 26 papers through *Four Masses*. The [complete index](papers/README.md) also includes the three later turning-plane papers and the three above.
 
 Each PDF explains the question and the argument. These research drafts have not been peer reviewed.
 
@@ -466,7 +484,7 @@ An [adaptive calculation](docs/Refine.md) distinguished launches whose multiplie
 
 ### 16. Can a finite calculation establish permanent escape?
 
-**Lean checked two exact right triangles and small changes to all 18 starting coordinates.** In [Burrau’s triangle](docs/Burrau.md), the [1967 numerical solution](https://doi.org/10.1086/110355) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
+**Lean checked two exact right triangles and small changes to all 18 starting coordinates.** In [Burrau’s triangle](docs/Burrau.md), the [1967 numerical solution](https://articles.adsabs.harvard.edu/pdf/1967AJ.....72..876S) predicted which body gets away. The hard part is following the exact starting triangle through the near collisions and excluding any later collision within the remaining pair.
 
 ![Burrau’s triangle from release to escape](docs/data/burrau.svg)
 
@@ -823,6 +841,8 @@ With those same assumptions, [the least order guaranteed to work](docs/SharpOrde
 
 ## How to check the proofs
 
+For the three new papers use the separate checks for [turning planes](papers/turning/README.md#replay-the-proof), [escape identities](papers/escape/README.md#reproduce-the-proof) and [prescribed rates](papers/prescribed/Verification.md). Their declarations are outside the library totals below.
+
 With Git and [elan](https://github.com/leanprover/elan) installed, run
 
 ```sh
@@ -909,6 +929,8 @@ I chose the questions and asked for checks. The models developed the arguments a
 The complete physical claims in this table remain drafts. Each proof identifies the assumptions it needs.
 
 ## Research drafts
+
+See the [experimental catalogue](experiments/README.md) for the equal-gap calculations, the later collinear escape argument, shorter proofs and earlier computations. Each entry identifies what still requires verification.
 
 **These arguments need independent review.** Each guide explains which steps you can check in the code, which results Lean covers and what remains open.
 

@@ -8,6 +8,8 @@ This is a partial answer to [Problem 3 of Albouy, Cabral and Santos](https://arx
 
 ## Read the papers
 
+* **[Polynomial identities and velocity choices on a three-body escape](../../papers/escape/Escape.pdf)** · 19 pages. A noncollinear, nonequilateral velocity triangle may have two equal sides. One scalene configuration gives a different conclusion from a permanent equality. [Statements](../../papers/escape/Statements.md) · [Proof and checks](../../papers/escape/README.md) · [Browse all modules](../../papers/escape-modules/README.md).
+
 * **[The fifth constraint in three-body motion](papers/Fifth.pdf)** · 21 pages. Classifies all families on a fixed joint level whose components each have dimension seven. The proof excludes an extra condition on the velocities that could leave all six position coordinates algebraically free. It also describes which lineups are limits of triangles. [Lean statement](lean/proof/ClosureFinal.lean) · [Proof guide and reproduction](Verification.md).
 * **[A gap in the possible dimensions of invariant three-body families](papers/Gap.pdf)** · 34 pages. The largest proper algebraic families have dimension six at nonzero angular momentum and seven at zero. Examples attain both bounds at every energy. [Lean statement](lean/proof/FrameSharp.lean) · [Separate proof package](papers/Proof19.zip).
 * **[Invariant hypersurfaces for three Newtonian bodies](papers/Centered.pdf)** · 9 pages. Before fixing the conserved quantities, a preserved irreducible algebraic hypersurface must be a component of an equation in energy and angular momentum. This result uses the phase ring with distances. [Lean statement for motions](lean/proof/PhysicalResult.lean) · [Separate proof package](papers/Proof07.zip).

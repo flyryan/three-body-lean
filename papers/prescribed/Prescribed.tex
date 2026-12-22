@@ -1,0 +1,342 @@
+% Build with Tectonic. The only inputs are this file and standard TeX packages.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1.03in,headheight=16pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{link}{HTML}{005C59}
+\definecolor{label}{HTML}{88401D}
+\usepackage[colorlinks=true,allcolors=link,bookmarksopen=true,pdflang=en,
+  pdftitle={Three distances at prescribed rates},
+  pdfauthor={Ryan Duff (research direction)},
+  pdfsubject={Sharp derivative orders in the spatial Newtonian three-body problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\hyperlink{result}{Three distances at prescribed rates}}
+\fancyhead[R]{\small\hyperlink{scalar}{Comparison}\quad\hyperlink{examples}{Sharpness}\quad\hyperlink{verify}{Verification}}
+\fancyfoot[L]{\small\color{ink}Newtonian three-body problem}
+\fancyfoot[R]{\small\color{ink}\thepage\enspace/\enspace\pageref*{endpage}}
+\fancypagestyle{cover}{\fancyhead{}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{link}$\bullet$}
+\newcommand{\sheet}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{page:#1}%
+  {\noindent\color{ink}\Large\bfseries #2\hspace{.65em}#3\par}\vspace{.82em}\noindent}
+\newcommand{\para}{\par\vspace{.47em}\noindent}
+\newcommand{\lead}[1]{\par\vspace{.8em}\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\tagline}[1]{{\color{label}\bfseries #1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\ellvec}{L}
+\newcommand{\headrow}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\lb}[1]{\hyperlink{bib#1}{[#1]}}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{.7em}
+\begin{document}
+\fontsize{11.8}{16.15}\selectfont
+\thispagestyle{cover}
+\hypertarget{result}{}\pdfbookmark[0]{Three distances at prescribed rates}{title}
+{\color{ink}\LARGE\bfseries Three distances at prescribed rates\par}
+\vspace{.48em}
+{\large Sharp derivative orders for the spatial three-body problem\par}
+\vspace{1.28em}
+Suppose we know where three bodies are and how fast each pair is
+approaching or separating. Up to what order must we differentiate the three
+distances at this instant to determine them for the entire motion?
+
+\lead{Data.}Fix the labelled masses $m_A,m_B,m_C>0$ and $G>0$. At $t=0$ let
+$P=(P_A,P_B,P_C)$ be three distinct points in $\R^3$. Write
+$\ellvec=(\ell_{AB},\ell_{BC},\ell_{CA})$ for the distances in that order.
+Prescribe any $\dot{\ellvec}(0)$ compatible with $P$. Only in the collinear case is there a
+\hyperlink{examples}{compatibility condition}. Velocities are otherwise free.
+All derivatives use physical time.
+
+\lead{Theorem.}The least sufficient order $k$ is given below. For every maximal
+motion with the prescribed data and every maximal motion of the same system
+starting at distinct points, the following conditions are equivalent.
+\begin{itemize}
+\setlength{\itemsep}{.14em}
+\setlength{\parskip}{0pt}
+\item The two triples $\ellvec^{(i)}(0)$ agree for every $0\le i\le k$.
+\item The maximal time intervals coincide and all three labelled distances
+agree at every time in the interval, including binary encounters.
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\headrow{Initial configuration}&\headrow{Distance rates}&\headrow{Order $k$}\\[.23em]\hline
+Collinear & Any compatible rates & 2\\
+Nonequilateral triangle & Arbitrary & 3\\
+Equilateral & At least two unequal & 4\\
+Equilateral & All equal & 5\\\hline
+\end{tabular*}
+\end{center}
+
+\lead{Sharpness at each choice of data.}For every $0<2d<\min_{i<j}\ell_{ij}(0)$
+there are two such motions starting at the \emph{same} $P$ with the prescribed
+rates. They agree through order $k-1$ and differ at order $k$. Both exist for
+all real time and satisfy
+\[
+        \ell_{ij}(t)>d(1+|t|) \qquad(i<j,\ t\in\R).
+\]
+Thus the obstruction persists even for solutions escaping in both directions.
+The minimum is taken over a class of velocities. An individual motion in that
+class may be distinguished sooner.
+
+\para\hyperlink{scalar}{The proof} identifies a single missing scalar.
+\hyperlink{examples}{Reversing a rotation} changes that scalar while preserving
+the prescribed data. The \hyperlink{escape}{escape estimate} makes both
+realizations global.
+
+\sheet{scalar}{1}{What two derivatives leave undetermined}
+
+Let $q_A,q_B,q_C$ denote the three positions. Near the observation they satisfy
+\[
+ \ddot q_i=G\sum_{j\ne i}m_j\,\frac{q_j-q_i}{\norm{q_j-q_i}^3}.
+\]
+Use the cyclic edges $X=q_B-q_A$, $Y=q_C-q_B$, $Z=q_A-q_C$.
+Thus $X+Y+Z=0$. Set
+\[
+ S_X=\norm X^2,\qquad H_X=X\cdot\dot X,\qquad K_X=\norm{\dot X}^2,
+ \qquad F_X=S_X^{-3/2},
+\]
+and define the other two rows cyclically. Passing from lengths to squared
+lengths preserves agreement to every finite order, since all lengths are
+positive at zero. The calculation below uses Lagrange's reduction to mutual
+distances \lb{1}, \lb{2}.
+
+\lead{The equations.}Write $M=m_A+m_B+m_C$. Subtraction gives
+$\ddot X=a_X X+b_XY$, where
+\[
+  a_X=-GM F_X+Gm_C(F_X-F_Z),\qquad b_X=Gm_C(F_Y-F_Z).
+\]
+Put $C_X=X\cdot Y=(S_Z-S_X-S_Y)/2$ and
+$\sigma=X\cdot\dot Y-\dot X\cdot Y$. Cyclically replacing $(X,Y)$ by $(Y,Z)$
+leaves $\sigma$ unchanged. Hence
+\begin{equation}\label{rows}
+\begin{aligned}
+ S_X'&=2H_X,\\
+ H_X'&=K_X+a_XS_X+b_XC_X,\\
+ K_X'&=2a_XH_X+b_X(C_X'-\sigma).
+\end{aligned}
+\end{equation}
+The first two equations determine all three rows $(S,H,K)$ at zero from the
+distance derivatives through order two. Thus $\dot X\cdot\dot Y=
+(K_Z-K_X-K_Y)/2$ is known. The only two products in the Gram matrix
+of $X,Y,\dot X,\dot Y$ still to be separated have a known sum,
+$C_X'=X\cdot\dot Y+\dot X\cdot Y$. Their difference is $\sigma$.
+
+\lead{When is the difference visible?}Suppose the two motions have the same
+three rows at zero. Let $j\in\{0,1,2\}$ be the first order at which the three
+$S$'s \emph{within the first motion} are not all equal, if such an order exists.
+Writing $\Delta$ for the difference between motions, one obtains at zero
+\begin{equation}\label{diff}
+ \Delta S_X^{(j+3)}=-2 b_X^{(j)}\,\Delta\sigma .
+\end{equation}
+Indeed, differentiating $S_X''$ once gives $-2b_X\sigma$ plus a function
+of the three $S$'s and their first derivatives. Every $b_X^{(i)}$ with
+$i<j$ vanishes. Successive differentiation therefore gives agreement through
+$j+2$ and then \eqref{diff}. Some cyclic $b_X^{(j)}$ is nonzero by strict
+monotonicity of $s^{-3/2}$ and its nonzero derivative for $s>0$.
+
+\sheet{history}{2}{From the initial data to the whole interval}
+
+\tagline{Continuation convention.}
+A motion has continuous positions on an open interval containing zero, with
+no interior triple collision. The centre of mass is differentiable.
+At ordinary times, when all positions are distinct, the Newton equations
+hold and the energy in the centre-of-mass frame has one constant value.
+At a binary encounter the third position is differentiable and the directed
+unit separation of the colliding pair has a two-sided limit of norm one.
+
+\para We call such a motion maximal if every motion with the same initial
+positions and velocities is its restriction. As in \code{MaximalFlight}, we
+also require finitely many encounters on compact subintervals, convergence
+of all positions to the linearly extrapolated centre of mass at any finite
+end, and lifetime $\R$ if the initial angular momentum about the centre
+is nonzero. Section~\hyperlink{escape}{4} constructs the examples directly.
+
+\lead{Equal Gram matrices.}If the initial $\sigma$'s agree, the Gram matrices
+agree. The linear map sending the four vectors to their counterparts is
+well defined on their span, since every relation has squared norm zero in
+both systems. Extend this isometry to an orthogonal map $R$ of $\R^3$.
+A transformation $q_i(t)\mapsto Rq_i(t)+x+ty$ now matches both initial
+states. It preserves the equations and the crossing conditions. Maximality in
+both directions identifies the histories.
+
+\para For collinear data $Y=\tau X$, the lengths determine $\tau=C_X/S_X$
+and force the same collinearity in the other motion. Now $\dot X\cdot Y=\tau H_X$
+fixes the missing split. For a noncollinear triangle, if $j$ in Section~1
+exists, the entry in the table is exactly $j+3$. For an edge with
+$b_X^{(j)}\ne0$, agreement through that order in \eqref{diff} forces the
+two $\sigma$'s to agree.
+
+\lead{The remaining case.}If the three squared lengths agree with one another
+through order two, all six rows coincide by \eqref{rows}. Collect the two
+triples of edge vectors into $E(t)\in(\R^3)^6$. Each edge in
+$uE(0)+v\dot E(0)$ has squared length
+\[
+                 u^2S+2uvH+v^2K .
+\]
+Whenever the common length $r$ is positive, $\ddot E=-(GM/r^3)E$.
+Thus the ordinary equations restrict to the span of $E(0),\dot E(0)$ for
+both positions and velocities. Local existence in this subspace and ambient
+uniqueness preserve it. At an interior limit of such times all lengths agree, so
+a binary would be a triple collision. The states are ordinary there and the
+velocities continuous. The condition is thus open and closed in the common
+interval. A strictly earlier finite endpoint on either side would give a
+triple collision inside the other interval. This proves sufficiency.
+Equality of histories gives equality of derivatives near zero.
+
+\sheet{examples}{3}{Two launches at every prescribed set of rates}
+
+At time zero prescribe $H_X=\ell_{AB}\dot\ell_{AB}$ and its cyclic companions.
+An edge velocity triple $(U_X,U_Y,U_Z)$ comes from actual velocities exactly
+when its sum is zero. For example, use $0,U_X,U_X+U_Y$ at the three vertices.
+We shall make every relative speed arbitrarily large without changing $H$.
+
+\lead{Collinear positions.}Write $Y=\tau X$ with $\tau\ne0,-1$. Taking
+products with $Z=-(1+\tau)X$ gives the necessary condition
+\begin{equation}\label{admit}
+ \tau H_Z=(1+\tau)(\tau H_X+H_Y).
+\end{equation}
+It suffices. Set $U_X=H_X X/S_X$ and $U_Y=H_Y Y/S_Y$ and close the triple
+by summation. Add $sN$ to both $U_X$ and $U_Y$ and subtract $2sN$ from
+$U_Z$, with $N$ any unit normal to the line. Two distinct large positive
+values of $s$ give the same rates but different $K_X$, hence different
+second derivatives by \eqref{rows}.
+
+\lead{Noncollinear positions.}Every prescribed triple is possible. Put
+$N=X\times Y$. Since $X,Y,N$ form a basis, there is a unique $z$ with
+\[
+ z\cdot X=z\cdot Y=1,\qquad z\cdot N=\norm N^2 .
+\]
+In particular $z\cdot Z=-2$. Define
+\[
+ \alpha=\frac{2H_X+2H_Y-H_Z}{\norm{X-Y}^2},\quad
+ l_X=H_X-\alpha S_X,\quad l_Y=H_Y-\alpha S_Y,\quad l_Z=-l_X-l_Y.
+\]
+For $s>0$ take the same sign on all three edges $E=X,Y,Z$ and set
+\begin{equation}\label{turn}
+ U_E^\pm=\alpha E+l_E z\ \pm\ s(z\times E).
+\end{equation}
+The sum is zero. Taking the product with $E$ gives $H_E$, including on $Z$
+since $\norm{X-Y}^2=2S_X+2S_Y-S_Z$. The last term is perpendicular to
+the first two. Thus $K_E$ is the same for either sign, whereas
+$\sigma^+-\sigma^-=-4s\,z\cdot N=-4s\norm N^2$. All three speeds tend
+to infinity with $s$, since $z$ lies outside the plane spanned by $X,Y$.
+
+\para If lengths and rates are all equal across edges, each $l_E$ vanishes.
+Since $\norm{z\times E}^2=\norm z^2 S_E-(z\cdot E)^2$, we get
+$K_X-K_Z=3s^2$. The force terms in \eqref{rows} coincide, so
+$S_X''-S_Z''=6s^2$ and $j=2$.
+Otherwise $j=0$ or $1$. Formula \eqref{diff} gives exactly the required
+first difference between the motions in each case.
+
+\sheet{escape}{4}{Global motion with a prescribed lower bound}
+
+It remains to justify using these velocities for all real time. Set
+$A=GM/d^2$ and $B=d+2A$. Choose the parameters in Section~3 large enough
+that for every initial edge and both choices of velocity
+\begin{equation}\label{fast}
+        \norm{U_X}^2\ \ge\ 2B^2+(H_X/d)^2 .
+\end{equation}
+This is possible because the $H$'s are fixed. The same inequality holds
+after reversal of all velocities.
+
+\lead{Free motion.}For $t\ge0$, completing two squares gives
+\[
+ \begin{aligned}
+   \norm{X+tU_X}^2-(d+Bt)^2
+    &\ge S_X-3d^2+(d+tH_X/d)^2+(d-Bt)^2\\
+    &>0 .
+ \end{aligned}
+\]
+Here $\norm X>2d$. The estimate permits a negative initial distance rate,
+however large in magnitude.
+
+\lead{Newtonian motion.}Start the unique local ordinary solution.
+While every distance is at least $d(1+t)$, the acceleration of each body
+has norm at most $A/(1+t)^2$. Integration gives
+\[
+ \norm{\dot q_i(t)-\dot q_i(0)}\le A\,\frac{t}{1+t},\qquad
+ \norm{q_i(t)-P_i-t\dot q_i(0)}\le At .
+\]
+A first equality with the proposed lower bound is impossible. Even allowing
+for the error at both ends of the edge, its length is greater than
+$d+Bt-2At=d(1+t)$ at that instant.
+
+\para A finite right endpoint of the ordinary solution is now impossible as
+well. Positions and velocities would stay bounded and a positive distance
+from the singular set. The smooth vector field admits continuation from this
+compact region. Reversing the velocities proves the claim in negative time.
+
+\para These whole-line solutions conserve internal energy by the Newton
+equations. Any other admissible motion with the same initial state agrees
+locally by ordinary uniqueness. A limit of agreement inside its interval is
+still ordinary by the gap bound. Positions and velocities therefore agree
+there, so uniqueness extends the agreement. This proves maximality in the
+sense of Section~2 and completes the proof.\hfill$\square$
+
+\lead{The fifth derivative.}For $P_A,P_B,P_C$ the three coordinate unit
+vectors, take $\dot q_i(0)=\pm s(0,1,2)\times P_i$. All rates vanish and
+$(K_X,K_Y,K_Z)=s^2(9,9,6)$. Thus $j=2$ and the first four derivatives
+agree. Large $s$ gives \eqref{fast} as well.
+
+\sheet{verify}{5}{Proof and verification in Lean}
+\label{endpage}%
+The file \code{Separated.lean} depends only on Mathlib. The declarations
+listed here belong to \code{ThreeBody.Space.Sides}.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\headrow{Declaration}&\headrow{Line}&\headrow{Statement}\\[.2em]\hline
+\code{Turn.Feasible} &4528& Compatibility \eqref{admit}\\
+\code{measured}&4765& Radial products from distance rates\\
+\code{enough}&4818& Equality of jets and of whole histories\\
+\code{Scatter.Swift.motion}&5333& Complete motion under \eqref{fast}\\
+\code{Scatter.separated}&5573& Sharpness with both strict gap bounds\\
+\code{possible}, \code{minimum}&5616, 5625& Realizability and least order\\\hline
+\end{tabular*}
+\end{center}
+\code{ThreeBody.Space.MaximalFlight} is at line 295. The proof uses
+the order of vanishing in \eqref{diff}. For \eqref{turn} it starts with
+$s=1$ and scales the difference of the two velocity triples. This also
+avoids any appeal to existence for arbitrary initial velocities.
+The seven statements elsewhere in the file with an explicit final-motion
+classification hypothesis play no role here.
+
+\lead{Reproduction.}In an environment with Lean and Mathlib 4.36.0,
+run these commands from a directory containing only the source file.
+\begin{quote}
+\small\ttfamily
+export LEAN\_PATH=".:\$LEAN\_PATH"\\
+lean -j1 -DwarningAsError=true -o Separated.olean Separated.lean\\
+leanchecker -{}-verbose -{}-fresh Separated
+\end{quote}
+A separate build and fresh kernel replay passed for the supplied source
+(SHA-256 prefix \code{017ad14bed86341d}). The scan checked 1,721 declarations. The only
+axioms were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\lead{Proof length.}For the same nine results at prescribed rates, a version
+using general existence required 5,023 supporting proof lines. The direct
+construction uses 1,774. Both counts take each named proof body once, omit
+comments, blank lines and Mathlib, and include the proofs of cited project
+premises. The saving depends on scope. Across all 59 shared results the
+counts are 15,604 and 15,599 because other arguments already use most of
+the existence proof.
+
+\para{\small
+\hypertarget{bib1}{[1]} A.~Albouy,
+\href{https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf}{\emph{Mutual
+Distances in Celestial Mechanics}}, Nankai lectures (2004), \S1.\par
+\smallskip
+\hypertarget{bib2}{[2]} R.~Moeckel,
+\href{https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf}{\emph{A Proof of
+Saari's Conjecture for the Three-Body Problem in {\normalsize$\R^d$}}} (2005), \S2.\par
+\medskip
+Ryan Duff directed the research. OpenAI Codex developed the arguments,
+formalized the proofs and wrote this note. The separate checks were
+AI-assisted. No human peer review or priority is claimed.\par}
+\end{document}

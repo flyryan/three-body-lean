@@ -1,0 +1,282 @@
+--- a/ThreeBody/Continuation.lean
++++ b/ThreeBody/Continuation.lean
+@@ -60,10 +60,7 @@
+     ((gram_continuous.continuousAt.comp hc).eventually (lt_mem_nhds
+       (show 0 < gram (f T) by rw [he]; exact hp))).and
+         (eventually_mem_set.mpr (Ioo_mem_nhds hte.1 hte.2))
+-  obtain ⟨l,r,ht,hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp hh
+-  obtain ⟨S,hS,hS'⟩ := exists_between ht.2
+-  have hi (t : ℝ) (ht' : t ∈ Icc T S) : 0 < gram (f t) ∧ t ∈ Ioo (T-ε) (T+ε) :=
+-    hsub (show t ∈ Ioo l r from ⟨ht.1.trans_le ht'.1,ht'.2.trans_lt hS'⟩)
++  obtain ⟨S,hS,hi⟩ := mem_nhdsGE_iff_exists_Icc_subset.mp (hh.filter_mono nhdsWithin_le_nhds)
+   let q (u : ℝ) := if u < T then P.state u else f u
+   let Q := Path.ofState q
+   have hleft {t : ℝ} (h : t < T) : q =ᶠ[𝓝 t] P.state := by
+@@ -78,7 +75,7 @@
+     · rw [(hleft h').eq_of_nhds]
+       exact (H.state_deriv t ⟨h.1,h'⟩).congr_of_eventuallyEq (hleft h')
+     · rw [(hright h').eq_of_nhds]
+-      exact (hd t (hi t ⟨h'.le,h.2⟩).2).congr_of_eventuallyEq (hright h')
++      exact (hd t (hi (show t ∈ Icc T S from ⟨h'.le,h.2⟩)).2).congr_of_eventuallyEq (hright h')
+   have hcont (t : ℝ) (h : t ∈ Ioc 0 S) : ContinuousAt q t := by
+     by_cases ht' : t = T
+     · subst t
+@@ -91,7 +88,7 @@
+     rcases lt_or_ge t T with h|h
+     · rw [(hleft h).eq_of_nhds]; exact U t ⟨ht'.1,h⟩
+     · rw [show q t = f t from ite_eq_right (not_lt_of_ge h)]
+-      exact (hi t ⟨h,ht'.2.le⟩).1
++      exact (hi (show t ∈ Icc T S from ⟨h,ht'.2.le⟩)).1
+   have hreg (t : ℝ) (ht' : t ∈ Ioo 0 S) : D.Regular (Q.x t) (Q.y t) :=
+     regular_rank (hU t ht')
+   have hfield : ContinuousOn (fun t => D.field 0 1 (q t)) (Ioo 0 S) := by
+@@ -109,18 +106,11 @@
+     intro t ht'
+     rcases ht'.1.eq_or_lt with h|h
+     · subst t
+-      have h' : Tendsto (fun t => (q t).1) (𝓝[>] (0:ℝ)) (𝓝 (q 0).1) := by
+-        rw [(hleft H.time).eq_of_nhds]
+-        apply ((start_tendsto H.time H.xc).prodMk_nhds (start_tendsto H.time H.yc)).congr'
+-        filter_upwards [Ioo_mem_nhdsGT H.time] with u hu
+-        exact congrArg Prod.fst (show P.state u = q u from (ite_eq_left hu.2).symm)
+-      have hp' : ContinuousWithinAt (fun t => (q t).1) (Ioi 0) 0 := h'
+-      have hh' := hp'.insert
+-      apply hh'.mono
+-      intro u hu
+-      rcases hu.1.eq_or_lt with h|h
+-      · exact Or.inl h.symm
+-      · exact Or.inr h
++      have h₀ := (H.xc.prodMk H.yc) 0 (left_mem_Icc.mpr H.time.le)
++      apply (h₀.mono_of_mem_nhdsWithin ?_).congr_of_eventuallyEq_of_mem _ ht'
++      · rw [nhdsWithin_Icc_eq_nhdsGE (H.time.trans hS)]
++        exact Icc_mem_nhdsGE H.time
++      · exact ((hleft H.time).fun_comp Prod.fst).filter_mono nhdsWithin_le_nhds
+     exact (hcont t ⟨h,ht'.2⟩).fst.continuousWithinAt
+   obtain ⟨u,hu,hu'⟩ := exists_between H.time
+   have hq (t : ℝ) (h : t < T) : Q.state t = P.state t := (hleft h).eq_of_nhds
+--- a/ThreeBody/Join.lean
++++ b/ThreeBody/Join.lean
+@@ -40,18 +40,14 @@
+     (hg.continuousAt (isOpen_Ioo.mem_nhds ht))
+   apply (hh.const_add (f t)).congr_of_eventuallyEq
+   filter_upwards [Ioo_mem_nhds ht.1 ht.2] with u hu
++  have hs : uIcc t u ⊆ Ioo a b := ordConnected_Ioo.uIcc_subset ht hu
++  -- Either orientation has t as an endpoint, outside the open integration interval.
+   have he : (∫ v in t..u, g v) = f u - f t := by
+-    rcases le_total t u with h|h
+-    · have hs : Icc t u ⊆ Ioo a b := fun _ hv => ⟨ht.1.trans_le hv.1,hv.2.trans_lt hu.2⟩
+-      apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le h (hf.mono hs)
+-        (fun v hv => hd v (hs (Ioo_subset_Icc_self hv)) hv.1.ne')
+-      exact (hg.mono (show uIcc t u ⊆ Ioo a b by rwa [uIcc_of_le h])).intervalIntegrable
+-    · have hs : Icc u t ⊆ Ioo a b := fun _ hv => ⟨hu.1.trans_le hv.1,hv.2.trans_lt ht.2⟩
+-      rw [intervalIntegral.integral_symm,← neg_sub (f t)]
+-      congr 1
+-      apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le h (hf.mono hs)
+-        (fun v hv => hd v (hs (Ioo_subset_Icc_self hv)) hv.2.ne)
+-      exact (hg.mono (show uIcc u t ⊆ Ioo a b by rwa [uIcc_of_le h])).intervalIntegrable
++    apply intervalIntegral.integral_eq_sub_of_hasDeriv_right (hf.mono hs) _
++      (hg.mono hs).intervalIntegrable
++    intro v hv
++    exact (hd v (hs (uIoo_subset_uIcc_self hv))
++      (fun h => left_notMem_uIoo (h ▸ hv))).hasDerivWithinAt
+   rw [he,add_sub_cancel]
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+--- a/ThreeBody/OrbitSides.lean
++++ b/ThreeBody/OrbitSides.lean
+@@ -23,60 +23,48 @@
+     ∀ᶠ e in 𝓝[>] (0:ℝ), ∀ c, |c| < 1 →
+       (c < binaryAngle A M e → reading A M e c < 0) ∧
+       (binaryAngle A M e < c → 0 < reading A M e c) := by
+-  filter_upwards [angle_spec A M,uniform_sides E M one_pos,
+-    brackets (switch M-1) (switch M+1),self_mem_nhdsWithin,
+-    uniform_localization E M one_pos] with e hb hs hh h₀ hl c hc
+-  have he : 0 < e := h₀
+-  let α := binaryAngle A M e
+-  let l := e*(switch M-1)
+-  let r := e*(switch M+1)
+-  have hp := placed A M he hb.1
+-  have hα := hl _ hp.1 hp.2.1 hb.2.1
+-  rw [tilt,hp.2.2.1,hp.2.1,abs_lt] at hα
+-  have h₁ : l < α := by
+-    rw [show l = (switch M-1)*e by unfold l; ring,← lt_div_iff₀ he]
+-    exact show switch M-1 < binaryAngle A M e / e by linarith
+-  have h₂ : α < r := by
+-    rw [show r = (switch M+1)*e by unfold r; ring,← div_lt_iff₀ he]
+-    exact show binaryAngle A M e / e < switch M+1 by linarith
+-  have hlower (u) (hu : |u| < 1) (hle : u ≤ l) : reading A M e u < 0 := by
+-    have hx := placed A M he hu
+-    have hm := (hs _ hx.1 hx.2.1).2 (by
+-      rw [tilt,hx.2.2.1,hx.2.1,div_le_iff₀ he,mul_comm (switch M-1)]; exact hle)
+-    rw [reading,difference,hm.2.2 (by norm_num)]
+-    exact sub_neg.mpr (lt_add_of_pos_right _ hm.1.2.1)
+-  have hupper (u) (hu : |u| < 1) (hle : r ≤ u) : 0 < reading A M e u := by
+-    have hx := placed A M he hu
+-    have hm := (hs _ hx.1 hx.2.1).1 (by
+-      rw [tilt,hx.2.2.1,hx.2.1,le_div_iff₀ he,mul_comm (switch M+1)]; exact hle)
+-    rw [reading,difference,hm.2.1 one_pos]
+-    exact sub_pos.mpr (lt_add_of_pos_left _ hm.1.2.1)
+-  have hab : switch M-1 ≤ switch M+1 := by linarith
+-  have hL : |l| < 1 := hh _ (left_mem_Icc.mpr hab)
+-  have hR : |r| < 1 := hh _ (right_mem_Icc.mpr hab)
+-  have hbnd (u) (hu : u ∈ Icc l r) : |u| < 1 :=
+-    abs_lt.mpr ⟨(abs_lt.mp hL).1.trans_le hu.1,hu.2.trans_lt (abs_lt.mp hR).2⟩
+-  have hcont : ContinuousOn (reading A M e) (Icc l r) := by
+-    intro t ht
+-    exact ((reading_cont A M he (hbnd _ ht)).comp
+-      (continuousAt_const.prodMk_nhds continuousAt_id)).continuousWithinAt
++  filter_upwards [angle_spec A M, uniform_sides E M one_pos, self_mem_nhdsWithin,
++    brackets (switch M - 1) (switch M + 1)] with e hz sides he bound c hc
++  have pos : 0 < e := he
++  have hab : switch M - 1 ≤ switch M + 1 := by linarith
++  have crosses {u v : ℝ} (hu : |u| < 1) (hv : |v| < 1) (huv : u ≤ v)
++      (hn : reading A M e u ≤ 0) (hp : 0 ≤ reading A M e v) :
++      binaryAngle A M e ∈ Icc u v := by
++    have inner (w) (h : w ∈ Icc u v) : |w| < 1 :=
++      abs_lt.mpr ⟨(abs_lt.mp hu).1.trans_le h.1, h.2.trans_lt (abs_lt.mp hv).2⟩
++    have ct : ContinuousOn (reading A M e) (Icc u v) := fun w h =>
++      ((reading_cont A M pos (inner w h)).comp
++        (continuousAt_const.prodMk_nhds continuousAt_id)).continuousWithinAt
++    obtain ⟨w,hw,zero⟩ := intermediate_value_Icc huv ct (show (0:ℝ) ∈ _ from ⟨hn,hp⟩)
++    rwa [← (hz.2.2 w (inner w hw)).mp zero]
++  -- Take the comparison reading beyond c, so no estimate for the zero is needed.
+   constructor
+   · intro h
+-    rcases le_total c l with h'|h'
+-    · exact hlower _ hc h'
+     by_contra! hn
+-    have hi : Icc l c ⊆ Icc l r := Icc_subset_Icc_right (h.trans h₂).le
+-    obtain ⟨u,hu,heq⟩ := intermediate_value_Icc h' (hcont.mono hi)
+-      (show (0:ℝ) ∈ _ from ⟨(hlower _ hL le_rfl).le,hn⟩)
+-    exact (hu.2.trans_lt h).ne ((hb.2.2 u (hbnd u (hi hu))).mp heq)
++    let u := min c (e * (switch M - 1))
++    have hu : |u| < 1 := abs_lt.mpr
++      ⟨lt_min (abs_lt.mp hc).1 (abs_lt.mp (bound _ (left_mem_Icc.mpr hab))).1,
++        (min_le_left _ _).trans_lt (abs_lt.mp hc).2⟩
++    have q := placed A M pos hu
++    have lo := (sides _ q.1 q.2.1).2 (by
++      rw [tilt,q.2.2.1,q.2.1,div_le_iff₀ pos,mul_comm]; exact min_le_right _ _)
++    have left : reading A M e u ≤ 0 := by
++      rw [reading,difference,lo.2.2 (by norm_num)]
++      exact sub_nonpos.mpr (le_add_of_nonneg_right lo.1.2.1.le)
++    exact h.not_ge (crosses hu hc (min_le_left _ _) left hn).2
+   intro h
+-  rcases le_total r c with h'|h'
+-  · exact hupper _ hc h'
+   by_contra! hn
+-  have hi : Icc c r ⊆ Icc l r := Icc_subset_Icc_left (h₁.trans h).le
+-  obtain ⟨u,hu,heq⟩ := intermediate_value_Icc h' (hcont.mono hi)
+-    (show (0:ℝ) ∈ _ from ⟨hn,(hupper _ hR le_rfl).le⟩)
+-  exact (h.trans_le hu.1).ne' ((hb.2.2 u (hbnd u (hi hu))).mp heq)
++  let v := max c (e * (switch M + 1))
++  have hv : |v| < 1 := abs_lt.mpr
++    ⟨(abs_lt.mp hc).1.trans_le (le_max_left _ _),
++      max_lt (abs_lt.mp hc).2 (abs_lt.mp (bound _ (right_mem_Icc.mpr hab))).2⟩
++  have q := placed A M pos hv
++  have hi := (sides _ q.1 q.2.1).1 (by
++    rw [tilt,q.2.2.1,q.2.1,le_div_iff₀ pos,mul_comm]; exact le_max_right _ _)
++  have right : 0 ≤ reading A M e v := by
++    rw [reading,difference,hi.2.1 one_pos]
++    exact sub_nonneg.mpr (le_add_of_nonneg_left hi.1.2.1.le)
++  exact h.not_ge (crosses hc hv (le_max_left _ _) hn right).1
+ 
+ end Far
+ 
+--- a/ThreeBody/TiltExistence.lean
++++ b/ThreeBody/TiltExistence.lean
+@@ -38,15 +38,12 @@
+ 
+ lemma brackets (a b : ℝ) :
+     ∀ᶠ e in 𝓝[>] (0:ℝ), ∀ k ∈ Icc a b, |e*k| < 1 := by
+-  have hh : Tendsto (fun e : ℝ => e * (|a|+|b|)) (𝓝[>] 0) (𝓝 0) := by
+-    have hx : Tendsto (fun e : ℝ => e) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+-    simpa only [zero_mul] using hx.mul_const (|a|+|b|)
+-  filter_upwards [self_mem_nhdsWithin,hh.eventually (gt_mem_nhds one_pos)] with e he hi k hk
+-  have hw : |k| ≤ |a|+|b| := by
+-    rw [abs_le]
+-    constructor <;> linarith only [hk.1,hk.2,neg_le_abs a,le_abs_self b,abs_nonneg a,abs_nonneg b]
+-  rw [abs_mul,abs_of_pos (show 0 < e from he)]
+-  exact (mul_le_mul_of_nonneg_left hw (le_of_lt he)).trans_lt hi
++  have small (c : ℝ) : ∀ᶠ e in 𝓝[>] (0:ℝ), |e*c| < 1 := by
++    have h : ContinuousWithinAt (fun e : ℝ => |e*c|) (Ioi 0) 0 := by fun_prop
++    exact h.eventually (gt_mem_nhds (show |(0:ℝ)*c| < 1 by simp))
++  filter_upwards [small a, small b, self_mem_nhdsWithin] with e ha hb he k hk
++  exact abs_lt.mpr ⟨(abs_lt.mp ha).1.trans_le (mul_le_mul_of_nonneg_left hk.1 (le_of_lt he)),
++    (mul_le_mul_of_nonneg_left hk.2 (le_of_lt he)).trans_lt (abs_lt.mp hb).2⟩
+ 
+ /-- Both outer distance readings at first alignment agree at some release
+ between the two prescribed slopes. Their equality forces a true binary. -/
+@@ -74,13 +71,10 @@
+     exact sub_pos.mpr (lt_add_of_pos_left _ hu.1.2.1)
+   have hc : ContinuousOn (finalDifference A M e) (Icc a b) :=
+     fun _ hk => (difference_cont A M hp (hw _ hk)).continuousWithinAt
+-  obtain ⟨k,hk,hz⟩ := intermediate_value_Icc hab hc (show (0:ℝ) ∈ _ from ⟨hf.le,hg.le⟩)
+-  have hh := placed A M hp (hw _ hk)
++  obtain ⟨k,hk,hz⟩ := intermediate_value_Ioo hab hc (show (0:ℝ) ∈ _ from ⟨hf,hg⟩)
++  have hh := placed A M hp (hw _ (Ioo_subset_Icc_self hk))
+   have ho := ht _ hh.1 hh.2.1
+-  have h₁ : a ≠ k := fun h => hf.ne (h.symm ▸ hz)
+-  have h₂ : k ≠ b := fun h => hg.ne' (h ▸ hz)
+-  exact ⟨k,⟨lt_of_le_of_ne hk.1 h₁,lt_of_le_of_ne hk.2 h₂⟩,hh.1,hh.2.1,
+-    (hit_iff ho.1 ho.2).mpr (sub_eq_zero.mp hz)⟩
++  exact ⟨k,hk,hh.1,hh.2.1,(hit_iff ho.1 ho.2).mpr (sub_eq_zero.mp hz)⟩
+ 
+ end Far
+ 
+--- a/docs/Angles.md
++++ b/docs/Angles.md
+@@ -79,7 +79,7 @@
+ | $`c=c_{\rm hit}`$ | The two close bodies meet. The third stays separate. |
+ | $`c>c_{\rm hit}`$ | Mass $`m`$ lies between the other two. |
+ 
+-**Why exactly one?** On each side of the predicted direction a different body ends up in the middle. The [difference between the two outer distances](../ThreeBody/TiltExistence.lean#L25) changes continuously. At zero, the two close bodies must coincide because neither outer distance can be the shortest. This gives [at least one collision angle](../ThreeBody/TiltExistence.lean#L53).
++**Why exactly one?** On each side of the predicted direction a different body ends up in the middle. The [difference between the two outer distances](../ThreeBody/TiltExistence.lean#L25) changes continuously. At zero, the two close bodies must coincide because neither outer distance can be the shortest. This gives [at least one collision angle](../ThreeBody/TiltExistence.lean#L50).
+ 
+ To rule out two, imagine watching two films of proposed collisions side by side. Pause each film when the distance between the pair has fallen to half its initial value. Now compare the two films at **every** common separation. In a fall that ends in a collision, [the gap decreases strictly](../ThreeBody/ObliqueInfall.lean). The [matching](../ThreeBody/ObliqueCommonGap.lean#L23) works from release to impact, even if the films would run at different speeds.
+ 
+--- a/docs/AuditAngles.md
++++ b/docs/AuditAngles.md
+@@ -529,7 +529,7 @@
+ * [`Release.Far.difference_cont`](../ThreeBody/TiltExistence.lean#L25)
+ * [`Release.Far.placed_tilt`](../ThreeBody/TiltExistence.lean#L34)
+ * [`Release.Far.brackets`](../ThreeBody/TiltExistence.lean#L39)
+-* [`Release.Far.binary_exists`](../ThreeBody/TiltExistence.lean#L53)
++* [`Release.Far.binary_exists`](../ThreeBody/TiltExistence.lean#L50)
+ * [`Release.Far.flip_distances`](../ThreeBody/TiltSymmetry.lean#L22)
+ * [`Release.Far.same_masses`](../ThreeBody/TiltSymmetry.lean#L27)
+ * [`Release.Far.same_field`](../ThreeBody/TiltSymmetry.lean#L34)
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -499,8 +499,8 @@
+ 
+ * [`primitive_end`](../ThreeBody/Join.lean#L17)
+ * [`fill_derivative`](../ThreeBody/Join.lean#L33)
+-* [`regular_smooth`](../ThreeBody/Join.lean#L63)
+-* [`Motion.terminal_state`](../ThreeBody/Join.lean#L74)
++* [`regular_smooth`](../ThreeBody/Join.lean#L59)
++* [`Motion.terminal_state`](../ThreeBody/Join.lean#L70)
+ 
+ ## Auxiliary results in K
+ 
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -531,7 +531,7 @@
+ | Does one estimate cover all starting angles? | [Signed root](../ThreeBody/ObliqueAll.lean#L76) · [Physical statement](../ThreeBody/TiltAll.lean#L41) · [Uniform error](../ThreeBody/TiltAll.lean#L67) |
+ | Which body is in the middle? | [Limiting angle](../ThreeBody/TiltOrder.lean#L83) · [Changing angles](../ThreeBody/TiltUniform.lean#L43) |
+ | How small is the remaining gap? | [Sixth power](../ThreeBody/TiltClock.lean#L22) · [Eighth power](../ThreeBody/TiltCritical.lean#L57) · [Perpendicular start](../ThreeBody/TiltCritical.lean#L69) |
+-| When does the pair collide? | [Existence](../ThreeBody/TiltExistence.lean#L53) · [Uniqueness for all masses](../ThreeBody/OrbitUniqueness.lean#L67) · [Right angle for equal pair masses](../ThreeBody/TiltSymmetry.lean#L80) |
++| When does the pair collide? | [Existence](../ThreeBody/TiltExistence.lean#L50) · [Uniqueness for all masses](../ThreeBody/OrbitUniqueness.lean#L67) · [Right angle for equal pair masses](../ThreeBody/TiltSymmetry.lean#L80) |
+ | Does the collision angle separate the two lineups? | [Continuity](../ThreeBody/OrbitContinuity.lean#L29) · [Test on arbitrary starting triangles](../ThreeBody/OrbitDecision.lean#L69) |
+ | How can we compare two falls with unbounded closing speeds? | [Matching gaps](../ThreeBody/ObliqueCommonGap.lean#L23) · [Physical bounds](../ThreeBody/OrbitDistance.lean#L27) · [Agreement](../ThreeBody/OrbitComparison.lean#L34) |
+ | What if we aim at the predicted angle? | [Cubic correction](../ThreeBody/OrbitCubic.lean#L74) · [Twelfth power](../ThreeBody/OrbitTwelfth.lean#L22) · [Unequal pair](../ThreeBody/OrbitTwelfth.lean#L58) |
+--- a/docs/Verification.md
++++ b/docs/Verification.md
+@@ -248,7 +248,7 @@
+ 
+ ## Checking all starting angles
+ 
+-Start with [the three initial positions](../ThreeBody/TiltExample.lean#L23). The code orders the masses as distant, first member, second member. The interval script lists the two nearby masses first. Check the [normalization](../ThreeBody/TiltScale.lean#L57), [physical equations](../ThreeBody/TiltLaw.lean#L30), [uniform bounds](../ThreeBody/TiltSeries.lean#L80) and [uniform errors](../ThreeBody/TiltAll.lean#L67). The angle may vary with the separation ratio. Inspect the [eighth power](../ThreeBody/TiltCritical.lean#L57), the [actual collision](../ThreeBody/TiltExistence.lean#L53) and the [ratio of 49](../ThreeBody/TiltComparison.lean#L76) separately. The [interval program](../checks/verify_angles.py) checks only ordinary first alignments and must refuse to assign a middle body when both factors vanish together.
++Start with [the three initial positions](../ThreeBody/TiltExample.lean#L23). The code orders the masses as distant, first member, second member. The interval script lists the two nearby masses first. Check the [normalization](../ThreeBody/TiltScale.lean#L57), [physical equations](../ThreeBody/TiltLaw.lean#L30), [uniform bounds](../ThreeBody/TiltSeries.lean#L80) and [uniform errors](../ThreeBody/TiltAll.lean#L67). The angle may vary with the separation ratio. Inspect the [eighth power](../ThreeBody/TiltCritical.lean#L57), the [actual collision](../ThreeBody/TiltExistence.lean#L50) and the [ratio of 49](../ThreeBody/TiltComparison.lean#L76) separately. The [interval program](../checks/verify_angles.py) checks only ordinary first alignments and must refuse to assign a middle body when both factors vanish together.
+ 
+ For [uniqueness](../ThreeBody/OrbitUniqueness.lean#L67), check how [Newton’s equations control the outer speed](../ThreeBody/OrbitForce.lean) and how [all binary falls enter the required region](../ThreeBody/OrbitNeighborhood.lean#L58). [Matching the two clocks](../ThreeBody/ObliqueCommonGap.lean#L23) leaves a speed ratio in the equations of the second branch. Inspect [the derivative factors](../ThreeBody/OrbitPullback.lean#L38), [the angular error bound](../ThreeBody/OrbitDifferences.lean#L34) and [the final comparison](../ThreeBody/ObliqueContraction.lean#L74). A finite limit for the inner speed at a collision would be an invalid assumption. The proof uses the limit of its angular momentum instead.
+ 

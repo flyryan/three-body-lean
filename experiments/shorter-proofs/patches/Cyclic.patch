@@ -1,0 +1,1187 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -3858,6 +3858,7 @@
+ #print axioms Space.Follows.full_start
+ #print axioms Space.Flight.energy
+ #print axioms Space.Start.longest
++#print axioms Space.Greatest.of_centered
+ #print axioms Space.binary₁
+ #print axioms Space.binary₂
+ #print axioms Space.binary₃
+@@ -3970,8 +3971,11 @@
+ #print axioms Space.gap_norms
+ #print axioms Space.Run.orbit_cont
+ #print axioms Space.Run.spectator
++#print axioms Space.clock_reindex
+ #print axioms Space.Run.inverse_punctured
++#print axioms Space.Run.orbit_reindex
+ #print axioms Space.Run.read_limit
++#print axioms Space.speed_reindex
+ #print axioms Space.Run.point
+ #print axioms Space.Run.factor
+ #print axioms Space.Run.collision₁
+@@ -4188,16 +4192,27 @@
+ #print axioms Space.Valid.short_turn₂
+ #print axioms Space.Valid.far_turn₃
+ #print axioms Space.Valid.short_turn₃
++#print axioms Space.field_reindex
+ #print axioms Space.Run.ray₁_limit
++#print axioms Space.β_reindex
+ #print axioms Space.Run.ray₂_limit
++#print axioms Space.Run.cyclic
+ #print axioms Space.Run.ray₃_limit
++#print axioms Space.R_reindex
+ #print axioms Space.zero_fiber
++#print axioms Space.vol_reindex
+ #print axioms Space.zero_B
++#print axioms Space.K_reindex
+ #print axioms Space.zero_P
++#print axioms Space.Valid.cyclic
+ #print axioms Space.impact_coefficient
++#print axioms Space.centered_reindex
+ #print axioms Space.α₁_pos
++#print axioms Space.Valid.position_reindex
+ #print axioms Space.c₁_pos
++#print axioms Space.Valid.same_reindex
+ #print axioms Space.K_at₁
++#print axioms Space.Valid.located
+ #print axioms Space.Valid.impact₁
+ #print axioms Space.Valid.moving₁
+ #print axioms Space.Valid.ray₁
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 22008 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -355,11 +355,11 @@
+ 
+ **Lean checked** · [Explanation and diagram](docs/Spatial.md) · [Physical rules](ThreeBody/SpatialFlight.lean#L26) · [Theorem](ThreeBody/Spatial.lean#L35) · [Uniqueness](ThreeBody/Spatial.lean#L40)
+ 
+-The gap between two bodies falls to zero. At the instant they meet, **neither has a finite velocity**. The other body keeps moving smoothly. Near contact, an eightfold decrease in the time remaining cuts the gap by a factor approaching four. [Lean proves the exact limit](ThreeBody/SpatialContactLaw.lean#L16) for every pair and every choice of masses.
++The gap between two bodies falls to zero. At the instant they meet, **neither has a finite velocity**. The other body keeps moving smoothly. Near contact, an eightfold decrease in the time remaining cuts the gap by a factor approaching four. [Lean proves the exact limit](ThreeBody/SpatialContactLaw.lean#L96) for every pair and every choice of masses.
+ 
+ Imagine an arrow pointing from the first body to the second. The rule here keeps its limiting direction the same on both sides of contact. It preserves the internal energy and allows no kick to the third body or the center of mass. Under these conditions every admissible motion with the given start is part of the same longest flight. This covers repeated encounters, including changes of pair.
+ 
+-You can even [start the problem at a collision](ThreeBody/SpatialBinaryStart.lean#L27). Supply the positions, internal energy, the direction of that arrow, and the velocities of the remaining body and the center of mass. There is no need to invent a speed for either colliding body.
++You can even [start the problem at a collision](ThreeBody/SpatialBinaryStart.lean#L46). Supply the positions, internal energy, the direction of that arrow, and the velocities of the remaining body and the center of mass. There is no need to invent a speed for either colliding body.
+ 
+ ### 10. Can one formula cover the whole flight?
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **22008 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+@@ -1156,7 +1156,7 @@
+ <summary><strong>Predicting motion at collisions</strong> · Longest flight in Lean, separate numerical tests</summary>
+ 
+ * **Lean checked.** [Every ordinary start in space](ThreeBody/Spatial.lean#L35) has a unique longest flight under the [two-body collision rules](ThreeBody/SpatialFlight.lean#L26). The only possible finite endpoint is total collision. Nonzero angular momentum guarantees all time.
+-* **Lean checked.** [Starting at contact](ThreeBody/SpatialBinaryStart.lean#L27) requires the energy, approach direction and the velocities of the third body and center of mass. The [gap law](ThreeBody/SpatialContactLaw.lean#L16) explains why neither colliding body has a finite velocity at that instant.
++* **Lean checked.** [Starting at contact](ThreeBody/SpatialBinaryStart.lean#L46) requires the energy, approach direction and the velocities of the third body and center of mass. The [gap law](ThreeBody/SpatialContactLaw.lean#L96) explains why neither colliding body has a finite velocity at that instant.
+ 
+ * **Reported calculation.** Interval bounds enclose ordinary motion. Changes of coordinates and clock let the solver follow isolated two-body collisions in the plane and in space.
+ * **Reported calculation.** A [three-dimensional test](docs/ResearchMap.md#3-can-we-predict-through-a-collision) encloses positions before, at and after a collision at exactly 1/4096. The velocities of the colliding pair are singular at contact.
+--- a/ThreeBody/SpaceContactFiber.lean
++++ b/ThreeBody/SpaceContactFiber.lean
+@@ -48,33 +48,23 @@
+ 
+ lemma Valid.far_turn₂ (H : Valid M e p) (I : Valid M e q) (hr : 0 < r₂ p)
+     (hx : pos M p = pos M q) (hm : P₂ p = P₂ q) :
+-    ∃ g : Turn, turn g p.1.2.1 = q.1.2.1 ∧ turn g p.2.2.1 = q.2.2.1 := by
+-  have h : ⟪J p.1.2.1,p.2.2.1⟫ = 0 :=
+-    congrArg (fun u : Bodies ℝ => u.2.1) H.horizontal
+-  have f : ⟪J q.1.2.1,q.2.2.1⟫ = 0 :=
+-    congrArg (fun u : Bodies ℝ => u.2.1) I.horizontal
+-  exact fiber_joint hr (H.same_edges I hx).2.1 h f hm
++    ∃ g : Turn, turn g p.1.2.1 = q.1.2.1 ∧ turn g p.2.2.1 = q.2.2.1 :=
++  H.cyclic.far_turn₁ I.cyclic hr (H.same_reindex I hx) hm
+ 
+ lemma Valid.short_turn₂ (H : Valid M e p) (I : Valid M e q) (hp : 0 < R p)
+     (hq : 0 < R q) (hz : r₂ p = 0) (hz' : r₂ q = 0) (hd : ray p.2.2.1 = ray q.2.2.1) :
+     ∃ g : Turn, turn g p.1.2.1 = q.1.2.1 ∧ turn g p.2.2.1 = q.2.2.1 :=
+-  zero_turn ((r₂_eq p).mp hz) ((r₂_eq q).mp hz') (H.moving₂ hp hz)
+-    ((H.impact₂ hp hz).trans (I.impact₂ hq hz').symm) hd
++  H.cyclic.short_turn₁ I.cyclic (by rwa [R_reindex]) (by rwa [R_reindex]) hz hz' hd
+ 
+ lemma Valid.far_turn₃ (H : Valid M e p) (I : Valid M e q) (hr : 0 < r₃ p)
+     (hx : pos M p = pos M q) (hm : P₃ p = P₃ q) :
+-    ∃ g : Turn, turn g p.1.2.2 = q.1.2.2 ∧ turn g p.2.2.2 = q.2.2.2 := by
+-  have h : ⟪J p.1.2.2,p.2.2.2⟫ = 0 :=
+-    congrArg (fun u : Bodies ℝ => u.2.2) H.horizontal
+-  have f : ⟪J q.1.2.2,q.2.2.2⟫ = 0 :=
+-    congrArg (fun u : Bodies ℝ => u.2.2) I.horizontal
+-  exact fiber_joint hr (H.same_edges I hx).2.2 h f hm
++    ∃ g : Turn, turn g p.1.2.2 = q.1.2.2 ∧ turn g p.2.2.2 = q.2.2.2 :=
++  H.cyclic.far_turn₂ I.cyclic hr (H.same_reindex I hx) hm
+ 
+ lemma Valid.short_turn₃ (H : Valid M e p) (I : Valid M e q) (hp : 0 < R p)
+     (hq : 0 < R q) (hz : r₃ p = 0) (hz' : r₃ q = 0) (hd : ray p.2.2.2 = ray q.2.2.2) :
+     ∃ g : Turn, turn g p.1.2.2 = q.1.2.2 ∧ turn g p.2.2.2 = q.2.2.2 :=
+-  zero_turn ((r₃_eq p).mp hz) ((r₃_eq q).mp hz') (H.moving₃ hp hz)
+-    ((H.impact₃ hp hz).trans (I.impact₃ hq hz').symm) hd
++  H.cyclic.short_turn₂ I.cyclic (by rwa [R_reindex]) (by rwa [R_reindex]) hz hz' hd
+ 
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpaceContactLift.lean
++++ b/ThreeBody/SpaceContactLift.lean
+@@ -41,55 +41,19 @@
+     (hx : X.2.1 = X.2.2) (hy : X.2.2 ≠ X.1) (hd : ‖d‖ = 1) :
+     ∃ p, Valid M e p ∧ 0 < R p ∧ r₂ p = 0 ∧ pos M p = centered M X ∧
+       (vel M p).1 = v ∧ ray p.2.2.1 = d := by
+-  obtain ⟨w,hw,hr⟩ := ray_root (α₂_pos M) (c₂_pos M) hd
+-  obtain ⟨u,y,h₃,h₁,hu,hy',he⟩ := opposite_roots hx hy
+-  let b := (M.m₁/2) • v
+-  let p : Phase := ((y,0,u),canon y (-b),w,canon u b)
+-  have h₂ : Q (0:U) = X.2.2 - X.2.1 := by rw [hx,sub_self,Q_zero]
+-  have hz : r₂ p = 0 := (r₂_eq p).mpr rfl
+-  have hp : 0 < R p := by
+-    have hj : 0 < r₃ p := hu
+-    have hk : 0 < r₁ p := hy'
+-    rw [R,hz]
+-    positivity
+-  refine ⟨p,⟨?_,closed_of_gaps (p := p) (q := X) h₁ h₂ h₃,?_,?_⟩,hp,hz,
+-    position_of_gaps (p := p) M h₁ h₃,?_,hr⟩
+-  · have h₀ : d₂ M p = 0 := hw
+-    rw [K_at₂ M e hz,h₀,mul_zero]
+-  · simp only [fiber,p,zero_fiber,canon_horizontal]
+-    rfl
+-  · simp only [gauge,b₁,b₂,b₃,p,zero_B,canon_B,he]
+-    module
+-  · change M.m₁⁻¹ • (P u (canon u b) - P y (canon y (-b))) = v
+-    rw [canon_P hu,canon_P hy']
+-    exact outside_pair M.h₁ v
++  obtain ⟨p,h,hp,hz,hX,hv,hr⟩ :=
++    lift_contact₁ (Relabel.next M) e (Relabel.cycle X) v d hx hy hd
++  exact ⟨reindex (reindex p), h.cyclic.cyclic, by rwa [R_reindex,R_reindex],
++    hz, h.cyclic.located (h.located hX), hv, hr⟩
+ 
+ theorem lift_contact₃ (M : Masses) (e : ℝ) (X : Bodies E) (v d : E)
+     (hx : X.2.2 = X.1) (hy : X.1 ≠ X.2.1) (hd : ‖d‖ = 1) :
+     ∃ p, Valid M e p ∧ 0 < R p ∧ r₃ p = 0 ∧ pos M p = centered M X ∧
+       (vel M p).2.1 = v ∧ ray p.2.2.2 = d := by
+-  obtain ⟨w,hw,hr⟩ := ray_root (α₃_pos M) (c₃_pos M) hd
+-  obtain ⟨u,y,h₁,h₂,hu,hy',he⟩ := opposite_roots hx hy
+-  let b := (M.m₂/2) • v
+-  let p : Phase := ((u,y,0),canon u b,canon y (-b),w)
+-  have h₃ : Q (0:U) = X.1 - X.2.2 := by rw [hx,sub_self,Q_zero]
+-  have hz : r₃ p = 0 := (r₃_eq p).mpr rfl
+-  have hp : 0 < R p := by
+-    have hj : 0 < r₁ p := hu
+-    have hk : 0 < r₂ p := hy'
+-    rw [R,hz]
+-    positivity
+-  refine ⟨p,⟨?_,closed_of_gaps (p := p) (q := X) h₁ h₂ h₃,?_,?_⟩,hp,hz,
+-    position_of_gaps (p := p) M h₁ h₃,?_,hr⟩
+-  · have h₀ : d₃ M p = 0 := hw
+-    rw [K_at₃ M e hz,h₀,mul_zero]
+-  · simp only [fiber,p,zero_fiber,canon_horizontal]
+-    rfl
+-  · simp only [gauge,b₁,b₂,b₃,p,zero_B,canon_B,he]
+-    module
+-  · change M.m₂⁻¹ • (P u (canon u b) - P y (canon y (-b))) = v
+-    rw [canon_P hu,canon_P hy']
+-    exact outside_pair M.h₂ v
++  obtain ⟨p,h,hp,hz,hX,hv,hr⟩ :=
++    lift_contact₂ (Relabel.next M) e (Relabel.cycle X) v d hx hy hd
++  exact ⟨reindex (reindex p), h.cyclic.cyclic, by rwa [R_reindex,R_reindex],
++    hz, h.cyclic.located (h.located hX), hv, hr⟩
+ 
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpaceContactUnique.lean
++++ b/ThreeBody/SpaceContactUnique.lean
+@@ -39,54 +39,28 @@
+   simp only [rotate_apply,turnTriple,u₁,u₂,u₃,w₁,w₂,w₃]
+ 
+ lemma Valid.pair₂ (H : Valid M e p) (hz : r₂ p = 0) :
+-    r₃ p • P₃ p + r₁ p • P₁ p = 0 := by
+-  have h := H.weighted
+-  rw [hz,zero_smul,add_zero,add_comm] at h
+-  exact h
++    r₃ p • P₃ p + r₁ p • P₁ p = 0 :=
++  H.cyclic.pair₁ hz
+ 
+ theorem Valid.contact₂_turns (H : Valid M e p) (I : Valid M e q) (hp : 0 < R p)
+     (hz : r₂ p = 0) (hx : pos M p = pos M q)
+     (hy : (vel M p).1 = (vel M q).1) (hd : ray p.2.2.1 = ray q.2.2.1) :
+     ∃ g : Turns, Space.rotate g p = q := by
+-  obtain ⟨a₁,a₂,a₃⟩ := H.same_radii I hx
+-  have hq : 0 < R q := by rw [R,← a₁,← a₂,← a₃]; exact hp
+-  have hz' := a₂.symm.trans hz
+-  obtain ⟨_,hj,hk,_⟩ := H.binary₂ hp hz
+-  have hm := momentum₁ M p
+-  rw [hy,momentum₁] at hm
+-  have hw := I.pair₂ hz'
+-  rw [← a₃,← a₁] at hw
+-  obtain ⟨h₃,h₁⟩ := pair_unique hj hk (H.pair₂ hz) hw hm.symm
+-  obtain ⟨g₂,u₂,w₂⟩ := H.short_turn₂ I hp hq hz hz' hd
+-  obtain ⟨g₃,u₃,w₃⟩ := H.far_turn₃ I hj hx h₃
+-  obtain ⟨g₁,u₁,w₁⟩ := H.far_turn₁ I hk hx h₁
+-  refine ⟨(g₁,g₂,g₃),?_⟩
+-  simp only [rotate_apply,turnTriple,u₁,u₂,u₃,w₁,w₂,w₃]
++  obtain ⟨g,h⟩ := H.cyclic.contact₁_turns I.cyclic (by rwa [R_reindex]) hz
++    (H.same_reindex I hx) hy hd
++  exact ⟨Relabel.cycle (Relabel.cycle g),congrArg (reindex ∘ reindex) h⟩
+ 
+ lemma Valid.pair₃ (H : Valid M e p) (hz : r₃ p = 0) :
+-    r₁ p • P₁ p + r₂ p • P₂ p = 0 := by
+-  have h := H.weighted
+-  rw [hz,zero_smul,add_zero] at h
+-  exact h
++    r₁ p • P₁ p + r₂ p • P₂ p = 0 :=
++  H.cyclic.pair₂ hz
+ 
+ theorem Valid.contact₃_turns (H : Valid M e p) (I : Valid M e q) (hp : 0 < R p)
+     (hz : r₃ p = 0) (hx : pos M p = pos M q)
+     (hy : (vel M p).2.1 = (vel M q).2.1) (hd : ray p.2.2.2 = ray q.2.2.2) :
+     ∃ g : Turns, Space.rotate g p = q := by
+-  obtain ⟨a₁,a₂,a₃⟩ := H.same_radii I hx
+-  have hq : 0 < R q := by rw [R,← a₁,← a₂,← a₃]; exact hp
+-  have hz' := a₃.symm.trans hz
+-  obtain ⟨_,hj,hk,_⟩ := H.binary₃ hp hz
+-  have hm := momentum₂ M p
+-  rw [hy,momentum₂] at hm
+-  have hw := I.pair₃ hz'
+-  rw [← a₁,← a₂] at hw
+-  obtain ⟨h₁,h₂⟩ := pair_unique hj hk (H.pair₃ hz) hw hm.symm
+-  obtain ⟨g₃,u₃,w₃⟩ := H.short_turn₃ I hp hq hz hz' hd
+-  obtain ⟨g₁,u₁,w₁⟩ := H.far_turn₁ I hj hx h₁
+-  obtain ⟨g₂,u₂,w₂⟩ := H.far_turn₂ I hk hx h₂
+-  refine ⟨(g₁,g₂,g₃),?_⟩
+-  simp only [rotate_apply,turnTriple,u₁,u₂,u₃,w₁,w₂,w₃]
++  obtain ⟨g,h⟩ := H.cyclic.contact₂_turns I.cyclic (by rwa [R_reindex]) hz
++    (H.same_reindex I hx) hy hd
++  exact ⟨Relabel.cycle (Relabel.cycle g),congrArg (reindex ∘ reindex) h⟩
+ 
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpaceFlyoutCycle.lean
++++ b/ThreeBody/SpaceFlyoutCycle.lean
+@@ -19,20 +19,6 @@
+ 
+ namespace Cycle
+ 
+-def masses (M : Masses) : Masses :=
+-  ⟨M.m₂,M.m₃,M.m₁,M.G,M.h₂,M.h₃,M.h₁,M.grav⟩
+-
+-def labels (P : Triple3) : Triple3 := (P.2.1,P.2.2,P.1)
+-
+-def next (f : ℝ → Triple3) : ℝ → Triple3 := fun t => labels (f t)
+-
+-lemma cont : Continuous labels := continuous_snd.fst.prodMk
+-  (continuous_snd.snd.prodMk continuous_fst)
+-
+-lemma total (M : Masses) : (masses M).total = M.total := by
+-  simp only [Masses.total,masses]
+-  ring
+-
+ lemma size (M : Masses) : weight (masses M) = weight M := by
+   simp only [weight,masses]
+   ring
+@@ -43,69 +29,6 @@
+ lemma rate (M : Masses) : Detection.slope (masses M) = Detection.slope M := by
+   rw [Detection.slope,Detection.gravity,total]
+   rfl
+-
+-lemma center (M : Masses) (P : Triple3) :
+-    (masses M).center (labels P) = M.center P := by
+-  simp only [Masses.center,total,labels]
+-  unfold masses
+-  module
+-
+-lemma spread (M : Masses) (P : Triple3) :
+-    (masses M).spread (labels P) = M.spread P := by
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,labels,total]
+-  rw [norm_sub_rev P.1 P.2.2,norm_sub_rev P.1 P.2.1]
+-  unfold masses
+-  ring
+-
+-lemma energy (M : Masses) (P Z : Triple3) :
+-    (masses M).energyOf (labels P) (labels Z) = M.energyOf P Z := by
+-  rw [Masses.energyOf,spread,Masses.energyOf]
+-  simp only [Masses.binding,labels]
+-  rw [norm_sub_rev P.1 P.2.2,norm_sub_rev P.1 P.2.1]
+-  unfold masses
+-  ring
+-
+-lemma reverse_pair (x y : E) : pull (x-y) = -pull (y-x) := by
+-  rw [←neg_sub y x,pull,norm_neg,pull,smul_neg]
+-
+-lemma accel (M : Masses) (P : Triple3) :
+-    (masses M).accel (labels P) = labels (M.accel P) := by
+-  simp only [Masses.accel,masses,labels]
+-  rw [reverse_pair P.1 P.2.1,reverse_pair P.1 P.2.2]
+-  apply Prod.ext
+-  · dsimp only; module
+-  apply Prod.ext <;> dsimp only <;> module
+-
+-lemma ordinary (P : Triple3) : Sundman.ordinary (labels P) ↔ Sundman.ordinary P := by
+-  rw [ordinary_edges,ordinary_edges]
+-  exact ⟨fun h => ⟨h.2.2,h.1,h.2.1⟩,fun h => ⟨h.2.1,h.2.2,h.1⟩⟩
+-
+-lemma deriv_labels (h : HasDerivAt f Z t) :
+-    HasDerivAt (next f) (labels Z) t :=
+-  h.snd.fst.prodMk (h.snd.snd.prodMk h.fst)
+-
+-lemma regular (A : Flight M e D f) (ht : t ∈ D) (ho : Sundman.ordinary (next f t)) :
+-    (masses M).energyOf (next f t) (deriv (next f) t) = e ∧
+-    DifferentiableAt ℝ (next f) t ∧
+-    HasDerivAt (deriv (next f)) ((masses M).accel (next f t)) t := by
+-  have hj := (ordinary _).mp ho
+-  have hg := A.laws t ht
+-  obtain ⟨he,hd,ha⟩ := hg.regular hj
+-  have hh := deriv_labels hd.hasDerivAt
+-  refine ⟨by rw [hh.deriv,next,energy,he],hh.differentiableAt,?_⟩
+-  rw [show (masses M).accel (next f t) = labels (M.accel (f t)) from accel M _]
+-  apply (deriv_labels ha).congr_of_eventuallyEq
+-  filter_upwards [A.near ht,Sundman.ordinary_near hg.cont hj] with u hu hv
+-  exact (deriv_labels (hu.regular hv).2.1.hasDerivAt).deriv
+-
+-theorem flight (A : Flight M e D f) : Flight (masses M) e D (next f) := by
+-  refine ⟨A.isOpen,A.interval,A.origin,?_⟩
+-  intro t ht
+-  have hx := A.laws t ht
+-  refine ⟨by rw [next,spread];exact hx.apart,cont.continuousAt.comp hx.cont,?_,
+-    regular A ht,hx.second,hx.last,hx.first⟩
+-  simp only [next,center]
+-  exact hx.center
+ 
+ theorem journey_next (H : Journey M e D f) : Journey (masses M) e D (next f) := by
+   refine ⟨flight H.toFlight,?_⟩
+--- a/ThreeBody/SpaceRayLimit.lean
++++ b/ThreeBody/SpaceRayLimit.lean
+@@ -11,6 +11,37 @@
+ namespace ThreeBody.Space
+ 
+ variable {M : Masses} {p : Phase} {e a t k : ℝ} {z : ℝ → Phase}
++
++/-- The momentum correction is a sum over the three directed edges. -/
++lemma field_reindex (M : Masses) (e : ℝ) (p : Phase) :
++    field (Relabel.next M) e (reindex p) = reindex (field M e p) := by
++  have shift : delta (Relabel.next M) e (reindex p) = delta M e p := by
++    unfold delta
++    rw [R_reindex,add_comm _ (db _ _ (X₃ _ _) _),← add_assoc]
++    rfl
++  unfold field
++  rw [shift]
++  rfl
++
++lemma β_reindex (M : Masses) (e : ℝ) (p : Phase) :
++    β (Relabel.next M) e (reindex p) = β M e p := by
++  have hs (q : Phase) : sizeSq (reindex q) = sizeSq q := by
++    rw [sizeSq,sizeSq,R_reindex]
++    ring!
++  have hr (q : Phase) : rateR (reindex p) (reindex q) = rateR p q := by
++    unfold rateR
++    ring!
++  simp only [β,weight,leak,field_reindex,hs,hr,R_reindex,vol_reindex]
++
++lemma Run.cyclic (H : Run M e z) :
++    Run (Relabel.next M) e (fun s => reindex (z s)) := by
++  refine ⟨fun s => ⟨?_,?_⟩, fun s => (H.valid s).cyclic⟩
++  · rw [R_reindex]
++    exact (H.full s).1
++  have d := (H.full s).2
++  rw [flow,β_reindex,field_reindex]
++  exact (d.fst.snd.fst.prodMk (d.fst.snd.snd.prodMk d.fst.fst)).prodMk
++    (d.snd.snd.fst.prodMk (d.snd.snd.snd.prodMk d.snd.fst))
+ 
+ theorem Run.ray₁_limit (H : Run M e z) (hz : r₁ (z t) = 0) :
+     Tendsto (fun s => unitEdge ((pos M (z s)).2.1 - (pos M (z s)).1))
+@@ -32,35 +63,16 @@
+ theorem Run.ray₂_limit (H : Run M e z) (hz : r₂ (z t) = 0) :
+     Tendsto (fun s => unitEdge ((pos M (z s)).2.2 - (pos M (z s)).2.1))
+       (𝓝[≠] t) (𝓝 (ray (z t).2.2.1)) := by
+-  have hp := (H.full t).1
+-  have hd := (H.full t).2
+-  have hv := H.valid t
+-  obtain ⟨hu,ha,hb,hx⟩ := hv.binary₂ hp hz
+-  have hu' : HasDerivAt (fun s => (z s).1.2.1) (β M e (z t) • X₂ M (z t)) t :=
+-    hd.fst.snd.fst
+-  have hX : X₂ M (z t) ≠ 0 := hx
+-  have h := ray_slope hu' hu (smul_ne_zero (β_pos M e _).ne' hX)
+-  rw [ray_smul (β_pos M e _).ne',X₂,impact_ray _ (mul_pos (mul_pos (α₂_pos _) ha) hb) hu] at h
+-  refine h.congr' (Eventually.of_forall fun s => ?_)
+-  change unitEdge (Q (z s).1.2.1) = _
+-  rw [← (H.valid s).edges.2.1]
+-  rfl
++  have h := H.cyclic.ray₁_limit hz
++  simp_rw [(H.valid _).position_reindex] at h
++  exact h
+ 
+ theorem Run.ray₃_limit (H : Run M e z) (hz : r₃ (z t) = 0) :
+     Tendsto (fun s => unitEdge ((pos M (z s)).1 - (pos M (z s)).2.2))
+       (𝓝[≠] t) (𝓝 (ray (z t).2.2.2)) := by
+-  have hp := (H.full t).1
+-  have hd := (H.full t).2
+-  have hv := H.valid t
+-  obtain ⟨hu,ha,hb,hx⟩ := hv.binary₃ hp hz
+-  have hu' : HasDerivAt (fun s => (z s).1.2.2) (β M e (z t) • X₃ M (z t)) t :=
+-    hd.fst.snd.snd
+-  have hX : X₃ M (z t) ≠ 0 := hx
+-  have h := ray_slope hu' hu (smul_ne_zero (β_pos M e _).ne' hX)
+-  rw [ray_smul (β_pos M e _).ne',X₃,impact_ray _ (mul_pos (mul_pos (α₃_pos _) ha) hb) hu] at h
+-  refine h.congr' (Eventually.of_forall fun s => ?_)
+-  change unitEdge (Q (z s).1.2.2) = _
+-  rw [← (H.valid s).edges.2.2]
++  have h := H.cyclic.ray₂_limit hz
++  simp_rw [(H.valid _).position_reindex] at h
++  exact h
+ 
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpaceRayNorm.lean
++++ b/ThreeBody/SpaceRayNorm.lean
+@@ -10,6 +10,56 @@
+ namespace ThreeBody.Space
+ 
+ variable {M : Masses} {p : Phase} {e a t k : ℝ} {z : ℝ → Phase}
++
++/-- The oriented edges 12, 23, 31 and their momenta follow the same cycle. -/
++def reindex (p : Phase) : Phase := (Relabel.cycle p.1, Relabel.cycle p.2)
++
++lemma R_reindex (p : Phase) : R (reindex p) = R p := by
++  unfold R
++  ring!
++
++lemma vol_reindex (p : Phase) : vol (reindex p) = vol p := by
++  unfold vol
++  ring!
++
++lemma K_reindex (M : Masses) (e : ℝ) (p : Phase) :
++    K (Relabel.next M) e (reindex p) = K M e p := by
++  simp only [K,vol_reindex]
++  ring!
++
++lemma Valid.cyclic (H : Valid M e p) : Valid (Relabel.next M) e (reindex p) := by
++  refine ⟨(K_reindex M e p).trans H.energy, ?_, congrArg Relabel.cycle H.horizontal, ?_⟩
++  · change Q p.1.2.1 + Q p.1.2.2 + Q p.1.1 = 0
++    rw [add_comm _ (Q p.1.1), ← add_assoc]
++    exact H.closed
++  · change b₂ p + b₃ p + b₁ p = 0
++    rw [add_comm _ (b₁ p), ← add_assoc]
++    exact H.balanced
++
++lemma centered_reindex (M : Masses) (X : Bodies E) :
++    centered (Relabel.next M) (Relabel.cycle X) = Relabel.cycle (centered M X) := by
++  have he : (Relabel.next M).center (Relabel.cycle X) = M.center X := by
++    simp only [Masses.center, Masses.total, Relabel.next, Relabel.cycle]
++    congr 1 <;> ac_rfl
++  unfold centered
++  rw [he]
++  rfl
++
++lemma Valid.position_reindex (H : Valid M e p) :
++    pos (Relabel.next M) (reindex p) = Relabel.cycle (pos M p) := by
++  have h := centered_reindex M (pos M p)
++  rw [centered_id H.center] at h
++  change centered (Relabel.next M) (0,Q p.1.2.1,-Q p.1.1) = _
++  rw [← H.edges.2.1, ← H.edges.1]
++  exact (anchor _ (Relabel.cycle (pos M p))).trans h
++
++lemma Valid.same_reindex (H : Valid M e p) (I : Valid M e q) (h : pos M p = pos M q) :
++    pos (Relabel.next M) (reindex p) = pos (Relabel.next M) (reindex q) := by
++  rw [H.position_reindex,I.position_reindex,h]
++
++lemma Valid.located (H : Valid M e p) {X : Bodies E} (h : pos M p = centered M X) :
++    pos (Relabel.next M) (reindex p) = centered (Relabel.next M) (Relabel.cycle X) :=
++  H.position_reindex.trans ((congrArg Relabel.cycle h).trans (centered_reindex M X).symm)
+ 
+ lemma zero_fiber (w : U) : ⟪J 0,w⟫ = 0 := by
+   change ⟪Jmap 0,w⟫ = 0
+@@ -54,22 +104,16 @@
+ lemma c₂_pos (M : Masses) : 0 < c₂ M := mul_pos (mul_pos M.grav M.h₂) M.h₃
+ 
+ lemma K_at₂ (M : Masses) (e : ℝ) (hz : r₂ p = 0) :
+-    K M e p = r₃ p * r₁ p * d₂ M p := by
+-  simp only [K,vol,b₂_eq,hz,zero_smul,inner_zero_left,inner_zero_right,zero_mul,
+-    mul_zero,add_zero,zero_add,sub_zero]
++    K M e p = r₃ p * r₁ p * d₂ M p :=
++  (K_reindex M e p).symm.trans (K_at₁ (Relabel.next M) e (p := reindex p) hz)
+ 
+ lemma Valid.impact₂ (H : Valid M e p) (hp : 0 < R p) (hz : r₂ p = 0) :
+-    ‖p.2.2.1‖^2 = 8*c₂ M/α₂ M := by
+-  obtain ⟨_,ha,hb,_⟩ := H.binary₂ hp hz
+-  have he := H.energy
+-  rw [K_at₂ _ _ hz] at he
+-  exact (impact_coefficient (α₂_pos M) _).mp ((mul_eq_zero.mp he).resolve_left
+-    (mul_pos ha hb).ne')
++    ‖p.2.2.1‖^2 = 8*c₂ M/α₂ M :=
++  H.cyclic.impact₁ (by rwa [R_reindex]) hz
+ 
+ lemma Valid.moving₂ (H : Valid M e p) (hp : 0 < R p) (hz : r₂ p = 0) :
+-    0 < ‖p.2.2.1‖^2 := by
+-  rw [H.impact₂ hp hz]
+-  exact div_pos (mul_pos (by norm_num) (c₂_pos _)) (α₂_pos _)
++    0 < ‖p.2.2.1‖^2 :=
++  H.cyclic.moving₁ (by rwa [R_reindex]) hz
+ 
+ theorem Valid.ray₂ (H : Valid M e p) (hp : 0 < R p) (hz : r₂ p = 0) : ‖ray p.2.2.1‖ = 1 :=
+   ray_norm (norm_ne_zero_iff.mp (sq_pos_iff.mp (H.moving₂ hp hz)))
+@@ -78,22 +122,16 @@
+ lemma c₃_pos (M : Masses) : 0 < c₃ M := mul_pos (mul_pos M.grav M.h₃) M.h₁
+ 
+ lemma K_at₃ (M : Masses) (e : ℝ) (hz : r₃ p = 0) :
+-    K M e p = r₁ p * r₂ p * d₃ M p := by
+-  simp only [K,vol,b₃_eq,hz,zero_smul,inner_zero_left,inner_zero_right,zero_mul,
+-    mul_zero,add_zero,zero_add,sub_zero]
++    K M e p = r₁ p * r₂ p * d₃ M p :=
++  (K_reindex M e p).symm.trans (K_at₂ (Relabel.next M) e (p := reindex p) hz)
+ 
+ lemma Valid.impact₃ (H : Valid M e p) (hp : 0 < R p) (hz : r₃ p = 0) :
+-    ‖p.2.2.2‖^2 = 8*c₃ M/α₃ M := by
+-  obtain ⟨_,ha,hb,_⟩ := H.binary₃ hp hz
+-  have he := H.energy
+-  rw [K_at₃ _ _ hz] at he
+-  exact (impact_coefficient (α₃_pos M) _).mp ((mul_eq_zero.mp he).resolve_left
+-    (mul_pos ha hb).ne')
++    ‖p.2.2.2‖^2 = 8*c₃ M/α₃ M :=
++  H.cyclic.impact₂ (by rwa [R_reindex]) hz
+ 
+ lemma Valid.moving₃ (H : Valid M e p) (hp : 0 < R p) (hz : r₃ p = 0) :
+-    0 < ‖p.2.2.2‖^2 := by
+-  rw [H.impact₃ hp hz]
+-  exact div_pos (mul_pos (by norm_num) (c₃_pos _)) (α₃_pos _)
++    0 < ‖p.2.2.2‖^2 :=
++  H.cyclic.moving₂ (by rwa [R_reindex]) hz
+ 
+ theorem Valid.ray₃ (H : Valid M e p) (hp : 0 < R p) (hz : r₃ p = 0) : ‖ray p.2.2.2‖ = 1 :=
+   ray_norm (norm_ne_zero_iff.mp (sq_pos_iff.mp (H.moving₃ hp hz)))
+--- a/ThreeBody/SpatialBinary.lean
++++ b/ThreeBody/SpatialBinary.lean
+@@ -47,17 +47,10 @@
+ theorem spectator₂ (hz : r₂ (z t) = 0) :
+     HasDerivAt (fun u => (orbit M e z u).1) (vel M (z t)).1 (clock M e z t) ∧
+     HasDerivAt (fun u => (speed M e z u).1) (M.accel (pos M (z t))).1 (clock M e z t) := by
+-  obtain ⟨_,ha,hb,_⟩ := (H.valid t).binary₂ (H.full t).1 hz
+-  apply H.spectator (i := fun q => q.1) (fun _ _ _ h => h.fst)
+-    (by fun_prop) (vel₁_continuous M ha hb)
+-  obtain ⟨n₁,n₂,n₃⟩ := gap_norms (H.valid t)
+-  have h₁ := Release.pull_smooth (g := fun q : Bodies E => q.2.2-q.1)
+-    (Q := pos M (z t)) (by fun_prop) (by rw [n₃]; exact ha)
+-  have h₂ := Release.pull_smooth (g := fun q : Bodies E => q.2.1-q.1)
+-    (Q := pos M (z t)) (by fun_prop) (by rw [n₁]; exact hb)
+-  apply ContDiffAt.continuousAt (𝕜 := ℝ) (n := 1)
+-  simp only [Masses.accel]
+-  fun_prop
++  have h := H.cyclic.spectator₁ hz
++  simp only [H.orbit_reindex,speed_reindex,clock_reindex,(H.valid t).position_reindex,
++    ← Relabel.cycle_accel] at h
++  exact h
+ 
+ theorem direction₃ (hz : r₃ (z t) = 0) :
+     Tendsto (fun u => unitEdge ((orbit M e z u).1 - (orbit M e z u).2.2))
+@@ -69,17 +62,10 @@
+ theorem spectator₃ (hz : r₃ (z t) = 0) :
+     HasDerivAt (fun u => (orbit M e z u).2.1) (vel M (z t)).2.1 (clock M e z t) ∧
+     HasDerivAt (fun u => (speed M e z u).2.1) (M.accel (pos M (z t))).2.1 (clock M e z t) := by
+-  obtain ⟨_,ha,hb,_⟩ := (H.valid t).binary₃ (H.full t).1 hz
+-  apply H.spectator (i := fun q => q.2.1) (fun _ _ _ h => h.snd.fst)
+-    (by fun_prop) (vel₂_continuous M ha hb)
+-  obtain ⟨n₁,n₂,n₃⟩ := gap_norms (H.valid t)
+-  have h₁ := Release.pull_smooth (g := fun q : Bodies E => q.2.1-q.1)
+-    (Q := pos M (z t)) (by fun_prop) (by rw [n₁]; exact ha)
+-  have h₂ := Release.pull_smooth (g := fun q : Bodies E => q.2.2-q.2.1)
+-    (Q := pos M (z t)) (by fun_prop) (by rw [n₂]; exact hb)
+-  apply ContDiffAt.continuousAt (𝕜 := ℝ) (n := 1)
+-  simp only [Masses.accel]
+-  fun_prop
++  have h := H.cyclic.spectator₂ hz
++  simp only [H.orbit_reindex,speed_reindex,clock_reindex,(H.valid t).position_reindex,
++    ← Relabel.cycle_accel] at h
++  exact h
+ 
+ end Run
+ 
+--- a/ThreeBody/SpatialBinaryStart.lean
++++ b/ThreeBody/SpatialBinaryStart.lean
+@@ -24,13 +24,16 @@
+   unique : ∀ D' g, Flight M e D' g → Junction M g Q edge third y v d →
+     D' ⊆ D ∧ EqOn f g D'
+ 
+-theorem binary₁ (M : Masses) (e : ℝ) (Q : Triple3) (y v d : E)
+-    (ha : Q.1 = Q.2.1) (hb : Q.2.1 ≠ Q.2.2) (hd : ‖d‖ = 1) :
+-    ∃ D f, Greatest M e Q y v d (fun q => q.2.1 - q.1) (fun q => q.2.2) D f := by
+-  have he : ∀ a q, (shiftBy a q).2.1 - (shiftBy a q).1 = q.2.1 - q.1 :=
+-    fun _ _ => add_sub_add_right_eq_sub _ _ _
+-  have hk : ∀ a q, (shiftBy a q).2.2 = q.2.2 + a := fun _ _ => rfl
+-  obtain ⟨z,⟨H,hp,hr,hh⟩,hu⟩ := contact₁ M e Q (v-y) d ha hb hd
++/-- Return to the inertial frame after solving the centered contact problem. -/
++lemma Greatest.of_centered {edge third : Triple3 → E} {y v d : E}
++    (he : ∀ a q, edge (shiftBy a q) = edge q)
++    (hk : ∀ a q, third (shiftBy a q) = third q + a)
++    (h : let C := fun z => Run M e z ∧ orbit M e z 0 = centered M Q ∧
++           HasDerivAt (fun t => third (orbit M e z t)) (v-y) 0 ∧
++           Tendsto (fun t => unitEdge (edge (orbit M e z t))) (𝓝[≠] 0) (𝓝 d)
++         ∃ z, C z ∧ ∀ w, C w → Match M e z w) :
++    ∃ D f, Greatest M e Q y v d edge third D f := by
++  obtain ⟨z,⟨H,hp,hr,hh⟩,hu⟩ := h
+   refine ⟨_,_,H.flight (M.center Q) y,H.launch hp hr hh he hk,
+     H.path_finite _ _,H.arrival _ _,?_⟩
+   intro D f A J
+@@ -40,36 +43,22 @@
+   rw [ht.domain,ht.path_eq]
+   exact ⟨W.lives,ha'⟩
+ 
++theorem binary₁ (M : Masses) (e : ℝ) (Q : Triple3) (y v d : E)
++    (ha : Q.1 = Q.2.1) (hb : Q.2.1 ≠ Q.2.2) (hd : ‖d‖ = 1) :
++    ∃ D f, Greatest M e Q y v d (fun q => q.2.1 - q.1) (fun q => q.2.2) D f :=
++  Greatest.of_centered (fun _ _ => add_sub_add_right_eq_sub _ _ _) (fun _ _ => rfl)
++    (contact₁ M e Q (v-y) d ha hb hd)
++
+ theorem binary₂ (M : Masses) (e : ℝ) (Q : Triple3) (y v d : E)
+     (ha : Q.2.1 = Q.2.2) (hb : Q.2.2 ≠ Q.1) (hd : ‖d‖ = 1) :
+-    ∃ D f, Greatest M e Q y v d (fun q => q.2.2 - q.2.1) (fun q => q.1) D f := by
+-  have he : ∀ a q, (shiftBy a q).2.2 - (shiftBy a q).2.1 = q.2.2 - q.2.1 :=
+-    fun _ _ => add_sub_add_right_eq_sub _ _ _
+-  have hk : ∀ a q, (shiftBy a q).1 = q.1 + a := fun _ _ => rfl
+-  obtain ⟨z,⟨H,hp,hr,hh⟩,hu⟩ := contact₂ M e Q (v-y) d ha hb hd
+-  refine ⟨_,_,H.flight (M.center Q) y,H.launch hp hr hh he hk,
+-    H.path_finite _ _,H.arrival _ _,?_⟩
+-  intro D f A J
+-  obtain ⟨w,W⟩ := A.follows
+-  obtain ⟨ha',hp',hr',hh'⟩ := W.launch A J he hk
+-  have ht := hu w ⟨W.run,hp',hr',hh'⟩
+-  rw [ht.domain,ht.path_eq]
+-  exact ⟨W.lives,ha'⟩
++    ∃ D f, Greatest M e Q y v d (fun q => q.2.2 - q.2.1) (fun q => q.1) D f :=
++  Greatest.of_centered (fun _ _ => add_sub_add_right_eq_sub _ _ _) (fun _ _ => rfl)
++    (contact₂ M e Q (v-y) d ha hb hd)
+ 
+ theorem binary₃ (M : Masses) (e : ℝ) (Q : Triple3) (y v d : E)
+     (ha : Q.2.2 = Q.1) (hb : Q.1 ≠ Q.2.1) (hd : ‖d‖ = 1) :
+-    ∃ D f, Greatest M e Q y v d (fun q => q.1 - q.2.2) (fun q => q.2.1) D f := by
+-  have he : ∀ a q, (shiftBy a q).1 - (shiftBy a q).2.2 = q.1 - q.2.2 :=
+-    fun _ _ => add_sub_add_right_eq_sub _ _ _
+-  have hk : ∀ a q, (shiftBy a q).2.1 = q.2.1 + a := fun _ _ => rfl
+-  obtain ⟨z,⟨H,hp,hr,hh⟩,hu⟩ := contact₃ M e Q (v-y) d ha hb hd
+-  refine ⟨_,_,H.flight (M.center Q) y,H.launch hp hr hh he hk,
+-    H.path_finite _ _,H.arrival _ _,?_⟩
+-  intro D f A J
+-  obtain ⟨w,W⟩ := A.follows
+-  obtain ⟨ha',hp',hr',hh'⟩ := W.launch A J he hk
+-  have ht := hu w ⟨W.run,hp',hr',hh'⟩
+-  rw [ht.domain,ht.path_eq]
+-  exact ⟨W.lives,ha'⟩
++    ∃ D f, Greatest M e Q y v d (fun q => q.1 - q.2.2) (fun q => q.2.1) D f :=
++  Greatest.of_centered (fun _ _ => add_sub_add_right_eq_sub _ _ _) (fun _ _ => rfl)
++    (contact₃ M e Q (v-y) d ha hb hd)
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpatialContactLaw.lean
++++ b/ThreeBody/SpatialContactLaw.lean
+@@ -9,6 +9,86 @@
+ open scoped Topology RealInnerProductSpace
+ namespace ThreeBody.Space
+ open ThreeBody.Release
++/- Cyclic relabeling preserves the physical equations, including their
++collision conditions. The escape criteria use this same action later. -/
++namespace Tidal.Ejection.Cycle
++variable {M : Masses} {D : Set ℝ} {Z : Triple3} {f : ℝ → Triple3} {t e : ℝ}
++
++def masses (M : Masses) : Masses :=
++  ⟨M.m₂,M.m₃,M.m₁,M.G,M.h₂,M.h₃,M.h₁,M.grav⟩
++
++def labels (P : Triple3) : Triple3 := (P.2.1,P.2.2,P.1)
++
++def next (f : ℝ → Triple3) : ℝ → Triple3 := fun t => labels (f t)
++
++lemma cont : Continuous labels := continuous_snd.fst.prodMk
++  (continuous_snd.snd.prodMk continuous_fst)
++
++lemma total (M : Masses) : (masses M).total = M.total := by
++  simp only [Masses.total,masses]
++  ring
++
++lemma center (M : Masses) (P : Triple3) :
++    (masses M).center (labels P) = M.center P := by
++  simp only [Masses.center,total,labels]
++  unfold masses
++  module
++
++lemma spread (M : Masses) (P : Triple3) :
++    (masses M).spread (labels P) = M.spread P := by
++  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,labels,total]
++  rw [norm_sub_rev P.1 P.2.2,norm_sub_rev P.1 P.2.1]
++  unfold masses
++  ring
++
++lemma energy (M : Masses) (P Z : Triple3) :
++    (masses M).energyOf (labels P) (labels Z) = M.energyOf P Z := by
++  rw [Masses.energyOf,spread,Masses.energyOf]
++  simp only [Masses.binding,labels]
++  rw [norm_sub_rev P.1 P.2.2,norm_sub_rev P.1 P.2.1]
++  unfold masses
++  ring
++
++lemma reverse_pair (x y : E) : pull (x-y) = -pull (y-x) :=
++  Relabel.pull_swap x y
++
++lemma accel (M : Masses) (P : Triple3) :
++    (masses M).accel (labels P) = labels (M.accel P) :=
++  (Relabel.cycle_accel M P).symm
++
++lemma ordinary (P : Triple3) : Sundman.ordinary (labels P) ↔ Sundman.ordinary P := by
++  rw [ordinary_edges,ordinary_edges]
++  exact ⟨fun h => ⟨h.2.2,h.1,h.2.1⟩,fun h => ⟨h.2.1,h.2.2,h.1⟩⟩
++
++lemma deriv_labels (h : HasDerivAt f Z t) :
++    HasDerivAt (next f) (labels Z) t :=
++  h.snd.fst.prodMk (h.snd.snd.prodMk h.fst)
++
++lemma regular (A : Flight M e D f) (ht : t ∈ D) (ho : Sundman.ordinary (next f t)) :
++    (masses M).energyOf (next f t) (deriv (next f) t) = e ∧
++    DifferentiableAt ℝ (next f) t ∧
++    HasDerivAt (deriv (next f)) ((masses M).accel (next f t)) t := by
++  have hj := (ordinary _).mp ho
++  have hg := A.laws t ht
++  obtain ⟨he,hd,ha⟩ := hg.regular hj
++  have hh := deriv_labels hd.hasDerivAt
++  refine ⟨by rw [hh.deriv,next,energy,he],hh.differentiableAt,?_⟩
++  rw [show (masses M).accel (next f t) = labels (M.accel (f t)) from accel M _]
++  apply (deriv_labels ha).congr_of_eventuallyEq
++  filter_upwards [A.near ht,Sundman.ordinary_near hg.cont hj] with u hu hv
++  exact (deriv_labels (hu.regular hv).2.1.hasDerivAt).deriv
++
++theorem flight (A : Flight M e D f) : Flight (masses M) e D (next f) := by
++  refine ⟨A.isOpen,A.interval,A.origin,?_⟩
++  intro t ht
++  have hx := A.laws t ht
++  refine ⟨by rw [next,spread];exact hx.apart,cont.continuousAt.comp hx.cont,?_,
++    regular A ht,hx.second,hx.last,hx.first⟩
++  simp only [next,center]
++  exact hx.center
++
++end Tidal.Ejection.Cycle
++
+ variable {M : Masses} {z w : ℝ → Phase} {p q : Phase} {T S t s r a b c d e k u : ℝ}
+ 
+ variable {D : Set ℝ} {Q V : Triple3} {f g u₁ u₂ : ℝ → Triple3} {x y : E}
+@@ -38,50 +118,22 @@
+ 
+ theorem Flight.impact₂ (A : Flight M e D f) (ht : t ∈ D) (ha : (f t).2.1 = (f t).2.2) :
+     Tendsto (fun u => ‖(f u).2.2 - (f u).2.1‖^3 / (u-t)^2)
+-      (𝓝[≠] t) (𝓝 (9*(M.G*(M.m₂+M.m₃)/2))) := by
+-  obtain ⟨z,H⟩ := A.follows
+-  obtain ⟨s,rfl⟩ := H.lives ht
+-  have hz : r₂ (z s) = 0 := by
+-    rw [←(H.run.valid s).equal₂,←H.run.point,H.position ht]
+-    exact congrArg (fun x => x - M.center (f (clock M e z s))) ha
+-  apply (H.run.collision₂ hz).congr'
+-  filter_upwards [mem_nhdsWithin_of_mem_nhds (A.isOpen.mem_nhds ht)] with u hu
+-  rw [H.position hu]
+-  simp only [centered,Prod.fst_sub,Prod.snd_sub,sub_sub_sub_cancel_right]
++      (𝓝[≠] t) (𝓝 (9*(M.G*(M.m₂+M.m₃)/2))) :=
++  (Tidal.Ejection.Cycle.flight A).impact₁ ht ha
+ 
+ theorem Flight.cusp₂ (A : Flight M e D f) (ht : t ∈ D) (ha : (f t).2.1 = (f t).2.2) :
+     ¬DifferentiableAt ℝ (fun s => (f s).2.1) t ∧
+-    ¬DifferentiableAt ℝ (fun s => (f s).2.2) t := by
+-  have G := A.laws t ht
+-  refine cusp M.h₂ M.h₃ ?_ ha ?_ (A.impact₂ ht ha)
+-  · exact mul_pos (by norm_num) (div_pos (mul_pos M.grav (add_pos M.h₂ M.h₃)) (by norm_num))
+-  apply pair_diff (c := M.m₁) G (G.second ha).1
+-  intro s
+-  rw [mass_center]
+-  abel
++    ¬DifferentiableAt ℝ (fun s => (f s).2.2) t :=
++  (Tidal.Ejection.Cycle.flight A).cusp₁ ht ha
+ 
+ theorem Flight.impact₃ (A : Flight M e D f) (ht : t ∈ D) (ha : (f t).2.2 = (f t).1) :
+     Tendsto (fun u => ‖(f u).1 - (f u).2.2‖^3 / (u-t)^2)
+-      (𝓝[≠] t) (𝓝 (9*(M.G*(M.m₃+M.m₁)/2))) := by
+-  obtain ⟨z,H⟩ := A.follows
+-  obtain ⟨s,rfl⟩ := H.lives ht
+-  have hz : r₃ (z s) = 0 := by
+-    rw [←(H.run.valid s).equal₃,←H.run.point,H.position ht]
+-    exact congrArg (fun x => x - M.center (f (clock M e z s))) ha
+-  apply (H.run.collision₃ hz).congr'
+-  filter_upwards [mem_nhdsWithin_of_mem_nhds (A.isOpen.mem_nhds ht)] with u hu
+-  rw [H.position hu]
+-  simp only [centered,Prod.fst_sub,Prod.snd_sub,sub_sub_sub_cancel_right]
++      (𝓝[≠] t) (𝓝 (9*(M.G*(M.m₃+M.m₁)/2))) :=
++  (Tidal.Ejection.Cycle.flight A).impact₂ ht ha
+ 
+ theorem Flight.cusp₃ (A : Flight M e D f) (ht : t ∈ D) (ha : (f t).2.2 = (f t).1) :
+     ¬DifferentiableAt ℝ (fun s => (f s).2.2) t ∧
+-    ¬DifferentiableAt ℝ (fun s => (f s).1) t := by
+-  have G := A.laws t ht
+-  refine cusp M.h₃ M.h₁ ?_ ha ?_ (A.impact₃ ht ha)
+-  · exact mul_pos (by norm_num) (div_pos (mul_pos M.grav (add_pos M.h₃ M.h₁)) (by norm_num))
+-  apply pair_diff (c := M.m₂) G (G.last ha).1
+-  intro s
+-  rw [mass_center]
+-  abel
++    ¬DifferentiableAt ℝ (fun s => (f s).1) t :=
++  (Tidal.Ejection.Cycle.flight A).cusp₂ ht ha
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpatialImpact.lean
++++ b/ThreeBody/SpatialImpact.lean
+@@ -10,6 +10,27 @@
+ namespace ThreeBody.Space
+ open ThreeBody.Release
+ variable {M : Masses} {z w : ℝ → Phase} {p q : Phase} {T S t s r a b c d e k u : ℝ}
++
++/-- Changing the first label preserves the clock and the physical time interval. -/
++lemma clock_reindex (M : Masses) (e : ℝ) (z : ℝ → Phase) :
++    clock (Relabel.next M) e (fun s => reindex (z s)) = clock M e z := by
++  funext t
++  simp only [clock,tick,β_reindex,vol_reindex]
++
++lemma Run.orbit_reindex (H : Run M e z) (u : ℝ) :
++    orbit (Relabel.next M) e (fun s => reindex (z s)) u = Relabel.cycle (orbit M e z u) := by
++  have h : lifetime (Relabel.next M) e (fun s => reindex (z s)) = lifetime M e z :=
++    congrArg Set.range (clock_reindex M e z)
++  by_cases hu : u ∈ lifetime M e z
++  · rw [inside (h.symm ▸ hu),inside hu,place,place,inverse,inverse,clock_reindex]
++    exact (H.valid _).position_reindex
++  rw [orbit, ite_eq_right (by rwa [h]), orbit, ite_eq_right hu]
++  rfl
++
++lemma speed_reindex (M : Masses) (e : ℝ) (z : ℝ → Phase) (u : ℝ) :
++    speed (Relabel.next M) e (fun s => reindex (z s)) u = Relabel.cycle (speed M e z u) := by
++  simp only [speed,inverse,clock_reindex]
++  rfl
+ 
+ namespace Run
+ variable (H : Run M e z)
+@@ -68,54 +89,16 @@
+ theorem collision₂ (hz : r₂ (z t) = 0) :
+     Tendsto (fun u => ‖(orbit M e z u).2.2 - (orbit M e z u).2.1‖^3 /
+       (u - clock M e z t)^2) (𝓝[≠] (clock M e z t)) (𝓝 (9*(M.G*(M.m₂+M.m₃)/2))) := by
+-  obtain ⟨hr,ha,hb,_⟩ := (H.valid t).binary₂ (H.full t).1 hz
+-  let g (s : ℝ) := β M e (z s) * (r₃ (z s) * r₁ (z s))
+-  have hd : HasDerivAt (fun s => (z s).1.2.1) (β M e (z t) • X₂ M (z t)) t :=
+-    (H.full t).2.fst.snd.fst
+-  have hg : ContinuousAt g t := (H.factor t).mul
+-    (((r₃_continuous.comp H.full.cont).mul (r₁_continuous.comp H.full.cont)).continuousAt)
+-  have hp : 0 < g t := mul_pos (β_pos _ _ _) (mul_pos ha hb)
+-  have hX : ‖β M e (z t) • X₂ M (z t)‖^2 = (g t)^2 * (M.G*(M.m₂+M.m₃)/2) := by
+-    rw [norm_smul,Real.norm_of_nonneg (β_pos _ _ _).le,mul_pow,(H.valid t).X₂_sq (H.full t).1 hz]
+-    unfold g
+-    ring
+-  have hτ (s : ℝ) : HasDerivAt (clock M e z) (g s * ‖(z s).1.2.1‖^2) s := by
+-    convert! H.clock_deriv s using 1
+-    unfold g tick vol r₁ r₂ r₃
+-    ring
+-  have hh := cubic_law hd hr hg hp hX
+-    (half_pos (mul_pos M.grav (add_pos M.h₂ M.h₃))) hτ
+-  apply H.read_limit hh
+-  intro s
+-  have he := (H.valid s).edges.2.1
+-  unfold rightGap at he
+-  rw [H.point,he,Q_norm]
++  have h := H.cyclic.collision₁ hz
++  simp only [H.orbit_reindex,clock_reindex] at h
++  exact h
+ 
+ theorem collision₃ (hz : r₃ (z t) = 0) :
+     Tendsto (fun u => ‖(orbit M e z u).1 - (orbit M e z u).2.2‖^3 /
+       (u - clock M e z t)^2) (𝓝[≠] (clock M e z t)) (𝓝 (9*(M.G*(M.m₃+M.m₁)/2))) := by
+-  obtain ⟨hr,ha,hb,_⟩ := (H.valid t).binary₃ (H.full t).1 hz
+-  let g (s : ℝ) := β M e (z s) * (r₁ (z s) * r₂ (z s))
+-  have hd : HasDerivAt (fun s => (z s).1.2.2) (β M e (z t) • X₃ M (z t)) t :=
+-    (H.full t).2.fst.snd.snd
+-  have hg : ContinuousAt g t := (H.factor t).mul
+-    (((r₁_continuous.comp H.full.cont).mul (r₂_continuous.comp H.full.cont)).continuousAt)
+-  have hp : 0 < g t := mul_pos (β_pos _ _ _) (mul_pos ha hb)
+-  have hX : ‖β M e (z t) • X₃ M (z t)‖^2 = (g t)^2 * (M.G*(M.m₃+M.m₁)/2) := by
+-    rw [norm_smul,Real.norm_of_nonneg (β_pos _ _ _).le,mul_pow,(H.valid t).X₃_sq (H.full t).1 hz]
+-    unfold g
+-    ring
+-  have hτ (s : ℝ) : HasDerivAt (clock M e z) (g s * ‖(z s).1.2.2‖^2) s := by
+-    convert! H.clock_deriv s using 1
+-    unfold g tick vol r₁ r₂ r₃
+-    ring
+-  have hh := cubic_law hd hr hg hp hX
+-    (half_pos (mul_pos M.grav (add_pos M.h₃ M.h₁))) hτ
+-  apply H.read_limit hh
+-  intro s
+-  have he := (H.valid s).edges.2.2
+-  change (pos M (z s)).1 - (pos M (z s)).2.2 = _ at he
+-  rw [H.point,he,Q_norm]
++  have h := H.cyclic.collision₂ hz
++  simp only [H.orbit_reindex,clock_reindex] at h
++  exact h
+ 
+ end Run
+ 
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -27,21 +27,22 @@
+ 
+ ## All three ways of starting at a binary collision
+ 
+-* [`Space.binary₁`](../ThreeBody/SpatialBinaryStart.lean#L27)
+-* [`Space.binary₂`](../ThreeBody/SpatialBinaryStart.lean#L43)
+-* [`Space.binary₃`](../ThreeBody/SpatialBinaryStart.lean#L59)
++* [`Space.Greatest.of_centered`](../ThreeBody/SpatialBinaryStart.lean#L28)
++* [`Space.binary₁`](../ThreeBody/SpatialBinaryStart.lean#L46)
++* [`Space.binary₂`](../ThreeBody/SpatialBinaryStart.lean#L52)
++* [`Space.binary₃`](../ThreeBody/SpatialBinaryStart.lean#L58)
+ * [`Space.Run.launch`](../ThreeBody/SpatialLaunch.lean#L27)
+ * [`Space.Match.path_eq`](../ThreeBody/SpatialLaunch.lean#L40)
+ * [`Space.Follows.launch`](../ThreeBody/SpatialLaunch.lean#L44)
+ 
+ ## The two-thirds law and the loss of finite velocities
+ 
+-* [`Space.Flight.impact₁`](../ThreeBody/SpatialContactLaw.lean#L16)
+-* [`Space.Flight.cusp₁`](../ThreeBody/SpatialContactLaw.lean#L29)
+-* [`Space.Flight.impact₂`](../ThreeBody/SpatialContactLaw.lean#L39)
+-* [`Space.Flight.cusp₂`](../ThreeBody/SpatialContactLaw.lean#L52)
+-* [`Space.Flight.impact₃`](../ThreeBody/SpatialContactLaw.lean#L63)
+-* [`Space.Flight.cusp₃`](../ThreeBody/SpatialContactLaw.lean#L76)
++* [`Space.Flight.impact₁`](../ThreeBody/SpatialContactLaw.lean#L96)
++* [`Space.Flight.cusp₁`](../ThreeBody/SpatialContactLaw.lean#L109)
++* [`Space.Flight.impact₂`](../ThreeBody/SpatialContactLaw.lean#L119)
++* [`Space.Flight.cusp₂`](../ThreeBody/SpatialContactLaw.lean#L124)
++* [`Space.Flight.impact₃`](../ThreeBody/SpatialContactLaw.lean#L129)
++* [`Space.Flight.cusp₃`](../ThreeBody/SpatialContactLaw.lean#L134)
+ * [`Space.singular_slope`](../ThreeBody/SpatialCusp.lean#L18)
+ * [`Space.cusp`](../ThreeBody/SpatialCusp.lean#L32)
+ * [`Space.pair_diff`](../ThreeBody/SpatialCusp.lean#L57)
+@@ -148,19 +149,22 @@
+ * [`Space.Run.spectator₁`](../ThreeBody/SpatialBinary.lean#L25)
+ * [`Space.Run.direction₂`](../ThreeBody/SpatialBinary.lean#L40)
+ * [`Space.Run.spectator₂`](../ThreeBody/SpatialBinary.lean#L47)
+-* [`Space.Run.direction₃`](../ThreeBody/SpatialBinary.lean#L62)
+-* [`Space.Run.spectator₃`](../ThreeBody/SpatialBinary.lean#L69)
++* [`Space.Run.direction₃`](../ThreeBody/SpatialBinary.lean#L55)
++* [`Space.Run.spectator₃`](../ThreeBody/SpatialBinary.lean#L62)
+ * [`Space.removable`](../ThreeBody/SpatialSpectator.lean#L16)
+ * [`Space.gap_norms`](../ThreeBody/SpatialSpectator.lean#L29)
+ * [`Space.Run.orbit_cont`](../ThreeBody/SpatialSpectator.lean#L43)
+ * [`Space.Run.spectator`](../ThreeBody/SpatialSpectator.lean#L46)
+-* [`Space.Run.inverse_punctured`](../ThreeBody/SpatialImpact.lean#L18)
+-* [`Space.Run.read_limit`](../ThreeBody/SpatialImpact.lean#L28)
+-* [`Space.Run.point`](../ThreeBody/SpatialImpact.lean#L36)
+-* [`Space.Run.factor`](../ThreeBody/SpatialImpact.lean#L39)
+-* [`Space.Run.collision₁`](../ThreeBody/SpatialImpact.lean#L42)
+-* [`Space.Run.collision₂`](../ThreeBody/SpatialImpact.lean#L68)
+-* [`Space.Run.collision₃`](../ThreeBody/SpatialImpact.lean#L94)
++* [`Space.clock_reindex`](../ThreeBody/SpatialImpact.lean#L15)
++* [`Space.Run.inverse_punctured`](../ThreeBody/SpatialImpact.lean#L39)
++* [`Space.Run.orbit_reindex`](../ThreeBody/SpatialImpact.lean#L20)
++* [`Space.Run.read_limit`](../ThreeBody/SpatialImpact.lean#L49)
++* [`Space.speed_reindex`](../ThreeBody/SpatialImpact.lean#L30)
++* [`Space.Run.point`](../ThreeBody/SpatialImpact.lean#L57)
++* [`Space.Run.factor`](../ThreeBody/SpatialImpact.lean#L60)
++* [`Space.Run.collision₁`](../ThreeBody/SpatialImpact.lean#L63)
++* [`Space.Run.collision₂`](../ThreeBody/SpatialImpact.lean#L89)
++* [`Space.Run.collision₃`](../ThreeBody/SpatialImpact.lean#L96)
+ * [`Space.gap_coefficient`](../ThreeBody/SpatialCubic.lean#L15)
+ * [`Space.clock_coefficient`](../ThreeBody/SpatialCubic.lean#L22)
+ * [`Space.cubic_law`](../ThreeBody/SpatialCubic.lean#L43)
+@@ -369,7 +373,7 @@
+ 
+ * [`Space.lift_contact₁`](../ThreeBody/SpaceContactLift.lean#L13)
+ * [`Space.lift_contact₂`](../ThreeBody/SpaceContactLift.lean#L40)
+-* [`Space.lift_contact₃`](../ThreeBody/SpaceContactLift.lean#L67)
++* [`Space.lift_contact₃`](../ThreeBody/SpaceContactLift.lean#L49)
+ * [`Space.ray_root`](../ThreeBody/SpaceContactData.lean#L14)
+ * [`Space.opposite_roots`](../ThreeBody/SpaceContactData.lean#L22)
+ * [`Space.outside_pair`](../ThreeBody/SpaceContactData.lean#L31)
+@@ -379,42 +383,53 @@
+ * [`Space.Valid.pair₁`](../ThreeBody/SpaceContactUnique.lean#L16)
+ * [`Space.Valid.contact₁_turns`](../ThreeBody/SpaceContactUnique.lean#L22)
+ * [`Space.Valid.pair₂`](../ThreeBody/SpaceContactUnique.lean#L41)
+-* [`Space.Valid.contact₂_turns`](../ThreeBody/SpaceContactUnique.lean#L47)
+-* [`Space.Valid.pair₃`](../ThreeBody/SpaceContactUnique.lean#L66)
+-* [`Space.Valid.contact₃_turns`](../ThreeBody/SpaceContactUnique.lean#L72)
++* [`Space.Valid.contact₂_turns`](../ThreeBody/SpaceContactUnique.lean#L45)
++* [`Space.Valid.pair₃`](../ThreeBody/SpaceContactUnique.lean#L53)
++* [`Space.Valid.contact₃_turns`](../ThreeBody/SpaceContactUnique.lean#L57)
+ * [`Space.zero_turn`](../ThreeBody/SpaceContactFiber.lean#L16)
+ * [`Space.pair_unique`](../ThreeBody/SpaceContactFiber.lean#L22)
+ * [`Space.Valid.far_turn₁`](../ThreeBody/SpaceContactFiber.lean#L34)
+ * [`Space.Valid.short_turn₁`](../ThreeBody/SpaceContactFiber.lean#L43)
+ * [`Space.Valid.far_turn₂`](../ThreeBody/SpaceContactFiber.lean#L49)
+-* [`Space.Valid.short_turn₂`](../ThreeBody/SpaceContactFiber.lean#L58)
+-* [`Space.Valid.far_turn₃`](../ThreeBody/SpaceContactFiber.lean#L64)
+-* [`Space.Valid.short_turn₃`](../ThreeBody/SpaceContactFiber.lean#L73)
+-* [`Space.Run.ray₁_limit`](../ThreeBody/SpaceRayLimit.lean#L15)
+-* [`Space.Run.ray₂_limit`](../ThreeBody/SpaceRayLimit.lean#L32)
+-* [`Space.Run.ray₃_limit`](../ThreeBody/SpaceRayLimit.lean#L49)
+-* [`Space.zero_fiber`](../ThreeBody/SpaceRayNorm.lean#L14)
+-* [`Space.zero_B`](../ThreeBody/SpaceRayNorm.lean#L18)
+-* [`Space.zero_P`](../ThreeBody/SpaceRayNorm.lean#L22)
+-* [`Space.impact_coefficient`](../ThreeBody/SpaceRayNorm.lean#L24)
+-* [`Space.α₁_pos`](../ThreeBody/SpaceRayNorm.lean#L29)
+-* [`Space.c₁_pos`](../ThreeBody/SpaceRayNorm.lean#L30)
+-* [`Space.K_at₁`](../ThreeBody/SpaceRayNorm.lean#L32)
+-* [`Space.Valid.impact₁`](../ThreeBody/SpaceRayNorm.lean#L37)
+-* [`Space.Valid.moving₁`](../ThreeBody/SpaceRayNorm.lean#L45)
+-* [`Space.Valid.ray₁`](../ThreeBody/SpaceRayNorm.lean#L50)
+-* [`Space.α₂_pos`](../ThreeBody/SpaceRayNorm.lean#L53)
+-* [`Space.c₂_pos`](../ThreeBody/SpaceRayNorm.lean#L54)
+-* [`Space.K_at₂`](../ThreeBody/SpaceRayNorm.lean#L56)
+-* [`Space.Valid.impact₂`](../ThreeBody/SpaceRayNorm.lean#L61)
+-* [`Space.Valid.moving₂`](../ThreeBody/SpaceRayNorm.lean#L69)
+-* [`Space.Valid.ray₂`](../ThreeBody/SpaceRayNorm.lean#L74)
+-* [`Space.α₃_pos`](../ThreeBody/SpaceRayNorm.lean#L77)
+-* [`Space.c₃_pos`](../ThreeBody/SpaceRayNorm.lean#L78)
+-* [`Space.K_at₃`](../ThreeBody/SpaceRayNorm.lean#L80)
+-* [`Space.Valid.impact₃`](../ThreeBody/SpaceRayNorm.lean#L85)
+-* [`Space.Valid.moving₃`](../ThreeBody/SpaceRayNorm.lean#L93)
+-* [`Space.Valid.ray₃`](../ThreeBody/SpaceRayNorm.lean#L98)
++* [`Space.Valid.short_turn₂`](../ThreeBody/SpaceContactFiber.lean#L54)
++* [`Space.Valid.far_turn₃`](../ThreeBody/SpaceContactFiber.lean#L59)
++* [`Space.Valid.short_turn₃`](../ThreeBody/SpaceContactFiber.lean#L64)
++* [`Space.field_reindex`](../ThreeBody/SpaceRayLimit.lean#L16)
++* [`Space.Run.ray₁_limit`](../ThreeBody/SpaceRayLimit.lean#L46)
++* [`Space.β_reindex`](../ThreeBody/SpaceRayLimit.lean#L26)
++* [`Space.Run.ray₂_limit`](../ThreeBody/SpaceRayLimit.lean#L63)
++* [`Space.Run.cyclic`](../ThreeBody/SpaceRayLimit.lean#L36)
++* [`Space.Run.ray₃_limit`](../ThreeBody/SpaceRayLimit.lean#L70)
++* [`Space.R_reindex`](../ThreeBody/SpaceRayNorm.lean#L17)
++* [`Space.zero_fiber`](../ThreeBody/SpaceRayNorm.lean#L64)
++* [`Space.vol_reindex`](../ThreeBody/SpaceRayNorm.lean#L21)
++* [`Space.zero_B`](../ThreeBody/SpaceRayNorm.lean#L68)
++* [`Space.K_reindex`](../ThreeBody/SpaceRayNorm.lean#L25)
++* [`Space.zero_P`](../ThreeBody/SpaceRayNorm.lean#L72)
++* [`Space.Valid.cyclic`](../ThreeBody/SpaceRayNorm.lean#L30)
++* [`Space.impact_coefficient`](../ThreeBody/SpaceRayNorm.lean#L74)
++* [`Space.centered_reindex`](../ThreeBody/SpaceRayNorm.lean#L39)
++* [`Space.α₁_pos`](../ThreeBody/SpaceRayNorm.lean#L79)
++* [`Space.Valid.position_reindex`](../ThreeBody/SpaceRayNorm.lean#L48)
++* [`Space.c₁_pos`](../ThreeBody/SpaceRayNorm.lean#L80)
++* [`Space.Valid.same_reindex`](../ThreeBody/SpaceRayNorm.lean#L56)
++* [`Space.K_at₁`](../ThreeBody/SpaceRayNorm.lean#L82)
++* [`Space.Valid.located`](../ThreeBody/SpaceRayNorm.lean#L60)
++* [`Space.Valid.impact₁`](../ThreeBody/SpaceRayNorm.lean#L87)
++* [`Space.Valid.moving₁`](../ThreeBody/SpaceRayNorm.lean#L95)
++* [`Space.Valid.ray₁`](../ThreeBody/SpaceRayNorm.lean#L100)
++* [`Space.α₂_pos`](../ThreeBody/SpaceRayNorm.lean#L103)
++* [`Space.c₂_pos`](../ThreeBody/SpaceRayNorm.lean#L104)
++* [`Space.K_at₂`](../ThreeBody/SpaceRayNorm.lean#L106)
++* [`Space.Valid.impact₂`](../ThreeBody/SpaceRayNorm.lean#L110)
++* [`Space.Valid.moving₂`](../ThreeBody/SpaceRayNorm.lean#L114)
++* [`Space.Valid.ray₂`](../ThreeBody/SpaceRayNorm.lean#L118)
++* [`Space.α₃_pos`](../ThreeBody/SpaceRayNorm.lean#L121)
++* [`Space.c₃_pos`](../ThreeBody/SpaceRayNorm.lean#L122)
++* [`Space.K_at₃`](../ThreeBody/SpaceRayNorm.lean#L124)
++* [`Space.Valid.impact₃`](../ThreeBody/SpaceRayNorm.lean#L128)
++* [`Space.Valid.moving₃`](../ThreeBody/SpaceRayNorm.lean#L132)
++* [`Space.Valid.ray₃`](../ThreeBody/SpaceRayNorm.lean#L136)
+ * [`Space.Q_smul`](../ThreeBody/SpaceRay.lean#L17)
+ * [`Space.Q_continuous`](../ThreeBody/SpaceRay.lean#L20)
+ * [`Space.ray_eq`](../ThreeBody/SpaceRay.lean#L24)
+--- a/docs/AuditWork.md
++++ b/docs/AuditWork.md
+@@ -8,22 +8,22 @@
+ 
+ ## The largest distance at negative energy
+ 
+-* [`Space.Tidal.Ejection.Cycle.cont`](../ThreeBody/SpaceFlyoutCycle.lean#L29)
+-* [`Space.Tidal.Ejection.Cycle.total`](../ThreeBody/SpaceFlyoutCycle.lean#L32)
+-* [`Space.Tidal.Ejection.Cycle.size`](../ThreeBody/SpaceFlyoutCycle.lean#L36)
+-* [`Space.Tidal.Ejection.Cycle.level`](../ThreeBody/SpaceFlyoutCycle.lean#L40)
+-* [`Space.Tidal.Ejection.Cycle.rate`](../ThreeBody/SpaceFlyoutCycle.lean#L43)
+-* [`Space.Tidal.Ejection.Cycle.center`](../ThreeBody/SpaceFlyoutCycle.lean#L47)
+-* [`Space.Tidal.Ejection.Cycle.spread`](../ThreeBody/SpaceFlyoutCycle.lean#L53)
+-* [`Space.Tidal.Ejection.Cycle.energy`](../ThreeBody/SpaceFlyoutCycle.lean#L60)
+-* [`Space.Tidal.Ejection.Cycle.reverse_pair`](../ThreeBody/SpaceFlyoutCycle.lean#L68)
+-* [`Space.Tidal.Ejection.Cycle.accel`](../ThreeBody/SpaceFlyoutCycle.lean#L71)
+-* [`Space.Tidal.Ejection.Cycle.ordinary`](../ThreeBody/SpaceFlyoutCycle.lean#L79)
+-* [`Space.Tidal.Ejection.Cycle.deriv_labels`](../ThreeBody/SpaceFlyoutCycle.lean#L83)
+-* [`Space.Tidal.Ejection.Cycle.regular`](../ThreeBody/SpaceFlyoutCycle.lean#L87)
+-* [`Space.Tidal.Ejection.Cycle.flight`](../ThreeBody/SpaceFlyoutCycle.lean#L101)
+-* [`Space.Tidal.Ejection.Cycle.journey_next`](../ThreeBody/SpaceFlyoutCycle.lean#L110)
+-* [`Space.Tidal.Ejection.Cycle.short`](../ThreeBody/SpaceFlyoutCycle.lean#L116)
++* [`Space.Tidal.Ejection.Cycle.cont`](../ThreeBody/SpatialContactLaw.lean#L24)
++* [`Space.Tidal.Ejection.Cycle.total`](../ThreeBody/SpatialContactLaw.lean#L27)
++* [`Space.Tidal.Ejection.Cycle.size`](../ThreeBody/SpaceFlyoutCycle.lean#L22)
++* [`Space.Tidal.Ejection.Cycle.level`](../ThreeBody/SpaceFlyoutCycle.lean#L26)
++* [`Space.Tidal.Ejection.Cycle.rate`](../ThreeBody/SpaceFlyoutCycle.lean#L29)
++* [`Space.Tidal.Ejection.Cycle.center`](../ThreeBody/SpatialContactLaw.lean#L31)
++* [`Space.Tidal.Ejection.Cycle.spread`](../ThreeBody/SpatialContactLaw.lean#L37)
++* [`Space.Tidal.Ejection.Cycle.energy`](../ThreeBody/SpatialContactLaw.lean#L44)
++* [`Space.Tidal.Ejection.Cycle.reverse_pair`](../ThreeBody/SpatialContactLaw.lean#L52)
++* [`Space.Tidal.Ejection.Cycle.accel`](../ThreeBody/SpatialContactLaw.lean#L55)
++* [`Space.Tidal.Ejection.Cycle.ordinary`](../ThreeBody/SpatialContactLaw.lean#L59)
++* [`Space.Tidal.Ejection.Cycle.deriv_labels`](../ThreeBody/SpatialContactLaw.lean#L63)
++* [`Space.Tidal.Ejection.Cycle.regular`](../ThreeBody/SpatialContactLaw.lean#L67)
++* [`Space.Tidal.Ejection.Cycle.flight`](../ThreeBody/SpatialContactLaw.lean#L81)
++* [`Space.Tidal.Ejection.Cycle.journey_next`](../ThreeBody/SpaceFlyoutCycle.lean#L33)
++* [`Space.Tidal.Ejection.Cycle.short`](../ThreeBody/SpaceFlyoutCycle.lean#L39)
+ * [`Space.Tidal.Ejection.diameter_next`](../ThreeBody/SpaceFlyoutDiameter.lean#L23)
+ * [`Space.Tidal.Ejection.separation_le`](../ThreeBody/SpaceFlyoutDiameter.lean#L28)
+ * [`Space.Tidal.Ejection.radius_le`](../ThreeBody/SpaceFlyoutDiameter.lean#L31)
+--- a/docs/Passage.md
++++ b/docs/Passage.md
+@@ -4,7 +4,7 @@
+ 
+ Two bodies begin so close together that their separation is smaller than $`10^{-20}`$ in the units of these examples. At time zero they meet. By $`10^{-4}`$ units of time on the other side, the distance between them has grown to a few thousandths. Can one calculation follow all three bodies across that whole change of scale?
+ 
+-**All six tests passed.** We tested each choice of pair in both directions of time. At the instant of contact, the two position estimates agree with the same point to within $`10^{-26}`$. The last four queries put all three bodies apart. These are tests of position. The ordinary velocity of a body in the colliding pair [has no finite value at contact](../ThreeBody/SpatialContactLaw.lean#L29).
++**All six tests passed.** We tested each choice of pair in both directions of time. At the instant of contact, the two position estimates agree with the same point to within $`10^{-26}`$. The last four queries put all three bodies apart. These are tests of position. The ordinary velocity of a body in the colliding pair [has no finite value at contact](../ThreeBody/SpatialContactLaw.lean#L109).
+ 
+ ## What the solver knows
+ 
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -565,8 +565,8 @@
+ | Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L37) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
+ | Why does a finite endpoint mean total collapse? | [Close pairs](../ThreeBody/SpatialOutside.lean#L25) · [Growth bound](../ThreeBody/SpatialTrap.lean#L18) · [Limit](../ThreeBody/SpatialCollapse.lean#L76) · [Physical endpoints](../ThreeBody/SpatialEnds.lean#L48) |
+ | Does every physical path have a lift? | [Physical to centered](../ThreeBody/SpatialRelative.lean#L65) · [One ordinary stretch](../ThreeBody/SpatialOrdinary.lean#L60) · [Joining the two sides](../ThreeBody/SpatialJoin.lean#L33) · [Whole interval](../ThreeBody/SpatialTrace.lean#L61) |
+-| Can the motion start at contact? | [Pair 12](../ThreeBody/SpatialBinaryStart.lean#L27) · [Pair 23](../ThreeBody/SpatialBinaryStart.lean#L43) · [Pair 31](../ThreeBody/SpatialBinaryStart.lean#L59) |
+-| What happens to the velocities? | [Gap limit](../ThreeBody/SpatialContactLaw.lean#L16) · [No finite derivative](../ThreeBody/SpatialContactLaw.lean#L29) · [Third body](../ThreeBody/SpatialBinary.lean#L25) |
++| Can the motion start at contact? | [Pair 12](../ThreeBody/SpatialBinaryStart.lean#L46) · [Pair 23](../ThreeBody/SpatialBinaryStart.lean#L52) · [Pair 31](../ThreeBody/SpatialBinaryStart.lean#L58) |
++| What happens to the velocities? | [Gap limit](../ThreeBody/SpatialContactLaw.lean#L96) · [No finite derivative](../ThreeBody/SpatialContactLaw.lean#L109) · [Third body](../ThreeBody/SpatialBinary.lean#L25) |
+ | Where is the final statement in physical time? | [Maximal flight](../ThreeBody/Spatial.lean#L18) · [Existence](../ThreeBody/Spatial.lean#L35) · [Uniqueness](../ThreeBody/Spatial.lean#L40) · [Zero angular momentum at a finite end](../ThreeBody/Spatial.lean#L46) |
+ 
+ ## 30. One series for the whole flight
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 22008 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/ResearchMap.md
++++ b/docs/ResearchMap.md
+@@ -160,7 +160,7 @@
+ 
+ ## 3. Can we predict through a collision?
+ 
+-**Lean proof.** At a collision of two labeled bodies, the rule here preserves internal energy and the limiting direction from one body to the other. The center of mass and the remaining body must have derivatives through the encounter. [Every admissible flight](Spatial.md) with the same initial data agrees, including at contact. The proof covers either direction of time and any sequence of colliding pairs. You can also [start at contact](../ThreeBody/SpatialBinaryStart.lean#L27) with the appropriate data.
++**Lean proof.** At a collision of two labeled bodies, the rule here preserves internal energy and the limiting direction from one body to the other. The center of mass and the remaining body must have derivatives through the encounter. [Every admissible flight](Spatial.md) with the same initial data agrees, including at contact. The proof covers either direction of time and any sequence of colliding pairs. You can also [start at contact](../ThreeBody/SpatialBinaryStart.lean#L46) with the appropriate data.
+ 
+ **Lean proof and separate tests.** The [series](Series.md) calculates positions at a chosen time by trapping it between two clock readings. In each of [three exact examples](../ThreeBody/SpatialCaseProof.lean#L42) the series centered before contact recovers the state at contact. The [numerical tests](../checks/README.md#finding-positions-from-one-series) also check positions on either side of contact.
+ 
+--- a/docs/Spatial.md
++++ b/docs/Spatial.md
+@@ -36,7 +36,7 @@
+ 
+ This is the usual same-direction continuation for point masses. It says nothing about how real stars merge, bounce or lose matter. In Lean the normalized zero vector is zero. Requiring a **unit** limit on the entire punctured neighborhood therefore also excludes an accumulation of contacts at an interior time. [Only finitely many contacts](../ThreeBody/SpatialEnds.lean#L27) occur on each closed time interval contained in the flight. There is no bound here on their number over the whole flight.
+ 
+-One can also **start at a two-body collision**. Supply the three positions, the velocity of the center of mass, the third body’s velocity, the internal energy and the limiting unit arrow. [All three choices of pair](../ThreeBody/SpatialBinaryStart.lean#L27) give a unique longest motion. The two singular velocities never appear as input.
++One can also **start at a two-body collision**. Supply the three positions, the velocity of the center of mass, the third body’s velocity, the internal energy and the limiting unit arrow. [All three choices of pair](../ThreeBody/SpatialBinaryStart.lean#L46) give a unique longest motion. The two singular velocities never appear as input.
+ 
+ ## How the proof works
+ 
+--- a/docs/Verification.md
++++ b/docs/Verification.md
+@@ -112,7 +112,7 @@
+ 
+ Read the proof in both directions. [`Run.flight`](../ThreeBody/SpatialInertial.lean#L72) turns the constructed solution into a physical flight. [`Flight.follows`](../ThreeBody/SpatialExtension.lean#L25) represents every flight obeying those conditions. Together they give [existence and uniqueness on the longest interval](../ThreeBody/Spatial.lean#L35). The [proof guide](Spatial.md) explains the clock estimate and the role of each condition at a collision.
+ 
+-The [three possible starts at contact](../ThreeBody/SpatialBinaryStart.lean#L27) and [gap limits](../ThreeBody/SpatialContactLaw.lean#L16) have their own statements. The [numerical solver](../checks/README.md#predicting-positions) is a separate implementation. These proofs give no running-time guarantee for it.
++The [three possible starts at contact](../ThreeBody/SpatialBinaryStart.lean#L46) and [gap limits](../ThreeBody/SpatialContactLaw.lean#L96) have their own statements. The [numerical solver](../checks/README.md#predicting-positions) is a separate implementation. These proofs give no running-time guarantee for it.
+ 
+ ## Checking the series and its position error
+ 

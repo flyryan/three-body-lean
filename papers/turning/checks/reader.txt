@@ -1,0 +1,48 @@
+uneven
+1226 modules, 19684 exported constants, 7175 named theorems, #[propext, Quot.sound, Classical.choice]
+replaying UnevenAudit with --fresh
+Clean compilation, axiom scan and kernel replay passed.
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 38:09.91
+	Maximum resident set size (kbytes): 12847316
+	Exit status: 0
+masses
+1259 modules, 20053 exported constants, 7350 named theorems, #[propext, Quot.sound, Classical.choice]
+replaying PairedAudit with --fresh
+Mass restriction compilation, axiom scan and kernel replay passed.
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:27.30
+	Maximum resident set size (kbytes): 12926000
+	Exit status: 0
+spacing
+1285 modules, 20243 exported constants, 7475 named theorems, #[propext, Quot.sound, Classical.choice]
+replaying BalanceAudit with --fresh
+Spacing compilation, axiom scan and kernel replay passed.
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:22.60
+	Maximum resident set size (kbytes): 12933844
+	Exit status: 0
+profiles
+1476 modules, 23564 exported constants, 8832 named theorems, #[propext, Quot.sound, Classical.choice]
+Compilation and declaration scan passed.
+replaying ZeroAudit with --fresh
+Fresh kernel replay passed.
+Input hashes verified.
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:23.38
+	Maximum resident set size (kbytes): 18057164
+	Exit status: 0
+finite
+1646 modules, 26498 exported constants, 10041 named theorems, #[propext, Quot.sound, Classical.choice]
+Compilation and declaration scan passed.
+replaying FibreAudit with --fresh
+Fresh kernel replay passed.
+Input hashes verified.
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:37.50
+	Maximum resident set size (kbytes): 18110896
+	Exit status: 0
+sites
+1811 modules, 29532 exported constants, 11298 named theorems, #[propext, Classical.choice, Quot.sound]
+Compilation and declaration scan passed.
+replaying ClusterAudit with --fresh
+Fresh kernel replay passed.
+Input hashes verified.
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:22.65
+	Maximum resident set size (kbytes): 17932868
+	Exit status: 0

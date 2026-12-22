@@ -1,101 +1,55 @@
-# Can a missing measurement be recovered?
+<a name="can-a-missing-measurement-be-recovered"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../LIMITS.md) · [How to check](../../CHECKING.md)
+# Recovery from encounter data
 
-Vary just the starting speed multiplier, then compare two predictions. Bounding the change of their errors gives stronger information than examining the size of either error alone. If twelve inputs vary, the separate 91-selection result concerns a quadratic approximation. Its physical interpretation still needs derivative bounds.
+[Index](../INDEX.md) · [Results](../LIMITS.md) · [Verification](../../CHECKING.md)
 
-## [What can we recover from measurements?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Measurements.md)
+The measurements are seven times and seven distances. Recovering a common multiplier of the initial velocities depends on differences of approximation errors between launches. Recovery of twelve independent inputs from twelve measurements currently applies to a quadratic model.
 
-A falling triangle's changing spread carries information about its velocities. Ask which starting data are known before interpreting a slope as evidence of direct collapse.
+<a name="what-can-we-recover-from-measurements"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/TraceLaunch.lean#L51)
+## [Observables and initial conditions](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Measurements.md)
 
-<details>
-<summary>Run the Lean check</summary>
+What a measurement of the inertia rate says about direct collapse depends on the initial positions, energy and masses supplied with it.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `by_slope` and replay its imports.
+[`by_slope`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/TraceLaunch.lean#L51) · [`ThreeBody.TraceLaunch`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.TraceLaunch`
-2. `lake env leanchecker --fresh ThreeBody.TraceLaunch`
+<a name="how-accurate-are-the-predictions-if-the-starting-speeds-change"></a>
 
-</details>
+## [Polynomial enclosures](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Predictions.md)
 
-## [How accurate are the predictions if the starting speeds change?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Predictions.md)
+For each of the fourteen measurements, the deviation from a proposed polynomial is bounded over a range of velocity multipliers, conditional on successful numerical verification.
 
-Seven times and seven distances give fourteen predictions. Compare each with a proposed polynomial and enclose the error. The implication depends on a successful numerical check.
+[`table_test`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTransportPredictions.lean#L31) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#tracking-signed-errors) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPredictions.md) · [`ThreeBody.SpatialTransportPredictions`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTransportPredictions.lean#L31) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#tracking-signed-errors) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPredictions.md)
+<a name="finding-the-launch-speed-from-close-passes"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Two readings at finite precision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Recovery.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `table_test` and replay its imports.
+At fixed calibration, elimination of a shared quadratic term gives a bound on the uncertainty in the multiplier from two labelled readings, including rounding.
 
-1. `lake build ThreeBody.SpatialTransportPredictions`
-2. `lake env leanchecker --fresh ThreeBody.SpatialTransportPredictions`
+[`all_pairs`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceNewtonDecodePair.lean#L70) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-full-speed-range) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRecovery.md) · [`ThreeBody.SpaceNewtonDecodePair`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="distinguishing-two-nearly-identical-launches"></a>
 
-## [Finding the launch speed from close passes](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Recovery.md)
+## [Two nearby multipliers](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Refine.md)
 
-Two labelled measurements can constrain one common speed multiplier despite rounding. Eliminating a term shared by the two quadratic predictions bounds the uncertainty. Changing the calibration changes the problem.
+The test multipliers differ by 2⁻⁹⁰. The interval search allows six replaced measurements. Its conclusion requires the stated data and error bounds.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceNewtonDecodePair.lean#L70) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-full-speed-range) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRecovery.md)
+[`next_ok`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceNewtonSecRefineStep.lean#L78) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#improving-the-launch-estimate) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRefine.md) · [`ThreeBody.SpaceNewtonSecRefineStep`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="two-exact-readings-identify-the-launch"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `all_pairs` and replay its imports.
+## [The minimum number of exact readings](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Secants.md)
 
-1. `lake build ThreeBody.SpaceNewtonDecodePair`
-2. `lake env leanchecker --fresh ThreeBody.SpaceNewtonDecodePair`
+At fixed calibration any two distinct labelled readings identify the multiplier. No one slot suffices uniformly. The comparison of error differences uses a separate numerical check.
 
-</details>
+[`Measurements.identify`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialRibbonExact.lean#L58) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-changes-in-the-errors) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSecants.md) · [`ThreeBody.SpatialRibbonExact`](../../CHECKING.md#checking-one-main-theorem)
 
-## [Distinguishing two nearly identical launches](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Refine.md)
+<a name="what-twelve-readings-can-recover"></a>
 
-Two test launches differ by only 2⁻⁹⁰ in their multipliers. The program refines candidate intervals even with six readings replaced. Its guarantee still requires the supplied data and error assumptions.
+## [All 91 selections of twelve readings](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ReadingTable.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceNewtonSecRefineStep.lean#L78) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#improving-the-launch-estimate) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRefine.md)
+For the stored quadratic model on the specified box, Lean checks recovery for each choice of twelve out of fourteen readings. Transfer to the physical map requires derivative bounds.
 
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `next_ok` and replay its imports.
-
-1. `lake build ThreeBody.SpaceNewtonSecRefineStep`
-2. `lake env leanchecker --fresh ThreeBody.SpaceNewtonSecRefineStep`
-
-</details>
-
-## [Two exact readings identify the launch](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Secants.md)
-
-At fixed calibration any two labelled measurements identify the multiplier. No single slot always does. This argument bounds the change in prediction error between launches and uses a separate numerical check.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialRibbonExact.lean#L58) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-changes-in-the-errors) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSecants.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `Measurements.identify` and replay its imports.
-
-1. `lake build ThreeBody.SpatialRibbonExact`
-2. `lake env leanchecker --fresh ThreeBody.SpatialRibbonExact`
-
-</details>
-
-## [What twelve readings can recover](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ReadingTable.md)
-
-Erase any two of fourteen readings. Lean checks all 91 choices for the stored quadratic model in a specified box. The same conclusion about actual orbits needs derivative bounds.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ReadingForward.lean#L47) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditReadingTable.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `inverse_from_source` and replay its imports.
-
-1. `lake build ThreeBody.ReadingForward`
-2. `lake env leanchecker --fresh ThreeBody.ReadingForward`
-
-</details>
+[`inverse_from_source`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ReadingForward.lean#L47) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditReadingTable.md) · [`ThreeBody.ReadingForward`](../../CHECKING.md#checking-one-main-theorem)

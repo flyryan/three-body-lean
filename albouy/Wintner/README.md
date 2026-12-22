@@ -2,6 +2,8 @@
 
 [Read the 21-page paper](../../papers/reading/Wintner.pdf) · [Paper source](Wintner.tex) · [Main theorem](Bank/Answer.lean#L79) · [Check the proof](#check-the-proof)
 
+For four distinct collinear limiting velocities, see [When can the plane turn in a four-body escape?](../../papers/turning/Turning.pdf) and its [proof package](../../papers/turning/README.md). It gives a spacing test and counts classes of whole motions at fixed masses.
+
 **Yes, for the escaping motions described below.** Imagine four or more bodies that lie in one plane whenever you look late enough. Suppose the plane changes its orientation. If the bodies separate with distinct, noncentral limiting velocities, two of them must have equal masses. One fixed symmetry acts on both positions and velocities throughout the motion.
 
 Conversely, [every list with a repeated mass](Bank/Answer.lean#L98) admits examples in this class. This answers part of [Wintner’s question, Problem 2 in Albouy, Cabral and Santos](https://arxiv.org/pdf/1305.3191#page=3). The general question remains open here.

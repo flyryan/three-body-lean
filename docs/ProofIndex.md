@@ -1,5 +1,7 @@
 # Which claims does Lean check?
 
+**Separate proof packages** · [Turning planes](../papers/turning/README.md#find-the-proofs) · [Escape identities and velocity choices](../papers/escape/Statements.md) · [Prescribed rates](../papers/prescribed/README.md#where-the-proof-lives). Their declarations are outside the main library counts. [Experimental work and gaps](../experiments/README.md) are indexed separately.
+
 [Project](../README.md) · [Run the checks](Verification.md) · [Complete audit by topic](#complete-axiom-audit) · [Axiom audit](../Audit.lean) · [Other findings](../README.md#all-findings)
 
 A **definition** spells out which motions or paths count. A **theorem** proves a claim about them. The first links in each section lead to the definitions, followed by the results. Check the section around each declaration for shared variables and assumptions.
@@ -8,7 +10,7 @@ The audit links give the source file and line number. If GitHub offers **View ra
 
 The index includes every declaration in the [axiom audit](../Audit.lean). Many are intermediate steps in a single proof. The [script](../verify.sh) checks that the list covers every public lemma and theorem in the proof modules. It also replays those modules in Lean’s kernel. None of those checks establishes priority or equivalence to an informal statement in a paper.
 
-The turning-plane proofs have separate builds. For [distinct limiting velocities](../albouy/Wintner/Bank/Answer.lean#L79), see the [general assumptions](../albouy/Wintner/README.md#when-it-applies). For [a repeated limiting velocity in a triangle](../albouy/Wintner/paired/Tern/Answer.lean#L34), see the [proof guide](../albouy/Wintner/paired/Derivation.md) and the [axis statement](../albouy/Wintner/paired/ProbeEndpoint.lean#L41). The [exact mass test for existence](../albouy/Wintner/paired/arrival/ParabolicEscape/Answer.lean#L20) uses a [construction on a future interval](../albouy/Wintner/paired/arrival/README.md).
+The turning-plane proofs have separate builds. For [distinct limiting velocities](../albouy/Wintner/Bank/Answer.lean#L79), see the [general assumptions](../albouy/Wintner/README.md#when-it-applies). For [a repeated limiting velocity in a triangle](../albouy/Wintner/paired/Tern/Answer.lean#L34), see the [proof guide](../albouy/Wintner/paired/Derivation.md) and the [axis statement](../albouy/Wintner/paired/ProbeEndpoint.lean#L42). The [exact mass test for existence](../albouy/Wintner/paired/arrival/ParabolicEscape/Answer.lean#L20) uses a [construction on a future interval](../albouy/Wintner/paired/arrival/README.md).
 
 With all four limiting velocities prescribed, the [two tests](../albouy/Wintner/paired/triangles/VelocityTriangle/Choice.lean#L30) give exact criteria for either symmetry. See the [diagnosis on an ordinary interval](../albouy/Wintner/paired/triangles/VelocityTriangle/Mode.lean#L30) and [why the plane never stops turning](../albouy/Wintner/paired/triangles/ProbeAlways.lean#L64).
 

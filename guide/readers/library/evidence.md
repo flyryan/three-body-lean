@@ -1,33 +1,47 @@
-# Where do the claims stop?
+<a name="where-do-the-claims-stop"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../LIMITS.md) · [How to check](../../CHECKING.md)
+# Scope and verification
 
-To test an assertion, compare the words of the question with a Lean statement and the inputs it requires. For example, a proof about a verified trajectory file and verification of that file are separate tasks. The verification guide distinguishes them. The archive and timeline preserve prior versions.
+[Index](../INDEX.md) · [Results](../LIMITS.md) · [Verification](../../CHECKING.md)
 
-## [How to check the project](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Verification.md)
+A formal implication from an accepted numerical certificate and a proof that the certificate is accepted are separate assertions. The distinction matters for both the trajectory boxes and the reconstruction bounds.
 
-Look for any computation or estimate outside a theorem. For the right triangles, compare the tiny kernel-certified launch boxes with wider external checks.
+<a name="how-to-check-the-project"></a>
 
-## [Which claims does Lean check?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ProofIndex.md)
+## [Proofs and external inputs](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Verification.md)
 
-A definition tells you which motions count. Then read the hypotheses of the theorem using it. This index groups the mathematical dependencies by question.
+The verification guide separates kernel calculations, executed numerical checks and open assumptions, including the different radii of the verified launch boxes.
 
-## [Four questions in the three-body literature](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Questions.md)
+<a name="which-claims-does-lean-check"></a>
 
-Start with the exact wording in the published problem. The matching Lean theorem may answer a restricted case. In particular, escape both ways leaves a question about bounded motion.
+## [Lean declarations by subject](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ProofIndex.md)
 
-## [How close are we to a general solution?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ResearchMap.md)
+The proof index gives the exact definitions, hypotheses and dependencies for each result.
 
-Asking for a position twelve years ahead and asking about ever reaching a triple collision are different jobs. The map separates the forecast, the test for a complete future and the remaining gaps.
+<a name="four-questions-in-the-three-body-literature"></a>
+
+## [Four questions in the literature](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Questions.md)
+
+The original questions and the hypotheses actually treated differ in places. For example, a motion escaping in both directions of time leaves the bounded near-isosceles question open.
+
+<a name="how-close-are-we-to-a-general-solution"></a>
+
+## [Limits of prediction](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ResearchMap.md)
+
+Computing a position at a specified interior date, recognizing a complete future and deciding total collision are distinct problems.
 
 ## [Literature and scope](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/References.md)
 
-Compare the formulations and conclusions with the cited sources. The early numerical discovery of Burrau’s escape and the formal certification of a trajectory play different roles.
+The references distinguish the numerical discovery of escape in Burrau’s problem from the later trajectory certification.
 
-## [Early calculation packages](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Archives.md)
+<a name="early-calculation-packages"></a>
 
-Check a package against its own checksum and toolchain. A historical proof bundle can differ from the current entry point.
+## [Archived calculations](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Archives.md)
 
-## [Timeline](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Timeline.md)
+Each historical bundle has its own checksum and toolchain. The current proof may have different prerequisites.
 
-Use the historical record to trace where a claim came from. For the current assumptions and verification route, open the question and its proof list instead.
+<a name="timeline"></a>
+
+## [Chronology](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Timeline.md)
+
+The record of earlier versions complements the statements and assumptions in the current proof lists.

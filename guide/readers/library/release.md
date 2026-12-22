@@ -1,213 +1,111 @@
-# What can you tell from the first lineup?
+<a name="what-can-you-tell-from-the-first-lineup"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../FALLS.md) · [How to check](../../CHECKING.md)
+# The first syzygy after release from rest
 
-Pick the longest side of a scalene triangle. With equal masses, the opposite bead will be in the middle. With unequal masses a small change of position can defeat that prediction. Comparing the rates at which triangles shrink also lets us recover a release from its first lineup, given the masses, gravity, energy, labels and scale.
+[Index](../INDEX.md) · [Results](../FALLS.md) · [Verification](../../CHECKING.md)
 
-## [Which body ends up in the middle?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FirstMiddle.md)
+A syzygy is a collinear configuration. Except where a collision is explicitly allowed, the three points of a recorded syzygy are distinct. The label of the middle body, the two gaps and the time to the first syzygy give different inverse problems.
 
-Release a triangle with three different side lengths from rest. The body opposite the longest side always ends up in the middle exactly when the masses agree. Otherwise a small shift of the apex can defeat the rule.
+<a name="which-body-ends-up-in-the-middle"></a>
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstMiddle.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LongestSide.lean#L61)
+## [Which body lies in the middle?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/FirstMiddle.md)
 
-<details>
-<summary>Run the Lean check</summary>
+For a scalene triangle released from rest, the body opposite the longest side always occupies the middle at the first syzygy if and only if the masses are equal. For every other mass triple an open set of scalene releases violates the rule with all bodies distinct.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `keeps_longest_iff` and replay its imports.
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstMiddle.pdf) · [`keeps_longest_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LongestSide.lean#L61) · [`ThreeBody.LongestSide`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.LongestSide`
-2. `lake env leanchecker --fresh ThreeBody.LongestSide`
+<a name="can-the-sides-of-a-falling-triangle-trade-places"></a>
 
-</details>
+## [Preservation of side order](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SideOrdering.md)
 
-## [Can the sides of a falling triangle trade places?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SideOrdering.md)
+For equal masses, strict order of the three side lengths persists until the first syzygy. Every other mass triple admits a reversal before that time.
 
-Compare how fast two sides shrink after release from rest. For equal masses the longer side stays longer until the first lineup. For every other mass list some triangle reverses the order.
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstMiddle.pdf) · [`keeps_order_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/OrderingIff.lean#L79) · [`ThreeBody.OrderingIff`](../../CHECKING.md#checking-one-main-theorem)
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstMiddle.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/OrderingIff.lean#L79)
+<a name="can-you-reconstruct-a-fall-from-one-photograph"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Injectivity of the first-syzygy map](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/BrakeMap.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `keeps_order_iff` and replay its imports.
+Fix the masses, gravity and negative energy. A labelled first syzygy with scale determines at most one release from rest up to isometry. Comparison of contraction rates fixes the elapsed time, including at a binary collision.
 
-1. `lake build ThreeBody.OrderingIff`
-2. `lake env leanchecker --fresh ThreeBody.OrderingIff`
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstSyzygy.pdf) · [`Contact.rigid_inverse`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ReleaseCongruence.lean#L70) · [`ThreeBody.ReleaseCongruence`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="can-we-aim-for-any-first-lineup"></a>
 
-## [Can you reconstruct a fall from one photograph?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/BrakeMap.md)
+## [The image at zero energy for an ejection from total collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Existence.md)
 
-With masses, gravity and negative energy fixed, a labelled first lineup at a known scale determines at most one release from rest, up to placement. Comparing contraction rates pins down the elapsed time even if two bodies meet.
+Three equal masses emerging from total collision at zero internal energy can have any prescribed first syzygy of positive span. A binary endpoint is allowed. The existence proof controls the first syzygy in the limit of a sequence of triangles.
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstSyzygy.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ReleaseCongruence.lean#L70)
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstAlignment.pdf) · [`conjecture50`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/Conjecture50.lean#L79) · [`ThreeBody.Conjecture50`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="how-far-apart-can-the-bodies-be-at-their-first-lineup"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `Contact.rigid_inverse` and replay its imports.
+## [The span cutoff at negative energy](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/OneCutoff.md)
 
-1. `lake build ThreeBody.ReleaseCongruence`
-2. `lake env leanchecker --fresh ThreeBody.ReleaseCongruence`
+Fix the middle label and its fractional position strictly between the endpoints. A unique release from rest, up to isometry, realizes each positive span below a single cutoff. The cutoff itself is excluded.
 
-</details>
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstSyzygy.pdf) · [`Cutoff.unique_launch`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/OneCutoff.lean#L74) · [`ThreeBody.OneCutoff`](../../CHECKING.md#checking-one-main-theorem)
 
-## [Can we aim for any first lineup?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Existence.md)
+<a name="which-lineups-lie-just-beyond-reach"></a>
 
-Mark three labelled places on a ruler, allowing two to coincide. At zero energy three equal masses can emerge together and first line up there. The proof prevents an earlier collision when taking a limit of triangles. It gives no launch velocity.
+## [Boundary of the image](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LineupBoundary.md)
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstAlignment.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/Conjecture50.lean#L79)
+For distinct final positions, the unattained limits of first syzygies form three curves indexed by the middle label. They arise by flattening the initial triangle.
 
-<details>
-<summary>Run the Lean check</summary>
+[`outline_eq`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ClosedLineups.lean#L53) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#starting-almost-on-a-line) · [`ThreeBody.ClosedLineups`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `conjecture50` and replay its imports.
+<a name="which-first-lineups-are-impossible"></a>
 
-1. `lake build ThreeBody.Conjecture50`
-2. `lake env leanchecker --fresh ThreeBody.Conjecture50`
+## [An excluded configuration](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/MissingLineups.md)
 
-</details>
+With unit masses and gravity and energy −5/2, consecutive gaps of 0.9999 satisfy the energy inequality but are too large. No sequence of first syzygies from rest converges to this configuration.
 
-## [How far apart can the bodies be at their first lineup?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/OneCutoff.md)
+[`uniform_closure`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/UniformExclusion.lean#L24) · [`ThreeBody.UniformExclusion`](../../CHECKING.md#checking-one-main-theorem)
 
-Fix a negative energy and place the middle body halfway between the other two. There is one upper limit on the span. Every shorter positive span gives one release, up to placement. The limit itself fails. The rule works for any interior fraction.
+<a name="which-triangle-makes-two-chosen-bodies-collide-first"></a>
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstSyzygy.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/OneCutoff.lean#L74)
+## [The binary endpoint](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/BinaryLineups.md)
 
-<details>
-<summary>Run the Lean check</summary>
+For a specified colliding pair at fixed negative energy, every positive distance to the third body is realized by a unique triangle up to isometry. The interior span cutoff no longer applies.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `Cutoff.unique_launch` and replay its imports.
+[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstSyzygy.pdf) · [`all_binary`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/AllBinary.lean#L62) · [`ThreeBody.AllBinary`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.OneCutoff`
-2. `lake env leanchecker --fresh ThreeBody.OneCutoff`
+<a name="how-close-do-two-bodies-get-at-the-first-lineup"></a>
 
-</details>
+## [Seventh-order contact at the boundary](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ClosePair.md)
 
-## [Which lineups lie just beyond reach?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LineupBoundary.md)
+Near the end of the boundary curve the final close-pair fraction has a leading term of degree seven in its initial fraction. Halving the latter divides the former asymptotically by 128.
 
-Flatten the starting triangle until it is about to become a line. The missing but approachable records lie on three curves, one per middle label.
+[`ninth`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/PairSeries.lean#L46) · [`ThreeBody.PairSeries`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/ClosedLineups.lean#L53) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#starting-almost-on-a-line)
+<a name="two-nearly-identical-triangles-and-a-factor-of-49"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [The limiting factor 49](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Angles.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `outline_eq` and replay its imports.
+Hold the initial close gap fixed. Release the third body at the same Jacobi distance above the pair’s mass centre or above its geometric midpoint. For unequal partners, as that distance tends to infinity, the close gap at first alignment in the mass-centre case divided by its counterpart in the midpoint case tends to 49. The two angular offsets from the collision direction have asymptotic magnitude ratio 7.
 
-1. `lake build ThreeBody.ClosedLineups`
-2. `lake env leanchecker --fresh ThreeBody.ClosedLineups`
+[`forty_nine`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/TiltComparison.lean#L76) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#changing-the-starting-angle) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAngles.md) · [`ThreeBody.TiltComparison`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="how-long-can-three-bodies-go-without-lining-up"></a>
 
-## [Which first lineups are impossible?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/MissingLineups.md)
+## [An upper bound on time to alignment](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LineupTime.md)
 
-With unit masses and gravity at energy −5/2, consecutive gaps of 0.9999 pass an energy check. Yet they are too wide for a first lineup from rest. The proof excludes even a sequence of releases approaching this picture.
+For negative energy and zero angular momentum a bound on the duration of noncollinearity gives a deadline for a syzygy, possibly a collision. It does not determine the middle label.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/UniformExclusion.lean#L24)
+[`span_lt`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/FreeTimer.lean#L62) · [`ThreeBody.FreeTimer`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="can-one-snapshot-tell-you-how-the-bodies-got-there"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `uniform_closure` and replay its imports.
+## [Reconstruction before the first syzygy](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Snapshots.md)
 
-1. `lake build ThreeBody.UniformExclusion`
-2. `lake env leanchecker --fresh ThreeBody.UniformExclusion`
+A labelled triangle at a known scale, together with either the energy or the elapsed time, determines the preceding fall from rest and the current velocities at fixed masses and gravity.
 
-</details>
+[`snapshot`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/InteriorUnique.lean#L67) · [`ThreeBody.InteriorUnique`](../../CHECKING.md#checking-one-main-theorem)
 
-## [Which triangle makes two chosen bodies collide first?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/BinaryLineups.md)
+<a name="when-can-a-photograph-be-taken"></a>
 
-If the first lineup is a two-body collision, the cutoff disappears. At fixed negative energy, every positive distance to the third body gives one starting triangle.
+## [Admissible observation times](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ArrivalTimes.md)
 
-[Paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/FirstSyzygy.pdf) · [Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/AllBinary.lean#L62)
+A prescribed noncollinear configuration occurs at every positive elapsed time for a suitable release. A first syzygy of three distinct bodies requires a time strictly above a threshold. Energy increases with elapsed time in both cases.
 
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `all_binary` and replay its imports.
-
-1. `lake build ThreeBody.AllBinary`
-2. `lake env leanchecker --fresh ThreeBody.AllBinary`
-
-</details>
-
-## [How close do two bodies get at the first lineup?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ClosePair.md)
-
-At the end of the boundary curve, halving the initial close pair's share of the span cuts its final share by a factor tending to 128. The first nonzero term is a seventh power.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/PairSeries.lean#L46)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `ninth` and replay its imports.
-
-1. `lake build ThreeBody.PairSeries`
-2. `lake env leanchecker --fresh ThreeBody.PairSeries`
-
-</details>
-
-## [Two nearly identical triangles and a factor of 49](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Angles.md)
-
-Aim the distant body above a pair’s center of mass, then above its midpoint. With unequal partners the ratio of their final gaps tends to 49 as the starting distance grows. The two offsets from the direction that gives contact are in a seven-to-one ratio in the limit, and the gap depends quadratically on the offset.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/TiltComparison.lean#L76) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#changing-the-starting-angle) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAngles.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `forty_nine` and replay its imports.
-
-1. `lake build ThreeBody.TiltComparison`
-2. `lake env leanchecker --fresh ThreeBody.TiltComparison`
-
-</details>
-
-## [How long can three bodies go without lining up?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/LineupTime.md)
-
-At negative energy and zero total angular momentum, a bound on the duration of a triangle gives a deadline for a lineup, including a possible collision. It does not choose the middle body.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/FreeTimer.lean#L62)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `span_lt` and replay its imports.
-
-1. `lake build ThreeBody.FreeTimer`
-2. `lake env leanchecker --fresh ThreeBody.FreeTimer`
-
-</details>
-
-## [Can one snapshot tell you how the bodies got there?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Snapshots.md)
-
-A photograph of a triangle partway through a fall leaves a choice of histories. Given the masses, gravity, labels and scale, add the total energy or the time since release from rest. Comparing the falls then fixes even the velocities.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/InteriorUnique.lean#L67)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `snapshot` and replay its imports.
-
-1. `lake build ThreeBody.InteriorUnique`
-2. `lake env leanchecker --fresh ThreeBody.InteriorUnique`
-
-</details>
-
-## [When can a photograph be taken?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ArrivalTimes.md)
-
-A photograph of a triangle could have been taken at any positive time after release from rest. Three distinct bodies on a line require more than a minimum wait. In both cases, increasing the allowed time increases the energy.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LineSchedule.lean#L85)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `all_schedules` and replay its imports.
-
-1. `lake build ThreeBody.LineSchedule`
-2. `lake env leanchecker --fresh ThreeBody.LineSchedule`
-
-</details>
+[`all_schedules`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LineSchedule.lean#L85) · [`ThreeBody.LineSchedule`](../../CHECKING.md#checking-one-main-theorem)

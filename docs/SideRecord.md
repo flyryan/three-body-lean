@@ -8,6 +8,8 @@ Two triangles start with identical side lengths. Every side is changing at exact
 
 Often it takes fewer measurements. An exact example shows why the fifth derivative matters in space. The two launches agree through the fourth derivative of every side, yet their distances start to differ immediately.
 
+The [prescribed-rate paper](../papers/prescribed/Prescribed.pdf) gives the exact least order at each feasible placement and set of rates. Its [separate proof](../papers/prescribed/README.md) constructs witnesses that remain separated for all real time.
+
 In a plane [three derivatives always suffice](SameMotion.md#why-the-plane-is-different). In space, the three distance graphs [determine the actual motion up to a change of frame](SameMotion.md), except for the sense of rotation of a triangle that stays equilateral.
 
 ## The precise result

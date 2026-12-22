@@ -1,33 +1,37 @@
-# Which proof should I run?
+<a name="which-proof-should-i-run"></a>
 
-[Start here](START-HERE.md) · [Results by question](readers/INDEX.md) · [Build instructions from the project](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/docs/Verification.md#run-from-source)
+# Verification of the formal statements
 
-Use the [published revision 3bc0efb7](https://github.com/flyryan/three-body-lean/commit/3bc0efb79d2d7df23feeadedf292c95b773aa80f). The commands below are for **your own checkout of that revision**, with Git, elan and Bash available. Start each example in its indicated directory. Fresh builds can download several gigabytes. Pick **one** route. A build of the main library alone leaves out the separate Albouy projects and generated trajectory proofs.
+[Overview](START-HERE.md) · [Index](readers/INDEX.md) · [Build instructions](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/docs/Verification.md#run-from-source)
 
-If you already have that checkout, skip the next three steps. Otherwise start in an empty working directory. This creates a separate review copy.
+The commands refer to [revision 3bc0efb7](https://github.com/flyryan/three-body-lean/commit/3bc0efb79d2d7df23feeadedf292c95b773aa80f) and use Git, elan and Bash. The Albouy packages and generated trajectory proofs have separate builds. A new build can require several gigabytes of downloads.
+
+For a separate checkout, run the following commands in a directory with no existing `three-body-review` subdirectory.
 
 1. `git clone --no-checkout https://github.com/flyryan/three-body-lean.git three-body-review`
 2. `cd three-body-review`
 3. `git switch --detach 3bc0efb79d2d7df23feeadedf292c95b773aa80f`
 
-## What counts as a check?
+<a name="what-counts-as-a-check"></a>
 
-* **Read the statement.** Follow a theorem link. Look for hypotheses before the colon and inside any named predicates.
-* **Build and inspect.** Lean checks the file against its imports. `#print axioms` reports the principles the declaration depends on. The standard reports list only propositional extensionality, classical choice and quotient soundness or a subset. The report cannot tell you whether a definition matches the physical question.
-* **Replay.** Ordinary `leanchecker` checks the target against its imports. `--fresh` also replays the imported declarations. A successful replay of a conditional theorem leaves the hypotheses to establish. Running an interpreter on a data file and having the kernel evaluate that data are different checks.
+## Evidence
+
+* The theorem and the definitions used by its hypotheses specify its mathematical scope.
+* Lean checks the file against its imports. The `#print axioms` reports list only propositional extensionality, classical choice and quotient soundness, or a subset.
+* Ordinary `leanchecker` replays the target against imported declarations. With `--fresh` it replays the imported declarations as well. This checks the formal argument. It does not validate external numerical inputs.
 
 ## Checking one main theorem
 
-Open a [topic](readers/INDEX.md) and expand **Run the Lean check** for its commands. If the result uses generated data, follow **Rebuild** instead. A file named `ThreeBody/Clock.lean` is the module `ThreeBody.Clock`. In the project root, with its pinned packages available, run these commands using that module name.
+The [main index](readers/INDEX.md) gives the source and module name of each linked Lean theorem. Substitute that module for `ThreeBody.Clock` in both commands, run at the repository root. Generated data and separate builds have the additional requirements below.
 
 1. `lake build ThreeBody.Clock`
 2. `lake env leanchecker --fresh ThreeBody.Clock`
 
-The first prepares all required imports. A checkout without compiled dependencies will need to obtain or build them. The second replays the target and its dependencies. The [printed axiom checks](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/Audit.lean) are separate. This pattern applies to files **inside the main ThreeBody directory**. Top-level flight files, generated inputs and the separate problem packages have their own routes below. Where a topic links to a calculation, read its evidence requirements before relying on a numerical answer.
+The first command prepares the target and its imports. The second replays both. The [printed axiom reports](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/Audit.lean) are separate. For a result depending on an external calculation the acceptance test must also be checked.
 
 ## Moving planes
 
-For the [constant inclination result](readers/PLANES.md), open a shell in the repository root. This is the shortest self-contained Albouy proof route here.
+For [constant inclination](readers/PLANES.md), start at the repository root.
 
 ```sh
 cd albouy/Inclination
@@ -35,15 +39,15 @@ lake exe cache get
 lake env bash verify.sh
 ```
 
-The [driver](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Inclination/verify.sh) checks 78 named sources and the audit root `AuditAll`. For the [Wintner results](readers/PLANES.md#different-dots-with-a-noncentral-shape), use `albouy/Wintner` as the working directory instead. Fetch that package’s cache once. Each route below starts there.
+The [driver](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/albouy/Inclination/verify.sh) checks 78 named sources and the audit root `AuditAll`. For the [Wintner results](readers/PLANES.md#distinct-noncentral-limiting-velocities) use `albouy/Wintner` and fetch its cache once.
 
 * **Distinct velocities and a noncentral diagram.** Run [`lake env bash verify.sh`](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/README.md) for `AuditBank`.
 * **Two bodies sharing a velocity.** Start with [`lake env bash paired/verify.sh`](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/paired/README.md). Save the directory it prints. Pass that directory to the [axis check](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/paired/axis.sh) or the [existence check](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/paired/arrival/README.md). The latter leads to the [prescribed triangle](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/paired/triangles/README.md) and [angular rate](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/paired/rotor/README.md).
 * **Only relative speeds given.** Use the [diagram test](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/diagram/README.md).
 * **Velocities on a line.** Choose [offsets](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/shear/README.md), [equal](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/steps/README.md) or [unequal spacings](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/uneven/README.md). The [mass counts](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/uneven/masses/README.md) use the unequal-spacing output. [Gap counts](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/uneven/masses/spacing/README.md) need both outputs. The refinement executable is a separate extension.
-* **Masses 1, 2, 3, 4 and nearby ratios.** The [fixed plane result](readers/SPACING.md#can-we-rule-out-a-turn-for-masses-1-2-3-and-4) uses [four successive checks](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/uneven/masses/spacing/box/README.md#check-the-proof). Keep all three earlier output directories. The fourth check adds 55 modules and replays all 1,340.
+* **Masses 1, 2, 3, 4 and nearby ratios.** The [fixed plane result](readers/SPACING.md#exclusion-for-masses-1-2-3-and-4) uses [four successive checks](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/albouy/Wintner/uneven/masses/spacing/box/README.md#check-the-proof). Keep all three earlier output directories. The fourth check adds 55 modules and replays all 1,340.
 
-An executable test with a particular rational input gives an example. The proof of what its possible answers imply is a separate theorem. [See examples where a test leaves the question open](readers/SPACING.md).
+A rational evaluation illustrates the mathematical test. [Some inputs are inconclusive](readers/SPACING.md) by design.
 
 ## Algebraic conditions
 
@@ -77,19 +81,19 @@ The [driver](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0
 
 ## Reading a collision
 
-The main project uses Lean 4.36.0. In its root, with the [pinned dependencies](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/lake-manifest.json) available, here is one focused check for the [order-20 result](readers/SIZE.md).
+The main project uses Lean 4.36.0. With the [pinned dependencies](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/lake-manifest.json), the [order-20 theorem](readers/SIZE.md) has the following check in the repository root.
 
 1. `lake build ThreeBody.SpaceFlyoutCoulombImpactKnownSharp`
 2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutCoulombImpactKnownSharp`
 
-[Inspect the exact declarations](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Twenty.md#check-the-proofs) and [check the known-energy case](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SharpOrders.md#check-the-proofs). To check the whole main library and its axiom reports, use the [root script](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/verify.sh). It replays each library file against its imports. Neither procedure needs the Burrau trajectories.
+[Exact declarations](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Twenty.md#check-the-proofs) · [Known-energy case](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/SharpOrders.md#check-the-proofs) · [Whole-library verification and axiom reports](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/verify.sh). The last script replays the library files against their imports. Neither orbit reconstruction check depends on a Burrau trajectory file.
 
 ## Falls and close passes
 
-Use the [single-file instructions](#checking-one-main-theorem). For example, the equal-mass [middle-body rule](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LongestSide.lean#L61) is in `ThreeBody.LongestSide`.
+The [main-module commands](#checking-one-main-theorem) apply to the [middle-body rule](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/LongestSide.lean#L61) in `ThreeBody.LongestSide`.
 
 * [First fall](readers/FALLS.md) uses `ThreeBody.ReleaseCongruence` for uniqueness and `ThreeBody.OneCutoff` for the size test. `ThreeBody.PhysicalAlignment` covers the different ejection question.
 * [Seven close passes](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Encounters.md#what-was-checked-and-where) requires running a numerical checker to discharge its input test. [Commands and controls](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-full-speed-range)
 * [The 19,640th pass](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Precision.md#check-or-challenge-the-result) uses the separate kernel certificates in `ThreeBody.WaveSevenResults`. The [waiting-time law](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Waiting.md) uses `ThreeBody.SpatialWaitResults`.
 
-The [verification boundary](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/docs/Verification.md#where-the-proofs-stop) identifies the larger ranges and physical estimates still open. Replaying a theorem provides a mechanical check of its formal claim. Assessing whether it answers the intended scientific question requires reading its assumptions.
+The [verification boundary](https://github.com/flyryan/three-body-lean/blob/3bc0efb79d2d7df23feeadedf292c95b773aa80f/docs/Verification.md#where-the-proofs-stop) lists the wider numerical ranges and physical estimates that remain conditional.

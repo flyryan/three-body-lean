@@ -1,0 +1,3026 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -1021,6 +1021,7 @@
+ #print axioms Release.bounded_extension
+ #print axioms Release.before
+ #print axioms Release.after
++#print axioms Release.derivative_on_sides
+ #print axioms Release.splice_derivative
+ #print axioms Release.past_end
+ #print axioms Release.regular_exit
+@@ -4139,6 +4140,7 @@
+ #print axioms Space.Full.cont
+ #print axioms Space.Full.reverse
+ #print axioms Space.Full.unique
++#print axioms Space.join_flows
+ #print axioms Space.complete_flow
+ #print axioms Space.region_open
+ #print axioms Space.trapping
+@@ -10878,6 +10880,7 @@
+ #print axioms Space.Tidal.Shooting.Inclined.angular_vector
+ #print axioms Space.Tidal.Shooting.Inclined.vector_eq
+ #print axioms Space.Tidal.Shooting.Inclined.total_zero
++#print axioms Space.Tidal.Shooting.Inclined.angular_on
+ #print axioms Space.Tidal.Shooting.Inclined.Approach.conserved
+ #print axioms Space.Tidal.Shooting.Inclined.Approach.fixed_total
+ #print axioms Space.Tidal.Shooting.Inclined.Approach.both
+@@ -11355,6 +11358,7 @@
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.change
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.close_lenz
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.close_base
++#print axioms Space.Tidal.Shooting.Tilt.outer_balance
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.approach
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.exterior_area
+ #print axioms Space.Tidal.Shooting.Tilt.Chosen.transverse
+@@ -11723,11 +11727,13 @@
+ #print axioms Space.Tidal.Shooting.Wave.Orbit.r_nonnegative
+ #print axioms Space.Tidal.Shooting.Wave.clock_rate
+ #print axioms Space.Tidal.Shooting.Wave.norm_rate
++#print axioms Space.Tidal.Shooting.Wave.Bridge.outward
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.inner
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.outer
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.ratio
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.area
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.far
++#print axioms Space.Tidal.Shooting.Wave.Bridge.law_at
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.law
+ #print axioms Space.Tidal.Shooting.Wave.Bridge.balance
+ #print axioms Space.Tidal.Shooting.Wave.xy_axis
+@@ -15781,6 +15787,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.tail
+ #print axioms Space.Tidal.LongRange.Impact.spectrum
+ #print axioms Space.Tidal.LongRange.Impact.prescribed
++#print axioms Space.Tidal.LongRange.Impact.tail_of_size
+ #print axioms Space.Tidal.LongRange.Impact.tail_of_record
+ #print axioms Space.Tidal.LongRange.Impact.allowed_record
+ #print axioms Space.Tidal.LongRange.Impact.measured
+@@ -15792,7 +15799,9 @@
+ #print axioms Space.Tidal.LongRange.Impact.Renamed.permutation
+ #print axioms Space.Tidal.LongRange.Impact.SameOrbit.start
+ #print axioms Space.Tidal.LongRange.Impact.SameStart.orbit
++#print axioms Space.Tidal.LongRange.Impact.SameOrbit.agreement
+ #print axioms Space.Tidal.LongRange.Impact.SameOrbit.size
++#print axioms Space.Tidal.LongRange.Impact.SameOrbit.near
+ #print axioms Space.Tidal.LongRange.Impact.SameStart.record
+ #print axioms Space.Tidal.LongRange.Impact.contact_shape
+ #print axioms Space.Tidal.LongRange.Impact.start_from_history
+@@ -16457,6 +16466,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.Tested.known
+ #print axioms Space.Tidal.LongRange.Impact.Tested.any_pair
+ #print axioms Space.Tidal.LongRange.Impact.jet_of_near
++#print axioms Space.Tidal.LongRange.Impact.SameOrbit.jet
+ #print axioms Space.Tidal.LongRange.Impact.chart_record
+ #print axioms Space.Tidal.LongRange.Impact.sixteen_orbit
+ #print axioms Space.Tidal.LongRange.Impact.sixteen_start
+@@ -17025,6 +17035,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Reduced.tilt_step
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Reduced.recoil_step
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Reduced.outer_step
++#print axioms Space.Tidal.LongRange.Impact.ContactSeries.Balanced.factors
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.actual_balance
+ #print axioms Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced
+@@ -18390,6 +18401,7 @@
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.arbitrary
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.same_contact
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.at_most_two
++#print axioms Space.Tidal.LongRange.Impact.Alternatives.Identifies.mono
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.Boundary.reverse
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.Boundary.separated
+ #print axioms Space.Tidal.LongRange.Impact.Alternatives.Boundary.both
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 22005 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **22005 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+@@ -1229,9 +1229,9 @@
+ * **Lean checked.** The same [six readings at rest](ThreeBody/SpatialCongruenceRelease.lean#L37) determine the entire motion up to frame. [Fifteen suffice for a moving triangle](ThreeBody/SpatialCongruenceFifteen.lean#L54) under the same geometric assumptions. If only the moment of inertia is available and gravity can vary, [an exact scaling](ThreeBody/SpatialCongruenceSignal.lean#L32) preserves the graph and lifetime.
+ * **Lean checked.** [Two contacts with distinct outside masses](ThreeBody/SpaceFlyoutCoulombImpactTwoSystems.lean#L75) and nonzero slope at one recover all three masses at known gravity. [The 32, 8, 1 motion](ThreeBody/SpaceFlyoutCoulombImpactRunOrbit.lean#L94) and [an example with recurring collisions](ThreeBody/SpaceFlyoutCoulombImpactOneLate.lean#L85) also have [finite tests at launch](docs/ImpactRecord.md#measurements-away-from-contact). [Decimal contact times](docs/ImpactRecord.md#independent-numerical-check) come from a separate interval calculation.
+ * **Lean checked.** For a recurrent colliding pair with a linearly escaping third body, [all possible mass lists](ThreeBody/SpatialSignalSpectrum.lean#L54) are permutations and changes of scale. [One sufficiently late contact of equal partners](ThreeBody/SpaceFlyoutCoulombImpactMeasured.lean#L53) recovers all masses at known gravity, the energy and the angular momentum magnitude.
+-* **Lean checked.** For [any positive masses](ThreeBody/SpatialImprintRecurrent.lean#L79) under these escape and collision assumptions, [a finite order of exact derivatives](ThreeBody/SpatialImprintFull.lean#L30) identifies the whole motion. Even [samples accumulating at a binary collision](ThreeBody/SpatialImprintFull.lean#L46) can suffice. [Audit](docs/AuditOneGraph.md)
++* **Lean checked.** For [any positive masses](ThreeBody/SpatialImprintRecurrent.lean#L78) under these escape and collision assumptions, [a finite order of exact derivatives](ThreeBody/SpatialImprintFull.lean#L30) identifies the whole motion. Even [samples accumulating at a binary collision](ThreeBody/SpatialImprintFull.lean#L46) can suffice. [Audit](docs/AuditOneGraph.md)
+ * **Lean checked.** In a [fully specified unit-mass example](ThreeBody/SpatialImprintWindow.lean#L79), any one positive-time collision of the pair suffices. The [first-collision numerical check](docs/OneGraph.md#check-the-first-collision-numerically) gives the approximate date and the seven quantities separately.
+-* **Lean checked.** With the masses, gravity and energy given, [one collision at any angle](ThreeBody/SpatialEverySixteen.lean#L43) identifies the whole orbit. The [order-13 test](ThreeBody/SpatialEveryTilt.lean#L43) covers most angles. The [independent checks](docs/AnyContact.md#independent-series-checks) include 36 paired comparisons at the exceptional angles.
++* **Lean checked.** With the masses, gravity and energy given, [one collision at any angle](ThreeBody/SpatialEverySixteen.lean#L49) identifies the whole orbit. The [order-13 test](ThreeBody/SpatialEveryTilt.lean#L41) covers most angles. The [independent checks](docs/AnyContact.md#independent-series-checks) include 36 paired comparisons at the exceptional angles.
+ * **Lean checked.** [Order 16 is optimal](ThreeBody/SpatialFourthUniversal.lean#L51) with those inputs. For unknown masses the [12 or 14 rule](ThreeBody/SpatialFourthOptimal.lean#L56) covers a collision on the axis with a slope and energy condition. The [independent tests](checks/research/impact_orders.py) check where pairs of series first differ.
+ * **Lean checked.** Given energy and angular momentum but no masses, [there are at most two orbits](ThreeBody/SpatialDoubleTwoOrbits.lean#L75). [Exactly two](ThreeBody/SpatialDoubleWitness.lean#L83) can fit even without supplying the extra information. The [nonzero-slope bound of four](ThreeBody/SpatialDoubleFour.lean#L94) needs only the size record.
+ * **Lean checked.** [The angle test](ThreeBody/SpatialSweepTest.lean#L62) determines whether order 17 resolves a tie. [Two escaping orbits](ThreeBody/SpatialSweepTwins.lean#L65) still tie at 17.
+@@ -1259,7 +1259,7 @@
+ * **Lean checked.** [Direct rounding](docs/Rounding.md) gives the same answer for two different orders at [six consecutive precisions](ThreeBody/SpatialRoundingExample.lean#L29). Changing the denominator limit and reporting unit allows [arbitrarily long runs](ThreeBody/SpatialRoundingLong.lean#L40). The [sharp bound over reporting units](ThreeBody/SpatialRoundingGuarantee.lean#L50) also gives the relative error limit.
+ * **Lean checked.** With the masses known, [six coefficients are necessary and sufficient for a finite list](ThreeBody/SpatialWeighedMinimum.lean#L90). The proposed six admit [exactly 24 orbits in the worst case](ThreeBody/SpatialTwoDozenSharp.lean#L74) for distinct masses. [One size measurement](ThreeBody/SpatialSampleReliable.lean#L82) can resolve the list. [All five sharp error exponents occur](ThreeBody/SpatialSampleFive.lean#L68).
+ * **Lean checked.** [Sharp orders at a changing angle](docs/SharpAngles.md) are 17 in general and 15 when the squared cosine is at least one third, assuming its rate is nonzero and the two conserved quantities are given. For [known masses with equal colliding partners](ThreeBody/SpatialSplitEqual.lean#L67) the least order for the orbit is 16 without supplying energy.
+-* **Lean checked.** [One collision on the axis](ThreeBody/SpatialAxialEvent.lean#L57) suffices even for unequal masses under [slope, energy sign and mass conditions](docs/AxialContact.md#what-the-eight-readings-determine). An [explicit example](ThreeBody/SpatialAxialWindow.lean#L63) guarantees a collision within 4/3 time units. The [first-contact calculation](checks/research/axial_record.py) is separate.
++* **Lean checked.** [One collision on the axis](ThreeBody/SpatialAxialEvent.lean#L54) suffices even for unequal masses under [slope, energy sign and mass conditions](docs/AxialContact.md#what-the-eight-readings-determine). An [explicit example](ThreeBody/SpatialAxialWindow.lean#L63) guarantees a collision within 4/3 time units. The [first-contact calculation](checks/research/axial_record.py) is separate.
+ * **Lean checked.** The [largest mass ratio](ThreeBody/SpatialAliasThreshold.lean#L55) for a guarantee across all mass splits lies in an [interval of width 10⁻¹⁵](ThreeBody/SpatialAliasEnclosure.lean#L106). For every larger ratio, [two escaping systems](ThreeBody/SpatialAliasThreshold.lean#L67) can agree on all eight readings at their first collisions. [Numerical checks](checks/research/axial_threshold.py) include two explicit pairs.
+ * **Lean checked.** [Any binary contact state](ThreeBody/SpatialRayRealization.lean#L54) with nonzero outside separation, a unit approach direction, given outside velocity and energy can occur as the first collision of a suitable regular launch. For [any unequal pair](ThreeBody/SpatialRaySharp.lean#L67), two escaping motions agree on the first seven readings at that collision and disagree on the eighth.
+ * **Lean checked.** [An executable test](ThreeBody/SpatialScaleDecision.lean#L58) compares any two valid rational launches up to frame, labels and scale. If one motion has a recurrent colliding pair during linear escape, [one exact reading at almost any time](ThreeBody/SpatialScaleReading.lean#L54) distinguishes its orbit from all inequivalent rational candidates alive then. The exceptional set is countable.
+--- a/ThreeBody/BindingGap.lean
++++ b/ThreeBody/BindingGap.lean
+@@ -2,80 +2,20 @@
+ 
+ public import ThreeBody.ShapeMinimum
+ 
+-/-! # The exact deficit from the least binding energy -/
++/-! # Strict binding away from equilateral triangles -/
+ @[expose] public section
+ noncomputable section
+ open Real
+ namespace ThreeBody.Sundman
+ 
+-/-- The tangent error is quadratic in the difference of the lengths. -/
+-def defect (w x s : ℝ) := w*(x-s)^2*(x+2*s)/x
+-
+-lemma defect_eq {x : ℝ} (hx : 0 < x) (w s : ℝ) :
+-    defect w x s = 2*s^3*(w/x) - (3*w*s^2-w*x^2) := by
+-  unfold defect
+-  field_simp
+-  ring
+-
+-lemma defect_nonneg {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
+-    0 ≤ defect w x s := by unfold defect; positivity
+-
+-lemma defect_zero {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
+-    (h : defect w x s ≤ 0) : x = s := by
+-  by_contra hn
+-  have ht := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
+-  unfold defect at h
+-  exact h.not_gt (by positivity)
+-
+-theorem weighted_gap {p b c x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+-    (h : (p+b+c)*s^2 = p*x^2+b*y^2+c*z^2) :
+-    defect p x s+defect b y s+defect c z s =
+-      2*s^2*((p/x+b/y+c/z)*s-(p+b+c)) := by
+-  rw [defect_eq hx,defect_eq hy,defect_eq hz]
+-  linarith only [h]
+-
+ theorem weighted_rigid {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+     (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+     (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
+-    x = y ∧ y = z := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := √i/√w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    unfold s
+-    rw [div_pow,sq_sqrt hi.le,sq_sqrt hw.le]
+-    field_simp
+-  have hsum : defect p x s+defect b y s+defect c z s ≤ 0 := by
+-    rw [weighted_gap hx hy hz h]
+-    apply mul_nonpos_of_nonneg_of_nonpos (by positivity)
+-    apply sub_nonpos.mpr
+-    unfold s
+-    rw [← mul_div_assoc,div_le_iff₀ (sqrt_pos.mpr hw)]
+-    exact he
+-  have a := defect_nonneg hp hx hs
+-  have b' := defect_nonneg hb hy hs
+-  have d := defect_nonneg hc hz hs
+-  have ha := defect_zero hp hx hs (by linarith only [hsum,b',d])
+-  have h₁ := defect_zero hb hy hs (by linarith only [hsum,a,d])
+-  have h₂ := defect_zero hc hz hs (by linarith only [hsum,a,b'])
+-  exact ⟨ha.trans h₁.symm,h₁.trans h₂.symm⟩
++    x = y ∧ y = z :=
++  weighted_eq hp hb hc hx hy hz he
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {M : Masses} {Q : Bodies E}
+-
+-theorem binding_rigid (h : ordinary Q) (he : M.binding Q * √(M.spread Q) ≤ kappa M) :
+-    Uniform.equilateral Q := by
+-  obtain ⟨ha,hb,hc⟩ := lengths h
+-  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
+-  have hh := le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos)
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at hh
+-  obtain ⟨h₁,h₂⟩ := weighted_rigid (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
+-    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+-    ha hb hc hh
+-  exact ⟨congrArg (·^2) h₁,congrArg (·^2) h₂⟩
+ 
+ theorem binding_strict (M : Masses) (h : ordinary Q) (hn : ¬Uniform.equilateral Q) :
+     kappa M < M.binding Q * √(M.spread Q) :=
+--- a/ThreeBody/BrakeBound.lean
++++ b/ThreeBody/BrakeBound.lean
+@@ -27,11 +27,13 @@
+     (a := 0) (b := T) (fun s hs => (hd s hs).continuousAt.continuousWithinAt)
+     (fun s hs => (hd s (Ico_subset_Icc_self hs)).hasDerivWithinAt) t ht
+ 
++lemma center_sub (M : Masses) (Q V : Bodies E) : M.center (Q-V) = M.center Q-M.center V := by
++  simp only [Masses.center,Prod.fst_sub,Prod.snd_sub]
++  module
++
+ lemma Drop.center_difference (H : Drop M T q v) {a b : ℝ} (ha : a ∈ Icc 0 T)
+     (hb : b ∈ Icc 0 T) : M.center (q b-q a) = 0 := by
+-  have hi : M.center (q b-q a) = M.center (q b)-M.center (q a) := by
+-    simp only [Masses.center,Prod.fst_sub,Prod.snd_sub];module
+-  rw [hi,H.fixed_center hb,H.fixed_center ha,sub_self]
++  rw [center_sub,H.fixed_center hb,H.fixed_center ha,sub_self]
+ 
+ lemma Contact.spending (H : Contact M T q v) (h : M.Represents F) (ht : t ∈ Ico 0 T) :
+     (massColumns F q v).spent F.frame 0 t ∈ Icc 0 (M.binding (q 0)*t) := by
+--- a/ThreeBody/ContinueTime.lean
++++ b/ThreeBody/ContinueTime.lean
+@@ -47,30 +47,33 @@
+   · subst t;rw [before z w le_rfl,sub_self,h]
+   exact ite_eq_right e.not_ge
+ 
++/-- If the two pieces give the same derivative where they meet, the
++joined function has that derivative. Only the pieces containing t matter. -/
++lemma derivative_on_sides {y l r : ℝ → E} {v : E}
++    (hl : ∀ s ≤ T, y s = l s) (hr : ∀ s ≥ T, y s = r s)
++    (dl : t ≤ T → HasDerivAt l v t) (dr : T ≤ t → HasDerivAt r v t) :
++    HasDerivAt y v t := by
++  have side {S : Set ℝ} {g : ℝ → E} (hc : IsClosed S) (he : EqOn y g S)
++      (hd : t ∈ S → HasDerivAt g v t) : HasDerivWithinAt y v S t := by
++    by_cases ht : t ∈ S
++    · exact (hd ht).hasDerivWithinAt.congr_of_mem he ht
++    exact HasFDerivWithinAt.of_notMem_closure (by rwa [hc.closure_eq])
++  have left := side (g := l) (isClosed_Iic (a := T)) (fun s h => hl s h) dl
++  have right := side (g := r) (isClosed_Ici (a := T)) (fun s h => hr s h) dr
++  exact (left.union right).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
++
+ lemma splice_derivative (ht : t ∈ Icc 0 (T+d)) (h : w 0 = z T)
+     (hz : ∀ u ∈ Icc 0 T, HasDerivAt z (F (z u)) u)
+     (hw : ∀ u ∈ Icc 0 d, HasDerivAt w (F (w u)) u) :
+     HasDerivAt (splice z w T) (F (splice z w T t)) t := by
+-  have hr (u : ℝ) (hu : u ∈ Icc T (T+d)) :
+-      HasDerivAt (fun a => w (a-T)) (F (w (u-T))) u :=
+-    HasDerivAt.comp_sub_const u T (hw (u-T)
+-      ⟨sub_nonneg.mpr hu.1,by linarith only [hu.2]⟩)
+-  rcases lt_trichotomy t T with h₁|h₁|h₁
+-  · rw [before z w h₁.le]
+-    exact (hz t ⟨ht.1,h₁.le⟩).congr_of_eventuallyEq
+-      (eventually_of_mem (ge_mem_nhds h₁) fun _ hu => before z w hu)
+-  · subst t
+-    have hl : HasDerivWithinAt (splice z w T) (F (splice z w T T)) (Iic T) T := by
+-      rw [before z w le_rfl]
+-      exact (hz T ⟨ht.1,le_rfl⟩).hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => before z w hu) self_mem_Iic
+-    have hh : HasDerivWithinAt (splice z w T) (F (splice z w T T)) (Ici T) T := by
+-      rw [after h le_rfl]
+-      exact (hr T ⟨le_rfl,ht.2⟩).hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => after h hu) self_mem_Ici
+-    exact (hl.union hh).hasDerivAt (by rw [Iic_union_Ici];exact univ_mem)
+-  rw [after h h₁.le]
+-  exact (hr t ⟨h₁.le,ht.2⟩).congr_of_eventuallyEq
+-    (eventually_of_mem (le_mem_nhds h₁) fun _ hu => after h hu)
++  apply derivative_on_sides (T := T) (l := z) (r := fun s => w (s-T))
++    (fun _ h => before z w h) (fun _ ht => after h ht)
++  · intro hl
++    rw [before z w hl]
++    exact hz t ⟨ht.1,hl⟩
++  intro hr
++  rw [after h hr]
++  exact HasDerivAt.comp_sub_const t T (hw (t-T)
++    ⟨sub_nonneg.mpr hr, by linarith only [ht.2]⟩)
+ 
+ end ThreeBody.Release
+--- a/ThreeBody/DriftingCenter.lean
++++ b/ThreeBody/DriftingCenter.lean
+@@ -12,29 +12,6 @@
+ open ThreeBody.Uniform
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {T S t r : ℝ} {q v p w : ℝ → Bodies E} {M : Masses} {F : Gaps} {Q V : Bodies E}
+-
+-lemma center_sub (M : Masses) (Q V : Bodies E) : M.center (Q-V) = M.center Q-M.center V := by
+-  simp only [Masses.center,Prod.fst_sub,Prod.snd_sub]
+-  module
+-
+-lemma speed_with_center (M : Masses) (V : Bodies E) :
+-    leastMass M * ‖V‖^2 ≤ M.spread V + M.total * ‖M.center V‖^2 := by
+-  rw [M.centered_formula,Prod.norm_def,Prod.norm_def]
+-  have h₁ := mul_nonneg M.h₁.le (sq_nonneg ‖V.1‖)
+-  have h₂ := mul_nonneg M.h₂.le (sq_nonneg ‖V.2.1‖)
+-  have h₃ := mul_nonneg M.h₃.le (sq_nonneg ‖V.2.2‖)
+-  have hw : leastMass M ≤ M.m₂ ∧ leastMass M ≤ M.m₃ :=
+-    ⟨(min_le_right _ _).trans (min_le_left _ _),(min_le_right _ _).trans (min_le_right _ _)⟩
+-  rcases le_total ‖V.1‖ (max ‖V.2.1‖ ‖V.2.2‖) with h|h
+-  · rw [max_eq_right h]
+-    rcases le_total ‖V.2.1‖ ‖V.2.2‖ with w|w
+-    · rw [max_eq_right w]
+-      linarith only [h₁,h₂,mul_le_mul_of_nonneg_right hw.2 (sq_nonneg ‖V.2.2‖)]
+-    rw [max_eq_left w]
+-    linarith only [h₁,h₃,mul_le_mul_of_nonneg_right hw.1 (sq_nonneg ‖V.2.1‖)]
+-  rw [max_eq_left h]
+-  have hw₁ : leastMass M ≤ M.m₁ := min_le_left _ _
+-  linarith only [h₂,h₃,mul_le_mul_of_nonneg_right hw₁ (sq_nonneg ‖V.1‖)]
+ 
+ namespace Stretch
+ variable (H : Stretch M T q v)
+--- a/ThreeBody/FlyMirror.lean
++++ b/ThreeBody/FlyMirror.lean
+@@ -80,21 +80,13 @@
+       exact mirror_valid (W _ (neg_nonneg.mpr ht)).1
+     rw [joined_right h ht]
+     exact (Z _ ht).1
+-  rcases lt_trichotomy t 0 with ht|rfl|ht
+-  · rw [joined_left z w ht.le]
+-    exact (turn_back W ht.le).congr_of_eventuallyEq
+-      (eventually_of_mem (ge_mem_nhds ht) fun _ hu => joined_left z w hu)
+-  · have hl : HasDerivWithinAt (joined z w) (field (joined z w 0)) (Iic 0) 0 := by
+-      rw [joined_left z w le_rfl]
+-      exact (turn_back W le_rfl).hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => joined_left z w hu) self_mem_Iic
+-    have hr : HasDerivWithinAt (joined z w) (field (joined z w 0)) (Ici 0) 0 := by
+-      rw [joined_right h le_rfl]
+-      exact (Z _ le_rfl).2.hasDerivWithinAt.congr_of_mem
+-        (fun _ hu => joined_right h hu) self_mem_Ici
+-    exact (hl.union hr).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-  rw [joined_right h ht.le]
+-  exact (Z _ ht.le).2.congr_of_eventuallyEq
+-    (eventually_of_mem (le_mem_nhds ht) fun _ hu => joined_right h hu)
++  apply derivative_on_sides (T := 0) (l := fun s => mirror (w (-s))) (r := z)
++    (fun _ ht => joined_left z w ht) (fun _ ht => joined_right h ht)
++  · intro ht
++    rw [joined_left z w ht]
++    exact turn_back W ht
++  intro ht
++  rw [joined_right h ht]
++  exact (Z _ ht).2
+ 
+ end ThreeBody.Release.Escape.Lift
+--- a/ThreeBody/RegularPieces.lean
++++ b/ThreeBody/RegularPieces.lean
+@@ -24,35 +24,25 @@
+ theorem Pieces.compare (H : Pieces T good) (ha : 0 ≤ a) (hb : b ≤ T) (hab : a ≤ b)
+     (hc : ContinuousOn f (Icc a b))
+     (hd : ∀ t ∈ Ioo a b, good t → ∃ d ≥ 0, HasDerivAt f d t) : f a ≤ f b := by
+-  by_contra! hn
+-  have hlt : a < b := hab.lt_of_ne (fun e => hn.ne (congrArg f e.symm))
+-  let ε := (f a - f b)/(2*(b-a))
+-  have he : 0 < ε := div_pos (sub_pos.mpr hn) (by linarith only [hlt])
+-  have he' : ε*(2*(b-a)) = f a-f b := div_mul_cancel₀ _ (by linarith only [hlt])
+-  let G := fun t => f t+ε*t
+-  have hg : ContinuousOn G (Icc a b) := hc.add (continuousOn_const.mul continuousOn_id)
+-  obtain ⟨u,hu,hm⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr hab) hg
+-  have hu' : u < b := by
+-    refine hu.2.lt_of_ne ?_
+-    rintro rfl
+-    have hh : G a ≤ G u := hm (left_mem_Icc.mpr hab)
+-    unfold G at hh
+-    linarith only [hh,he',hn]
+-  obtain ⟨v,hv,hg'⟩ := H u ⟨ha.trans hu.1,hu'.trans_le hb⟩
+-  have hm' := lt_min hu' hv
+-  have hsub : Icc u (min b v) ⊆ Icc a b :=
+-    Icc_subset_Icc hu.1 (min_le_left _ _)
+-  have hh : StrictMonoOn G (Icc u (min b v)) := by
+-    apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (hg.mono hsub)
+-    rw [interior_Icc]
+-    intro t ht
+-    obtain ⟨htb,htv⟩ := lt_min_iff.mp ht.2
+-    obtain ⟨d,hp,hder⟩ := hd t ⟨hu.1.trans_lt ht.1,htb⟩ (hg' t ⟨ht.1,htv⟩)
+-    have hv' : HasDerivAt G (d+ε*1) t := hder.add ((hasDerivAt_id' t).const_mul ε)
+-    rw [hv'.deriv,mul_one]
+-    exact add_pos_of_nonneg_of_pos hp he
+-  have hlast := right_mem_Icc.mpr hm'.le
+-  exact (hh (left_mem_Icc.mpr hm'.le) hlast hm').not_ge (hm (hsub hlast))
++  -- The closed superlevel set contains a. From any of its points before b,
++  -- the mean value theorem gives another point strictly to its right.
++  have closed : IsClosed ({s | f a ≤ f s} ∩ Icc a b) := by
++    rw [inter_comm]
++    exact isClosed_Icc.isClosed_le (continuousOn_const (c := f a)) hc
++  apply closed.mem_of_ge_of_forall_exists_gt (le_refl (f a)) hab
++  rintro t ⟨ht,hat,htb⟩
++  change f a ≤ f t at ht
++  obtain ⟨v,hv,ok⟩ := H t ⟨ha.trans hat,htb.trans_le hb⟩
++  have step := lt_min htb hv
++  have regular (s) (hs : s ∈ Ioo t (min b v)) : DifferentiableAt ℝ f s ∧ 0 ≤ deriv f s := by
++    obtain ⟨sb,sv⟩ := lt_min_iff.mp hs.2
++    obtain ⟨d,hpos,hder⟩ := hd s ⟨hat.trans_lt hs.1,sb⟩ (ok s ⟨hs.1,sv⟩)
++    exact ⟨hder.differentiableAt,hder.deriv.symm ▸ hpos⟩
++  obtain ⟨s,hs,eq⟩ := exists_deriv_eq_slope f step
++    (hc.mono (Icc_subset_Icc hat (min_le_left _ _))) (fun x h => (regular x h).1.differentiableWithinAt)
++  have slope := (regular s hs).2
++  rw [eq,le_div_iff₀ (sub_pos.mpr step),zero_mul,sub_nonneg] at slope
++  exact ⟨_,le_trans ht slope,step,min_le_left _ _⟩
+ 
+ theorem Pieces.slope (H : Pieces T good) (ha : 0 ≤ a) (hb : b ≤ T) (hab : a ≤ b)
+     (hc : ContinuousOn f (Icc a b)) {k : ℝ}
+--- a/ThreeBody/ReleaseCompact.lean
++++ b/ThreeBody/ReleaseCompact.lean
+@@ -12,26 +12,28 @@
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {M : Masses} {T r t δ : ℝ} {q v : ℝ → Bodies E} {V : Bodies E}
+ 
++/-- The largest speed is bounded by the total kinetic energy and the smallest mass. -/
++lemma speed_with_center (M : Masses) (V : Bodies E) :
++    leastMass M * ‖V‖^2 ≤ M.spread V + M.total * ‖M.center V‖^2 := by
++  have bound {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : max x y ^ 2 ≤ x^2 + y^2 := by
++    rw [max_pow_of_nonneg hx hy]
++    exact max_le (le_add_of_nonneg_right (sq_nonneg _)) (le_add_of_nonneg_left (sq_nonneg _))
++  have h : ‖V‖^2 ≤ ‖V.1‖^2 + (‖V.2.1‖^2 + ‖V.2.2‖^2) := by
++    rw [Prod.norm_def]
++    apply (bound (norm_nonneg _) (norm_nonneg _)).trans
++    rw [Prod.norm_def]
++    exact add_le_add le_rfl (bound (norm_nonneg _) (norm_nonneg _))
++  refine (mul_le_mul_of_nonneg_left h (least_pos M).le).trans ?_
++  rw [M.centered_formula, mul_add, mul_add, add_assoc]
++  have hr : leastMass M ≤ min M.m₂ M.m₃ := min_le_right _ _
++  exact add_le_add (mul_le_mul_of_nonneg_right (min_le_left _ _) (sq_nonneg _))
++    (add_le_add (mul_le_mul_of_nonneg_right (hr.trans (min_le_left _ _)) (sq_nonneg _))
++      (mul_le_mul_of_nonneg_right (hr.trans (min_le_right _ _)) (sq_nonneg _)))
++
+ lemma speed_lower (M : Masses) (hv : M.center V = 0) :
+     leastMass M * ‖V‖^2 ≤ M.spread V := by
+-  have hc := M.centered_formula V
+-  rw [hv,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero,add_zero] at hc
+-  have h₁ := mul_nonneg M.h₁.le (sq_nonneg ‖V.1‖)
+-  have h₂ := mul_nonneg M.h₂.le (sq_nonneg ‖V.2.1‖)
+-  have h₃ := mul_nonneg M.h₃.le (sq_nonneg ‖V.2.2‖)
+-  have hw : leastMass M ≤ M.m₂ ∧ leastMass M ≤ M.m₃ :=
+-    ⟨(min_le_right _ _).trans (min_le_left _ _),(min_le_right _ _).trans (min_le_right _ _)⟩
+-  rw [Prod.norm_def,Prod.norm_def]
+-  rcases le_total ‖V.1‖ (max ‖V.2.1‖ ‖V.2.2‖) with h|h
+-  · rw [max_eq_right h]
+-    rcases le_total ‖V.2.1‖ ‖V.2.2‖ with w|w
+-    · rw [max_eq_right w]
+-      linarith only [hc,h₁,h₂,mul_le_mul_of_nonneg_right hw.2 (sq_nonneg ‖V.2.2‖)]
+-    rw [max_eq_left w]
+-    linarith only [hc,h₁,h₃,mul_le_mul_of_nonneg_right hw.1 (sq_nonneg ‖V.2.1‖)]
+-  rw [max_eq_left h]
+-  have hw₁ : leastMass M ≤ M.m₁ := min_le_left _ _
+-  linarith only [hc,h₂,h₃,mul_le_mul_of_nonneg_right hw₁ (sq_nonneg ‖V.1‖)]
++  simpa only [hv, norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero]
++    using speed_with_center M V
+ 
+ def vmax (M : Masses) (δ : ℝ) := √(2*allForces M/(leastMass M*δ))
+ 
+--- a/ThreeBody/ShapeEquality.lean
++++ b/ThreeBody/ShapeEquality.lean
+@@ -3,7 +3,12 @@
+ public import ThreeBody.Equilateral
+ public import ThreeBody.NegativeLaunch
+ 
+-/-! # Rigidity of the minimum of potential times size -/
++/-! # Rigidity of the minimum of potential times size
++
++The nonnegative defect on a side of length x vanishes precisely at
++the common length s. Summing the three defects gives the weighted
++inequality with its equality case in `ShapeMinimum`.
++-/
+ @[expose] public section
+ noncomputable section
+ open Set Real
+@@ -11,54 +16,16 @@
+ namespace ThreeBody.Sundman
+ 
+ lemma tangent_eq {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
+-    (he : 2*s^3*(w/x) ≤ 3*w*s^2 - w*x^2) : x = s := by
+-  rw [← mul_div_assoc,div_le_iff₀ hx] at he
+-  by_contra hn
+-  have hh := mul_pos (mul_pos hw (sq_pos_of_ne_zero (sub_ne_zero.mpr hn)))
+-    (show 0 < x+2*s by positivity)
+-  linarith only [he,hh]
+-
+-lemma weighted_eq {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+-    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+-    (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
+-    x = y ∧ y = z := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := √i/√w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    unfold s
+-    rw [div_pow,sq_sqrt hi.le,sq_sqrt hw.le]
+-    field_simp
+-  have hu : (p/x+b/y+c/z)*s ≤ w := by
+-    rw [show s = √i/√w from rfl,← mul_div_assoc,div_le_iff₀ (sqrt_pos.mpr hw)]
+-    exact he
+-  have hd := mul_le_mul_of_nonneg_left hu (show 0 ≤ 2*s^2 by positivity)
+-  unfold w i at h
+-  unfold w at hd
+-  have hu' := tangent hp hx hs
+-  have hv' := tangent hb hy hs
+-  have hw' := tangent hc hz hs
+-  have h₁ := tangent_eq hp hx hs (by linarith only [hd,h,hv',hw'])
+-  have h₂ := tangent_eq hb hy hs (by linarith only [hd,h,hu',hw'])
+-  have h₃ := tangent_eq hc hz hs (by linarith only [hd,h,hu',hv'])
+-  exact ⟨h₁.trans h₂.symm,h₂.trans h₃.symm⟩
++    (he : 2*s^3*(w/x) ≤ 3*w*s^2 - w*x^2) : x = s :=
++  defect_zero hw hx hs (by rw [defect_eq hx]; exact sub_nonpos.mpr he)
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {Q : Bodies E}
+ 
+ theorem minimum_iff (M : Masses) (h : ordinary Q) :
+     M.binding Q * √(M.spread Q) ≤ kappa M ↔ Uniform.equilateral Q := by
+-  refine ⟨fun he => ?_,fun hq => (at_equilateral M h hq).symm.le⟩
+-  obtain ⟨ha,hb,hc⟩ := lengths h
+-  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at he
+-  have hh := weighted_eq (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
+-    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+-    ha hb hc (le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos))
+-  simp only [Uniform.equilateral,Uniform.d12,Uniform.d23,Uniform.d13,hh.1,hh.2,and_self]
++  rw [Uniform.equilateral]
++  exact ⟨binding_rigid h, fun he => (at_equilateral M h he).symm.le⟩
+ 
+ theorem frame_minimum (M : Masses) {F : Gaps} (hf : M.Represents F)
+     {p q : E} (h : F.frame.Regular p q) :
+--- a/ThreeBody/ShapeMinimum.lean
++++ b/ThreeBody/ShapeMinimum.lean
+@@ -2,7 +2,13 @@
+ 
+ public import ThreeBody.ClassicalFall
+ 
+-/-! # The least gravitational binding energy at a fixed size -/
++/-! # The least gravitational binding energy at a fixed size
++
++Let s be the weighted root mean square of the three lengths. For a side of
++length x, the tangent bound on 1/x has error proportional to
++(x − s)² (x + 2s) / x. The sum of the errors is zero only when all
++three lengths agree. This proves the sharp bound and its equality case.
++-/
+ @[expose] public section
+ noncomputable section
+ open Set Filter
+@@ -21,49 +27,84 @@
+ 
+ def kappa (M : Masses) := M.G*M.total*(weight M)*Real.sqrt (weight M)
+ 
+-theorem weight_pos (M : Masses) : 0 < weight M := by
+-  have := M.h₁
+-  have := M.h₂
+-  have := M.h₃
+-  have := M.total_pos
+-  unfold weight
+-  positivity
++theorem weight_pos (M : Masses) : 0 < weight M :=
++  add_pos (add_pos (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
++    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos)) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+ 
+-theorem kappa_pos (M : Masses) : 0 < kappa M := by
+-  have := M.grav
+-  have := M.total_pos
+-  have := weight_pos M
+-  unfold kappa
+-  positivity
++theorem kappa_pos (M : Masses) : 0 < kappa M :=
++  mul_pos (mul_pos (mul_pos M.grav M.total_pos) (weight_pos M)) (Real.sqrt_pos.mpr (weight_pos M))
++
++open Real
++
++/-- The tangent error is quadratic in the difference of the lengths. -/
++def defect (w x s : ℝ) := w*(x-s)^2*(x+2*s)/x
++
++lemma defect_eq {x : ℝ} (hx : 0 < x) (w s : ℝ) :
++    defect w x s = 2*s^3*(w/x) - (3*w*s^2-w*x^2) := by
++  unfold defect
++  field_simp
++  ring
++
++lemma defect_nonneg {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
++    0 ≤ defect w x s := by unfold defect; positivity
++
++lemma defect_zero {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
++    (h : defect w x s ≤ 0) : x = s := by
++  by_contra hn
++  have ht := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
++  unfold defect at h
++  exact h.not_gt (by positivity)
++
++theorem weighted_gap {p b c x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
++    (h : (p+b+c)*s^2 = p*x^2+b*y^2+c*z^2) :
++    defect p x s+defect b y s+defect c z s =
++      2*s^2*((p/x+b/y+c/z)*s-(p+b+c)) := by
++  rw [defect_eq hx,defect_eq hy,defect_eq hz]
++  linear_combination -h
+ 
+ lemma tangent {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
+     3*w*s^2 - w*x^2 ≤ 2*s^3*(w/x) := by
+-  rw [← mul_div_assoc, le_div_iff₀ hx]
+-  linarith only [mul_nonneg (mul_nonneg hw.le (sq_nonneg (x-s)))
+-    (show 0 ≤ x+2*s by positivity)]
++  rw [← sub_nonneg, ← defect_eq hx]
++  exact defect_nonneg hw hx hs
++
++/-- The scale s of the equilateral triangle with the prescribed moment I. -/
++private lemma equalLength {W I : ℝ} (hW : 0 < W) (hI : 0 < I) :
++    ∃ s > 0, W*s^2 = I ∧ √I = s*√W := by
++  refine ⟨√I/√W, div_pos (sqrt_pos.mpr hI) (sqrt_pos.mpr hW), ?_, ?_⟩
++  · rw [div_pow, sq_sqrt hI.le, sq_sqrt hW.le, mul_div_cancel₀ _ hW.ne']
++  exact (div_mul_cancel₀ _ (sqrt_pos.mpr hW).ne').symm
+ 
+ theorem weighted {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+     (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+     (p+b+c) * Real.sqrt (p+b+c) ≤
+       (p/x+b/y+c/z)*Real.sqrt (p*x^2+b*y^2+c*z^2) := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := Real.sqrt i / Real.sqrt w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    rw [show s = Real.sqrt i / Real.sqrt w from rfl,
+-      div_pow,Real.sq_sqrt hi.le,Real.sq_sqrt hw.le]
+-    field_simp
+-  have h' : w ≤ (p/x+b/y+c/z)*s := by
+-    apply le_of_mul_le_mul_left _ (show 0 < 2*s^2 by positivity)
+-    unfold w i at h
+-    unfold w
+-    linarith only [h,tangent hp hx hs,tangent hb hy hs,tangent hc hz hs]
+-  have hh := mul_le_mul_of_nonneg_right h' (Real.sqrt_nonneg w)
+-  rw [mul_assoc,div_mul_cancel₀ _ (Real.sqrt_pos.mpr hw).ne'] at hh
+-  exact hh
++  have hW := add_pos (add_pos hp hb) hc
++  obtain ⟨s,hs,eq,size⟩ := equalLength hW (show 0 < p*x^2+b*y^2+c*z^2 by positivity)
++  rw [size, ← mul_assoc]
++  apply mul_le_mul_of_nonneg_right _ (sqrt_nonneg _)
++  have hd := add_nonneg (add_nonneg (defect_nonneg hp hx hs) (defect_nonneg hb hy hs))
++    (defect_nonneg hc hz hs)
++  rw [weighted_gap hx hy hz eq] at hd
++  exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hd (by positivity))
++
++lemma weighted_eq {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
++    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
++    (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
++    x = y ∧ y = z := by
++  have hW := add_pos (add_pos hp hb) hc
++  obtain ⟨s,hs,eq,size⟩ := equalLength hW (show 0 < p*x^2+b*y^2+c*z^2 by positivity)
++  rw [size, ← mul_assoc] at he
++  have hsum : defect p x s+defect b y s+defect c z s ≤ 0 := by
++    rw [weighted_gap hx hy hz eq]
++    exact mul_nonpos_of_nonneg_of_nonpos (by positivity)
++      (sub_nonpos.mpr (le_of_mul_le_mul_right he (sqrt_pos.mpr hW)))
++  have a := defect_nonneg hp hx hs
++  have b' := defect_nonneg hb hy hs
++  have d := defect_nonneg hc hz hs
++  have ha := defect_zero hp hx hs (by linarith only [hsum,b',d])
++  have h₁ := defect_zero hb hy hs (by linarith only [hsum,a,d])
++  have h₂ := defect_zero hc hz hs (by linarith only [hsum,a,b'])
++  exact ⟨ha.trans h₁.symm,h₁.trans h₂.symm⟩
+ 
+ omit [InnerProductSpace ℝ E] in
+ lemma binding_eq (M : Masses) (Q : Bodies E) :
+@@ -87,17 +128,25 @@
+ theorem at_equilateral (M : Masses) (h : ordinary Q) (he : Uniform.equilateral Q) :
+     kappa M = M.binding Q * Real.sqrt (M.spread Q) := by
+   obtain ⟨ha,hb,hc⟩ := lengths h
+-  unfold Uniform.equilateral Uniform.d12 Uniform.d23 Uniform.d13 at he
+-  have h₁ : ‖Q.2.1-Q.1‖ = ‖Q.2.2-Q.2.1‖ := by nlinarith only [he.1,ha,hb]
+-  have h₂ : ‖Q.2.2-Q.2.1‖ = ‖Q.2.2-Q.1‖ := by nlinarith only [he.2,hb,hc]
+-  rw [binding_eq]
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,h₁,h₂,
+-    ← add_mul,← add_div]
+-  have hh : weight M = (M.m₁*M.m₂+M.m₂*M.m₃+M.m₁*M.m₃)/M.total := by
+-    simp only [weight,←add_div]
+-  rw [←hh]
+-  rw [Real.sqrt_mul (weight_pos M).le,Real.sqrt_sq hc.le,kappa]
+-  field_simp
++  have h₁ := (sq_eq_sq₀ ha.le hb.le).mp he.1
++  have h₂ := (sq_eq_sq₀ hb.le hc.le).mp he.2
++  rw [binding_eq, kappa, mul_assoc (M.G*M.total), mul_assoc (M.G*M.total)]
++  apply congrArg ((M.G*M.total) * ·)
++  simp only [Masses.spread, Masses.relative, real_inner_self_eq_norm_sq, h₁, h₂]
++  rw [← add_mul, ← add_mul, ← add_div, ← add_div, ← weight,
++    sqrt_mul (weight_pos M).le, sqrt_sq hc.le, ← mul_assoc, mul_right_comm,
++    div_mul_cancel₀ _ hc.ne']
++
++theorem binding_rigid (h : ordinary Q) (he : M.binding Q * √(M.spread Q) ≤ kappa M) :
++    Uniform.equilateral Q := by
++  obtain ⟨ha,hb,hc⟩ := lengths h
++  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
++  have hh := le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos)
++  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at hh
++  obtain ⟨h₁,h₂⟩ := weighted_eq (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
++    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
++    ha hb hc hh
++  exact ⟨congrArg (·^2) h₁,congrArg (·^2) h₂⟩
+ 
+ end Sundman
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean
+@@ -40,6 +40,13 @@
+     ((t∈D' ∧ Jet n (inertiaAt M f) t (inertiaAt M f') t) ↔
+       FixedOrbit M Q V Q' V' D D' f f')
+ 
++/-- A longer jet cannot lose identification. In the converse direction
++equivalent orbits already have the same inertia near the chosen date. -/
++lemma Identifies.mono {k : ℕ} (h : Identifies n M Q V D f t)
++    (H : MaximalFlight M Q V D f) (ht : t ∈ D) (hn : n ≤ k) : Identifies k M Q V D f t := by
++  intro Q' V' D' f' K
++  exact ⟨fun u => (h K).mp ⟨u.1,u.2.mono hn⟩, fun e => e.same.jet H ht k⟩
++
+ /-- Assumptions on two explanations of the first n coefficients, both
+ at a binary. The energy gap and first different coefficient are essential. -/
+ structure Boundary (n : ℕ) (M : Masses) (Q V Q' V' : Triple3)
+@@ -66,7 +73,7 @@
+     fun h => j.split (fun i hi => (h i hi).symm)⟩
+ 
+ lemma separated : ¬FixedOrbit M Q V Q' V' D D' f f' :=
+-  fun h => j.split (chart_record (h.record j.left j.right) j.left j.day _).2
++  fun h => j.split (h.same.jet j.left j.day _).2
+ 
+ theorem both (L : MaximalFlight M Q₀ V₀ D₀ f₀) :
+     (t∈D₀ ∧ Jet n (inertiaAt M f) t (inertiaAt M f₀) t) ↔
+@@ -81,8 +88,8 @@
+     exact Or.inr ((sixteen_orbit j.right L (he₀.trans he'.symm) j.day' j.reverse.hit).mp
+       ⟨ht,(transfer_jet j.same h).mono j.base⟩)
+   rintro (h|h)
+-  · exact chart_record (h.record j.left L) j.left j.day n
+-  obtain ⟨ht,hk⟩ := chart_record (h.record j.right L) j.right j.day' n
++  · exact h.same.jet j.left j.day n
++  obtain ⟨ht,hk⟩ := h.same.jet j.right j.day' n
+   exact ⟨ht,fun i hi => (j.same i hi).trans (hk i hi)⟩
+ 
+ theorem threshold (m : ℕ) : Identifies m M Q V D f t ↔ n<m := by
+@@ -91,11 +98,11 @@
+     by_contra! k
+     exact j.separated ((h j.right).mp ⟨j.day',j.same.mono k⟩)
+   intro hm Q₀ V₀ D₀ f₀ L
+-  refine ⟨?_,fun h => chart_record (h.record j.left L) j.left j.day _⟩
++  refine ⟨?_,fun h => h.same.jet j.left j.day _⟩
+   rintro ⟨ht,h⟩
+   rcases (j.both L).mp ⟨ht,h.mono hm.le⟩ with e|e
+   · exact e
+-  have hk := (chart_record (e.record j.right L) j.right j.day' m).2
++  have hk := (e.same.jet j.right j.day' m).2
+   exact (j.split fun i hi => (h i (hi.trans hm)).trans (hk i (hi.trans hm)).symm).elim
+ 
+ end Boundary
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownAsymmetric.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownAsymmetric.lean
+@@ -67,7 +67,7 @@
+     (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) (ho : ¬EvenRows (inertiaAt M f) t) :
+     Identifies 19 M Q V D f t := by
+   intro Q' V' D' f' K
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht 19⟩
++  refine ⟨fun h => ?_,fun he => he.same.jet H ht 19⟩
+   have he : M.energyOf Q V=M.energyOf Q' V' := by
+     by_contra hh
+     exact ho (all_odd H K ht h.1 hb h.2 hh).1
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean
+@@ -52,7 +52,7 @@
+       exact (energy_test H K ht ht' hb h hh).2 hx
+     exact (sixteen_orbit H K he.symm ht hb).mp ⟨ht',h⟩
+   intro he
+-  obtain ⟨ht',hh⟩ := chart_record (he.record H K) H ht 20
++  obtain ⟨ht',hh⟩ := he.same.jet H ht 20
+   exact ⟨ht',hh.mono (by decide),extra_jet hh⟩
+ 
+ /-- Twenty suffices at every binary, for every choice of positive masses. -/
+@@ -60,7 +60,7 @@
+     (K : MaximalFlight M Q' V' D' f') (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈D' ∧ Jet 20 (inertiaAt M f) t (inertiaAt M f') t) ↔
+       FixedOrbit M Q V Q' V' D D' f f' := by
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht 20⟩
++  refine ⟨fun h => ?_,fun he => he.same.jet H ht 20⟩
+   exact (sparse_orbit H K ht hb).mp ⟨h.1,h.2.mono (by decide),extra_jet h.2⟩
+ 
+ theorem twenty_start (H : MaximalFlight M Q V D f)
+@@ -82,7 +82,7 @@
+     (K : MaximalFlight M Q' V' D' f') (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈D' ∧ Jet 16 (inertiaAt M f) t (inertiaAt M f') t) ↔
+       FixedOrbit M Q V Q' V' D D' f f' := by
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht 16⟩
++  refine ⟨fun h => ?_,fun he => he.same.jet H ht 16⟩
+   have he : M.energyOf Q V=M.energyOf Q' V' := by
+     by_contra hh
+     exact (energy_test H K ht h.1 hb h.2 hh).1 hm
+@@ -95,9 +95,8 @@
+     MaximalFlight M Q V D f → t∈D → ¬Sundman.ordinary (f t) → Identifies n M Q V D f t
+ 
+ lemma suffices_of_twenty (M : Masses) (hn : 20≤n) : Suffices M n := by
+-  intro Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht n⟩
+-  exact (twenty_orbit H K ht hb).mp ⟨h.1,h.2.mono hn⟩
++  intro Q V D f t H ht hb
++  exact Identifies.mono (fun K => twenty_orbit H K ht hb) H ht hn
+ 
+ lemma necessary (h : Suffices M n) : 16≤n := by
+   apply (fixed_iff M 0 n).mp
+@@ -106,9 +105,8 @@
+ 
+ theorem sixteen_iff (h : SixteenRange M) : Suffices M n ↔ 16≤n := by
+   refine ⟨necessary,?_⟩
+-  intro hn Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun k => ?_,fun he => chart_record (he.record H K) H ht n⟩
+-  exact (sixteen h H K ht hb).mp ⟨k.1,k.2.mono hn⟩
++  intro hn Q V D f t H ht hb
++  exact Identifies.mono (fun K => sixteen h H K ht hb) H ht hn
+ 
+ end Resolution
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean
+@@ -44,7 +44,7 @@
+     obtain ⟨_,k⟩ := (h'.occurs hu).exists
+     exact k.blocks h
+   intro h Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun hj => ?_,fun he => chart_record (he.record H K) H ht n⟩
++  refine ⟨fun hj => ?_,fun he => he.same.jet H ht n⟩
+   have he : M.energyOf Q V=M.energyOf Q' V' := by
+     by_contra hne
+     have hc : Conflict M n t := ⟨_,_,_,_,_,_,_,_,H,K,ht,hj.1,hb,hj.2,hne⟩
+@@ -66,9 +66,8 @@
+   simp only [admits_seventeen]
+ 
+ lemma Suffices.raise {k : ℕ} (h : Suffices M n) (hk : n≤k) : Suffices M k := by
+-  intro Q V D f t H ht hb Q' V' D' f' K
+-  refine ⟨fun hj => ?_,fun he => chart_record (he.record H K) H ht k⟩
+-  exact (h H ht hb K).mp ⟨hj.1,hj.2.mono hk⟩
++  intro Q V D f t H ht hb
++  exact Alternatives.Identifies.mono (h H ht hb) H ht hk
+ 
+ /-- Only four least orders can occur. The predicates are exact, with
+ the true label assignment unknown to the observer. -/
+--- a/ThreeBody/SpaceFlyoutCoulombImpactKnownRate.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactKnownRate.lean
+@@ -68,10 +68,8 @@
+     deriv (inertiaAt M f) t≠0 → Alternatives.Identifies n M Q V D f t
+ 
+ theorem moving_upper (M : Masses) (hn : 19≤n) : MovingOrder M n := by
+-  intro Q V D f t H ht hb hp Q' V' D' f' K
+-  refine ⟨fun h => ?_,fun he => chart_record (he.record H K) H ht n⟩
+-  have hh := slope_orbit H ht hb (by rwa [third_row H ht hb]) K
+-  exact hh.mp ⟨h.1,h.2.mono hn⟩
++  intro Q V D f t H ht hb hp
++  exact Alternatives.Identifies.mono (slope_orbit H ht hb (by rwa [third_row H ht hb])) H ht hn
+ 
+ end Resolution
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowInput
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowEven2
+ 
+-/-! # The two missing middle orders in the full scalar table -/
++/-! # The coefficients at orders fifteen and sixteen -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def Data.c15 (b : Data) :=
+   b.I*(-b.p^3*b.g/4+3*b.p*b.V*b.g/20-2*b.p*b.g^2/15)+
+   b.Λ*(-5*b.z^3*b.p*b.w*b.h/3+5*b.z^2*b.y*b.w*b.h/7-38*b.z^2*b.p*b.a*b.h/49
+@@ -46,11 +21,10 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row15 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 15=(data I Λ m o).c15 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c15,l.a11,Data.c15,data]
+-  linear_combination (35*o.z^3*o.g₃*m.shift/18-5*o.z^2*o.f₃*m.shift/6+7*o.z^2*o.g₃*o.a₂/12
+-      -7*o.z*o.f₃*o.a₂/30-5*o.z*o.g₃*m.shift/6+o.f₃*m.shift/6
+-      -7*o.g₃*o.a₂/60) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+@@ -77,26 +51,11 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row16 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 16=(data I Λ m o).c16 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c16,l.a12,Data.c16,data]
+-  linear_combination (-1701*o.z^5*m.shift^3/416-1701*o.z^5*m.shift*m.mix/208
+-      -1575*o.z^4*o.a₂*m.shift^2/416-1575*o.z^4*o.a₂*m.mix/416
+-      -243*o.z^4*m.pressure/2912-135*o.z^3*o.a₂^2*m.shift/364
+-      +945*o.z^3*m.shift^3/208+945*o.z^3*m.shift*m.mix/104
+-      -189*o.z^2*o.g₃^2/416+27*o.z^2*o.j₆/416+9*o.z^2*o.a₂^3/1456
+-      +675*o.z^2*o.a₂*m.shift^2/208+675*o.z^2*o.a₂*m.mix/208
+-      -81*o.z^2*m.pressure/728-2187*o.z^2*m.g/7280+27*o.z*o.f₃*o.g₃/104
+-      +81*o.z*o.a₂^2*m.shift/364-405*o.z*m.shift^3/416
+-      -405*o.z*m.shift*m.mix/208-27*o.f₃^2/1040+27*o.g₃^2/416-27*o.j₆/2080
+-      -3*o.a₂^3/1456-135*o.a₂*m.shift^2/416-135*o.a₂*m.mix/416
+-      -27*m.pressure/416+729*m.g/7280) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowThirteen
+ public import ThreeBody.SpaceFlyoutCoulombImpactSeriesBalance
+ 
+-/-! # Fourteen orders of the normalized size record -/
++/-! # One balance identity for the first fifteen coefficients -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def second (h z : ℝ) := h*(3*z^2-1)
+ def third (h w z : ℝ) := h*w*(5*z^3-3*z)
+ def fourth (h w r z : ℝ) := h*(w^2+r)*(35*z^4-30*z^2+3)
+@@ -69,7 +44,7 @@
+ theorem readings {I Λ : ℝ} (hb : Balanced m I Λ) :
+     Readout (signal I Λ v₀) I Λ o.z (o.g₃/3) (o.f₃/3) (o.j₆/9)
+       o.a₂ m.g m.pressure m.shift m.mix := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   constructor
+   · norm_num [signal,offset,l.c₀]
+   · norm_num [signal,offset,l.c1]
+@@ -85,24 +60,19 @@
+   · norm_num [signal,offset,l.c9,l.a5]
+     ring
+   · norm_num [signal,offset,l.c10,l.a6,second,third,fourth]
+-    linear_combination (-81*o.z^2/70+27/70) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+   · norm_num [signal,offset,l.c11,l.a7]
+   · norm_num [signal,offset,l.c12,l.a8,second,third,fourth]
+-    linear_combination (-5*o.z^3*m.shift/3-3*o.z^2*o.a₂/4+o.z*m.shift+o.a₂/4) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+   · norm_num [signal,offset,l.c13,l.a9]
+-    linear_combination (135*o.z^2*o.g₃/182-27*o.z*o.f₃/91-27*o.g₃/182) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+   · norm_num [signal,offset,l.c14,l.a10,second,third,fourth]
+-    linear_combination (-225*o.z^4*m.shift^2/88-225*o.z^4*m.mix/88-135*o.z^3*o.a₂*m.shift/77
+-      -81*o.z^2*o.a₂^2/4312+675*o.z^2*m.shift^2/308+675*o.z^2*m.mix/308
+-      +81*o.z*o.a₂*m.shift/77+27*o.a₂^2/4312-135*m.shift^2/616
+-      -135*m.mix/616) * hb
++    rw [hI, hg, hr, hΛ, hp]
++    ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean
+@@ -51,16 +51,10 @@
+ set_option maxHeartbeats 1200000 in
+ theorem row17 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 17=response Λ o.z (o.g₃/3) (o.f₃/3) o.a₂ m.pressure m.shift m.mix := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c17,l.a13,response,shift₂,shift₃,shift₄,L2,L3,L4]
+-  linear_combination (6615*o.z^4*o.g₃*m.shift^2/1496+6615*o.z^4*o.g₃*m.mix/1496
+-      -735*o.z^3*o.f₃*m.shift^2/374-735*o.z^3*o.f₃*m.mix/374
+-      +855*o.z^3*o.g₃*o.a₂*m.shift/374-2565*o.z^2*o.f₃*o.a₂*m.shift/2618
+-      +1215*o.z^2*o.g₃*o.a₂^2/73304-2205*o.z^2*o.g₃*m.shift^2/748
+-      -2205*o.z^2*o.g₃*m.mix/748-243*o.z*o.f₃*o.a₂^2/36652
+-      +315*o.z*o.f₃*m.shift^2/374+315*o.z*o.f₃*m.mix/374
+-      -2565*o.z*o.g₃*o.a₂*m.shift/2618+513*o.f₃*o.a₂*m.shift/2618
+-      -243*o.g₃*o.a₂^2/73304+315*o.g₃*m.shift^2/1496+315*o.g₃*m.mix/1496) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowMiddle
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowEighteen3
+ 
+-/-! # The physical eighteenth coefficient -/
++/-! # The coefficient at order eighteen -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def Data.c18 (b : Data) :=
+   b.I*(7*b.p^4*b.g/24-b.p^2*b.V*b.g/4+5*b.p^2*b.g^2/24+b.V^2*b.g/40
+     -17*b.V*b.g^2/360+b.g^3/45)+
+@@ -68,37 +43,11 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row18 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 18=(data I Λ m o).c18 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c18,l.a14,Data.c18,data]
+-  linear_combination (-539*o.z^6*m.shift^4/80-1617*o.z^6*m.shift^2*m.mix/80-539*o.z^6*m.mix^2/80
+-      -63*o.z^5*o.a₂*m.shift^3/8-63*o.z^5*o.a₂*m.shift*m.mix/4
+-      -327*o.z^5*m.shift*m.pressure/1232-25*o.z^4*o.a₂^2*m.shift^2/16
+-      -25*o.z^4*o.a₂^2*m.mix/16+9*o.z^4*o.a₂*m.pressure/616
+-      +147*o.z^4*m.shift^4/16+441*o.z^4*m.shift^2*m.mix/16
+-      +147*o.z^4*m.mix^2/16-7*o.z^3*o.g₃^2*m.shift/4
+-      +7*o.z^3*o.j₆*m.shift/36+5*o.z^3*o.a₂^3*m.shift/126
+-      +35*o.z^3*o.a₂*m.shift^3/4+35*o.z^3*o.a₂*m.shift*m.mix/2
+-      -151*o.z^3*m.shift*m.pressure/616-17*o.z^3*m.shift*m.g/18
+-      +7*o.z^2*o.f₃*o.g₃*m.shift/6-7*o.z^2*o.g₃^2*o.a₂/18
+-      +o.z^2*o.j₆*o.a₂/18-43*o.z^2*o.a₂^4/17248
+-      +75*o.z^2*o.a₂^2*m.shift^2/56+75*o.z^2*o.a₂^2*m.mix/56
+-      -9*o.z^2*o.a₂*m.pressure/77-11*o.z^2*o.a₂*m.g/40
+-      -49*o.z^2*m.shift^4/16-147*o.z^2*m.shift^2*m.mix/16
+-      -49*o.z^2*m.mix^2/16-o.z*o.f₃^2*m.shift/6+2*o.z*o.f₃*o.g₃*o.a₂/9
+-      +7*o.z*o.g₃^2*m.shift/12-o.z*o.j₆*m.shift/12-o.z*o.a₂^3*m.shift/42
+-      -15*o.z*o.a₂*m.shift^3/8-15*o.z*o.a₂*m.shift*m.mix/4
+-      -327*o.z*m.shift*m.pressure/6160+17*o.z*m.shift*m.g/30
+-      -o.f₃^2*o.a₂/45-o.f₃*o.g₃*m.shift/6+o.g₃^2*o.a₂/18-o.j₆*o.a₂/90
+-      +43*o.a₂^4/51744-15*o.a₂^2*m.shift^2/112-15*o.a₂^2*m.mix/112
+-      -3*o.a₂*m.pressure/88+11*o.a₂*m.g/120+7*m.shift^4/48
+-      +7*m.shift^2*m.mix/16+7*m.mix^2/48) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowShape18
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowNineteen3
+ 
+-/-! # The physical nineteenth coefficient -/
++/-! # The coefficient at order nineteen -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ def Data.c19 (b : Data) :=
+   b.Λ*(-4851*b.z^5*b.p*b.w^3*b.h/988-4851*b.z^5*b.p*b.w*b.r*b.h/494
+     +2205*b.z^4*b.y*b.w^3*b.h/988+2205*b.z^4*b.y*b.w*b.r*b.h/494
+@@ -65,39 +40,11 @@
+ set_option maxHeartbeats 2800000 in
+ theorem row19 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 19=(data I Λ m o).c19 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c19,l.a15,Data.c19,data]
+-  linear_combination (18711*o.z^5*o.g₃*m.shift^3/1976+18711*o.z^5*o.g₃*m.shift*m.mix/988
+-      -8505*o.z^4*o.f₃*m.shift^3/1976-8505*o.z^4*o.f₃*m.shift*m.mix/988
+-      +55755*o.z^4*o.g₃*o.a₂*m.shift^2/7904
+-      +55755*o.z^4*o.g₃*o.a₂*m.mix/7904+1377*o.z^4*o.g₃*m.pressure/13832
+-      -6195*o.z^3*o.f₃*o.a₂*m.shift^2/1976-6195*o.z^3*o.f₃*o.a₂*m.mix/1976
+-      -1377*o.z^3*o.f₃*m.pressure/34580
+-      +1035*o.z^3*o.g₃*o.a₂^2*m.shift/1976-8505*o.z^3*o.g₃*m.shift^3/988
+-      -8505*o.z^3*o.g₃*m.shift*m.mix/494
+-      -3105*o.z^2*o.f₃*o.a₂^2*m.shift/13832+2835*o.z^2*o.f₃*m.shift^3/988
+-      +2835*o.z^2*o.f₃*m.shift*m.mix/494+2205*o.z^2*o.g₃^3/7904
+-      -735*o.z^2*o.g₃*o.j₆/7904-165*o.z^2*o.g₃*o.a₂^3/27664
+-      -18585*o.z^2*o.g₃*o.a₂*m.shift^2/3952
+-      -18585*o.z^2*o.g₃*o.a₂*m.mix/3952+1269*o.z^2*o.g₃*m.pressure/8645
+-      +3924*o.z^2*o.g₃*m.g/8645-735*o.z*o.f₃*o.g₃^2/3952
+-      +105*o.z*o.f₃*o.j₆/3952+33*o.z*o.f₃*o.a₂^3/13832
+-      +2655*o.z*o.f₃*o.a₂*m.shift^2/1976+2655*o.z*o.f₃*o.a₂*m.mix/1976
+-      -1269*o.z*o.f₃*m.pressure/34580-288*o.z*o.f₃*m.g/1729
+-      -3105*o.z*o.g₃*o.a₂^2*m.shift/13832+2835*o.z*o.g₃*m.shift^3/1976
+-      +2835*o.z*o.g₃*m.shift*m.mix/988+105*o.f₃^2*o.g₃/3952
+-      +621*o.f₃*o.a₂^2*m.shift/13832-405*o.f₃*m.shift^3/1976
+-      -405*o.f₃*m.shift*m.mix/988-245*o.g₃^3/7904+105*o.g₃*o.j₆/7904
+-      +33*o.g₃*o.a₂^3/27664+2655*o.g₃*o.a₂*m.shift^2/7904
+-      +2655*o.g₃*o.a₂*m.mix/7904+783*o.g₃*m.pressure/13832
+-      -828*o.g₃*m.g/8645) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean
+@@ -3,36 +3,11 @@
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowShape19
+ public import ThreeBody.SpaceFlyoutCoulombImpactRowTwenty6
+ 
+-/-! # The physical twentieth coefficient -/
++/-! # The coefficient at order twenty -/
+ @[expose] public section
+ noncomputable section
+-open Set Filter Real
+-open scoped Topology RealInnerProductSpace
+-namespace ThreeBody.Space
+-open ThreeBody.Release
+-open scoped ComplexConjugate
+-namespace Tidal.LongRange
+-open Burrau
+-open Ejection (jacobi separation force)
+-open BoundedPair (lengthAt Outcome turn)
+-open RadialPhase (Clock Repeats)
+-open Average (leading torque coefficient depth minima)
+-variable {M : Masses} {D : Set ℝ} {f : ℝ → Triple3} {Q V P : Triple3}
+-  {e t T s a b c ℓ r θ γ v : ℝ} {x y w d W U A B C L : E}
+-  {Y X Z J g : ℝ → E} {n : ℕ}
+-open Ejection (Ejected Cycle.next Cycle.labels Cycle.masses)
+-open Flyout (innerMass outerMass inner_pos outer_pos)
+-open BoundedPair (binding binding_pos)
+-open RadialPhase (instant pairing)
+-open Detection (rho innerRadius outerRadius positive_gravity)
+-namespace Impact
+-variable {u h τ κ μ α β σ γ₀ η δ ι ω ε c₀ a₀ c₁ α₀ α₁ β₀ β₁ : ℝ}
+-  {q p q₁ p₁ ψ ρ ν ψ₁ F G φ : ℝ → ℝ}
+-  {N : Masses} {D' : Set ℝ} {f' : ℝ → Triple3} {e' : ℝ} {Q' V' : Triple3} {z : ℝ → Phase}
+-variable {c₂ c₃ s₀ s₁ s₂ s₃ ξ ζ χ η₀ : ℝ}
+-open Flyout (left right)
+-open Multipole
+-namespace ContactSeries
++namespace ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
++
+ set_option maxHeartbeats 900000 in
+ set_option maxRecDepth 3800 in
+ def Data.c20 (b : Data) :=
+@@ -98,67 +73,11 @@
+ set_option maxHeartbeats 6200000 in
+ theorem row20 {I Λ : ℝ} (hb : Balanced m I Λ) :
+     signal I Λ v₀ 20=(data I Λ m o).c20 := by
+-  unfold Balanced at hb
++  obtain ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩ := hb.factors
+   norm_num [signal,offset,l.c20,l.a16,Data.c20,data]
+-  linear_combination (-3861*o.z^7*m.shift^5/340-3861*o.z^7*m.shift^3*m.mix/85
+-      -11583*o.z^7*m.shift*m.mix^2/340-43659*o.z^6*o.a₂*m.shift^4/2720
+-      -130977*o.z^6*o.a₂*m.shift^2*m.mix/2720
+-      -43659*o.z^6*o.a₂*m.mix^2/2720
+-      -261009*o.z^6*m.shift^2*m.pressure/388960
+-      -208359*o.z^6*m.mix*m.pressure/388960
+-      -2673*o.z^5*o.a₂^2*m.shift^3/544-2673*o.z^5*o.a₂^2*m.shift*m.mix/272
+-      -23571*o.z^5*o.a₂*m.shift*m.pressure/544544+6237*o.z^5*m.shift^5/340
+-      +6237*o.z^5*m.shift^3*m.mix/85+18711*o.z^5*m.shift*m.mix^2/340
+-      -2871*o.z^4*o.g₃^2*m.shift^2/544-2871*o.z^4*o.g₃^2*m.mix/544
+-      +261*o.z^4*o.j₆*m.shift^2/544+261*o.z^4*o.j₆*m.mix/544
+-      -25*o.z^4*o.a₂^3*m.shift^2/544-25*o.z^4*o.a₂^3*m.mix/544
+-      -14823*o.z^4*o.a₂^2*m.pressure/3811808
+-      +11907*o.z^4*o.a₂*m.shift^4/544+35721*o.z^4*o.a₂*m.shift^2*m.mix/544
+-      +11907*o.z^4*o.a₂*m.mix^2/544
+-      -200997*o.z^4*m.shift^2*m.pressure/544544
+-      -6975*o.z^4*m.shift^2*m.g/2992-127287*o.z^4*m.mix*m.pressure/544544
+-      -449271*o.z^4*m.mix*m.g/183260+261*o.z^3*o.f₃*o.g₃*m.shift^2/68
+-      +261*o.z^3*o.f₃*o.g₃*m.mix/68-297*o.z^3*o.g₃^2*o.a₂*m.shift/136
+-      +33*o.z^3*o.j₆*o.a₂*m.shift/136-345*o.z^3*o.a₂^4*m.shift/36652
+-      +1485*o.z^3*o.a₂^2*m.shift^3/272+1485*o.z^3*o.a₂^2*m.shift*m.mix/136
+-      -126171*o.z^3*o.a₂*m.shift*m.pressure/272272
+-      -6291*o.z^3*o.a₂*m.shift*m.g/5236-567*o.z^3*m.shift^5/68
+-      -567*o.z^3*m.shift^3*m.mix/17-1701*o.z^3*m.shift*m.mix^2/68
+-      -87*o.z^2*o.f₃^2*m.shift^2/136-87*o.z^2*o.f₃^2*m.mix/136
+-      +99*o.z^2*o.f₃*o.g₃*o.a₂*m.shift/68-45*o.z^2*o.g₃^2*o.a₂^2/3808
+-      +783*o.z^2*o.g₃^2*m.shift^2/272+783*o.z^2*o.g₃^2*m.mix/272
+-      +45*o.z^2*o.j₆*o.a₂^2/26656-87*o.z^2*o.j₆*m.shift^2/272
+-      -87*o.z^2*o.j₆*m.mix/272+10917*o.z^2*o.a₂^5/9529520
+-      +75*o.z^2*o.a₂^3*m.shift^2/1904+75*o.z^2*o.a₂^3*m.mix/1904
+-      +2997*o.z^2*o.a₂^2*m.pressure/952952-3159*o.z^2*o.a₂^2*m.g/366520
+-      -3969*o.z^2*o.a₂*m.shift^4/544-11907*o.z^2*o.a₂*m.shift^2*m.mix/544
+-      -3969*o.z^2*o.a₂*m.mix^2/544+3375*o.z^2*m.shift^2*m.pressure/41888
+-      +20925*o.z^2*m.shift^2*m.g/10472+2133*o.z^2*m.mix*m.pressure/209440
+-      +937521*o.z^2*m.mix*m.g/458150-99*o.z*o.f₃^2*o.a₂*m.shift/476
+-      +45*o.z*o.f₃*o.g₃*o.a₂^2/6664-87*o.z*o.f₃*o.g₃*m.shift^2/68
+-      -87*o.z*o.f₃*o.g₃*m.mix/68+99*o.z*o.g₃^2*o.a₂*m.shift/136
+-      -99*o.z*o.j₆*o.a₂*m.shift/952+207*o.z*o.a₂^4*m.shift/36652
+-      -4455*o.z*o.a₂^2*m.shift^3/3808-4455*o.z*o.a₂^2*m.shift*m.mix/1904
+-      -23571*o.z*o.a₂*m.shift*m.pressure/2722720
+-      +18873*o.z*o.a₂*m.shift*m.g/26180+63*o.z*m.shift^5/68
+-      +63*o.z*m.shift^3*m.mix/17+189*o.z*m.shift*m.mix^2/68
+-      -9*o.f₃^2*o.a₂^2/13328+87*o.f₃^2*m.shift^2/952+87*o.f₃^2*m.mix/952
+-      -99*o.f₃*o.g₃*o.a₂*m.shift/476+45*o.g₃^2*o.a₂^2/26656
+-      -87*o.g₃^2*m.shift^2/544-87*o.g₃^2*m.mix/544-9*o.j₆*o.a₂^2/26656
+-      +87*o.j₆*m.shift^2/3808+87*o.j₆*m.mix/3808-3639*o.a₂^5/9529520
+-      -15*o.a₂^3*m.shift^2/3808-15*o.a₂^3*m.mix/3808
+-      -135*o.a₂^2*m.pressure/544544+1053*o.a₂^2*m.g/366520
+-      +189*o.a₂*m.shift^4/544+567*o.a₂*m.shift^2*m.mix/544
+-      +189*o.a₂*m.mix^2/544+2133*m.shift^2*m.pressure/35360
+-      -4185*m.shift^2*m.g/20944+4239*m.mix*m.pressure/35360
+-      -102573*m.mix*m.g/458150) * hb
++  rw [hI, hg, hr, hΛ, hp]
++  ring
+ 
+ end Reduced
+ 
+-end ContactSeries
+-
+-end Impact
+-
+-end Tidal.LongRange
+-
+-end ThreeBody.Space
++end ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries
+--- a/ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean
++++ b/ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean
+@@ -36,6 +36,25 @@
+ Both multipliers in this identity are positive at a genuine binary. -/
+ def Balanced (m : Constants) (I Λ : ℝ) := I*m.g*m.mix=Λ*m.pressure
+ 
++/-- Factor the two equal products as the row and column products of a 2 × 3
++array. The zero cases matter here, since the coefficient formulas are stated
++for every balanced input, before imposing the physical inequalities. -/
++theorem Balanced.factors {m : Constants} {I Λ : ℝ} (h : Balanced m I Λ) :
++    ∃ s t u x y z : ℝ,
++      I = s*x ∧ m.g = t*y ∧ m.mix = u*z ∧ Λ = s*t*u ∧ m.pressure = x*y*z := by
++  have square (a b c d : ℝ) (e : a*b = c*d) :
++      ∃ s t x y : ℝ, a = s*x ∧ b = t*y ∧ c = s*t ∧ d = x*y := by
++    by_cases hc : c = 0
++    · rw [hc, zero_mul] at e
++      rcases mul_eq_zero.mp e with ha | hb
++      · exact ⟨0,b,d,1,by simp [ha,hc]⟩
++      · exact ⟨a,0,1,d,by simp [hb,hc]⟩
++    refine ⟨c,1,a/c,b,(mul_div_cancel₀ a hc).symm,(one_mul b).symm,(mul_one c).symm,?_⟩
++    rw [div_mul_eq_mul_div, e, mul_div_cancel_left₀ _ hc]
++  obtain ⟨a,u,b,z,hab,hr,hΛ,hp⟩ := square (I*m.g) m.mix Λ m.pressure h
++  obtain ⟨s,t,x,y,hI,hg,rfl,rfl⟩ := square I m.g a b hab
++  exact ⟨s,t,u,x,y,z,hI,hg,hr,hΛ,hp⟩
++
+ lemma pressure_eq (M : Masses) {R : ℝ} (hl : 0<ℓ) (hR : 0<R) :
+     (constants M ℓ R).pressure=M.G*M.m₁/R^3 := by
+   simp only [Constants.pressure,constants]
+--- a/ThreeBody/SpaceFlyoutKickConserve.lean
++++ b/ThreeBody/SpaceFlyoutKickConserve.lean
+@@ -29,6 +29,28 @@
+ open RadialPhase (instant outside)
+ variable {R u F W j' : ℝ}
+ open Kick
++/-- When the initial flight is radial the exterior spin is the angular
++momentum lost by the pair, divided by the outer reduced mass. -/
++lemma outer_balance (H : MaximalFlight mass initial (velocity p k) D f)
++    (ht : 0 ≤ t) (regular : ∀ s ∈ Icc 0 t, Sundman.ordinary (f s) ∧
++      HasDerivAt f (deriv f s) s ∧ HasDerivAt (deriv f) (mass.accel (f s)) s) :
++    moment (jacobi mass f t) (deriv (jacobi mass f) t) =
++    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) := by
++  have hh : Inclined.total mass (f t) (deriv f t) =
++      Inclined.total mass initial (velocity p k) :=
++    Inclined.vector_eq fun u w => by
++      rw [← Inclined.angular_vector,← Inclined.angular_vector,Inclined.angular_on H ht regular]
++  have hv := (Flyout.offset_deriv mass (regular t (right_mem_Icc.mpr ht)).2.1).deriv
++  have h₀ : moment ((500:ℝ) • axis) (p • axis) = 0 := by
++    ext i;fin_cases i <;> simp [moment] <;> ring
++  rw [Inclined.total,Inclined.total,initial_offset,velocity_offset,h₀,weight,
++    show innerMass mass = 1/2 by norm_num [mass,innerMass],smul_zero,add_zero] at hh
++  change deriv (jacobi mass f) t = _ at hv
++  rw [hv,BoundedPair.turn,BoundedPair.turn,H.position,H.velocity.deriv]
++  change moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) = _
++  unfold spin at hh ⊢
++  linear_combination (norm := module) (3/2 : ℝ) • hh
++
+ namespace Chosen
+ variable (g : Chosen p k D f)
+ include g
+@@ -57,23 +79,8 @@
+ 
+ lemma exterior_area (ht : 0 ≤ t) :
+     moment (jacobi mass f t) (deriv (jacobi mass f) t) =
+-    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) := by
+-  have hh := g.approach.fixed_total ht
+-  have hv := (Flyout.offset_deriv mass (g.newton ht).1).deriv
+-  have h₀ : moment ((500:ℝ) • axis) (p • axis) = 0 := by
+-    ext i;fin_cases i <;> simp [moment] <;> ring
+-  rw [Inclined.total,Inclined.total,initial_offset,velocity_offset,h₀,weight,
+-    show innerMass mass = 1/2 by norm_num [mass,innerMass],smul_zero,add_zero] at hh
+-  change deriv (jacobi mass f) t = _ at hv
+-  rw [hv,BoundedPair.turn,BoundedPair.turn,g.run.position,g.run.velocity.deriv]
+-  change moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) = _
+-  have ha := congrArg (fun x : E => (3/2:ℝ) • x) hh
+-  rw [show moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) =
+-    (3/2:ℝ) • ((1/2:ℝ) • spin (f t) (deriv f t) +
+-      (2/3:ℝ) • moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t))) -
+-      (3/4:ℝ) • spin (f t) (deriv f t) by module,ha]
+-  unfold spin
+-  module
++    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) :=
++  outer_balance g.run ht (fun _ hs => ⟨g.never hs.1,g.newton hs.1⟩)
+ 
+ lemma transverse (ht : 0 ≤ t) :
+     ‖moment (jacobi mass f t) (deriv (jacobi mass f) t)‖ ≤ 1/125000 := by
+--- a/ThreeBody/SpaceFlyoutShiftBridge.lean
++++ b/ThreeBody/SpaceFlyoutShiftBridge.lean
+@@ -37,49 +37,10 @@
+ 
+ lemma far (hs : 0 ≤ s) : 500+24/100*p*s ≤ (transport f α e).R s := by
+   rw [outer g H hs]
+-  have ha := g.toTrial.forward H hs
+-  have hd := g.room (H.nonneg hs)
+-  unfold BoundedPair.clearance at hd
+-  have hb := mul_le_mul (Tilt.Kick.fast_pace g.fast) ha (by positivity)
+-    (by linarith [Tilt.Kick.fast_pace g.fast,g.fast])
+-  nlinarith [mul_nonneg (show 0 ≤ p by linarith [g.fast]) hs]
++  exact Wave.Bridge.outward g.toTrial H hs
+ 
+-lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s := by
+-  let o := transport f α g.leg.e
+-  have ht := H.nonneg hs
+-  have ho := g.never ht
+-  have hp := plane_preserved g.run flat (flat_velocity _ _) (g.future ht)
+-  have hv := velocity_planar g.run flat (flat_velocity _ _) (g.future ht)
+-  have hy : HasDerivAt o.y ((o.r s:ℂ)*o.v s) s := by
+-    rw [show o.r s = lengthAt f (α s) from inner g H hs]
+-    have hq := clock_rate (xy_deriv (g.outskirts ht)) (H.rate s hs)
+-    exact hq
+-  have hr : 0 < o.R s := (show 0 < 500+24/100*p*s from by
+-    have ha := g.fast
+-    positivity).trans_le (far g H hs)
+-  refine ⟨?_,hr,?_,?_,?_,hy,?_,?_,norm_rate hy hr⟩
+-  · rw [inner g H hs]
+-    exact g.positive ht
+-  · rw [inner g H hs]
+-    change instant mass (mass.energyOf initial (Tilt.velocity p k)) f _ = ‖xy (pair (deriv f _))‖^2/2-_
+-    rw [instant_eq (g.physical ht) ho,xy_norm (pair_planar hv),specific,Kick.central]
+-    rfl
+-  · rw [inner g H hs]
+-    have hq := clock_rate (xy_deriv (pair_deriv (g.newton ht).1)) (H.rate s hs)
+-    exact hq
+-  · have hu := clock_rate (xy_deriv (pair_deriv (g.newton ht).2)) (H.rate s hs)
+-    rw [xy_accel hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := clock_rate (xy_deriv (Ejection.spectator_law g.run.flight
+-      (g.future ht) (g.tail.apart ht))) (H.rate s hs)
+-    rw [xy_outer hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := (Slow.energy_rate g.run.flight (g.future ht) ho).comp s (H.rate s hs)
+-    rw [←xy_dot (pair_planar hv),xy_perturb hp,mul_comm] at hu
+-    rw [inner g H hs]
+-    exact hu
++lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s :=
++  Wave.Bridge.law_at g.toTrial H hs (g.positive (H.nonneg hs))
+ 
+ lemma balance (hs : 0 ≤ s) :
+     (transport f α e).H s = 3/4*(k-(transport f α e).j s) := by
+--- a/ThreeBody/SpaceFlyoutShiftExterior.lean
++++ b/ThreeBody/SpaceFlyoutShiftExterior.lean
+@@ -30,26 +30,8 @@
+ open Flyout (innerMass outerMass)
+ 
+ lemma conserved (ht : 0 ≤ t) (u w : E) :
+-    mass.angular (f t) (deriv f t) u w = mass.angular initial (Tilt.velocity p k) u w := by
+-  obtain ⟨F,hf⟩ := mass.exists_euler
+-  let J := fun s => mass.angular (f s) (deriv f s) u w
+-  have hj (s : ℝ) (hs : 0 ≤ s) : HasDerivAt J 0 s := by
+-    obtain ⟨hd,he⟩ := g.newton hs
+-    have hv := F.project_deriv hd
+-    have ha := F.project_deriv he
+-    rw [mass.project_accel hf] at ha
+-    have hn : ThreeBody.Dynamics F.frame 0 1 (massColumns F f (deriv f)) s := by
+-      refine ⟨Variational.safe_zero (Sundman.regular_columns F (g.never hs)),hv.fst,hv.snd,?_,?_⟩
+-      · rw [F.frame.matrix_zero]; exact ha.fst
+-      rw [F.frame.matrix_zero]; exact ha.snd
+-    exact (hn.angular u w).congr_of_eventuallyEq
+-      (Eventually.of_forall fun _ => mass.angular_eq hf f (deriv f) u w _)
+-  have hi : J t = J 0 := by
+-    have hb := increase (p₀:=J) ht (fun s hs => ⟨0,hj _ hs.1,le_rfl⟩)
+-    have hc := increase (p₀:=fun s => -J s) ht
+-      (fun s hs => ⟨_,(hj _ hs.1).neg,by norm_num⟩)
+-    exact le_antisymm (neg_le_neg_iff.mp hc) hb
+-  simpa only [J,g.run.position,g.run.velocity.deriv] using hi
++    mass.angular (f t) (deriv f t) u w = mass.angular initial (Tilt.velocity p k) u w :=
++  angular_on g.run ht (fun _ hs => ⟨g.never hs.1,g.newton hs.1⟩) u w
+ 
+ lemma fixed_total (ht : 0 ≤ t) :
+     Inclined.total mass (f t) (deriv f t) = Inclined.total mass initial (Tilt.velocity p k) :=
+@@ -57,24 +39,8 @@
+ 
+ lemma exterior_area (ht : 0 ≤ t) :
+     moment (jacobi mass f t) (deriv (jacobi mass f) t) =
+-    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) := by
+-  have hh := g.fixed_total ht
+-  have hv := (Flyout.offset_deriv mass (g.newton ht).1).deriv
+-  have h₀ : moment ((500:ℝ) • axis) (p • axis) = 0 := by
+-    ext i;fin_cases i <;> simp [moment] <;> ring
+-  rw [Inclined.total,Inclined.total,initial_offset,velocity_offset,h₀,
+-    show outerMass mass = 2/3 by norm_num [mass,outerMass,Masses.total],
+-    show innerMass mass = 1/2 by norm_num [mass,innerMass],smul_zero,add_zero] at hh
+-  change deriv (jacobi mass f) t = _ at hv
+-  rw [hv,BoundedPair.turn,BoundedPair.turn,g.run.position,g.run.velocity.deriv]
+-  change moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) = _
+-  have ha := congrArg (fun x : E => (3/2:ℝ) • x) hh
+-  rw [show moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t)) =
+-    (3/2:ℝ) • ((1/2:ℝ) • spin (f t) (deriv f t) +
+-      (2/3:ℝ) • moment (Flyout.offset mass (f t)) (Flyout.offset mass (deriv f t))) -
+-      (3/4:ℝ) • spin (f t) (deriv f t) by module,ha]
+-  unfold spin
+-  module
++    (3/4:ℝ) • (BoundedPair.turn f 0 - BoundedPair.turn f t) :=
++  Tilt.outer_balance g.run ht (fun _ hs => ⟨g.never hs.1,g.newton hs.1⟩)
+ 
+ lemma speed_bounds (ht : 0 ≤ t) :
+     99/100*p ≤ radialSpeed mass f t ∧ radialSpeed mass f t ≤ 71/70*p := by
+--- a/ThreeBody/SpaceFlyoutSlopeConserve.lean
++++ b/ThreeBody/SpaceFlyoutSlopeConserve.lean
+@@ -43,31 +43,37 @@
+   intro ha
+   exact vector_eq (fun v w => by rw [←angular_vector,ha,inner_zero_left])
+ 
++/-- On an ordinary segment, conservation uses only the equations up to the
++observation. No asymptotic assumptions on the launch enter the calculation. -/
++lemma angular_on (H : MaximalFlight M Q V D f) (ht : 0 ≤ t)
++    (regular : ∀ s ∈ Icc 0 t, Sundman.ordinary (f s) ∧
++      HasDerivAt f (deriv f s) s ∧ HasDerivAt (deriv f) (M.accel (f s)) s) (u w : E) :
++    M.angular (f t) (deriv f t) u w = M.angular Q V u w := by
++  obtain ⟨F,h⟩ := M.exists_euler
++  let Z := massColumns F f (deriv f)
++  have law (s : ℝ) (hs : s ∈ Icc 0 t) : Dynamics F.frame 0 1 Z s := by
++    obtain ⟨ho,hd,he⟩ := regular s hs
++    have hv := F.project_deriv hd
++    have ha := F.project_deriv he
++    rw [M.project_accel h] at ha
++    refine ⟨Variational.safe_zero (Sundman.regular_columns F ho),hv.fst,hv.snd,?_,?_⟩
++    · rw [F.frame.matrix_zero]; exact ha.fst
++    rw [F.frame.matrix_zero]; exact ha.snd
++  have der (s : ℝ) (hs : s ∈ Icc 0 t) := (law s hs).angular u w
++  rw [← H.position,← H.velocity.deriv,Masses.angular_eq h f (deriv f) u w t,
++    Masses.angular_eq h f (deriv f) u w 0]
++  exact constant_of_has_deriv_right_zero (a := 0) (b := t)
++    (fun s hs => (der s hs).continuousAt.continuousWithinAt)
++    (fun s hs => (der s (Ico_subset_Icc_self hs)).hasDerivWithinAt) t (right_mem_Icc.mpr ht)
++
+ namespace Approach
+ variable (g : Approach M e h Q V D f)
+ include g
+ 
+ lemma conserved (ht : 0 ≤ t) (u w : E) :
+-    M.angular (f t) (deriv f t) u w = M.angular Q V u w := by
+-  obtain ⟨F,hf⟩ := M.exists_euler
+-  let J := fun s => M.angular (f s) (deriv f s) u w
+-  have hj (s : ℝ) (hs : 0 ≤ s) : HasDerivAt J 0 s := by
+-    obtain ⟨_,hd,he⟩ := g.equations s hs
+-    have hv := F.project_deriv hd
+-    have ha := F.project_deriv he
+-    rw [M.project_accel hf] at ha
+-    have hn : Dynamics F.frame 0 1 (massColumns F f (deriv f)) s := by
+-      refine ⟨Variational.safe_zero (Sundman.regular_columns F (g.ordinary s hs)),hv.fst,hv.snd,?_,?_⟩
+-      · rw [F.frame.matrix_zero]; exact ha.fst
+-      rw [F.frame.matrix_zero]; exact ha.snd
+-    exact (hn.angular u w).congr_of_eventuallyEq
+-      (Eventually.of_forall fun _ => M.angular_eq hf f (deriv f) u w _)
+-  have hi : J t = J 0 := by
+-    have hb := increase (p₀:=J) ht (fun s hs => ⟨0,hj _ hs.1,le_rfl⟩)
+-    have hc := increase (p₀:=fun s => -J s) ht
+-      (fun s hs => ⟨_,(hj _ hs.1).neg,by norm_num⟩)
+-    exact le_antisymm (neg_le_neg_iff.mp hc) hb
+-  simpa only [J,g.motion.position,g.motion.velocity.deriv] using hi
++    M.angular (f t) (deriv f t) u w = M.angular Q V u w :=
++  angular_on g.motion ht (fun s hs =>
++    ⟨g.ordinary s hs.1,(g.equations s hs.1).2⟩) u w
+ 
+ lemma fixed_total (ht : 0 ≤ t) :
+     total M (f t) (deriv f t) = total M Q V :=
+--- a/ThreeBody/SpaceFlyoutWaveBridge.lean
++++ b/ThreeBody/SpaceFlyoutWaveBridge.lean
+@@ -49,6 +49,17 @@
+   ring
+ 
+ namespace Bridge
++
++/-- Only this estimate needs the lower bound on the rate of the clock. -/
++lemma outward (g : Slow.Trial p k D f) (H : Slow.Ray g.leg α) (hs : 0 ≤ s) :
++    500+24/100*p*s ≤ Detection.rho mass f (α s) := by
++  have ht := H.nonneg hs
++  have hd := g.tail.grows _ ht
++  rw [initial_radius g.run,sub_zero] at hd
++  have hb := mul_le_mul (Tilt.Kick.fast_pace g.fast) (g.forward H hs) (by positivity)
++    (by linarith [Tilt.Kick.fast_pace g.fast,g.fast])
++  nlinarith [mul_nonneg (show 0 ≤ p by linarith [g.fast]) hs]
++
+ variable (g : Chosen p k D f) (H : Slow.Ray g.leg α)
+ include H
+ 
+@@ -71,12 +82,7 @@
+ 
+ lemma far (hs : 0 ≤ s) : 500+24/100*p*s ≤ (transport f α e).R s := by
+   rw [outer g H hs]
+-  have ha := (Slow.of_chosen g).forward H hs
+-  have hd := g.room (H.nonneg hs)
+-  unfold BoundedPair.clearance at hd
+-  have hb := mul_le_mul (Tilt.Kick.fast_pace g.fast) ha (by positivity)
+-    (by linarith [Tilt.Kick.fast_pace g.fast,g.fast])
+-  nlinarith [mul_nonneg (show 0 ≤ p by linarith [g.fast]) hs]
++  exact outward (Slow.of_chosen g) H hs
+ 
+ end Bridge
+ 
+--- a/ThreeBody/SpaceFlyoutWaveMotion.lean
++++ b/ThreeBody/SpaceFlyoutWaveMotion.lean
+@@ -20,45 +20,53 @@
+   {s t r e p k a b R h c d : ℝ} {z w m n v : ℂ} {x y : E}
+ open Tilt RadialPhase
+ namespace Bridge
++
++/-- Newton's equations at one ordinary observation. Contacts at other
++times do not enter the differential argument. -/
++lemma law_at (g : Slow.Trial p k D f) (H : Slow.Ray g.leg α) (hs : 0 ≤ s)
++    (hr : 0 < lengthAt f (α s)) : (transport f α g.leg.e).Law s := by
++  let o := transport f α g.leg.e
++  have ht := H.nonneg hs
++  have ho := Ejection.outside_regular (g.tail.apart ht) hr
++  obtain ⟨_,dq,dv⟩ := (g.physical ht).regular ho
++  have exterior := (Flyout.offset_deriv mass dq.hasDerivAt).differentiableAt.hasDerivAt
++  have hp := plane_preserved g.run flat (flat_velocity _ _) (g.tail.future ht)
++  have inner : o.r s = lengthAt f (α s) := xy_norm (pair_planar hp)
++  have hv := velocity_planar g.run flat (flat_velocity _ _) (g.tail.future ht)
++  have hy : HasDerivAt o.y ((o.r s:ℂ)*o.v s) s := by
++    rw [inner]
++    exact clock_rate (α := α) (xy_deriv exterior) (H.rate s hs)
++  have hr₀ : 0 < o.R s := by
++    rw [show o.R s = Detection.rho mass f (α s) from xy_norm (flat_outer hp)]
++    exact g.tail.pos.trans (sub_pos.mp (g.tail.positive ht))
++  refine ⟨?_,hr₀,?_,?_,?_,hy,?_,?_,norm_rate hy hr₀⟩
++  · rw [inner]
++    exact hr
++  · rw [inner]
++    change instant mass (mass.energyOf initial (Tilt.velocity p k)) f _ = ‖xy (pair (deriv f _))‖^2/2-_
++    rw [instant_eq (g.physical ht) ho,xy_norm (pair_planar hv),specific,Kick.central]
++    rfl
++  · rw [inner]
++    exact clock_rate (α := α) (xy_deriv (pair_deriv dq.hasDerivAt)) (H.rate s hs)
++  · have hu := clock_rate (xy_deriv (pair_deriv dv)) (H.rate s hs)
++    rw [xy_accel hp] at hu
++    rw [inner]
++    exact hu
++  · have hu := clock_rate (xy_deriv (Ejection.spectator_law g.run.flight
++      (g.tail.future ht) (g.tail.apart ht))) (H.rate s hs)
++    rw [xy_outer hp] at hu
++    rw [inner]
++    exact hu
++  · have hu := (Slow.energy_rate g.run.flight (g.tail.future ht) ho).comp s (H.rate s hs)
++    rw [←xy_dot (pair_planar hv),xy_perturb hp,mul_comm] at hu
++    rw [inner]
++    exact hu
++
+ variable (g : Chosen p k D f) (H : Slow.Ray g.leg α)
+ include H
+ 
+-lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s := by
+-  let o := transport f α g.leg.e
+-  have ht := H.nonneg hs
+-  have ho := g.never ht
+-  have hp := plane_preserved g.run flat (flat_velocity _ _) (g.future ht)
+-  have hv := velocity_planar g.run flat (flat_velocity _ _) (g.future ht)
+-  have hy : HasDerivAt o.y ((o.r s:ℂ)*o.v s) s := by
+-    rw [show o.r s = lengthAt f (α s) from inner g H hs]
+-    have hq := clock_rate (xy_deriv (g.outskirts ht)) (H.rate s hs)
+-    exact hq
+-  have hr : 0 < o.R s := (show 0 < 500+24/100*p*s from by
+-    have ha := g.fast
+-    positivity).trans_le (far g H hs)
+-  refine ⟨?_,hr,?_,?_,?_,hy,?_,?_,norm_rate hy hr⟩
+-  · rw [inner g H hs]
+-    exact g.positive ht
+-  · rw [inner g H hs]
+-    change instant mass (mass.energyOf initial (Tilt.velocity p k)) f _ = ‖xy (pair (deriv f _))‖^2/2-_
+-    rw [instant_eq (g.physical ht) ho,xy_norm (pair_planar hv),specific,Kick.central]
+-    rfl
+-  · rw [inner g H hs]
+-    have hq := clock_rate (xy_deriv (pair_deriv (g.newton ht).1)) (H.rate s hs)
+-    exact hq
+-  · have hu := clock_rate (xy_deriv (pair_deriv (g.newton ht).2)) (H.rate s hs)
+-    rw [xy_accel hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := clock_rate (xy_deriv (Ejection.spectator_law g.run.flight
+-      (g.future ht) (g.tail.apart ht))) (H.rate s hs)
+-    rw [xy_outer hp] at hu
+-    rw [inner g H hs]
+-    exact hu
+-  · have hu := (Slow.energy_rate g.run.flight (g.future ht) ho).comp s (H.rate s hs)
+-    rw [←xy_dot (pair_planar hv),xy_perturb hp,mul_comm] at hu
+-    rw [inner g H hs]
+-    exact hu
++lemma law (hs : 0 ≤ s) : (transport f α g.leg.e).Law s :=
++  law_at (Slow.of_chosen g) H hs (g.positive (H.nonneg hs))
+ 
+ lemma balance (hs : 0 ≤ s) :
+     (transport f α e).H s = 3/4*(k-(transport f α e).j s) := by
+--- a/ThreeBody/SpaceGradient.lean
++++ b/ThreeBody/SpaceGradient.lean
+@@ -28,33 +28,18 @@
+ 
+ lemma K_rate (M : Masses) (e : ℝ) {v : Phase} (hz : HasDerivAt z v t) :
+     HasDerivAt (fun s => K M e (z s)) (dK M e (z t) v) t := by
+-  have x₁ : HasDerivAt (fun s => (z s).1.1) v.1.1 t := hz.fst.fst
+-  have y₁ : HasDerivAt (fun s => (z s).2.1) v.2.1 t := hz.snd.fst
+-  have x₂ : HasDerivAt (fun s => (z s).1.2.1) v.1.2.1 t := hz.fst.snd.fst
+-  have y₂ : HasDerivAt (fun s => (z s).2.2.1) v.2.2.1 t := hz.snd.snd.fst
+-  have x₃ : HasDerivAt (fun s => (z s).1.2.2) v.1.2.2 t := hz.fst.snd.snd
+-  have y₃ : HasDerivAt (fun s => (z s).2.2.2) v.2.2.2 t := hz.snd.snd.snd
+-  have a₁ : HasDerivAt (fun s => r₁ (z s)) (2 * ⟪(z t).1.1,v.1.1⟫) t :=
+-    x₁.norm_sq
+-  have f₁ : HasDerivAt (fun s => d₁ M (z s)) (α₁ M * (2 * ⟪(z t).2.1,v.2.1⟫) / 8) t :=
+-    ((y₁.norm_sq.const_mul (α₁ M)).div_const 8).sub_const (c₁ M)
+-  have b₁' : HasDerivAt (fun s => b₁ (z s))
+-      (db (z t).1.1 (z t).2.1 v.1.1 v.2.1) t :=
+-    B_rate hz.fst.fst hz.snd.fst
+-  have a₂ : HasDerivAt (fun s => r₂ (z s)) (2 * ⟪(z t).1.2.1,v.1.2.1⟫) t :=
+-    x₂.norm_sq
+-  have f₂ : HasDerivAt (fun s => d₂ M (z s)) (α₂ M * (2 * ⟪(z t).2.2.1,v.2.2.1⟫) / 8) t :=
+-    ((y₂.norm_sq.const_mul (α₂ M)).div_const 8).sub_const (c₂ M)
+-  have b₂' : HasDerivAt (fun s => b₂ (z s))
+-      (db (z t).1.2.1 (z t).2.2.1 v.1.2.1 v.2.2.1) t :=
+-    B_rate hz.fst.snd.fst hz.snd.snd.fst
+-  have a₃ : HasDerivAt (fun s => r₃ (z s)) (2 * ⟪(z t).1.2.2,v.1.2.2⟫) t :=
+-    x₃.norm_sq
+-  have f₃ : HasDerivAt (fun s => d₃ M (z s)) (α₃ M * (2 * ⟪(z t).2.2.2,v.2.2.2⟫) / 8) t :=
+-    ((y₃.norm_sq.const_mul (α₃ M)).div_const 8).sub_const (c₃ M)
+-  have b₃' : HasDerivAt (fun s => b₃ (z s))
+-      (db (z t).1.2.2 (z t).2.2.2 v.1.2.2 v.2.2.2) t :=
+-    B_rate hz.fst.snd.snd hz.snd.snd.snd
++  -- Work edge by edge. Let Lean infer each derivative from the two projections.
++  have a₁ : HasDerivAt (fun s => r₁ (z s)) _ t := HasDerivAt.norm_sq hz.fst.fst
++  have a₂ : HasDerivAt (fun s => r₂ (z s)) _ t := HasDerivAt.norm_sq hz.fst.snd.fst
++  have a₃ : HasDerivAt (fun s => r₃ (z s)) _ t := HasDerivAt.norm_sq hz.fst.snd.snd
++  have kin (a c : ℝ) {w : ℝ → U} {y : U} (hw : HasDerivAt w y t) :=
++    ((hw.norm_sq.const_mul a).div_const 8).sub_const c
++  have f₁ : HasDerivAt (fun s => d₁ M (z s)) _ t := kin (α₁ M) (c₁ M) hz.snd.fst
++  have f₂ : HasDerivAt (fun s => d₂ M (z s)) _ t := kin (α₂ M) (c₂ M) hz.snd.snd.fst
++  have f₃ : HasDerivAt (fun s => d₃ M (z s)) _ t := kin (α₃ M) (c₃ M) hz.snd.snd.snd
++  have b₁' : HasDerivAt (fun s => b₁ (z s)) _ t := B_rate hz.fst.fst hz.snd.fst
++  have b₂' : HasDerivAt (fun s => b₂ (z s)) _ t := B_rate hz.fst.snd.fst hz.snd.snd.fst
++  have b₃' : HasDerivAt (fun s => b₃ (z s)) _ t := B_rate hz.fst.snd.snd hz.snd.snd.snd
+   have g := (((a₂.mul a₃).mul f₁).add ((a₃.mul a₁).mul f₂)).add ((a₁.mul a₂).mul f₃)
+   have h₁ := g.sub ((a₃.const_mul M.m₂⁻¹).mul (b₁'.inner ℝ b₂'))
+   have h₂ := h₁.sub ((a₁.const_mul M.m₃⁻¹).mul (b₂'.inner ℝ b₃'))
+--- a/ThreeBody/SpatialAxialEvent.lean
++++ b/ThreeBody/SpatialAxialEvent.lean
+@@ -42,26 +42,21 @@
+     (ht : s∈F) (mt : Eight (inertiaAt M f) s (inertiaAt N g) s) :
+     SameStart M N P V Q W := by
+   obtain ⟨r,B,v,hr,hg,L,_,hi⟩ := Scale.ambiguity K (regular_launch K) M.grav
+-  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v := by
+-    filter_upwards [L.flight.isOpen.mem_nhds ht] with u hu
+-    exact hi hu
++  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v :=
++    hi.eventuallyEq_of_mem (L.flight.isOpen.mem_nhds ht)
+   exact (j.link H L hg.symm ht (mt.right he)).same_date.synced H hr
+ 
+ theorem orbit (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g) :
+     (s∈F ∧ Eight (inertiaAt M f) s (inertiaAt N g) s) ↔ SameOrbit M N P V Q W D F f g := by
+   refine ⟨fun h => (j.start H K h.1 h.2).orbit H K (regular_launch H) (regular_launch K),?_⟩
+-  intro h
+-  obtain ⟨hf,he⟩ := local_record H (h.start.record H K (regular_launch H) (regular_launch K)) j.here
+-  exact ⟨hf,j.eight_germ he⟩
++  exact fun h => (h.near H j.here).imp_right j.eight_germ
+ 
+ theorem alone (H : MaximalFlight M P V D f) : EightAlone M P V D f s := by
+   obtain ⟨z,b,hz⟩ := j.augmented
+   refine ⟨z,b,hz,?_⟩
+   intro N Q W F g K
+   refine ⟨fun h => (j.orbit H K).mp ⟨h.1,z,b,hz,h.2⟩,?_⟩
+-  intro h
+-  obtain ⟨hf,he⟩ := local_record H (h.start.record H K (regular_launch H) (regular_launch K)) j.here
+-  exact ⟨hf,hz.transport he⟩
++  exact fun h => (h.near H j.here).imp_right hz.transport
+ 
+ end AxialEvent
+ 
+--- a/ThreeBody/SpatialBallFlow.lean
++++ b/ThreeBody/SpatialBallFlow.lean
+@@ -25,41 +25,9 @@
+ 
+ theorem ball_flow (M : Masses) (e : ℝ) (hx : sq A ≤ 1) :
+     ∃ v : ℝ → Sphere, v 0 = A ∧ Bounded M e v := by
+-  obtain ⟨f,hf,F⟩ := forward_ball M e 1 hx
+-  obtain ⟨g,hg,G⟩ := forward_ball M e (-1) hx
+-  let y (t : ℝ) := if t ≤ 0 then g (-t) else f t
+-  have hl (t : ℝ) (ht : t ≤ 0) : y t = g (-t) := ite_eq_left ht
+-  have hr (t : ℝ) (ht : 0 ≤ t) : y t = f t := by
+-    rcases ht.eq_or_lt with hn|hn
+-    · rw [←hn,hl 0 le_rfl,neg_zero,hg,hf]
+-    exact ite_eq_right hn.not_ge
+-  have dl (t : ℝ) (ht : t ≤ 0) :
+-      HasDerivAt (fun s => g (-s)) (sphereField M e (y t)) t := by
+-    rw [hl t ht]
+-    have hd := (G (-t) (neg_nonneg.mpr ht)).2.scomp t (hasDerivAt_id' t).neg
+-    simpa only [signedField,Function.comp_def,Pi.neg_apply,neg_one_smul,neg_neg] using hd
+-  have dr (t : ℝ) (ht : 0 ≤ t) : HasDerivAt f (sphereField M e (y t)) t := by
+-    rw [hr t ht]
+-    simpa only [signedField,one_smul] using (F t ht).2
+-  refine ⟨y,(hr 0 le_rfl).trans hf,?_,?_⟩
+-  · intro t
+-    rcases lt_trichotomy t 0 with ht|rfl|ht
+-    · exact (dl t ht.le).congr_of_eventuallyEq
+-        (eventually_of_mem (ge_mem_nhds ht) fun u hu => hl u hu)
+-    · have h₁ : HasDerivWithinAt y (sphereField M e (y 0)) (Iic 0) 0 :=
+-        (dl 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hl u hu) self_mem_Iic
+-      have h₂ : HasDerivWithinAt y (sphereField M e (y 0)) (Ici 0) 0 :=
+-        (dr 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hr u hu) self_mem_Ici
+-      exact (h₁.union h₂).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-    exact (dr t ht.le).congr_of_eventuallyEq
+-      (eventually_of_mem (le_mem_nhds ht) fun u hu => hr u hu)
+-  intro t
+-  apply block_bound
+-  rcases le_total t 0 with ht|ht
+-  · rw [hl t ht]
+-    exact (G _ (neg_nonneg.mpr ht)).1
+-  rw [hr t ht]
+-  exact (F _ ht).1
++  obtain ⟨v,hv,H⟩ := join_flows (sphereField M e) (fun x => sq x ≤ 1)
++    (fun k _ => by simpa only [signedField] using forward_ball M e k hx)
++  exact ⟨v,hv,fun t => (H t).2,fun t => block_bound (H t).1⟩
+ 
+ lemma Bounded.shift (hv : Bounded M e v) (t : ℝ) :
+     Bounded M e (fun s => v (t+s)) :=
+--- a/ThreeBody/SpatialContact.lean
++++ b/ThreeBody/SpatialContact.lean
+@@ -29,33 +29,24 @@
+ lemma clear_punctured (h : Valid M e (z t)) (hp : 0 < R (z t))
+     (hd : HasDerivAt z (flow M e (z t)) t) :
+     ∀ᶠ s in 𝓝[≠] t, Clear z s := by
+-  have hh := hd.continuousAt
+-  have hb := β_pos M e (z t)
++  have stable {w : Phase → ℝ} (hw : Continuous w) (pos : 0 < w (z t)) :
++      ∀ᶠ s in 𝓝[≠] t, 0 < w (z s) :=
++    ((hw.continuousAt.comp hd.continuousAt).eventually (lt_mem_nhds pos)).filter_mono
++      nhdsWithin_le_nhds
+   rcases (vol_nonneg (z t)).eq_or_lt with hv|hv
+-  · have h₁ (ha : 0 < r₁ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₁ (z s) :=
+-      ((r₁_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
+-    have h₂ (ha : 0 < r₂ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₂ (z s) :=
+-      ((r₂_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
+-    have h₃ (ha : 0 < r₃ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₃ (z s) :=
+-      ((r₃_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
++  · have hb := β_pos M e (z t)
+     rcases h.binary hp hv.symm with ⟨_,a,b,c⟩|⟨_,a,b,c⟩|⟨_,a,b,c⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.1) (β M e (z t) • (field M e (z t)).1.1) t :=
+-        hd.fst.fst
+-      filter_upwards [simple_root hx hb c,h₂ a,h₃ b] with s hr hs ht
++    · filter_upwards [simple_root (x := fun s => (z s).1.1) hd.fst.fst hb c,
++        stable r₂_continuous a,stable r₃_continuous b] with s hr hs ht
+       exact (vol_pos _).mpr ⟨hr,hs,ht⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.2.1) (β M e (z t) • (field M e (z t)).1.2.1) t :=
+-        hd.fst.snd.fst
+-      filter_upwards [simple_root hx hb c,h₃ a,h₁ b] with s hr hs ht
+-      exact (vol_pos _).mpr ⟨ht,hr,hs⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.2.2) (β M e (z t) • (field M e (z t)).1.2.2) t :=
+-        hd.fst.snd.snd
+-      filter_upwards [simple_root hx hb c,h₁ a,h₂ b] with s hr hs ht
+-      exact (vol_pos _).mpr ⟨hs,ht,hr⟩
+-  exact ((vol_continuous.continuousAt.comp hh).eventually (lt_mem_nhds hv)).filter_mono
+-    nhdsWithin_le_nhds
++    · filter_upwards [stable r₁_continuous b,
++        simple_root (x := fun s => (z s).1.2.1) hd.fst.snd.fst hb c,stable r₃_continuous a]
++        with s hr hs ht
++      exact (vol_pos _).mpr ⟨hr,hs,ht⟩
++    · filter_upwards [stable r₁_continuous a,stable r₂_continuous b,
++        simple_root (x := fun s => (z s).1.2.2) hd.fst.snd.snd hb c] with s hr hs ht
++      exact (vol_pos _).mpr ⟨hr,hs,ht⟩
++  exact stable vol_continuous hv
+ 
+ namespace Run
+ variable (H : Run M e z)
+--- a/ThreeBody/SpatialEveryRemote.lean
++++ b/ThreeBody/SpatialEveryRemote.lean
+@@ -47,7 +47,7 @@
+   refine ⟨fun h => (one_record H K he hb).mp
+     (Signal.from_samples H K (regular_launch H) (regular_launch K) ht h),?_⟩
+   intro h
+-  exact (((local_record H (h.record H K) ht.1).2).filter_mono nhdsWithin_le_nhds).frequently
++  exact (((h.same.near H ht.1).2).filter_mono nhdsWithin_le_nhds).frequently
+ 
+ /-- The order away from contact is uniform but unspecified. -/
+ theorem one_regular :
+--- a/ThreeBody/SpatialEverySixteen.lean
++++ b/ThreeBody/SpatialEverySixteen.lean
+@@ -31,11 +31,17 @@
+   have he : chart p t =ᶠ[𝓝 0] chart q t := h.comp_tendsto hl
+   exact fun i _ => he.iteratedDeriv_eq i
+ 
++/-- The inertia functions agree near the physical date, hence all orders
++agree in the common cubic chart, even at a binary collision. -/
++lemma SameOrbit.jet (h : SameOrbit M N P V Q W D F f g)
++    (H : MaximalFlight M P V D f) (ht : t ∈ D) (n : ℕ) :
++    t ∈ F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t :=
++  (h.near H ht).imp_right fun he => jet_of_near he n
++
+ lemma chart_record (h : Signal.SameRecord M N D F f g)
+     (H : MaximalFlight M P V D f) (ht : t∈D) (n : ℕ) :
+-    t∈F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t := by
+-  obtain ⟨hu,he⟩ := local_record H h ht
+-  exact ⟨hu,jet_of_near he n⟩
++    t∈F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t :=
++  (local_record H h ht).imp_right fun he => jet_of_near he n
+ 
+ /-- The candidate need only exist on the given date. Any one collision
+ of the observed system works. The two mass lists, gravity and energy
+@@ -44,7 +50,7 @@
+     (he : M.energyOf Q W=M.energyOf P V) (ht : t∈D) (hb : ¬Sundman.ordinary (f t)) :
+     (t∈F ∧ Jet 16 (inertiaAt M f) t (inertiaAt M g) t) ↔
+       FixedOrbit M P V Q W D F f g := by
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht _⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H ht _⟩
+   have a : Tested 16 M P V Q W D F f g t := ⟨H,K,he,⟨ht,h.1⟩,h.2⟩
+   exact (a.any_pair hb).orbit H K
+ 
+@@ -65,6 +71,6 @@
+     (t∈F ∧ Jet 16 (inertiaAt M f) t (inertiaAt M g) t) ↔
+       SameOrbit M M P V Q W D F f g :=
+   ⟨fun h => ((sixteen_orbit H K he ht hb).mp h).same,
+-    fun h => chart_record (h.start.record H K (regular_launch H) (regular_launch K)) H ht _⟩
++    fun h => h.jet H ht _⟩
+ 
+ end ThreeBody.Space.Tidal.LongRange.Impact
+--- a/ThreeBody/SpatialEveryThreshold.lean
++++ b/ThreeBody/SpatialEveryThreshold.lean
+@@ -39,7 +39,7 @@
+       SameOrbit M N P V Q W D F f g) : DeterminesAt n M P V D f t := by
+   intro N Q W F g K
+   exact ⟨fun hi => h K hi.1 hi.2,fun hi =>
+-    chart_record (hi.start.record H K (regular_launch H) (regular_launch K)) H ht n⟩
++    hi.jet H ht n⟩
+ 
+ lemma DeterminesAt.raise {m : ℕ} (h : DeterminesAt n M P V D f t)
+     (H : MaximalFlight M P V D f) (ht : t∈D) (hn : n≤m) : DeterminesAt m M P V D f t := by
+--- a/ThreeBody/SpatialEveryTilt.lean
++++ b/ThreeBody/SpatialEveryTilt.lean
+@@ -36,9 +36,7 @@
+   · rintro ⟨ht,h⟩
+     obtain ⟨X,Z,u,hr,L,hh⟩ := h.determine j H K ht rfl he hz hn
+     exact (history_start H ⟨X,Z,u,hr,L,hh.history⟩).orbit H K
+-  intro h
+-  obtain ⟨ht,hi⟩ := local_record H (h.record H K) j.here
+-  exact ⟨ht,j.nine_germ hi⟩
++  exact fun h => (h.same.near H j.here).imp_right j.nine_germ
+ 
+ theorem thirteen_orbit (H : MaximalFlight M P V D f) (K : MaximalFlight M Q W F g)
+     (he : M.energyOf Q W=M.energyOf P V) (j : Sight M (M.energyOf P V) D f t d)
+--- a/ThreeBody/SpatialFourthOrbit.lean
++++ b/ThreeBody/SpatialFourthOrbit.lean
+@@ -57,7 +57,7 @@
+     (t∈F ∧ Jet n (inertiaAt M f) t (inertiaAt N g) t) ↔ SameOrbit M N P V Q W D F f g := by
+   refine ⟨fun h => (j.start H K h.1 hr hn h.2).orbit H K (regular_launch H) (regular_launch K),?_⟩
+   intro h
+-  exact chart_record (h.start.record H K (regular_launch H) (regular_launch K)) H j.here n
++  exact h.jet H j.here n
+ 
+ /-- The candidate can have different gravity, masses, energy, angular
+ momentum and collision pair. -/
+--- a/ThreeBody/SpatialFourthUniversal.lean
++++ b/ThreeBody/SpatialFourthUniversal.lean
+@@ -36,7 +36,7 @@
+     (he : M.energyOf Q W=M.energyOf P V) (j : Sight M (M.energyOf P V) D f t d)
+     (hn : ¬LastTie M (jacobi M f t) (deriv (jacobi M f) t) d) :
+     (t∈F ∧ Jet 15 (inertiaAt M f) t (inertiaAt M g) t) ↔ FixedOrbit M P V Q W D F f g := by
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H j.here 15⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H j.here 15⟩
+   exact (history_start H (from_fifteen H K (regular_launch H) (regular_launch K)
+     he j h.1 hn h.2)).orbit H K
+ 
+@@ -57,9 +57,9 @@
+     have hc := (labels_split f t).mpr (Or.inl j.sight.zero)
+     have ho := (h j.maximal k.maximal j.total k.total j.sight.here hc).mp
+       ⟨k.sight.here,hj.mono (by omega)⟩
+-    exact hk (chart_record (ho.record j.maximal k.maximal) j.maximal j.sight.here 16).2
++    exact hk (ho.same.jet j.maximal j.sight.here 16).2
+   intro hn P V Q W D F f g t H K hp hq ht hc
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht n⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H ht n⟩
+   exact (sixteen_orbit H K (hq.trans hp.symm) ht hc).mp ⟨h.1,h.2.mono hn⟩
+ 
+ theorem fixed_minimum (M : Masses) (e : ℝ) :
+--- a/ThreeBody/SpatialGlobal.lean
++++ b/ThreeBody/SpatialGlobal.lean
+@@ -34,41 +34,38 @@
+   simpa only [neg_neg] using a.same b (fun _ h => along_smooth M e _ h)
+     (by simpa only [neg_zero] using he) (right_mem_Icc.mpr (neg_nonneg.mpr ht))
+ 
++/-- Construct a complete path from two forward paths, one for each sign of
++the field. The common initial point makes their derivatives agree after
++reversing the second clock. The two paths preserve the same predicate. -/
++lemma join_flows {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
++    (F : X → X) (P : X → Prop) {x : X}
++    (half : ∀ k : ℝ, ‖k‖ = 1 → ∃ z : ℝ → X, z 0 = x ∧
++      ∀ t ≥ 0, P (z t) ∧ HasDerivAt z (k • F (z t)) t) :
++    ∃ y : ℝ → X, y 0 = x ∧ ∀ t, P (y t) ∧ HasDerivAt y (F (y t)) t := by
++  obtain ⟨z,hz,h⟩ := half 1 (by simp)
++  obtain ⟨w,hw,g⟩ := half (-1) (by simp)
++  let y := splice (fun s => w (-s)) z 0
++  have h₀ : z 0 = w (-0) := by rw [neg_zero,hw,hz]
++  have hl (s : ℝ) (hs : s ≤ 0) : y s = w (-s) := before _ _ hs
++  have hr (s : ℝ) (hs : 0 ≤ s) : y s = z s := by
++    simpa only [sub_zero] using after (z := fun u => w (-u)) h₀ hs
++  refine ⟨y,(hr 0 le_rfl).trans hz,fun t => ⟨?_,?_⟩⟩
++  · rcases le_total t 0 with ht|ht
++    · rw [hl t ht]; exact (g _ (neg_nonneg.mpr ht)).1
++    rw [hr t ht]; exact (h _ ht).1
++  apply derivative_on_sides (l := fun s => w (-s)) hl hr
++  · intro ht
++    rw [hl t ht]
++    have hd := (g (-t) (neg_nonneg.mpr ht)).2.scomp t (hasDerivAt_id' t).neg
++    simpa only [Function.comp_def, Pi.neg_apply, neg_one_smul, neg_neg] using hd
++  intro ht
++  rw [hr t ht]
++  simpa only [one_smul] using (h t ht).2
++
+ theorem complete_flow (M : Masses) (e : ℝ) (hp : 0 < R p) :
+     ∃! z : ℝ → Phase, z 0 = p ∧ Full M e z := by
+-  obtain ⟨z,hz,h⟩ := forward M e hp (k := 1) (by simp)
+-  obtain ⟨w,hw,h'⟩ := forward M e hp (k := -1) (by simp)
+-  let y (t : ℝ) := if t ≤ 0 then w (-t) else z t
+-  have hl (t : ℝ) (ht : t ≤ 0) : y t = w (-t) := ite_eq_left ht
+-  have hr (t : ℝ) (ht : 0 ≤ t) : y t = z t := by
+-    rcases ht.eq_or_lt with hn|hn
+-    · rw [← hn,hl 0 le_rfl,neg_zero,hw,hz]
+-    exact ite_eq_right hn.not_ge
+-  have dl (t : ℝ) (ht : t ≤ 0) :
+-      HasDerivAt (fun s => w (-s)) (flow M e (y t)) t := by
+-    rw [hl t ht]
+-    have hd := (h' (-t) (neg_nonneg.mpr ht)).2.scomp t (hasDerivAt_id' t).neg
+-    simpa only [along,Function.comp_def,Pi.neg_apply,neg_one_smul,neg_neg] using hd
+-  have dr (t : ℝ) (ht : 0 ≤ t) : HasDerivAt z (flow M e (y t)) t := by
+-    rw [hr t ht]
+-    simpa only [along,one_smul] using (h t ht).2
+-  have h₀ := (hr 0 le_rfl).trans hz
+-  have hc : Full M e y := by
+-    intro t
+-    constructor
+-    · rcases le_total t 0 with ht|ht
+-      · rw [hl t ht]; exact (h' _ (neg_nonneg.mpr ht)).1
+-      rw [hr t ht]; exact (h _ ht).1
+-    rcases lt_trichotomy t 0 with ht|rfl|ht
+-    · exact (dl t ht.le).congr_of_eventuallyEq
+-        (eventually_of_mem (ge_mem_nhds ht) fun u hu => hl u hu)
+-    · have h₁ : HasDerivWithinAt y (flow M e (y 0)) (Iic 0) 0 :=
+-        (dl 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hl u hu) self_mem_Iic
+-      have h₂ : HasDerivWithinAt y (flow M e (y 0)) (Ici 0) 0 :=
+-        (dr 0 le_rfl).hasDerivWithinAt.congr_of_mem (fun u hu => hr u hu) self_mem_Ici
+-      exact (h₁.union h₂).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-    exact (dr t ht.le).congr_of_eventuallyEq
+-      (eventually_of_mem (le_mem_nhds ht) fun u hu => hr u hu)
+-  exact ⟨y,⟨h₀,hc⟩,fun _ hh => hh.2.unique hc (hh.1.trans h₀.symm)⟩
++  obtain ⟨y,hy,g⟩ := join_flows (flow M e) (fun z => 0 < R z)
++    (fun _ hk => forward M e hp hk.le)
++  exact ⟨y,⟨hy,g⟩,fun _ h => h.2.unique g (h.1.trans hy.symm)⟩
+ 
+ end ThreeBody.Space
+--- a/ThreeBody/SpatialImprintRecurrent.lean
++++ b/ThreeBody/SpatialImprintRecurrent.lean
+@@ -44,8 +44,7 @@
+     apply h.mono
+     rintro z ⟨hz,h₁,h₂,h₃⟩
+     refine ⟨hz,h₁,h₂,h₃.right ?_⟩
+-    filter_upwards [L.flight.isOpen.mem_nhds h₂] with u hu
+-    exact he hu
++    exact he.eventuallyEq_of_mem (L.flight.isOpen.mem_nhds h₂)
+   exact ⟨r,B,v,hr,L,hl,ha.reconstruct H L ho hg.symm⟩
+ 
+ theorem eight_start (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g)
+@@ -56,7 +55,7 @@
+     obtain ⟨_,_,_,hs,_,_,hh⟩ := h.scaled H K ho
+     exact hh.synced H hs
+   intro h
+-  obtain ⟨ht,he⟩ := tail_of_record ho (h.record H K (regular_launch H) (regular_launch K))
++  obtain ⟨ht,he⟩ := tail_of_size ho (h.orbit H K (regular_launch H) (regular_launch K)).agreement
+   exact FrequentlyEight.record H ho hc ht he
+ 
+ /-- Any positive masses on both sides. For the true system a spectator
+@@ -84,6 +83,6 @@
+   · rintro ⟨ht,he⟩
+     have hs := (eight_start H K ho hc).mp (FrequentlyEight.record H ho hc ht he)
+     exact hs.orbit H K (regular_launch H) (regular_launch K)
+-  exact fun h => tail_of_record ho ((recurrent_record_iff H K ho hc).mpr h.start)
++  exact fun h => tail_of_size ho h.agreement
+ 
+ end ThreeBody.Space.Tidal.LongRange.Impact
+--- a/ThreeBody/SpatialImprintTest.lean
++++ b/ThreeBody/SpatialImprintTest.lean
+@@ -37,9 +37,8 @@
+     (ht : s∈F) (mt : Matches (inertiaAt M f) s (inertiaAt N g) s) :
+     SameStart M N P V Q W := by
+   obtain ⟨r,B,v,hr,hg,L,_,hi⟩ := Scale.ambiguity K (regular_launch K) M.grav
+-  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v := by
+-    filter_upwards [L.flight.isOpen.mem_nhds ht] with u hu
+-    exact hi hu
++  have he : inertiaAt N g =ᶠ[𝓝 s] inertiaAt B v :=
++    hi.eventuallyEq_of_mem (L.flight.isOpen.mem_nhds ht)
+   obtain ⟨hd,hc,h,a,hk,hz⟩ := hs
+   have h₁ := single_link H L hk hz hg.symm hd hc ht (mt.right he)
+   exact h₁.same_date.synced H hr
+@@ -50,8 +49,8 @@
+     (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g) :
+     (s∈F ∧ Matches (inertiaAt M f) s (inertiaAt N g) s) ↔ SameStart M N P V Q W := by
+   refine ⟨fun h => hs.agreement H K h.1 h.2,fun h => ?_⟩
+-  obtain ⟨hf,he⟩ := local_record H (h.record H K (regular_launch H) (regular_launch K)) hs.1
+-  exact ⟨hf,same_packet H hs.1 hs.2.1 he⟩
++  exact ((h.orbit H K (regular_launch H) (regular_launch K)).near H hs.1).imp_right
++    (same_packet H hs.1 hs.2.1)
+ 
+ theorem Isolating.orbit (hs : Isolating M P V D f s)
+     (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g) :
+--- a/ThreeBody/SpatialOddTestParity.lean
++++ b/ThreeBody/SpatialOddTestParity.lean
+@@ -75,7 +75,7 @@
+   have hl := (k.future r (by simpa using j.run.sight.here)).1
+   have K := Transpose.maximal k.second
+   have ho := (sixteen_orbit j'.run.maximal K he j'.run.sight.here j'.hit).mp ⟨hl,hk⟩
+-  have hm := (chart_record (ho.record j'.run.maximal K) j'.run.maximal j'.run.sight.here n).2
++  have hm := (ho.same.jet j'.run.maximal j'.run.sight.here n).2
+   exact (j'.whole.reads n).symm.trans (((term_jet _ _ _ _ _).mp hm n le_rfl).trans (heq n))
+ 
+ lemma odd (hi : Possible i) (hn : n%2=1) : record (opposite i) n= -record i n := by
+--- a/ThreeBody/SpatialParityMirror.lean
++++ b/ThreeBody/SpatialParityMirror.lean
+@@ -86,8 +86,7 @@
+       ((low i hm).trans (congrArg _ (hi.low h₀).symm)))
+   have hl := (k.future r (by simpa using j.run.sight.here)).1
+   have ho := (sixteen_orbit j'.run.maximal k.second he j'.run.sight.here j'.hit).mp ⟨hl,hk⟩
+-  have hm := (chart_record (ho.record j'.run.maximal k.second)
+-    j'.run.maximal j'.run.sight.here n).2
++  have hm := (ho.same.jet j'.run.maximal j'.run.sight.here n).2
+   exact (j'.whole.reads n).symm.trans (((term_jet _ _ _ _ _).mp hm n le_rfl).trans (heq n))
+ 
+ end Parity
+--- a/ThreeBody/SpatialSignalMeasured.lean
++++ b/ThreeBody/SpatialSignalMeasured.lean
+@@ -25,10 +25,14 @@
+   ∃ Q W F g, MaximalFlight N Q W F g ∧ Sundman.ordinary Q ∧
+     ∀ i ≤ n, iteratedDeriv i p 0 = iteratedDeriv i (inertiaAt N g) 0
+ 
++lemma tail_of_size (ho : Outcome D f)
++    (h : D = F ∧ EqOn (inertiaAt M f) (inertiaAt N g) D) :
++    (∀ᶠ t in atTop, t ∈ F) ∧ inertiaAt M f =ᶠ[atTop] inertiaAt N g :=
++  ⟨h.1 ▸ eventually_in ho,h.2.eventuallyEq_of_mem (eventually_in ho)⟩
++
+ lemma tail_of_record (ho : Outcome D f) (h : Signal.SameRecord M N D F f g) :
+-    (∀ᶠ t in atTop, t ∈ F) ∧ inertiaAt M f =ᶠ[atTop] inertiaAt N g := by
+-  have ht := eventually_in ho
+-  exact ⟨h.lifetime ▸ ht,ht.mono fun _ h₀ => h.size h₀⟩
++    (∀ᶠ t in atTop, t ∈ F) ∧ inertiaAt M f =ᶠ[atTop] inertiaAt N g :=
++  tail_of_size ho ⟨h.lifetime,h.size⟩
+ 
+ theorem allowed_record (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g)
+     (ho : Outcome D f) (hc : Contacts f) (he : Signal.SameRecord M N D F f g)
+--- a/ThreeBody/SpatialSignalStart.lean
++++ b/ThreeBody/SpatialSignalStart.lean
+@@ -49,9 +49,11 @@
+   intro t ht
+   exact (he t ht).trans (congrArg k.apply (hu t (hd ▸ ht)))
+ 
+-lemma SameOrbit.size (h : SameOrbit M N P V Q W D F f g) :
+-    EqOn (inertiaAt M f) (inertiaAt N g) D := by
+-  obtain ⟨s,B,k,hs,hb,_,R,x,y,_,_,he⟩ := h
++/-- A fixed similarity identifies the domains and the entire size functions. -/
++lemma SameOrbit.agreement (h : SameOrbit M N P V Q W D F f g) :
++    D = F ∧ EqOn (inertiaAt M f) (inertiaAt N g) D := by
++  obtain ⟨s,B,k,hs,hb,hd,R,x,y,_,_,he⟩ := h
++  refine ⟨hd,?_⟩
+   intro t ht
+   dsimp only at he
+   unfold inertiaAt
+@@ -60,14 +62,21 @@
+       rw [←he t ht,shift_spread,Ejection.Frame.spread]
+     _ = N.spread (g t) := by rw [←hb,k.spread,hs.spread]
+ 
++lemma SameOrbit.size (h : SameOrbit M N P V Q W D F f g) :
++    EqOn (inertiaAt M f) (inertiaAt N g) D :=
++  h.agreement.2
++
++lemma SameOrbit.near (h : SameOrbit M N P V Q W D F f g)
++    (H : MaximalFlight M P V D f) (ht : t ∈ D) :
++    t ∈ F ∧ inertiaAt M f =ᶠ[𝓝 t] inertiaAt N g :=
++  ⟨h.agreement.1 ▸ ht,h.size.eventuallyEq_of_mem (H.flight.isOpen.mem_nhds ht)⟩
++
+ theorem SameStart.record (h : SameStart M N P V Q W)
+     (H : MaximalFlight M P V D f) (K : MaximalFlight N Q W F g)
+     (hp : Sundman.ordinary P) (hq : Sundman.ordinary Q) :
+     Signal.SameRecord M N D F f g := by
+-  have he := (h.orbit H K hp hq).size
+-  refine Signal.from_samples H K hp hq ⟨H.flight.origin,K.flight.origin⟩ ?_
+-  apply Eventually.frequently
+-  filter_upwards [mem_nhdsWithin_of_mem_nhds (H.flight.isOpen.mem_nhds H.flight.origin)] with t ht
+-  exact he ht
++  have he := ((h.orbit H K hp hq).near H H.flight.origin).2
++  exact Signal.from_samples H K hp hq ⟨H.flight.origin,K.flight.origin⟩
++    (he.filter_mono nhdsWithin_le_nhds).frequently
+ 
+ end ThreeBody.Space.Tidal.LongRange.Impact
+--- a/ThreeBody/SpatialSignalTests.lean
++++ b/ThreeBody/SpatialSignalTests.lean
+@@ -40,9 +40,7 @@
+ 
+ lemma local_record (H : MaximalFlight M P V D f) (hh : Signal.SameRecord M N D F f g)
+     (ht : t ∈ D) : t ∈ F ∧ inertiaAt M f =ᶠ[𝓝 t] inertiaAt N g := by
+-  refine ⟨hh.lifetime ▸ ht,?_⟩
+-  filter_upwards [H.flight.isOpen.mem_nhds ht] with u hu
+-  exact hh.size hu
++  exact ⟨hh.lifetime ▸ ht,hh.size.eventuallyEq_of_mem (H.flight.isOpen.mem_nhds ht)⟩
+ 
+ /-- Transfer to two distinct omitted masses. The comparison data may all be
+ taken away from both contacts. No total mass or list of masses is assumed. -/
+--- a/ThreeBody/SpatialSplitEqual.lean
++++ b/ThreeBody/SpatialSplitEqual.lean
+@@ -56,9 +56,9 @@
+     obtain ⟨t,P,V,D,f,Q,W,F,g,j,k,hj,hk,_⟩ := hs.exists
+     have ho := (h j.maximal k.maximal j.sight.here j.sight.zero).mp
+       ⟨k.sight.here,hj.mono (by omega)⟩
+-    exact hk (chart_record (ho.record j.maximal k.maximal) j.maximal j.sight.here 16).2
++    exact hk (ho.same.jet j.maximal j.sight.here 16).2
+   intro hn P V Q W D F f g t H K ht hc
+-  refine ⟨fun h => ?_,fun h => chart_record (h.record H K) H ht n⟩
++  refine ⟨fun h => ?_,fun h => h.same.jet H ht n⟩
+   have he := (h.2.mono (by omega : 14≤n)).equal_pair_energy H K ht h.1 hc same
+   exact (sixteen_orbit H K he.symm ht ((labels_split f t).mpr (Or.inl hc))).mp
+     ⟨h.1,h.2.mono hn⟩
+--- a/ThreeBody/SpatialSqueeze.lean
++++ b/ThreeBody/SpatialSqueeze.lean
+@@ -22,25 +22,15 @@
+   positivity
+ 
+ lemma inward_deriv (j r : ℝ) : HasDerivAt (inwardSq j) (2*min r 0) r := by
+-  have hl (s : ℝ) (hs : s ≤ 0) : inwardSq j s = j + s^2 := by
+-    rw [inwardSq,min_eq_left hs]
+-  have hr (s : ℝ) (hs : 0 ≤ s) : inwardSq j s = j := by
+-    simp [inwardSq,min_eq_right hs]
+-  have dl (s : ℝ) : HasDerivAt (fun u : ℝ => j + u^2) (2*s) s := by
+-    simpa using ((hasDerivAt_id' s).pow 2).const_add j
+-  rcases lt_trichotomy r 0 with h|rfl|h
+-  · rw [min_eq_left h.le]
+-    exact (dl _).congr_of_eventuallyEq (eventually_of_mem (ge_mem_nhds h) fun u hu => hl u hu)
+-  · simp only [min_self,mul_zero]
+-    have h₁ : HasDerivWithinAt (inwardSq j) 0 (Iic 0) 0 :=
+-      (show HasDerivAt (fun u : ℝ => j + u^2) 0 0 by simpa using dl 0).hasDerivWithinAt.congr_of_mem
+-        (fun u hu => hl u hu) self_mem_Iic
+-    have h₂ : HasDerivWithinAt (inwardSq j) 0 (Ici 0) 0 :=
+-      (hasDerivAt_const 0 j).hasDerivWithinAt.congr_of_mem (fun u hu => hr u hu) self_mem_Ici
+-    exact (h₁.union h₂).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
+-  rw [min_eq_right h.le,mul_zero]
+-  exact (hasDerivAt_const _ j).congr_of_eventuallyEq
+-    (eventually_of_mem (le_mem_nhds h) fun u hu => hr u hu)
++  apply derivative_on_sides (T := 0) (l := fun u => j + u^2) (r := fun _ => j)
++  · exact fun _ h => by rw [inwardSq,min_eq_left h]
++  · exact fun _ h => by simp [inwardSq,min_eq_right h]
++  · intro h
++    rw [min_eq_left h]
++    simpa using ((hasDerivAt_id' r).pow 2).const_add j
++  intro h
++  rw [min_eq_right h,mul_zero]
++  exact hasDerivAt_const _ j
+ 
+ def cutoff (e j : ℝ) := j / (2 * (1 + |e|))
+ 
+--- a/ThreeBody/SpatialSweepLift.lean
++++ b/ThreeBody/SpatialSweepLift.lean
+@@ -63,7 +63,7 @@
+     rw [hd.inertia] at hj ⊢
+     have hv' := hd.maximal L
+     have ht := (fifteen_orbit H hv' (hd.energy.symm.trans hh) j (j.no_last hv)).mp ⟨k.here,hj⟩
+-    exact (chart_record (ht.record H hv') H j.here 16).2
++    exact (ht.same.jet H j.here 16).2
+   have hB : Renamed B (r • Q) (r • W) u B
+       (r • Q) (r • W) u := Or.inl (Or.inl ⟨rfl,rfl,rfl,rfl⟩)
+   have hs : Jet 16 (inertiaAt M f) t (inertiaAt B u) t :=
+--- a/ThreeBody/SpatialTimeMirrorOrbit.lean
++++ b/ThreeBody/SpatialTimeMirrorOrbit.lean
+@@ -81,7 +81,7 @@
+   have ha := (j.past r (by simpa using hs)).1
+   intro n hn
+   exact (j.comparison H he hs _).mp
+-    (chart_record (ho.record j.first j.second) j.first ha n).2 n le_rfl hn
++    (ho.same.jet j.first ha n).2 n le_rfl hn
+ 
+ theorem reverse (H : MaximalFlight M Q₀ V₀ D f) (he : M.energyOf Q₀ V₀=e)
+     (hs : s∈D) (ho : FixedOrbit M P V Q W A B g h) : Reversible M D f s := by
+--- a/docs/AngleTest.md
++++ b/docs/AngleTest.md
+@@ -50,7 +50,7 @@
+ 
+ [Lean proves](../ThreeBody/SpatialSweepTest.lean#L55) that $`W\ne0`$ means the squared cosine is changing, and $`T\ge0`$ means it is at least one third. The six numbers let you select the applicable row. To identify an orbit, use all coefficients through the order specified by that row.
+ 
+-The formulas follow from [Newton's equations in the collision clock](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L63), the [individual coefficients](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L45) and the [energy and angular momentum identities](../ThreeBody/SpatialSweepReadings.lean#L43). The calculation of $`T,W`$ is [short](../ThreeBody/SpatialSweepScanner.lean#L42).
++The formulas follow from [Newton's equations in the collision clock](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L63), the [individual coefficients](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L20) and the [energy and angular momentum identities](../ThreeBody/SpatialSweepReadings.lean#L43). The calculation of $`T,W`$ is [short](../ThreeBody/SpatialSweepScanner.lean#L42).
+ 
+ ### An example with a flat size graph
+ 
+--- a/docs/AnyContact.md
++++ b/docs/AnyContact.md
+@@ -1,6 +1,6 @@
+ # One collision at any angle
+ 
+-[Main theorem](../ThreeBody/SpatialEverySixteen.lean#L43) · [Two difficult angles](#why-the-angle-matters) · [Check in Lean](#check-in-lean) · [Audit](AuditAnyContact.md)
++[Main theorem](../ThreeBody/SpatialEverySixteen.lean#L49) · [Two difficult angles](#why-the-angle-matters) · [Check in Lean](#check-in-lean) · [Audit](AuditAnyContact.md)
+ 
+ Imagine watching three bodies through an instrument that reports a single number. It rises when the bodies spread apart and falls when they draw together. A heavy body counts more than a light one. You never see where any individual body is.
+ 
+@@ -24,8 +24,8 @@
+ 
+ | What you have | What follows |
+ |---|---|
+-| Derivatives through order 16 at one collision | [Every direction works](../ThreeBody/SpatialEverySixteen.lean#L43). |
+-| Derivatives through order 13 | [Enough outside two exceptional directions](../ThreeBody/SpatialEveryTilt.lean#L43). |
++| Derivatives through order 16 at one collision | [Every direction works](../ThreeBody/SpatialEverySixteen.lean#L49). |
++| Derivatives through order 13 | [Enough outside two exceptional directions](../ThreeBody/SpatialEveryTilt.lean#L41). |
+ | Exact size samples accumulating at another date | [Enough if the first motion has a collision somewhere in its lifetime](../ThreeBody/SpatialEveryRemote.lean#L43). |
+ | Derivatives at launch or another ordinary date | [Some finite order works](../ThreeBody/SpatialEveryRemote.lean#L53) under the same collision hypothesis. Its value is unspecified. |
+ 
+@@ -41,9 +41,9 @@
+ 
+ Equal data imply all of the following.
+ 
+-* **The [initial positions and velocities](../ThreeBody/SpatialEverySixteen.lean#L51) agree** after one common rotation or reflection, a shift of the origin, a common velocity shift and a renaming that preserves the masses.
++* **The [initial positions and velocities](../ThreeBody/SpatialEverySixteen.lean#L57) agree** after one common rotation or reflection, a shift of the origin, a common velocity shift and a renaming that preserves the masses.
+ * **The same choices work [for the entire motion](../ThreeBody/SpatialEveryFrame.lean#L36).** The two lifetimes agree, including all binary collision dates and the positions at those instants.
+-* **If the three masses are different, [each body is identified by mass](../ThreeBody/SpatialEverySixteen.lean#L56).** With equal masses, swapping their names changes no measurement.
++* **If the three masses are different, [each body is identified by mass](../ThreeBody/SpatialEverySixteen.lean#L62).** With equal masses, swapping their names changes no measurement.
+ 
+ The converse holds too. Applying these transformations preserves the recorded coefficients. Knowing gravity fixes the scale. The clock is shared, with no time shift between the two launches.
+ 
+--- a/docs/AuditAngleTest.md
++++ b/docs/AuditAngleTest.md
+@@ -134,10 +134,11 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.tilt_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.recoil_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L55)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.outer_step`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesModes.lean#L64)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L39)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.actual_balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L44)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L61)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Balanced.factors`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L42)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.pressure_eq`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L58)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.actual_balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L63)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.reduced`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L75)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.balance`](../ThreeBody/SpaceFlyoutCoulombImpactSeriesBalance.lean#L80)
+ 
+ ## Physical coefficients through order 14 for arbitrary masses
+ 
+@@ -312,7 +313,7 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.j14`](../ThreeBody/SpaceFlyoutCoulombImpactRowThirteen.lean#L93)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.g14`](../ThreeBody/SpaceFlyoutCoulombImpactRowThirteen.lean#L100)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.c14`](../ThreeBody/SpaceFlyoutCoulombImpactRowThirteen.lean#L113)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.readings`](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L69)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.readings`](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L44)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.readout`](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.physical`](../ThreeBody/SpaceFlyoutCoulombImpactRowPhysical.lean#L63)
+ 
+@@ -353,7 +354,7 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.g17`](../ThreeBody/SpaceFlyoutCoulombImpactRowOddEnd.lean#L158)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.c17`](../ThreeBody/SpaceFlyoutCoulombImpactRowOddEnd.lean#L178)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row17`](../ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean#L52)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.seventeenth`](../ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean#L71)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.seventeenth`](../ThreeBody/SpaceFlyoutCoulombImpactRowResponse.lean#L65)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.second_scale`](../ThreeBody/SpaceFlyoutCoulombImpactRowRates.lean#L43)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.third_scale`](../ThreeBody/SpaceFlyoutCoulombImpactRowRates.lean#L50)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.split_four`](../ThreeBody/SpaceFlyoutCoulombImpactRowRates.lean#L62)
+--- a/docs/AuditAnyContact.md
++++ b/docs/AuditAnyContact.md
+@@ -354,11 +354,12 @@
+ * [`Space.Tidal.LongRange.Impact.Tested.known`](../ThreeBody/SpatialEveryOrder.lean#L77)
+ * [`Space.Tidal.LongRange.Impact.Tested.any_pair`](../ThreeBody/SpatialEveryOrder.lean#L85)
+ * [`Space.Tidal.LongRange.Impact.jet_of_near`](../ThreeBody/SpatialEverySixteen.lean#L28)
+-* [`Space.Tidal.LongRange.Impact.chart_record`](../ThreeBody/SpatialEverySixteen.lean#L34)
+-* [`Space.Tidal.LongRange.Impact.sixteen_orbit`](../ThreeBody/SpatialEverySixteen.lean#L43)
+-* [`Space.Tidal.LongRange.Impact.sixteen_start`](../ThreeBody/SpatialEverySixteen.lean#L51)
+-* [`Space.Tidal.LongRange.Impact.sixteen_named`](../ThreeBody/SpatialEverySixteen.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.sixteen_same`](../ThreeBody/SpatialEverySixteen.lean#L63)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.jet`](../ThreeBody/SpatialEverySixteen.lean#L36)
++* [`Space.Tidal.LongRange.Impact.chart_record`](../ThreeBody/SpatialEverySixteen.lean#L41)
++* [`Space.Tidal.LongRange.Impact.sixteen_orbit`](../ThreeBody/SpatialEverySixteen.lean#L49)
++* [`Space.Tidal.LongRange.Impact.sixteen_start`](../ThreeBody/SpatialEverySixteen.lean#L57)
++* [`Space.Tidal.LongRange.Impact.sixteen_named`](../ThreeBody/SpatialEverySixteen.lean#L62)
++* [`Space.Tidal.LongRange.Impact.sixteen_same`](../ThreeBody/SpatialEverySixteen.lean#L69)
+ * [`Space.Tidal.LongRange.Impact.one_record`](../ThreeBody/SpatialEveryRemote.lean#L33)
+ * [`Space.Tidal.LongRange.Impact.one_samples`](../ThreeBody/SpatialEveryRemote.lean#L43)
+ * [`Space.Tidal.LongRange.Impact.one_regular`](../ThreeBody/SpatialEveryRemote.lean#L53)
+@@ -370,8 +371,8 @@
+ * [`Space.Tidal.LongRange.Impact.Site.jet_iff_nine`](../ThreeBody/SpatialEveryThirteen.lean#L36)
+ * [`Space.Tidal.LongRange.Impact.any_thirteen`](../ThreeBody/SpatialEveryThirteen.lean#L58)
+ * [`Space.Tidal.LongRange.Impact.nine_orbit`](../ThreeBody/SpatialEveryTilt.lean#L30)
+-* [`Space.Tidal.LongRange.Impact.thirteen_orbit`](../ThreeBody/SpatialEveryTilt.lean#L43)
+-* [`Space.Tidal.LongRange.Impact.thirteen_start`](../ThreeBody/SpatialEveryTilt.lean#L51)
++* [`Space.Tidal.LongRange.Impact.thirteen_orbit`](../ThreeBody/SpatialEveryTilt.lean#L41)
++* [`Space.Tidal.LongRange.Impact.thirteen_start`](../ThreeBody/SpatialEveryTilt.lean#L49)
+ 
+ ## The ninth reading at zero angular momentum and the sharp axial limit
+ 
+--- a/docs/AuditAxialContact.md
++++ b/docs/AuditAxialContact.md
+@@ -50,9 +50,9 @@
+ * [`Space.Tidal.LongRange.Impact.AxialEvent.compare_pair`](../ThreeBody/SpatialAxialResolve.lean#L59)
+ * [`Space.Tidal.LongRange.Impact.AxialEvent.link`](../ThreeBody/SpatialAxialResolve.lean#L81)
+ * [`Space.Tidal.LongRange.Impact.AxialEvent.start`](../ThreeBody/SpatialAxialEvent.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.AxialEvent.orbit`](../ThreeBody/SpatialAxialEvent.lean#L50)
+-* [`Space.Tidal.LongRange.Impact.AxialEvent.alone`](../ThreeBody/SpatialAxialEvent.lean#L57)
+-* [`Space.Tidal.LongRange.Impact.EightAlone.identified`](../ThreeBody/SpatialAxialEvent.lean#L68)
++* [`Space.Tidal.LongRange.Impact.AxialEvent.orbit`](../ThreeBody/SpatialAxialEvent.lean#L49)
++* [`Space.Tidal.LongRange.Impact.AxialEvent.alone`](../ThreeBody/SpatialAxialEvent.lean#L54)
++* [`Space.Tidal.LongRange.Impact.EightAlone.identified`](../ThreeBody/SpatialAxialEvent.lean#L63)
+ 
+ ## Three distinct masses and an observation window from time zero
+ 
+--- a/docs/AuditCollisionData.md
++++ b/docs/AuditCollisionData.md
+@@ -93,11 +93,11 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.g20`](../ThreeBody/SpaceFlyoutCoulombImpactRowTwenty5.lean#L170)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.c20`](../ThreeBody/SpaceFlyoutCoulombImpactRowTwenty6.lean#L40)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.snapshot_eq`](../ThreeBody/SpaceFlyoutCoulombImpactRowInput.lean#L59)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row15`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L47)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row16`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L78)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row18`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean#L69)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row19`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean#L66)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row20`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean#L99)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row15`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L22)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row16`](../ThreeBody/SpaceFlyoutCoulombImpactRowMiddle.lean#L52)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row18`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape18.lean#L44)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row19`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape19.lean#L41)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.row20`](../ThreeBody/SpaceFlyoutCoulombImpactRowShape20.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Reduced.finite`](../ThreeBody/SpaceFlyoutCoulombImpactRowMap.lean#L65)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Frame.coefficient`](../ThreeBody/SpaceFlyoutCoulombImpactRowMap.lean#L97)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.observed`](../ThreeBody/SpaceFlyoutCoulombImpactRowMap.lean#L105)
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -791,8 +791,8 @@
+ * [`Variational.acceleration_control`](../ThreeBody/RegularFinish.lean#L20)
+ * [`Variational.end_velocity`](../ThreeBody/RegularFinish.lean#L28)
+ * [`Variational.finishDynamics`](../ThreeBody/RegularFinish.lean#L54)
+-* [`Sundman.Pieces.slope`](../ThreeBody/RegularPieces.lean#L57)
+-* [`Sundman.Pieces.conserved`](../ThreeBody/RegularPieces.lean#L68)
++* [`Sundman.Pieces.slope`](../ThreeBody/RegularPieces.lean#L47)
++* [`Sundman.Pieces.conserved`](../ThreeBody/RegularPieces.lean#L58)
+ * [`Uniform.project_built`](../ThreeBody/RestoreEjection.lean#L27)
+ * [`Uniform.project_builtV`](../ThreeBody/RestoreEjection.lean#L31)
+ * [`Uniform.view_built`](../ThreeBody/RestoreEjection.lean#L35)
+@@ -855,11 +855,11 @@
+ * [`Seven.Plan.displacement`](../ThreeBody/SevenRefine.lean#L33)
+ * [`Seven.centers`](../ThreeBody/SevenTable.lean#L18)
+ * [`Flight.end_zero`](../ThreeBody/ShapeLock.lean#L66)
+-* [`Sundman.weight_pos`](../ThreeBody/ShapeMinimum.lean#L24)
+-* [`Sundman.kappa_pos`](../ThreeBody/ShapeMinimum.lean#L32)
+-* [`Sundman.tangent`](../ThreeBody/ShapeMinimum.lean#L39)
+-* [`Sundman.weighted`](../ThreeBody/ShapeMinimum.lean#L45)
+-* [`Sundman.binding_eq`](../ThreeBody/ShapeMinimum.lean#L69)
++* [`Sundman.weight_pos`](../ThreeBody/ShapeMinimum.lean#L30)
++* [`Sundman.kappa_pos`](../ThreeBody/ShapeMinimum.lean#L34)
++* [`Sundman.tangent`](../ThreeBody/ShapeMinimum.lean#L65)
++* [`Sundman.weighted`](../ThreeBody/ShapeMinimum.lean#L77)
++* [`Sundman.binding_eq`](../ThreeBody/ShapeMinimum.lean#L110)
+ * [`match_columns`](../ThreeBody/Shapes.lean#L22)
+ * [`meeting_of_shape`](../ThreeBody/Shapes.lean#L36)
+ * [`pole_shape`](../ThreeBody/Shapes.lean#L59)
+--- a/docs/AuditHistory.md
++++ b/docs/AuditHistory.md
+@@ -83,9 +83,9 @@
+ 
+ * [`Release.subtract_columns`](../ThreeBody/BrakeBound.lean#L16)
+ * [`Release.Drop.fixed_center`](../ThreeBody/BrakeBound.lean#L21)
+-* [`Release.Drop.center_difference`](../ThreeBody/BrakeBound.lean#L30)
+-* [`Release.Contact.spending`](../ThreeBody/BrakeBound.lean#L36)
+-* [`Release.Contact.displacement`](../ThreeBody/BrakeBound.lean#L54)
++* [`Release.Drop.center_difference`](../ThreeBody/BrakeBound.lean#L34)
++* [`Release.Contact.spending`](../ThreeBody/BrakeBound.lean#L38)
++* [`Release.Contact.displacement`](../ThreeBody/BrakeBound.lean#L56)
+ * [`Release.Drop.truncate`](../ThreeBody/BrakePrefix.lean#L22)
+ * [`Release.Drop.agree`](../ThreeBody/BrakePrefix.lean#L27)
+ * [`Release.Drop.bounded`](../ThreeBody/BrakePrefix.lean#L35)
+--- a/docs/AuditHorizon.md
++++ b/docs/AuditHorizon.md
+@@ -107,8 +107,8 @@
+ * [`Space.Horizon.last_small`](../ThreeBody/SpatialRatio.lean#L52)
+ * [`Space.Horizon.inward_pos`](../ThreeBody/SpatialSqueeze.lean#L20)
+ * [`Space.Horizon.inward_deriv`](../ThreeBody/SpatialSqueeze.lean#L24)
+-* [`Space.Horizon.cutoff_pos`](../ThreeBody/SpatialSqueeze.lean#L47)
+-* [`Space.Horizon.ratio_sign`](../ThreeBody/SpatialSqueeze.lean#L51)
++* [`Space.Horizon.cutoff_pos`](../ThreeBody/SpatialSqueeze.lean#L37)
++* [`Space.Horizon.ratio_sign`](../ThreeBody/SpatialSqueeze.lean#L41)
+ * [`Space.Horizon.inertia_pos`](../ThreeBody/SpatialReserve.lean#L20)
+ * [`Space.Horizon.angular_constant`](../ThreeBody/SpatialReserve.lean#L25)
+ * [`Space.Horizon.gap`](../ThreeBody/SpatialReserve.lean#L44)
+--- a/docs/AuditImpactRecord.md
++++ b/docs/AuditImpactRecord.md
+@@ -291,6 +291,6 @@
+ 
+ * [`Space.Tidal.LongRange.Impact.uniform_order`](../ThreeBody/SpatialSignalTests.lean#L33)
+ * [`Space.Tidal.LongRange.Impact.local_record`](../ThreeBody/SpatialSignalTests.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.two_from_readings`](../ThreeBody/SpatialSignalTests.lean#L49)
++* [`Space.Tidal.LongRange.Impact.two_from_readings`](../ThreeBody/SpatialSignalTests.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.shuttle_readings`](../ThreeBody/SpatialSignalImpact.lean#L22)
+ * [`Space.Tidal.LongRange.Impact.repeated_readings`](../ThreeBody/SpatialSignalImpact.lean#L43)
+--- a/docs/AuditIntegrals.md
++++ b/docs/AuditIntegrals.md
+@@ -147,9 +147,10 @@
+ * [`Space.Tidal.Shooting.Inclined.angular_vector`](../ThreeBody/SpaceFlyoutSlopeTotal.lean#L70)
+ * [`Space.Tidal.Shooting.Inclined.vector_eq`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L31)
+ * [`Space.Tidal.Shooting.Inclined.total_zero`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L38)
+-* [`Space.Tidal.Shooting.Inclined.Approach.conserved`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L50)
+-* [`Space.Tidal.Shooting.Inclined.Approach.fixed_total`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L72)
+-* [`Space.Tidal.Shooting.Inclined.Approach.both`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L78)
++* [`Space.Tidal.Shooting.Inclined.angular_on`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L48)
++* [`Space.Tidal.Shooting.Inclined.Approach.conserved`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L73)
++* [`Space.Tidal.Shooting.Inclined.Approach.fixed_total`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L78)
++* [`Space.Tidal.Shooting.Inclined.Approach.both`](../ThreeBody/SpaceFlyoutSlopeConserve.lean#L84)
+ * [`Space.Tidal.Shooting.Inclined.Layout.side_norm`](../ThreeBody/SpaceFlyoutSlopeSteer.lean#L37)
+ * [`Space.Tidal.Shooting.Inclined.Layout.lever_pos`](../ThreeBody/SpaceFlyoutSlopeSteer.lean#L43)
+ * [`Space.Tidal.Shooting.Inclined.Layout.steer_bias`](../ThreeBody/SpaceFlyoutSlopeSteer.lean#L47)
+--- a/docs/AuditLateWeights.md
++++ b/docs/AuditLateWeights.md
+@@ -222,10 +222,11 @@
+ * [`Space.Tidal.LongRange.Impact.tail`](../ThreeBody/SpatialSignalSpectrum.lean#L48)
+ * [`Space.Tidal.LongRange.Impact.spectrum`](../ThreeBody/SpatialSignalSpectrum.lean#L54)
+ * [`Space.Tidal.LongRange.Impact.prescribed`](../ThreeBody/SpatialSignalSpectrum.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.tail_of_record`](../ThreeBody/SpatialSignalMeasured.lean#L28)
+-* [`Space.Tidal.LongRange.Impact.allowed_record`](../ThreeBody/SpatialSignalMeasured.lean#L33)
+-* [`Space.Tidal.LongRange.Impact.measured`](../ThreeBody/SpatialSignalMeasured.lean#L41)
+-* [`Space.Tidal.LongRange.Impact.finite_mass_lists`](../ThreeBody/SpatialSignalMeasured.lean#L54)
++* [`Space.Tidal.LongRange.Impact.tail_of_size`](../ThreeBody/SpatialSignalMeasured.lean#L28)
++* [`Space.Tidal.LongRange.Impact.tail_of_record`](../ThreeBody/SpatialSignalMeasured.lean#L33)
++* [`Space.Tidal.LongRange.Impact.allowed_record`](../ThreeBody/SpatialSignalMeasured.lean#L37)
++* [`Space.Tidal.LongRange.Impact.measured`](../ThreeBody/SpatialSignalMeasured.lean#L45)
++* [`Space.Tidal.LongRange.Impact.finite_mass_lists`](../ThreeBody/SpatialSignalMeasured.lean#L58)
+ 
+ ## One scale, permutation and frame for the entire motion
+ 
+@@ -236,8 +237,10 @@
+ * [`Space.Tidal.LongRange.Impact.Renamed.permutation`](../ThreeBody/SpatialSignalNaming.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.SameOrbit.start`](../ThreeBody/SpatialSignalStart.lean#L34)
+ * [`Space.Tidal.LongRange.Impact.SameStart.orbit`](../ThreeBody/SpatialSignalStart.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.SameOrbit.size`](../ThreeBody/SpatialSignalStart.lean#L52)
+-* [`Space.Tidal.LongRange.Impact.SameStart.record`](../ThreeBody/SpatialSignalStart.lean#L63)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.agreement`](../ThreeBody/SpatialSignalStart.lean#L53)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.size`](../ThreeBody/SpatialSignalStart.lean#L65)
++* [`Space.Tidal.LongRange.Impact.SameOrbit.near`](../ThreeBody/SpatialSignalStart.lean#L69)
++* [`Space.Tidal.LongRange.Impact.SameStart.record`](../ThreeBody/SpatialSignalStart.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.contact_shape`](../ThreeBody/SpatialSignalTwins.lean#L23)
+ * [`Space.Tidal.LongRange.Impact.start_from_history`](../ThreeBody/SpatialSignalTwins.lean#L35)
+ * [`Space.Tidal.LongRange.Impact.twins_start`](../ThreeBody/SpatialSignalTwins.lean#L52)
+--- a/docs/AuditLaunches.md
++++ b/docs/AuditLaunches.md
+@@ -27,8 +27,8 @@
+ 
+ **Minimum of the shape potential and the inward speed required for collision**
+ 
+-* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77)
+-* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L87)
++* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L118)
++* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L128)
+ * [`Sundman.Approach.comparison`](../ThreeBody/RadialBound.lean#L27)
+ * [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81)
+ * [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94)
+@@ -207,10 +207,10 @@
+ 
+ ## The geometry of a direct fall
+ 
+-* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L13)
+-* [`Sundman.weighted_eq`](../ThreeBody/ShapeEquality.lean#L21)
+-* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L52)
+-* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L63)
++* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L18)
++* [`Sundman.weighted_eq`](../ThreeBody/ShapeMinimum.lean#L90)
++* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L25)
++* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L30)
+ * [`BestShape.force`](../ThreeBody/ShapeComparison.lean#L32)
+ * [`Euler.Path.kinetic_gap`](../ThreeBody/ShapeComparison.lean#L72)
+ * [`Form.tensor_square`](../ThreeBody/ShapeComparison.lean#L85)
+--- a/docs/AuditMoreOrbits.md
++++ b/docs/AuditMoreOrbits.md
+@@ -183,10 +183,11 @@
+ * [`Space.Tidal.LongRange.Impact.Alternatives.arbitrary`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesLabels.lean#L69)
+ * [`Space.Tidal.LongRange.Impact.Alternatives.same_contact`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L35)
+ * [`Space.Tidal.LongRange.Impact.Alternatives.at_most_two`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesCover.lean#L54)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.reverse`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.separated`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L68)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.both`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L71)
+-* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.threshold`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L88)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Identifies.mono`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L45)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.reverse`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L69)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.separated`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L75)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.both`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L78)
++* [`Space.Tidal.LongRange.Impact.Alternatives.Boundary.threshold`](../ThreeBody/SpaceFlyoutCoulombImpactAlternativesBoundary.lean#L95)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Known.Witness.boundary`](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L49)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Known.Witness.named`](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L56)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Program.ProofBox.Cluster.Known.exactly_twenty`](../ThreeBody/SpaceFlyoutCoulombImpactProgBoxClusterKnownExact.lean#L71)
+--- a/docs/AuditMotion.md
++++ b/docs/AuditMotion.md
+@@ -87,11 +87,11 @@
+ * [`Brake.RegularPart.chord`](../ThreeBody/KineticCeiling.lean#L38)
+ * [`Brake.RegularPart.spent_lower`](../ThreeBody/KineticCeiling.lean#L49)
+ * [`Brake.RegularPart.spent_bound`](../ThreeBody/KineticCeiling.lean#L59)
+-* [`Release.center_sub`](../ThreeBody/DriftingCenter.lean#L16)
+-* [`Release.speed_with_center`](../ThreeBody/DriftingCenter.lean#L20)
+-* [`Release.Stretch.center_rate`](../ThreeBody/DriftingCenter.lean#L43)
+-* [`Release.Stretch.center_line`](../ThreeBody/DriftingCenter.lean#L52)
+-* [`Release.Stretch.center_between`](../ThreeBody/DriftingCenter.lean#L65)
++* [`Release.center_sub`](../ThreeBody/BrakeBound.lean#L30)
++* [`Release.speed_with_center`](../ThreeBody/ReleaseCompact.lean#L16)
++* [`Release.Stretch.center_rate`](../ThreeBody/DriftingCenter.lean#L20)
++* [`Release.Stretch.center_line`](../ThreeBody/DriftingCenter.lean#L29)
++* [`Release.Stretch.center_between`](../ThreeBody/DriftingCenter.lean#L42)
+ * [`Release.cap_pos`](../ThreeBody/FlightAllowance.lean#L27)
+ * [`Release.cap_gt`](../ThreeBody/FlightAllowance.lean#L30)
+ * [`Release.Stretch.regularPart`](../ThreeBody/FlightAllowance.lean#L37)
+--- a/docs/AuditOneGraph.md
++++ b/docs/AuditOneGraph.md
+@@ -117,10 +117,10 @@
+ * [`Space.Tidal.LongRange.Impact.Reconstruction.same_date`](../ThreeBody/SpatialImprintFrame.lean#L68)
+ * [`Space.Tidal.LongRange.Impact.Matches.right`](../ThreeBody/SpatialImprintFrame.lean#L74)
+ * [`Space.Tidal.LongRange.Impact.Isolating.agreement`](../ThreeBody/SpatialImprintTest.lean#L35)
+-* [`Space.Tidal.LongRange.Impact.Isolating.test`](../ThreeBody/SpatialImprintTest.lean#L49)
+-* [`Space.Tidal.LongRange.Impact.Isolating.orbit`](../ThreeBody/SpatialImprintTest.lean#L56)
+-* [`Space.Tidal.LongRange.Impact.Isolating.identified`](../ThreeBody/SpatialImprintTest.lean#L62)
+-* [`Space.Tidal.LongRange.Impact.isolates_late`](../ThreeBody/SpatialImprintTest.lean#L68)
++* [`Space.Tidal.LongRange.Impact.Isolating.test`](../ThreeBody/SpatialImprintTest.lean#L48)
++* [`Space.Tidal.LongRange.Impact.Isolating.orbit`](../ThreeBody/SpatialImprintTest.lean#L55)
++* [`Space.Tidal.LongRange.Impact.Isolating.identified`](../ThreeBody/SpatialImprintTest.lean#L61)
++* [`Space.Tidal.LongRange.Impact.isolates_late`](../ThreeBody/SpatialImprintTest.lean#L67)
+ 
+ ## A guaranteed observation window for the unit-mass launch
+ 
+@@ -143,10 +143,10 @@
+ 
+ * [`Space.Tidal.LongRange.Impact.Eight.right`](../ThreeBody/SpatialImprintRecurrent.lean#L31)
+ * [`Space.Tidal.LongRange.Impact.FrequentlyEight.scaled`](../ThreeBody/SpatialImprintRecurrent.lean#L38)
+-* [`Space.Tidal.LongRange.Impact.eight_start`](../ThreeBody/SpatialImprintRecurrent.lean#L51)
+-* [`Space.Tidal.LongRange.Impact.recurrent_identified`](../ThreeBody/SpatialImprintRecurrent.lean#L65)
+-* [`Space.Tidal.LongRange.Impact.recurrent_record_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L71)
+-* [`Space.Tidal.LongRange.Impact.recurrent_tail_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L79)
++* [`Space.Tidal.LongRange.Impact.eight_start`](../ThreeBody/SpatialImprintRecurrent.lean#L50)
++* [`Space.Tidal.LongRange.Impact.recurrent_identified`](../ThreeBody/SpatialImprintRecurrent.lean#L64)
++* [`Space.Tidal.LongRange.Impact.recurrent_record_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L70)
++* [`Space.Tidal.LongRange.Impact.recurrent_tail_iff`](../ThreeBody/SpatialImprintRecurrent.lean#L78)
+ * [`Space.Tidal.LongRange.Impact.finite_motion`](../ThreeBody/SpatialImprintFull.lean#L30)
+ * [`Space.Tidal.LongRange.Impact.samples_motion`](../ThreeBody/SpatialImprintFull.lean#L46)
+ * [`Space.Tidal.LongRange.Impact.finite_start`](../ThreeBody/SpatialImprintFull.lean#L53)
+--- a/docs/AuditReversal.md
++++ b/docs/AuditReversal.md
+@@ -197,7 +197,7 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.conflict_iff`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L54)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.no_seventeen`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L63)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.Suffices.raise`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L68)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.mass_list`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L75)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.mass_list`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L74)
+ 
+ ## A first collision at any specified positive time
+ 
+--- a/docs/AuditShape.md
++++ b/docs/AuditShape.md
+@@ -113,13 +113,13 @@
+ 
+ ## A sharp boundary for the inward speed
+ 
+-* [`Sundman.defect_eq`](../ThreeBody/BindingGap.lean#L14)
+-* [`Sundman.defect_nonneg`](../ThreeBody/BindingGap.lean#L20)
+-* [`Sundman.defect_zero`](../ThreeBody/BindingGap.lean#L23)
+-* [`Sundman.weighted_gap`](../ThreeBody/BindingGap.lean#L30)
+-* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L37)
+-* [`Sundman.binding_rigid`](../ThreeBody/BindingGap.lean#L69)
+-* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L80)
++* [`Sundman.defect_eq`](../ThreeBody/ShapeMinimum.lean#L42)
++* [`Sundman.defect_nonneg`](../ThreeBody/ShapeMinimum.lean#L48)
++* [`Sundman.defect_zero`](../ThreeBody/ShapeMinimum.lean#L51)
++* [`Sundman.weighted_gap`](../ThreeBody/ShapeMinimum.lean#L58)
++* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L11)
++* [`Sundman.binding_rigid`](../ThreeBody/ShapeMinimum.lean#L140)
++* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L20)
+ * [`Sundman.Approach.radial_rigidity`](../ThreeBody/RadialEquality.lean#L21)
+ * [`Sundman.Approach.radial_initial`](../ThreeBody/RadialEquality.lean#L48)
+ * [`Sundman.EventuallyCollides.rigid`](../ThreeBody/RadialEquality.lean#L65)
+--- a/docs/AuditSides.md
++++ b/docs/AuditSides.md
+@@ -253,18 +253,19 @@
+ * [`Release.impulse_sq`](../ThreeBody/SpinClearance.lean#L32)
+ * [`Release.Drop.pair_clearance`](../ThreeBody/SpinClearance.lean#L40)
+ * [`Release.Drop.separation`](../ThreeBody/SpinClearance.lean#L55)
+-* [`Release.speed_lower`](../ThreeBody/ReleaseCompact.lean#L15)
+-* [`Release.Drop.velocity_bound`](../ThreeBody/ReleaseCompact.lean#L38)
+-* [`Release.Drop.travel`](../ThreeBody/ReleaseCompact.lean#L52)
+-* [`Release.safe_compact`](../ThreeBody/ReleaseCompact.lean#L65)
+-* [`Release.safe_regular`](../ThreeBody/ReleaseCompact.lean#L70)
++* [`Release.speed_lower`](../ThreeBody/ReleaseCompact.lean#L33)
++* [`Release.Drop.velocity_bound`](../ThreeBody/ReleaseCompact.lean#L40)
++* [`Release.Drop.travel`](../ThreeBody/ReleaseCompact.lean#L54)
++* [`Release.safe_compact`](../ThreeBody/ReleaseCompact.lean#L67)
++* [`Release.safe_regular`](../ThreeBody/ReleaseCompact.lean#L72)
+ 
+ ## Reaching a regular first alignment
+ 
+ * [`Release.bounded_extension`](../ThreeBody/ContinueTime.lean#L12)
+ * [`Release.before`](../ThreeBody/ContinueTime.lean#L41)
+ * [`Release.after`](../ThreeBody/ContinueTime.lean#L45)
+-* [`Release.splice_derivative`](../ThreeBody/ContinueTime.lean#L50)
++* [`Release.derivative_on_sides`](../ThreeBody/ContinueTime.lean#L52)
++* [`Release.splice_derivative`](../ThreeBody/ContinueTime.lean#L65)
+ * [`Release.past_end`](../ThreeBody/RegularExit.lean#L36)
+ * [`Release.regular_exit`](../ThreeBody/RegularExit.lean#L76)
+ * [`Release.area_cont`](../ThreeBody/ReleaseWindow.lean#L20)
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -332,13 +332,14 @@
+ * [`Space.clear_open`](../ThreeBody/SpatialContact.lean#L21)
+ * [`Space.simple_root`](../ThreeBody/SpatialContact.lean#L24)
+ * [`Space.clear_punctured`](../ThreeBody/SpatialContact.lean#L29)
+-* [`Space.Run.clear`](../ThreeBody/SpatialContact.lean#L64)
+-* [`Space.Run.pieces`](../ThreeBody/SpatialContact.lean#L67)
+-* [`Space.Run.finitely_many`](../ThreeBody/SpatialContact.lean#L73)
++* [`Space.Run.clear`](../ThreeBody/SpatialContact.lean#L55)
++* [`Space.Run.pieces`](../ThreeBody/SpatialContact.lean#L58)
++* [`Space.Run.finitely_many`](../ThreeBody/SpatialContact.lean#L64)
+ * [`Space.Full.cont`](../ThreeBody/SpatialGlobal.lean#L17)
+ * [`Space.Full.reverse`](../ThreeBody/SpatialGlobal.lean#L20)
+ * [`Space.Full.unique`](../ThreeBody/SpatialGlobal.lean#L24)
+-* [`Space.complete_flow`](../ThreeBody/SpatialGlobal.lean#L37)
++* [`Space.join_flows`](../ThreeBody/SpatialGlobal.lean#L40)
++* [`Space.complete_flow`](../ThreeBody/SpatialGlobal.lean#L65)
+ * [`Space.region_open`](../ThreeBody/SpatialContinue.lean#L18)
+ * [`Space.trapping`](../ThreeBody/SpatialContinue.lean#L20)
+ * [`Space.forward`](../ThreeBody/SpatialContinue.lean#L40)
+--- a/docs/AuditSpin.md
++++ b/docs/AuditSpin.md
+@@ -26,15 +26,15 @@
+ * [`Space.Tidal.Shooting.Shift.Arc.binding_shift`](../ThreeBody/SpaceFlyoutShiftInterior.lean#L75)
+ * [`Space.Tidal.Shooting.Shift.Arc.near_energy`](../ThreeBody/SpaceFlyoutShiftInterior.lean#L96)
+ * [`Space.Tidal.Shooting.Shift.Arc.conserved`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L32)
+-* [`Space.Tidal.Shooting.Shift.Arc.fixed_total`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L54)
+-* [`Space.Tidal.Shooting.Shift.Arc.exterior_area`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L58)
+-* [`Space.Tidal.Shooting.Shift.Arc.speed_bounds`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L79)
++* [`Space.Tidal.Shooting.Shift.Arc.fixed_total`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L36)
++* [`Space.Tidal.Shooting.Shift.Arc.exterior_area`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L40)
++* [`Space.Tidal.Shooting.Shift.Arc.speed_bounds`](../ThreeBody/SpaceFlyoutShiftExterior.lean#L45)
+ * [`Space.Tidal.Shooting.Shift.Passage.inner`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L27)
+ * [`Space.Tidal.Shooting.Shift.Passage.outer`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L30)
+ * [`Space.Tidal.Shooting.Shift.Passage.ratio`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L33)
+ * [`Space.Tidal.Shooting.Shift.Passage.far`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L38)
+-* [`Space.Tidal.Shooting.Shift.Passage.law`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L47)
+-* [`Space.Tidal.Shooting.Shift.Passage.balance`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L84)
++* [`Space.Tidal.Shooting.Shift.Passage.law`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L42)
++* [`Space.Tidal.Shooting.Shift.Passage.balance`](../ThreeBody/SpaceFlyoutShiftBridge.lean#L45)
+ * [`Space.Tidal.Shooting.Shift.Arc.path`](../ThreeBody/SpaceFlyoutShiftPath.lean#L40)
+ 
+ ## The full interval including collisions
+--- a/docs/AuditSteps.md
++++ b/docs/AuditSteps.md
+@@ -97,8 +97,8 @@
+ 
+ * [`Space.Steps.bounded_globe`](../ThreeBody/SpatialBallFlow.lean#L23)
+ * [`Space.Steps.ball_flow`](../ThreeBody/SpatialBallFlow.lean#L26)
+-* [`Space.Steps.Bounded.shift`](../ThreeBody/SpatialBallFlow.lean#L64)
+-* [`Space.Steps.Bounded.short`](../ThreeBody/SpatialBallFlow.lean#L68)
++* [`Space.Steps.Bounded.shift`](../ThreeBody/SpatialBallFlow.lean#L32)
++* [`Space.Steps.Bounded.short`](../ThreeBody/SpatialBallFlow.lean#L36)
+ * [`Space.Steps.linear_sign`](../ThreeBody/SpatialBall.lean#L18)
+ * [`Space.Steps.stay`](../ThreeBody/SpatialBall.lean#L47)
+ * [`Space.Steps.forward_ball`](../ThreeBody/SpatialBall.lean#L58)
+--- a/docs/AuditTuning.md
++++ b/docs/AuditTuning.md
+@@ -279,9 +279,10 @@
+ * [`Space.Tidal.Shooting.Tilt.Chosen.change`](../ThreeBody/SpaceFlyoutKickEnergy.lean#L70)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.close_lenz`](../ThreeBody/SpaceFlyoutKickEnergy.lean#L83)
+ * [`Space.Tidal.Shooting.Tilt.Chosen.close_base`](../ThreeBody/SpaceFlyoutKickEnergy.lean#L93)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.approach`](../ThreeBody/SpaceFlyoutKickConserve.lean#L36)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.exterior_area`](../ThreeBody/SpaceFlyoutKickConserve.lean#L58)
+-* [`Space.Tidal.Shooting.Tilt.Chosen.transverse`](../ThreeBody/SpaceFlyoutKickConserve.lean#L78)
++* [`Space.Tidal.Shooting.Tilt.outer_balance`](../ThreeBody/SpaceFlyoutKickConserve.lean#L34)
++* [`Space.Tidal.Shooting.Tilt.Chosen.approach`](../ThreeBody/SpaceFlyoutKickConserve.lean#L58)
++* [`Space.Tidal.Shooting.Tilt.Chosen.exterior_area`](../ThreeBody/SpaceFlyoutKickConserve.lean#L80)
++* [`Space.Tidal.Shooting.Tilt.Chosen.transverse`](../ThreeBody/SpaceFlyoutKickConserve.lean#L85)
+ * [`Space.Tidal.Shooting.Tilt.Kick.face_norm`](../ThreeBody/SpaceFlyoutKickAxis.lean#L36)
+ * [`Space.Tidal.Shooting.Tilt.Kick.area_eq`](../ThreeBody/SpaceFlyoutKickAxis.lean#L39)
+ * [`Space.Tidal.Shooting.Tilt.Kick.face_rate`](../ThreeBody/SpaceFlyoutKickAxis.lean#L44)
+--- a/docs/AuditTwenty.md
++++ b/docs/AuditTwenty.md
+@@ -204,8 +204,8 @@
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.twenty_named`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L71)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sixteen`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L81)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.suffices_of_twenty`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L97)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.necessary`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L102)
+-* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sixteen_iff`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L107)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.necessary`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L101)
++* [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sixteen_iff`](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L106)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.worst_masses`](../ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L47)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.sharp`](../ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L61)
+ * [`Space.Tidal.LongRange.Impact.ContactSeries.Resolution.minimum`](../ThreeBody/SpaceFlyoutCoulombImpactKnownSharp.lean#L65)
+--- a/docs/AuditWave.md
++++ b/docs/AuditWave.md
+@@ -30,13 +30,15 @@
+ * [`Space.Tidal.Shooting.Wave.Orbit.r_nonnegative`](../ThreeBody/SpaceFlyoutWaveOrbit.lean#L93)
+ * [`Space.Tidal.Shooting.Wave.clock_rate`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L30)
+ * [`Space.Tidal.Shooting.Wave.norm_rate`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L36)
+-* [`Space.Tidal.Shooting.Wave.Bridge.inner`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L55)
+-* [`Space.Tidal.Shooting.Wave.Bridge.outer`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L58)
+-* [`Space.Tidal.Shooting.Wave.Bridge.ratio`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L61)
+-* [`Space.Tidal.Shooting.Wave.Bridge.area`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L67)
+-* [`Space.Tidal.Shooting.Wave.Bridge.far`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L72)
+-* [`Space.Tidal.Shooting.Wave.Bridge.law`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L26)
+-* [`Space.Tidal.Shooting.Wave.Bridge.balance`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L63)
++* [`Space.Tidal.Shooting.Wave.Bridge.outward`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L54)
++* [`Space.Tidal.Shooting.Wave.Bridge.inner`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L66)
++* [`Space.Tidal.Shooting.Wave.Bridge.outer`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L69)
++* [`Space.Tidal.Shooting.Wave.Bridge.ratio`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L72)
++* [`Space.Tidal.Shooting.Wave.Bridge.area`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L78)
++* [`Space.Tidal.Shooting.Wave.Bridge.far`](../ThreeBody/SpaceFlyoutWaveBridge.lean#L83)
++* [`Space.Tidal.Shooting.Wave.Bridge.law_at`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L26)
++* [`Space.Tidal.Shooting.Wave.Bridge.law`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L68)
++* [`Space.Tidal.Shooting.Wave.Bridge.balance`](../ThreeBody/SpaceFlyoutWaveMotion.lean#L71)
+ * [`Space.Tidal.Shooting.Wave.xy_axis`](../ThreeBody/SpaceFlyoutWavePhysical.lean#L23)
+ * [`Space.Tidal.Shooting.Wave.exists_outgoing`](../ThreeBody/SpaceFlyoutWavePhysical.lean#L26)
+ 
+--- a/docs/AxialContact.md
++++ b/docs/AxialContact.md
+@@ -1,6 +1,6 @@
+ # What one collision reveals about three unequal masses
+ 
+-[The theorem](../ThreeBody/SpatialAxialEvent.lean#L57) · [Worked example](#three-different-masses) · [Why seven can fail](#why-the-eighth-reading-matters) · [Audit](AuditAxialContact.md)
++[The theorem](../ThreeBody/SpatialAxialEvent.lean#L54) · [Worked example](#three-different-masses) · [Why seven can fail](#why-the-eighth-reading-matters) · [Audit](AuditAxialContact.md)
+ 
+ Imagine two bodies heading for a collision. One weighs more than the other. From a third body, which one would you see in front just before they meet?
+ 
+--- a/docs/ExactLaunch.md
++++ b/docs/ExactLaunch.md
+@@ -106,7 +106,7 @@
+ d^2 \ge 2eI+2\kappa\sqrt I .
+ ```
+ 
+-**Equality forces an equilateral start and a common inward rate.** Along any candidate approach the right side minus the left side increases or stays constant and cannot exceed zero. If it starts at zero, it stays there. The [derivative calculation](../ThreeBody/RadialEquality.lean#L21) forces the gravitational binding energy to be as small as possible at the given size. [Only an equilateral triangle attains that minimum](../ThreeBody/BindingGap.lean#L69). The [full conclusion](../ThreeBody/RadialEquality.lean#L65) applies even with the permitted earlier collisions.
++**Equality forces an equilateral start and a common inward rate.** Along any candidate approach the right side minus the left side increases or stays constant and cannot exceed zero. If it starts at zero, it stays there. The [derivative calculation](../ThreeBody/RadialEquality.lean#L21) forces the gravitational binding energy to be as small as possible at the given size. [Only an equilateral triangle attains that minimum](../ThreeBody/ShapeMinimum.lean#L140). The [full conclusion](../ThreeBody/RadialEquality.lean#L65) applies even with the permitted earlier collisions.
+ 
+ Here is a 3–4–5 triangle exactly on the boundary. Its angular momentum is zero and it starts by shrinking. The program [rules out triple collision](../ThreeBody/ExactExamples.lean#L93).
+ 
+--- a/docs/LateWeights.md
++++ b/docs/LateWeights.md
+@@ -99,7 +99,7 @@
+ 
+ ## Measurements before the first collision
+ 
+-The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L54) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.
++The [finite derivative theorem](FiniteRecord.md) lets us compare entire size records using derivatives at launch. For recurrent escape, [one uniform finite order](../ThreeBody/SpatialSignalMeasured.lean#L58) identifies all possible mass lists, even when both gravity and the total mass are unknown. [One finite order also identifies the whole motion](../ThreeBody/SpatialImprintFull.lean#L30) for arbitrary positive masses.
+ 
+ Lean proves that such an order exists. It gives no small numerical order or estimate of stability under measurement errors. The theorem also assumes the behavior of the first motion. Testing an arbitrary launch for that behavior is a separate problem.
+ 
+--- a/docs/LineupTime.md
++++ b/docs/LineupTime.md
+@@ -64,4 +64,4 @@
+ 3. Set $`d=\sqrt{ih}`$. The angle $`\arctan(f/d)`$ increases at least as fast as $`d/i=h\sqrt h/\kappa`$. It has less than $`\pi`$ radians left to travel. [A tighter bound uses the initial value](../ThreeBody/FreeTimer.lean#L51).
+ 4. Starting from rest sets the angle to zero. Only $`\pi/2`$ radians remain. The kinetic energy becomes [strictly positive](../ThreeBody/BrakeShrink.lean#L59) before contact, so the time inequality is [strict](../ThreeBody/BrakeTimer.lean).
+ 
+-The difference between the two mass factors can be checked separately. Apply the [weighted inequality](../ThreeBody/ShapeMinimum.lean#L45) with weights $`m_i m_j/M`$ and lengths $`\sqrt{(m_i+m_j)/(m_i m_j)}`$. The weighted sum of squared lengths is 2. Equality requires all three artificial lengths to agree, which forces equal masses. [Formal calculation](../ThreeBody/TimeFactors.lean#L66)
++The difference between the two mass factors can be checked separately. Apply the [weighted inequality](../ThreeBody/ShapeMinimum.lean#L77) with weights $`m_i m_j/M`$ and lengths $`\sqrt{(m_i+m_j)/(m_i m_j)}`$. The weighted sum of squared lengths is 2. Equality requires all three artificial lengths to agree, which forces equal masses. [Formal calculation](../ThreeBody/TimeFactors.lean#L66)
+--- a/docs/OneGraph.md
++++ b/docs/OneGraph.md
+@@ -1,6 +1,6 @@
+ # Reconstructing the motion from one size graph
+ 
+-[Main theorem](../ThreeBody/SpatialImprintRecurrent.lean#L79) · [Finite derivatives](../ThreeBody/SpatialImprintFull.lean#L30) · [Worked example](#an-observation-window-you-can-predict) · [Independent calculation](#check-the-first-collision-numerically) · [Lean audit](AuditOneGraph.md)
++[Main theorem](../ThreeBody/SpatialImprintRecurrent.lean#L78) · [Finite derivatives](../ThreeBody/SpatialImprintFull.lean#L30) · [Worked example](#an-observation-window-you-can-predict) · [Independent calculation](#check-the-first-collision-numerically) · [Lean audit](AuditOneGraph.md)
+ 
+ Imagine watching three bodies through an instrument that records just one number, the moment of inertia. A heavy body far from the center contributes a lot to that number. A light body nearby contributes very little. The instrument gives no directions and no separate distances. Could a completely different orbit produce exactly the same graph?
+ 
+@@ -28,7 +28,7 @@
+ 
+ | Data to compare | Where the comparison is made |
+ | --- | --- |
+-| [The size graph](../ThreeBody/SpatialImprintRecurrent.lean#L79) | The second system lives for all sufficiently late times and the two values agree at every such time. |
++| [The size graph](../ThreeBody/SpatialImprintRecurrent.lean#L78) | The second system lives for all sufficiently late times and the two values agree at every such time. |
+ | [Eight exact quantities per contact](../ThreeBody/SpatialImprintFull.lean#L64) | There are matches at arbitrarily late collision dates. Both motions are observed on the same dates. Some contacts may be skipped. |
+ | [Samples of size alone](../ThreeBody/SpatialImprintFull.lean#L46) | They agree at distinct dates accumulating at a time inside both lifetimes. That time may itself be a binary collision. |
+ | [The value and a finite list of derivatives](../ThreeBody/SpatialImprintFull.lean#L30) | Compare at one common time when both solutions are collision-free, including the launch. One finite order works uniformly. Its smallest value remains open. |
+@@ -84,11 +84,11 @@
+ **There is such a collision in every open interval $`(s,s+8)`$ for $`s\ge1`$.** In particular one occurs strictly between time 1 and time 9. The [single Lean theorem](../ThreeBody/SpatialImprintWindow.lean#L79) gives both the window and what the observer can infer.
+ 
+ 1. The launch satisfies [both escape inequalities at equality](../ThreeBody/SpatialEscapeEquality.lean#L35). The [later estimates](../ThreeBody/SpatialImprintBudget.lean#L51) force increasing size and negative internal energy at every subsequent contact. This selects the sign of the energy of the pair.
+-2. The partners have equal masses. Their collision direction lies on the line to the outside body. The [local calculation](../ThreeBody/SpatialImprintAxis.lean#L58) fixes the angle and the mass ratios. Changing the direction of the line just exchanges the identical partners. The [seven measurements determine the full trajectory](../ThreeBody/SpatialImprintTest.lean#L56).
++2. The partners have equal masses. Their collision direction lies on the line to the outside body. The [local calculation](../ThreeBody/SpatialImprintAxis.lean#L58) fixes the angle and the mass ratios. Changing the direction of the line just exchanges the identical partners. The [seven measurements determine the full trajectory](../ThreeBody/SpatialImprintTest.lean#L55).
+ 3. Until the spectator reaches distance 5/2 from the center of the pair, its radial speed is at least 3/4. Starting at 7/4, it reaches that distance [by time one](../ThreeBody/SpatialImprintWindow.lean#L34). The escape bound keeps the pair within 14/11. Each partner is then at least 41/22 from the spectator.
+ 4. If the pair stayed apart throughout eight time units, its separation would have second derivative at most −1/6 there. The midpoint would have to be at least $`8^2/(6\cdot8)=4/3`$ above the average of the endpoints. This exceeds 14/11. [The contradiction](../ThreeBody/SpatialImprintWindow.lean#L42) works even when an endpoint is itself a collision.
+ 
+-There is also a [single-contact criterion](../ThreeBody/SpatialImprintTest.lean#L30) without assuming escape. It requires equal partners and [explicit sign and angle conditions](../ThreeBody/SpaceFlyoutCoulombImpactOneRecord.lean#L41). Either the angular momentum must vanish or the collision line must point along the outside position. [At zero angular momentum](../ThreeBody/SpatialImprintRadial.lean), the spectator velocity is radial at impact, which supplies the remaining inner product. Every sufficiently late contact of a recurrent equal pair with zero angular momentum [meets the criterion](../ThreeBody/SpatialImprintTest.lean#L68).
++There is also a [single-contact criterion](../ThreeBody/SpatialImprintTest.lean#L30) without assuming escape. It requires equal partners and [explicit sign and angle conditions](../ThreeBody/SpaceFlyoutCoulombImpactOneRecord.lean#L41). Either the angular momentum must vanish or the collision line must point along the outside position. [At zero angular momentum](../ThreeBody/SpatialImprintRadial.lean), the spectator velocity is radial at impact, which supplies the remaining inner product. Every sufficiently late contact of a recurrent equal pair with zero angular momentum [meets the criterion](../ThreeBody/SpatialImprintTest.lean#L67).
+ 
+ ## Check the first collision numerically
+ 
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -226,7 +226,7 @@
+ | Do ordinary solutions and direct falls qualify? | [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46), [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87) |
+ | What is conserved? | [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98), [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114) |
+ | What rules out total collision without a simulation? | [`Sundman.exclude_spin`](../ThreeBody/Sundman.lean#L94), [`Sundman.exclude_outward`](../ThreeBody/Sundman.lean#L99), [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94) |
+-| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
++| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L118), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
+ | Is there a necessary and sufficient test at nonnegative energy for an equilateral triangle? | [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84), [`Sundman.equilateral_energy`](../ThreeBody/Equilateral.lean#L94) |
+ | How early and how late can the collision happen at those energies? | [`Sundman.Total.earliest`](../ThreeBody/CollapseClock.lean#L80), [`Sundman.Total.latest`](../ThreeBody/CollapseClock.lean#L67), [`Sundman.Total.parabolic_clock`](../ThreeBody/ParabolicClock.lean#L48) |
+ | What happens to a launch that reaches collision at exactly one sixth of a time unit? | [`UnitTriangle.exact_launch`](../ThreeBody/UnitTriangle.lean#L97), [`UnitTriangle.perturbed`](../ThreeBody/UnitTriangle.lean#L72) |
+@@ -562,7 +562,7 @@
+ | --- | --- |
+ | What does a physical flight have to satisfy? | [Contact conditions](../ThreeBody/SpatialFlight.lean#L18) · [Equations and domain](../ThreeBody/SpatialFlight.lean#L26) |
+ | How general is the starting data? | [Masses](../ThreeBody/Masses.lean) · [Ordinary start](../ThreeBody/SpaceLift.lean#L25) · [Choice of coordinates](../ThreeBody/SpatialChoice.lean#L75) |
+-| Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L37) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
++| Can the auxiliary motion or clock break down? | [Completeness](../ThreeBody/SpatialGlobal.lean#L65) · [Strict increase](../ThreeBody/SpatialClock.lean#L54) · [Clock advance](../ThreeBody/SpatialGain.lean#L29) |
+ | Why does a finite endpoint mean total collapse? | [Close pairs](../ThreeBody/SpatialOutside.lean#L25) · [Growth bound](../ThreeBody/SpatialTrap.lean#L18) · [Limit](../ThreeBody/SpatialCollapse.lean#L76) · [Physical endpoints](../ThreeBody/SpatialEnds.lean#L48) |
+ | Does every physical path have a lift? | [Physical to centered](../ThreeBody/SpatialRelative.lean#L65) · [One ordinary stretch](../ThreeBody/SpatialOrdinary.lean#L60) · [Joining the two sides](../ThreeBody/SpatialJoin.lean#L33) · [Whole interval](../ThreeBody/SpatialTrace.lean#L61) |
+ | Can the motion start at contact? | [Pair 12](../ThreeBody/SpatialBinaryStart.lean#L27) · [Pair 23](../ThreeBody/SpatialBinaryStart.lean#L43) · [Pair 31](../ThreeBody/SpatialBinaryStart.lean#L59) |
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 22005 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)
+--- a/docs/RadialLaunches.md
++++ b/docs/RadialLaunches.md
+@@ -96,7 +96,7 @@
+ I B_0'=J(IK-D^2)+\|IYA-DY\|^2+I\big(I F[Y]-J U\big).
+ ```
+ 
+-All three terms are nonnegative. For the last one, rescale $`Y`$ to the size of $`X`$. The potential is then minimal, since [equality in the shape inequality](../ThreeBody/ShapeEquality.lean#L52) is equivalent to being equilateral. Its [tangent inequality](../ThreeBody/ShapeComparison.lean#L32) in the squared distances gives $`I F[Y]\ge JU`$ with equality only at a minimizing shape.
++All three terms are nonnegative. For the last one, rescale $`Y`$ to the size of $`X`$. The potential is then minimal, since [equality in the shape inequality](../ThreeBody/ShapeEquality.lean#L25) is equivalent to being equilateral. Its [tangent inequality](../ThreeBody/ShapeComparison.lean#L32) in the squared distances gives $`I F[Y]\ge JU`$ with equality only at a minimizing shape.
+ 
+ Near the collision $`A\preceq \mathrm{Id}/t`$, $`I/t\to0`$ and $`D\to0`$. Thus $`B_0`$ starts with [nonnegative lower limit](../ThreeBody/ShapeDrift.lean#L77). At the ordinary end, if the triangle is equilateral, choose $`Y=X`$ there. If instead the launch is radial, $`A`$ is scalar there. Either condition gives $`B_0=0`$ at the endpoint. Monotonicity [forces equality throughout](../ThreeBody/ShapeLock.lean#L39). The first and third terms then give both radial motion and equilateral shape. This proves the [two-way restriction](../ThreeBody/EquilateralOnly.lean#L49).
+ 
+--- a/docs/Reversal.md
++++ b/docs/Reversal.md
+@@ -67,7 +67,7 @@
+ 
+ For an individual record, the next coefficient can matter. Here the question concerns **all motions with one specified mass list**. [Lean rules out 17 as the worst-case minimum](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L63). If any two distinct orbits agree through 16, one can [change their velocity data](../ThreeBody/SpaceFlyoutCoulombImpactKnownAdmits.lean#L94) to produce a pair for the same masses agreeing through 17. This construction may change the original record.
+ 
+-The possibilities are [16, 18, 19 and 20](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L75). [Requiring a first collision on a given date](../ThreeBody/SpatialFixedDateAdmits.lean#L85) leaves the minimum unchanged for every mass list. To check a proposed minimum between 16 and 19 one can test the [remaining scalar equations](../ThreeBody/SpaceFlyoutCoulombImpactKnownLevels.lean#L42) for each possible choice of pair. A physical solution with two energies is exactly the obstruction to uniqueness.
++The possibilities are [16, 18, 19 and 20](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrders.lean#L74). [Requiring a first collision on a given date](../ThreeBody/SpatialFixedDateAdmits.lean#L85) leaves the minimum unchanged for every mass list. To check a proposed minimum between 16 and 19 one can test the [remaining scalar equations](../ThreeBody/SpaceFlyoutCoulombImpactKnownLevels.lean#L42) for each possible choice of pair. A physical solution with two energies is exactly the obstruction to uniqueness.
+ 
+ [All four possibilities occur](MassTest.md). For any three positive rational masses, the [calculator](MassTest.md#try-the-calculator) evaluates the test with exact arithmetic.
+ 
+--- a/docs/SharpAngles.md
++++ b/docs/SharpAngles.md
+@@ -50,7 +50,7 @@
+ 
+ ### Why 14 can fail above one third
+ 
+-Keep all the masses fixed. Let the two colliding masses be unequal. Choose the ray along which they approach so that $`\cos^2\theta=3/5`$. Now reverse that ray. The [third angular term](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L37) contains the factor $`5\cos^3\theta-3\cos\theta`$. It vanishes in both directions. Its rate can still distinguish them.
++Keep all the masses fixed. Let the two colliding masses be unequal. Choose the ray along which they approach so that $`\cos^2\theta=3/5`$. Now reverse that ray. The [third angular term](../ThreeBody/SpaceFlyoutCoulombImpactRowReadings.lean#L12) contains the factor $`5\cos^3\theta-3\cos\theta`$. It vanishes in both directions. Its rate can still distinguish them.
+ 
+ The [two motions agree through order 14](../ThreeBody/SpatialSplitCross.lean#L80) and [differ at 15](../ThreeBody/SpatialSplitCross.lean#L95). This works for **every** unequal colliding pair, every positive third mass and [every energy and size slope](../ThreeBody/SpatialSplitFifteen.lean#L60). The upper bound at 15 already holds [at equality with one third](../ThreeBody/SpatialSweepTest.lean#L68). The example proves the sharp order for the range as a whole.
+ 
+--- a/docs/Spatial.md
++++ b/docs/Spatial.md
+@@ -55,7 +55,7 @@
+ \frac{dt}{ds}=\beta(p)r_1r_2r_3,\qquad \beta(p)>0.
+ ```
+ 
+-The factor $`\beta`$ keeps the rates of the coordinates, the physical clock and $`1/R`$ bounded in the new parameter. [The lifted motion exists for every real value of that parameter](../ThreeBody/SpatialGlobal.lean#L37). The [constraints persist](../ThreeBody/SpatialRun.lean#L20).
++The factor $`\beta`$ keeps the rates of the coordinates, the physical clock and $`1/R`$ bounded in the new parameter. [The lifted motion exists for every real value of that parameter](../ThreeBody/SpatialGlobal.lean#L65). The [constraints persist](../ThreeBody/SpatialRun.lean#L20).
+ 
+ When just two bodies meet, [one root passes through zero with nonzero derivative](../ThreeBody/SpaceBinary.lean#L75). The physical clock pauses to second order in its rate, so elapsed time has a cubic leading term. It [remains strictly increasing](../ThreeBody/SpatialClock.lean#L54), even through the pause. Eliminating the auxiliary parameter gives the two-thirds power law above. The [ordinary Newton equations](../ThreeBody/SpatialInertial.lean#L38) and [contact conditions](../ThreeBody/SpatialBinary.lean) both follow.
+ 
+--- a/docs/StartingData.md
++++ b/docs/StartingData.md
+@@ -93,7 +93,7 @@
+ 
+ Each component of angular momentum satisfies the [inequality](../ThreeBody/Momentum.lean#L60) $`J^2\le A I K`$. A nonzero $`J`$ would force $`K`$ to grow at least as fast as a positive constant divided by $`T-t`$. Over the first half of **every** remaining time interval, $`W`$ would have to increase by at least the same positive amount. This contradicts its upper bound. The [formal argument](../ThreeBody/CollapseBarrier.lean#L82) needs no limit for the velocities at collision.
+ 
+-**Inward speed.** At fixed $`I`$ the binding $`U`$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L77) $`U\sqrt I\ge\kappa`$ by summing a tangent inequality over the three pairs. At $`e\ge 0`$ the quadratic inequality gives $`R<0`$ at every earlier ordinary time. Therefore
++**Inward speed.** At fixed $`I`$ the binding $`U`$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L118) $`U\sqrt I\ge\kappa`$ by summing a tangent inequality over the three pairs. At $`e\ge 0`$ the quadratic inequality gives $`R<0`$ at every earlier ordinary time. Therefore
+ 
+ ```math
+ \frac{d}{dt}\big(2eI+2\kappa\sqrt I-R^2\big)
+@@ -102,9 +102,9 @@
+ 
+ The quantity in parentheses on the left is [nondecreasing](../ThreeBody/RadialBound.lean#L27) and bounded above by $`2eI+2\kappa\sqrt I`$, which tends to zero. This proves the [inward-speed bound](../ThreeBody/RadialBound.lean#L81). It also implies that $`I^{3/4}`$ decreases at least as fast as $`(3/2)\sqrt{2\kappa}`$, giving the [upper time bound](../ThreeBody/CollapseClock.lean#L43).
+ 
+-**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/BindingGap.lean#L30) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/BindingGap.lean#L69).
++**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/ShapeMinimum.lean#L58) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/ShapeMinimum.lean#L140).
+ 
+-An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L87) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
++An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L128) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
+ 
+ ## Why the printed digits matter
+ 
+--- a/docs/Twenty.md
++++ b/docs/Twenty.md
+@@ -41,7 +41,7 @@
+ 
+ If you can also take an ordinary size reading near the collision, [six exact coefficients followed by that one reading](SixNumbers.md) suffice. The required precision depends on the mass list and the observed record.
+ 
+-Start with the heaviest body. If it weighs at most **11 times the other two combined**, order 16 always works. It also works if the two lighter masses are equal, however heavy the third body is. In [this range](../ThreeBody/SpaceFlyoutCoulombImpactKnownLabels.lean#L42) 16 is [the smallest order that works for every collision](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L107) with those masses.
++Start with the heaviest body. If it weighs at most **11 times the other two combined**, order 16 always works. It also works if the two lighter masses are equal, however heavy the third body is. In [this range](../ThreeBody/SpaceFlyoutCoulombImpactKnownLabels.lean#L42) 16 is [the smallest order that works for every collision](../ThreeBody/SpaceFlyoutCoulombImpactKnownOrbit.lean#L106) with those masses.
+ 
+ * For masses 3, 4 and 5, the largest mass is 5. The other two add to 7. The bound is 77, so order 16 is enough.
+ * For 1, 1 and 100, the smaller two are equal. Again order 16 is enough.

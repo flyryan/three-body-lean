@@ -1,8 +1,10 @@
-# How far apart will the remaining pair be?
+<a name="how-far-apart-will-the-remaining-pair-be"></a>
 
-[Start here](../START-HERE.md) · [Escape paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [How to check both forecasts](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/README.md#reproduction)
+# Collision-free escape and late binary phases
 
-Watch the two heavier bodies in Burrau’s triangle. Their separation changes sharply around time 1,000.
+[Overview](../START-HERE.md) · [Escape paper](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/papers/reading/Escape.pdf) · [Verification of both forecasts](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/README.md#reproduction)
+
+In Burrau’s release the distance between masses 4 and 5 has the following certified bounds.
 
 | Time from release | Proved separation |
 | --- | --- |
@@ -10,53 +12,73 @@ Watch the two heavier bodies in Burrau’s triangle. Their separation changes sh
 | 1,000 | Between 0.647 and 0.803 |
 | 1,000.2983 | Between 1.095 and 1.102 |
 
-Why can the proof skip so many revolutions and still tell a close pass from a wide one? It answers two questions in turn. First, can the pair survive? Second, where will the bodies be in their cycle?
+Escape follows from bounds on energy transfer and torque. Predicting a separation at a specified time also requires control of the accumulated phase error.
 
-## Will the pair stay together?
+<a name="will-the-pair-stay-together"></a>
 
-Set the gravitational constant to one. Put a mass of 3 opposite the side of length 3, a mass of 4 opposite the 4, and a mass of 5 opposite the 5. Let go from rest. For the second experiment replace those numbers by 36, 77 and 85.
+## Two right triangles
 
-**In each experiment the lightest body escapes in both directions of time. The other two stay bound.** The motion is unique for all real times. The calculation follows the first triangle to time 72 and the second to time 67. The last column gives a lower bound on every pair distance for all time.
+Let $`G=1`$. Release a right triangle from rest with each mass equal to the length of its opposite side. The two triples considered here are 3, 4, 5 and 36, 77, 85.
+
+In both cases the motion exists uniquely for all real time. **The lightest mass escapes in both time directions and the other two remain bound.** The finite trajectory certificates reach times 72 and 67, respectively. The last column bounds every pair distance from below for all time.
 
 | Masses | Steps | Gap bound |
 | --- | --- | --- |
 | 3, 4, 5 | 3,896 | 1/2500 |
 | 36, 77, 85 | 410 | 1/1000 |
 
-A program proposes bounds on the path between successive times. Lean checks those bounds, including the space between samples. At the last step a different argument takes over. The departing body is moving out fast enough that its future pull on the pair can be bounded for all remaining time.
+Lean verifies enclosures over entire steps. From the last enclosure a differential inequality bounds the remaining gravitational perturbation on the entire future ray.
 
-Imagine taking away as much spin from the pair as that pull could possibly remove. Enough remains to prevent a head-on collision. A separate energy estimate keeps the pair from flying apart. Both safeguards matter. A proof that one body escapes can still allow the other two to collide.
+Lemma 6 of the September report permits an inner collision. A bound on the angular momentum lost by the pair excludes this possibility when the initial angular momentum exceeds the bound.
 
 * **3–4–5.** [Exact plane theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/BurrauKernel.lean#L163) · [Spatial theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/BurrauKernel.lean#L124) · [Build all 82 blocks](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Kernel.md#reproduction)
 * **36–77–85.** [Exact and spatial theorems](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/RightTriangle.lean#L15-L27) · [Run the shorter check](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RightTriangle.md#reproduction)
-* **For a different triple.** [Energy and spin test](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Escape.md#the-test-using-the-pairs-energy) · [The extra condition beyond Lemma 6](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Escape.md#comparison-with-lemma-6) · [Lean statement](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTidalEscape.lean#L90) · [Library check](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Verification.md#run-from-source)
+* **Arbitrary positive masses.** [Energy and angular momentum](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Escape.md#the-test-using-the-pairs-energy) · [Comparison with Lemma 6](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Escape.md#comparison-with-lemma-6) · [Theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTidalEscape.lean#L90) · [Verification](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Verification.md#run-from-source)
 
-For the general test let a, b, c be the positive masses, a the departing one, and G positive. After the distance, outward speed and energy tests pass, use L as an upper limit on pair separation, d as the starting clearance from the region occupied by the pair and v as a lower bound on outward speed. The pair’s specific angular momentum is the length of the cross product of relative position and relative velocity. Its possible loss is at most **3GaL²/(4vd²)**. If the initial amount exceeds this by j > 0, the separation stays above **j²/(2G(b+c))**. These are sufficient tests. Other right triangles need their own checks.
+## A sufficient test at an ordinary instant
 
-## Where are they in the cycle?
+Let body A of mass $`a`$ recede from the centre of mass of B and C, of masses $`b,c`$. Write $`\rho`$ for that outer distance, $`x=q_C-q_B`$, $`r=\|x\|`$, $`\kappa=G(b+c)`$ and $`\Gamma=G(a+b+c)`$. Set $`e=\|\dot x\|^2/2-\kappa/r`$ and $`J=\|x\times\dot x\|`$.
 
-A bound pair with nonzero spin would follow an ellipse if left alone. Here the third body keeps pulling, so even a small error in the estimated period can shift the time of the thousandth close pass. The proof bounds how much the energy can change after accounting for the leading part of that pull. This controls the rate around the orbit. An increasing angle then locates the near and far turns. Checking the direction of crossing at every possible turn rules out a missed extra one.
+Choose $`L,v,j>0`$, $`w\ge\max(b,c)/(b+c)`$ and set $`d=\rho-wL`$. Assume $`d>0`$, $`\dot\rho>0`$ and
 
-**Burrau.** A tighter check of the final eight steps supplies the state at 72. From 72 to 1,000 there are exactly 1,079 local minima and 1,079 local maxima of the pair distance. Each predicted time is within 0.024. The first table gives the separate three-date forecast.
+```math
+\begin{aligned}
+v^2&\le\dot\rho^2-2\Gamma/d,\\
+e+\frac{Ga\sqrt{\kappa L/2}}{v d^2}&<-\frac{\kappa}{L},\\
+J&\ge j+\frac{3GaL^2}{4v d^2}.
+\end{aligned}
+```
+
+Then $`\dot\rho>v`$ and $`j^2/(2\kappa)<r<L`$ throughout the future. While the bounds hold, the torque per unit reduced mass is at most $`3GaL^2/(2(d+vt)^3)`$ at elapsed time $`t`$. Integrating gives the last loss term. The energy estimate uses $`r^2\|\dot x\|^2\le\kappa L/2`$ while $`e\le-\kappa/L`$. The strict bounds preclude a first exit.
+
+<a name="where-are-they-in-the-cycle"></a>
+
+## Phase and counts of extrema
+
+Small changes in the binary period accumulate over many revolutions. Subtracting the leading tidal contribution to the energy gives a sharper bound on the phase rate. An increasing angular variable locates the extrema of separation. The sign of each possible crossing excludes uncounted turns.
+
+**Burrau.** Refining the final eight trajectory steps gives the state enclosure at 72. From 72 to 1000 the pair distance has exactly 1079 local minima and 1079 local maxima, each within 0.024 of its predicted time. The opening table gives the separate three-date estimate.
 
 [Derivation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Estimate.md#three-dates-in-each-direction) · [Dates in Lean](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/EphemResult.lean#L29) · [Counting argument](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Burrau.md#why-this-finds-every-turn) · [Count in Lean](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/DriveResult.lean#L30) · [Reproduce](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/README.md#reproduction)
 
-**36–77–85.** The second pair is more than 12.32 apart at 98.15, yet less than 5.1 apart at 102.11. Between 67 and 200 there are 17 minima and 16 maxima, with errors at most 1.21 in the predicted times. Counting both sorts of turns gives 33, including no artificial endpoint turns.
+**36–77–85.** The pair separation exceeds 12.32 at 98.15 and is below 5.1 at 102.11. Between times 67 and 200 it has precisely 17 minima and 16 maxima, each within 1.21 of its predicted time.
 
 [Six dates and the argument](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Second.md) · [Dates and turns in Lean](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/BravoResult.lean#L14) · [Reproduce](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/README.md#reproduction)
 
-The bounds work forward and backward separately. They allow independent changes in each of 18 initial position and velocity coordinates, including out of plane, up to 2⁻¹²⁰⁰ for Burrau or 2⁻¹⁵² for the second release. Reversing a perturbed launch reverses its initial velocities. The two lists of turn times can differ. The timing errors apply only to the stated windows.
+The estimates apply separately in either time direction and permit independent perturbations in all 18 initial coordinates, including out-of-plane components. The radii are 2⁻¹²⁰⁰ for Burrau and 2⁻¹⁵² for the second triangle. Time reversal changes the signs of the perturbed velocities, so the two lists of extrema can differ. The time errors apply only on the stated intervals.
 
-## How does Stefan Ernst’s idea enter?
+<a name="how-does-stefan-ernsts-idea-enter"></a>
 
-Stefan Ernst’s [TB-51](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/PRIOR_WORK.md#L8081-L8122) uses a snapshot and a single equation for a later position in the cycle. His [worked example](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/foundation/SurvivorExample.lean#L71-L74) illustrates how far ahead one can look under its hypotheses.
+## Stefan Ernst’s estimate
 
-The [launch test](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/foundation/Survivor.lean#L17-L22) requires squared eccentricity at most 9/16. For these elongated orbits the squared eccentricity from the certified dates onward is at least 1,751/1,800 and 104,129/104,976, respectively. Waiting cannot fix the mismatch.
+Stefan Ernst’s [TB-51](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/PRIOR_WORK.md#L8081-L8122) uses one late state and a single phase equation to estimate a separation at a later date. His [worked example](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/foundation/SurvivorExample.lean#L71-L74) illustrates the method.
 
-Could an earlier observation work? His [other launch conditions](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/foundation/TidalBudget.lean#L19-L25) would keep a dimensionless quantity at least 1/8 forever. Multiply the pair’s specific angular momentum by the escaping body’s speed relative to the pair’s center of mass. Divide by G times the pair’s combined mass. For these flights even the upper limit of that quantity at late times is at most 7/60, below 1/8. Changing units cannot help.
+The [eccentricity bound](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/foundation/Survivor.lean#L17-L22) requires squared eccentricity at most 9/16. From the two certified dates onward it is at least 1751/1800 and 104129/104976, respectively.
 
-The forecasts use the idea with different estimates. They import no code from Ernst’s project.
+No earlier observation can satisfy the full test either. Let $`V`$ be A’s velocity relative to the centre of mass of B and C. The [other launch conditions](https://github.com/stefan-ernst/three-body/blob/5358a6f57ece08c393aeb282a3efa200ffa5bb39/foundation/TidalBudget.lean#L19-L25) would ensure $`J\|V\|/\kappa\ge1/8`$ forever. Here the limsup is at most $`7/60<1/8`$, independent of units.
+
+The forecasts use the same strategy with different estimates and independently written code.
 
 [Compare the inequalities](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Estimate.md#direct-test) · [Both exclusions in Lean](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/EphemCases.lean#L26-L41) · [Reproduce](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/README.md#reproduction)
 
-**Evidence boundary.** The exact examples and the tiny spatial neighborhoods above include the numerical checks in Lean. The [wider Burrau test at 2⁻⁵⁵](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Early.md) uses a trajectory bound from outside Lean. The [forecast checks](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Checks.md) explain which comparisons are independent numerical tests. This snapshot has a paper on escape and separate written derivations for the forecasts.
+**Verification.** Lean checks the numerical enclosures for both exact releases and the two spatial neighbourhoods above. The [larger Burrau box of radius 2⁻⁵⁵](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Early.md) relies on an external trajectory bound. The [forecast checks](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/forecasts/Checks.md) identify the independent numerical tests. These computations address the stated triangles.

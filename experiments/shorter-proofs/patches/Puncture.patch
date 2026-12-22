@@ -1,0 +1,210 @@
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -6261,6 +6261,7 @@
+ #print axioms Collapse.project
+ #print axioms launch_values
+ #print axioms primitive_end
++#print axioms through_point
+ #print axioms fill_derivative
+ #print axioms regular_smooth
+ #print axioms Motion.terminal_state
+--- a/README.md
++++ b/README.md
+@@ -195,7 +195,7 @@
+ 
+ What if all three bodies are moving apart? **They can line up while every pair keeps getting farther apart.** In [an example with masses 3, 2 and 1](docs/MovingLineup.md), even the area starts out growing. Lean proves they first line up between 1199/1200 and 1 time unit, with the heaviest body in the middle.
+ 
+-The [proof index](docs/ProofIndex.md) links all 21993 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
++The [proof index](docs/ProofIndex.md) links all 21994 audited Lean declarations in the library to their source. The [two escape calculations](docs/Verification.md#choose-a-check) have separate builds and audits. The [solver](checks/README.md#predicting-positions) lets you try a two-body collision and seven close passes. The [drafts](docs/drafts/README.md) explore how many launches work when the bodies can line up before they collapse.
+ 
+ </details>
+ 
+@@ -819,7 +819,7 @@
+ ./verify.sh
+ ```
+ 
+-The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21993 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
++The [verification script](verify.sh) builds the main library and replays its **4588 proof modules** in Lean’s kernel. The [proof index](docs/ProofIndex.md) links all **21994 named declarations** in the library’s axiom audit to their source, including the [supporting steps](docs/AuditCoverage.md) in larger proofs.
+ 
+ **The one-orbit proofs have a separate build.** Start with the [equations in positions and velocities](albouy/problem3/ordinary/Verification.md#rebuild-and-replay). Reuse that build for [one observation with time](albouy/problem3/time/README.md#reproduction) or [several dates](albouy/problem3/dates/README.md#reproduction). The [collinear classification](albouy/problem3/line/Verification.md#rebuild-the-lean-proofs) also uses the first build. All four proofs have had separate AI-assisted checks and fresh Lean kernel replays.
+ 
+--- a/ThreeBody/Join.lean
++++ b/ThreeBody/Join.lean
+@@ -2,6 +2,7 @@
+ 
+ public import ThreeBody.FiniteEnd
+ public import ThreeBody.Energy
++import Mathlib.Analysis.Calculus.FDeriv.Extend
+ 
+ /-! # Regular terminal states and pasting two classical solutions -/
+ @[expose] public section
+@@ -11,6 +12,33 @@
+ namespace ThreeBody
+ open Euler (Path)
+ open MeasureTheory
++/-- A derivative with a limit at a puncture extends there. The value
++assigned to `g t` does not enter the argument. -/
++lemma through_point {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
++    {f g : ℝ → X} {t : ℝ} {v : X} (hf : ContinuousAt f t)
++    (hg : Tendsto g (𝓝[≠] t) (𝓝 v))
++    (hd : ∀ᶠ u in 𝓝[≠] t, HasDerivAt f (g u) u) : HasDerivAt f v t := by
++  let s := {u | HasDerivAt f (g u) u}
++  have hs : DifferentiableOn ℝ f s :=
++    fun _ hu => (HasDerivAt.differentiableAt hu).differentiableWithinAt
++  have he : Tendsto (deriv f) (𝓝[≠] t) (𝓝 v) := hg.congr' (hd.mono fun _ h => h.deriv.symm)
++  have left := hasDerivWithinAt_Iic_of_tendsto_deriv hs hf.continuousWithinAt
++    (nhdsLT_le_nhdsNE t hd) (he.mono_left (nhdsLT_le_nhdsNE t))
++  have right := hasDerivWithinAt_Ici_of_tendsto_deriv hs hf.continuousWithinAt
++    (nhdsGT_le_nhdsNE t hd) (he.mono_left (nhdsGT_le_nhdsNE t))
++  simpa using left.union right
++
++/-- Interval form. The pointwise result above also holds in incomplete spaces. -/
++lemma fill_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
++    {a b t : ℝ} {f g : ℝ → F} (ht : t ∈ Ioo a b)
++    (hf : ContinuousOn f (Ioo a b)) (hg : ContinuousOn g (Ioo a b))
++    (hd : ∀ u ∈ Ioo a b, u ≠ t → HasDerivAt f (g u) u) :
++    HasDerivAt f (g t) t := by
++  have h := isOpen_Ioo.mem_nhds ht
++  apply through_point (hf.continuousAt h) (hg.continuousAt h).continuousWithinAt.tendsto
++  filter_upwards [mem_nhdsWithin_of_mem_nhds h,self_mem_nhdsWithin] with u hu ne
++  exact hd u hu ne
++
+ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+ variable {a b t : ℝ}
+ 
+@@ -26,32 +54,6 @@
+   have hsu : uIcc a u ⊆ Ico a b := by rwa [uIcc_of_le hu.1.le]
+   have he := intervalIntegral.integral_eq_sub_of_hasDerivAt
+     (fun v hv => hd v (hsu hv)) (hg.mono (hsu.trans Ico_subset_Icc_self)).intervalIntegrable
+-  rw [he,add_sub_cancel]
+-
+-/-- A single removed time is harmless when the state and its proposed
+-derivative are continuous. The proof uses the fundamental theorem on both sides. -/
+-lemma fill_derivative {f g : ℝ → F} (ht : t ∈ Ioo a b)
+-    (hf : ContinuousOn f (Ioo a b)) (hg : ContinuousOn g (Ioo a b))
+-    (hd : ∀ u ∈ Ioo a b, u ≠ t → HasDerivAt f (g u) u) :
+-    HasDerivAt f (g t) t := by
+-  have hh := intervalIntegral.integral_hasDerivAt_right (a := t)
+-    (IntervalIntegrable.refl (f := g) (a := t) (μ := volume))
+-    (hg.stronglyMeasurableAtFilter isOpen_Ioo t ht)
+-    (hg.continuousAt (isOpen_Ioo.mem_nhds ht))
+-  apply (hh.const_add (f t)).congr_of_eventuallyEq
+-  filter_upwards [Ioo_mem_nhds ht.1 ht.2] with u hu
+-  have he : (∫ v in t..u, g v) = f u - f t := by
+-    rcases le_total t u with h|h
+-    · have hs : Icc t u ⊆ Ioo a b := fun _ hv => ⟨ht.1.trans_le hv.1,hv.2.trans_lt hu.2⟩
+-      apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le h (hf.mono hs)
+-        (fun v hv => hd v (hs (Ioo_subset_Icc_self hv)) hv.1.ne')
+-      exact (hg.mono (show uIcc t u ⊆ Ioo a b by rwa [uIcc_of_le h])).intervalIntegrable
+-    · have hs : Icc u t ⊆ Ioo a b := fun _ hv => ⟨hu.1.trans_le hv.1,hv.2.trans_lt ht.2⟩
+-      rw [intervalIntegral.integral_symm,← neg_sub (f t)]
+-      congr 1
+-      apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le h (hf.mono hs)
+-        (fun v hv => hd v (hs (Ioo_subset_Icc_self hv)) hv.2.ne)
+-      exact (hg.mono (show uIcc u t ⊆ Ioo a b by rwa [uIcc_of_le h])).intervalIntegrable
+   rw [he,add_sub_cancel]
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+--- a/ThreeBody/SpaceFlyoutTorques.lean
++++ b/ThreeBody/SpaceFlyoutTorques.lean
+@@ -22,17 +22,8 @@
+ /-- Local extension using one-sided derivatives at a removable point. -/
+ lemma patch_rate {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+     {h g : ℝ → X} (hh : ContinuousAt h t) (hg : ContinuousAt g t)
+-    (hd : ∀ᶠ u in 𝓝[≠] t, HasDerivAt h (g u) u) : HasDerivAt h (g t) t := by
+-  let I := {u | HasDerivAt h (g u) u}
+-  have hi : DifferentiableOn ℝ h I :=
+-    fun _ hu => HasDerivAt.differentiableAt hu |>.differentiableWithinAt
+-  have he : Tendsto (deriv h) (𝓝[≠] t) (𝓝 (g t)) :=
+-    (hg.tendsto.mono_left nhdsWithin_le_nhds).congr' (hd.mono fun _ hu => hu.deriv.symm)
+-  have ha := hasDerivWithinAt_Ici_of_tendsto_deriv hi hh.continuousWithinAt
+-    ((nhdsGT_le_nhdsNE t) hd) (he.mono_left (nhdsGT_le_nhdsNE t))
+-  have hb := hasDerivWithinAt_Iic_of_tendsto_deriv hi hh.continuousWithinAt
+-    ((nhdsLT_le_nhdsNE t) hd) (he.mono_left (nhdsLT_le_nhdsNE t))
+-  simpa using hb.union ha
++    (hd : ∀ᶠ u in 𝓝[≠] t, HasDerivAt h (g u) u) : HasDerivAt h (g t) t :=
++  through_point hh hg.continuousWithinAt.tendsto hd
+ 
+ lemma field_continuous (h : Physical M e f t) (hs : 0 < separation (f t)) :
+     ContinuousAt (fun u => Bounds.field M (f u)) t := by
+--- a/ThreeBody/SpatialSpectator.lean
++++ b/ThreeBody/SpatialSpectator.lean
+@@ -14,17 +14,8 @@
+ variable {M : Masses} {z w : ℝ → Phase} {p q : Phase} {T S t s r a b c d e k u : ℝ}
+ 
+ lemma removable {f g : ℝ → E} (hf : ContinuousAt f t) (hg : ContinuousAt g t)
+-    (hd : ∀ᶠ s in 𝓝[≠] t, HasDerivAt f (g s) s) : HasDerivAt f (g t) t := by
+-  let D := {s | HasDerivAt f (g s) s}
+-  have hh : DifferentiableOn ℝ f D := fun _ h =>
+-    (show HasDerivAt f _ _ from h).differentiableAt.differentiableWithinAt
+-  have hl : Tendsto (fun s => deriv f s) (𝓝[≠] t) (𝓝 (g t)) :=
+-    hg.continuousWithinAt.tendsto.congr' (hd.mono fun _ hs => hs.deriv.symm)
+-  have hr := hasDerivWithinAt_Ici_of_tendsto_deriv hh hf.continuousWithinAt
+-    (hd.filter_mono (nhdsGT_le_nhdsNE t)) (hl.mono_left (nhdsGT_le_nhdsNE t))
+-  have hℓ := hasDerivWithinAt_Iic_of_tendsto_deriv hh hf.continuousWithinAt
+-    (hd.filter_mono (nhdsLT_le_nhdsNE t)) (hl.mono_left (nhdsLT_le_nhdsNE t))
+-  exact (hℓ.union hr).hasDerivAt (by rw [Iic_union_Ici]; exact univ_mem)
++    (hd : ∀ᶠ s in 𝓝[≠] t, HasDerivAt f (g s) s) : HasDerivAt f (g t) t :=
++  through_point hf hg.continuousWithinAt.tendsto hd
+ 
+ lemma gap_norms (H : Valid M e p) :
+     ‖(pos M p).2.1-(pos M p).1‖ = r₁ p ∧ ‖(pos M p).2.2-(pos M p).2.1‖ = r₂ p ∧
+--- a/docs/AuditAxis.md
++++ b/docs/AuditAxis.md
+@@ -12,9 +12,9 @@
+ * [`Space.Tidal.BoundedPair.turn_zero`](../ThreeBody/SpaceFlyoutTurn.lean#L71)
+ * [`Space.Tidal.BoundedPair.turn_cont`](../ThreeBody/SpaceFlyoutTurn.lean#L77)
+ * [`Space.Tidal.BoundedPair.patch_rate`](../ThreeBody/SpaceFlyoutTorques.lean#L23)
+-* [`Space.Tidal.BoundedPair.field_continuous`](../ThreeBody/SpaceFlyoutTorques.lean#L37)
+-* [`Space.Tidal.BoundedPair.turn_rate`](../ThreeBody/SpaceFlyoutTorques.lean#L46)
+-* [`Space.Tidal.BoundedPair.torque_bound`](../ThreeBody/SpaceFlyoutTorques.lean#L68)
++* [`Space.Tidal.BoundedPair.field_continuous`](../ThreeBody/SpaceFlyoutTorques.lean#L28)
++* [`Space.Tidal.BoundedPair.turn_rate`](../ThreeBody/SpaceFlyoutTorques.lean#L37)
++* [`Space.Tidal.BoundedPair.torque_bound`](../ThreeBody/SpaceFlyoutTorques.lean#L59)
+ * [`Space.Tidal.BoundedPair.power_tail`](../ThreeBody/SpaceFlyoutIntegral.lean#L24)
+ * [`Space.Tidal.BoundedPair.Tail.positive`](../ThreeBody/SpaceFlyoutIntegral.lean#L59)
+ * [`Space.Tidal.BoundedPair.Tail.clear`](../ThreeBody/SpaceFlyoutIntegral.lean#L64)
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -497,10 +497,11 @@
+ 
+ ## Auxiliary results in J
+ 
+-* [`primitive_end`](../ThreeBody/Join.lean#L17)
+-* [`fill_derivative`](../ThreeBody/Join.lean#L33)
+-* [`regular_smooth`](../ThreeBody/Join.lean#L63)
+-* [`Motion.terminal_state`](../ThreeBody/Join.lean#L74)
++* [`primitive_end`](../ThreeBody/Join.lean#L45)
++* [`through_point`](../ThreeBody/Join.lean#L17)
++* [`fill_derivative`](../ThreeBody/Join.lean#L32)
++* [`regular_smooth`](../ThreeBody/Join.lean#L65)
++* [`Motion.terminal_state`](../ThreeBody/Join.lean#L76)
+ 
+ ## Auxiliary results in K
+ 
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -151,9 +151,9 @@
+ * [`Space.Run.direction₃`](../ThreeBody/SpatialBinary.lean#L62)
+ * [`Space.Run.spectator₃`](../ThreeBody/SpatialBinary.lean#L69)
+ * [`Space.removable`](../ThreeBody/SpatialSpectator.lean#L16)
+-* [`Space.gap_norms`](../ThreeBody/SpatialSpectator.lean#L29)
+-* [`Space.Run.orbit_cont`](../ThreeBody/SpatialSpectator.lean#L43)
+-* [`Space.Run.spectator`](../ThreeBody/SpatialSpectator.lean#L46)
++* [`Space.gap_norms`](../ThreeBody/SpatialSpectator.lean#L20)
++* [`Space.Run.orbit_cont`](../ThreeBody/SpatialSpectator.lean#L34)
++* [`Space.Run.spectator`](../ThreeBody/SpatialSpectator.lean#L37)
+ * [`Space.Run.inverse_punctured`](../ThreeBody/SpatialImpact.lean#L18)
+ * [`Space.Run.read_limit`](../ThreeBody/SpatialImpact.lean#L28)
+ * [`Space.Run.point`](../ThreeBody/SpatialImpact.lean#L36)
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -898,7 +898,7 @@
+ 
+ ## Complete axiom audit
+ 
+-These 21993 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
++These 21994 declarations are grouped by their role in the proofs. The [verification guide](Verification.md) also lists the source modules.
+ 
+ * [Direct collapse, first alignment and the Euler action](AuditClassical.md)
+ * [Close encounters, measurements and repeated crossings](AuditEvidence.md)

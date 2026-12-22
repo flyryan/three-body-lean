@@ -1,149 +1,79 @@
-# What difference can a trillionth in velocity make?
+<a name="what-difference-can-a-trillionth-in-velocity-make"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../PASSES.md) · [How to check](../../CHECKING.md)
+# Velocity uncertainty and encounter statistics
 
-In a particular unit-mass experiment an interval only a trillionth wide contains 22 collision settings. Counting how neighborhoods of the collision settings overlap explains the probability law for small targets. The distribution of the initial velocities matters. No law here describes all random three-body systems.
+[Index](../INDEX.md) · [Results](../PASSES.md) · [Verification](../../CHECKING.md)
 
-## [Which pass will bring the pair closest?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Precision.md)
+The probabilities below concern specified laws on one launch parameter. They come from the lengths of overlapping intervals about the collision velocities. The numerical results apply to the stated velocity boxes.
 
-In a specified interval one trillionth wide, the kernel counts 22 collision velocities for each allowed outward speed. At the exact midpoint the 19,640th pass is closest and both bodies survive.
+<a name="which-pass-will-bring-the-pair-closest"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/WaveSevenResults.lean#L25) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/moments/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPrecision.md)
+## [Twenty-two collision settings](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Precision.md)
 
-<details>
-<summary>Run the Lean check</summary>
+For each admissible outward speed, the specified interval of width 10⁻¹² contains exactly 22 collision velocities. At its midpoint the pair avoids collision and comes closest on pass 19,640.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `counts` and replay its imports.
+[`counts`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/WaveSevenResults.lean#L25) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/moments/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPrecision.md) · [`ThreeBody.WaveSevenResults`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.WaveSevenResults`
-2. `lake env leanchecker --fresh ThreeBody.WaveSevenResults`
+<a name="a-prediction-nearly-20000-passes-ahead"></a>
 
-</details>
+## [Bounds on the time of closest approach](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Boxes.md)
 
-## [A prediction nearly 20,000 passes ahead](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Boxes.md)
+An order-five calculation bounds the dates of closest approach on two small velocity rectangles. An upper distance bound alone allows a collision.
 
-Over two tiny rectangles of launch velocities the order-five calculation bounds the dates of the closest passes. An upper bound on distance alone still allows zero.
+[`deep`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/WaveFiveDates.lean#L40) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/wavekernel/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditBoxes.md) · [`ThreeBody.WaveFiveDates`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/WaveFiveDates.lean#L40) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/wavekernel/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditBoxes.md)
+<a name="can-a-small-velocity-error-change-the-chance-of-a-collision"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Exact contact after rounding](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Risk.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `deep` and replay its imports.
+A uniform draw on the specified interval gives zero probability of exact contact. For fixed outward speed, a velocity correction bounded by 10⁻¹⁸ can raise this probability to 44 in a million. The bound is sharp.
 
-1. `lake build ThreeBody.WaveFiveDates`
-2. `lake env leanchecker --fresh ThreeBody.WaveFiveDates`
+[`all_speeds`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialNoiseResults.lean#L15) · [`ThreeBody.SpatialNoiseResults`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="how-likely-is-a-very-close-pass"></a>
 
-## [Can a small velocity error change the chance of a collision?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Risk.md)
+## [The cube-root law](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Chance.md)
 
-A uniform draw from the small velocity interval hits an exact collision with probability zero. A device that maps neighboring readings to one setting can change that probability. How it rounds matters.
+For uniform transverse velocity on the specified range, the probability of ever entering separation below a small radius is asymptotic to a positive constant times the cube root of the radius.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialNoiseResults.lean#L15)
+[`fixed_speed`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTubeResults.lean#L47) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditChance.md) · [`ThreeBody.SpatialTubeResults`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="how-long-until-the-first-close-pass"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `all_speeds` and replay its imports.
+## [Conditional waiting time](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Waiting.md)
 
-1. `lake build ThreeBody.SpatialNoiseResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialNoiseResults`
+Among launches that eventually reach a small radius, the time for a fixed interior quantile grows like the inverse sixth root of the radius. The limiting period relates physical time to pass number.
 
-</details>
+[`fixed_speed`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialWaitResults.lean#L31) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWaiting.md) · [`ThreeBody.SpatialWaitResults`](../../CHECKING.md#checking-one-main-theorem)
 
-## [How likely is a very close pass?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Chance.md)
+<a name="what-changes-if-some-launch-velocities-are-more-likely"></a>
 
-Draw the sideways velocity uniformly from the specified range. For tiny targets, making the radius eight times smaller roughly halves the chance of ever entering. The cube root comes from overlapping intervals around collision settings.
+## [Nonuniform sampling](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Sampling.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTubeResults.lean#L47) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditChance.md)
+A continuous density positive at the critical velocity changes the leading probability coefficient but preserves the limiting conditional waiting-time law. Mass concentrated near an isolated collision setting can change the law.
 
-<details>
-<summary>Run the Lean check</summary>
+[`general`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialWeightResults.lean#L44) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSampling.md) · [`ThreeBody.SpatialWeightResults`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `fixed_speed` and replay its imports.
+<a name="from-launch-velocity-to-final-rotation-and-back"></a>
 
-1. `lake build ThreeBody.SpatialTubeResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialTubeResults`
+## [Limiting angular momentum](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Spin.md)
 
-</details>
+In the example the inner partners start at rest. Unequal tidal accelerations give positive limiting angular momentum. Lean proves the error bound and a program run supplies the displayed decimals.
 
-## [How long until the first close pass?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Waiting.md)
+[`spin`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutShiftBatch.lean#L47) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/wave/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSpin.md) · [`ThreeBody.SpaceFlyoutShiftBatch`](../../CHECKING.md#checking-one-main-theorem)
 
-Among launches that ever reach the target, seeing a fixed fraction takes about twice as long when the target shrinks by 64. The limiting period converts the pass count to physical time.
+<a name="calculating-the-sideways-velocity-without-following-the-orbit"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialWaitResults.lean#L31) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWaiting.md)
+## [A computation at launch](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Wave.md)
 
-<details>
-<summary>Run the Lean check</summary>
+Successive corrections account for cancellation of tidal torque over a cycle. On successful evaluation a bound on the remaining contribution certifies the velocity estimate.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `fixed_speed` and replay its imports.
+[`run_ok`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutWaveRun.lean#L43) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/shooting/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWave.md) · [`ThreeBody.SpaceFlyoutWaveRun`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialWaitResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialWaitResults`
+<a name="choosing-how-close-the-bodies-pass"></a>
 
-</details>
+## [Prescribing the minimum distance](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Aiming.md)
 
-## [What changes if some launch velocities are more likely?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Sampling.md)
+A sufficiently small positive gap in the specified range gives two velocity choices for a fixed pass. Prescribing the limit of successive minimum distances gives a separate two-solution problem.
 
-A smooth bias in the choice of velocity can change the chance of a close approach while preserving the waiting-time curve among successful launches. Concentrating near one collision setting can instead favor first-pass encounters.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialWeightResults.lean#L44) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSampling.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `general` and replay its imports.
-
-1. `lake build ThreeBody.SpatialWeightResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialWeightResults`
-
-</details>
-
-## [From launch velocity to final rotation and back](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Spin.md)
-
-The escaping body pulls unequally on two initially stationary partners. In the example this leaves a positive final spin. Lean proves the error rule. Running the program supplies the displayed decimals.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutShiftBatch.lean#L47) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/wave/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSpin.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `spin` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutShiftBatch`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutShiftBatch`
-
-</details>
-
-## [Calculating the sideways velocity without following the orbit](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Wave.md)
-
-Successive corrections remove the part of the torque that cancels around a cycle. A bound on the remaining future contribution certifies the answer if the calculation succeeds.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutWaveRun.lean#L43) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/shooting/README.md) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWave.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `run_ok` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutWaveRun`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutWaveRun`
-
-</details>
-
-## [Choosing how close the bodies pass](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Aiming.md)
-
-Request a sufficiently small positive gap in the specified launch range. Two velocity settings give it. A gap prescribed for a single pass and a gap approached in the limit are different requests.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutPeriInverse.lean#L66) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/shooting/README.md#safe-intervals) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAiming.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `two` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutPeriInverse`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutPeriInverse`
-
-</details>
+[`two`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutPeriInverse.lean#L66) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/shooting/README.md#safe-intervals) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAiming.md) · [`ThreeBody.SpaceFlyoutPeriInverse`](../../CHECKING.md#checking-one-main-theorem)

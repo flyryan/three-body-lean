@@ -1,0 +1,293 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{90421B}
+\definecolor{axis}{HTML}{00645D}
+\definecolor{ruleink}{HTML}{8AA4A7}
+\usepackage[colorlinks=true,allcolors=axis,bookmarksopen=true,pdflang=en,
+pdftitle={When can the plane turn in a four-body escape?},
+pdfauthor={Ryan Duff (research direction)},
+pdfsubject={A sharp spacing test and a finite list of motions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four-body escape}
+\fancyhead[R]{\small\color{axis}\hyperlink{answer}{Result}\enspace\hyperlink{maps}{Proof}\enspace\hyperlink{checks}{Checks}}
+\fancyfoot[L]{\small\color{ink}Four-body motion\quad$\cdot$\quad Velocity gaps and mass pairs}
+\fancyfoot[R]{\small\color{ink}\thepage\ /\ \pageref*{last}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\labelitemi}{\color{axis}$\bullet$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\gap}{\par\vspace{.43em}\noindent}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{.81em}\noindent{\color{ink}\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\step}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{sec:#1}\noindent{\Large\color{ink}\bfseries #2\enspace #3}\par\nobreak\vspace{.9em}\noindent}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\citeitem}[2]{\gap\hangindent=1.7em\hypertarget{ref#1}{[#1]}\enspace#2\par}
+\setlength{\emergencystretch}{1.2em}
+
+\linespread{1.085}
+\DeclareMathSizes{12}{12}{8}{8}
+\newtheorem{thm}{Theorem}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\tagword}[1]{{\small\color{axis}\textsf{\bfseries #1}}}
+\newcommand{\tested}{\color{axis}$\bullet$}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\moment}{\mathcal B}
+\newcommand{\mline}{\mathcal V}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\framecol}[1]{\boldsymbol{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dv}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\site}[3]{\put(#1,19){\color{#3}\circle*{5}}\put(#1,5){\makebox(0,0){$#2$}}}
+\newcommand{\spacer}[2]{\put(#1,32){\makebox(0,0){\small\color{ink}$#2$}}}
+\newcommand{\baseurl}{https://github.com/flyryan/three-body-lean/blob/e8e367d6e173816caf75ca6ff7b652ffd877c442/albouy/Wintner}
+\newcommand{\profurl}{\baseurl/uneven/masses/spacing/profiles}
+\newcommand{\finurl}{\profurl/finite}
+\newcommand{\sitesurl}{\finurl/sites}
+\newcommand{\decl}[4]{\href{#1/#2.lean\#L#3}{\code{#4}}}
+\newcommand{\fin}[3]{\decl{\finurl}{#1}{#2}{#3}}
+\newcommand{\siteproof}[3]{\decl{\sitesurl}{LineCluster/#1}{#2}{#3}}
+\newcommand{\fdetail}[1]{\href{\finurl/FiniteMotions.pdf}{\textit{Finite motions}, #1}}
+\newcommand{\sdetail}[1]{\href{\sitesurl/VelocitySites.pdf}{\textit{Four velocities on a line}, #1}}
+\begin{document}
+\hypertarget{answer}{}\pdfbookmark[1]{Two questions about a turn}{opening}
+\noindent\tagword{WINTNER'S PROBLEM \quad / \quad FOUR BODIES}\par\vspace{.65em}
+{\noindent\huge\bfseries\color{ink}When can the plane turn\\[.1em]in a four-body escape?\par}
+\vspace{.9em}
+\noindent Four bodies fly apart. Their positions are coplanar at each late date. We ask when the plane can change orientation, and how many different motions can do this for the same four masses.
+
+\topic{Setting}
+Fix $G>0$ and four labelled masses $m_i>0$. On a connected open interval $I$ containing a future ray let the positions $q_i$ in $\R^3$ be pairwise distinct and satisfy
+\[
+ q_i''=F_i(q),\qquad
+ F_i(q)=G\sum_{j\ne i}m_j\,\frac{q_j-q_i}{\norm{q_j-q_i}^3}.
+\]
+Suppose $q_i(t)/t\to U_i$ with four distinct tips on an affine line. Assume coplanarity for all sufficiently large $t$. A \emph{turn} means that no one nonzero vector is normal to all differences $q_i(t)-q_j(t)$ throughout $I$. This allows drift and also makes sense at a lineup.
+
+\begin{thm}[Prescribed gaps]\label{cut}
+Read the labels $0,1,2,3$ along the line. Let $a,b,c$ be the successive gaps and let $\rho$ be the unique positive zero of
+\[
+ 2+5s+4s^2-s^3-2s^4-s^5 .
+\]
+If $b\ge\rho\max(a,c)$, a turn exists exactly when
+\[
+ a=c,\qquad m_0=m_3,\qquad m_1=m_2 .
+\]
+In every such turn, reversal of the order preserves every distance and relative speed at every date in $I$.
+\end{thm}
+
+\begin{thm}[Fixed masses]\label{count}
+Allow all gaps and orders. Up to the frame and time changes on page~\pageref{changes}, the list of turns is finite exactly when the masses cannot be partitioned into two equal-mass pairs. In that case at most $672$ classes occur. With two pairs there is a continuum of inequivalent examples.
+\end{thm}
+
+\noindent For instance, gaps $2,3,2$ admit a turn with masses $1,2,2,1$ in order. The order $1,1,2,2$ fails the same test even though the mass list still admits infinitely many turns in other orders.
+
+\step{maps}{1}{Why the middle gap matters}
+
+Put $V=a+b+c$ and $L=(0,a,a+b,V)$. Write
+\[
+ f_i=\sum_{j\ne i}m_j\frac{L_j-L_i}{|L_j-L_i|^3}.
+\]
+Call the diagram \emph{central} if $f$ is affine in $L$. We use the
+\decl{\baseurl}{Keel/Newton}{31}{Keel.moving\_plane} theorem. Under our hypotheses a turn with noncentral limiting velocities has a nonidentity permutation preserving the masses, all distances and all relative speeds on $I$. Dividing distances by $t$ and passing to the limit gives an isometry of the four tips. The only possible nonidentity isometry interchanges the endpoints and hence reverses the order. It forces all three equalities in Theorem~\ref{cut}.
+
+\topic{A strict inequality for every central diagram}
+Affinity gives $V(f_1-f_2)=b(f_0-f_3)$. Collect the four coefficients to get
+\[
+ m_1 A(a,b,c)+m_2 A(c,b,a)=m_0 D(a,b,c)+m_3 D(c,b,a),
+\]
+where
+\[
+ A=\frac V{b^2}-\frac b{a^2}-\frac b{(b+c)^2},
+ \qquad D=\frac V{a^2}-\frac V{(a+b)^2}+\frac b{V^2}.
+\]
+Both $D$ terms are positive. Increasing either outer gap increases $A$.
+With $d=\max(a,c)$ and $s=b/d$, this yields
+\[
+ 0<A(d,b,d)=\frac{2/s^2+5/s+4-s-2s^2-s^3}{d(1+s)^2}.
+\]
+The numerator decreases strictly from $+\infty$ to $-\infty$. Its zero lies between $1.431831618$ and $1.431831619$ by substitution. Thus $b<\rho d$. Equality in the spacing test already excludes centrality.
+
+\topic{What is sharp}
+Take $a=c$ and $b<\rho a$. Put $M=A(a,b,a)$ and $N=D(a,b,a)$, both positive. Set
+\[
+ J=a^{-2}+(a+b)^{-2}-(2a+b)^{-2},\qquad
+ K=a^{-2}-(a+b)^{-2}+b^{-2}.
+\]
+Strict convexity of $x^{-2}$ gives $K>J>0$. Choose the masses
+\[
+ (M-hK,\ N+hJ,\ N-hJ,\ M+hK).
+\]
+They satisfy the slope equation above and $J(m_0-m_3)=K(m_2-m_1)$, which gives $f_0+f_3=f_1+f_2$. Together these give affinity. All four masses stay positive for small $h>0$. Their slopes differ, so only finitely many $h$ give coincidences. Thus even four distinct positive masses can give a central diagram below the cutoff. Whether it supports a turn is a separate question.
+
+\step{pairs}{2}{Constructing a turn}\label{changes}
+
+We count two motions together if, for all sufficiently late $t$, positions and velocities agree after one change
+\[
+ \widehat q_i(t)=s^2R q_i((t+\tau)/s^3)+d+te,\qquad
+ \widehat q_i'(t)=s^{-1}R q_i'((t+\tau)/s^3)+e .
+\]
+Here $s>0$, $R$ is orthogonal, $\tau\in\R$ and $d,e\in\R^3$. Reflections are allowed. Each label must agree with itself. The comparison concerns the whole future tail.
+
+\topic{The data at infinity}
+Distinct tips give $q''=O(t^{-2})$, so $q'$ has limit $U$ and $q=tU+O(\log t)$. Smoothness and homogeneity of $F$ give $q''=t^{-2}F(U)+O(t^{-3}\log t)$. Two integrations then give a constant offset $B$ with
+\[
+ q(t)=tU-F(U)\log t+B+O(t^{-1}\log t).
+\]
+Conversely take any $B$, write $Q=tU-F(U)\log t+B$, and solve
+\[
+ D(t)=\int_t^\infty (v-t)\big(F(Q(v)+D(v))-v^{-2}F(U)\big)\,\dd v .
+\]
+On the unit ball of bounded continuous functions on $[T,\infty)$, $(Q+D)/t$ stays in a collision-free neighborhood of $U$ for large $T$. The force difference is $O(v^{-3}\log v)$ and Lipschitz in $D(v)$ with constant $C/v^3$. The map preserves the ball and contracts by at most $C/(2T)$. Its fixed point gives the solution $q=Q+D$ by differentiation. Any two solutions with these data satisfy this equation on a common late ray and agree there.
+
+\topic{A moving midpoint}
+Suppose $a=c$ and the masses match under reversal. In spatial columns take
+\[
+ U=(L,0,0),\qquad B=(0,Y,L),\qquad Y=(0,0,1,1).
+\]
+The motion $t(U_0+U_3)+B_0+B_3-q_{3-i}(t)$ has the same data, since opposite forces at $U$ sum to zero. Uniqueness gives $q_0+q_3=q_1+q_2$ on a tail. The four positions are coplanar. A fixed normal would annihilate first the velocity differences, then the force differences and then the offset differences. This is impossible since $L,Y$ are independent modulo constants. Restricting to a late open interval proves sufficiency in Theorem~\ref{cut}.
+
+\gap Fix the paired order. The invariant $2\norm{U_2-U_0}/\norm{U_1-U_0}=2+2b/a$ ranges over $(2,\infty)$ as $b/a$ varies. This proves the infinite side of Theorem~\ref{count}.
+
+\step{finite}{3}{From a turn to two positive numbers}
+
+Suppose the masses cannot form two equal pairs. The reversal argument forces centrality. Work with spatial columns modulo common translations. Write $[A,B,C]$ for the determinant after subtracting the first row from the other three and deleting it. Take the shorter outer gap first and set its length to two. In coordinates $U=(X,0,0)$ the axial force is $-\lambda X$ modulo constants, $\lambda>0$. For a given order the sites are unique. Indeed, at unit force rate the centered sites are a critical point of the strictly convex function
+\[
+ \sum_{i<j}\frac{Gm_im_j}{X_j-X_i}+\frac12\sum_i m_i X_i^2
+\]
+on the ordered chamber. Restoring the first gap fixes the scale.
+
+\topic{The direction and shear lemmas}
+We state the earlier reduction used here, proved in
+\href{\profurl/Profiles.pdf}{\textit{How many motions can turn?}, \S\S7--10}.
+In adapted axes the offset takes the form
+\[
+ B=(\beta pY,\ pY,\ hX),\qquad p,h>0,\qquad X,Y\ \text{independent}.
+\]
+Scaling alone by $\sigma>0$ sends the offset to $\sigma^2(B+F(U)\log(\sigma^3))$. Centrality makes the added term axial. A time shift removes the component along $X$. For nonzero shear $\beta$, $4\beta^2=1$ and there are at most eight motion classes per order. For zero shear there are at most three choices of $Y$ up to nonzero scalar per order. These last choices still leave \emph{both} $p$ and $h$ free. We fix one representative $Y$ and consider only $\beta=0$.
+
+\topic{The volume equations}
+Put $\mu_i=Gm_i/\lambda$, $r=(p/\lambda)^2$ and $w=(h/\lambda)^2$. To remove the logarithm set $s=\lambda/R$, $H=1+s/2$ and
+\[
+ t=R-\lambda\log(R+\lambda/2)+\lambda/(2H)-\lambda,\qquad
+ Hq(t)/R=(A,\sqrt r\,W,\sqrt w\,N).
+\]
+With $\Delta C=C_j-C_i$ on edge $ij$, put
+\[
+ D_{ij}=(\Delta A)^2+r(\Delta W)^2+w(\Delta N)^2,\quad
+ (M_s C)_i=\sum_{j\ne i}\mu_j\,\Delta C\,D_{ij}^{-3/2}.
+\]
+Since $\dd t/\dd R=H^{-2}$, differentiating $Hq(t)$ cancels the velocity terms. For $C=A,W,N$ this gives
+\[
+ s(1+s/2)C''=C+M_s C,\quad
+ (A,W,N)=(X,0,0)+s(0,Y,X)+o(s).
+\]
+Primes here mean derivatives in $s$. The constant term on the right vanishes by centrality.
+
+\step{boundary}{4}{A boundary test for the two scales}
+
+Write $M=M_0$ and $Z=MY$. The direction lemma supplies $[X,Y,Z]\ne0$. The equation on the previous page determines coefficients successively. For $i\ge1$ the multiplier of $C_{i+1}$ is $i(i+1)$ and the force uses only terms through $i$. Since $D_{ij}(0)=(\Delta X)^2>0$, the coefficients are polynomials in $r,w$. Finite expansions suffice. An error $o(R^{-i})$ in $Hq(t)/R$ gives an error $o(R^{-i-2})$ in the second $R$ derivative of $Hq(t)$. Two integrations using the known slope and offset gain one order for $Hq(t)/R$.
+
+\gap At $r=0$, both $A$ and $N$ stay multiples of $X$ in the recurrence. Thus the formal volume is divisible by $r$. Define the eighteen tests
+\[
+ P_j(r,w)=\frac{[s^j]\,[A,W,N]}{r[X,Y,Z]},\qquad 6\le j\le23 .
+\]
+All vanish at a physical pair. The following two coefficient lemmas are the algebraic inputs to the count. Their derivations, including the exact rank calculation, are in \fdetail{\S\S7--13}.
+
+\topic{Boundary lemma}
+For every real $w$ at least one $P_j(0,w)$ is nonzero. Division by $r$ is essential. At zero width the undivided coefficients all vanish.
+
+\gap Write $k,n$ for the negative trace and determinant of $M$ on the quotient by constants and $X$. We have $n>0$ since $M$ is negative definite on centered columns in the mass inner product. Define
+\[
+ \hh(C,D)_i=\sum_{j\ne i}\mu_j\frac{\Delta C\,\Delta D}{\Delta X\,|\Delta X|^3}.
+\]
+In the basis $X,Y,Z$ the direction lemma gives $MZ=b_* X-nY-kZ$ and the following coordinates modulo $X$,
+\[
+ \hh(Y,Y)\equiv A_*Y,\quad \hh(Y,Z)\equiv B_*Y+D_*Z,\quad
+ \hh(Z,Z)\equiv L_*Y+E_*Z .
+\]
+Differentiate the volume in $r$ at zero. Since $\hh(X,C)=MC$, the transverse equations are linear in the six starred coefficients. The first three rows eliminate $D_*,B_*,L_*$ in order.
+
+\gap Multiplying the fifteen reduced rows by monomials in $k,n,w$ gives a $960\times900$ integer matrix whose columns represent one amplitude times one monomial. The checked rank becomes $900$ modulo $31$ on adjoining the coordinates $b_*,A_*,kA_*$. Hence the real kernel of the original matrix has dimension at most three. Three independent exact null vectors all vanish on $nb_*,nA_*,nE_*$. A common zero would give a kernel vector, so all amplitudes would vanish, and hence all six coefficients. The direction lemma excludes this degeneracy. The matrix and null vectors are specified in \fdetail{\S\S10--11} and checked in the proof of \fin{LineBuild/Screen}{33}{LineBuild.at\_height}.
+
+\step{scales}{5}{Why at most sixteen pairs survive}
+
+\labeltext{Coefficient lemma.}
+Every term $r^a w^b$ of $P_j$ satisfies $2(a+b)\le j-5$. For a fixed admissible direction with a common zero, the low equations give the following alternatives.
+\begin{enumerate}
+ \item The coefficient of $w$ in $P_8$ is nonzero.
+ \item Otherwise there are at most three heights $w$ over any width $r$. Either $P_7$ fixes $r$, or $P_9$ fixes $w$ as a polynomial in $r$ of degree at most two, or there are at most two possible widths. In the polynomial case the coefficients of $w^9$ and $rw^8$ in $P_{23}$ vanish.
+\end{enumerate}
+In the second case the four equations $P_{7+2i}$, $0\le i\le3$, have degree at most $i$ in $w$. Their coefficients of $w^i$ are the entries of a matrix product. The input vector consists of three force coefficients, not all zero, and a fourth entry proportional to $r$. The determinant is
+\[
+ 15133/13536165227397120000 .
+\]
+This proves the three-height bound. If the width term in $P_7$ vanishes, the ninth equation is linear in $w$ with constant coefficient on $w$. If this coefficient vanishes too, $P_8$ and $P_9$ depend only on $r$. Their constant terms cannot both vanish by the mass inner product identities
+(\fin{LinePairs/Balance}{69}{LinePairs.impossible}). This gives the two-width bound.
+
+\topic{The count}
+In case 1 the eighth equation gives an affine graph $w=q(r)$. By the boundary lemma some $P_j(0,q(0))\ne0$. On the graph this test is a nonzero polynomial of degree at most nine. In case 2 fixed widths give at most six pairs in total, unless we are using the quadratic graph. On that graph the same argument works, with degree at most $a+2b$ for each term. For $j\le22$ this is at most sixteen. For $j=23$ only $w^9$ and $rw^8$ could exceed sixteen, and both are absent. Thus every direction allows at most sixteen pairs.
+
+\gap Each positive pair restores $p,h$ uniquely. A sign change of $Y$ is an allowed reflection. Uniqueness at infinity therefore counts whole motions. There are $24/2$ orders up to reversal. Restoring labels in each gives
+\[
+ \underbrace{12\cdot8}_{\text{nonzero shear}}
+ +\underbrace{12\cdot3\cdot16}_{\text{zero shear}}=672 .
+\]
+This proves Theorem~\ref{count}.\hfill$\square$
+
+\step{checks}{6}{Scope and proof references}\label{last}
+
+This is a synthesis of two results on the escape case of
+\href{https://arxiv.org/pdf/1305.3191\#page=3}{Albouy, Cabral and Santos, Problem 2}, after Wintner.
+The sharp constant concerns exclusion of \emph{central velocity diagrams}. Below the cutoff, centrality alone gives no construction of a turn. For unpaired masses the finite list could be empty. The argument establishes neither existence in that case nor optimality of $672$. Repeated velocity tips and motions outside the stated escape regime are beyond these theorems.
+
+\topic{Theorem 1 \quad Prescribed gaps}
+The detailed argument appears in \sdetail{\S\S1--4}. In namespace \code{LineCluster}, see
+\siteproof{Root}{52}{bracket} for the root,
+\siteproof{Answer}{29}{strict} and \siteproof{Sharp}{74}{sharp} for the centrality threshold,
+\siteproof{Physical}{27}{physical} for reversal throughout the interval, and
+\siteproof{Physical}{55}{fixed\_gravity} for the existence criterion.
+
+\topic{Theorem 2 \quad Fixed masses}
+The longer proof is in \fdetail{\S\S1--14}. The two inputs to the count are
+\decl{\profurl}{LineNormal/Eight}{46}{LineNormal.ordered} and
+\decl{\profurl}{LineZero/Census}{22}{LineZero.per\_order}.
+The transfer to the polynomial equations uses
+\fin{LinePorts/Reduction}{19}{LinePorts.reduction} and
+\fin{LineGram/Ordered}{44}{LineGram.ordered}. For the degree bound and the count see
+\fin{LineGrain/Volume}{43}{LineGrain.degrees} and
+\fin{LineFibre/Sixteen}{143}{LinePairs.sixteen\_scales}.
+
+\gap The physical statements are in \code{LineFibre}. See
+\fin{LineFibre/Collect}{43}{counts} for the two lists,
+\fin{LineFibre/Physical}{39}{unpaired} for the bound,
+\fin{LineFibre/Dichotomy}{29}{continuum} for the family distinguished by a speed ratio, and
+\fin{LineFibre/Dichotomy}{59}{finite\_iff} for the equivalence.
+
+\topic{Reproduce the checks}
+The links use revision \code{e8e367d6e173} of
+\href{\baseurl/README.md}{\code{flyryan/three-body-lean}}. In that checkout enter
+\code{albouy/Wintner} and follow
+\href{\sitesurl/README.md\#check-the-proof}{Check the proof}.
+With the pinned Lean 4.36.0 and Mathlib, the six scripts build the sources, scan the axioms and replay the proofs with \code{leanchecker -{}-fresh}. The final scan covers 1,811 project modules. It reports only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. No numerical search supplies a premise.
+
+\gap\begingroup\small
+Ryan Duff directed the research. OpenAI Codex developed the arguments, wrote the Lean proofs and prepared this note. Independent AI-assisted checks and kernel replay leave human peer review open. No priority is claimed.
+\endgroup
+\end{document}

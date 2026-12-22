@@ -1,39 +1,45 @@
-# What would you like to find out?
+<a name="what-would-you-like-to-find-out"></a>
 
-[Start here](../START-HERE.md) · [Check a proof](../CHECKING.md)
+# Index of results
 
-## The Albouy, Cabral and Santos questions
+[Overview](../START-HERE.md) · [Verification](../CHECKING.md)
 
-* [Which angle can a triangle hold? Which escaping bodies must have equal masses?](PLANES.md)
-* [What if four different escape velocities lie on one line?](SPACING.md)
-* [Why do masses 1, 2, 3 and 4 rule out a turn in this case?](SPACING.md#can-we-rule-out-a-turn-for-masses-1-2-3-and-4)
-* [Can one film reveal every polynomial relation? What if you allow a clock?](IDENTITIES.md)
+<a name="the-albouy-cabral-and-santos-questions"></a>
+
+## Questions of Albouy, Cabral and Santos
+
+* [Constant inclination and Wintner’s moving-plane problem](PLANES.md)
+* [Four distinct collinear limiting velocities](SPACING.md)
+* [Exclusion for masses proportional or close to 1, 2, 3, 4](SPACING.md#exclusion-for-masses-1-2-3-and-4)
+* [Polynomial identities at a single date and at several dates](IDENTITIES.md)
 
 ## The three-body library
 
-Each question opens a short reading list. Together they cover all 160 main guides in the published snapshot. The links lead to the project’s explanations, proof statements and evidence in that version.
+The following 18 sections cover the 160 articles in the main reference set. Each theorem reference gives the Lean declaration and the module for verification. Separate calculations and conditional estimates are identified.
 
-* [What can you tell from the first lineup?](library/release.md)
-* [Can a triangle keep its shape, or lose it?](library/shapes.md)
-* [How do you aim at a simultaneous collision?](library/collapse.md)
-* [Could a collapse still be ahead?](library/deadline.md)
-* [Can you calculate a position at the instant of impact?](library/clock.md)
-* [Did a short calculation miss a close pass?](library/encounters.md)
-* [Can a missing measurement be recovered?](library/inverse.md)
-* [Will a departing body ever return?](library/flight.md)
-* [What can you certify at one snapshot?](library/detection.md)
-* [Could the minimum gap be zero and never occur?](library/tuning.md)
-* [What difference can a trillionth in velocity make?](library/risk.md)
-* [Does it matter how you give the initial velocity?](library/inputs.md)
-* [Can one graph replace three cameras?](library/record.md)
-* [If you can measure every side, what else do you need?](library/sides.md)
-* [Can a collision identify a whole orbit?](library/impact.md)
-* [Can two different systems look the same?](library/rivals.md)
-* [Which masses require the most detail?](library/masses.md)
-* [Where do the claims stop?](library/evidence.md)
+* [The first syzygy after release from rest](library/release.md)
+* [Shape evolution and free-time minimization](library/shapes.md)
+* [Direct total collision](library/collapse.md)
+* [Time bounds for total collision](library/deadline.md)
+* [Continuation and finite-time prediction](library/clock.md)
+* [Counting close encounters](library/encounters.md)
+* [Recovery from encounter data](library/inverse.md)
+* [Escape and the surviving binary](library/flight.md)
+* [Recognition of escape and recurrence](library/detection.md)
+* [Near misses and exact collisions](library/tuning.md)
+* [Velocity uncertainty and encounter statistics](library/risk.md)
+* [Computability and representations of initial data](library/inputs.md)
+* [The barycentric moment of inertia](library/record.md)
+* [Labelled distances and congruence](library/sides.md)
+* [Inertia at a binary collision](library/impact.md)
+* [Indistinguishable collision records](library/rivals.md)
+* [Dependence of reconstruction order on the masses](library/masses.md)
+* [Scope and verification](library/evidence.md)
 
-## Looking for a particular declaration?
+<a name="looking-for-a-particular-declaration"></a>
 
-[The main proof index](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ProofIndex.md) organizes results by subject. Reading lists link to proof lists with the corresponding names. [Other proof lists](library/audits.md) cover projects that group their files differently.
+## Declarations and references
+
+[The main proof index](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/ProofIndex.md) is organized by subject. The [additional declaration lists](library/audits.md) include separately organized arguments.
 
 [Verification boundaries](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Verification.md#where-the-proofs-stop) · [Separate technical drafts](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/drafts/README.md) · [Literature and scope](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/References.md)

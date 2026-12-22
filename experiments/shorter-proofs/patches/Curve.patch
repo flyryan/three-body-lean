@@ -1,0 +1,107 @@
+--- a/ThreeBody/Conjecture50.lean
++++ b/ThreeBody/Conjecture50.lean
+@@ -15,51 +15,35 @@
+ variable {P : Path E} {T : ℝ} {e u : E} {f : ℝ → DiskPoint}
+ 
+ lemma curve_cont (H : FirstHit equal T P) : Continuous (curve T P) := by
+-  apply continuous_iff_continuousAt.mpr
+-  intro t
+-  rcases lt_trichotomy t 0 with ht|ht|ht
+-  · apply (continuousAt_const (y := pole)).congr
+-    filter_upwards [gt_mem_nhds ht] with s hs
+-    simp only [curve,ite_eq_left (le_of_lt hs)]
+-  · subst t
+-    rw [ContinuousAt,curve_zero]
+-    have hm : Tendsto (fun u => T*u) (𝓝[>] (0:ℝ)) (𝓝[>] (0:ℝ)) := by
+-      refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
+-      · have hc := (continuous_const (y := T)).mul continuous_id
+-        simpa using! (hc.continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
+-      filter_upwards [self_mem_nhdsWithin] with s hs
+-      exact mul_pos H.time hs
+-    unfold curve
+-    apply Tendsto.piecewise (s := Iic (0:ℝ)) tendsto_const_nhds
+-    rw [compl_Iic]
+-    apply ((H.shape_limit H.free).comp hm).congr'
+-    filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with s hs
+-    exact (ite_eq_left hs.2).symm
+-  let w (s : ℝ) := T*min s 1
++  let w (s : ℝ) := T * min s 1
+   have hw : Continuous w := by unfold w; fun_prop
+-  have hm (s : ℝ) (hs : 0 < s) : w s ∈ Ioc 0 T :=
++  have hm : MapsTo w (Ioi 0) (Ioc 0 T) := fun s hs =>
+     ⟨mul_pos H.time (lt_min hs one_pos),mul_le_of_le_one_right H.time.le (min_le_right _ _)⟩
+-  have hc : ContinuousOn P.shape (Ioc 0 T) := by
+-    have hf : Ioc 0 T ⊆ Icc 0 T := Ioc_subset_Icc_self
+-    have hx := H.xc.mono hf
+-    have hy := H.yc.mono hf
+-    have hne (s : ℝ) (hs : s ∈ Ioc 0 T) : P.I s ≠ 0 := by
+-      rcases hs.2.eq_or_lt with h|h
+-      · subst s; exact H.end_positive.ne'
+-      exact (H.I_pos ⟨hs.1,h⟩).ne'
+-    exact (((hx.norm.pow 2).div (H.inertia_cont.mono hf) hne).prodMk
+-      ((hx.inner hy).div (H.inertia_cont.mono hf) hne))
+-  have hh : ContinuousAt (P.shape ∘ w) t :=
+-    (hc.comp hw.continuousOn (show MapsTo w (Ioi (0:ℝ)) (Ioc 0 T) from fun s hs => hm s hs))
+-      |>.continuousAt (lt_mem_nhds ht)
+-  apply hh.congr
+-  filter_upwards [lt_mem_nhds ht] with s hs
+-  simp only [Function.comp_apply,w,curve,ite_eq_right (not_le.mpr hs)]
+-  split
+-  · rename_i hs'
+-    rw [min_eq_left hs'.le]
+-  · rename_i hs'
+-    rw [min_eq_right (not_lt.mp hs'),mul_one]
++  have clip : curve T P = fun s => if s ≤ 0 then pole else P.shape (w s) := by
++    funext s
++    rcases lt_or_ge s 1 with h|h
++    · simp [curve,w,min_eq_left h.le,h]
++    · simp [curve,w,min_eq_right h,not_lt.mpr h]
++  rw [clip]
++  refine continuous_if' ?_ ?_ continuousOn_const ?_
++  all_goals simp only [show {x : ℝ | x ≤ 0} = Iic 0 from rfl,
++    show {x : ℝ | ¬x ≤ 0} = Ioi 0 by ext; simp,frontier_Iic,mem_singleton_iff,
++    forall_eq,le_refl,ite_true]
++  · exact tendsto_const_nhds
++  · have h0 : w 0 = 0 := by simp [w]
++    apply (H.shape_limit H.free).comp
++    refine tendsto_nhdsWithin_iff.mpr ⟨?_,eventually_of_mem self_mem_nhdsWithin (fun _ h => (hm h).1)⟩
++    simpa only [h0] using (hw.continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
++  have hi : ∀ s ∈ Ioc 0 T, P.I s ≠ 0 := by
++    rintro s ⟨hs,hu⟩
++    rcases hu.eq_or_lt with rfl|hl
++    · exact H.end_positive.ne'
++    exact (H.I_pos ⟨hs,hl⟩).ne'
++  have hx := H.xc.mono Ioc_subset_Icc_self
++  have hI := H.inertia_cont.mono Ioc_subset_Icc_self
++  have hh : ContinuousOn P.shape (Ioc 0 T) :=
++    ((hx.norm.pow 2).div hI hi).prodMk ((hx.inner (H.yc.mono Ioc_subset_Icc_self)).div hI hi)
++  exact hh.comp hw.continuousOn hm
+ 
+ /-- All shapes in the first open hemisphere and the equator are realized.
+ The common initial equilateral pole is the only shared starting point. -/
+--- a/docs/AuditClassical.md
++++ b/docs/AuditClassical.md
+@@ -196,9 +196,9 @@
+ 
+ **The five properties in general, planar and spatial form**
+ 
+-* [`Shapes.conjecture50`](../ThreeBody/Conjecture50.lean#L79)
+-* [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L93)
+-* [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L96)
++* [`Shapes.conjecture50`](../ThreeBody/Conjecture50.lean#L63)
++* [`Shapes.planar`](../ThreeBody/Conjecture50.lean#L77)
++* [`Shapes.spatial`](../ThreeBody/Conjecture50.lean#L80)
+ 
+ **Joint continuity and the homeomorphism of the disk**
+ 
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -246,7 +246,7 @@
+ | Do all five statements hold in the plane and in space? | [`Uniform.planar`](../ThreeBody/PhysicalAlignment.lean#L44), [`Uniform.spatial`](../ThreeBody/PhysicalAlignment.lean#L47) |
+ | Is the correspondence continuous with continuous inverse on the whole closed disk? | [`Uniform.planar_disk`](../ThreeBody/PhysicalAlignment.lean#L66), [`Uniform.spatial_disk`](../ThreeBody/PhysicalAlignment.lean#L70) |
+ 
+-[`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73) proves equality of the physical and reduced families of histories. Read [the normalized formulation](../ThreeBody/Conjecture50.lean#L66), [its definition of history](../ThreeBody/History.lean#L23) and [the normalized planar disk result](../ThreeBody/DiskHomeo.lean#L163) for the underlying argument. The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
++[`Uniform.observed_iff`](../ThreeBody/RestoreEjection.lean#L73) proves equality of the physical and reduced families of histories. Read [the normalized formulation](../ThreeBody/Conjecture50.lean#L50), [its definition of history](../ThreeBody/History.lean#L23) and [the normalized planar disk result](../ThreeBody/DiskHomeo.lean#L163) for the underlying argument. The [review note](FirstAlignment.md#review-boundary) explains the choice of hemisphere, the treatment of binary endpoints and the comparison with Hsiang and Straume’s statement.
+ 
+ ## 4. Euler’s straight path
+ 

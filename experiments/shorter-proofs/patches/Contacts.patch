@@ -1,0 +1,66 @@
+--- a/ThreeBody/SpatialContact.lean
++++ b/ThreeBody/SpatialContact.lean
+@@ -29,33 +29,24 @@
+ lemma clear_punctured (h : Valid M e (z t)) (hp : 0 < R (z t))
+     (hd : HasDerivAt z (flow M e (z t)) t) :
+     ∀ᶠ s in 𝓝[≠] t, Clear z s := by
+-  have hh := hd.continuousAt
+-  have hb := β_pos M e (z t)
++  have stable {w : Phase → ℝ} (hw : Continuous w) (pos : 0 < w (z t)) :
++      ∀ᶠ s in 𝓝[≠] t, 0 < w (z s) :=
++    ((hw.continuousAt.comp hd.continuousAt).eventually (lt_mem_nhds pos)).filter_mono
++      nhdsWithin_le_nhds
+   rcases (vol_nonneg (z t)).eq_or_lt with hv|hv
+-  · have h₁ (ha : 0 < r₁ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₁ (z s) :=
+-      ((r₁_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
+-    have h₂ (ha : 0 < r₂ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₂ (z s) :=
+-      ((r₂_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
+-    have h₃ (ha : 0 < r₃ (z t)) : ∀ᶠ s in 𝓝[≠] t, 0 < r₃ (z s) :=
+-      ((r₃_continuous.continuousAt.comp hh).eventually (lt_mem_nhds ha)).filter_mono
+-        nhdsWithin_le_nhds
++  · have hb := β_pos M e (z t)
+     rcases h.binary hp hv.symm with ⟨_,a,b,c⟩|⟨_,a,b,c⟩|⟨_,a,b,c⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.1) (β M e (z t) • (field M e (z t)).1.1) t :=
+-        hd.fst.fst
+-      filter_upwards [simple_root hx hb c,h₂ a,h₃ b] with s hr hs ht
++    · filter_upwards [simple_root (x := fun s => (z s).1.1) hd.fst.fst hb c,
++        stable r₂_continuous a,stable r₃_continuous b] with s hr hs ht
+       exact (vol_pos _).mpr ⟨hr,hs,ht⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.2.1) (β M e (z t) • (field M e (z t)).1.2.1) t :=
+-        hd.fst.snd.fst
+-      filter_upwards [simple_root hx hb c,h₃ a,h₁ b] with s hr hs ht
+-      exact (vol_pos _).mpr ⟨ht,hr,hs⟩
+-    · have hx : HasDerivAt (fun s => (z s).1.2.2) (β M e (z t) • (field M e (z t)).1.2.2) t :=
+-        hd.fst.snd.snd
+-      filter_upwards [simple_root hx hb c,h₁ a,h₂ b] with s hr hs ht
+-      exact (vol_pos _).mpr ⟨hs,ht,hr⟩
+-  exact ((vol_continuous.continuousAt.comp hh).eventually (lt_mem_nhds hv)).filter_mono
+-    nhdsWithin_le_nhds
++    · filter_upwards [stable r₁_continuous b,
++        simple_root (x := fun s => (z s).1.2.1) hd.fst.snd.fst hb c,stable r₃_continuous a]
++        with s hr hs ht
++      exact (vol_pos _).mpr ⟨hr,hs,ht⟩
++    · filter_upwards [stable r₁_continuous a,stable r₂_continuous b,
++        simple_root (x := fun s => (z s).1.2.2) hd.fst.snd.snd hb c] with s hr hs ht
++      exact (vol_pos _).mpr ⟨hr,hs,ht⟩
++  exact stable vol_continuous hv
+ 
+ namespace Run
+ variable (H : Run M e z)
+--- a/docs/AuditSpace.md
++++ b/docs/AuditSpace.md
+@@ -332,9 +332,9 @@
+ * [`Space.clear_open`](../ThreeBody/SpatialContact.lean#L21)
+ * [`Space.simple_root`](../ThreeBody/SpatialContact.lean#L24)
+ * [`Space.clear_punctured`](../ThreeBody/SpatialContact.lean#L29)
+-* [`Space.Run.clear`](../ThreeBody/SpatialContact.lean#L64)
+-* [`Space.Run.pieces`](../ThreeBody/SpatialContact.lean#L67)
+-* [`Space.Run.finitely_many`](../ThreeBody/SpatialContact.lean#L73)
++* [`Space.Run.clear`](../ThreeBody/SpatialContact.lean#L55)
++* [`Space.Run.pieces`](../ThreeBody/SpatialContact.lean#L58)
++* [`Space.Run.finitely_many`](../ThreeBody/SpatialContact.lean#L64)
+ * [`Space.Full.cont`](../ThreeBody/SpatialGlobal.lean#L17)
+ * [`Space.Full.reverse`](../ThreeBody/SpatialGlobal.lean#L20)
+ * [`Space.Full.unique`](../ThreeBody/SpatialGlobal.lean#L24)

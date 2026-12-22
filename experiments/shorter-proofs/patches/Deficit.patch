@@ -1,0 +1,468 @@
+--- a/ThreeBody/BindingGap.lean
++++ b/ThreeBody/BindingGap.lean
+@@ -2,80 +2,20 @@
+ 
+ public import ThreeBody.ShapeMinimum
+ 
+-/-! # The exact deficit from the least binding energy -/
++/-! # Strict binding away from equilateral triangles -/
+ @[expose] public section
+ noncomputable section
+ open Real
+ namespace ThreeBody.Sundman
+ 
+-/-- The tangent error is quadratic in the difference of the lengths. -/
+-def defect (w x s : ℝ) := w*(x-s)^2*(x+2*s)/x
+-
+-lemma defect_eq {x : ℝ} (hx : 0 < x) (w s : ℝ) :
+-    defect w x s = 2*s^3*(w/x) - (3*w*s^2-w*x^2) := by
+-  unfold defect
+-  field_simp
+-  ring
+-
+-lemma defect_nonneg {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
+-    0 ≤ defect w x s := by unfold defect; positivity
+-
+-lemma defect_zero {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
+-    (h : defect w x s ≤ 0) : x = s := by
+-  by_contra hn
+-  have ht := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
+-  unfold defect at h
+-  exact h.not_gt (by positivity)
+-
+-theorem weighted_gap {p b c x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+-    (h : (p+b+c)*s^2 = p*x^2+b*y^2+c*z^2) :
+-    defect p x s+defect b y s+defect c z s =
+-      2*s^2*((p/x+b/y+c/z)*s-(p+b+c)) := by
+-  rw [defect_eq hx,defect_eq hy,defect_eq hz]
+-  linarith only [h]
+-
+ theorem weighted_rigid {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+     (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+     (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
+-    x = y ∧ y = z := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := √i/√w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    unfold s
+-    rw [div_pow,sq_sqrt hi.le,sq_sqrt hw.le]
+-    field_simp
+-  have hsum : defect p x s+defect b y s+defect c z s ≤ 0 := by
+-    rw [weighted_gap hx hy hz h]
+-    apply mul_nonpos_of_nonneg_of_nonpos (by positivity)
+-    apply sub_nonpos.mpr
+-    unfold s
+-    rw [← mul_div_assoc,div_le_iff₀ (sqrt_pos.mpr hw)]
+-    exact he
+-  have a := defect_nonneg hp hx hs
+-  have b' := defect_nonneg hb hy hs
+-  have d := defect_nonneg hc hz hs
+-  have ha := defect_zero hp hx hs (by linarith only [hsum,b',d])
+-  have h₁ := defect_zero hb hy hs (by linarith only [hsum,a,d])
+-  have h₂ := defect_zero hc hz hs (by linarith only [hsum,a,b'])
+-  exact ⟨ha.trans h₁.symm,h₁.trans h₂.symm⟩
++    x = y ∧ y = z :=
++  weighted_eq hp hb hc hx hy hz he
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {M : Masses} {Q : Bodies E}
+-
+-theorem binding_rigid (h : ordinary Q) (he : M.binding Q * √(M.spread Q) ≤ kappa M) :
+-    Uniform.equilateral Q := by
+-  obtain ⟨ha,hb,hc⟩ := lengths h
+-  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
+-  have hh := le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos)
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at hh
+-  obtain ⟨h₁,h₂⟩ := weighted_rigid (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
+-    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+-    ha hb hc hh
+-  exact ⟨congrArg (·^2) h₁,congrArg (·^2) h₂⟩
+ 
+ theorem binding_strict (M : Masses) (h : ordinary Q) (hn : ¬Uniform.equilateral Q) :
+     kappa M < M.binding Q * √(M.spread Q) :=
+--- a/ThreeBody/ShapeEquality.lean
++++ b/ThreeBody/ShapeEquality.lean
+@@ -3,7 +3,12 @@
+ public import ThreeBody.Equilateral
+ public import ThreeBody.NegativeLaunch
+ 
+-/-! # Rigidity of the minimum of potential times size -/
++/-! # Rigidity of the minimum of potential times size
++
++The nonnegative defect on a side of length x vanishes precisely at
++the common length s. Summing the three defects gives the weighted
++inequality with its equality case in `ShapeMinimum`.
++-/
+ @[expose] public section
+ noncomputable section
+ open Set Real
+@@ -11,54 +16,16 @@
+ namespace ThreeBody.Sundman
+ 
+ lemma tangent_eq {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
+-    (he : 2*s^3*(w/x) ≤ 3*w*s^2 - w*x^2) : x = s := by
+-  rw [← mul_div_assoc,div_le_iff₀ hx] at he
+-  by_contra hn
+-  have hh := mul_pos (mul_pos hw (sq_pos_of_ne_zero (sub_ne_zero.mpr hn)))
+-    (show 0 < x+2*s by positivity)
+-  linarith only [he,hh]
+-
+-lemma weighted_eq {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+-    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+-    (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
+-    x = y ∧ y = z := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := √i/√w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    unfold s
+-    rw [div_pow,sq_sqrt hi.le,sq_sqrt hw.le]
+-    field_simp
+-  have hu : (p/x+b/y+c/z)*s ≤ w := by
+-    rw [show s = √i/√w from rfl,← mul_div_assoc,div_le_iff₀ (sqrt_pos.mpr hw)]
+-    exact he
+-  have hd := mul_le_mul_of_nonneg_left hu (show 0 ≤ 2*s^2 by positivity)
+-  unfold w i at h
+-  unfold w at hd
+-  have hu' := tangent hp hx hs
+-  have hv' := tangent hb hy hs
+-  have hw' := tangent hc hz hs
+-  have h₁ := tangent_eq hp hx hs (by linarith only [hd,h,hv',hw'])
+-  have h₂ := tangent_eq hb hy hs (by linarith only [hd,h,hu',hw'])
+-  have h₃ := tangent_eq hc hz hs (by linarith only [hd,h,hu',hv'])
+-  exact ⟨h₁.trans h₂.symm,h₂.trans h₃.symm⟩
++    (he : 2*s^3*(w/x) ≤ 3*w*s^2 - w*x^2) : x = s :=
++  defect_zero hw hx hs (by rw [defect_eq hx]; exact sub_nonpos.mpr he)
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ variable {Q : Bodies E}
+ 
+ theorem minimum_iff (M : Masses) (h : ordinary Q) :
+     M.binding Q * √(M.spread Q) ≤ kappa M ↔ Uniform.equilateral Q := by
+-  refine ⟨fun he => ?_,fun hq => (at_equilateral M h hq).symm.le⟩
+-  obtain ⟨ha,hb,hc⟩ := lengths h
+-  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at he
+-  have hh := weighted_eq (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
+-    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+-    ha hb hc (le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos))
+-  simp only [Uniform.equilateral,Uniform.d12,Uniform.d23,Uniform.d13,hh.1,hh.2,and_self]
++  rw [Uniform.equilateral]
++  exact ⟨binding_rigid h, fun he => (at_equilateral M h he).symm.le⟩
+ 
+ theorem frame_minimum (M : Masses) {F : Gaps} (hf : M.Represents F)
+     {p q : E} (h : F.frame.Regular p q) :
+--- a/ThreeBody/ShapeMinimum.lean
++++ b/ThreeBody/ShapeMinimum.lean
+@@ -2,7 +2,13 @@
+ 
+ public import ThreeBody.ClassicalFall
+ 
+-/-! # The least gravitational binding energy at a fixed size -/
++/-! # The least gravitational binding energy at a fixed size
++
++Let s be the weighted root mean square of the three lengths. For a side of
++length x, the tangent bound on 1/x has error proportional to
++(x − s)² (x + 2s) / x. The sum of the errors is zero only when all
++three lengths agree. This proves the sharp bound and its equality case.
++-/
+ @[expose] public section
+ noncomputable section
+ open Set Filter
+@@ -21,49 +27,84 @@
+ 
+ def kappa (M : Masses) := M.G*M.total*(weight M)*Real.sqrt (weight M)
+ 
+-theorem weight_pos (M : Masses) : 0 < weight M := by
+-  have := M.h₁
+-  have := M.h₂
+-  have := M.h₃
+-  have := M.total_pos
+-  unfold weight
+-  positivity
++theorem weight_pos (M : Masses) : 0 < weight M :=
++  add_pos (add_pos (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
++    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos)) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
+ 
+-theorem kappa_pos (M : Masses) : 0 < kappa M := by
+-  have := M.grav
+-  have := M.total_pos
+-  have := weight_pos M
+-  unfold kappa
+-  positivity
++theorem kappa_pos (M : Masses) : 0 < kappa M :=
++  mul_pos (mul_pos (mul_pos M.grav M.total_pos) (weight_pos M)) (Real.sqrt_pos.mpr (weight_pos M))
++
++open Real
++
++/-- The tangent error is quadratic in the difference of the lengths. -/
++def defect (w x s : ℝ) := w*(x-s)^2*(x+2*s)/x
++
++lemma defect_eq {x : ℝ} (hx : 0 < x) (w s : ℝ) :
++    defect w x s = 2*s^3*(w/x) - (3*w*s^2-w*x^2) := by
++  unfold defect
++  field_simp
++  ring
++
++lemma defect_nonneg {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
++    0 ≤ defect w x s := by unfold defect; positivity
++
++lemma defect_zero {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s)
++    (h : defect w x s ≤ 0) : x = s := by
++  by_contra hn
++  have ht := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
++  unfold defect at h
++  exact h.not_gt (by positivity)
++
++theorem weighted_gap {p b c x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
++    (h : (p+b+c)*s^2 = p*x^2+b*y^2+c*z^2) :
++    defect p x s+defect b y s+defect c z s =
++      2*s^2*((p/x+b/y+c/z)*s-(p+b+c)) := by
++  rw [defect_eq hx,defect_eq hy,defect_eq hz]
++  linear_combination -h
+ 
+ lemma tangent {w x s : ℝ} (hw : 0 < w) (hx : 0 < x) (hs : 0 < s) :
+     3*w*s^2 - w*x^2 ≤ 2*s^3*(w/x) := by
+-  rw [← mul_div_assoc, le_div_iff₀ hx]
+-  linarith only [mul_nonneg (mul_nonneg hw.le (sq_nonneg (x-s)))
+-    (show 0 ≤ x+2*s by positivity)]
++  rw [← sub_nonneg, ← defect_eq hx]
++  exact defect_nonneg hw hx hs
++
++/-- The scale s of the equilateral triangle with the prescribed moment I. -/
++private lemma equalLength {W I : ℝ} (hW : 0 < W) (hI : 0 < I) :
++    ∃ s > 0, W*s^2 = I ∧ √I = s*√W := by
++  refine ⟨√I/√W, div_pos (sqrt_pos.mpr hI) (sqrt_pos.mpr hW), ?_, ?_⟩
++  · rw [div_pow, sq_sqrt hI.le, sq_sqrt hW.le, mul_div_cancel₀ _ hW.ne']
++  exact (div_mul_cancel₀ _ (sqrt_pos.mpr hW).ne').symm
+ 
+ theorem weighted {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
+     (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+     (p+b+c) * Real.sqrt (p+b+c) ≤
+       (p/x+b/y+c/z)*Real.sqrt (p*x^2+b*y^2+c*z^2) := by
+-  let w := p+b+c
+-  let i := p*x^2+b*y^2+c*z^2
+-  let s := Real.sqrt i / Real.sqrt w
+-  have hw : 0 < w := by unfold w; positivity
+-  have hi : 0 < i := by unfold i; positivity
+-  have hs : 0 < s := by unfold s; positivity
+-  have h : w*s^2 = i := by
+-    rw [show s = Real.sqrt i / Real.sqrt w from rfl,
+-      div_pow,Real.sq_sqrt hi.le,Real.sq_sqrt hw.le]
+-    field_simp
+-  have h' : w ≤ (p/x+b/y+c/z)*s := by
+-    apply le_of_mul_le_mul_left _ (show 0 < 2*s^2 by positivity)
+-    unfold w i at h
+-    unfold w
+-    linarith only [h,tangent hp hx hs,tangent hb hy hs,tangent hc hz hs]
+-  have hh := mul_le_mul_of_nonneg_right h' (Real.sqrt_nonneg w)
+-  rw [mul_assoc,div_mul_cancel₀ _ (Real.sqrt_pos.mpr hw).ne'] at hh
+-  exact hh
++  have hW := add_pos (add_pos hp hb) hc
++  obtain ⟨s,hs,eq,size⟩ := equalLength hW (show 0 < p*x^2+b*y^2+c*z^2 by positivity)
++  rw [size, ← mul_assoc]
++  apply mul_le_mul_of_nonneg_right _ (sqrt_nonneg _)
++  have hd := add_nonneg (add_nonneg (defect_nonneg hp hx hs) (defect_nonneg hb hy hs))
++    (defect_nonneg hc hz hs)
++  rw [weighted_gap hx hy hz eq] at hd
++  exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hd (by positivity))
++
++lemma weighted_eq {p b c x y z : ℝ} (hp : 0 < p) (hb : 0 < b) (hc : 0 < c)
++    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
++    (he : (p/x+b/y+c/z)*√(p*x^2+b*y^2+c*z^2) ≤ (p+b+c)*√(p+b+c)) :
++    x = y ∧ y = z := by
++  have hW := add_pos (add_pos hp hb) hc
++  obtain ⟨s,hs,eq,size⟩ := equalLength hW (show 0 < p*x^2+b*y^2+c*z^2 by positivity)
++  rw [size, ← mul_assoc] at he
++  have hsum : defect p x s+defect b y s+defect c z s ≤ 0 := by
++    rw [weighted_gap hx hy hz eq]
++    exact mul_nonpos_of_nonneg_of_nonpos (by positivity)
++      (sub_nonpos.mpr (le_of_mul_le_mul_right he (sqrt_pos.mpr hW)))
++  have a := defect_nonneg hp hx hs
++  have b' := defect_nonneg hb hy hs
++  have d := defect_nonneg hc hz hs
++  have ha := defect_zero hp hx hs (by linarith only [hsum,b',d])
++  have h₁ := defect_zero hb hy hs (by linarith only [hsum,a,d])
++  have h₂ := defect_zero hc hz hs (by linarith only [hsum,a,b'])
++  exact ⟨ha.trans h₁.symm,h₁.trans h₂.symm⟩
+ 
+ omit [InnerProductSpace ℝ E] in
+ lemma binding_eq (M : Masses) (Q : Bodies E) :
+@@ -87,17 +128,25 @@
+ theorem at_equilateral (M : Masses) (h : ordinary Q) (he : Uniform.equilateral Q) :
+     kappa M = M.binding Q * Real.sqrt (M.spread Q) := by
+   obtain ⟨ha,hb,hc⟩ := lengths h
+-  unfold Uniform.equilateral Uniform.d12 Uniform.d23 Uniform.d13 at he
+-  have h₁ : ‖Q.2.1-Q.1‖ = ‖Q.2.2-Q.2.1‖ := by nlinarith only [he.1,ha,hb]
+-  have h₂ : ‖Q.2.2-Q.2.1‖ = ‖Q.2.2-Q.1‖ := by nlinarith only [he.2,hb,hc]
+-  rw [binding_eq]
+-  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,h₁,h₂,
+-    ← add_mul,← add_div]
+-  have hh : weight M = (M.m₁*M.m₂+M.m₂*M.m₃+M.m₁*M.m₃)/M.total := by
+-    simp only [weight,←add_div]
+-  rw [←hh]
+-  rw [Real.sqrt_mul (weight_pos M).le,Real.sqrt_sq hc.le,kappa]
+-  field_simp
++  have h₁ := (sq_eq_sq₀ ha.le hb.le).mp he.1
++  have h₂ := (sq_eq_sq₀ hb.le hc.le).mp he.2
++  rw [binding_eq, kappa, mul_assoc (M.G*M.total), mul_assoc (M.G*M.total)]
++  apply congrArg ((M.G*M.total) * ·)
++  simp only [Masses.spread, Masses.relative, real_inner_self_eq_norm_sq, h₁, h₂]
++  rw [← add_mul, ← add_mul, ← add_div, ← add_div, ← weight,
++    sqrt_mul (weight_pos M).le, sqrt_sq hc.le, ← mul_assoc, mul_right_comm,
++    div_mul_cancel₀ _ hc.ne']
++
++theorem binding_rigid (h : ordinary Q) (he : M.binding Q * √(M.spread Q) ≤ kappa M) :
++    Uniform.equilateral Q := by
++  obtain ⟨ha,hb,hc⟩ := lengths h
++  rw [binding_eq,mul_assoc,kappa,mul_assoc (M.G*M.total)] at he
++  have hh := le_of_mul_le_mul_left he (mul_pos M.grav M.total_pos)
++  simp only [Masses.spread,Masses.relative,real_inner_self_eq_norm_sq,weight] at hh
++  obtain ⟨h₁,h₂⟩ := weighted_eq (div_pos (mul_pos M.h₁ M.h₂) M.total_pos)
++    (div_pos (mul_pos M.h₂ M.h₃) M.total_pos) (div_pos (mul_pos M.h₁ M.h₃) M.total_pos)
++    ha hb hc hh
++  exact ⟨congrArg (·^2) h₁,congrArg (·^2) h₂⟩
+ 
+ end Sundman
+ 
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -855,11 +855,11 @@
+ * [`Seven.Plan.displacement`](../ThreeBody/SevenRefine.lean#L33)
+ * [`Seven.centers`](../ThreeBody/SevenTable.lean#L18)
+ * [`Flight.end_zero`](../ThreeBody/ShapeLock.lean#L66)
+-* [`Sundman.weight_pos`](../ThreeBody/ShapeMinimum.lean#L24)
+-* [`Sundman.kappa_pos`](../ThreeBody/ShapeMinimum.lean#L32)
+-* [`Sundman.tangent`](../ThreeBody/ShapeMinimum.lean#L39)
+-* [`Sundman.weighted`](../ThreeBody/ShapeMinimum.lean#L45)
+-* [`Sundman.binding_eq`](../ThreeBody/ShapeMinimum.lean#L69)
++* [`Sundman.weight_pos`](../ThreeBody/ShapeMinimum.lean#L30)
++* [`Sundman.kappa_pos`](../ThreeBody/ShapeMinimum.lean#L34)
++* [`Sundman.tangent`](../ThreeBody/ShapeMinimum.lean#L65)
++* [`Sundman.weighted`](../ThreeBody/ShapeMinimum.lean#L77)
++* [`Sundman.binding_eq`](../ThreeBody/ShapeMinimum.lean#L110)
+ * [`match_columns`](../ThreeBody/Shapes.lean#L22)
+ * [`meeting_of_shape`](../ThreeBody/Shapes.lean#L36)
+ * [`pole_shape`](../ThreeBody/Shapes.lean#L59)
+--- a/docs/AuditLaunches.md
++++ b/docs/AuditLaunches.md
+@@ -27,8 +27,8 @@
+ 
+ **Minimum of the shape potential and the inward speed required for collision**
+ 
+-* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77)
+-* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L87)
++* [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L118)
++* [`Sundman.at_equilateral`](../ThreeBody/ShapeMinimum.lean#L128)
+ * [`Sundman.Approach.comparison`](../ThreeBody/RadialBound.lean#L27)
+ * [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81)
+ * [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94)
+@@ -207,10 +207,10 @@
+ 
+ ## The geometry of a direct fall
+ 
+-* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L13)
+-* [`Sundman.weighted_eq`](../ThreeBody/ShapeEquality.lean#L21)
+-* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L52)
+-* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L63)
++* [`Sundman.tangent_eq`](../ThreeBody/ShapeEquality.lean#L18)
++* [`Sundman.weighted_eq`](../ThreeBody/ShapeMinimum.lean#L90)
++* [`Sundman.minimum_iff`](../ThreeBody/ShapeEquality.lean#L25)
++* [`Sundman.frame_minimum`](../ThreeBody/ShapeEquality.lean#L30)
+ * [`BestShape.force`](../ThreeBody/ShapeComparison.lean#L32)
+ * [`Euler.Path.kinetic_gap`](../ThreeBody/ShapeComparison.lean#L72)
+ * [`Form.tensor_square`](../ThreeBody/ShapeComparison.lean#L85)
+--- a/docs/AuditShape.md
++++ b/docs/AuditShape.md
+@@ -113,13 +113,13 @@
+ 
+ ## A sharp boundary for the inward speed
+ 
+-* [`Sundman.defect_eq`](../ThreeBody/BindingGap.lean#L14)
+-* [`Sundman.defect_nonneg`](../ThreeBody/BindingGap.lean#L20)
+-* [`Sundman.defect_zero`](../ThreeBody/BindingGap.lean#L23)
+-* [`Sundman.weighted_gap`](../ThreeBody/BindingGap.lean#L30)
+-* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L37)
+-* [`Sundman.binding_rigid`](../ThreeBody/BindingGap.lean#L69)
+-* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L80)
++* [`Sundman.defect_eq`](../ThreeBody/ShapeMinimum.lean#L42)
++* [`Sundman.defect_nonneg`](../ThreeBody/ShapeMinimum.lean#L48)
++* [`Sundman.defect_zero`](../ThreeBody/ShapeMinimum.lean#L51)
++* [`Sundman.weighted_gap`](../ThreeBody/ShapeMinimum.lean#L58)
++* [`Sundman.weighted_rigid`](../ThreeBody/BindingGap.lean#L11)
++* [`Sundman.binding_rigid`](../ThreeBody/ShapeMinimum.lean#L140)
++* [`Sundman.binding_strict`](../ThreeBody/BindingGap.lean#L20)
+ * [`Sundman.Approach.radial_rigidity`](../ThreeBody/RadialEquality.lean#L21)
+ * [`Sundman.Approach.radial_initial`](../ThreeBody/RadialEquality.lean#L48)
+ * [`Sundman.EventuallyCollides.rigid`](../ThreeBody/RadialEquality.lean#L65)
+--- a/docs/ExactLaunch.md
++++ b/docs/ExactLaunch.md
+@@ -106,7 +106,7 @@
+ d^2 \ge 2eI+2\kappa\sqrt I .
+ ```
+ 
+-**Equality forces an equilateral start and a common inward rate.** Along any candidate approach the right side minus the left side increases or stays constant and cannot exceed zero. If it starts at zero, it stays there. The [derivative calculation](../ThreeBody/RadialEquality.lean#L21) forces the gravitational binding energy to be as small as possible at the given size. [Only an equilateral triangle attains that minimum](../ThreeBody/BindingGap.lean#L69). The [full conclusion](../ThreeBody/RadialEquality.lean#L65) applies even with the permitted earlier collisions.
++**Equality forces an equilateral start and a common inward rate.** Along any candidate approach the right side minus the left side increases or stays constant and cannot exceed zero. If it starts at zero, it stays there. The [derivative calculation](../ThreeBody/RadialEquality.lean#L21) forces the gravitational binding energy to be as small as possible at the given size. [Only an equilateral triangle attains that minimum](../ThreeBody/ShapeMinimum.lean#L140). The [full conclusion](../ThreeBody/RadialEquality.lean#L65) applies even with the permitted earlier collisions.
+ 
+ Here is a 3–4–5 triangle exactly on the boundary. Its angular momentum is zero and it starts by shrinking. The program [rules out triple collision](../ThreeBody/ExactExamples.lean#L93).
+ 
+--- a/docs/LineupTime.md
++++ b/docs/LineupTime.md
+@@ -64,4 +64,4 @@
+ 3. Set $`d=\sqrt{ih}`$. The angle $`\arctan(f/d)`$ increases at least as fast as $`d/i=h\sqrt h/\kappa`$. It has less than $`\pi`$ radians left to travel. [A tighter bound uses the initial value](../ThreeBody/FreeTimer.lean#L51).
+ 4. Starting from rest sets the angle to zero. Only $`\pi/2`$ radians remain. The kinetic energy becomes [strictly positive](../ThreeBody/BrakeShrink.lean#L59) before contact, so the time inequality is [strict](../ThreeBody/BrakeTimer.lean).
+ 
+-The difference between the two mass factors can be checked separately. Apply the [weighted inequality](../ThreeBody/ShapeMinimum.lean#L45) with weights $`m_i m_j/M`$ and lengths $`\sqrt{(m_i+m_j)/(m_i m_j)}`$. The weighted sum of squared lengths is 2. Equality requires all three artificial lengths to agree, which forces equal masses. [Formal calculation](../ThreeBody/TimeFactors.lean#L66)
++The difference between the two mass factors can be checked separately. Apply the [weighted inequality](../ThreeBody/ShapeMinimum.lean#L77) with weights $`m_i m_j/M`$ and lengths $`\sqrt{(m_i+m_j)/(m_i m_j)}`$. The weighted sum of squared lengths is 2. Equality requires all three artificial lengths to agree, which forces equal masses. [Formal calculation](../ThreeBody/TimeFactors.lean#L66)
+--- a/docs/ProofIndex.md
++++ b/docs/ProofIndex.md
+@@ -226,7 +226,7 @@
+ | Do ordinary solutions and direct falls qualify? | [`Sundman.classical`](../ThreeBody/ClassicalFall.lean#L46), [`Sundman.of_direct`](../ThreeBody/ClassicalFall.lean#L87) |
+ | What is conserved? | [`Sundman.Total.conservation`](../ThreeBody/TotalApproach.lean#L98), [`Sundman.Total.momentum`](../ThreeBody/TotalApproach.lean#L114) |
+ | What rules out total collision without a simulation? | [`Sundman.exclude_spin`](../ThreeBody/Sundman.lean#L94), [`Sundman.exclude_outward`](../ThreeBody/Sundman.lean#L99), [`Sundman.exclude_slow`](../ThreeBody/RadialBound.lean#L94) |
+-| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L77), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
++| What follows from the equilateral minimum of the potential? | [`Sundman.minimum`](../ThreeBody/ShapeMinimum.lean#L118), [`Sundman.Total.radial_bound`](../ThreeBody/RadialBound.lean#L81) |
+ | Is there a necessary and sufficient test at nonnegative energy for an equilateral triangle? | [`Sundman.equilateral_test`](../ThreeBody/Equilateral.lean#L84), [`Sundman.equilateral_energy`](../ThreeBody/Equilateral.lean#L94) |
+ | How early and how late can the collision happen at those energies? | [`Sundman.Total.earliest`](../ThreeBody/CollapseClock.lean#L80), [`Sundman.Total.latest`](../ThreeBody/CollapseClock.lean#L67), [`Sundman.Total.parabolic_clock`](../ThreeBody/ParabolicClock.lean#L48) |
+ | What happens to a launch that reaches collision at exactly one sixth of a time unit? | [`UnitTriangle.exact_launch`](../ThreeBody/UnitTriangle.lean#L97), [`UnitTriangle.perturbed`](../ThreeBody/UnitTriangle.lean#L72) |
+--- a/docs/RadialLaunches.md
++++ b/docs/RadialLaunches.md
+@@ -96,7 +96,7 @@
+ I B_0'=J(IK-D^2)+\|IYA-DY\|^2+I\big(I F[Y]-J U\big).
+ ```
+ 
+-All three terms are nonnegative. For the last one, rescale $`Y`$ to the size of $`X`$. The potential is then minimal, since [equality in the shape inequality](../ThreeBody/ShapeEquality.lean#L52) is equivalent to being equilateral. Its [tangent inequality](../ThreeBody/ShapeComparison.lean#L32) in the squared distances gives $`I F[Y]\ge JU`$ with equality only at a minimizing shape.
++All three terms are nonnegative. For the last one, rescale $`Y`$ to the size of $`X`$. The potential is then minimal, since [equality in the shape inequality](../ThreeBody/ShapeEquality.lean#L25) is equivalent to being equilateral. Its [tangent inequality](../ThreeBody/ShapeComparison.lean#L32) in the squared distances gives $`I F[Y]\ge JU`$ with equality only at a minimizing shape.
+ 
+ Near the collision $`A\preceq \mathrm{Id}/t`$, $`I/t\to0`$ and $`D\to0`$. Thus $`B_0`$ starts with [nonnegative lower limit](../ThreeBody/ShapeDrift.lean#L77). At the ordinary end, if the triangle is equilateral, choose $`Y=X`$ there. If instead the launch is radial, $`A`$ is scalar there. Either condition gives $`B_0=0`$ at the endpoint. Monotonicity [forces equality throughout](../ThreeBody/ShapeLock.lean#L39). The first and third terms then give both radial motion and equilateral shape. This proves the [two-way restriction](../ThreeBody/EquilateralOnly.lean#L49).
+ 
+--- a/docs/StartingData.md
++++ b/docs/StartingData.md
+@@ -93,7 +93,7 @@
+ 
+ Each component of angular momentum satisfies the [inequality](../ThreeBody/Momentum.lean#L60) $`J^2\le A I K`$. A nonzero $`J`$ would force $`K`$ to grow at least as fast as a positive constant divided by $`T-t`$. Over the first half of **every** remaining time interval, $`W`$ would have to increase by at least the same positive amount. This contradicts its upper bound. The [formal argument](../ThreeBody/CollapseBarrier.lean#L82) needs no limit for the velocities at collision.
+ 
+-**Inward speed.** At fixed $`I`$ the binding $`U`$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L77) $`U\sqrt I\ge\kappa`$ by summing a tangent inequality over the three pairs. At $`e\ge 0`$ the quadratic inequality gives $`R<0`$ at every earlier ordinary time. Therefore
++**Inward speed.** At fixed $`I`$ the binding $`U`$ is smallest for equal side lengths. Lean proves the [lower bound](../ThreeBody/ShapeMinimum.lean#L118) $`U\sqrt I\ge\kappa`$ by summing a tangent inequality over the three pairs. At $`e\ge 0`$ the quadratic inequality gives $`R<0`$ at every earlier ordinary time. Therefore
+ 
+ ```math
+ \frac{d}{dt}\big(2eI+2\kappa\sqrt I-R^2\big)
+@@ -102,9 +102,9 @@
+ 
+ The quantity in parentheses on the left is [nondecreasing](../ThreeBody/RadialBound.lean#L27) and bounded above by $`2eI+2\kappa\sqrt I`$, which tends to zero. This proves the [inward-speed bound](../ThreeBody/RadialBound.lean#L81). It also implies that $`I^{3/4}`$ decreases at least as fast as $`(3/2)\sqrt{2\kappa}`$, giving the [upper time bound](../ThreeBody/CollapseClock.lean#L43).
+ 
+-**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/BindingGap.lean#L30) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/BindingGap.lean#L69).
++**Equality.** If the quantity on the left starts at zero, it stays zero. The derivative and the strict sign of $`R`$ [force](../ThreeBody/RadialEquality.lean#L21) $`U\sqrt I=\kappa`$ at every ordinary interior time and [at the start](../ThreeBody/RadialEquality.lean#L48). The [tangent errors](../ThreeBody/ShapeMinimum.lean#L58) are nonnegative and can vanish together [only for three equal sides](../ThreeBody/ShapeMinimum.lean#L140).
+ 
+-An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L87) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
++An equilateral start [attains the bound](../ThreeBody/ShapeMinimum.lean#L128) $`U\sqrt I=\kappa`$, so $`d^2\ge IK`$. Cauchy–Schwarz gives $`d^2\le IK`$. Equality [forces a common contraction rate](../ThreeBody/PureContraction.lean#L46). Conversely, the [direct-launch theorem](../ThreeBody/PhysicalLaunch.lean#L51) supplies a direct fall at the same energy and center velocity. Its initial velocity must have that form too. [The rate and the three velocities then agree](../ThreeBody/PureContraction.lean#L71), proving [sufficiency](../ThreeBody/Equilateral.lean#L66).
+ 
+ ## Why the printed digits matter
+ 

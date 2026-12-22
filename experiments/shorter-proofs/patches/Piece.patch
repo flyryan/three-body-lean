@@ -1,0 +1,70 @@
+--- a/ThreeBody/RegularPieces.lean
++++ b/ThreeBody/RegularPieces.lean
+@@ -24,35 +24,25 @@
+ theorem Pieces.compare (H : Pieces T good) (ha : 0 ≤ a) (hb : b ≤ T) (hab : a ≤ b)
+     (hc : ContinuousOn f (Icc a b))
+     (hd : ∀ t ∈ Ioo a b, good t → ∃ d ≥ 0, HasDerivAt f d t) : f a ≤ f b := by
+-  by_contra! hn
+-  have hlt : a < b := hab.lt_of_ne (fun e => hn.ne (congrArg f e.symm))
+-  let ε := (f a - f b)/(2*(b-a))
+-  have he : 0 < ε := div_pos (sub_pos.mpr hn) (by linarith only [hlt])
+-  have he' : ε*(2*(b-a)) = f a-f b := div_mul_cancel₀ _ (by linarith only [hlt])
+-  let G := fun t => f t+ε*t
+-  have hg : ContinuousOn G (Icc a b) := hc.add (continuousOn_const.mul continuousOn_id)
+-  obtain ⟨u,hu,hm⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr hab) hg
+-  have hu' : u < b := by
+-    refine hu.2.lt_of_ne ?_
+-    rintro rfl
+-    have hh : G a ≤ G u := hm (left_mem_Icc.mpr hab)
+-    unfold G at hh
+-    linarith only [hh,he',hn]
+-  obtain ⟨v,hv,hg'⟩ := H u ⟨ha.trans hu.1,hu'.trans_le hb⟩
+-  have hm' := lt_min hu' hv
+-  have hsub : Icc u (min b v) ⊆ Icc a b :=
+-    Icc_subset_Icc hu.1 (min_le_left _ _)
+-  have hh : StrictMonoOn G (Icc u (min b v)) := by
+-    apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (hg.mono hsub)
+-    rw [interior_Icc]
+-    intro t ht
+-    obtain ⟨htb,htv⟩ := lt_min_iff.mp ht.2
+-    obtain ⟨d,hp,hder⟩ := hd t ⟨hu.1.trans_lt ht.1,htb⟩ (hg' t ⟨ht.1,htv⟩)
+-    have hv' : HasDerivAt G (d+ε*1) t := hder.add ((hasDerivAt_id' t).const_mul ε)
+-    rw [hv'.deriv,mul_one]
+-    exact add_pos_of_nonneg_of_pos hp he
+-  have hlast := right_mem_Icc.mpr hm'.le
+-  exact (hh (left_mem_Icc.mpr hm'.le) hlast hm').not_ge (hm (hsub hlast))
++  -- The closed superlevel set contains a. From any of its points before b,
++  -- the mean value theorem gives another point strictly to its right.
++  have closed : IsClosed ({s | f a ≤ f s} ∩ Icc a b) := by
++    rw [inter_comm]
++    exact isClosed_Icc.isClosed_le (continuousOn_const (c := f a)) hc
++  apply closed.mem_of_ge_of_forall_exists_gt (le_refl (f a)) hab
++  rintro t ⟨ht,hat,htb⟩
++  change f a ≤ f t at ht
++  obtain ⟨v,hv,ok⟩ := H t ⟨ha.trans hat,htb.trans_le hb⟩
++  have step := lt_min htb hv
++  have regular (s) (hs : s ∈ Ioo t (min b v)) : DifferentiableAt ℝ f s ∧ 0 ≤ deriv f s := by
++    obtain ⟨sb,sv⟩ := lt_min_iff.mp hs.2
++    obtain ⟨d,hpos,hder⟩ := hd s ⟨hat.trans_lt hs.1,sb⟩ (ok s ⟨hs.1,sv⟩)
++    exact ⟨hder.differentiableAt,hder.deriv.symm ▸ hpos⟩
++  obtain ⟨s,hs,eq⟩ := exists_deriv_eq_slope f step
++    (hc.mono (Icc_subset_Icc hat (min_le_left _ _))) (fun x h => (regular x h).1.differentiableWithinAt)
++  have slope := (regular s hs).2
++  rw [eq,le_div_iff₀ (sub_pos.mpr step),zero_mul,sub_nonneg] at slope
++  exact ⟨_,le_trans ht slope,step,min_le_left _ _⟩
+ 
+ theorem Pieces.slope (H : Pieces T good) (ha : 0 ≤ a) (hb : b ≤ T) (hab : a ≤ b)
+     (hc : ContinuousOn f (Icc a b)) {k : ℝ}
+--- a/docs/AuditCoverage.md
++++ b/docs/AuditCoverage.md
+@@ -791,8 +791,8 @@
+ * [`Variational.acceleration_control`](../ThreeBody/RegularFinish.lean#L20)
+ * [`Variational.end_velocity`](../ThreeBody/RegularFinish.lean#L28)
+ * [`Variational.finishDynamics`](../ThreeBody/RegularFinish.lean#L54)
+-* [`Sundman.Pieces.slope`](../ThreeBody/RegularPieces.lean#L57)
+-* [`Sundman.Pieces.conserved`](../ThreeBody/RegularPieces.lean#L68)
++* [`Sundman.Pieces.slope`](../ThreeBody/RegularPieces.lean#L47)
++* [`Sundman.Pieces.conserved`](../ThreeBody/RegularPieces.lean#L58)
+ * [`Uniform.project_built`](../ThreeBody/RestoreEjection.lean#L27)
+ * [`Uniform.project_builtV`](../ThreeBody/RestoreEjection.lean#L31)
+ * [`Uniform.view_built`](../ThreeBody/RestoreEjection.lean#L35)

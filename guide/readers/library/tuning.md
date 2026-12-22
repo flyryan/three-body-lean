@@ -1,181 +1,95 @@
-# Could the minimum gap be zero and never occur?
+<a name="could-the-minimum-gap-be-zero-and-never-occur"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../PASSES.md) · [How to check](../../CHECKING.md)
+# Near misses and exact collisions
 
-One exact starting velocity makes the inner pair approach arbitrarily closely while always missing. The limiting angular momentum vanishes but the remaining torque is measurable at each late minimum. Changing that velocity can select a collision on an individual pass. A printed decimal approximation alone cannot choose the exceptional orbit.
+[Index](../INDEX.md) · [Results](../PASSES.md) · [Verification](../../CHECKING.md)
 
-## [Infinitely many near misses without a collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/NearMisses.md)
+A bounded pair in an escaping triple can have zero limiting angular momentum and a positive separation at every finite time. The remaining torque sets the scale of the small distances. In the specified launch family, distinct initial velocities select successive collisions.
 
-With a precisely chosen launch the pair never collides, yet its late minimum distances shrink like 1/t⁴. A small remaining torque explains why the pair keeps missing. A rounded setting gives no such guarantee.
+<a name="infinitely-many-near-misses-without-a-collision"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageExample.lean#L65)
+## [A zero infimum attained at no time](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/NearMisses.md)
 
-<details>
-<summary>Run the Lean check</summary>
+On the selected trajectory the local minimum distances are asymptotic to a positive constant times 1/t⁴. No pair collides. Rounding the initial velocity need not preserve this conclusion.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `unit` and replay its imports.
+[`unit`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageExample.lean#L65) · [`ThreeBody.SpatialAverageExample`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialAverageExample`
-2. `lake env leanchecker --fresh ThreeBody.SpatialAverageExample`
+<a name="infinitely-many-near-misses-at-fixed-energy-and-angular-momentum"></a>
 
-</details>
+## [Prescribed integrals](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Integrals.md)
 
-## [Infinitely many near misses at fixed energy and angular momentum](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Integrals.md)
+For arbitrary positive masses and any real energy one can prescribe the angular momentum while the pair misses indefinitely by distances tending to zero. The constructions include spatial motions for nonzero angular momentum and planar motions including zero angular momentum.
 
-Prescribe the masses, energy and angular momentum. A carefully aimed pair still misses forever by distances tending to zero. There are genuinely spatial examples for nonzero spin and planar ones including zero spin.
+[`levels`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageLevels.lean#L50) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditIntegrals.md) · [`ThreeBody.SpatialAverageLevels`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageLevels.lean#L50) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditIntegrals.md)
+<a name="how-the-initial-gap-affects-the-closest-passes"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Dependence on initial separation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/GapScale.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `levels` and replay its imports.
+At fixed masses, energy and angular momentum the coefficient of 1/t⁴ can be arbitrarily small. Upper and lower bounds in the construction scale as the seventh power of the initial binary separation.
 
-1. `lake build ThreeBody.SpatialAverageLevels`
-2. `lake env leanchecker --fresh ThreeBody.SpatialAverageLevels`
+[`planar_gap`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageGaps.lean#L30) · [`ThreeBody.SpatialAverageGaps`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="how-the-angle-of-escape-controls-the-closest-passes"></a>
 
-## [How the initial gap affects the closest passes](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/GapScale.md)
+## [The leading tidal term](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Torque.md)
 
-Shrink the pair’s starting distance. The coefficient governing the late misses can become arbitrarily small at the same energy and angular momentum. Both proved bounds scale with the seventh power of that distance.
+For a limiting rectilinear binary, an escape direction neither parallel nor perpendicular to the limiting axis gives a nonzero leading torque coefficient and excludes sufficiently late collisions. The exceptional directions require further analysis.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageGaps.lean#L30)
+[`sharp`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageSharp.lean#L39) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditTorque.md) · [`ThreeBody.SpatialAverageSharp`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="how-a-collision-turns-into-a-near-miss"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `planar_gap` and replay its imports.
+## [Perturbing a symmetric collision](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Axis.md)
 
-1. `lake build ThreeBody.SpatialAverageGaps`
-2. `lake env leanchecker --fresh ThreeBody.SpatialAverageGaps`
+In the axial family zero transverse velocity gives repeated collisions. A small nonzero transverse velocity produces positive clearance comparable to its square, by conservation of the axial component of angular momentum.
 
-</details>
+[`window`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAxisThreshold.lean#L50) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAxis.md) · [`ThreeBody.SpatialAxisThreshold`](../../CHECKING.md#checking-one-main-theorem)
 
-## [How the angle of escape controls the closest passes](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Torque.md)
+<a name="the-sideways-velocity-for-infinitely-many-near-misses"></a>
 
-When the limiting ellipse flattens, compare its direction with the escape velocity. An oblique angle leaves a leading torque that rules out every sufficiently late collision. The first term alone cannot decide the exceptional angles.
+## [Uniqueness of the limiting velocity choice](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Tuning.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAverageSharp.lean#L39) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditTorque.md)
+For each outward speed p ≥ 1, the limiting signed angular momentum is strictly increasing with the initial transverse velocity and has a unique zero on [−0.01, 0.01].
 
-<details>
-<summary>Run the Lean check</summary>
+[`at_speed`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutLinkUnique.lean#L52) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditTuning.md) · [`ThreeBody.SpaceFlyoutLinkUnique`](../../CHECKING.md#checking-one-main-theorem)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `sharp` and replay its imports.
+<a name="how-a-small-change-in-launch-velocity-changes-the-closest-approach"></a>
 
-1. `lake build ThreeBody.SpatialAverageSharp`
-2. `lake env leanchecker --fresh ThreeBody.SpatialAverageSharp`
+## [Sensitivity of the limiting gap](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Sensitivity.md)
 
-</details>
+At fixed outward speed the derivative of the limiting angular momentum determines the coefficient of the quadratic dependence of the limiting gap on detuning.
 
-## [How a collision turns into a near miss](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Axis.md)
+[`fixed_speed`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSmoothResults.lean#L47) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSensitivity.md) · [`ThreeBody.SpatialSmoothResults`](../../CHECKING.md#checking-one-main-theorem)
 
-With the third body on the symmetry axis, zero sideways speed gives repeated contacts. A small nonzero speed gives a positive gap of the order of the speed squared. Symmetry preserves the relevant spin.
+<a name="which-launches-produce-a-collision"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialAxisThreshold.lean#L50) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAxis.md)
+## [One collision velocity per pass](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Collisions.md)
 
-<details>
-<summary>Run the Lean check</summary>
+At fixed outward speed each numbered pass admits exactly one collision velocity in the allowed interval. That launch has no other future collision. The collision velocities decrease to the noncolliding critical velocity.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `window` and replay its imports.
+[`classification`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTuneResults.lean#L46) · [`ThreeBody.SpatialTuneResults`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.SpatialAxisThreshold`
-2. `lake env leanchecker --fresh ThreeBody.SpatialAxisThreshold`
+<a name="which-pass-comes-closest"></a>
 
-</details>
+## [Which pass is closest?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Closest.md)
 
-## [The sideways velocity for infinitely many near misses](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Tuning.md)
+The minimum-distance curves distinguish a single minimizing pass, a tie between adjacent passes and an unattained infimum.
 
-At each outward speed of at least one in this experiment, just one initial sideways setting leaves zero final pair spin. A comparison of two launches proves strict increase through that setting.
+[`fixed_speed`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutStepsResult.lean#L70) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditClosest.md) · [`ThreeBody.SpaceFlyoutStepsResult`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutLinkUnique.lean#L52) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditTuning.md)
+<a name="which-way-did-we-miss-the-velocity"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Different asymptotics on the two sides](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Spacing.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `at_speed` and replay its imports.
+Below the critical velocity the minimum distance has a quadratic law. Above it the accumulating collision settings permit much smaller distances, including zero.
 
-1. `lake build ThreeBody.SpaceFlyoutLinkUnique`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutLinkUnique`
+[`fixed_speed`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSpacingResults.lean#L61) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSpacing.md) · [`ThreeBody.SpatialSpacingResults`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="when-do-the-closest-passes-begin-and-end"></a>
 
-## [How a small change in launch velocity changes the closest approach](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Sensitivity.md)
+## [The first and last close visits](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Windows.md)
 
-For fixed outward speed in the family, a derivative of the final spin controls how a small aiming error changes the late gap. Halving the error cuts that gap by about four.
+Approach the critical velocity from above. At a threshold equal to one quarter of that launch’s limiting minimum distance, the ratio of the last to first visit times tends to √3.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSmoothResults.lean#L47) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSensitivity.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `fixed_speed` and replay its imports.
-
-1. `lake build ThreeBody.SpatialSmoothResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialSmoothResults`
-
-</details>
-
-## [Which launches produce a collision?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Collisions.md)
-
-Keep the outward speed fixed in this family. Choose even the millionth pass. Exactly one allowed sideways velocity produces a collision then and no other future contact. The sequence of such settings approaches the launch that misses forever.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTuneResults.lean#L46)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `classification` and replay its imports.
-
-1. `lake build ThreeBody.SpatialTuneResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialTuneResults`
-
-</details>
-
-## [Which pass comes closest?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Closest.md)
-
-Neighboring passes can tie for closest approach. Comparing their gap curves distinguishes a tie from a single closest pass and from an infimum never attained.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpaceFlyoutStepsResult.lean#L70) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditClosest.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `fixed_speed` and replay its imports.
-
-1. `lake build ThreeBody.SpaceFlyoutStepsResult`
-2. `lake env leanchecker --fresh ThreeBody.SpaceFlyoutStepsResult`
-
-</details>
-
-## [Which way did we miss the velocity?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Spacing.md)
-
-Slightly below the selected velocity the gap follows a quadratic law. Slightly above it increasingly close collision settings can give much smaller gaps. The sign of the aiming error matters.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialSpacingResults.lean#L61) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditSpacing.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `fixed_speed` and replay its imports.
-
-1. `lake build ThreeBody.SpatialSpacingResults`
-2. `lake env leanchecker --fresh ThreeBody.SpatialSpacingResults`
-
-</details>
-
-## [When do the closest passes begin and end?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Windows.md)
-
-Approach the selected velocity from above. Measure when the pair first and last comes within a quarter of its own limiting pass distance. The ratio of the waits tends to √3.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialProfileQuarter.lean#L28) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWindows.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `quarter` and replay its imports.
-
-1. `lake build ThreeBody.SpatialProfileQuarter`
-2. `lake env leanchecker --fresh ThreeBody.SpatialProfileQuarter`
-
-</details>
+[`quarter`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialProfileQuarter.lean#L28) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditWindows.md) · [`ThreeBody.SpatialProfileQuarter`](../../CHECKING.md#checking-one-main-theorem)

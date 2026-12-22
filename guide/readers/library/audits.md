@@ -1,8 +1,8 @@
 # Further proof lists
 
-[All questions](../INDEX.md) · [How to check a proof](../../CHECKING.md)
+[Index](../INDEX.md) · [Verification a proof](../../CHECKING.md)
 
-These are declaration lists. Open the question pages for the assumptions and evidence behind them.
+These lists index Lean declarations. The corresponding articles state the hypotheses and the verification status.
 
 * [Two kinds of permanent escape and the limiting orbit](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditAsymptote.md)
 * [Flat starts and the three boundary curves](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditBoundary.md)

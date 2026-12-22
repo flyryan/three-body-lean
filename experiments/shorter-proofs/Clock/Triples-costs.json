@@ -1,0 +1,1078 @@
+{
+  "by_group": {
+    "additional_rates": {
+      "full_charge": {
+        "body_bytes": 145590,
+        "body_lines": 3836,
+        "declarations": 910,
+        "defs": 514,
+        "kernel_names": 1254,
+        "lines": 5091,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 115,
+        "nodes": 1152094,
+        "overlaps": 0,
+        "proof_nodes": 986633,
+        "proofs": 701,
+        "span_nonblank": 5041,
+        "transitive_project_imports_including_roots": 268
+      },
+      "old": null,
+      "portable": {
+        "body_bytes": 44370,
+        "body_lines": 1187,
+        "declarations": 319,
+        "defs": 294,
+        "kernel_names": 442,
+        "lines": 1787,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 270841,
+        "overlaps": 0,
+        "proof_nodes": 227328,
+        "proofs": 215,
+        "span_nonblank": 1714
+      },
+      "possible_overlap": {
+        "ThreeBody.Masses.total_pos": 1,
+        "ThreeBody.Release.accel_regular": 8,
+        "ThreeBody.Release.pull_smooth": 3,
+        "ThreeBody.Space.center_sub_diag": 6,
+        "ThreeBody.Space.dot3": 4,
+        "ThreeBody.Space.line_deriv": 4,
+        "ThreeBody.Space.mass_center": 2,
+        "ThreeBody.Space.norm3": 3,
+        "ThreeBody.Space.ordinary_edges": 4,
+        "ThreeBody.Space.shift_accel": 2,
+        "ThreeBody.Space.shift_center": 4,
+        "ThreeBody.Space.shift_energy": 3,
+        "ThreeBody.Space.shift_ordinary": 3,
+        "ThreeBody.Space.shift_spread": 3,
+        "ThreeBody.Sundman.ordinary_near": 6,
+        "ThreeBody.gap_sum": 3
+      },
+      "premises": [
+        "ThreeBody.Space.spatial"
+      ],
+      "roots": [
+        "ThreeBody.Space.Sides.minimum",
+        "ThreeBody.Space.Sides.possible",
+        "ThreeBody.Space.Sides.rivals",
+        "ThreeBody.Space.Sides.enough",
+        "ThreeBody.Space.Sides.measured",
+        "ThreeBody.Space.Sides.line",
+        "ThreeBody.Space.Sides.order_equilateral",
+        "ThreeBody.Space.Sides.Turn.alternatives",
+        "ThreeBody.Space.Sides.Turn.along_line"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 189960,
+        "body_lines": 5023,
+        "nodes": 1422935,
+        "proof_nodes": 1213961,
+        "proofs": 916,
+        "span_nonblank": 6755
+      }
+    },
+    "all": {
+      "full_charge": {
+        "body_bytes": 434825,
+        "body_lines": 10967,
+        "declarations": 2204,
+        "defs": 1331,
+        "kernel_names": 2955,
+        "lines": 14327,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 349,
+        "nodes": 2976783,
+        "overlaps": 0,
+        "proof_nodes": 2631974,
+        "proofs": 1696,
+        "span_nonblank": 14023,
+        "transitive_project_imports_including_roots": 1340
+      },
+      "old": {
+        "body_bytes": 828276,
+        "body_lines": 21327,
+        "declarations": 4368,
+        "defs": 2992,
+        "kernel_names": 6307,
+        "lines": 30185,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 682,
+        "nodes": 10602491,
+        "overlaps": 0,
+        "proof_nodes": 9847675,
+        "proofs": 3369,
+        "span_nonblank": 29587,
+        "transitive_project_imports_including_roots": 2123
+      },
+      "portable": {
+        "body_bytes": 157133,
+        "body_lines": 3866,
+        "declarations": 818,
+        "defs": 707,
+        "kernel_names": 1140,
+        "lines": 5396,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 842533,
+        "overlaps": 0,
+        "proof_nodes": 719759,
+        "proofs": 539,
+        "span_nonblank": 5220
+      },
+      "possible_overlap": {
+        "ThreeBody.Masses.total_pos": 1,
+        "ThreeBody.Release.accel_regular": 8,
+        "ThreeBody.Release.after": 4,
+        "ThreeBody.Release.before": 1,
+        "ThreeBody.Release.bounded_extension": 17,
+        "ThreeBody.Release.field_regular": 1,
+        "ThreeBody.Release.flow_family": 4,
+        "ThreeBody.Release.flow_near": 3,
+        "ThreeBody.Release.flow_tube": 27,
+        "ThreeBody.Release.pull_smooth": 3,
+        "ThreeBody.Release.splice_derivative": 22,
+        "ThreeBody.Release.unique_regular": 20,
+        "ThreeBody.Space.Flight.near": 1,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.accel": 6,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.center": 4,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.cont": 2,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.deriv_labels": 1,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.energy": 6,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.flight": 8,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.ordinary": 3,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.regular": 10,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.reverse_pair": 2,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.spread": 5,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.total": 3,
+        "ThreeBody.Space.center_sub_diag": 6,
+        "ThreeBody.Space.dot3": 4,
+        "ThreeBody.Space.mass_center": 2,
+        "ThreeBody.Space.norm3": 3,
+        "ThreeBody.Space.ordinary_edges": 4,
+        "ThreeBody.Space.shift_accel": 2,
+        "ThreeBody.Space.shift_energy": 3,
+        "ThreeBody.Space.shift_ordinary": 3,
+        "ThreeBody.Space.shift_spread": 3,
+        "ThreeBody.Sundman.binding_pos": 8,
+        "ThreeBody.Sundman.lengths": 4,
+        "ThreeBody.Sundman.ordinary_near": 6,
+        "ThreeBody.gap_sum": 3
+      },
+      "premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ],
+      "roots": [
+        "ThreeBody.Release.keeps_longest_iff",
+        "ThreeBody.Release.full_order_iff",
+        "ThreeBody.Release.open_upsets",
+        "ThreeBody.Release.tall_tent",
+        "ThreeBody.Space.Sides.five",
+        "ThreeBody.Space.Sides.earlier",
+        "ThreeBody.Space.Sides.three",
+        "ThreeBody.Space.Sides.four",
+        "ThreeBody.Space.Sides.uniform_iff",
+        "ThreeBody.Space.Sides.inputs",
+        "ThreeBody.Space.Sides.Example.separate",
+        "ThreeBody.Space.Congruence.together_iff",
+        "ThreeBody.Space.Congruence.classify",
+        "ThreeBody.Space.Congruence.at_most_two",
+        "ThreeBody.Space.Congruence.fifth",
+        "ThreeBody.Space.Congruence.resolution",
+        "ThreeBody.Space.Congruence.partner",
+        "ThreeBody.Space.Congruence.ambiguous_iff",
+        "ThreeBody.Space.Flight.impact₁",
+        "ThreeBody.Space.Flight.cusp₁",
+        "ThreeBody.Space.Flight.impact₂",
+        "ThreeBody.Space.Flight.cusp₂",
+        "ThreeBody.Space.Flight.impact₃",
+        "ThreeBody.Space.Flight.cusp₃",
+        "ThreeBody.Space.Signal.same_contacts",
+        "ThreeBody.Space.Signal.agree_overlap",
+        "ThreeBody.Space.Signal.complete_record",
+        "ThreeBody.Space.Signal.same_outcome",
+        "ThreeBody.Space.Signal.from_samples",
+        "ThreeBody.Space.Signal.finite_record",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound",
+        "ThreeBody.Space.Signal.finite_launch"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 591958,
+        "body_lines": 14833,
+        "nodes": 3819316,
+        "proof_nodes": 3351733,
+        "proofs": 2235,
+        "span_nonblank": 19243
+      }
+    },
+    "all_including_noncomparables": {
+      "full_charge": {
+        "body_bytes": 452834,
+        "body_lines": 11424,
+        "declarations": 2281,
+        "defs": 1374,
+        "kernel_names": 3069,
+        "lines": 14922,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 354,
+        "nodes": 3072025,
+        "overlaps": 0,
+        "proof_nodes": 2711225,
+        "proofs": 1765,
+        "span_nonblank": 14604,
+        "transitive_project_imports_including_roots": 1340
+      },
+      "old": null,
+      "portable": {
+        "body_bytes": 168008,
+        "body_lines": 4180,
+        "declarations": 870,
+        "defs": 740,
+        "kernel_names": 1198,
+        "lines": 5808,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 926165,
+        "overlaps": 0,
+        "proof_nodes": 797806,
+        "proofs": 578,
+        "span_nonblank": 5602
+      },
+      "possible_overlap": {
+        "ThreeBody.Masses.total_pos": 1,
+        "ThreeBody.Release.accel_regular": 8,
+        "ThreeBody.Release.after": 4,
+        "ThreeBody.Release.before": 1,
+        "ThreeBody.Release.bounded_extension": 17,
+        "ThreeBody.Release.field_regular": 1,
+        "ThreeBody.Release.flow_family": 4,
+        "ThreeBody.Release.flow_near": 3,
+        "ThreeBody.Release.flow_tube": 27,
+        "ThreeBody.Release.pull_smooth": 3,
+        "ThreeBody.Release.splice_derivative": 22,
+        "ThreeBody.Release.unique_regular": 20,
+        "ThreeBody.Space.Flight.near": 1,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.accel": 6,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.center": 4,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.cont": 2,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.deriv_labels": 1,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.energy": 6,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.flight": 8,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.ordinary": 3,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.regular": 10,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.reverse_pair": 2,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.spread": 5,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.total": 3,
+        "ThreeBody.Space.center_sub_diag": 6,
+        "ThreeBody.Space.dot3": 4,
+        "ThreeBody.Space.line_deriv": 4,
+        "ThreeBody.Space.mass_center": 2,
+        "ThreeBody.Space.norm3": 3,
+        "ThreeBody.Space.ordinary_edges": 4,
+        "ThreeBody.Space.shift_accel": 2,
+        "ThreeBody.Space.shift_center": 4,
+        "ThreeBody.Space.shift_energy": 3,
+        "ThreeBody.Space.shift_ordinary": 3,
+        "ThreeBody.Space.shift_spread": 3,
+        "ThreeBody.Sundman.binding_pos": 8,
+        "ThreeBody.Sundman.lengths": 4,
+        "ThreeBody.Sundman.ordinary_near": 6,
+        "ThreeBody.gap_sum": 3
+      },
+      "premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff",
+        "ThreeBody.Space.spatial"
+      ],
+      "roots": [
+        "ThreeBody.Release.Planar.launch",
+        "ThreeBody.Release.Planar.neighborhood",
+        "ThreeBody.Release.full_order_iff",
+        "ThreeBody.Release.keeps_longest_iff",
+        "ThreeBody.Release.open_upsets",
+        "ThreeBody.Release.short_tent",
+        "ThreeBody.Release.tall_tent",
+        "ThreeBody.Space.Sides.five",
+        "ThreeBody.Space.Sides.earlier",
+        "ThreeBody.Space.Sides.three",
+        "ThreeBody.Space.Sides.four",
+        "ThreeBody.Space.Sides.uniform_iff",
+        "ThreeBody.Space.Sides.inputs",
+        "ThreeBody.Space.Sides.Example.separate",
+        "ThreeBody.Space.Congruence.together_iff",
+        "ThreeBody.Space.Congruence.classify",
+        "ThreeBody.Space.Congruence.at_most_two",
+        "ThreeBody.Space.Congruence.fifth",
+        "ThreeBody.Space.Congruence.resolution",
+        "ThreeBody.Space.Congruence.partner",
+        "ThreeBody.Space.Congruence.ambiguous_iff",
+        "ThreeBody.Space.Sides.minimum",
+        "ThreeBody.Space.Sides.possible",
+        "ThreeBody.Space.Sides.rivals",
+        "ThreeBody.Space.Sides.enough",
+        "ThreeBody.Space.Sides.measured",
+        "ThreeBody.Space.Sides.line",
+        "ThreeBody.Space.Sides.order_equilateral",
+        "ThreeBody.Space.Sides.Turn.alternatives",
+        "ThreeBody.Space.Sides.Turn.along_line",
+        "ThreeBody.Space.Signal.same_contacts",
+        "ThreeBody.Space.Signal.agree_overlap",
+        "ThreeBody.Space.Signal.complete_record",
+        "ThreeBody.Space.Signal.from_samples",
+        "ThreeBody.Space.Signal.finite_record",
+        "ThreeBody.Space.Signal.every_date",
+        "ThreeBody.Space.Signal.finite_common",
+        "ThreeBody.Space.Signal.complete_iff",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound",
+        "ThreeBody.Space.Signal.same_outcome",
+        "ThreeBody.Space.Tidal.LongRange.Inertia.Reading.tail",
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_tail_iff",
+        "ThreeBody.Space.Binary.observe",
+        "ThreeBody.Space.Signal.ordinary_iff",
+        "ThreeBody.Space.Signal.overlap",
+        "ThreeBody.Space.Signal.same_lifetime",
+        "ThreeBody.Space.Signal.ordinary_test",
+        "ThreeBody.Space.Signal.Common.of_samples",
+        "ThreeBody.Space.Flight.impact₁",
+        "ThreeBody.Space.Flight.cusp₁",
+        "ThreeBody.Space.Flight.impact₂",
+        "ThreeBody.Space.Flight.cusp₂",
+        "ThreeBody.Space.Flight.impact₃",
+        "ThreeBody.Space.Flight.cusp₃",
+        "ThreeBody.Space.MaximalFlight.regular_launch",
+        "ThreeBody.Space.Binary.Path.bound",
+        "ThreeBody.Space.Signal.finite_launch"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 620842,
+        "body_lines": 15604,
+        "nodes": 3998190,
+        "proof_nodes": 3509031,
+        "proofs": 2343,
+        "span_nonblank": 20206
+      }
+    },
+    "classification": {
+      "full_charge": {
+        "body_bytes": 434825,
+        "body_lines": 10967,
+        "declarations": 2204,
+        "defs": 1331,
+        "kernel_names": 2955,
+        "lines": 14327,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 349,
+        "nodes": 2976783,
+        "overlaps": 0,
+        "proof_nodes": 2631974,
+        "proofs": 1696,
+        "span_nonblank": 14023,
+        "transitive_project_imports_including_roots": 1340
+      },
+      "old": {
+        "body_bytes": 720223,
+        "body_lines": 18617,
+        "declarations": 3827,
+        "defs": 2665,
+        "kernel_names": 5587,
+        "lines": 26575,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 590,
+        "nodes": 9983943,
+        "overlaps": 0,
+        "proof_nodes": 9304231,
+        "proofs": 2968,
+        "span_nonblank": 26053,
+        "transitive_project_imports_including_roots": 2114
+      },
+      "portable": {
+        "body_bytes": 65613,
+        "body_lines": 1602,
+        "declarations": 322,
+        "defs": 354,
+        "kernel_names": 465,
+        "lines": 2231,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 321022,
+        "overlaps": 0,
+        "proof_nodes": 276662,
+        "proofs": 185,
+        "span_nonblank": 2162
+      },
+      "possible_overlap": {
+        "ThreeBody.Masses.total_pos": 1,
+        "ThreeBody.Space.Flight.near": 1,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.accel": 6,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.center": 4,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.cont": 2,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.deriv_labels": 1,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.energy": 6,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.flight": 8,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.ordinary": 3,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.regular": 10,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.reverse_pair": 2,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.spread": 5,
+        "ThreeBody.Space.Tidal.Ejection.Cycle.total": 3,
+        "ThreeBody.Space.dot3": 4,
+        "ThreeBody.Space.ordinary_edges": 4,
+        "ThreeBody.Sundman.ordinary_near": 6,
+        "ThreeBody.gap_sum": 3
+      },
+      "premises": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ],
+      "roots": [
+        "ThreeBody.Space.Signal.same_outcome",
+        "ThreeBody.Space.Signal.from_samples",
+        "ThreeBody.Space.Signal.finite_record",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound",
+        "ThreeBody.Space.Signal.finite_launch"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 500438,
+        "body_lines": 12569,
+        "nodes": 3297805,
+        "proof_nodes": 2908636,
+        "proofs": 1881,
+        "span_nonblank": 16185
+      }
+    },
+    "comparison": {
+      "full_charge": {},
+      "old": {
+        "body_bytes": 221051,
+        "body_lines": 5843,
+        "declarations": 1415,
+        "defs": 875,
+        "kernel_names": 1932,
+        "lines": 7887,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 201,
+        "nodes": 1663868,
+        "overlaps": 0,
+        "proof_nodes": 1401610,
+        "proofs": 1080,
+        "span_nonblank": 7776,
+        "transitive_project_imports_including_roots": 2114
+      },
+      "portable": {
+        "body_bytes": 61016,
+        "body_lines": 1476,
+        "declarations": 288,
+        "defs": 309,
+        "kernel_names": 415,
+        "lines": 2014,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 307320,
+        "overlaps": 0,
+        "proof_nodes": 266670,
+        "proofs": 171,
+        "span_nonblank": 1958
+      },
+      "possible_overlap": {},
+      "premises": [],
+      "roots": [
+        "ThreeBody.Space.Signal.same_contacts",
+        "ThreeBody.Space.Signal.agree_overlap",
+        "ThreeBody.Space.Signal.complete_record",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 61016,
+        "body_lines": 1476,
+        "nodes": 307320,
+        "proof_nodes": 266670,
+        "proofs": 171,
+        "span_nonblank": 1958
+      }
+    },
+    "direct": {
+      "full_charge": {},
+      "old": {
+        "body_bytes": 332788,
+        "body_lines": 8639,
+        "declarations": 1968,
+        "defs": 1207,
+        "kernel_names": 2664,
+        "lines": 11600,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 299,
+        "nodes": 2290484,
+        "overlaps": 0,
+        "proof_nodes": 1951968,
+        "proofs": 1490,
+        "span_nonblank": 11413,
+        "transitive_project_imports_including_roots": 2123
+      },
+      "portable": {
+        "body_bytes": 152463,
+        "body_lines": 3737,
+        "declarations": 783,
+        "defs": 662,
+        "kernel_names": 1090,
+        "lines": 5170,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 828526,
+        "overlaps": 0,
+        "proof_nodes": 709585,
+        "proofs": 524,
+        "span_nonblank": 5009
+      },
+      "possible_overlap": {},
+      "premises": [],
+      "roots": [
+        "ThreeBody.Release.keeps_longest_iff",
+        "ThreeBody.Release.full_order_iff",
+        "ThreeBody.Release.open_upsets",
+        "ThreeBody.Release.tall_tent",
+        "ThreeBody.Space.Sides.five",
+        "ThreeBody.Space.Sides.earlier",
+        "ThreeBody.Space.Sides.three",
+        "ThreeBody.Space.Sides.four",
+        "ThreeBody.Space.Sides.uniform_iff",
+        "ThreeBody.Space.Sides.inputs",
+        "ThreeBody.Space.Sides.Example.separate",
+        "ThreeBody.Space.Congruence.together_iff",
+        "ThreeBody.Space.Congruence.classify",
+        "ThreeBody.Space.Congruence.at_most_two",
+        "ThreeBody.Space.Congruence.fifth",
+        "ThreeBody.Space.Congruence.resolution",
+        "ThreeBody.Space.Congruence.partner",
+        "ThreeBody.Space.Congruence.ambiguous_iff",
+        "ThreeBody.Space.Flight.impact₁",
+        "ThreeBody.Space.Flight.cusp₁",
+        "ThreeBody.Space.Flight.impact₂",
+        "ThreeBody.Space.Flight.cusp₂",
+        "ThreeBody.Space.Flight.impact₃",
+        "ThreeBody.Space.Flight.cusp₃",
+        "ThreeBody.Space.Signal.same_contacts",
+        "ThreeBody.Space.Signal.agree_overlap",
+        "ThreeBody.Space.Signal.complete_record",
+        "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 152463,
+        "body_lines": 3737,
+        "nodes": 828526,
+        "proof_nodes": 709585,
+        "proofs": 524,
+        "span_nonblank": 5009
+      }
+    },
+    "first_alignment": {
+      "full_charge": {},
+      "old": {
+        "body_bytes": 76469,
+        "body_lines": 1890,
+        "declarations": 393,
+        "defs": 293,
+        "kernel_names": 532,
+        "lines": 2549,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 76,
+        "nodes": 564109,
+        "overlaps": 0,
+        "proof_nodes": 504060,
+        "proofs": 263,
+        "span_nonblank": 2518,
+        "transitive_project_imports_including_roots": 207
+      },
+      "portable": {
+        "body_bytes": 42806,
+        "body_lines": 993,
+        "declarations": 207,
+        "defs": 160,
+        "kernel_names": 277,
+        "lines": 1360,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 234129,
+        "overlaps": 0,
+        "proof_nodes": 201106,
+        "proofs": 131,
+        "span_nonblank": 1314
+      },
+      "possible_overlap": {},
+      "premises": [],
+      "roots": [
+        "ThreeBody.Release.keeps_longest_iff",
+        "ThreeBody.Release.full_order_iff",
+        "ThreeBody.Release.open_upsets",
+        "ThreeBody.Release.tall_tent"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 42806,
+        "body_lines": 993,
+        "nodes": 234129,
+        "proof_nodes": 201106,
+        "proofs": 131,
+        "span_nonblank": 1314
+      }
+    },
+    "impact": {
+      "full_charge": {},
+      "old": {
+        "body_bytes": 131475,
+        "body_lines": 3491,
+        "declarations": 824,
+        "defs": 442,
+        "kernel_names": 1131,
+        "lines": 4595,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 108,
+        "nodes": 1038344,
+        "overlaps": 0,
+        "proof_nodes": 889258,
+        "proofs": 632,
+        "span_nonblank": 4561,
+        "transitive_project_imports_including_roots": 267
+      },
+      "portable": {
+        "body_bytes": 19135,
+        "body_lines": 472,
+        "declarations": 122,
+        "defs": 124,
+        "kernel_names": 187,
+        "lines": 673,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 120925,
+        "overlaps": 0,
+        "proof_nodes": 99874,
+        "proofs": 68,
+        "span_nonblank": 657
+      },
+      "possible_overlap": {},
+      "premises": [],
+      "roots": [
+        "ThreeBody.Space.Flight.impact₁",
+        "ThreeBody.Space.Flight.cusp₁",
+        "ThreeBody.Space.Flight.impact₂",
+        "ThreeBody.Space.Flight.cusp₂",
+        "ThreeBody.Space.Flight.impact₃",
+        "ThreeBody.Space.Flight.cusp₃"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 19135,
+        "body_lines": 472,
+        "nodes": 120925,
+        "proof_nodes": 99874,
+        "proofs": 68,
+        "span_nonblank": 657
+      }
+    },
+    "labelled": {
+      "full_charge": {},
+      "old": {
+        "body_bytes": 253442,
+        "body_lines": 6733,
+        "declarations": 1629,
+        "defs": 956,
+        "kernel_names": 2222,
+        "lines": 9098,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 220,
+        "nodes": 1821622,
+        "overlaps": 0,
+        "proof_nodes": 1534386,
+        "proofs": 1251,
+        "span_nonblank": 8964,
+        "transitive_project_imports_including_roots": 1426
+      },
+      "portable": {
+        "body_bytes": 49252,
+        "body_lines": 1274,
+        "declarations": 331,
+        "defs": 306,
+        "kernel_names": 485,
+        "lines": 1906,
+        "missing_body": 0,
+        "missing_span": 0,
+        "modules": 1,
+        "nodes": 292812,
+        "overlaps": 0,
+        "proof_nodes": 240898,
+        "proofs": 227,
+        "span_nonblank": 1836
+      },
+      "possible_overlap": {},
+      "premises": [],
+      "roots": [
+        "ThreeBody.Space.Sides.five",
+        "ThreeBody.Space.Sides.earlier",
+        "ThreeBody.Space.Sides.three",
+        "ThreeBody.Space.Sides.four",
+        "ThreeBody.Space.Sides.uniform_iff",
+        "ThreeBody.Space.Sides.inputs",
+        "ThreeBody.Space.Sides.Example.separate",
+        "ThreeBody.Space.Congruence.together_iff",
+        "ThreeBody.Space.Congruence.classify",
+        "ThreeBody.Space.Congruence.at_most_two",
+        "ThreeBody.Space.Congruence.fifth",
+        "ThreeBody.Space.Congruence.resolution",
+        "ThreeBody.Space.Congruence.partner",
+        "ThreeBody.Space.Congruence.ambiguous_iff"
+      ],
+      "sum_with_charge": {
+        "body_bytes": 49252,
+        "body_lines": 1274,
+        "nodes": 292812,
+        "proof_nodes": 240898,
+        "proofs": 227,
+        "span_nonblank": 1836
+      }
+    }
+  },
+  "by_statement": {
+    "ThreeBody.Release.full_order_iff": {
+      "after": 988,
+      "before": 1890,
+      "portable": 988,
+      "prior": []
+    },
+    "ThreeBody.Release.keeps_longest_iff": {
+      "after": 987,
+      "before": 1740,
+      "portable": 987,
+      "prior": []
+    },
+    "ThreeBody.Release.open_upsets": {
+      "after": 780,
+      "before": 1528,
+      "portable": 780,
+      "prior": []
+    },
+    "ThreeBody.Release.tall_tent": {
+      "after": 782,
+      "before": 1522,
+      "portable": 782,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.ambiguous_iff": {
+      "after": 1161,
+      "before": 6605,
+      "portable": 1161,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.at_most_two": {
+      "after": 607,
+      "before": 6542,
+      "portable": 607,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.classify": {
+      "after": 876,
+      "before": 6509,
+      "portable": 876,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.fifth": {
+      "after": 881,
+      "before": 6513,
+      "portable": 881,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.partner": {
+      "after": 576,
+      "before": 6508,
+      "portable": 576,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.resolution": {
+      "after": 999,
+      "before": 6631,
+      "portable": 999,
+      "prior": []
+    },
+    "ThreeBody.Space.Congruence.together_iff": {
+      "after": 216,
+      "before": 6460,
+      "portable": 216,
+      "prior": []
+    },
+    "ThreeBody.Space.Flight.cusp₁": {
+      "after": 466,
+      "before": 3393,
+      "portable": 466,
+      "prior": []
+    },
+    "ThreeBody.Space.Flight.cusp₂": {
+      "after": 414,
+      "before": 3394,
+      "portable": 414,
+      "prior": []
+    },
+    "ThreeBody.Space.Flight.cusp₃": {
+      "after": 466,
+      "before": 3394,
+      "portable": 466,
+      "prior": []
+    },
+    "ThreeBody.Space.Flight.impact₁": {
+      "after": 417,
+      "before": 3347,
+      "portable": 417,
+      "prior": []
+    },
+    "ThreeBody.Space.Flight.impact₂": {
+      "after": 365,
+      "before": 3347,
+      "portable": 365,
+      "prior": []
+    },
+    "ThreeBody.Space.Flight.impact₃": {
+      "after": 417,
+      "before": 3347,
+      "portable": 417,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.Example.separate": {
+      "after": 445,
+      "before": 444,
+      "portable": 445,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.earlier": {
+      "after": 817,
+      "before": 6171,
+      "portable": 817,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.five": {
+      "after": 849,
+      "before": 6230,
+      "portable": 849,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.four": {
+      "after": 825,
+      "before": 6179,
+      "portable": 825,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.inputs": {
+      "after": 849,
+      "before": 6286,
+      "portable": 849,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.three": {
+      "after": 823,
+      "before": 6177,
+      "portable": 823,
+      "prior": []
+    },
+    "ThreeBody.Space.Sides.uniform_iff": {
+      "after": 478,
+      "before": 6103,
+      "portable": 478,
+      "prior": []
+    },
+    "ThreeBody.Space.Signal.agree_overlap": {
+      "after": 1417,
+      "before": 5676,
+      "portable": 1417,
+      "prior": []
+    },
+    "ThreeBody.Space.Signal.complete_record": {
+      "after": 1467,
+      "before": 5723,
+      "portable": 1467,
+      "prior": []
+    },
+    "ThreeBody.Space.Signal.finite_launch": {
+      "after": 12539,
+      "before": 14203,
+      "portable": 1572,
+      "prior": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ]
+    },
+    "ThreeBody.Space.Signal.finite_record": {
+      "after": 12533,
+      "before": 14197,
+      "portable": 1566,
+      "prior": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ]
+    },
+    "ThreeBody.Space.Signal.from_samples": {
+      "after": 12483,
+      "before": 13885,
+      "portable": 1516,
+      "prior": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ]
+    },
+    "ThreeBody.Space.Signal.same_contacts": {
+      "after": 1076,
+      "before": 3379,
+      "portable": 1076,
+      "prior": []
+    },
+    "ThreeBody.Space.Signal.same_outcome": {
+      "after": 11001,
+      "before": 11459,
+      "portable": 34,
+      "prior": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ]
+    },
+    "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact": {
+      "after": 1,
+      "before": 1,
+      "portable": 1,
+      "prior": []
+    },
+    "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound": {
+      "after": 12503,
+      "before": 18313,
+      "portable": 1536,
+      "prior": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ]
+    },
+    "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal": {
+      "after": 12499,
+      "before": 18611,
+      "portable": 1532,
+      "prior": [
+        "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+      ]
+    }
+  },
+  "details": [
+    "Mathlib omitted from both dependency graphs.",
+    "Closed sets of used declarations. The individual counts overlap.",
+    "Each reported body line is nonblank and noncomment, including one line for a proof wholly on the header.",
+    "Proof term sizes are syntax node counts from the scanner, not timings.",
+    "The sum of new support and the full public premise support may double charge some names.",
+    "The order for given rates and the extra tests have no baseline claim.",
+    "Type fingerprints are a screen. Both control comparisons also elaborate printed headers.",
+    "Measuring a theorem family does not assert a downstream build or any change in repository size."
+  ],
+  "generated_signatures": {
+    "ThreeBody.Release.full_order_iff": [
+      "2080153217",
+      "2080153217"
+    ],
+    "ThreeBody.Release.keeps_longest_iff": [
+      "3243575423",
+      "3243575423"
+    ],
+    "ThreeBody.Release.open_upsets": [
+      "2800760456",
+      "2800760456"
+    ],
+    "ThreeBody.Release.tall_tent": [
+      "3471269282",
+      "3471269282"
+    ],
+    "ThreeBody.Space.Signal.agree_overlap": [
+      "743797367",
+      "743797367"
+    ],
+    "ThreeBody.Space.Signal.complete_record": [
+      "3814282287",
+      "3814282287"
+    ],
+    "ThreeBody.Space.Signal.finite_launch": [
+      "3567845890",
+      "3567845890"
+    ],
+    "ThreeBody.Space.Signal.finite_record": [
+      "3016512483",
+      "3016512483"
+    ],
+    "ThreeBody.Space.Signal.from_samples": [
+      "2408387772",
+      "2408387772"
+    ],
+    "ThreeBody.Space.Signal.same_contacts": [
+      "36728219",
+      "36728219"
+    ],
+    "ThreeBody.Space.Signal.same_outcome": [
+      "1947641290",
+      "1947641290"
+    ],
+    "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.Universal.contact": [
+      "3647149199",
+      "3647149199"
+    ],
+    "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound": [
+      "2018466675",
+      "2018466675"
+    ],
+    "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal": [
+      "3879980142",
+      "3879980142"
+    ],
+    "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff": [
+      "1497253678",
+      "1497253678"
+    ],
+    "ThreeBody.Space.spatial": [
+      "720741085",
+      "720741085"
+    ]
+  },
+  "manifest": "51987ac5fca0e1b8b0f89ed9bfec3bdaabe17033d025c7d5ba7f2649cb4b998c",
+  "pin": "33fb2df79e2735b10bd5cc2e5a9127f01dfde441",
+  "source": "0a7a7ba3c717eee44564e6520fd1659f02058143b60ccd0464d3e25c6d11c175",
+  "source_signature_hash": "d5b33ac45e5b715f6c9beb645f911f30bfbf36471b883a00861a26a285c0f321",
+  "type_dependency_screen": {
+    "common": 212,
+    "extra_argument": [
+      "ThreeBody.Space.Signal.finite_launch",
+      "ThreeBody.Space.Signal.finite_record",
+      "ThreeBody.Space.Signal.from_samples",
+      "ThreeBody.Space.Signal.same_outcome",
+      "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.bound",
+      "ThreeBody.Space.Tidal.LongRange.Impact.ContactSeries.Lift.universal"
+    ],
+    "new": [
+      "ThreeBody.Space.Tidal.LongRange.Inertia.Classifies"
+    ],
+    "old": [
+      "ThreeBody.Scalene.xy._proof_1",
+      "ThreeBody.Space.Congruence.flipped._proof_1",
+      "ThreeBody.Space.Sides.Edge.row._proof_1",
+      "ThreeBody.Space.Sides.Example.points._proof_1",
+      "ThreeBody.Space.Sides.data._proof_1",
+      "ThreeBody.Space.Tidal.LongRange.Channel.signature._proof_2",
+      "ThreeBody.Space.Tidal.LongRange.Inertia.Logarithmic._proof_1",
+      "ThreeBody.Space.Tidal.LongRange.Inertia.SlowMark._proof_1",
+      "ThreeBody.Space.Tidal.LongRange.Inertia.SlowMark._proof_2",
+      "ThreeBody.Space.Tidal.LongRange.Inertia.reading_iff"
+    ]
+  }
+}

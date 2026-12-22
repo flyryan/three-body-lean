@@ -1,101 +1,55 @@
-# Could a collapse still be ahead?
+<a name="could-a-collapse-still-be-ahead"></a>
 
-[All questions](../INDEX.md) · [Short explanation](../LIMITS.md) · [How to check](../../CHECKING.md)
+# Time bounds for total collision
 
-At nonnegative energy any triple collapse has a deadline fixed by the launch. A verified path through that deadline rules collapse out. The proof bounds the change in the mass-weighted size. A near miss can place all three distances below five millionths, so looking for a very small triangle alone is unreliable.
+[Index](../INDEX.md) · [Results](../LIMITS.md) · [Verification](../../CHECKING.md)
 
-## [How soon could all three bodies meet?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/PositiveTime.md)
+Take three distinct initial positions and arbitrary velocities. The sign of the energy in the centre-of-mass frame determines which bounds apply. A binary collision continued according to the specified rule need not terminate the motion.
 
-At nonnegative energy, pure contraction sets an earliest possible meeting. Comparing binding with the equilateral shape gives the last possible date. Having a time window does not guarantee a meeting.
+<a name="how-soon-could-all-three-bodies-meet"></a>
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/RadialSeriesDates.lean#L44) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-collapse-time-bounds) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPositiveTime.md)
+## [Nonnegative energy](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/PositiveTime.md)
 
-<details>
-<summary>Run the Lean check</summary>
+Any future total collision lies between two times determined by the initial data. Homothetic contraction attains the lower bound. The equilateral binding inequality gives the upper one. Existence of a collision is a separate condition.
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `dates` and replay its imports.
+[`dates`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/RadialSeriesDates.lean#L44) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-collapse-time-bounds) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditPositiveTime.md) · [`ThreeBody.RadialSeriesDates`](../../CHECKING.md#checking-one-main-theorem)
 
-1. `lake build ThreeBody.RadialSeriesDates`
-2. `lake env leanchecker --fresh ThreeBody.RadialSeriesDates`
+<a name="can-one-forecast-rule-out-every-future-triple-collision"></a>
 
-</details>
+## [Exclusion by continuation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Future.md)
 
-## [Can one forecast rule out every future triple collision?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Future.md)
+At zero or positive energy, certified continuation through the upper time bound excludes all future total collisions. The continuation criterion alone requires reaching that bound.
 
-At zero or positive energy, a verified forecast through the deadline excludes every future triple collision. Running out of computing time before the deadline settles nothing.
+[`fourth_test`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialPositiveTest.lean#L63) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#testing-the-whole-future) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditFuture.md) · [`ThreeBody.SpatialPositiveTest`](../../CHECKING.md#checking-one-main-theorem)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialPositiveTest.lean#L63) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#testing-the-whole-future) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditFuture.md)
+<a name="do-the-bodies-meet-at-the-earliest-possible-time"></a>
 
-<details>
-<summary>Run the Lean check</summary>
+## [Equality at the lower bound](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Endpoint.md)
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `fourth_test` and replay its imports.
+Proportionality tests on the initial positions, velocities and accelerations characterize equality. Two zero-energy launches have the same lower bound 2/3. One attains it and the other has a complete future.
 
-1. `lake build ThreeBody.SpatialPositiveTest`
-2. `lake env leanchecker --fresh ThreeBody.SpatialPositiveTest`
+[`impact_iff`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialEndpointDecision.lean#L37) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#testing-the-earliest-date) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEndpoint.md) · [`ThreeBody.SpatialEndpointDecision`](../../CHECKING.md#checking-one-main-theorem)
 
-</details>
+<a name="how-early-could-all-three-bodies-collide"></a>
 
-## [Do the bodies meet at the earliest possible time?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/Endpoint.md)
+## [Negative energy](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RadialTime.md)
 
-Two zero-energy launches have the same lower bound of 2/3 on the time of a triple collision. One reaches it. The other keeps going. Comparing the initial velocities and accelerations with the positions decides equality.
+The launch gives a lower bound for the first possible total collision, with an equality test using the initial positions, velocities and forces. Failure of that test leaves later collapse possible.
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialEndpointDecision.lean#L37) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#testing-the-earliest-date) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditEndpoint.md)
+[`first_deadline`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialRadialInterval.lean#L74) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-radial-time) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRadialTime.md) · [`ThreeBody.SpatialRadialInterval`](../../CHECKING.md#checking-one-main-theorem)
 
-<details>
-<summary>Run the Lean check</summary>
+<a name="can-three-bodies-meet-if-they-start-by-moving-apart"></a>
 
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `impact_iff` and replay its imports.
+## [Initial expansion followed by collapse](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RadialLaunches.md)
 
-1. `lake build ThreeBody.SpatialEndpointDecision`
-2. `lake env leanchecker --fresh ThreeBody.SpatialEndpointDecision`
+In an equilateral example with masses 1, 2 and 5, the expanding homothetic motion turns and collapses. Reversing the initial velocities preserves energy and changes the collapse time.
 
-</details>
+[`inwards`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/UnitNegative.lean#L95) · [`ThreeBody.UnitNegative`](../../CHECKING.md#checking-one-main-theorem)
 
-## [How early could all three bodies collide?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RadialTime.md)
+<a name="can-a-calculation-tell-triple-collapse-from-a-very-close-pass"></a>
 
-At negative energy the starting data give a first deadline. A proportionality test on positions, velocities and forces decides equality. Missing that deadline leaves later collapse possible.
+## [A near collapse with complete future](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/NearCollapse.md)
 
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialRadialInterval.lean#L74) · [Calculation](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/checks/README.md#checking-the-radial-time) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditRadialTime.md)
+All three distances can lie between four and five millionths at a specified time in a motion with complete future. The proof controls perturbations of an exact homothetic collapse.
 
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `first_deadline` and replay its imports.
-
-1. `lake build ThreeBody.SpatialRadialInterval`
-2. `lake env leanchecker --fresh ThreeBody.SpatialRadialInterval`
-
-</details>
-
-## [Can three bodies meet if they start by moving apart?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/RadialLaunches.md)
-
-For an equilateral triangle with masses 1, 2 and 5, reversing all launch velocities can preserve energy and change the time of collapse. The outward launch turns back before meeting.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/UnitNegative.lean#L95)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `inwards` and replay its imports.
-
-1. `lake build ThreeBody.UnitNegative`
-2. `lake env leanchecker --fresh ThreeBody.UnitNegative`
-
-</details>
-
-## [Can a calculation tell triple collapse from a very close pass?](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/NearCollapse.md)
-
-All three distances can lie between four and five millionths at a specified time in a system with a complete future. Bounds on a perturbed fall explain why tiny size alone cannot certify collapse.
-
-[Lean theorem](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTripleLimitExample.lean#L55) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditNearCollapse.md)
-
-<details>
-<summary>Run the Lean check</summary>
-
-From [your checkout](../../CHECKING.md#checking-one-main-theorem), check the file containing `million` and replay its imports.
-
-1. `lake build ThreeBody.SpatialTripleLimitExample`
-2. `lake env leanchecker --fresh ThreeBody.SpatialTripleLimitExample`
-
-</details>
+[`million`](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/ThreeBody/SpatialTripleLimitExample.lean#L55) · [Proof list](https://github.com/flyryan/three-body-lean/blob/2d497629f975f00c8a0c965fe636f298ef39c1bf/docs/AuditNearCollapse.md) · [`ThreeBody.SpatialTripleLimitExample`](../../CHECKING.md#checking-one-main-theorem)
