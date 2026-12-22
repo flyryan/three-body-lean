@@ -26,6 +26,8 @@ The conclusions concern polynomial identities on a centered escape. They do not 
 
 The examples work at every feasible choice of positions and rates. Seven conditional statements elsewhere in the source assume a final-motion classification. The paper does not use them.
 
+The ZIP preserves the checked package. The web copy uses GitHub-compatible notation for one inequality in the README, with its checksum updated. The PDF, TeX and Lean files are identical in both copies.
+
 The three [archive checksums](downloads/SHA256SUMS) can be checked in `papers/downloads` with `shasum -a 256 -c SHA256SUMS`. Each unpacked package includes its own inventory. On a GitHub file page use **Download raw file** to save a copy.
 
 ## Three-body polynomial identities

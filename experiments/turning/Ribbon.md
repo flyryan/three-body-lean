@@ -16,7 +16,7 @@ The next two coefficients give two linear equations in $A=a^2,r,w$. The ninth an
 
 $$
 \begin{gathered}
-sA+br=0,\quad vA+fr+uw=0,\\[2pt]
+sA+br=0,\quad vA+fr+uw=0,\\
 C=c_0A^2+c_1rA+c_2r^2,\\
 L=c_3A+c_4r,\\ C+Lw+c_5w^2=0.
 \end{gathered}

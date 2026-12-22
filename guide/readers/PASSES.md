@@ -48,8 +48,8 @@ Choose $`k`$ uniformly on $`[-0.01,0.01]`$ at $`p=1`$. The probability of ever a
 
 ```math
 \begin{cases}
-2z/3 & 0<z\le1,\\
-1-1/(3z^2) & z>1.
+2z/3 & 0 \lt z \le 1,\\
+1-1/(3z^2) & z \gt 1.
 \end{cases}
 ```
 

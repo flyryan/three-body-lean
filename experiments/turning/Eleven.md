@@ -34,14 +34,14 @@ $$
  Y=-\frac K2 X+PT,\qquad Z=[Y].
 $$
 
-Here is the normalization in the notation of the original [family](../../albouy/Wintner/uneven/LineGuard/Orbit.lean). At $X^*=2X$ write $m^*=8\ell\mu$, with contraction rate $\ell>0$. Use $t_*$ for the last entry of the shape column. Then
+Here is the normalization in the notation of the original [family](../../albouy/Wintner/uneven/LineGuard/Orbit.lean). At $X^{\ast}=2X$ write $m^{\ast}=8\ell\mu$, with contraction rate $\ell>0$. Use $t_{\ast}$ for the last entry of the shape column. Then
 
 $$
 \begin{aligned}
- k&=(\delta-t_*)/2,\\
- d&=((2+r)\delta-rt_*)/2,\\
- p^* X^*+(0,0,\delta,t_*)
-   &=(2p^*-k)X+dT_0+kE .
+ k&=(\delta-t_{\ast})/2,\\
+ d&=((2+r)\delta-rt_{\ast})/2,\\
+ p^{\ast} X^{\ast}+(0,0,\delta,t_{\ast})
+   &=(2p^{\ast}-k)X+dT_0+kE .
 \end{aligned}
 $$
 
@@ -133,8 +133,8 @@ The transformed $G$ has degree two in $z$. Form the five resultants in $z$ with 
 A common solution forces $r$ to be a root of
 
 $$
- \gcd\bigl(\operatorname{Res}_v(A,B_1),
-            \operatorname{Res}_v(A,C_1)\bigr).
+ \gcd\bigl(\mathrm{Res}_v(A,B_1),
+            \mathrm{Res}_v(A,C_1)\bigr).
 $$
 
 ### Why the determinant calculation is exact

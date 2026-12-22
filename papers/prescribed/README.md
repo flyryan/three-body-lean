@@ -16,7 +16,7 @@ Order $`k`$ includes the values and every derivative through $`k`$, in physical 
 Each row is sharp at **every** admissible choice of the data. Given $`d`$ strictly between zero and half the shortest initial distance, there are two motions starting at those positions and rates whose first discrepancy is at order $`k`$. Both satisfy
 
 ```math
-\min_{i<j}\|q_i(t)-q_j(t)\|>d(1+|t|)\qquad(t\in\mathbb R).
+\min_{i \lt j}\lVert q_i(t)-q_j(t)\rVert \gt d(1+|t|)\qquad(t\in\mathbb{R}).
 ```
 
 The minimum concerns the whole class of admissible initial velocities. The theorem does not prescribe their energy or angular momentum.
