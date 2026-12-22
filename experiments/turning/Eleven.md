@@ -47,7 +47,7 @@ $$
 
 If $d\ne0$, take $e=k/d$. If $d=0$, exchange $T_0,E$, take $T=E$ in the original notation and replace $d$ by $k\ne0$ in the scaling. This is the direction at infinity.
 
-Set $c=a\ell\ne0$. Substitute $\tau/c$ for the old parameter and multiply the three position columns by $1/2,cP/d,c/2$. The inverse cube for an edge gains a factor eight. In the order-$n$ coefficient the determinant gains the nonzero factor $c^{2-n}P/(4d)$. This is a formal substitution valid for either sign of $c$. The first coefficients are now $0,Y,X$ by the [fifth equation](../../albouy/Wintner/uneven/LineGuard/Fifth.lean), which requires $2pP+d'K=0$ for $Y=pX+d'T$, here $d'=P$. The three weights of the squared norm become
+Set $c=a\ell\ne0$. Substitute $\tau/c$ for the old parameter and multiply the three position columns by $1/2,cP/d,c/2$. The inverse cube for an edge gains a factor eight. In the coefficient of order $n$ the determinant gains the nonzero factor $c^{2-n}P/(4d)$. This is a formal substitution valid for either sign of $c$. The first coefficients are now $0,Y,X$ by the [fifth equation](../../albouy/Wintner/uneven/LineGuard/Fifth.lean), which requires $2pP+d'K=0$ for $Y=pX+d'T$, here $d'=P$. The three weights of the squared norm become
 
 $$
  1,\qquad R=\left(\frac{d}{2cP}\right)^2,\qquad
@@ -56,7 +56,7 @@ $$
 
 ## Five eliminants that survive singular pivots
 
-In the basis $X,Y,Z$ let $V_n$ be the order-$n$ coefficient of the determinant divided by $R$. Equivalently take the determinant in relative particle coordinates and divide by $R\det(X,Y,Z)$. For the force recurrence use the moment of each slope monomial. In particular $[1]=-X$, $[Y]=Z$, $[Y^2]_Z=0$ modulo translations. One way to generate the inverse cube is to divide the squared length by its initial value to obtain $Q=1+O(\tau)$, then solve
+In the basis $X,Y,Z$ let $V_n$ be the coefficient of order $n$ of the determinant divided by $R$. Equivalently take the determinant in relative particle coordinates and divide by $R\det(X,Y,Z)$. For the force recurrence use the moment of each slope monomial. In particular $[1]=-X$, $[Y]=Z$, $[Y^2]_Z=0$ modulo translations. One way to generate the inverse cube is to divide the squared length by its initial value to obtain $Q=1+O(\tau)$, then solve
 
 $$
  2QF'+3Q'F=0,\qquad F(0)=1 .
