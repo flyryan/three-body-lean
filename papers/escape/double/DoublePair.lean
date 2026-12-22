@@ -81,20 +81,31 @@ theorem detect (p : ExitGauge.Frame R i D s) (h : Scalene v) (b : DoubleBands.Bo
     Diagram.step,map_mul,map_add,map_sub]
   ring
 
+inductive Ordered : Edge → Edge → Prop
+  | xy : Ordered .x .y
+  | xz : Ordered .x .z
+  | yz : Ordered .y .z
+
+lemma Ordered.ne {e f} (h : Ordered e f) : e≠f := by cases h <;> decide
+
 theorem exclude (p : ExitGauge.Frame R i D s) (h : Scalene v) (b : DoubleBands.Bounds v) (a : g≠0)
     (q : Roots (i.comp k₀) s ρ (chart m v g).pos (chart m v g).heights)
     (T : Test K) (L : Edge → K) {Z : Edge → ℝ} {N : Edge → K}
     (zero : tri Z=0) (liveZ : Z≠0) (sum : tri N=0)
     (mix : ∀ e f,T.Z e f=DoubleSign.mixed k₀ Z N e f)
-    (u : ∀ e f, e≠f → made D (term (chart m v g) k₀ i s ρ T L e f)) :
+    (u : ∀ e f, Ordered e f → made D (term (chart m v g) k₀ i s ρ T L e f)) :
     L=0 ∧ N=0 := by
-  have w (e f) (d : e≠f) := detect p h b a q T L d (u e f d)
+  have w (e f) (d : Ordered e f) := detect p h b a q T L d.ne (u e f d)
   have c (e) : L e=L .x := by
-    by_cases d : Edge.x=e
-    · rw [d]
-    exact (w _ _ d).1
-  have r := DoubleGeometry.exclude k₀ (k:=L .x) h b zero liveZ sum (fun e f d => by
-    rw [←mix,(w e f d).2,c e])
+    cases e
+    · rfl
+    · exact (w _ _ .xy).1
+    exact (w _ _ .xz).1
+  have t (e f) (d : Ordered e f) :
+      DoubleSign.mixed k₀ Z N e f= -L .x*k₀ (DoubleGeometry.weight v e f) := by
+    rw [←mix,(w e f d).2,c e]
+  obtain ⟨x,y,z⟩ := DoubleGeometry.signs h b
+  have r := DoubleSign.exclude k₀ zero liveZ sum x y z (t _ _ .xy) (t _ _ .xz) (t _ _ .yz)
   exact ⟨funext (fun e => (c e).trans r.1),r.2⟩
 
 end

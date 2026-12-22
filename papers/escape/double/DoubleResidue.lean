@@ -12,13 +12,13 @@ variable {K E : Type} [Field K] [Field E] [CharZero K]
   {a b h c q m x y w k l : K}
 
 def last (a b h c q t : K) :=
-  (a*b*q*(t+h)+a*c*t*(t+h))*size a b h t +
+  (a*b*q*(t+h)+b*c*t*(t+h))*size a b h t +
     ExitPair.crossTerm a b h c q t * b^3*radius a t
 
 def tailRow (a b h c q : K) : Row K :=
-  ![a*b*q*(h^3+h*b^2)-a^3*c*(h^2+b^2)+b^3*(c*a*b+q*a*h),
-    a*b*q*(3*h^2+b^2)+a*c*(h^3+h*b^2-a^2*h)+b^3*(c*h+q*(a-b)),
-    3*a*b*q*h+a*c*(h^2-b^2)+b^3*c]
+  ![a*b*q*(h^3+h*b^2)-a^2*b*c*(h^2+b^2)+b^3*(c*a*b+q*a*h),
+    a*b*q*(3*h^2+b^2)+b*c*(h^3+h*b^2-a^2*h)+b^3*(c*h+q*(a-b)),
+    3*a*b*q*h+b*c*(h^2-b^2)+b^3*c]
 
 omit [CharZero K] in
 theorem reduceLast (p : Param i s j) (L : Law D) (d : D s=1) (f : ∀ r,D (i r)=0)
@@ -28,7 +28,7 @@ theorem reduceLast (p : Param i s j) (L : Law D) (d : D s=1) (f : ∀ r,D (i r)=
         radius (i a) s*(value i s (tailRow a b h c q)+i (a*b*q)*s^3)) := by
   have u (a : K) : i a ∈ j.fieldRange := ⟨_,p.base a⟩
   have t : s∈j.fieldRange:=⟨_,p.var⟩
-  refine ⟨i a*i c*s*radius (i a) s,?_,?_⟩
+  refine ⟨i b*i c*s*radius (i a) s,?_,?_⟩
   · unfold radius
     repeat' first | apply j.fieldRange.mul_mem | apply j.fieldRange.add_mem |
       apply j.fieldRange.pow_mem | exact t | apply u
