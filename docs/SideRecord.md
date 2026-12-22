@@ -67,6 +67,17 @@ A related [mass-recovery test](SixReadings.md) asks what we can learn when the m
 
 There is no mass in this computation. If two launches agree for one set of masses and gravity, [the same two launches will agree](../ThreeBody/SpatialSideIsolated.lean#L60) for every other common choice. Changing the masses can, of course, change the graph both launches follow.
 
+## When do the edge acceleration matrices commute?
+
+Write the two [relative accelerations](../ThreeBody/GapCommutation.lean#L34) as
+$`(U'',V'')^{\mathsf T}=K(U,V)^{\mathsf T}`$ with scalar matrix entries.
+At each of two collision-free configurations form the pair
+$`(\|U\|^{-3}-\|W\|^{-3},\ \|V\|^{-3}-\|W\|^{-3})`$.
+For the same masses and gravity, [the two matrices commute](../ThreeBody/GapCommutation.lean#L44)
+exactly when these pairs have zero determinant. For instance, an equilateral
+configuration gives the zero pair and commutes with every configuration.
+The test concerns the second-order equations; it does not give a time evolution formula.
+
 ## Where the three extra derivatives enter
 
 [Lagrange’s ten quantities](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf#page=3) describe how lengths and relative velocities change. The equations are classical. [Moeckel’s discussion in Section 2](https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf#page=4) gives another presentation. For a related inverse problem using the curve of shapes when angular momentum vanishes, see [Hsiang and Straume](https://arxiv.org/abs/math-ph/0609076).
